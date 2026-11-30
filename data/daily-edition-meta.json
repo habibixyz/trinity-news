@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-11-30T04:52:29.083Z",
+  "generatedAt": "2026-11-30T17:38:49.520Z",
   "formattedDate": "Monday, November 30, 2026",
-  "articleCount": 64,
+  "articleCount": 65,
   "trendingCount": 19,
   "desks": [
     {
@@ -18,7 +18,7 @@
     },
     {
       "desk": "Macro & Banking",
-      "count": 2
+      "count": 6
     },
     {
       "desk": "Indian Markets & Dalal St",
@@ -46,7 +46,7 @@
     },
     {
       "desk": "Banking & Global Fintech",
-      "count": 5
+      "count": 2
     },
     {
       "desk": "Policy & Rate Cuts",
