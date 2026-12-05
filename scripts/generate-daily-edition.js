@@ -1301,7 +1301,9 @@ function generateSeoFiles(articles, desks, newArticles = articles) {
   <meta name="twitter:image" content="${xmlEscape(a.image || '')}">
   <script type="application/ld+json">${schemaJson}</script>
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3875311247701868" crossorigin="anonymous"></script>
-  <link rel="stylesheet" href="/styles/main.css?v=22.2">
+  <link rel="stylesheet" href="/styles/main.css?v=27.5">
+  <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+  <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body class="theme-dark" style="padding: 1.5rem; max-width: 900px; margin: 0 auto;">
   <header style="display:flex;justify-content:space-between;align-items:center;padding-bottom:1rem;border-bottom:1px solid var(--border-subtle);margin-bottom:1.5rem;">
