@@ -502,17 +502,18 @@ const DESKS = [
   }
 ];
 
-// Score story click-through & viral potential (prioritizes breaking, numbers, high-interest entities, and real photos)
-function scoreClickPotential(item) {
+// Score story editorial importance & reader engagement (prioritizes breaking, numbers, high-impact events, and real photos)
+function scoreClickPotential(item, desk = {}) {
   let score = 50;
   const text = `${item.rawHeadline} ${item.snippet || ''}`.toLowerCase();
 
-  // Recency boost (last 6h gets up to +25, last 24h gets +10)
+  // Recency boost (last 3h gets +25, last 24h gets +6)
   const ageHours = Math.max(0, (Date.now() - new Date(item.date).getTime()) / 3600000);
   if (ageHours <= 3) score += 25;
   else if (ageHours <= 6) score += 18;
   else if (ageHours <= 12) score += 12;
   else if (ageHours <= 24) score += 6;
+  else if (ageHours > 72) score -= 15; // Deprioritize stale news
 
   // Real editorial photo boost
   if (item.image) score += 15;
@@ -522,20 +523,27 @@ function scoreClickPotential(item) {
     score += 12;
   }
 
-  // High-CTR breaking & curiosity signals
-  const highCtrTerms = [
-    'breaking', 'just in', 'alert', 'exclusive', 'viral', 'watch', 'revealed',
+  // High-signal world, policy, market, and major event terms
+  const highSignalTerms = [
+    'breaking', 'just in', 'exclusive', 'summit', 'treaty', 'sanctions', 'ceasefire',
+    'parliament', 'supreme court', 'election', 'central bank', 'inflation', 'gdp',
     'record', 'surge', 'crash', 'plunge', 'rally', 'soars', 'jumps', 'slumps',
-    'wins', 'beats', 'shock', 'big', 'major', 'top', 'best', 'new', 'launch',
+    'wins', 'beats', 'breakthrough', 'regulation', 'earnings', 'launch',
     'trailer', 'box office', 'ipl', 'icc', 'virat', 'rohit', 'dhoni', 'bitcoin',
     'btc', 'ethereum', 'nvidia', 'apple', 'tesla', 'sensex', 'nifty', 'rbi',
-    'fed', 'trump', 'modi', 'bollywood', 'hollywood', 'spotted', 'airport'
+    'fed', 'trump', 'modi', 'bollywood', 'hollywood'
   ];
   let termHits = 0;
-  for (const term of highCtrTerms) {
+  for (const term of highSignalTerms) {
     if (text.includes(term)) termHits++;
   }
   score += Math.min(termHits * 6, 30);
+
+  // Penalize sensationalist/fluff phrasing on serious news desks
+  const seriousDesks = new Set(['world', 'india', 'politics', 'macro-and-banking', 'policy-and-ratecuts', 'global-trade', 'ai-and-frontier-tech']);
+  if (seriousDesks.has(desk.slug) && /\b(shocking|you won't believe|netizens react|goes viral|spotted|oops)\b/i.test(text)) {
+    score -= 20;
+  }
 
   return score;
 }
@@ -552,22 +560,27 @@ function extractSeoKeywords(headline, deskName) {
   return [deskName, 'TRINITY NEWS', ...unique];
 }
 
-// Reject affiliate shopping listicles, lottery spam, horoscopes, and low-value clickbait
-function isLowQualityOrSpam(headline) {
-  const h = (headline || '').toLowerCase();
+// Reject affiliate shopping listicles, press releases, crypto promos, lottery spam, horoscopes, and low-value clickbait
+function isLowQualityOrSpam(headline, snippet = '') {
+  const text = `${headline || ''} ${snippet || ''}`.toLowerCase();
   const blockedPatterns = [
-    /\bbest\s+(laptops|tablets|phones|smartphones|earbuds|tvs|watches|cameras|headphones)\b/i,
+    /\bbest\s+(laptops|tablets|phones|smartphones|earbuds|tvs|watches|cameras|headphones|gadgets|ac|refrigerators)\b/i,
+    /\btop\s+\d+\s+(best|cheapest|budget|phones|laptops|deals|tools|apps|coins|cryptos)\b/i,
     /\boptions?\s+for\s+students\b/i,
-    /\b(amazon|flipkart|myntra)\s+(sale|deal|offer)/i,
-    /\b(lottery\s+result|karunya|win-win|sthree\s+sakthi|akshaya|satta|matka|dream11)\b/i,
-    /\b(horoscope\s+today|rashifal|astrology\s+prediction|zodiac\s+signs)\b/i,
-    /\b(how\s+to\s+check\s+result|direct\s+link\s+to\s+download|step-by-step\s+guide)\b/i
+    /\b(amazon|flipkart|myntra|walmart|best\s+buy)\s+(sale|deal|offer|discount|coupon)/i,
+    /\b(promo\s*code|coupon\s*code|affiliate|sponsored\s+content|partner\s+content|advertorial)\b/i,
+    /\b(pr\s+newswire|globenewswire|business\s+wire|accesswire|ein\s+presswire)\b/i,
+    /\b(flat\s+\d+%\s+off|up\s+to\s+\d+%\s+off|lowest\s+price\s+ever|grab\s+now|buy\s+now)\b/i,
+    /\b(crypto\s+presale|token\s+presale|airdrop\s+alert|100x\s+gem|next\s+shiba|price\s+prediction\s+20[3-9]\d)\b/i,
+    /\b(lottery\s+result|karunya|win-win|sthree\s+sakthi|akshaya|satta|matka|dream11|fantasy\s+tips|betting\s+odds)\b/i,
+    /\b(horoscope\s+today|rashifal|astrology\s+prediction|zodiac\s+signs|tarot\s+reading)\b/i,
+    /\b(how\s+to\s+check\s+result|direct\s+link\s+to\s+download|step-by-step\s+guide|click\s+here\s+to)\b/i
   ];
-  return blockedPatterns.some(rx => rx.test(h));
+  return blockedPatterns.some(rx => rx.test(text));
 }
 
-// Scrape helper for any RSS feed or query (fetches candidate pool & picks highest-CTR stories)
-async function scrapeNewsItems(desk, limit = 6) {
+// Scrape helper for any RSS feed or query (fetches candidate pool & picks highest-importance stories without cross-desk duplicates)
+async function scrapeNewsItems(desk, limit = 6, globalSeenHeadlines = new Set()) {
   const seenHeadlines = new Set();
   const candidates = [];
   const poolLimit = Math.max(limit * 4, 28);
@@ -601,14 +614,14 @@ async function scrapeNewsItems(desk, limit = 6) {
 
         const rawTitle = titleMatch ? titleMatch[1] : '';
         const headline = cleanHeadline(rawTitle);
+        const snippet = cleanHtml(descMatch ? descMatch[1] : '');
 
         if (!headline || headline.length < 24) continue;
-        if (isLowQualityOrSpam(headline)) continue;
-        const normKey = headline.toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 35);
-        if (seenHeadlines.has(normKey)) continue;
+        if (isLowQualityOrSpam(headline, snippet)) continue;
+        const normKey = headline.toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 42);
+        if (seenHeadlines.has(normKey) || globalSeenHeadlines.has(normKey)) continue;
         seenHeadlines.add(normKey);
 
-        const snippet = cleanHtml(descMatch ? descMatch[1] : '');
         const pubDate = pubMatch ? new Date(pubMatch[1]) : new Date();
         let itemImage = mediaMatch ? mediaMatch[1].trim() : null;
         if (itemImage && /default_image|section_default|news18_|placeholder|fallback|no-image|breaking_default/i.test(itemImage)) {
@@ -617,11 +630,12 @@ async function scrapeNewsItems(desk, limit = 6) {
 
         const candidate = {
           rawHeadline: headline,
+          normKey,
           snippet: snippet.slice(0, 350),
           date: pubDate,
           image: itemImage
         };
-        candidate.clickScore = scoreClickPotential(candidate);
+        candidate.clickScore = scoreClickPotential(candidate, desk);
         candidates.push(candidate);
       }
     } catch (err) {
@@ -629,9 +643,12 @@ async function scrapeNewsItems(desk, limit = 6) {
     }
   }
 
-  // Rank candidates by highest click-through potential & return top `limit`
+  // Rank candidates by highest editorial/importance score & return top `limit`
   candidates.sort((a, b) => b.clickScore - a.clickScore);
   const results = candidates.slice(0, limit);
+  for (const r of results) {
+    if (r.normKey) globalSeenHeadlines.add(r.normKey);
+  }
 
   if (results.length === 0) {
     console.warn(`  [SCRAPER NOTE] Empty feed results for ${desk.name}. Injecting institutional reserve telemetry.`);
@@ -677,6 +694,8 @@ Write an authoritative, 100% original, deeply researched financial news dispatch
 Explain what happened, key figures/companies, market impact, and what to watch next.
 
 EDITORIAL RULES:
+- Write like a senior editor at a tier-1 global newsroom: strictly factual, objective, crisp, and high-signal.
+- Zero spam, zero affiliate/promotional language, zero fabricated quotes or invented numbers.
 - DO NOT mention or cite external news organizations (no News18, Reuters, Bloomberg, CNBC, etc.). Write as TRINITY9's own dispatch.
 - Format with clean HTML: <p class="lead-para">, two <h3> subheadings, and <strong> on key figures.
 - Provide a sharp subtitle under 160 characters and 3 concise key takeaways.
@@ -703,6 +722,8 @@ Write a crisp, 100% original, engaging news article (300 to 400 words) for gener
 Stick strictly to the verified facts in the headline and wire summary — do NOT invent statistics or use Wall Street/finance jargon.
 
 EDITORIAL RULES:
+- Write like a senior editor at a tier-1 global newsroom: strictly factual, objective, clear, and engaging without hype or clickbait.
+- Zero spam, zero affiliate/promotional language, zero fabricated quotes or invented statistics.
 - DO NOT mention or cite external news organizations (no News18, Reuters, PTI, ANI, etc.). Write as TRINITY9's own report.
 - Format with clean HTML: <p class="lead-para">, two <h3> subheadings, and <strong> on key names/places.
 - Provide a clear subtitle under 160 characters and 3 concise key takeaways.
@@ -993,6 +1014,7 @@ async function main() {
 
   const allArticles = [];
   const usedImagesInEdition = new Set();
+  const globalSeenHeadlines = new Set();
   let totalCount = 0;
   let trendingCount = 0;
   const deskSummary = [];
@@ -1001,7 +1023,7 @@ async function main() {
     const desk = targetDesks[i];
     console.log(`[${i + 1}/${targetDesks.length}] Scanning live wire for: ${desk.name}...`);
 
-    const realNewsItems = await scrapeNewsItems(desk, desk.articleCount);
+    const realNewsItems = await scrapeNewsItems(desk, desk.articleCount, globalSeenHeadlines);
     console.log(`    ↳ Found ${realNewsItems.length} verified real breaking events.`);
 
     let deskArticlesCount = 0;
