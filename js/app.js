@@ -1366,9 +1366,9 @@ class TrinityMarketsApp {
         </article>
       `;
 
-      const injectAd = (idx + 1) % 6 === 0;
-      return injectAd
-        ? `${cardHtml}<div class="ad-slot-wrap ad-slot-infeed">${adService.getSlotHtml('infeed')}</div>`
+      const infeedHtml = (idx + 1) % 6 === 0 ? adService.getSlotHtml('infeed') : '';
+      return infeedHtml
+        ? `${cardHtml}<div class="ad-slot-wrap ad-slot-infeed">${infeedHtml}</div>`
         : cardHtml;
     }).join('');
     adService.pushAds();
@@ -1571,10 +1571,10 @@ class TrinityMarketsApp {
             ${this.cleanProseContent(article.content)}
           </div>
 
-          <!-- In-Article AdSense Unit -->
-          <div class="ad-slot-wrap ad-slot-inarticle">
-            ${adService.getSlotHtml('inarticle')}
-          </div>
+          ${(() => {
+            const inArt = adService.getSlotHtml('inarticle');
+            return inArt ? `<div class="ad-slot-wrap ad-slot-inarticle">${inArt}</div>` : '';
+          })()}
 
           <!-- Editorial Notice -->
           <div class="article-editorial-note" style="margin: 2rem 0; padding: 1rem 1.25rem; border-left: 3px solid var(--border-subtle); background: var(--bg-surface); font-size: 0.8rem; color: var(--text-secondary); line-height: 1.5; border-radius: var(--radius-sm);">

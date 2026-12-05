@@ -91,21 +91,16 @@ class PartnerSlotManager {
       `;
     }
 
-    return `
-      <div class="ad-label-badge">Advertisement</div>
-      <div class="ad-placeholder-box ${meta.cls}">
-        <span style="font-weight: 700; color: var(--text-secondary);">${meta.label}</span>
-        <span style="font-size: 0.65rem;">Google AdSense Ready Slot (${slotType})</span>
-        <a href="#/settings" class="ad-placeholder-link">Configure AdSense Publisher ID &rarr;</a>
-      </div>
-    `;
+    return '';
   }
 
   renderInto(target, slotType) {
     const el = typeof target === 'string' ? document.getElementById(target) : target;
     if (!el) return;
-    el.innerHTML = this.getSlotHtml(slotType);
-    this.pushAds();
+    const html = this.getSlotHtml(slotType);
+    el.innerHTML = html;
+    el.style.display = html ? '' : 'none';
+    if (html) this.pushAds();
   }
 
   pushAds() {
