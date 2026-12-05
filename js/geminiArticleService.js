@@ -1,4 +1,4 @@
-﻿/**
+/**
  * TRINITY MARKETS â€” Gemini AI 100-Article Daily Generation Engine
  * Generates 100 authentic Forbes/FT-style financial dispatches daily
  * across 10 editorial sections using live market data as source material.
@@ -244,8 +244,8 @@ REAL ESTATE:
     }
 
     const MODELS = [
-      'gemini-1.5-flash',
-      'gemini-1.5-flash-latest',
+      'gemini-3.8-flash',
+      'gemini-3.6-flash',
       'gemini-1.5-pro',
       'gemini-pro'
     ];

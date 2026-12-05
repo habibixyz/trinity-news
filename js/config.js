@@ -30,7 +30,7 @@ export const CONFIG = {
   ALPHA_VANTAGE_BASE: 'https://www.alphavantage.co/query',
 
   // Gemini API Base endpoint
-  GEMINI_API_BASE: 'https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent',
+  GEMINI_API_BASE: 'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent',
 
   // Open Exchange Rates (free public /latest/USD endpoint)
   FOREX_BASE: 'https://open.er-api.com/v6/latest/USD',

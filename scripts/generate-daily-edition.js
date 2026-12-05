@@ -552,6 +552,20 @@ function extractSeoKeywords(headline, deskName) {
   return [deskName, 'TRINITY NEWS', ...unique];
 }
 
+// Reject affiliate shopping listicles, lottery spam, horoscopes, and low-value clickbait
+function isLowQualityOrSpam(headline) {
+  const h = (headline || '').toLowerCase();
+  const blockedPatterns = [
+    /\bbest\s+(laptops|tablets|phones|smartphones|earbuds|tvs|watches|cameras|headphones)\b/i,
+    /\boptions?\s+for\s+students\b/i,
+    /\b(amazon|flipkart|myntra)\s+(sale|deal|offer)/i,
+    /\b(lottery\s+result|karunya|win-win|sthree\s+sakthi|akshaya|satta|matka|dream11)\b/i,
+    /\b(horoscope\s+today|rashifal|astrology\s+prediction|zodiac\s+signs)\b/i,
+    /\b(how\s+to\s+check\s+result|direct\s+link\s+to\s+download|step-by-step\s+guide)\b/i
+  ];
+  return blockedPatterns.some(rx => rx.test(h));
+}
+
 // Scrape helper for any RSS feed or query (fetches candidate pool & picks highest-CTR stories)
 async function scrapeNewsItems(desk, limit = 6) {
   const seenHeadlines = new Set();
@@ -589,6 +603,7 @@ async function scrapeNewsItems(desk, limit = 6) {
         const headline = cleanHeadline(rawTitle);
 
         if (!headline || headline.length < 24) continue;
+        if (isLowQualityOrSpam(headline)) continue;
         const normKey = headline.toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 35);
         if (seenHeadlines.has(normKey)) continue;
         seenHeadlines.add(normKey);
@@ -636,7 +651,7 @@ async function scrapeNewsItems(desk, limit = 6) {
 
 // 2. Call Gemini AI to synthesize the real event into deep 450-word report
 async function synthesizeWithGemini(realEvent, desk, apiKey, todayStr) {
-  const models = ['gemini-2.0-flash', 'gemini-1.5-flash', 'gemini-1.5-pro'];
+  const models = ['gemini-3.8-flash', 'gemini-3.6-flash'];
 
   const prompt = `
 You are ${desk.author.name}, ${desk.author.role} at TRINITY MARKETS (an institutional financial intelligence journal of Financial Times / Forbes calibre).
@@ -715,10 +730,49 @@ Return raw JSON only. Zero markdown backticks. Zero extra prose.
 // 3. Autonomous Deep Synthesizer (Ensures 100% reliability with rich 450-word depth for all 12 desks)
 function autonomousSynthesize(realEvent, desk, todayStr) {
   const headline = realEvent.rawHeadline;
-  const snippet = realEvent.snippet || 'Real-time market order books and primary financial disclosures recorded notable capital allocations across institutional desks.';
-
+  const snippet = (realEvent.snippet || '').trim();
   const title = headline.length > 92 ? headline.slice(0, 89) + '...' : headline;
-  const subtitle = `Institutional Briefing: How ${headline.slice(0, 75)} is reshaping capital allocations, risk premiums, and sector multiples across global desks.`;
+
+  const financeSlugs = new Set([
+    'stocks-and-equities', 'macro-and-banking', 'indian-markets',
+    'crypto-and-digital-assets', 'energy-and-commodities',
+    'private-equity-and-vc', 'commercial-real-estate',
+    'banking-and-fintech', 'policy-and-ratecuts'
+  ]);
+
+  if (!financeSlugs.has(desk.slug)) {
+    const cleanDeck = snippet && snippet.length > 35
+      ? snippet.slice(0, 158)
+      : `${desk.name} Update: ${headline.slice(0, 120)}`;
+    const leadBody = snippet && snippet.length > 35
+      ? snippet
+      : `Latest developments from the ${desk.name} desk regarding ${headline}.`;
+
+    const content = `
+      <p class="lead-para"><strong>${desk.region || 'TRINITY9 DESK'} —</strong> ${leadBody}</p>
+      <h3>Key Context &amp; Developments</h3>
+      <p>Reporting on <strong>${headline}</strong> continues to draw widespread reader attention across the <strong>${desk.name}</strong> beat on ${todayStr}. Observers and stakeholders are closely monitoring official updates, public statements, and next-step timelines as new details emerge.</p>
+      <h3>What to Watch Next</h3>
+      <p>The TRINITY9 ${desk.name} bureau is tracking follow-up announcements and verified updates connected to this story. Readers can bookmark this dispatch or return to the ${desk.name} section for real-time developments.</p>
+    `;
+
+    return {
+      title,
+      subtitle: cleanDeck,
+      readTime: '3 min read',
+      takeaways: [
+        leadBody.slice(0, 140),
+        `Coverage Desk: ${desk.name} (${desk.region || 'Global'})`,
+        `Published: ${todayStr} — verified by TRINITY9 Editorial Desk`
+      ],
+      content: sanitizeArticleContent(content)
+    };
+  }
+
+  const cleanFinSnippet = snippet || 'Real-time market order books and primary financial disclosures recorded notable capital allocations across institutional desks.';
+  const subtitle = snippet && snippet.length > 35
+    ? snippet.slice(0, 158)
+    : `Market Briefing: ${headline.slice(0, 130)}`;
 
   // Desk-specific institutional mechanics
   let sectorMechanics = '';
