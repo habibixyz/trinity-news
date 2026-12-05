@@ -286,7 +286,7 @@ export class ChartService {
             <button class="indicator-btn ${this.showRSI ? 'active' : ''}" id="toggleRSIBtn">RSI (14)</button>
           </div>
         </div>
-        <div class="canvas-container" style="position: relative; width: 100%; height: 420px; overflow: hidden; border-radius: var(--radius-sm); border: 1px solid var(--border-subtle);">
+        <div class="canvas-container chart-canvas-box">
           <canvas id="trinityChartCanvas" style="display: block; cursor: crosshair;"></canvas>
           <div class="chart-tooltip" id="chartTooltip" style="display: none; position: absolute; pointer-events: none; z-index: 20;"></div>
         </div>

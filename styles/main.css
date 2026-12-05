@@ -4766,11 +4766,13 @@ body.sidebar-collapsed .topbar-brand {
 .pro-chart-workstation {
   background: var(--bg-secondary);
   border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-md);
-  padding: 1.5rem;
-  margin-bottom: 2rem;
+  border-radius: 16px;
+  padding: 1.25rem;
+  margin-bottom: 1.5rem;
   box-shadow: var(--shadow-md);
   position: relative;
+  max-width: 100%;
+  overflow: hidden;
 }
 
 .pro-chart-header {
@@ -4905,15 +4907,33 @@ body.sidebar-collapsed .topbar-brand {
   margin-bottom: 0.75rem;
 }
 
+.chart-canvas-box {
+  position: relative;
+  width: 100%;
+  height: 340px;
+  overflow: hidden;
+  border-radius: 14px;
+  border: 1px solid var(--border-subtle);
+}
+
 .timeframe-selector,
 .chart-mode-selector {
   display: flex;
   align-items: center;
-  gap: 0.35rem;
+  gap: 0.25rem;
   background: var(--bg-tertiary);
-  padding: 0.2rem 0.35rem;
-  border-radius: var(--radius-sm);
+  padding: 0.22rem 0.3rem;
+  border-radius: 12px;
   border: 1px solid var(--border-subtle);
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.timeframe-selector::-webkit-scrollbar,
+.chart-mode-selector::-webkit-scrollbar {
+  display: none;
 }
 
 .tf-btn,
@@ -4921,13 +4941,15 @@ body.sidebar-collapsed .topbar-brand {
 .indicator-btn {
   background: transparent;
   border: none;
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 0.72rem;
   font-weight: 700;
   color: var(--text-muted);
-  padding: 0.3rem 0.65rem;
-  border-radius: 3px;
+  padding: 0.3rem 0.6rem;
+  border-radius: 8px;
   cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
   transition: all var(--transition-fast);
 }
 
@@ -7732,6 +7754,202 @@ body.sidebar-collapsed .topbar-brand {
   color: var(--text-primary);
 }
 
+/* CoinMarketCap-style Mobile Token List */
+.cmc-mobile-token-list {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  html,
+  body {
+    overflow-x: hidden !important;
+    max-width: 100vw !important;
+  }
+
+  .main-wrapper,
+  .app-page-view,
+  .screener-section-wrap,
+  .terminal-page-container {
+    min-width: 0 !important;
+    max-width: 100% !important;
+    overflow-x: hidden !important;
+  }
+
+  .screener-table-wrap {
+    display: none;
+  }
+
+  .cmc-mobile-token-list {
+    display: flex;
+    flex-direction: column;
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: 16px;
+    overflow: hidden;
+  }
+
+  .cmc-mobile-header {
+    display: grid;
+    grid-template-columns: 24px 1fr auto 74px;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.65rem 0.85rem;
+    font-family: var(--font-sans);
+    font-size: 0.68rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    border-bottom: 1px solid var(--border-subtle);
+    background: var(--bg-secondary);
+  }
+
+  .cmc-token-row {
+    display: grid;
+    grid-template-columns: 24px 1fr auto 74px;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.72rem 0.85rem;
+    border-bottom: 1px solid var(--border-subtle);
+    cursor: pointer;
+    transition: background var(--transition-fast);
+  }
+
+  .cmc-token-row:last-child {
+    border-bottom: none;
+  }
+
+  .cmc-token-row.active-chart-row {
+    background: rgba(16, 185, 129, 0.08);
+    box-shadow: inset 3px 0 0 #10b981;
+  }
+
+  .cmc-rank {
+    font-family: var(--font-sans);
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-align: center;
+  }
+
+  .cmc-asset-col {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-width: 0;
+  }
+
+  .cmc-asset-circle {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--bg-tertiary);
+    border: 1px solid var(--border-subtle);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    font-weight: 800;
+    color: var(--text-primary);
+    flex-shrink: 0;
+  }
+
+  .cmc-asset-meta {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .cmc-asset-sym {
+    font-family: var(--font-sans);
+    font-size: 0.86rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    line-height: 1.2;
+  }
+
+  .cmc-asset-cap {
+    font-family: var(--font-sans);
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    line-height: 1.25;
+  }
+
+  .cmc-price-col {
+    font-family: var(--font-sans);
+    font-size: 0.86rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    text-align: right;
+    white-space: nowrap;
+  }
+
+  .cmc-change-col {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.12rem;
+  }
+
+  .cmc-mini-spark {
+    height: 22px;
+    display: flex;
+    align-items: center;
+  }
+
+  .cmc-pct {
+    font-family: var(--font-sans);
+    font-size: 0.7rem;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .cmc-pct.pos {
+    color: #10b981;
+  }
+
+  .cmc-pct.neg {
+    color: #ef4444;
+  }
+
+  .screener-filter-bar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.6rem;
+    min-width: 0;
+    max-width: 100%;
+    overflow: hidden;
+  }
+
+  .screener-tabs-list {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: 0.35rem;
+    scrollbar-width: none;
+    padding-bottom: 0.15rem;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  .screener-tabs-list::-webkit-scrollbar {
+    display: none;
+  }
+
+  .screener-tab-btn {
+    white-space: nowrap;
+    flex-shrink: 0;
+    border-radius: 9999px;
+    font-size: 0.72rem;
+    padding: 0.35rem 0.7rem;
+  }
+
+  .screener-search-input {
+    width: 100%;
+    border-radius: 9999px;
+  }
+}
+
 /* ==========================================================================
    RESPONSIVE OPTIMIZATION: PHONE / LAPTOP / DESKTOP
    ========================================================================== */
@@ -7801,6 +8019,114 @@ body.sidebar-collapsed .topbar-brand {
 
   .story-media {
     max-height: 220px;
+  }
+
+  /* CoinMarketCap-style compact mobile chart studio */
+  .pro-chart-workstation {
+    padding: 0.85rem;
+    border-radius: 16px;
+    margin-bottom: 1.15rem;
+  }
+
+  .pro-chart-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.6rem;
+    padding-bottom: 0.75rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .pro-chart-asset-info {
+    gap: 0.65rem;
+    width: 100%;
+  }
+
+  .pro-chart-symbol-badge {
+    font-size: 1.1rem;
+  }
+
+  .pro-chart-price-block {
+    align-items: flex-start;
+    width: 100%;
+  }
+
+  .pro-chart-big-price {
+    font-size: 1.55rem;
+  }
+
+  .pro-chart-range-bar-wrap {
+    width: 100%;
+    justify-content: space-between;
+    gap: 0.5rem;
+    font-size: 0.68rem;
+  }
+
+  .pro-chart-range-track {
+    flex: 1;
+    width: auto;
+  }
+
+  .chart-control-bar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.45rem;
+    margin-bottom: 0.6rem;
+  }
+
+  .timeframe-selector {
+    justify-content: space-between;
+  }
+
+  .tf-btn,
+  .mode-btn,
+  .indicator-btn {
+    font-size: 0.66rem;
+    padding: 0.28rem 0.48rem;
+  }
+
+  .chart-canvas-box {
+    height: 235px;
+    border-radius: 12px;
+  }
+
+  .pro-chart-meta-row {
+    gap: 0.75rem;
+    padding-top: 0.75rem;
+    margin-top: 0.75rem;
+  }
+
+  .pro-chart-meta-row > div:first-child {
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.5rem !important;
+    width: 100%;
+  }
+
+  .pro-chart-meta-pill {
+    background: var(--bg-primary);
+    border: 1px solid var(--border-subtle);
+    border-radius: 10px;
+    padding: 0.45rem 0.6rem;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.15rem;
+    font-size: 0.68rem;
+  }
+
+  .pro-chart-actions-group {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.5rem;
+  }
+
+  .pro-chart-actions-group .btn-chart-action {
+    width: 100%;
+    justify-content: center;
+    border-radius: 9999px;
+    font-size: 0.72rem;
+    padding: 0.45rem 0.6rem;
+    white-space: nowrap;
   }
 
   .story-content {

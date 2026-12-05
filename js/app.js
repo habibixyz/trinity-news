@@ -1674,21 +1674,10 @@ class TrinityMarketsApp {
             </div>
           </header>
 
-          <!-- Hero Image -->
-          <div class="standalone-hero-img">
-            <img src="${article.image}" alt="${article.title}" loading="lazy">
-            ${article.caption ? `<div class="reader-caption">${article.caption}</div>` : `<div class="reader-caption">TRINITY MARKETS · ${article.category} · ${article.date || 'Today'}</div>`}
-          </div>
-
           <!-- Article Body -->
           <div class="reader-article-prose" id="readerProseContent">
             ${this.cleanProseContent(article.content)}
           </div>
-
-          ${(() => {
-            const inArt = adService.getSlotHtml('inarticle');
-            return inArt ? `<div class="ad-slot-wrap ad-slot-inarticle">${inArt}</div>` : '';
-          })()}
 
           <!-- Editorial Notice -->
           <div class="article-editorial-note" style="margin: 2rem 0; padding: 1rem 1.25rem; border-left: 3px solid var(--border-subtle); background: var(--bg-surface); font-size: 0.8rem; color: var(--text-secondary); line-height: 1.5; border-radius: var(--radius-sm);">
@@ -2263,6 +2252,45 @@ class TrinityMarketsApp {
               }).join('')}
             </tbody>
           </table>
+        </div>
+
+        <!-- Mobile CoinMarketCap-Style Token List (<= 768px) -->
+        <div class="cmc-mobile-token-list" id="cmcMobileTokenList">
+          <div class="cmc-mobile-header">
+            <span>#</span>
+            <span>Market Cap</span>
+            <span style="text-align: right;">Price</span>
+            <span style="text-align: right;">24h %</span>
+          </div>
+          ${filtered.length === 0 ? `
+            <div style="text-align: center; padding: 2rem 1rem; color: var(--text-muted); font-size: 0.82rem;">
+              ${cat === 'Watchlist' ? 'No assets in your Watchlist yet.' : 'No assets match your search.'}
+            </div>
+          ` : filtered.map(m => {
+            const isSelected = m.symbol === activeAsset?.symbol;
+            const displayPrice = m.value.startsWith('$') || m.value.startsWith('₹')
+              ? m.value
+              : (m.category === 'India' || m.symbol.includes('INR') ? `₹${m.value}` : `$${m.value}`);
+            const miniSpark = this.chartService ? this.chartService.generateSvgSparkline(m.value, m.symbol, m.positive, 64, 22) : '';
+            const shortSym = m.symbol.replace(/-USD$|-INR$/i, '');
+            return `
+              <div class="cmc-token-row ${isSelected ? 'active-chart-row' : ''}" onclick="window.trinityApp.selectAssetForProChart('${m.symbol}'); window.scrollTo({top: 0, behavior: 'smooth'});">
+                <span class="cmc-rank">${m.rank || '--'}</span>
+                <div class="cmc-asset-col">
+                  <div class="cmc-asset-circle">${shortSym.slice(0, 3)}</div>
+                  <div class="cmc-asset-meta">
+                    <span class="cmc-asset-sym">${shortSym}</span>
+                    <span class="cmc-asset-cap">${this.formatMarketCapDisplay(m.marketCap)}</span>
+                  </div>
+                </div>
+                <div class="cmc-price-col">${displayPrice}</div>
+                <div class="cmc-change-col">
+                  <div class="cmc-mini-spark">${miniSpark}</div>
+                  <span class="cmc-pct ${m.positive ? 'pos' : 'neg'}">${m.positive ? '▲' : '▼'} ${(m.change || '').replace(/^[+-]/, '')}</span>
+                </div>
+              </div>
+            `;
+          }).join('')}
         </div>
       </div>
     `;

@@ -1312,7 +1312,6 @@ function generateSeoFiles(articles, desks, newArticles = articles) {
     <div style="font-family:var(--font-mono);font-size:0.72rem;color:#10b981;font-weight:700;text-transform:uppercase;margin-bottom:0.5rem;">${xmlEscape(a.category)} &bull; ${xmlEscape(a.date)} &bull; ${xmlEscape(a.readTime)}</div>
     <h1 style="font-family:var(--font-serif);font-size:2rem;line-height:1.2;margin:0 0 0.75rem;">${xmlEscape(a.title)}</h1>
     <p style="font-size:1.05rem;color:var(--text-secondary);line-height:1.5;margin:0 0 1.25rem;">${xmlEscape(a.subtitle || '')}</p>
-    ${a.image ? `<img src="${xmlEscape(a.image)}" alt="${xmlEscape(a.title)}" style="width:100%;max-height:460px;object-fit:cover;border-radius:8px;margin-bottom:1.5rem;">` : ''}
     <div class="article-body" style="line-height:1.75;font-size:1.02rem;">${a.content || ''}</div>
   </article>
   <footer style="margin-top:2.5rem;padding-top:1rem;border-top:1px solid var(--border-subtle);display:flex;justify-content:space-between;font-size:0.8rem;color:var(--text-muted);">
