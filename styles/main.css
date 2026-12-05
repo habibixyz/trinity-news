@@ -7785,7 +7785,189 @@ body.sidebar-collapsed .topbar-brand {
   }
 }
 
+/* ==========================================================================
+   WASHINGTON POST-INSPIRED MASTHEAD & EDITORIAL DE-VIBECODING OVERRIDES
+   ========================================================================== */
+.wapo-masthead {
+  text-align: center;
+  padding: 0.55rem 0 0.85rem;
+  border-bottom: 1px solid var(--border-subtle);
+  margin-bottom: 0.55rem;
+}
+.sidebar-brand-area {
+  height: var(--topbar-h);
+  min-height: var(--topbar-h);
+  padding: 0 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border-subtle);
+}
+.wapo-masthead-title {
+  display: inline-block;
+  font-family: 'Playfair Display', 'Newsreader', Georgia, serif;
+  font-size: clamp(2.2rem, 4.5vw, 3.25rem);
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  line-height: 1.05;
+  color: var(--text-primary);
+  text-decoration: none;
+}
+.wapo-masthead-accent {
+  color: #c8102e;
+}
+.wapo-masthead-motto {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  margin-top: 0.25rem;
+  letter-spacing: 0.01em;
+}
+
+/* Clean Newspaper Horizontal Navigation Strip (replaces terminal pill boxes) */
+.news18-desk-strip {
+  justify-content: center;
+  flex-wrap: nowrap;
+  gap: 0.15rem;
+  padding: 0.45rem 0;
+  border-top: 1px solid var(--border-subtle);
+  border-bottom: 2px solid var(--text-primary);
+  margin-bottom: 1rem;
+}
+@media (max-width: 1024px) {
+  .news18-desk-strip {
+    justify-content: flex-start;
+  }
+}
+.desk-strip-pill {
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: none;
+  padding: 0.35rem 0.65rem;
+  border: none;
+  border-radius: 3px;
+  background: transparent;
+  color: var(--text-primary);
+}
+.desk-strip-pill:hover,
+.desk-strip-pill.active {
+  background: transparent;
+  color: #c8102e;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+.desk-strip-pill.breaking-pill {
+  color: #c8102e;
+}
+.desk-strip-pill.breaking-pill:hover,
+.desk-strip-pill.breaking-pill.active {
+  background: transparent;
+  color: #a00d24;
+}
+
+/* Editorial Dateline & Section Heads — Clean Sans instead of Terminal Mono */
+.editorial-dateline-strip {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  padding: 0.4rem 0;
+  margin-bottom: 0.5rem;
+}
+.section-title {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  text-transform: none;
+  letter-spacing: -0.01em;
+}
+.section-subtitle {
+  font-family: var(--font-sans);
+  font-style: normal;
+  font-size: 0.84rem;
+}
+
+/* Remove Neon Glows & AI Badge Clutter on Story Cards */
+.story-card {
+  border-radius: 3px;
+  box-shadow: none;
+}
+.story-card:hover {
+  transform: none;
+  box-shadow: var(--shadow-sm);
+}
+.story-trending-tag {
+  background: #c8102e;
+  box-shadow: none;
+  animation: none;
+  font-family: var(--font-sans);
+  font-size: 0.62rem;
+  font-weight: 700;
+  border-radius: 2px;
+}
+.story-category-tag {
+  font-family: var(--font-sans);
+  font-size: 0.62rem;
+  font-weight: 700;
+  border-radius: 2px;
+}
+.trending-velocity-tag {
+  display: none;
+}
+.story-meta {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+}
+.trending-pill-btn {
+  font-family: var(--font-sans);
+  font-size: 0.76rem;
+  font-weight: 600;
+  border-radius: 4px;
+}
+.trending-pill-btn.pill-trending.active {
+  background: #c8102e;
+  box-shadow: none;
+}
+.rail-widget {
+  border-radius: 3px;
+}
+.rail-widget-title {
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  letter-spacing: 0.03em;
+}
+.rail-wire-cat {
+  font-family: var(--font-sans);
+  color: #c8102e;
+}
+.rail-wire-item:hover .rail-wire-title {
+  color: #c8102e;
+}
+.breaking-ticker-bar {
+  border-radius: 2px;
+  border-color: rgba(200, 16, 46, 0.28);
+  background: rgba(200, 16, 46, 0.05);
+}
+.breaking-ticker-badge {
+  font-family: var(--font-sans);
+  background: #c8102e;
+}
+.breaking-ticker-cat {
+  font-family: var(--font-sans);
+  color: #c8102e;
+}
+.breaking-ticker-link:hover {
+  color: #c8102e;
+}
+.recommended-card-cat {
+  font-family: var(--font-sans);
+  color: #c8102e;
+}
+
 /* Legal Pages & Cookie Consent Bar */
+
 .legal-page-container {
   max-width: 820px;
   margin: 1rem auto 3rem;

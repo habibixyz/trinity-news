@@ -35,12 +35,12 @@ import { adService } from './partnerSlots.js';
 
 class TrinityMarketsApp {
   constructor() {
-    let savedTheme = 'dark';
+    let savedTheme = 'light';
     let savedBookmarks = [];
     let savedWatchlist = ["BTC-USD", "NVDA", "NIFTY50", "GOLD"];
     try {
       if (typeof localStorage !== 'undefined') {
-        savedTheme = localStorage.getItem('trinity_theme') || 'dark';
+        savedTheme = localStorage.getItem('trinity_theme') || 'light';
         savedBookmarks = JSON.parse(localStorage.getItem('trinity_bookmarks') || '[]');
         savedWatchlist = JSON.parse(localStorage.getItem('trinity_watchlist') || '["BTC-USD", "NVDA", "NIFTY50", "GOLD"]');
       }
