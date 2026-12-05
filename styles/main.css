@@ -206,7 +206,7 @@ img {
   display: flex;
   align-items: center;
   gap: 0.25rem;
-  padding: 0 0.75rem 0 0.5rem;
+  padding: 0 0.75rem 0 0;
   transition: left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
@@ -279,7 +279,7 @@ body.sidebar-collapsed .topbar-brand {
   height: var(--topbar-h);
   display: flex;
   align-items: center;
-  border-left: 1px solid var(--border-subtle);
+  border-left: none;
   border-right: 1px solid var(--border-subtle);
 }
 
@@ -713,7 +713,7 @@ body.sidebar-collapsed .topbar-brand {
   align-items: center;
   gap: 2rem;
   width: max-content;
-  animation: marketMarquee 42s linear infinite;
+  animation: marketMarquee 85s linear infinite;
   padding: 0.25rem 0;
   font-family: var(--font-mono);
   font-size: 0.68rem;
@@ -7385,7 +7385,7 @@ body.sidebar-collapsed .topbar-brand {
   align-items: center;
   gap: 2.5rem;
   padding-left: 1rem;
-  animation: breakingScroll 42s linear infinite;
+  animation: breakingScroll 110s linear infinite;
 }
 
 .breaking-ticker-track:hover {
@@ -7834,16 +7834,19 @@ body.sidebar-collapsed .topbar-brand {
 /* Clean Newspaper Horizontal Navigation Strip (replaces terminal pill boxes) */
 .news18-desk-strip {
   justify-content: center;
-  flex-wrap: nowrap;
-  gap: 0.15rem;
+  flex-wrap: wrap;
+  gap: 0.15rem 0.25rem;
   padding: 0.45rem 0;
   border-top: 1px solid var(--border-subtle);
   border-bottom: 2px solid var(--text-primary);
   margin-bottom: 1rem;
+  overflow-x: visible;
 }
-@media (max-width: 1024px) {
+@media (max-width: 768px) {
   .news18-desk-strip {
     justify-content: flex-start;
+    flex-wrap: nowrap;
+    overflow-x: auto;
   }
 }
 .desk-strip-pill {
