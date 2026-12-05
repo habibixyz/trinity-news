@@ -2065,38 +2065,32 @@ class TrinityMarketsApp {
     const isStarred = watchlist.includes(activeAsset?.symbol);
 
     container.innerHTML = `
-      <!-- Global Market Telemetry Strip -->
-      <div class="global-market-telemetry-bar">
+      <!-- Global Market Telemetry Strip (Live CoinGecko + Alternative.me Fear & Greed) -->
+      <div class="global-market-telemetry-bar" id="globalTelemetryBar">
         <div class="global-stat-item">
           <span class="global-stat-label">Assets Monitored:</span>
           <span class="global-stat-value">${rawData.length} Primary Feeds</span>
         </div>
         <div class="global-stat-item">
-          <span class="global-stat-label">Total Global Cap:</span>
-          <span class="global-stat-value">$3.48T</span>
-          ${this.renderTrendBadge('1.92%', true)}
+          <span class="global-stat-label">Total Crypto Cap:</span>
+          <span class="global-stat-value" id="gtTotalCap">${this.state.globalTelemetry?.totalCap || 'Loading…'}</span>
+          <span id="gtCapChg">${this.state.globalTelemetry?.capChgHtml || ''}</span>
         </div>
         <div class="global-stat-item">
           <span class="global-stat-label">24h Global Vol:</span>
-          <span class="global-stat-value">$142.8B</span>
-          ${this.renderTrendBadge('8.4%', true)}
+          <span class="global-stat-value" id="gtTotalVol">${this.state.globalTelemetry?.totalVol || '--'}</span>
         </div>
         <div class="global-stat-item">
           <span class="global-stat-label">BTC Dominance:</span>
-          <span class="global-stat-value">57.4%</span>
+          <span class="global-stat-value" id="gtBtcDom">${this.state.globalTelemetry?.btcDom || '--'}</span>
         </div>
         <div class="global-stat-item">
-          <span class="global-stat-label">ETH Gas:</span>
-          <span class="global-stat-value">12 Gwei</span>
+          <span class="global-stat-label">ETH Dominance:</span>
+          <span class="global-stat-value" id="gtEthDom">${this.state.globalTelemetry?.ethDom || '--'}</span>
         </div>
         <div class="global-stat-item">
           <span class="global-stat-label">Fear &amp; Greed:</span>
-          <span class="stat-pill-badge greed">76 • Extreme Greed</span>
-        </div>
-        <div class="global-stat-item">
-          <span class="global-stat-label">VIX Volatility:</span>
-          <span class="global-stat-value">14.82</span>
-          ${this.renderTrendBadge('3.4%', false)}
+          <span class="stat-pill-badge ${this.state.globalTelemetry?.fngClass || ''}" id="gtFearGreed">${this.state.globalTelemetry?.fngText || 'Loading…'}</span>
         </div>
       </div>
 
@@ -2332,6 +2326,58 @@ class TrinityMarketsApp {
         }
       });
     }
+    this.loadLiveGlobalTelemetry();
+  }
+
+  async loadLiveGlobalTelemetry() {
+    const now = Date.now();
+    if (this.state.globalTelemetry && (now - (this.state.globalTelemetry.fetchedAt || 0) < 300000)) {
+      return;
+    }
+    try {
+      const [cgRes, fngRes] = await Promise.allSettled([
+        fetch('https://api.coingecko.com/api/v3/global').then(r => r.ok ? r.json() : null),
+        fetch('https://api.alternative.me/fng/?limit=1').then(r => r.ok ? r.json() : null)
+      ]);
+      const cg = cgRes.status === 'fulfilled' ? cgRes.value?.data : null;
+      const fng = fngRes.status === 'fulfilled' ? fngRes.value?.data?.[0] : null;
+
+      const fmtBig = (n) => {
+        if (!n) return '--';
+        if (n >= 1e12) return '$' + (n / 1e12).toFixed(2) + 'T';
+        if (n >= 1e9) return '$' + (n / 1e9).toFixed(2) + 'B';
+        return '$' + n.toLocaleString();
+      };
+
+      const chg = cg?.market_cap_change_percentage_24h_usd;
+      const fngVal = Number(fng?.value);
+      const fngClass = !isNaN(fngVal) ? (fngVal >= 55 ? 'greed' : (fngVal <= 45 ? 'fear' : '')) : '';
+
+      const telemetry = {
+        fetchedAt: now,
+        totalCap: fmtBig(cg?.total_market_cap?.usd),
+        capChgHtml: typeof chg === 'number' ? this.renderTrendBadge(`${Math.abs(chg).toFixed(2)}%`, chg >= 0) : '',
+        totalVol: fmtBig(cg?.total_volume?.usd),
+        btcDom: cg?.market_cap_percentage?.btc ? cg.market_cap_percentage.btc.toFixed(1) + '%' : '--',
+        ethDom: cg?.market_cap_percentage?.eth ? cg.market_cap_percentage.eth.toFixed(1) + '%' : '--',
+        fngText: fng ? `${fng.value} • ${fng.value_classification}` : '--',
+        fngClass
+      };
+      this.state.globalTelemetry = telemetry;
+
+      const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+      setTxt('gtTotalCap', telemetry.totalCap);
+      setTxt('gtTotalVol', telemetry.totalVol);
+      setTxt('gtBtcDom', telemetry.btcDom);
+      setTxt('gtEthDom', telemetry.ethDom);
+      const chgEl = document.getElementById('gtCapChg');
+      if (chgEl) chgEl.innerHTML = telemetry.capChgHtml;
+      const fngEl = document.getElementById('gtFearGreed');
+      if (fngEl) {
+        fngEl.textContent = telemetry.fngText;
+        fngEl.className = `stat-pill-badge ${telemetry.fngClass}`;
+      }
+    } catch {}
   }
 
   selectAssetForProChart(symbol) {
@@ -4115,6 +4161,58 @@ Adopt a barbell capital allocation: 60% high-cash-flow enterprise technology and
         }
       });
     }
+    this.loadLiveGlobalTelemetry();
+  }
+
+  async loadLiveGlobalTelemetry() {
+    const now = Date.now();
+    if (this.state.globalTelemetry && (now - (this.state.globalTelemetry.fetchedAt || 0) < 300000)) {
+      return;
+    }
+    try {
+      const [cgRes, fngRes] = await Promise.allSettled([
+        fetch('https://api.coingecko.com/api/v3/global').then(r => r.ok ? r.json() : null),
+        fetch('https://api.alternative.me/fng/?limit=1').then(r => r.ok ? r.json() : null)
+      ]);
+      const cg = cgRes.status === 'fulfilled' ? cgRes.value?.data : null;
+      const fng = fngRes.status === 'fulfilled' ? fngRes.value?.data?.[0] : null;
+
+      const fmtBig = (n) => {
+        if (!n) return '--';
+        if (n >= 1e12) return '$' + (n / 1e12).toFixed(2) + 'T';
+        if (n >= 1e9) return '$' + (n / 1e9).toFixed(2) + 'B';
+        return '$' + n.toLocaleString();
+      };
+
+      const chg = cg?.market_cap_change_percentage_24h_usd;
+      const fngVal = Number(fng?.value);
+      const fngClass = !isNaN(fngVal) ? (fngVal >= 55 ? 'greed' : (fngVal <= 45 ? 'fear' : '')) : '';
+
+      const telemetry = {
+        fetchedAt: now,
+        totalCap: fmtBig(cg?.total_market_cap?.usd),
+        capChgHtml: typeof chg === 'number' ? this.renderTrendBadge(`${Math.abs(chg).toFixed(2)}%`, chg >= 0) : '',
+        totalVol: fmtBig(cg?.total_volume?.usd),
+        btcDom: cg?.market_cap_percentage?.btc ? cg.market_cap_percentage.btc.toFixed(1) + '%' : '--',
+        ethDom: cg?.market_cap_percentage?.eth ? cg.market_cap_percentage.eth.toFixed(1) + '%' : '--',
+        fngText: fng ? `${fng.value} • ${fng.value_classification}` : '--',
+        fngClass
+      };
+      this.state.globalTelemetry = telemetry;
+
+      const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+      setTxt('gtTotalCap', telemetry.totalCap);
+      setTxt('gtTotalVol', telemetry.totalVol);
+      setTxt('gtBtcDom', telemetry.btcDom);
+      setTxt('gtEthDom', telemetry.ethDom);
+      const chgEl = document.getElementById('gtCapChg');
+      if (chgEl) chgEl.innerHTML = telemetry.capChgHtml;
+      const fngEl = document.getElementById('gtFearGreed');
+      if (fngEl) {
+        fngEl.textContent = telemetry.fngText;
+        fngEl.className = `stat-pill-badge ${telemetry.fngClass}`;
+      }
+    } catch {}
   }
 
   renderMarketTickerBar(customData = null) {
