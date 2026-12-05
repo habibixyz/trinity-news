@@ -84,7 +84,7 @@ function cleanHeadline(title) {
   if (!title) return 'Trinity News Update';
   let clean = title
     .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/gi, '$1')
-    .replace(/\s*-\s*(News18|Reuters|Bloomberg|CNBC|CNN|BBC|AP|AFP|[A-Za-z0-9\.]+\.(com|in|org))$/i, '')
+    .replace(/\s*-\s*(News18|Livemint|Mint|Hindustan Times|HT|Decrypt|Reuters|Bloomberg|CNBC|CNN|BBC|AP|AFP|[A-Za-z0-9\.]+\.(com|in|org|co))$/i, '')
     .replace(/\s*\|\s*[A-Za-z0-9\.\s]+$/, '')
     .replace(/\s*—\s*[A-Za-z0-9\.\s]+$/, '')
     .replace(/&amp;/g, '&')
@@ -148,9 +148,10 @@ const DESKS = [
     name: 'Trending & Market Movers',
     slug: 'trending',
     feedUrls: [
+      'https://www.livemint.com/rss/news',
+      'https://www.hindustantimes.com/feeds/rss/trending/rssfeed.xml',
       'https://www.news18.com/commonfeeds/v1/eng/rss/latest.xml',
-      'https://news.google.com/rss/headlines/section/topic/BUSINESS?hl=en-US&gl=US&ceid=US:en',
-      'https://news.google.com/rss?hl=en-US&gl=US&ceid=US:en'
+      'https://news.google.com/rss/headlines/section/topic/BUSINESS?hl=en-US&gl=US&ceid=US:en'
     ],
     query: 'trending+stocks+wall+street+earnings+breaking+market',
     author: {
@@ -171,6 +172,8 @@ const DESKS = [
     name: 'AI & Frontier Tech',
     slug: 'ai-and-frontier-tech',
     feedUrls: [
+      'https://decrypt.co/feed',
+      'https://www.livemint.com/rss/technology',
       'https://www.news18.com/commonfeeds/v1/eng/rss/tech.xml',
       'https://news.google.com/rss/headlines/section/topic/TECHNOLOGY?hl=en-US&gl=US&ceid=US:en'
     ],
@@ -191,6 +194,8 @@ const DESKS = [
     name: 'Stocks & Equities',
     slug: 'stocks-and-equities',
     feedUrls: [
+      'https://www.livemint.com/rss/markets',
+      'https://www.hindustantimes.com/feeds/rss/business/rssfeed.xml',
       'https://www.news18.com/commonfeeds/v1/eng/rss/business.xml'
     ],
     query: 'stocks+wall+street+earnings+sp500+nasdaq',
@@ -227,6 +232,11 @@ const DESKS = [
   {
     name: 'Indian Markets & Dalal St',
     slug: 'indian-markets',
+    feedUrls: [
+      'https://www.livemint.com/rss/markets',
+      'https://www.livemint.com/rss/companies',
+      'https://www.livemint.com/rss/money'
+    ],
     query: 'nifty+50+sensex+rbi+dalal+street+fii',
     author: {
       name: 'Kavita Subramaniam',
@@ -243,6 +253,9 @@ const DESKS = [
   {
     name: 'Crypto & Digital Assets',
     slug: 'crypto-and-digital-assets',
+    feedUrls: [
+      'https://decrypt.co/feed'
+    ],
     query: 'bitcoin+crypto+ethereum+sec+etf+solana',
     author: {
       name: 'Devon Thorne',
@@ -360,7 +373,11 @@ const DESKS = [
   {
     name: 'India News',
     slug: 'india',
-    feedUrls: ['https://www.news18.com/commonfeeds/v1/eng/rss/india.xml'],
+    feedUrls: [
+      'https://www.hindustantimes.com/feeds/rss/india-news/rssfeed.xml',
+      'https://www.livemint.com/rss/news',
+      'https://www.news18.com/commonfeeds/v1/eng/rss/india.xml'
+    ],
     query: 'india+news+delhi+mumbai+parliament+supreme+court',
     author: {
       name: 'Aarav Menon',
@@ -374,7 +391,10 @@ const DESKS = [
   {
     name: 'World & Geopolitics',
     slug: 'world',
-    feedUrls: ['https://www.news18.com/commonfeeds/v1/eng/rss/world.xml'],
+    feedUrls: [
+      'https://www.hindustantimes.com/feeds/rss/world-news/rssfeed.xml',
+      'https://www.news18.com/commonfeeds/v1/eng/rss/world.xml'
+    ],
     query: 'world+news+global+diplomacy+summit+international',
     author: {
       name: 'Sonia Verma',
@@ -388,7 +408,10 @@ const DESKS = [
   {
     name: 'Politics',
     slug: 'politics',
-    feedUrls: ['https://www.news18.com/commonfeeds/v1/eng/rss/politics.xml'],
+    feedUrls: [
+      'https://www.livemint.com/rss/politics',
+      'https://www.news18.com/commonfeeds/v1/eng/rss/politics.xml'
+    ],
     query: 'politics+election+parliament+policy+government',
     author: {
       name: 'Rohan Kulkarni',
@@ -403,6 +426,7 @@ const DESKS = [
     name: 'Cricket & Sports',
     slug: 'cricket-and-sports',
     feedUrls: [
+      'https://www.hindustantimes.com/feeds/rss/cricket/rssfeed.xml',
       'https://www.news18.com/commonfeeds/v1/eng/rss/cricket.xml',
       'https://www.news18.com/commonfeeds/v1/eng/rss/sports.xml'
     ],
@@ -419,7 +443,10 @@ const DESKS = [
   {
     name: 'Bollywood',
     slug: 'bollywood',
-    feedUrls: ['https://www.news18.com/commonfeeds/v1/eng/rss/movies/bollywood.xml'],
+    feedUrls: [
+      'https://www.hindustantimes.com/feeds/rss/entertainment/bollywood/rssfeed.xml',
+      'https://www.news18.com/commonfeeds/v1/eng/rss/movies/bollywood.xml'
+    ],
     query: 'bollywood+hindi+cinema+box+office+mumbai+ott',
     author: {
       name: 'Meera Kapoor',
@@ -433,7 +460,10 @@ const DESKS = [
   {
     name: 'Hollywood',
     slug: 'hollywood',
-    feedUrls: ['https://www.news18.com/commonfeeds/v1/eng/rss/movies/hollywood.xml'],
+    feedUrls: [
+      'https://www.hindustantimes.com/feeds/rss/entertainment/hollywood/rssfeed.xml',
+      'https://www.news18.com/commonfeeds/v1/eng/rss/movies/hollywood.xml'
+    ],
     query: 'hollywood+movies+oscars+box+office+netflix+disney',
     author: {
       name: 'Julian Mercer',
@@ -475,7 +505,10 @@ const DESKS = [
   {
     name: 'Education & Careers',
     slug: 'education-and-careers',
-    feedUrls: ['https://www.news18.com/commonfeeds/v1/eng/rss/education-career.xml'],
+    feedUrls: [
+      'https://www.hindustantimes.com/feeds/rss/education/rssfeed.xml',
+      'https://www.news18.com/commonfeeds/v1/eng/rss/education-career.xml'
+    ],
     query: 'education+exams+university+admissions+careers',
     author: {
       name: 'Ananya Sharma',
@@ -489,7 +522,10 @@ const DESKS = [
   {
     name: 'Viral & Buzz',
     slug: 'viral',
-    feedUrls: ['https://www.news18.com/commonfeeds/v1/eng/rss/viral.xml'],
+    feedUrls: [
+      'https://www.hindustantimes.com/feeds/rss/trending/rssfeed.xml',
+      'https://www.news18.com/commonfeeds/v1/eng/rss/viral.xml'
+    ],
     query: 'viral+trending+social+media+internet',
     author: {
       name: 'TRINITY Viral Desk',
@@ -593,10 +629,12 @@ async function scrapeNewsItems(desk, limit = 6, globalSeenHeadlines = new Set())
     urlsToTry.push(`https://news.google.com/rss/search?q=${desk.query}&hl=en-US&gl=US&ceid=US:en`);
   }
 
+  const perFeedLimit = Math.max(6, Math.ceil(poolLimit / Math.max(1, urlsToTry.length)));
   for (const url of urlsToTry) {
     if (candidates.length >= poolLimit) break;
     try {
       const res = await fetch(url, {
+        signal: AbortSignal.timeout(8000),
         headers: { 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) TRINITY/3.0' }
       });
       if (!res.ok) continue;
@@ -604,8 +642,10 @@ async function scrapeNewsItems(desk, limit = 6, globalSeenHeadlines = new Set())
       const xml = await res.text();
       const itemMatches = xml.match(/<item>[\s\S]*?<\/item>/g) || [];
 
+      let feedCount = 0;
       for (const rawItem of itemMatches) {
-        if (candidates.length >= poolLimit) break;
+        if (candidates.length >= poolLimit || feedCount >= perFeedLimit) break;
+        feedCount++;
 
         const titleMatch = rawItem.match(/<title>([\s\S]*?)<\/title>/);
         const descMatch = rawItem.match(/<description>([\s\S]*?)<\/description>/);
@@ -671,7 +711,7 @@ async function scrapeNewsItems(desk, limit = 6, globalSeenHeadlines = new Set())
 
 // 2. Call Gemini AI to synthesize the real event into deep 450-word report
 async function synthesizeWithGemini(realEvent, desk, apiKey, todayStr) {
-  const models = ['gemini-3.8-flash', 'gemini-3.6-flash'];
+  const models = ['gemini-3.5-flash-lite', 'gemini-3.8-flash', 'gemini-3.6-flash'];
 
   const financeSlugs = new Set([
     'stocks-and-equities', 'macro-and-banking', 'indian-markets',
@@ -740,37 +780,53 @@ Return raw JSON only. Zero markdown backticks.
 `;
 
   for (const model of models) {
-    try {
-      const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`;
-      const res = await fetch(url, {
-        method: 'POST',
-        signal: AbortSignal.timeout(20000),
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          contents: [{ parts: [{ text: prompt }] }],
-          generationConfig: {
-            temperature: 0.65,
-            maxOutputTokens: 8192,
-            topP: 0.95
-          }
-        })
-      });
+    for (let attempt = 0; attempt < 3; attempt++) {
+      try {
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`;
+        const res = await fetch(url, {
+          method: 'POST',
+          signal: AbortSignal.timeout(25000),
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            contents: [{ parts: [{ text: prompt }] }],
+            generationConfig: {
+              temperature: 0.65,
+              maxOutputTokens: 8192,
+              topP: 0.95
+            }
+          })
+        });
 
-      if (!res.ok) continue;
-
-      const data = await res.json();
-      const rawText = data.candidates?.[0]?.content?.parts?.[0]?.text;
-      if (rawText) {
-        let cleaned = rawText.trim().replace(/^```json\s*/i, '').replace(/^```\s*/i, '').replace(/\s*```$/i, '').trim();
-        const parsed = JSON.parse(cleaned);
-        if (parsed.title && parsed.content && parsed.content.length > 300) {
-          return parsed;
+        if (res.status === 429 || res.status === 503) {
+          await new Promise(r => setTimeout(r, 2500 * (attempt + 1)));
+          continue;
         }
+        if (!res.ok) break;
+
+        const data = await res.json();
+        const rawText = data.candidates?.[0]?.content?.parts?.[0]?.text;
+        if (rawText) {
+          let cleaned = rawText.trim().replace(/^```json\s*/i, '').replace(/^```\s*/i, '').replace(/\s*```$/i, '').trim();
+          const parsed = JSON.parse(cleaned);
+          if (parsed.title && parsed.content && parsed.content.length > 300) {
+            return parsed;
+          }
+        }
+        break;
+      } catch {
+        if (attempt < 2) await new Promise(r => setTimeout(r, 1500));
       }
-    } catch {}
+    }
   }
 
   return null;
+}
+
+function trimToWord(text, maxLen) {
+  if (!text || text.length <= maxLen) return text || '';
+  const cut = text.slice(0, maxLen);
+  const lastSpace = cut.lastIndexOf(' ');
+  return (lastSpace > 40 ? cut.slice(0, lastSpace) : cut).trim() + '…';
 }
 
 // 3. Autonomous Deep Synthesizer (Ensures 100% reliability with rich 450-word depth for all 12 desks)
@@ -788,28 +844,26 @@ function autonomousSynthesize(realEvent, desk, todayStr) {
 
   if (!financeSlugs.has(desk.slug)) {
     const cleanDeck = snippet && snippet.length > 35
-      ? snippet.slice(0, 158)
-      : `${desk.name} Update: ${headline.slice(0, 120)}`;
+      ? trimToWord(snippet, 158)
+      : `${desk.name}: ${trimToWord(headline, 120)}`;
     const leadBody = snippet && snippet.length > 35
       ? snippet
-      : `Latest developments from the ${desk.name} desk regarding ${headline}.`;
+      : `Verified update on ${headline}.`;
 
     const content = `
-      <p class="lead-para"><strong>${desk.region || 'TRINITY9 DESK'} —</strong> ${leadBody}</p>
-      <h3>Key Context &amp; Developments</h3>
-      <p>Reporting on <strong>${headline}</strong> continues to draw widespread reader attention across the <strong>${desk.name}</strong> beat on ${todayStr}. Observers and stakeholders are closely monitoring official updates, public statements, and next-step timelines as new details emerge.</p>
-      <h3>What to Watch Next</h3>
-      <p>The TRINITY9 ${desk.name} bureau is tracking follow-up announcements and verified updates connected to this story. Readers can bookmark this dispatch or return to the ${desk.name} section for real-time developments.</p>
+      <p class="lead-para">${leadBody}</p>
+      <h3>Key Details</h3>
+      <p>Reported under <strong>${desk.name}</strong> (${todayStr}): <strong>${headline}</strong>. ${snippet && snippet.length > 35 ? 'Further official updates and context are being tracked as additional details are released.' : ''}</p>
     `;
 
     return {
       title,
       subtitle: cleanDeck,
-      readTime: '3 min read',
+      readTime: '2 min read',
       takeaways: [
-        leadBody.slice(0, 140),
-        `Coverage Desk: ${desk.name} (${desk.region || 'Global'})`,
-        `Published: ${todayStr} — verified by TRINITY9 Editorial Desk`
+        trimToWord(leadBody, 140),
+        `Desk: ${desk.name}`,
+        `Published: ${todayStr}`
       ],
       content: sanitizeArticleContent(content)
     };
@@ -1043,18 +1097,29 @@ async function main() {
 
     let deskArticlesCount = 0;
 
-    // Synthesize all items in this desk in parallel for 6-8x faster daily builds
-    const synthesizedList = await Promise.all(realNewsItems.map(async (realItem, j) => {
-      let synthesized = null;
-      if (apiKey && !cliArgs['no-ai']) {
-        synthesized = await synthesizeWithGemini(realItem, desk, apiKey, todayStr);
+    // Synthesize items in throttled batches of 2 with retry so Gemini rate limits don't drop articles
+    const synthesizedList = [];
+    let aiSuccessCount = 0;
+    for (let k = 0; k < realNewsItems.length; k += 2) {
+      const batch = realNewsItems.slice(k, k + 2);
+      const batchResults = await Promise.all(batch.map(async (realItem, offset) => {
+        const j = k + offset;
+        let synthesized = null;
+        if (apiKey && !cliArgs['no-ai']) {
+          synthesized = await synthesizeWithGemini(realItem, desk, apiKey, todayStr);
+          if (synthesized) aiSuccessCount++;
+        }
+        if (!synthesized) {
+          synthesized = autonomousSynthesize(realItem, desk, todayStr);
+        }
+        return { realItem, synthesized, j };
+      }));
+      synthesizedList.push(...batchResults);
+      if (k + 2 < realNewsItems.length) {
+        await new Promise(r => setTimeout(r, 350));
       }
-      if (!synthesized) {
-        synthesized = autonomousSynthesize(realItem, desk, todayStr);
-      }
-      return { realItem, synthesized, j };
-    }));
-    console.log(`    ↳ Synthesized ${synthesizedList.length} articles${apiKey && !cliArgs['no-ai'] ? ' (Gemini parallel)' : ''}.`);
+    }
+    console.log(`    ↳ Synthesized ${synthesizedList.length} articles (${aiSuccessCount} Gemini AI, ${synthesizedList.length - aiSuccessCount} fallback).`);
 
     for (const { realItem, synthesized, j } of synthesizedList) {
       totalCount++;
