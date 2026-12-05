@@ -3,7 +3,7 @@
  * Cache-First for static assets, Network-First for dynamic telemetry
  */
 
-const CACHE_NAME = 'trinity9-v10';
+const CACHE_NAME = 'trinity9-v12';
 const STATIC_ASSETS = [
   '/',
   '/index.html',

@@ -56,7 +56,7 @@
      crossorigin="anonymous"></script>
 
   <!-- Main Stylesheet -->
-  <link rel="stylesheet" href="styles/main.css?v=26.2">
+  <link rel="stylesheet" href="styles/main.css?v=26.4">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><polygon points=%2250,5 95,85 5,85%22 fill=%22%23ffffff%22/><circle cx=%2250%22 cy=%2255%22 r=%2215%22 fill=%22%23000000%22/></svg>">
 </head>
 <body class="theme-dark">
@@ -516,41 +516,54 @@
         <div class="calendar-page-container" id="calendarPageContainer"></div>
       </section>
 
+      <!-- PAGE VIEW 18: Legal & Trust Pages (About, Privacy, Terms, Disclaimer, Contact) -->
+      <section id="viewLegal" class="app-page-view hidden">
+        <div class="legal-page-container" id="legalPageContainer"></div>
+      </section>
+
     </main>
 
     <!-- Footer -->
     <footer class="site-footer">
       <div class="footer-top-grid">
         <div>
-          <div class="footer-brand-title">TRINITY MARKETS</div>
-          <p class="footer-brand-desc">The premier global financial intelligence journal. Covering equities, crypto, real estate, venture capital, and global macro for institutional allocators.</p>
+          <div class="footer-brand-title">TRINITY9</div>
+          <p class="footer-brand-desc">24/7 breaking news and global intelligence across India, World, Politics, Finance, Crypto, Stocks, Bollywood, Hollywood, Paparazzi, Sports, Tech &amp; Auto.</p>
         </div>
         <div>
-          <div class="footer-heading">Sectors</div>
+          <div class="footer-heading">News Desks</div>
           <ul class="footer-links-list">
-            <li><a href="#/category/stocks-and-equities">Stocks &amp; Equities</a></li>
-            <li><a href="#/category/crypto-and-digital-assets">Crypto &amp; Digital Assets</a></li>
-            <li><a href="#/category/commercial-real-estate">Commercial Real Estate</a></li>
-            <li><a href="#/category/private-equity-and-vc">Private Equity &amp; VC</a></li>
-            <li><a href="#/category/macro-and-banking">Macro &amp; Banking</a></li>
+            <li><a href="#/category/india">India News</a></li>
+            <li><a href="#/category/world">World &amp; Geopolitics</a></li>
+            <li><a href="#/category/politics">Politics</a></li>
+            <li><a href="#/category/stocks-and-equities">Business &amp; Markets</a></li>
+            <li><a href="#/category/cricket-and-sports">Cricket &amp; Sports</a></li>
+            <li><a href="#/category/bollywood">Bollywood</a> &middot; <a href="#/category/hollywood">Hollywood</a></li>
           </ul>
         </div>
         <div>
-          <div class="footer-heading">Intelligence</div>
+          <div class="footer-heading">Company &amp; Legal</div>
           <ul class="footer-links-list">
-            <li><a href="#/charts">Pro Charts &amp; Screener</a></li>
-            <li><a href="#/wire">Live Wire</a></li>
-            <li><a href="#/briefing">Daily Briefing</a></li>
-            <li><a href="#/data">Data &amp; ETFs</a></li>
-            <li><a href="#/search">Search Terminal</a></li>
+            <li><a href="#/about">About TRINITY9</a></li>
+            <li><a href="#/contact">Contact &amp; Corrections</a></li>
+            <li><a href="#/privacy">Privacy Policy</a></li>
+            <li><a href="#/terms">Terms of Service</a></li>
+            <li><a href="#/disclaimer">Disclaimer</a></li>
+            <li><a href="/sitemap.xml" target="_blank" rel="noopener">Sitemap</a> &middot; <a href="/rss.xml" target="_blank" rel="noopener">RSS</a></li>
           </ul>
         </div>
       </div>
       <div class="footer-bottom-bar">
-        <div>&copy; 2026 TRINITY MARKETS JOURNAL. All rights reserved. Institutional intelligence &middot; Not financial advice.</div>
-        <div>Data: NYSE &middot; NASDAQ &middot; CME &middot; Binance &middot; Reuters</div>
+        <div>&copy; 2026 TRINITY9 (trinity9.online). All rights reserved. Informational purposes only &middot; Not financial or legal advice.</div>
+        <div>TRINITY9 Editorial Desk &middot; <a href="mailto:tanizcoldz@gmail.com" style="color:inherit;text-decoration:underline;">tanizcoldz@gmail.com</a></div>
       </div>
     </footer>
+  </div>
+
+  <!-- Cookie & Privacy Notice -->
+  <div class="cookie-consent-bar hidden" id="cookieConsentBar" role="region" aria-label="Cookie Notice">
+    <span>TRINITY9 uses cookies and Google AdSense to personalize content and ads. By continuing, you agree to our <a href="#/privacy" style="color:#10b981;text-decoration:underline;">Privacy Policy</a>.</span>
+    <button class="cookie-accept-btn" id="cookieAcceptBtn" onclick="try{localStorage.setItem('trinity9_cookie_consent','1');}catch{} document.getElementById('cookieConsentBar').classList.add('hidden');">Got it</button>
   </div>
 
   <!-- Toast Notification -->
@@ -634,7 +647,7 @@
   </div>
 
   <!-- Scripts -->
-  <script type="module" src="js/app.js?v=26.1"></script>
+  <script type="module" src="js/app.js?v=26.4"></script>
 
   <!-- Sidebar toggle script (inline, no module dependency) -->
   <script>

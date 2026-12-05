@@ -81,6 +81,7 @@ class TrinityMarketsApp {
     this.renderMarketTickerBar();
     this.updateBookmarkCount();
     this.setupEventListeners();
+    this.initCookieNotice();
 
     // Kick off daily edition load immediately and retain promise for direct link resolvers
     this.articlesLoadPromise = this.loadGeminiArticles().catch(err => console.warn('[TRINITY AI]', err));
@@ -574,9 +575,12 @@ class TrinityMarketsApp {
         this.showView('viewSettings');
         this.renderSettingsView();
         this.updateSEO({
-          title: "Journal Settings | TRINITY NEWS",
+          title: "Journal Settings | TRINITY9",
           description: "Customize reader telemetry, theme preferences, and data feed settings."
         });
+      } else if (['about', 'contact', 'privacy', 'terms', 'disclaimer'].includes(hash)) {
+        this.showView('viewLegal');
+        this.renderLegalView(hash);
       } else {
         this.showView('viewHome');
         this.renderHomeView();
@@ -607,6 +611,101 @@ class TrinityMarketsApp {
   }
 
   /* ==================== PAGE VIEW 1: Home Cover View (Morning Briefing per Upgrade Brief) ==================== */
+  initCookieNotice() {
+    try {
+      if (localStorage.getItem('trinity9_cookie_consent') === '1') return;
+      const bar = document.getElementById('cookieConsentBar');
+      if (bar) bar.classList.remove('hidden');
+    } catch {}
+  }
+
+  renderLegalView(page) {
+    const container = document.getElementById('legalPageContainer');
+    if (!container) return;
+
+    const pages = {
+      about: {
+        title: 'About TRINITY9',
+        subtitle: '24/7 Global News, Markets & Entertainment Intelligence',
+        body: `
+          <p><strong>TRINITY9</strong> (<code>trinity9.online</code>) is an independent digital news and intelligence publication delivering fast, structured reporting across 22 global desks — including India, World, Politics, Finance, Stocks, Crypto, Bollywood, Hollywood, Paparazzi, Cricket &amp; Sports, Tech &amp; AI, and Automobile.</p>
+          <h3>Editorial Standards &amp; Corrections</h3>
+          <p>Our editorial pipeline synthesizes verified breaking wire developments into clear, readable briefings. If you spot a factual inaccuracy or wish to request a correction, please contact our editorial desk at <a href="mailto:tanizcoldz@gmail.com">tanizcoldz@gmail.com</a>.</p>
+        `
+      },
+      privacy: {
+        title: 'Privacy Policy',
+        subtitle: 'Effective Date: December 2026 · TRINITY9 (trinity9.online)',
+        body: `
+          <p>Your privacy is important to <strong>TRINITY9</strong>. This Privacy Policy explains how information is collected and used when you visit <code>https://www.trinity9.online</code>.</p>
+          <h3>1. Cookies &amp; Local Storage</h3>
+          <p>We use browser local storage to remember your theme preference, saved bookmarks, and cookie consent status. We do not sell personal data.</p>
+          <h3>2. Google AdSense &amp; Third-Party Advertising</h3>
+          <p>We use <strong>Google AdSense</strong> to serve advertisements. Third-party vendors, including Google, use cookies (such as the DoubleClick DART cookie) to serve ads based on a user's prior visits to this website or other websites.</p>
+          <p>Users may opt out of personalized advertising by visiting <a href="https://adssettings.google.com" target="_blank" rel="noopener">Google Ads Settings</a> or <a href="https://www.aboutads.info" target="_blank" rel="noopener">www.aboutads.info</a>.</p>
+          <h3>3. GDPR / CCPA &amp; Contact</h3>
+          <p>You may request information, deletion, or opt-out assistance at any time by contacting <a href="mailto:tanizcoldz@gmail.com">tanizcoldz@gmail.com</a>.</p>
+        `
+      },
+      terms: {
+        title: 'Terms of Service',
+        subtitle: 'Effective Date: December 2026 · TRINITY9 (trinity9.online)',
+        body: `
+          <p>By accessing <code>https://www.trinity9.online</code>, you agree to be bound by these Terms of Service and all applicable laws.</p>
+          <h3>1. Use of Content</h3>
+          <p>All articles, briefings, charts, and layouts published on TRINITY9 are provided for personal, non-commercial informational reading. Automated scraping or republication without permission is prohibited.</p>
+          <h3>2. Third-Party Links &amp; Data</h3>
+          <p>TRINITY9 may display market telemetry, feeds, or links to third-party services. We are not responsible for the availability or content of external websites.</p>
+          <h3>3. Limitation of Liability</h3>
+          <p>TRINITY9 is provided on an "as-is" and "as-available" basis without warranties of any kind.</p>
+        `
+      },
+      disclaimer: {
+        title: 'Editorial & Financial Disclaimer',
+        subtitle: 'Important Notice for Readers',
+        body: `
+          <p>All news articles, market data, cryptocurrency prices, stock commentary, and AI-assisted briefings published on <strong>TRINITY9</strong> are for <strong>general informational and educational purposes only</strong>.</p>
+          <p>Nothing on this website constitutes financial, investment, legal, tax, or medical advice. Always conduct your own due diligence and consult a licensed professional before making financial or legal decisions.</p>
+        `
+      },
+      contact: {
+        title: 'Contact & Corrections',
+        subtitle: 'Reach the TRINITY9 Editorial & Partnerships Desk',
+        body: `
+          <p>We welcome news tips, correction requests, DMCA/copyright notices, and advertising inquiries.</p>
+          <ul>
+            <li><strong>Editorial &amp; Corrections</strong>: <a href="mailto:tanizcoldz@gmail.com">tanizcoldz@gmail.com</a></li>
+            <li><strong>Website</strong>: <a href="https://www.trinity9.online">https://www.trinity9.online</a></li>
+          </ul>
+          <p>For urgent correction or takedown requests, please include the exact article URL and supporting details in your email.</p>
+        `
+      }
+    };
+
+    const doc = pages[page] || pages.about;
+    this.updateSEO({
+      title: `${doc.title} | TRINITY9`,
+      description: doc.subtitle
+    });
+
+    container.innerHTML = `
+      <div class="legal-card">
+        <div class="legal-kicker">TRINITY9 &bull; TRUST &amp; COMPLIANCE</div>
+        <h1 class="legal-title">${doc.title}</h1>
+        <p class="legal-subtitle">${doc.subtitle}</p>
+        <div class="legal-body">${doc.body}</div>
+        <div class="legal-nav-links">
+          <a href="#/about">About</a>
+          <a href="#/privacy">Privacy Policy</a>
+          <a href="#/terms">Terms of Service</a>
+          <a href="#/disclaimer">Disclaimer</a>
+          <a href="#/contact">Contact</a>
+          <a href="#/">&larr; Back to Home</a>
+        </div>
+      </div>
+    `;
+  }
+
   renderHomeView() {
     this.renderBreakingTicker();
     this.renderMarketSnapshot();
