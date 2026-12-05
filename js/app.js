@@ -345,8 +345,8 @@ class TrinityMarketsApp {
   /* ==================== Dynamic SEO & Schema Engine ==================== */
   updateSEO(options = {}) {
     const {
-      title = 'TRINITY MARKETS | The Financial Intelligence Journal',
-      description = 'TRINITY MARKETS delivers authoritative institutional analysis across Stocks, Commercial Real Estate, Crypto & Digital Assets, Private Equity, and Global Macro.',
+      title = 'TRINITY9 | Breaking News, India, World, Markets, Tech, Sports & Entertainment',
+      description = 'TRINITY9 delivers 24/7 breaking news and authoritative analysis across India, World, Politics, Finance, Stocks, Crypto, Bollywood, Hollywood, Paparazzi, Sports, Tech & Auto.',
       image = 'https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?w=1200&auto=format&fit=crop&q=80',
       type = 'website',
       article = null
@@ -465,8 +465,8 @@ class TrinityMarketsApp {
         this.showView('viewHome');
         this.renderHomeView();
         this.updateSEO({
-          title: "TRINITY MARKETS | The Financial Intelligence Journal",
-          description: "TRINITY MARKETS delivers authoritative institutional analysis across Stocks, Commercial Real Estate, Crypto & Digital Assets, Private Equity, and Global Macro."
+          title: "TRINITY9 | Breaking News, India, World, Markets, Tech, Sports & Entertainment",
+          description: "TRINITY9 delivers 24/7 breaking news and authoritative analysis across India, World, Politics, Finance, Stocks, Crypto, Bollywood, Hollywood, Paparazzi, Sports, Tech & Auto."
         });
       } else if (hash.startsWith('article/')) {
         const slug = hash.replace('article/', '').split('?')[0];
@@ -581,8 +581,8 @@ class TrinityMarketsApp {
         this.showView('viewHome');
         this.renderHomeView();
         this.updateSEO({
-          title: "TRINITY MARKETS | The Financial Intelligence Journal",
-          description: "TRINITY MARKETS delivers authoritative institutional analysis across Stocks, Commercial Real Estate, Crypto & Digital Assets, Private Equity, and Global Macro."
+          title: "TRINITY9 | Breaking News, India, World, Markets, Tech, Sports & Entertainment",
+          description: "TRINITY9 delivers 24/7 breaking news and authoritative analysis across India, World, Politics, Finance, Stocks, Crypto, Bollywood, Hollywood, Paparazzi, Sports, Tech & Auto."
         });
       }
     } catch (err) {
@@ -1298,9 +1298,9 @@ class TrinityMarketsApp {
 
     const activeFilter = filterCategory || this.state.homeCategoryFilter || 'all';
     const all = this.getAllArticles();
-    // Prioritize full-length editorial dispatches (exclude short 3-line live wire snippets from magazine cover)
-    const longForm = all.filter(a => !a.isLead && !a.isLiveScraped);
-    let items = longForm.length > 0 ? longForm : all.filter(a => !a.isLead);
+    // Show all full-length dispatches (including lead story so every crawled story appears on home)
+    const longForm = all.filter(a => !a.isLiveScraped);
+    let items = longForm.length > 0 ? longForm : all;
 
     if (activeFilter === 'trending') {
       items = items.filter(a => a.isTrending || a.categorySlug === 'trending' || (a.tags && a.tags.some(t => t.toLowerCase().includes('trending'))));

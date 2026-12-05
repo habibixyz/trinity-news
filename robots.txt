@@ -1,5 +1,5 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://trinitymarkets.com/sitemap.xml
-Sitemap: https://trinitymarkets.com/news-sitemap.xml
+Sitemap: https://www.trinity9.online/sitemap.xml
+Sitemap: https://www.trinity9.online/news-sitemap.xml

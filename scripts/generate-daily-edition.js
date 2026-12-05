@@ -970,7 +970,7 @@ async function main() {
         trendingBadge: isTrending ? '🔥 TRENDING NOW' : null,
         trendingVelocity: isTrending ? `+${110 + (totalCount * 9)}% volume surge` : null,
         title: headlineText,
-        seoTitle: `${headlineText.slice(0, 58)}${headlineText.length > 58 ? '…' : ''} | TRINITY NEWS`,
+        seoTitle: `${headlineText.slice(0, 58)}${headlineText.length > 58 ? '…' : ''} | TRINITY9`,
         metaDescription: cleanSub.slice(0, 158),
         subtitle: cleanSub,
         category: desk.name,
@@ -985,7 +985,7 @@ async function main() {
         publishedIso: publishedIso,
         readTime: synthesized.readTime || '5 min read',
         image: img,
-        caption: `TRINITY NEWS · ${desk.name} Desk`,
+        caption: `TRINITY9 · ${desk.name} Desk`,
         tags: seoKeywords,
         takeaways: (synthesized.takeaways || []).map(t => cleanHtml(t)),
         content: sanitizeArticleContent(synthesized.content),
@@ -1056,7 +1056,7 @@ function xmlEscape(str) {
 }
 
 function generateSeoFiles(articles, desks) {
-  const baseUrl = (process.env.SITE_URL || 'https://trinitymarkets.com').replace(/\/+$/, '');
+  const baseUrl = (process.env.SITE_URL || 'https://www.trinity9.online').replace(/\/+$/, '');
   const nowIso = new Date().toISOString();
 
   // 0. Pre-render real static SEO HTML pages at /news/<slug>.html for Google Search & Discover
@@ -1083,21 +1083,21 @@ function generateSeoFiles(articles, desks) {
       dateModified: a.publishedIso || nowIso,
       articleSection: a.category || 'News',
       keywords: (a.tags || []).join(', '),
-      author: { '@type': 'Organization', name: 'TRINITY NEWS' },
-      publisher: { '@type': 'Organization', name: 'TRINITY NEWS' }
+      author: { '@type': 'Organization', name: 'TRINITY9' },
+      publisher: { '@type': 'Organization', name: 'TRINITY9' }
     });
     const staticHtml = `<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>${xmlEscape(a.seoTitle || a.title + ' | TRINITY NEWS')}</title>
+  <title>${xmlEscape(a.seoTitle || a.title + ' | TRINITY9')}</title>
   <meta name="description" content="${xmlEscape(a.metaDescription || a.subtitle || '')}">
   <meta name="keywords" content="${xmlEscape((a.tags || []).join(', '))}">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <link rel="canonical" href="${xmlEscape(pageUrl)}">
   <meta property="og:type" content="article">
-  <meta property="og:site_name" content="TRINITY NEWS">
+  <meta property="og:site_name" content="TRINITY9">
   <meta property="og:title" content="${xmlEscape(a.title)}">
   <meta property="og:description" content="${xmlEscape(a.metaDescription || a.subtitle || '')}">
   <meta property="og:url" content="${xmlEscape(pageUrl)}">
@@ -1111,7 +1111,7 @@ function generateSeoFiles(articles, desks) {
 </head>
 <body class="theme-dark" style="padding: 1.5rem; max-width: 900px; margin: 0 auto;">
   <header style="display:flex;justify-content:space-between;align-items:center;padding-bottom:1rem;border-bottom:1px solid var(--border-subtle);margin-bottom:1.5rem;">
-    <a href="/" style="font-weight:900;font-size:1.15rem;color:var(--text-primary);text-decoration:none;">TRINITY NEWS</a>
+    <a href="/" style="font-weight:900;font-size:1.15rem;color:var(--text-primary);text-decoration:none;">TRINITY9</a>
     <a href="${xmlEscape(interactiveUrl)}" style="font-family:var(--font-mono);font-size:0.75rem;color:#10b981;text-decoration:none;font-weight:700;">Open Interactive Edition &rarr;</a>
   </header>
   <article>
@@ -1122,7 +1122,7 @@ function generateSeoFiles(articles, desks) {
     <div class="article-body" style="line-height:1.75;font-size:1.02rem;">${a.content || ''}</div>
   </article>
   <footer style="margin-top:2.5rem;padding-top:1rem;border-top:1px solid var(--border-subtle);display:flex;justify-content:space-between;font-size:0.8rem;color:var(--text-muted);">
-    <span>&copy; 2026 TRINITY NEWS</span>
+    <span>&copy; 2026 TRINITY9</span>
     <a href="/" style="color:#10b981;text-decoration:none;">Back to Top News &rarr;</a>
   </footer>
 </body>
@@ -1150,11 +1150,11 @@ function generateSeoFiles(articles, desks) {
   fs.writeFileSync(path.join(ROOT_DIR, 'sitemap.xml'), sitemapXml, 'utf8');
 
   // 2. Google News XML Sitemap (news-sitemap.xml)
-  const newsSitemapXml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"\n        xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">\n${articles.slice(0, 100).map(a => `  <url>\n    <loc>${xmlEscape(`${baseUrl}/news/${a.slug || a.id}.html`)}</loc>\n    <news:news>\n      <news:publication>\n        <news:name>TRINITY NEWS</news:name>\n        <news:language>en</news:language>\n      </news:publication>\n      <news:publication_date>${xmlEscape(a.publishedIso || nowIso)}</news:publication_date>\n      <news:title>${xmlEscape(a.title)}</news:title>\n      <news:keywords>${xmlEscape((a.tags || []).join(', '))}</news:keywords>\n    </news:news>\n  </url>`).join('\n')}\n</urlset>\n`;
+  const newsSitemapXml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"\n        xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">\n${articles.slice(0, 100).map(a => `  <url>\n    <loc>${xmlEscape(`${baseUrl}/news/${a.slug || a.id}.html`)}</loc>\n    <news:news>\n      <news:publication>\n        <news:name>TRINITY9</news:name>\n        <news:language>en</news:language>\n      </news:publication>\n      <news:publication_date>${xmlEscape(a.publishedIso || nowIso)}</news:publication_date>\n      <news:title>${xmlEscape(a.title)}</news:title>\n      <news:keywords>${xmlEscape((a.tags || []).join(', '))}</news:keywords>\n    </news:news>\n  </url>`).join('\n')}\n</urlset>\n`;
   fs.writeFileSync(path.join(ROOT_DIR, 'news-sitemap.xml'), newsSitemapXml, 'utf8');
 
   // 3. RSS 2.0 Feed (rss.xml) for top 50 high-CTR stories
-  const rssXml = `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0">\n  <channel>\n    <title>TRINITY NEWS — Top Breaking Stories</title>\n    <link>${xmlEscape(baseUrl)}/</link>\n    <description>Automated daily top news across India, World, Politics, Finance, Crypto, Stocks, Bollywood, Hollywood, Sports &amp; Auto.</description>\n    <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>\n${articles.slice(0, 50).map(a => `    <item>\n      <title>${xmlEscape(a.title)}</title>\n      <link>${xmlEscape(`${baseUrl}/news/${a.slug || a.id}.html`)}</link>\n      <description>${xmlEscape(a.metaDescription || a.subtitle)}</description>\n      <category>${xmlEscape(a.category)}</category>\n      <pubDate>${new Date(a.publishedIso || nowIso).toUTCString()}</pubDate>\n      <guid isPermaLink="false">${xmlEscape(a.id)}</guid>\n    </item>`).join('\n')}\n  </channel>\n</rss>\n`;
+  const rssXml = `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0">\n  <channel>\n    <title>TRINITY9 — Top Breaking Stories</title>\n    <link>${xmlEscape(baseUrl)}/</link>\n    <description>Automated daily top news across India, World, Politics, Finance, Crypto, Stocks, Bollywood, Hollywood, Sports &amp; Auto.</description>\n    <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>\n${articles.slice(0, 50).map(a => `    <item>\n      <title>${xmlEscape(a.title)}</title>\n      <link>${xmlEscape(`${baseUrl}/news/${a.slug || a.id}.html`)}</link>\n      <description>${xmlEscape(a.metaDescription || a.subtitle)}</description>\n      <category>${xmlEscape(a.category)}</category>\n      <pubDate>${new Date(a.publishedIso || nowIso).toUTCString()}</pubDate>\n      <guid isPermaLink="false">${xmlEscape(a.id)}</guid>\n    </item>`).join('\n')}\n  </channel>\n</rss>\n`;
   fs.writeFileSync(path.join(ROOT_DIR, 'rss.xml'), rssXml, 'utf8');
 }
 
