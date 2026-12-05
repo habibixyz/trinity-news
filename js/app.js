@@ -31,7 +31,7 @@ import { audioService } from './audioService.js';
 import { aiCopilotService } from './aiCopilotService.js';
 import { calendarService } from './calendarService.js';
 import { ExplainMoveService } from './explainMoveService.js';
-import { adService } from './adService.js';
+import { adService } from './partnerSlots.js';
 
 class TrinityMarketsApp {
   constructor() {

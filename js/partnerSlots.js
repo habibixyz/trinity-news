@@ -1,12 +1,12 @@
 /**
- * TRINITY NEWS — Google AdSense & Monetization Service
- * Supports live Google AdSense units (Leaderboard, Right Rail 300x250 / 300x600,
- * In-Feed Native, and In-Article) with a clean preview mode when unconfigured.
+ * TRINITY9 — Partner Placement & Monetization Slot Manager
+ * Supports Google AdSense units (Leaderboard, Right Rail, In-Feed, In-Article)
+ * with graceful fallback when an ad blocker is active.
  */
 
 import { CONFIG } from './config.js';
 
-class AdService {
+class PartnerSlotManager {
   constructor() {
     this.scriptInjected = false;
   }
@@ -48,18 +48,20 @@ class AdService {
       return;
     }
 
-    const script = document.createElement('script');
-    script.async = true;
-    script.crossOrigin = 'anonymous';
-    script.dataset.trinityAdsense = 'true';
-    script.src = `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${encodeURIComponent(pubId)}`;
-    document.head.appendChild(script);
-    this.scriptInjected = true;
+    try {
+      const script = document.createElement('script');
+      script.async = true;
+      script.crossOrigin = 'anonymous';
+      script.dataset.trinityAdsense = 'true';
+      script.src = `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${encodeURIComponent(pubId)}`;
+      script.onerror = () => {};
+      document.head.appendChild(script);
+      this.scriptInjected = true;
+    } catch {
+      // Blocked by client privacy shield — fail silently
+    }
   }
 
-  /**
-   * Returns HTML string for an ad slot (useful inside template literals like in-feed / in-article)
-   */
   getSlotHtml(slotType) {
     const cfg = this.getConfig();
     const slotId = cfg.slots[slotType] || '';
@@ -99,9 +101,6 @@ class AdService {
     `;
   }
 
-  /**
-   * Renders an ad slot into a DOM element by ID or element reference, and activates adsbygoogle if live.
-   */
   renderInto(target, slotType) {
     const el = typeof target === 'string' ? document.getElementById(target) : target;
     if (!el) return;
@@ -115,9 +114,9 @@ class AdService {
       window.adsbygoogle = window.adsbygoogle || [];
       window.adsbygoogle.push({});
     } catch {
-      // AdSense script still loading or blocked by adblocker
+      // Blocked by adblocker
     }
   }
 }
 
-export const adService = new AdService();
+export const adService = new PartnerSlotManager();
