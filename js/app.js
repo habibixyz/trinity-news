@@ -31,7 +31,7 @@ import { audioService } from './audioService.js';
 import { aiCopilotService } from './aiCopilotService.js';
 import { calendarService } from './calendarService.js';
 import { ExplainMoveService } from './explainMoveService.js';
-import { renderSwapDesk } from './swapView.js';
+import { adService } from './adService.js';
 
 class TrinityMarketsApp {
   constructor() {
@@ -391,12 +391,15 @@ class TrinityMarketsApp {
           "@context": "https://schema.org",
           "@type": "NewsArticle",
           "headline": article.title,
-          "description": article.subtitle || description,
+          "description": article.metaDescription || article.subtitle || description,
           "image": [article.image || image],
-          "datePublished": article.date || "2026-03-31",
+          "datePublished": article.publishedIso || article.date || new Date().toISOString(),
+          "dateModified": article.publishedIso || new Date().toISOString(),
+          "articleSection": article.category || "News",
+          "keywords": Array.isArray(article.tags) ? article.tags.join(', ') : (article.category || "News"),
           "author": {
             "@type": "Person",
-            "name": typeof article.author === 'string' ? article.author : (article.author?.name || "Trinity Research Desk")
+            "name": typeof article.author === 'string' ? article.author : (article.author?.name || "TRINITY Editorial Desk")
           },
           "publisher": {
             "@type": "Organization",
@@ -571,15 +574,8 @@ class TrinityMarketsApp {
         this.showView('viewSettings');
         this.renderSettingsView();
         this.updateSEO({
-          title: "Journal Settings | TRINITY MARKETS",
+          title: "Journal Settings | TRINITY NEWS",
           description: "Customize reader telemetry, theme preferences, and data feed settings."
-        });
-      } else if (hash === 'swap' || hash.startsWith('swap') || hash === 'bridge' || hash.startsWith('bridge')) {
-        this.showView('viewSwap');
-        this.renderSwapView();
-        this.updateSEO({
-          title: "Trinity Swap — Instant Cross-Chain Desk (Base & Solana) | TRINITY MARKETS",
-          description: "Sub-second cross-VM token swaps between Base (EVM) and Solana (SVM) via Trinity Liquidity Mesh, plus direct fiat onramp via Robinhood Connect."
         });
       } else {
         this.showView('viewHome');
@@ -612,13 +608,155 @@ class TrinityMarketsApp {
 
   /* ==================== PAGE VIEW 1: Home Cover View (Morning Briefing per Upgrade Brief) ==================== */
   renderHomeView() {
+    this.renderBreakingTicker();
     this.renderMarketSnapshot();
     this.renderBriefingHero();
     this.renderBriefingCalendar();
+    this.renderWebStories();
     this.renderTrendingFilterBar();
     this.renderDaily10Cards();
+    this.renderRailBreakingWire();
+    this.renderRailCricketWidget();
+    this.renderHomeAds();
     this.renderMacroRadar();
     this.renderPerspectivesList();
+  }
+
+  renderBreakingTicker() {
+    const track = document.getElementById('breakingTickerTrack');
+    if (!track) return;
+    const all = this.getAllArticles();
+    const top = all.filter(a => a.isTrending).slice(0, 10);
+    const items = top.length > 0 ? top : all.slice(0, 10);
+    if (items.length === 0) return;
+
+    const html = items.map(a => `
+      <a href="#/article/${a.slug || a.id}" class="breaking-ticker-link">
+        <span class="breaking-ticker-cat">[${a.category || 'LIVE'}]</span>
+        <span>${a.title}</span>
+      </a>
+    `).join('');
+    // Duplicate for seamless infinite marquee
+    track.innerHTML = html + html;
+  }
+
+  renderWebStories() {
+    const strip = document.getElementById('webStoriesStrip');
+    if (!strip) return;
+
+    const visualSlugs = new Set(['bollywood', 'hollywood', 'paparazzi', 'cricket-and-sports', 'auto', 'viral', 'trending']);
+    const all = this.getAllArticles();
+    let stories = all.filter(a => visualSlugs.has(a.categorySlug) && a.image).slice(0, 10);
+    if (stories.length < 6) stories = all.filter(a => a.image).slice(0, 10);
+
+    this._webStoriesList = stories;
+    strip.innerHTML = stories.map((s, idx) => `
+      <div class="web-story-card" onclick="window.trinityApp.openWebStory(${idx})" role="button" tabindex="0">
+        <img src="${s.image}" alt="${this.escapeHtml(s.title)}" loading="lazy">
+        <div class="web-story-overlay">
+          <div class="web-story-cat">${s.category || 'Story'}</div>
+          <div class="web-story-title">${s.title}</div>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  openWebStory(index = 0) {
+    const stories = this._webStoriesList || [];
+    if (!stories.length) return;
+    this._webStoryIdx = Math.max(0, Math.min(index, stories.length - 1));
+    const modal = document.getElementById('webStoryModal');
+    if (modal) modal.classList.remove('hidden');
+    this.renderActiveWebStory();
+  }
+
+  navWebStory(delta) {
+    const stories = this._webStoriesList || [];
+    if (!stories.length) return;
+    this._webStoryIdx = (this._webStoryIdx + delta + stories.length) % stories.length;
+    this.renderActiveWebStory();
+  }
+
+  closeWebStory() {
+    const modal = document.getElementById('webStoryModal');
+    if (modal) modal.classList.add('hidden');
+  }
+
+  renderActiveWebStory() {
+    const frame = document.getElementById('webStoryFrame');
+    const stories = this._webStoriesList || [];
+    const story = stories[this._webStoryIdx];
+    if (!frame || !story) return;
+
+    const segs = stories.map((_, i) => `<div class="web-story-progress-seg ${i <= this._webStoryIdx ? 'active' : ''}"></div>`).join('');
+    frame.innerHTML = `
+      <img src="${story.image}" alt="${this.escapeHtml(story.title)}" class="web-story-bg">
+      <div class="web-story-frame-overlay">
+        <div>
+          <div class="web-story-progress-row">${segs}</div>
+          <div class="web-story-top-bar">
+            <span style="font-family:var(--font-mono);font-size:0.68rem;font-weight:800;color:#10b981;text-transform:uppercase;">${story.category || 'TRINITY'}</span>
+            <button class="web-story-close-btn" onclick="window.trinityApp.closeWebStory()" aria-label="Close">&times;</button>
+          </div>
+        </div>
+        <div>
+          <h3 style="font-family:var(--font-serif);font-size:1.25rem;font-weight:700;color:#fff;line-height:1.25;margin:0 0 0.5rem;">${story.title}</h3>
+          <p style="font-size:0.8rem;color:rgba(255,255,255,0.85);line-height:1.4;margin:0;">${(story.subtitle || '').slice(0, 140)}</p>
+          <a href="#/article/${story.slug || story.id}" onclick="window.trinityApp.closeWebStory()" class="web-story-read-btn">Read Full Story &rarr;</a>
+          <div class="web-story-nav-row">
+            <button class="web-story-nav-btn" onclick="window.trinityApp.navWebStory(-1)">&larr; Prev</button>
+            <button class="web-story-nav-btn" onclick="window.trinityApp.navWebStory(1)">Next &rarr;</button>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  renderRailCricketWidget() {
+    const container = document.getElementById('railCricketWidget');
+    if (!container) return;
+    const all = this.getAllArticles();
+    const sports = all.filter(a => a.categorySlug === 'cricket-and-sports').slice(0, 5);
+    if (sports.length === 0) {
+      container.innerHTML = `<div style="color: var(--text-muted); font-size: 0.78rem;">No sports updates yet.</div>`;
+      return;
+    }
+    container.innerHTML = sports.map((item, idx) => `
+      <a href="#/article/${item.slug || item.id}" class="rail-wire-item">
+        <span class="rail-wire-rank">${String(idx + 1).padStart(2, '0')}</span>
+        <div>
+          <div class="rail-wire-title">${item.title}</div>
+        </div>
+      </a>
+    `).join('');
+  }
+
+  renderHomeAds() {
+    adService.renderInto('adSlotLeaderboard', 'leaderboard');
+    adService.renderInto('adSlotRailTop', 'railTop');
+    adService.renderInto('adSlotRailSticky', 'railSticky');
+  }
+
+  renderRailBreakingWire() {
+    const container = document.getElementById('railBreakingWire');
+    if (!container) return;
+
+    const all = this.getAllArticles();
+    const topItems = all.slice(0, 10);
+    if (topItems.length === 0) {
+      container.innerHTML = `<div style="color: var(--text-muted); font-size: 0.78rem;">Syncing live breaking wire...</div>`;
+      return;
+    }
+
+    container.innerHTML = topItems.map((item, idx) => `
+      <a href="#/article/${item.slug || item.id}" class="rail-wire-item">
+        <span class="rail-wire-rank">${String(idx + 1).padStart(2, '0')}</span>
+        <div>
+          <div class="rail-wire-cat">${item.category || 'Top News'}</div>
+          <div class="rail-wire-title">${item.title}</div>
+        </div>
+      </a>
+    `).join('');
   }
 
   /* 1. Core 8-Asset Snapshot: S&P 500, NASDAQ, BTC, ETH, Gold, Oil, DXY, 10Y Yield */
@@ -1122,18 +1260,21 @@ class TrinityMarketsApp {
     const trendingCount = all.filter(a => a.isTrending || a.categorySlug === 'trending').length;
 
     const filterOptions = [
-      { id: 'all', label: `All Dispatches (${all.length})` },
-      { id: 'trending', label: `🔥 Trending Now (${trendingCount})`, isTrending: true },
-      { id: 'ai-and-frontier-tech', label: 'AI & Frontier Tech' },
-      { id: 'stocks-and-equities', label: 'Stocks & Equities' },
-      { id: 'macro-and-banking', label: 'Macro & Banking' },
-      { id: 'indian-markets', label: 'Indian Markets & Dalal St' },
-      { id: 'crypto-and-digital-assets', label: 'Crypto & Digital' },
-      { id: 'energy-and-commodities', label: 'Energy & Commodities' },
-      { id: 'global-trade', label: 'Global Trade & Policy' },
-      { id: 'banking-and-fintech', label: 'Banking & Fintech' },
-      { id: 'private-equity-and-vc', label: 'PE & VC' },
-      { id: 'commercial-real-estate', label: 'Real Estate' }
+      { id: 'all', label: `All News (${all.length})` },
+      { id: 'trending', label: `🔥 Breaking & Trending (${trendingCount})`, isTrending: true },
+      { id: 'india', label: 'India' },
+      { id: 'world', label: 'World' },
+      { id: 'politics', label: 'Politics' },
+      { id: 'stocks-and-equities', label: 'Finance & Stocks' },
+      { id: 'cricket-and-sports', label: 'Sports' },
+      { id: 'bollywood', label: 'Bollywood' },
+      { id: 'hollywood', label: 'Hollywood' },
+      { id: 'paparazzi', label: 'Paparazzi' },
+      { id: 'ai-and-frontier-tech', label: 'Tech & AI' },
+      { id: 'auto', label: 'Automobile' },
+      { id: 'education-and-careers', label: 'Education' },
+      { id: 'viral', label: 'Viral' },
+      { id: 'crypto-and-digital-assets', label: 'Crypto' }
     ];
 
     const currentFilter = this.state.homeCategoryFilter || 'all';
@@ -1176,13 +1317,13 @@ class TrinityMarketsApp {
       return;
     }
 
-    container.innerHTML = items.map(story => {
+    container.innerHTML = items.map((story, idx) => {
       const isSaved = this.state.savedBookmarks.includes(story.id);
       const slugLink = `#/article/${story.slug || story.id}`;
       const auth = this.getSafeAuthor(story.author);
       const isTrending = story.isTrending || story.categorySlug === 'trending';
 
-      return `
+      const cardHtml = `
         <article class="story-card" data-article-id="${story.id}">
           <a href="${slugLink}" class="story-media">
             <img src="${story.image || 'https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=900&auto=format&fit=crop&q=85'}" alt="${story.title}" loading="lazy">
@@ -1224,7 +1365,13 @@ class TrinityMarketsApp {
           </div>
         </article>
       `;
+
+      const injectAd = (idx + 1) % 6 === 0;
+      return injectAd
+        ? `${cardHtml}<div class="ad-slot-wrap ad-slot-infeed">${adService.getSlotHtml('infeed')}</div>`
+        : cardHtml;
     }).join('');
+    adService.pushAds();
   }
 
   renderPerspectivesList() {
@@ -1321,8 +1468,8 @@ class TrinityMarketsApp {
 
     this.state.activeArticle = article;
     this.updateSEO({
-      title: `${article.title} | TRINITY MARKETS`,
-      description: article.subtitle || 'Institutional financial analysis dispatch from TRINITY MARKETS.',
+      title: article.seoTitle || `${article.title} | TRINITY NEWS`,
+      description: article.metaDescription || article.subtitle || 'Breaking news and analysis from TRINITY NEWS.',
       image: article.image,
       type: 'article',
       article: article
@@ -1424,9 +1571,14 @@ class TrinityMarketsApp {
             ${this.cleanProseContent(article.content)}
           </div>
 
+          <!-- In-Article AdSense Unit -->
+          <div class="ad-slot-wrap ad-slot-inarticle">
+            ${adService.getSlotHtml('inarticle')}
+          </div>
+
           <!-- Editorial Notice -->
           <div class="article-editorial-note" style="margin: 2rem 0; padding: 1rem 1.25rem; border-left: 3px solid var(--border-subtle); background: var(--bg-surface); font-size: 0.8rem; color: var(--text-secondary); line-height: 1.5; border-radius: var(--radius-sm);">
-            <strong>Editorial Notice:</strong> TRINITY MARKETS delivers authoritative macro and market intelligence synthesized from verified primary liquidity and regulatory filing telemetry. Analysis is provided for institutional informational purposes only.
+            <strong>Editorial Notice:</strong> TRINITY NEWS delivers breaking dispatches and institutional intelligence across India, World, Politics, Markets, Sports, Tech &amp; Entertainment.
           </div>
 
           <!-- Key Takeaways -->
@@ -1513,6 +1665,27 @@ class TrinityMarketsApp {
             </div>
           </div>
           ` : ''}
+
+          <!-- Native Recommended For You Grid (Boosts Pages/Session & Ad Impressions) -->
+          <div class="recommended-section">
+            <div class="section-head" style="margin-bottom: 0.75rem;">
+              <div>
+                <h3 class="section-title" style="font-size: 1.1rem;">Recommended Across TRINITY</h3>
+                <p class="section-subtitle" style="font-size: 0.75rem;">Top trending stories you may have missed</p>
+              </div>
+            </div>
+            <div class="recommended-grid">
+              ${this.getAllArticles().filter(a => a.id !== article.id && a.image).slice(0, 4).map(rec => `
+                <a href="#/article/${rec.slug || rec.id}" class="recommended-card">
+                  <img src="${rec.image}" alt="${this.escapeHtml(rec.title)}" loading="lazy">
+                  <div class="recommended-card-body">
+                    <div class="recommended-card-cat">${rec.category || 'News'}</div>
+                    <div class="recommended-card-title">${rec.title}</div>
+                  </div>
+                </a>
+              `).join('')}
+            </div>
+          </div>
 
         </div>
 
@@ -1666,26 +1839,6 @@ class TrinityMarketsApp {
           <strong style="color: var(--text-primary);">${catData.leadTicker}</strong>
         </div>
       </div>
-
-      ${resolvedSlug === 'crypto-and-digital-assets' ? `
-        <div style="background: linear-gradient(135deg, rgba(20, 241, 149, 0.08) 0%, rgba(0, 82, 255, 0.08) 100%); border: 1px solid rgba(20, 241, 149, 0.25); border-radius: 10px; padding: 1.25rem 1.5rem; margin-bottom: 2rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
-          <div>
-            <div style="font-family: var(--font-mono); font-size: 0.7rem; font-weight: 800; color: #14f195; text-transform: uppercase; letter-spacing: 0.08em; display: flex; align-items: center; gap: 0.4rem; margin-bottom: 0.35rem;">
-              <span style="width: 6px; height: 6px; border-radius: 50%; background: #14f195; display: inline-block;"></span>
-              TRINITY CROSS-CHAIN ROUTER &bull; LIVE
-            </div>
-            <div style="font-family: var(--font-serif); font-size: 1.2rem; font-weight: 700; color: var(--text-primary); margin-bottom: 0.2rem;">
-              Trinity Swap: Base (EVM) ⇄ Solana (SVM)
-            </div>
-            <div style="font-size: 0.82rem; color: var(--text-secondary);">
-              Sub-second settlement between Solana and Base tokens with deep liquidity, plus 0% fee fiat onramp via Robinhood Connect.
-            </div>
-          </div>
-          <div style="display: flex; gap: 0.75rem; align-items: center;">
-            <a href="#/swap" class="btn-scrape-now" style="background: #14f195; color: #000; font-weight: 800; border-color: #14f195; box-shadow: 0 0 12px rgba(20, 241, 149, 0.25);">⚡ Open Trinity Swap &rarr;</a>
-          </div>
-        </div>
-      ` : ''}
 
       <div class="section-head">
         <div>
@@ -3351,13 +3504,6 @@ Adopt a barbell capital allocation: 60% high-cash-flow enterprise technology and
     `;
   }
 
-  /* ==================== PAGE VIEW 18: Instant Cross-Chain Swap & Bridge Desk ==================== */
-  renderSwapView() {
-    const container = document.getElementById('swapPageContainer');
-    if (!container) return;
-    renderSwapDesk(container, this);
-  }
-
   /* ==================== PAGE VIEW 13: Dedicated Journal Settings Page ==================== */
   renderSettingsView() {
     const container = document.getElementById('settingsPageContainer');
@@ -3448,6 +3594,33 @@ Adopt a barbell capital allocation: 60% high-cash-flow enterprise technology and
                 </button>
               </div>
               <div id="avTestFeedback" class="api-test-feedback"></div>
+            </div>
+
+            <div class="settings-row" style="flex-direction: column; align-items: flex-start; gap: 0.75rem; border-bottom: none; padding-bottom: 0; border-top: 1px solid var(--border-subtle); padding-top: 1rem;">
+              <div>
+                <div style="font-weight: 700; color: var(--text-primary);">Google AdSense Monetization</div>
+                <div style="font-size: 0.8rem; color: var(--text-secondary);">Configure your AdSense Publisher ID (ca-pub-...) and Ad Unit Slot IDs</div>
+              </div>
+              <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.6rem; width: 100%; max-width: 720px;">
+                <input type="text" id="adsensePubInput" class="market-search-input" style="padding: 0.4rem 0.75rem; font-size: 0.78rem;" placeholder="Publisher ID (ca-pub-xxxxxxxxxxxxxxxx)" value="${localStorage.getItem('trinity_adsense_pub_id') || ''}">
+                <input type="text" id="adsenseLeaderboardInput" class="market-search-input" style="padding: 0.4rem 0.75rem; font-size: 0.78rem;" placeholder="Leaderboard Slot ID (728x90)" value="${localStorage.getItem('trinity_adsense_slot_leaderboard') || ''}">
+                <input type="text" id="adsenseRailTopInput" class="market-search-input" style="padding: 0.4rem 0.75rem; font-size: 0.78rem;" placeholder="Right Rail Top Slot ID (300x250)" value="${localStorage.getItem('trinity_adsense_slot_rail_top') || ''}">
+                <input type="text" id="adsenseRailStickyInput" class="market-search-input" style="padding: 0.4rem 0.75rem; font-size: 0.78rem;" placeholder="Right Rail Sticky Slot ID (300x600)" value="${localStorage.getItem('trinity_adsense_slot_rail_sticky') || ''}">
+                <input type="text" id="adsenseInfeedInput" class="market-search-input" style="padding: 0.4rem 0.75rem; font-size: 0.78rem;" placeholder="In-Feed Native Slot ID" value="${localStorage.getItem('trinity_adsense_slot_infeed') || ''}">
+                <input type="text" id="adsenseInarticleInput" class="market-search-input" style="padding: 0.4rem 0.75rem; font-size: 0.78rem;" placeholder="In-Article Slot ID" value="${localStorage.getItem('trinity_adsense_slot_inarticle') || ''}">
+              </div>
+              <button class="btn-scrape-now" onclick="
+                const setOrClear = (id, key) => { const v = document.getElementById(id).value.trim(); if(v) localStorage.setItem(key, v); else localStorage.removeItem(key); };
+                setOrClear('adsensePubInput', 'trinity_adsense_pub_id');
+                setOrClear('adsenseLeaderboardInput', 'trinity_adsense_slot_leaderboard');
+                setOrClear('adsenseRailTopInput', 'trinity_adsense_slot_rail_top');
+                setOrClear('adsenseRailStickyInput', 'trinity_adsense_slot_rail_sticky');
+                setOrClear('adsenseInfeedInput', 'trinity_adsense_slot_infeed');
+                setOrClear('adsenseInarticleInput', 'trinity_adsense_slot_inarticle');
+                window.trinityApp.showToast('AdSense Monetization Settings Saved');
+              ">
+                Save AdSense Config
+              </button>
             </div>
           </div>
         </details>

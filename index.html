@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>TRINITY MARKETS | The Financial Intelligence Journal</title>
-  <meta name="description" id="meta-description" content="TRINITY MARKETS delivers authoritative institutional analysis across Stocks, Commercial Real Estate, Crypto &amp; Digital Assets, Private Equity, and Global Macro.">
+  <title>TRINITY NEWS | India, World, Markets, Tech, Sports &amp; Breaking Intelligence</title>
+  <meta name="description" id="meta-description" content="TRINITY NEWS delivers 24/7 breaking news and authoritative analysis across India, World, Politics, Business &amp; Markets, Cricket &amp; Sports, Entertainment, Tech &amp; AI, Auto, and Viral.">
   <meta name="keywords" content="financial news, market analysis, institutional intelligence, stocks, private equity, commercial real estate, global macro, dalal street, wall street, central bank rates">
   <meta name="author" content="TRINITY MARKETS Editorial Board">
-  <meta name="robots" content="index, follow">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 
   <!-- OpenGraph Meta Tags -->
   <meta property="og:site_name" content="TRINITY MARKETS">
@@ -53,9 +53,6 @@
 
   <!-- Main Stylesheet -->
   <link rel="stylesheet" href="styles/main.css?v=22.2">
-  <link rel="stylesheet" href="styles/swap.css?v=6.0">
-  <!-- Solana Web3 CDN for Real Mainnet SVM Bridge Execution -->
-  <script src="https://cdn.jsdelivr.net/npm/@solana/web3.js@1.95.8/lib/index.iife.min.js"></script>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><polygon points=%2250,5 95,85 5,85%22 fill=%22%23ffffff%22/><circle cx=%2250%22 cy=%2255%22 r=%2215%22 fill=%22%23000000%22/></svg>">
 </head>
 <body class="theme-dark">
@@ -97,10 +94,6 @@
         <span class="badge-count" id="bookmarkCountBadge">0</span>
       </a>
 
-      <a href="#/swap" class="topbar-btn" id="openSwapBtn" title="Trinity Swap (Base &amp; Solana)" aria-label="Trinity Swap">
-        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m16 3 4 4-4 4"/><path d="M20 7H4"/><path d="m8 21-4-4 4-4"/><path d="M4 17h16"/></svg>
-      </a>
-
       <a href="#/settings" class="topbar-btn" title="Settings" aria-label="Settings">
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0 2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
       </a>
@@ -132,18 +125,71 @@
 
     <!-- Main nav links (Focused, High-Signal Desks) -->
     <nav class="sidebar-nav" id="categoryNavMenu">
-      <!-- HERO EXECUTION DESK -->
       <div class="sidebar-nav-group">
-        <div class="sidebar-nav-label">Execution</div>
+        <div class="sidebar-nav-label">News Desks</div>
 
-        <a href="#/swap" class="sidebar-link hero-swap-link" data-route="swap" id="sidebarHeroSwap">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m16 3 4 4-4 4"/><path d="M20 7H4"/><path d="m8 21-4-4 4-4"/><path d="M4 17h16"/></svg>
-          <span>Trinity Bridge &amp; Swap</span>
+        <a href="#/" class="sidebar-link" data-route="home">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          <span>Top News &amp; Home</span>
+        </a>
+
+        <a href="#/trending" class="sidebar-link" data-route="trending">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+          <span>Breaking &amp; Trending</span>
+          <span class="sidebar-link-badge green">LIVE</span>
+        </a>
+
+        <a href="#/category/india" class="sidebar-link" data-route="category/india">
+          <span>India News</span>
+        </a>
+
+        <a href="#/category/world" class="sidebar-link" data-route="category/world">
+          <span>World &amp; Geopolitics</span>
+        </a>
+
+        <a href="#/category/politics" class="sidebar-link" data-route="category/politics">
+          <span>Politics</span>
+        </a>
+
+        <a href="#/category/stocks-and-equities" class="sidebar-link" data-route="category/stocks-and-equities">
+          <span>Business &amp; Markets</span>
+        </a>
+
+        <a href="#/category/cricket-and-sports" class="sidebar-link" data-route="category/cricket-and-sports">
+          <span>Cricket &amp; Sports</span>
+        </a>
+
+        <a href="#/category/bollywood" class="sidebar-link" data-route="category/bollywood">
+          <span>Bollywood</span>
+        </a>
+
+        <a href="#/category/hollywood" class="sidebar-link" data-route="category/hollywood">
+          <span>Hollywood</span>
+        </a>
+
+        <a href="#/category/paparazzi" class="sidebar-link" data-route="category/paparazzi">
+          <span>Paparazzi &amp; Celebrity</span>
+        </a>
+
+        <a href="#/category/ai-and-frontier-tech" class="sidebar-link" data-route="category/ai-and-frontier-tech">
+          <span>Tech &amp; AI</span>
+        </a>
+
+        <a href="#/category/auto" class="sidebar-link" data-route="category/auto">
+          <span>Auto &amp; Mobility</span>
+        </a>
+
+        <a href="#/category/education-and-careers" class="sidebar-link" data-route="category/education-and-careers">
+          <span>Education &amp; Careers</span>
+        </a>
+
+        <a href="#/category/viral" class="sidebar-link" data-route="category/viral">
+          <span>Viral &amp; Buzz</span>
         </a>
       </div>
 
       <div class="sidebar-nav-group" style="margin-top: 1rem;">
-        <div class="sidebar-nav-label">Core Desks</div>
+        <div class="sidebar-nav-label">Markets &amp; AI</div>
 
         <a href="#/charts" class="sidebar-link" data-route="charts">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
@@ -154,11 +200,6 @@
         <a href="#/category/crypto-and-digital-assets" class="sidebar-link" data-route="category/crypto-and-digital-assets">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.5 8h3.5a2 2 0 0 1 0 4H9.5V8zm0 4h4a2 2 0 0 1 0 4H9.5v-4z"/></svg>
           <span>Crypto &amp; Digital Assets</span>
-        </a>
-
-        <a href="#/" class="sidebar-link" data-route="home">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-          <span>Daily Edition</span>
         </a>
 
         <a href="#/terminal" class="sidebar-link" data-route="terminal">
@@ -182,14 +223,6 @@
         </a>
       </div>
     </nav>
-
-    <!-- Sidebar footer -->
-    <div class="sidebar-footer">
-      <div class="sidebar-mesh-status">
-        <span class="mesh-dot"></span>
-        <span class="mesh-text">Relay Protocol Online</span>
-      </div>
-    </div>
   </aside>
 
 
@@ -204,7 +237,7 @@
           <div class="dateline-left">
             <span class="dateline-date" id="currentDynamicDate">Wednesday, Sept 16, 2026</span>
             <span class="dateline-sep">&bull;</span>
-            <span class="dateline-edition">MORNING FINANCIAL INTELLIGENCE BRIEFING</span>
+            <span class="dateline-edition">TRINITY NEWS &bull; INDIA, WORLD, MARKETS &amp; SPORTS</span>
             <span class="dateline-sep">&bull;</span>
             <span class="dateline-status">LIVE EDITION</span>
           </div>
@@ -215,40 +248,118 @@
           </div>
         </div>
 
-        <!-- 1. Core 8-Asset Market Snapshot Bar (S&P 500, NASDAQ, BTC, ETH, Gold, Oil, DXY, 10Y Yield) -->
-        <div class="briefing-snapshot-wrap" id="briefingSnapshotContainer">
-          <!-- Injected by JS -->
-        </div>
-
-        <!-- 2. Daily Briefing Hero: "Why It Matters" (Narrative Synthesis) + "What Matters" (Top 5 Developments) -->
-        <div class="briefing-hero-grid" id="briefingHeroGrid">
-          <!-- Injected by JS -->
-        </div>
-
-        <!-- 3. Today's Macro & Economic Calendar Widget (High/Med/Low Importance) -->
-        <div class="briefing-calendar-widget" id="briefingCalendarWidget">
-          <!-- Injected by JS -->
-        </div>
-
-        <!-- 4. Daily Executive Dispatches & Trending Radar (12 Global Desks) -->
-        <div class="news-feed-section">
-          <div class="section-head" style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 0.75rem;">
-            <div>
-              <h2 class="section-title">Today's Executive Dispatches <span id="articleCountBadge"></span></h2>
-              <p class="section-subtitle">Real-Time Financial Intelligence &middot; 12 Global Desks &middot; 24/7 Live Coverage</p>
-            </div>
-            <div id="autonomousSyncStatusBadge" style="font-family: var(--font-mono); font-size: 0.72rem; color: #10b981; display: inline-flex; align-items: center; gap: 0.35rem; border: 1px solid rgba(16, 185, 129, 0.3); padding: 0.25rem 0.6rem; border-radius: 4px; background: rgba(16, 185, 129, 0.05);">
-              <span style="width: 7px; height: 7px; border-radius: 50%; background: #10b981; display: inline-block;"></span>
-              <span>LIVE EDITION</span>
+        <!-- Breaking News Red Ticker Bar -->
+        <div class="breaking-ticker-bar" id="breakingTickerBar">
+          <span class="breaking-ticker-badge">BREAKING</span>
+          <div class="breaking-ticker-viewport">
+            <div class="breaking-ticker-track" id="breakingTickerTrack">
+              <!-- Injected by JS -->
             </div>
           </div>
-          <!-- Trending Filter Bar -->
-          <div class="trending-filter-bar" id="trendingFilterBar">
-            <!-- Injected by JS -->
+        </div>
+
+        <!-- News18-Style Top Category Strip -->
+        <nav class="news18-desk-strip" id="news18DeskStrip" aria-label="News Desks">
+          <a href="#/" class="desk-strip-pill active" data-desk="all">Top News</a>
+          <a href="#/trending" class="desk-strip-pill breaking-pill" data-desk="trending">Breaking &amp; Live</a>
+          <a href="#/category/india" class="desk-strip-pill" data-desk="india">India</a>
+          <a href="#/category/world" class="desk-strip-pill" data-desk="world">World</a>
+          <a href="#/category/politics" class="desk-strip-pill" data-desk="politics">Politics</a>
+          <a href="#/category/stocks-and-equities" class="desk-strip-pill" data-desk="stocks-and-equities">Business &amp; Markets</a>
+          <a href="#/category/cricket-and-sports" class="desk-strip-pill" data-desk="cricket-and-sports">Cricket &amp; Sports</a>
+          <a href="#/category/bollywood" class="desk-strip-pill" data-desk="bollywood">Bollywood</a>
+          <a href="#/category/hollywood" class="desk-strip-pill" data-desk="hollywood">Hollywood</a>
+          <a href="#/category/paparazzi" class="desk-strip-pill" data-desk="paparazzi">Paparazzi</a>
+          <a href="#/category/ai-and-frontier-tech" class="desk-strip-pill" data-desk="ai-and-frontier-tech">Tech &amp; AI</a>
+          <a href="#/category/auto" class="desk-strip-pill" data-desk="auto">Auto</a>
+          <a href="#/category/education-and-careers" class="desk-strip-pill" data-desk="education-and-careers">Education</a>
+          <a href="#/category/viral" class="desk-strip-pill" data-desk="viral">Viral</a>
+          <a href="#/category/crypto-and-digital-assets" class="desk-strip-pill" data-desk="crypto-and-digital-assets">Crypto</a>
+        </nav>
+
+        <!-- Top Leaderboard AdSense Unit (728x90 / Responsive) -->
+        <div class="ad-slot-wrap ad-slot-leaderboard" id="adSlotLeaderboard"></div>
+
+        <!-- Desktop 2-Column Portal Layout (Main Feed + Sticky Right Rail) -->
+        <div class="portal-desktop-grid">
+          <div class="portal-main-col">
+            <!-- 1. Core 8-Asset Market Snapshot Bar (S&P 500, NASDAQ, BTC, ETH, Gold, Oil, DXY, 10Y Yield) -->
+            <div class="briefing-snapshot-wrap" id="briefingSnapshotContainer">
+              <!-- Injected by JS -->
+            </div>
+
+            <!-- 2. Daily Briefing Hero: "Why It Matters" (Narrative Synthesis) + "What Matters" (Top 5 Developments) -->
+            <div class="briefing-hero-grid" id="briefingHeroGrid">
+              <!-- Injected by JS -->
+            </div>
+
+            <!-- 3. Today's Macro & Economic Calendar Widget (High/Med/Low Importance) -->
+            <div class="briefing-calendar-widget" id="briefingCalendarWidget">
+              <!-- Injected by JS -->
+            </div>
+
+            <!-- 3b. Visual Web Stories (9:16 Discover Carousel) -->
+            <div class="web-stories-section" id="webStoriesSection">
+              <div class="section-head" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.85rem;">
+                <div>
+                  <h2 class="section-title" style="font-size:1.15rem;">Visual Web Stories</h2>
+                  <p class="section-subtitle" style="font-size:0.75rem;">Swipeable 9:16 Stories &middot; Bollywood, Paparazzi, Cricket &amp; Viral</p>
+                </div>
+                <span style="font-family:var(--font-mono);font-size:0.65rem;color:#ef4444;font-weight:800;letter-spacing:0.06em;">TAP TO VIEW</span>
+              </div>
+              <div class="web-stories-strip" id="webStoriesStrip">
+                <!-- Injected by JS -->
+              </div>
+            </div>
+
+            <!-- 4. Daily Executive Dispatches & Trending Radar (All News Desks) -->
+            <div class="news-feed-section">
+              <div class="section-head" style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 0.75rem;">
+                <div>
+                  <h2 class="section-title">Latest News &amp; Top Dispatches <span id="articleCountBadge"></span></h2>
+                  <p class="section-subtitle">24/7 Real-Time Coverage &middot; India, World, Politics, Markets, Cricket, Tech &amp; Entertainment</p>
+                </div>
+                <div id="autonomousSyncStatusBadge" style="font-family: var(--font-mono); font-size: 0.72rem; color: #10b981; display: inline-flex; align-items: center; gap: 0.35rem; border: 1px solid rgba(16, 185, 129, 0.3); padding: 0.25rem 0.6rem; border-radius: 4px; background: rgba(16, 185, 129, 0.05);">
+                  <span style="width: 7px; height: 7px; border-radius: 50%; background: #10b981; display: inline-block;"></span>
+                  <span>LIVE EDITION</span>
+                </div>
+              </div>
+              <!-- Trending Filter Bar -->
+              <div class="trending-filter-bar" id="trendingFilterBar">
+                <!-- Injected by JS -->
+              </div>
+              <div class="news-cards-grid" id="newsCardsGrid">
+                <!-- Injected by JS: Daily AI-Generated & Trending Cards -->
+              </div>
+            </div>
           </div>
-          <div class="news-cards-grid" id="newsCardsGrid">
-            <!-- Injected by JS: Daily AI-Generated & Trending Cards -->
-          </div>
+
+          <!-- Desktop Right Rail (Sticky AdSense + Live Breaking Wire) -->
+          <aside class="portal-right-rail" aria-label="Live Wire and Sponsored">
+            <div class="ad-slot-wrap ad-slot-rail" id="adSlotRailTop"></div>
+
+            <div class="rail-widget">
+              <div class="rail-widget-head">
+                <span class="rail-widget-title"><span class="rail-live-dot"></span> LIVE BREAKING WIRE</span>
+                <a href="#/trending" style="font-family: var(--font-mono); font-size: 0.66rem; color: #10b981; text-decoration: none; font-weight: 700;">ALL &rarr;</a>
+              </div>
+              <div class="rail-wire-list" id="railBreakingWire">
+                <!-- Injected by JS -->
+              </div>
+            </div>
+
+            <div class="rail-widget">
+              <div class="rail-widget-head">
+                <span class="rail-widget-title">🏏 CRICKET &amp; SPORTS PULSE</span>
+                <a href="#/category/cricket-and-sports" style="font-family: var(--font-mono); font-size: 0.66rem; color: #10b981; text-decoration: none; font-weight: 700;">ALL &rarr;</a>
+              </div>
+              <div class="rail-wire-list" id="railCricketWidget">
+                <!-- Injected by JS -->
+              </div>
+            </div>
+
+            <div class="ad-slot-wrap ad-slot-rail" id="adSlotRailSticky"></div>
+          </aside>
         </div>
 
         <!-- Central Bank Rate Radar -->
@@ -401,11 +512,6 @@
         <div class="calendar-page-container" id="calendarPageContainer"></div>
       </section>
 
-      <!-- PAGE VIEW 18: Trinity Instant Swap & Cross-Chain Desk -->
-      <section id="viewSwap" class="app-page-view hidden">
-        <div class="swap-page-container" id="swapPageContainer"></div>
-      </section>
-
     </main>
 
     <!-- Footer -->
@@ -517,6 +623,11 @@
   <aside class="explain-move-drawer hidden" id="explainMoveDrawer" aria-label="Explain This Move">
     <!-- Injected dynamically by js/app.js -->
   </aside>
+
+  <!-- Web Story Fullscreen Modal Viewer -->
+  <div class="web-story-modal hidden" id="webStoryModal" role="dialog" aria-modal="true" aria-label="Web Story Viewer">
+    <div class="web-story-card-frame" id="webStoryFrame"></div>
+  </div>
 
   <!-- Scripts -->
   <script type="module" src="js/app.js?v=25.2"></script>

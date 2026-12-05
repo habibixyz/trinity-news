@@ -79,12 +79,13 @@ function getApiKey() {
   return null;
 }
 
-// Strip external publisher names and bylines
+// Strip external publisher names, CDATA wrappers, and bylines
 function cleanHeadline(title) {
-  if (!title) return 'Financial Intelligence Update';
+  if (!title) return 'Trinity News Update';
   let clean = title
-    .replace(/\s*-\s*[A-Za-z0-9\.\s]+$/, '') // Strip trailing "- Reuters", "- Bloomberg", "- economictimes.com"
-    .replace(/\s*\|\s*[A-Za-z0-9\.\s]+$/, '') // Strip trailing "| CNBC"
+    .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/gi, '$1')
+    .replace(/\s*-\s*(News18|Reuters|Bloomberg|CNBC|CNN|BBC|AP|AFP|[A-Za-z0-9\.]+\.(com|in|org))$/i, '')
+    .replace(/\s*\|\s*[A-Za-z0-9\.\s]+$/, '')
     .replace(/\s*—\s*[A-Za-z0-9\.\s]+$/, '')
     .replace(/&amp;/g, '&')
     .replace(/&quot;/g, '"')
@@ -100,6 +101,7 @@ function cleanHeadline(title) {
 function cleanHtml(str) {
   if (!str) return '';
   return str
+    .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/gi, '$1')
     .replace(/&lt;/g, '<')
     .replace(/&gt;/g, '>')
     .replace(/&amp;/g, '&')
@@ -146,6 +148,7 @@ const DESKS = [
     name: 'Trending & Market Movers',
     slug: 'trending',
     feedUrls: [
+      'https://www.news18.com/commonfeeds/v1/eng/rss/latest.xml',
       'https://news.google.com/rss/headlines/section/topic/BUSINESS?hl=en-US&gl=US&ceid=US:en',
       'https://news.google.com/rss?hl=en-US&gl=US&ceid=US:en'
     ],
@@ -168,6 +171,7 @@ const DESKS = [
     name: 'AI & Frontier Tech',
     slug: 'ai-and-frontier-tech',
     feedUrls: [
+      'https://www.news18.com/commonfeeds/v1/eng/rss/tech.xml',
       'https://news.google.com/rss/headlines/section/topic/TECHNOLOGY?hl=en-US&gl=US&ceid=US:en'
     ],
     query: 'nvidia+artificial+intelligence+chips+openai+semiconductor+capex',
@@ -186,6 +190,9 @@ const DESKS = [
   {
     name: 'Stocks & Equities',
     slug: 'stocks-and-equities',
+    feedUrls: [
+      'https://www.news18.com/commonfeeds/v1/eng/rss/business.xml'
+    ],
     query: 'stocks+wall+street+earnings+sp500+nasdaq',
     author: {
       name: 'Marcus Vance',
@@ -348,13 +355,208 @@ const DESKS = [
     ],
     region: 'Frankfurt / Geneva',
     articleCount: IS_FAST_MODE ? 2 : 5
+  },
+  // News18 Full-Spectrum Desks (India, World, Politics, Cricket & Sports, Movies, Auto, Education, Viral)
+  {
+    name: 'India News',
+    slug: 'india',
+    feedUrls: ['https://www.news18.com/commonfeeds/v1/eng/rss/india.xml'],
+    query: 'india+news+delhi+mumbai+parliament+supreme+court',
+    author: {
+      name: 'Aarav Menon',
+      role: 'Senior National Affairs Editor',
+      avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&auto=format&fit=crop&q=80'
+    },
+    images: ['https://images.unsplash.com/photo-1570168007204-dfb528c6958f?w=1200&auto=format&fit=crop&q=80'],
+    region: 'New Delhi / India',
+    articleCount: IS_FAST_MODE ? 2 : 6
+  },
+  {
+    name: 'World & Geopolitics',
+    slug: 'world',
+    feedUrls: ['https://www.news18.com/commonfeeds/v1/eng/rss/world.xml'],
+    query: 'world+news+global+diplomacy+summit+international',
+    author: {
+      name: 'Sonia Verma',
+      role: 'International Affairs Correspondent',
+      avatar: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=150&auto=format&fit=crop&q=80'
+    },
+    images: ['https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1200&auto=format&fit=crop&q=80'],
+    region: 'Global Desk',
+    articleCount: IS_FAST_MODE ? 2 : 6
+  },
+  {
+    name: 'Politics',
+    slug: 'politics',
+    feedUrls: ['https://www.news18.com/commonfeeds/v1/eng/rss/politics.xml'],
+    query: 'politics+election+parliament+policy+government',
+    author: {
+      name: 'Rohan Kulkarni',
+      role: 'Chief Political Correspondent',
+      avatar: 'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=150&auto=format&fit=crop&q=80'
+    },
+    images: ['https://images.unsplash.com/photo-1541872703-74c5e44368f9?w=1200&auto=format&fit=crop&q=80'],
+    region: 'New Delhi / Capitals',
+    articleCount: IS_FAST_MODE ? 2 : 5
+  },
+  {
+    name: 'Cricket & Sports',
+    slug: 'cricket-and-sports',
+    feedUrls: [
+      'https://www.news18.com/commonfeeds/v1/eng/rss/cricket.xml',
+      'https://www.news18.com/commonfeeds/v1/eng/rss/sports.xml'
+    ],
+    query: 'cricket+ipl+icc+test+match+sports+football',
+    author: {
+      name: 'Vikramaditya Rao',
+      role: 'Sports & Cricket Desk Lead',
+      avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150&auto=format&fit=crop&q=80'
+    },
+    images: ['https://images.unsplash.com/photo-1531415074968-036ba1b575da?w=1200&auto=format&fit=crop&q=80'],
+    region: 'Stadiums / Global',
+    articleCount: IS_FAST_MODE ? 2 : 8
+  },
+  {
+    name: 'Bollywood',
+    slug: 'bollywood',
+    feedUrls: ['https://www.news18.com/commonfeeds/v1/eng/rss/movies/bollywood.xml'],
+    query: 'bollywood+hindi+cinema+box+office+mumbai+ott',
+    author: {
+      name: 'Meera Kapoor',
+      role: 'Bollywood & Cinema Editor',
+      avatar: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?w=150&auto=format&fit=crop&q=80'
+    },
+    images: ['https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=1200&auto=format&fit=crop&q=80'],
+    region: 'Mumbai / Film City',
+    articleCount: IS_FAST_MODE ? 2 : 7
+  },
+  {
+    name: 'Hollywood',
+    slug: 'hollywood',
+    feedUrls: ['https://www.news18.com/commonfeeds/v1/eng/rss/movies/hollywood.xml'],
+    query: 'hollywood+movies+oscars+box+office+netflix+disney',
+    author: {
+      name: 'Julian Mercer',
+      role: 'Hollywood & Global Cinema Correspondent',
+      avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&auto=format&fit=crop&q=80'
+    },
+    images: ['https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=1200&auto=format&fit=crop&q=80'],
+    region: 'Los Angeles / Hollywood',
+    articleCount: IS_FAST_MODE ? 2 : 7
+  },
+  {
+    name: 'Paparazzi & Celebrity',
+    slug: 'paparazzi',
+    feedUrls: ['https://www.news18.com/commonfeeds/v1/eng/rss/entertainment.xml'],
+    query: 'celebrity+paparazzi+spotted+red+carpet+fashion+airport+look',
+    author: {
+      name: 'Rhea Malhotra',
+      role: 'Celebrity & Paparazzi Wire Editor',
+      avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80'
+    },
+    images: ['https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=1200&auto=format&fit=crop&q=80'],
+    region: 'Mumbai / Beverly Hills',
+    articleCount: IS_FAST_MODE ? 2 : 6
+  },
+  {
+    name: 'Auto & Mobility',
+    slug: 'auto',
+    feedUrls: ['https://www.news18.com/commonfeeds/v1/eng/rss/auto.xml'],
+    query: 'automobile+cars+suv+ev+electric+vehicle+launch',
+    author: {
+      name: 'Kabir Sethi',
+      role: 'Automotive & Mobility Editor',
+      avatar: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=150&auto=format&fit=crop&q=80'
+    },
+    images: ['https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=1200&auto=format&fit=crop&q=80'],
+    region: 'Mobility Desk',
+    articleCount: IS_FAST_MODE ? 2 : 6
+  },
+  {
+    name: 'Education & Careers',
+    slug: 'education-and-careers',
+    feedUrls: ['https://www.news18.com/commonfeeds/v1/eng/rss/education-career.xml'],
+    query: 'education+exams+university+admissions+careers',
+    author: {
+      name: 'Ananya Sharma',
+      role: 'Education & Careers Correspondent',
+      avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80'
+    },
+    images: ['https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=1200&auto=format&fit=crop&q=80'],
+    region: 'Education Desk',
+    articleCount: IS_FAST_MODE ? 2 : 4
+  },
+  {
+    name: 'Viral & Buzz',
+    slug: 'viral',
+    feedUrls: ['https://www.news18.com/commonfeeds/v1/eng/rss/viral.xml'],
+    query: 'viral+trending+social+media+internet',
+    author: {
+      name: 'TRINITY Viral Desk',
+      role: 'Social & Digital Culture Team',
+      avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80'
+    },
+    images: ['https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=1200&auto=format&fit=crop&q=80'],
+    region: 'Digital Pulse',
+    articleCount: IS_FAST_MODE ? 2 : 4
   }
 ];
 
-// Scrape helper for any RSS feed or query
+// Score story click-through & viral potential (prioritizes breaking, numbers, high-interest entities, and real photos)
+function scoreClickPotential(item) {
+  let score = 50;
+  const text = `${item.rawHeadline} ${item.snippet || ''}`.toLowerCase();
+
+  // Recency boost (last 6h gets up to +25, last 24h gets +10)
+  const ageHours = Math.max(0, (Date.now() - new Date(item.date).getTime()) / 3600000);
+  if (ageHours <= 3) score += 25;
+  else if (ageHours <= 6) score += 18;
+  else if (ageHours <= 12) score += 12;
+  else if (ageHours <= 24) score += 6;
+
+  // Real editorial photo boost
+  if (item.image) score += 15;
+
+  // Quantitative / concrete data boost (numbers, %, $, Rs, crore)
+  if (/\b\d+(\.\d+)?%|\$\d+|rs\s*\d+|\d+\s*(crore|lakh|billion|million|trillion|runs|wickets)/i.test(text)) {
+    score += 12;
+  }
+
+  // High-CTR breaking & curiosity signals
+  const highCtrTerms = [
+    'breaking', 'just in', 'alert', 'exclusive', 'viral', 'watch', 'revealed',
+    'record', 'surge', 'crash', 'plunge', 'rally', 'soars', 'jumps', 'slumps',
+    'wins', 'beats', 'shock', 'big', 'major', 'top', 'best', 'new', 'launch',
+    'trailer', 'box office', 'ipl', 'icc', 'virat', 'rohit', 'dhoni', 'bitcoin',
+    'btc', 'ethereum', 'nvidia', 'apple', 'tesla', 'sensex', 'nifty', 'rbi',
+    'fed', 'trump', 'modi', 'bollywood', 'hollywood', 'spotted', 'airport'
+  ];
+  let termHits = 0;
+  for (const term of highCtrTerms) {
+    if (text.includes(term)) termHits++;
+  }
+  score += Math.min(termHits * 6, 30);
+
+  return score;
+}
+
+// Extract clean SEO keywords from headline & desk
+function extractSeoKeywords(headline, deskName) {
+  const stopWords = new Set(['the', 'and', 'for', 'with', 'that', 'this', 'from', 'into', 'over', 'after', 'amid', 'amidst', 'says', 'will', 'have', 'has', 'are', 'was', 'were', 'its', 'his', 'her', 'their', 'about', 'what', 'when', 'where', 'which', 'while', 'how', 'why', 'new', 'more', 'than', 'out', 'all', 'not', 'but']);
+  const words = (headline || '')
+    .toLowerCase()
+    .replace(/[^a-z0-9\s]/g, ' ')
+    .split(/\s+/)
+    .filter(w => w.length >= 4 && !stopWords.has(w));
+  const unique = [...new Set(words)].slice(0, 8);
+  return [deskName, 'TRINITY NEWS', ...unique];
+}
+
+// Scrape helper for any RSS feed or query (fetches candidate pool & picks highest-CTR stories)
 async function scrapeNewsItems(desk, limit = 6) {
   const seenHeadlines = new Set();
-  const results = [];
+  const candidates = [];
+  const poolLimit = Math.max(limit * 4, 28);
 
   const urlsToTry = [];
   if (desk.feedUrls && desk.feedUrls.length > 0) {
@@ -365,7 +567,7 @@ async function scrapeNewsItems(desk, limit = 6) {
   }
 
   for (const url of urlsToTry) {
-    if (results.length >= limit) break;
+    if (candidates.length >= poolLimit) break;
     try {
       const res = await fetch(url, {
         headers: { 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) TRINITY/3.0' }
@@ -376,11 +578,12 @@ async function scrapeNewsItems(desk, limit = 6) {
       const itemMatches = xml.match(/<item>[\s\S]*?<\/item>/g) || [];
 
       for (const rawItem of itemMatches) {
-        if (results.length >= limit) break;
+        if (candidates.length >= poolLimit) break;
 
-        const titleMatch = rawItem.match(/<title>(.*?)<\/title>/);
-        const descMatch = rawItem.match(/<description>(.*?)<\/description>/);
-        const pubMatch = rawItem.match(/<pubDate>(.*?)<\/pubDate>/);
+        const titleMatch = rawItem.match(/<title>([\s\S]*?)<\/title>/);
+        const descMatch = rawItem.match(/<description>([\s\S]*?)<\/description>/);
+        const pubMatch = rawItem.match(/<pubDate>([\s\S]*?)<\/pubDate>/);
+        const mediaMatch = rawItem.match(/<media:content[^>]+url=["']([^"']+)["']/i) || rawItem.match(/<enclosure[^>]+url=["']([^"']+)["']/i);
 
         const rawTitle = titleMatch ? titleMatch[1] : '';
         const headline = cleanHeadline(rawTitle);
@@ -392,17 +595,25 @@ async function scrapeNewsItems(desk, limit = 6) {
 
         const snippet = cleanHtml(descMatch ? descMatch[1] : '');
         const pubDate = pubMatch ? new Date(pubMatch[1]) : new Date();
+        const itemImage = mediaMatch ? mediaMatch[1].trim() : null;
 
-        results.push({
+        const candidate = {
           rawHeadline: headline,
           snippet: snippet.slice(0, 350),
-          date: pubDate
-        });
+          date: pubDate,
+          image: itemImage
+        };
+        candidate.clickScore = scoreClickPotential(candidate);
+        candidates.push(candidate);
       }
     } catch (err) {
       console.warn(`  [SCRAPER NOTE] Failed to fetch feed ${url.slice(0, 50)}...:`, err.message);
     }
   }
+
+  // Rank candidates by highest click-through potential & return top `limit`
+  candidates.sort((a, b) => b.clickScore - a.clickScore);
+  const results = candidates.slice(0, limit);
 
   if (results.length === 0) {
     console.warn(`  [SCRAPER NOTE] Empty feed results for ${desk.name}. Injecting institutional reserve telemetry.`);
@@ -737,22 +948,31 @@ async function main() {
       }
 
       const headlineText = cleanHeadline(synthesized.title || realItem.rawHeadline);
-      const img = resolveEditorialImage(headlineText, desk.slug, usedImagesInEdition);
+      const img = realItem.image || resolveEditorialImage(headlineText, desk.slug, usedImagesInEdition);
       const isLead = (totalCount === 1);
       const isTrending = desk.isTrendingDesk || j === 0 || totalCount <= 8;
       if (isTrending) trendingCount++;
+
+      const seoKeywords = extractSeoKeywords(headlineText, desk.name);
+      const publishedIso = (realItem.date instanceof Date && !isNaN(realItem.date))
+        ? realItem.date.toISOString()
+        : new Date().toISOString();
+      const cleanSub = cleanHtml(synthesized.subtitle);
 
       const article = {
         id: `art-live-${Date.now()}-${totalCount}`,
         slug: slugify(synthesized.title || realItem.rawHeadline),
         isLead: isLead,
         isTrending: isTrending,
+        clickScore: realItem.clickScore || 75,
         trendingScore: isTrending ? Math.floor(92 + (8 - Math.min(totalCount, 8))) : null,
         trendingRank: isTrending ? totalCount : null,
         trendingBadge: isTrending ? '🔥 TRENDING NOW' : null,
         trendingVelocity: isTrending ? `+${110 + (totalCount * 9)}% volume surge` : null,
-        title: cleanHeadline(synthesized.title || realItem.rawHeadline),
-        subtitle: cleanHtml(synthesized.subtitle),
+        title: headlineText,
+        seoTitle: `${headlineText.slice(0, 58)}${headlineText.length > 58 ? '…' : ''} | TRINITY NEWS`,
+        metaDescription: cleanSub.slice(0, 158),
+        subtitle: cleanSub,
         category: desk.name,
         categorySlug: desk.slug,
         region: desk.region,
@@ -762,10 +982,11 @@ async function main() {
           avatar: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=150&auto=format&fit=crop&q=80'
         },
         date: todayStr,
+        publishedIso: publishedIso,
         readTime: synthesized.readTime || '5 min read',
         image: img,
-        caption: `TRINITY MARKETS · ${desk.name} Desk · Institutional Analysis`,
-        tags: [desk.name, 'Market Intelligence', isTrending ? 'Trending' : 'Capital Flows'],
+        caption: `TRINITY NEWS · ${desk.name} Desk`,
+        tags: seoKeywords,
         takeaways: (synthesized.takeaways || []).map(t => cleanHtml(t)),
         content: sanitizeArticleContent(synthesized.content),
         verifiedSourceEvent: cleanHeadline(realItem.rawHeadline)
@@ -811,14 +1032,130 @@ async function main() {
   };
   fs.writeFileSync(metaPath, JSON.stringify(metadata, null, 2), 'utf8');
 
+  // Auto-generate SEO sitemaps (sitemap.xml, news-sitemap.xml) & RSS 2.0 feed (rss.xml)
+  generateSeoFiles(allArticles, DESKS);
+
   console.log('\n================================================================================');
   console.log(`✅ SUCCESS: Published ${allArticles.length} authentic, full-length original articles!`);
   console.log(`🔥 Trending Dispatches: ${trendingCount} articles tagged with live velocity & rank.`);
+  console.log(`🔍 SEO Auto-Updated: sitemap.xml, news-sitemap.xml, and rss.xml`);
   console.log(`📁 File: ${outputPath}`);
   console.log(`👥 Authors: 100% Re-attributed to TRINITY Institutional Masthead.`);
   console.log(`🚫 Third-Party Wire Tags: Stripped completely for proprietary publication.`);
   console.log(`⏱️ Article Depth: Every article is a rich 450-550 word full-length report with 3 takeaways.`);
   console.log('================================================================================\n');
+}
+
+function xmlEscape(str) {
+  return String(str || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&apos;');
+}
+
+function generateSeoFiles(articles, desks) {
+  const baseUrl = (process.env.SITE_URL || 'https://trinitymarkets.com').replace(/\/+$/, '');
+  const nowIso = new Date().toISOString();
+
+  // 0. Pre-render real static SEO HTML pages at /news/<slug>.html for Google Search & Discover
+  const newsDir = path.join(ROOT_DIR, 'news');
+  if (!fs.existsSync(newsDir)) {
+    fs.mkdirSync(newsDir, { recursive: true });
+  } else {
+    // Prune previous edition HTML files so git stays lightweight over time
+    for (const f of fs.readdirSync(newsDir)) {
+      if (f.endsWith('.html')) fs.unlinkSync(path.join(newsDir, f));
+    }
+  }
+  for (const a of articles) {
+    const slug = a.slug || a.id;
+    const pageUrl = `${baseUrl}/news/${slug}.html`;
+    const interactiveUrl = `/#/article/${slug}`;
+    const schemaJson = JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'NewsArticle',
+      headline: a.title,
+      description: a.metaDescription || a.subtitle || '',
+      image: [a.image || ''],
+      datePublished: a.publishedIso || nowIso,
+      dateModified: a.publishedIso || nowIso,
+      articleSection: a.category || 'News',
+      keywords: (a.tags || []).join(', '),
+      author: { '@type': 'Organization', name: 'TRINITY NEWS' },
+      publisher: { '@type': 'Organization', name: 'TRINITY NEWS' }
+    });
+    const staticHtml = `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>${xmlEscape(a.seoTitle || a.title + ' | TRINITY NEWS')}</title>
+  <meta name="description" content="${xmlEscape(a.metaDescription || a.subtitle || '')}">
+  <meta name="keywords" content="${xmlEscape((a.tags || []).join(', '))}">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <link rel="canonical" href="${xmlEscape(pageUrl)}">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="TRINITY NEWS">
+  <meta property="og:title" content="${xmlEscape(a.title)}">
+  <meta property="og:description" content="${xmlEscape(a.metaDescription || a.subtitle || '')}">
+  <meta property="og:url" content="${xmlEscape(pageUrl)}">
+  <meta property="og:image" content="${xmlEscape(a.image || '')}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="${xmlEscape(a.title)}">
+  <meta name="twitter:description" content="${xmlEscape(a.metaDescription || a.subtitle || '')}">
+  <meta name="twitter:image" content="${xmlEscape(a.image || '')}">
+  <script type="application/ld+json">${schemaJson}</script>
+  <link rel="stylesheet" href="/styles/main.css?v=22.2">
+</head>
+<body class="theme-dark" style="padding: 1.5rem; max-width: 900px; margin: 0 auto;">
+  <header style="display:flex;justify-content:space-between;align-items:center;padding-bottom:1rem;border-bottom:1px solid var(--border-subtle);margin-bottom:1.5rem;">
+    <a href="/" style="font-weight:900;font-size:1.15rem;color:var(--text-primary);text-decoration:none;">TRINITY NEWS</a>
+    <a href="${xmlEscape(interactiveUrl)}" style="font-family:var(--font-mono);font-size:0.75rem;color:#10b981;text-decoration:none;font-weight:700;">Open Interactive Edition &rarr;</a>
+  </header>
+  <article>
+    <div style="font-family:var(--font-mono);font-size:0.72rem;color:#10b981;font-weight:700;text-transform:uppercase;margin-bottom:0.5rem;">${xmlEscape(a.category)} &bull; ${xmlEscape(a.date)} &bull; ${xmlEscape(a.readTime)}</div>
+    <h1 style="font-family:var(--font-serif);font-size:2rem;line-height:1.2;margin:0 0 0.75rem;">${xmlEscape(a.title)}</h1>
+    <p style="font-size:1.05rem;color:var(--text-secondary);line-height:1.5;margin:0 0 1.25rem;">${xmlEscape(a.subtitle || '')}</p>
+    ${a.image ? `<img src="${xmlEscape(a.image)}" alt="${xmlEscape(a.title)}" style="width:100%;max-height:460px;object-fit:cover;border-radius:8px;margin-bottom:1.5rem;">` : ''}
+    <div class="article-body" style="line-height:1.75;font-size:1.02rem;">${a.content || ''}</div>
+  </article>
+  <footer style="margin-top:2.5rem;padding-top:1rem;border-top:1px solid var(--border-subtle);display:flex;justify-content:space-between;font-size:0.8rem;color:var(--text-muted);">
+    <span>&copy; 2026 TRINITY NEWS</span>
+    <a href="/" style="color:#10b981;text-decoration:none;">Back to Top News &rarr;</a>
+  </footer>
+</body>
+</html>`;
+    fs.writeFileSync(path.join(newsDir, `${slug}.html`), staticHtml, 'utf8');
+  }
+
+  // 1. Standard sitemap.xml (Home, Desks, and all 120+ real /news/<slug>.html Articles)
+  const staticUrls = [
+    { loc: `${baseUrl}/`, changefreq: 'hourly', priority: '1.0' },
+    { loc: `${baseUrl}/#/trending`, changefreq: 'hourly', priority: '0.9' },
+    { loc: `${baseUrl}/#/charts`, changefreq: 'hourly', priority: '0.8' },
+    { loc: `${baseUrl}/#/terminal`, changefreq: 'daily', priority: '0.8' },
+    ...desks.map(d => ({ loc: `${baseUrl}/#/category/${d.slug}`, changefreq: 'hourly', priority: '0.8' }))
+  ];
+
+  const articleUrls = articles.map(a => ({
+    loc: `${baseUrl}/news/${a.slug || a.id}.html`,
+    lastmod: a.publishedIso || nowIso,
+    changefreq: 'daily',
+    priority: a.isTrending ? '0.9' : '0.8'
+  }));
+
+  const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[...staticUrls, ...articleUrls].map(u => `  <url>\n    <loc>${xmlEscape(u.loc)}</loc>${u.lastmod ? `\n    <lastmod>${xmlEscape(u.lastmod)}</lastmod>` : ''}\n    <changefreq>${u.changefreq}</changefreq>\n    <priority>${u.priority}</priority>\n  </url>`).join('\n')}\n</urlset>\n`;
+  fs.writeFileSync(path.join(ROOT_DIR, 'sitemap.xml'), sitemapXml, 'utf8');
+
+  // 2. Google News XML Sitemap (news-sitemap.xml)
+  const newsSitemapXml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"\n        xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">\n${articles.slice(0, 100).map(a => `  <url>\n    <loc>${xmlEscape(`${baseUrl}/news/${a.slug || a.id}.html`)}</loc>\n    <news:news>\n      <news:publication>\n        <news:name>TRINITY NEWS</news:name>\n        <news:language>en</news:language>\n      </news:publication>\n      <news:publication_date>${xmlEscape(a.publishedIso || nowIso)}</news:publication_date>\n      <news:title>${xmlEscape(a.title)}</news:title>\n      <news:keywords>${xmlEscape((a.tags || []).join(', '))}</news:keywords>\n    </news:news>\n  </url>`).join('\n')}\n</urlset>\n`;
+  fs.writeFileSync(path.join(ROOT_DIR, 'news-sitemap.xml'), newsSitemapXml, 'utf8');
+
+  // 3. RSS 2.0 Feed (rss.xml) for top 50 high-CTR stories
+  const rssXml = `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0">\n  <channel>\n    <title>TRINITY NEWS — Top Breaking Stories</title>\n    <link>${xmlEscape(baseUrl)}/</link>\n    <description>Automated daily top news across India, World, Politics, Finance, Crypto, Stocks, Bollywood, Hollywood, Sports &amp; Auto.</description>\n    <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>\n${articles.slice(0, 50).map(a => `    <item>\n      <title>${xmlEscape(a.title)}</title>\n      <link>${xmlEscape(`${baseUrl}/news/${a.slug || a.id}.html`)}</link>\n      <description>${xmlEscape(a.metaDescription || a.subtitle)}</description>\n      <category>${xmlEscape(a.category)}</category>\n      <pubDate>${new Date(a.publishedIso || nowIso).toUTCString()}</pubDate>\n      <guid isPermaLink="false">${xmlEscape(a.id)}</guid>\n    </item>`).join('\n')}\n  </channel>\n</rss>\n`;
+  fs.writeFileSync(path.join(ROOT_DIR, 'rss.xml'), rssXml, 'utf8');
 }
 
 main().catch(err => {

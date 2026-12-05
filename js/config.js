@@ -41,6 +41,16 @@ export const CONFIG = {
   // Article generation cache validity — auto-expires at midnight daily
   ARTICLE_REFRESH_HOURS: 20,
 
+  // Google AdSense Monetization Defaults (can also be overridden in #/settings)
+  ADSENSE: {
+    PUB_ID: '',
+    SLOT_LEADERBOARD: '',
+    SLOT_RAIL_TOP: '',
+    SLOT_RAIL_STICKY: '',
+    SLOT_INFEED: '',
+    SLOT_INARTICLE: ''
+  },
+
   // How many total articles to generate per day
   DAILY_ARTICLES_COUNT: 100,
 

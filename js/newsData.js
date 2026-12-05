@@ -76,12 +76,97 @@ export const CATEGORY_MAP = {
     icon: "🏦",
     leadTicker: "JPMorgan: $228.40 (+0.4%)"
   },
-  // URL Aliases & Fallbacks
+  // News18-Style General & All-News Desks
   "india": {
-    name: "Indian Markets & Dalal St",
-    tagline: "NIFTY 50, SENSEX, FII/DII Inflows, India Capex & Sovereign Tech Hubs",
+    name: "India News",
+    tagline: "National Affairs, Governance, States, Infrastructure & Breaking India Dispatches",
     icon: "🇮🇳",
     leadTicker: "NIFTY 50: 25,380.45 (+0.62%)"
+  },
+  "world": {
+    name: "World & Geopolitics",
+    tagline: "International Affairs, Diplomacy, Global Conflicts & Cross-Border Developments",
+    icon: "🌍",
+    leadTicker: "Global Pulse: Active"
+  },
+  "politics": {
+    name: "Politics",
+    tagline: "Parliament, Elections, Policy Debates & Cabinet Decisions",
+    icon: "🏛️",
+    leadTicker: "Policy Desk: Live"
+  },
+  "cricket-and-sports": {
+    name: "Cricket & Sports",
+    tagline: "Live Cricket Scores, IPL, ICC Tournaments, Football, Olympics & Athletics",
+    icon: "🏏",
+    leadTicker: "Match Center: Live"
+  },
+  "entertainment": {
+    name: "Entertainment & Movies",
+    tagline: "Bollywood, Hollywood, OTT Releases, Box Office & Celebrity News",
+    icon: "🎬",
+    leadTicker: "Showbiz Desk: Live"
+  },
+  "bollywood": {
+    name: "Bollywood",
+    tagline: "Hindi Cinema, Box Office Collections, OTT Premieres & Mumbai Studios",
+    icon: "🎥",
+    leadTicker: "Bollywood Desk: Live"
+  },
+  "hollywood": {
+    name: "Hollywood",
+    tagline: "Global Cinema, Oscars, Streaming Giants, Box Office & Studio Releases",
+    icon: "🌟",
+    leadTicker: "Hollywood Desk: Live"
+  },
+  "paparazzi": {
+    name: "Paparazzi & Celebrity",
+    tagline: "Red Carpet Spottings, Celebrity Fashion, Viral Sightings & Showbiz Buzz",
+    icon: "📸",
+    leadTicker: "Paparazzi Wire: Live"
+  },
+  "auto": {
+    name: "Auto & Mobility",
+    tagline: "Car & Bike Launches, EVs, Reviews & Mobility Infrastructure",
+    icon: "🚗",
+    leadTicker: "Auto Desk: Live"
+  },
+  "education-and-careers": {
+    name: "Education & Careers",
+    tagline: "Board Results, Competitive Exams, Admissions & Campus Updates",
+    icon: "🎓",
+    leadTicker: "Education Desk: Live"
+  },
+  "viral": {
+    name: "Viral & Buzz",
+    tagline: "Trending Social Stories, Internet Culture & Offbeat Dispatches",
+    icon: "⚡",
+    leadTicker: "Viral Radar: Live"
+  },
+  // URL Aliases & Fallbacks
+  "sports": {
+    name: "Cricket & Sports",
+    tagline: "Live Cricket Scores, IPL, ICC Tournaments, Football, Olympics & Athletics",
+    icon: "🏏",
+    leadTicker: "Match Center: Live"
+  },
+  "movies": {
+    name: "Entertainment & Movies",
+    tagline: "Bollywood, Hollywood, OTT Releases, Box Office & Celebrity News",
+    icon: "🎬",
+    leadTicker: "Showbiz Desk: Live"
+  },
+  "business": {
+    name: "Stocks & Equities",
+    tagline: "Wall Street, Dalal Street, Corporate Earnings & Market Capital Flows",
+    icon: "📈",
+    leadTicker: "S&P 500: 7,585.73 (-0.45%)"
+  },
+  "tech": {
+    name: "AI & Frontier Tech",
+    tagline: "AI, Consumer Tech, Startups & Semiconductor Infrastructure",
+    icon: "🤖",
+    leadTicker: "NVDA: $212.17 (+0.57%)"
   },
   "policy": {
     name: "Policy & Rate Cuts",

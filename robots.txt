@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://trinitymarkets.com/sitemap.xml
+Sitemap: https://trinitymarkets.com/news-sitemap.xml

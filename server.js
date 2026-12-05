@@ -125,8 +125,13 @@ const server = http.createServer((req, res) => {
 
   // Strict Path Traversal Mitigation: Ensure filePath stays strictly within ROOT_DIR
   const normalizedPath = path.normalize(decodeURIComponent(urlPath));
-  const relativePath = (normalizedPath === '/' || normalizedPath === '\\' || normalizedPath === '.') ? '/index.html' : normalizedPath;
-  const filePath = path.resolve(ROOT_DIR, '.' + path.sep + relativePath.replace(/^[\/\\]+/, ''));
+  let relativePath = (normalizedPath === '/' || normalizedPath === '\\' || normalizedPath === '.') ? '/index.html' : normalizedPath;
+  let filePath = path.resolve(ROOT_DIR, '.' + path.sep + relativePath.replace(/^[\/\\]+/, ''));
+
+  // Clean URL support for pre-rendered SEO pages: /news/<slug> -> /news/<slug>.html
+  if (!fs.existsSync(filePath) && !path.extname(filePath) && fs.existsSync(filePath + '.html')) {
+    filePath = filePath + '.html';
+  }
 
   if (!filePath.startsWith(ROOT_DIR + path.sep) && filePath !== ROOT_DIR && filePath !== path.join(ROOT_DIR, 'index.html')) {
     res.writeHead(403, { 'Content-Type': 'text/plain' });
