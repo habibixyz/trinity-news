@@ -10,7 +10,6 @@ export const TOPIC_RULES = [
   {
     keywords: ['spacex', 'rocket', 'satellite', 'aerospace', 'space', 'orbit', 'nasa', 'boeing', 'lockheed', 'missile', 'defense'],
     images: [
-      'https://images.unsplash.com/photo-1517976487502-5f69c7e09ef7?w=1200&auto=format&fit=crop&q=80', // Rocket launch
       'https://images.unsplash.com/photo-1541185933-ef5d8ed016c2?w=1200&auto=format&fit=crop&q=80', // Rocket stage
       'https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1200&auto=format&fit=crop&q=80', // Earth from orbit
       'https://images.unsplash.com/photo-1516849841032-87cbac4d88f7?w=1200&auto=format&fit=crop&q=80', // Spacecraft
@@ -95,7 +94,6 @@ export const TOPIC_RULES = [
       'https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f?w=1200&auto=format&fit=crop&q=80', // Multi-monitor trading floor
       'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1200&auto=format&fit=crop&q=80', // Wall Street financial district
       'https://images.unsplash.com/photo-1535320903710-d993d3d77d29?w=1200&auto=format&fit=crop&q=80', // Trading desk telemetry
-      'https://images.unsplash.com/photo-1642543491380-4966a33719b2?w=1200&auto=format&fit=crop&q=80', // Wall St architectural flag
       'https://images.unsplash.com/photo-1612010167108-3e6b327405f0?w=1200&auto=format&fit=crop&q=80'  // Real-time market terminals
     ]
   },
@@ -163,8 +161,7 @@ export const TOPIC_RULES = [
     images: [
       'https://images.unsplash.com/photo-1621416894569-0f39ed31d247?w=1200&auto=format&fit=crop&q=80', // Physical Bitcoin gold coin
       'https://images.unsplash.com/photo-1518546305927-5a555bb7020d?w=1200&auto=format&fit=crop&q=80', // Ethereum digital symbol
-      'https://images.unsplash.com/photo-1639762681485-074b7f938ba0?w=1200&auto=format&fit=crop&q=80', // Cryptographic blockchain node
-      'https://images.unsplash.com/photo-1622979135225-d2ba269bc1df?w=1200&auto=format&fit=crop&q=80'  // Digital crypto charts
+      'https://images.unsplash.com/photo-1639762681485-074b7f938ba0?w=1200&auto=format&fit=crop&q=80'  // Cryptographic blockchain node
     ]
   },
 
@@ -208,7 +205,6 @@ export const DESK_FALLBACK_POOLS = {
     'https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=1200&auto=format&fit=crop&q=80',
     'https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f?w=1200&auto=format&fit=crop&q=80',
     'https://images.unsplash.com/photo-1535320903710-d993d3d77d29?w=1200&auto=format&fit=crop&q=80',
-    'https://images.unsplash.com/photo-1642543491380-4966a33719b2?w=1200&auto=format&fit=crop&q=80',
     'https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=1200&auto=format&fit=crop&q=80',
     'https://images.unsplash.com/photo-1612010167108-3e6b327405f0?w=1200&auto=format&fit=crop&q=80'
   ],
@@ -240,8 +236,7 @@ export const DESK_FALLBACK_POOLS = {
   'crypto-and-digital-assets': [
     'https://images.unsplash.com/photo-1621416894569-0f39ed31d247?w=1200&auto=format&fit=crop&q=80',
     'https://images.unsplash.com/photo-1518546305927-5a555bb7020d?w=1200&auto=format&fit=crop&q=80',
-    'https://images.unsplash.com/photo-1639762681485-074b7f938ba0?w=1200&auto=format&fit=crop&q=80',
-    'https://images.unsplash.com/photo-1622979135225-d2ba269bc1df?w=1200&auto=format&fit=crop&q=80'
+    'https://images.unsplash.com/photo-1639762681485-074b7f938ba0?w=1200&auto=format&fit=crop&q=80'
   ],
   'energy-and-commodities': [
     'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=1200&auto=format&fit=crop&q=80',
@@ -279,6 +274,66 @@ export const DESK_FALLBACK_POOLS = {
     'https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?w=1200&auto=format&fit=crop&q=80',
     'https://images.unsplash.com/photo-1444723121867-7a241cacace9?w=1200&auto=format&fit=crop&q=80',
     'https://images.unsplash.com/photo-1580519542036-c47de6196ba5?w=1200&auto=format&fit=crop&q=80'
+  ],
+  'india': [
+    'https://images.unsplash.com/photo-1532375810709-75b1da00537c?w=1200&auto=format&fit=crop&q=80',
+    'https://images.unsplash.com/photo-1524492412937-b28074a5d7da?w=1200&auto=format&fit=crop&q=80',
+    'https://images.unsplash.com/photo-1587474260584-136574528ed5?w=1200&auto=format&fit=crop&q=80',
+    'https://images.unsplash.com/photo-1570168007204-dfb528c6958f?w=1200&auto=format&fit=crop&q=80'
+  ],
+  'world': [
+    'https://images.unsplash.com/photo-1526470608268-f674ce90ebd4?w=1200&auto=format&fit=crop&q=80',
+    'https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1200&auto=format&fit=crop&q=80',
+    'https://images.unsplash.com/photo-1444723121867-7a241cacace9?w=1200&auto=format&fit=crop&q=80'
+  ],
+  'politics': [
+    'https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?w=1200&auto=format&fit=crop&q=80',
+    'https://images.unsplash.com/photo-1541872703-74c5e44368f9?w=1200&auto=format&fit=crop&q=80',
+    'https://images.unsplash.com/photo-1555848962-6e79363ec58f?w=1200&auto=format&fit=crop&q=80'
+  ],
+  'cricket-and-sports': [
+    'https://images.unsplash.com/photo-1531415074968-036ba1b575da?w=1200&auto=format&fit=crop&q=80',
+    'https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?w=1200&auto=format&fit=crop&q=80',
+    'https://images.unsplash.com/photo-1461896836934-ffe607ba8211?w=1200&auto=format&fit=crop&q=80',
+    'https://images.unsplash.com/photo-1517649763962-0c623066013b?w=1200&auto=format&fit=crop&q=80'
+  ],
+  'bollywood': [
+    'https://images.unsplash.com/photo-1478720568477-152d9b164e26?w=1200&auto=format&fit=crop&q=80',
+    'https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=1200&auto=format&fit=crop&q=80',
+    'https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?w=1200&auto=format&fit=crop&q=80',
+    'https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=1200&auto=format&fit=crop&q=80'
+  ],
+  'hollywood': [
+    'https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=1200&auto=format&fit=crop&q=80',
+    'https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=1200&auto=format&fit=crop&q=80',
+    'https://images.unsplash.com/photo-1478720568477-152d9b164e26?w=1200&auto=format&fit=crop&q=80',
+    'https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?w=1200&auto=format&fit=crop&q=80'
+  ],
+  'paparazzi': [
+    'https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?w=1200&auto=format&fit=crop&q=80',
+    'https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=1200&auto=format&fit=crop&q=80',
+    'https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=1200&auto=format&fit=crop&q=80',
+    'https://images.unsplash.com/photo-1501281668745-f7f57925c3b4?w=1200&auto=format&fit=crop&q=80'
+  ],
+  'auto': [
+    'https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=1200&auto=format&fit=crop&q=80',
+    'https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=1200&auto=format&fit=crop&q=80',
+    'https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=1200&auto=format&fit=crop&q=80',
+    'https://images.unsplash.com/photo-1560958089-b8a1929cea89?w=1200&auto=format&fit=crop&q=80'
+  ],
+  'education-and-careers': [
+    'https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=1200&auto=format&fit=crop&q=80',
+    'https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=1200&auto=format&fit=crop&q=80',
+    'https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=1200&auto=format&fit=crop&q=80',
+    'https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?w=1200&auto=format&fit=crop&q=80',
+    'https://images.unsplash.com/photo-1509062522246-3755977927d7?w=1200&auto=format&fit=crop&q=80',
+    'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=1200&auto=format&fit=crop&q=80',
+    'https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?w=1200&auto=format&fit=crop&q=80'
+  ],
+  'viral': [
+    'https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?w=1200&auto=format&fit=crop&q=80',
+    'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=1200&auto=format&fit=crop&q=80',
+    'https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=1200&auto=format&fit=crop&q=80'
   ]
 };
 
@@ -308,9 +363,7 @@ export function resolveEditorialImage(headline, categorySlug = 'trending', usedI
           return img;
         }
       }
-      // If all images in rule were used, return the first one with a distinct query variant
-      const chosen = rule.images[Math.floor(Math.random() * rule.images.length)];
-      return chosen;
+      // If all images in this topic rule were used, fall through to desk fallback pool
     }
   }
 
@@ -325,4 +378,105 @@ export function resolveEditorialImage(headline, categorySlug = 'trending', usedI
 
   // 3. Fallback to any random desk image
   return deskPool[Math.floor(Math.random() * deskPool.length)];
+}
+
+/**
+ * Extracts candidate subject queries (proper nouns / entities / key phrases) from a headline.
+ */
+function extractSubjectQueries(headline) {
+  const clean = (headline || '').replace(/['"‘’“”]/g, '').trim();
+  if (!clean) return [];
+
+  const stopEntities = new Set([
+    'Today', 'Breaking', 'Update', 'Report', 'News', 'Live', 'Watch', 'Why', 'How',
+    'What', 'When', 'Where', 'Amid', 'After', 'Ahead', 'Over', 'Under', 'Near',
+    'New', 'Big', 'Top', 'Best', 'More', 'Here', 'This', 'That', 'With', 'From'
+  ]);
+
+  const queries = [];
+  // Multi-word capitalized entities (e.g., "Amitabh Bachchan", "Hong Kong University")
+  const multiMatches = clean.match(/\b[A-Z][a-zA-Z0-9&.-]*(?:\s+(?:of|and|for|in|at|on|the)?\s*[A-Z][a-zA-Z0-9&.-]*){1,3}\b/g) || [];
+  for (const m of multiMatches) {
+    const trimmed = m.trim();
+    const firstWord = trimmed.split(/\s+/)[0];
+    if (trimmed.length >= 4 && !stopEntities.has(trimmed) && !stopEntities.has(firstWord)) {
+      queries.push(trimmed);
+    }
+  }
+
+  // Single capitalized entities / acronyms (e.g., "Bitcoin", "Nvidia", "BRICS", "CBSE")
+  const singleMatches = clean.match(/\b(?:[A-Z]{2,6}|[A-Z][a-z]{3,})\b/g) || [];
+  for (const s of singleMatches) {
+    if (!stopEntities.has(s) && !queries.some(q => q.includes(s))) {
+      queries.push(s);
+    }
+  }
+
+  return queries.slice(0, 3);
+}
+
+const wikiCache = new Map();
+let wikiCooldownUntil = 0;
+
+/**
+ * Queries Wikipedia's free pageimages API for a real, watermark-free photograph of a subject.
+ * Includes caching, polite spacing, and automatic 429 circuit-breaker.
+ */
+async function fetchWikipediaImage(query, usedImages) {
+  if (!query || Date.now() < wikiCooldownUntil) return null;
+  if (wikiCache.has(query)) {
+    const cached = wikiCache.get(query);
+    if (cached && !usedImages.has(cached)) {
+      usedImages.add(cached);
+      return cached;
+    }
+    return null;
+  }
+
+  try {
+    const url = `https://en.wikipedia.org/w/api.php?action=query&titles=${encodeURIComponent(query)}&redirects=1&prop=pageimages&piprop=thumbnail&pithumbsize=1000&format=json&origin=*`;
+    const res = await fetch(url, {
+      signal: AbortSignal.timeout(4500),
+      headers: { 'User-Agent': 'TrinityNewsEditorial/3.0 (https://trinitymarkets.local)' }
+    });
+    if (res.status === 429) {
+      wikiCooldownUntil = Date.now() + 60 * 1000;
+      return null;
+    }
+    if (!res.ok) return null;
+
+    const data = await res.json();
+    const pages = Object.values(data.query?.pages || {});
+    for (const page of pages) {
+      if (page.missing !== undefined) continue;
+      const src = page.thumbnail?.source;
+      if (!src) continue;
+      if (/\.(svg|tif|pdf|ogg)/i.test(src)) continue;
+      if (/flag_of|map_of|logo|emblem|seal|coat_of_arms|icon|placeholder|commons-logo/i.test(src)) continue;
+      const cleanSrc = src.split('?')[0];
+      wikiCache.set(query, cleanSrc);
+      if (!usedImages.has(cleanSrc)) {
+        usedImages.add(cleanSrc);
+        return cleanSrc;
+      }
+    }
+    wikiCache.set(query, null);
+  } catch {
+    // Silent fallback to curated editorial pools
+  }
+  return null;
+}
+
+/**
+ * Smart async image resolver: tries Wikipedia subject photography first (1 query, rate-limit safe),
+ * then falls back to topic/desk curated editorial pools without repeating images.
+ */
+export async function resolveSmartEditorialImage(headline, categorySlug = 'trending', usedImages = new Set()) {
+  const queries = extractSubjectQueries(headline);
+  for (const q of queries.slice(0, 2)) {
+    if (Date.now() < wikiCooldownUntil) break;
+    const wikiImg = await fetchWikipediaImage(q, usedImages);
+    if (wikiImg) return wikiImg;
+  }
+  return resolveEditorialImage(headline, categorySlug, usedImages);
 }

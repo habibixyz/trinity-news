@@ -20,7 +20,7 @@
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import { resolveEditorialImage } from './editorialImages.js';
+import { resolveEditorialImage, resolveSmartEditorialImage } from './editorialImages.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -624,7 +624,7 @@ async function scrapeNewsItems(desk, limit = 6, globalSeenHeadlines = new Set())
 
         const pubDate = pubMatch ? new Date(pubMatch[1]) : new Date();
         let itemImage = mediaMatch ? mediaMatch[1].trim() : null;
-        if (itemImage && /default_image|section_default|news18_|placeholder|fallback|no-image|breaking_default/i.test(itemImage)) {
+        if (itemImage && /news18|default_image|section_default|placeholder|fallback|no-image|breaking_default/i.test(itemImage)) {
           itemImage = null;
         }
 
@@ -1012,9 +1012,24 @@ async function main() {
   const targetDesks = IS_TRENDING_ONLY ? DESKS.filter(d => d.isTrendingDesk) : DESKS;
   console.log(`📡 Ingesting verified real-time trending news across ${targetDesks.length} global desks...\n`);
 
+  const dataDir = path.join(ROOT_DIR, 'data');
+  const outputPath = path.join(dataDir, 'daily-edition.json');
+  let existingArticles = [];
+  if (fs.existsSync(outputPath)) {
+    try {
+      const parsed = JSON.parse(fs.readFileSync(outputPath, 'utf8'));
+      if (Array.isArray(parsed)) existingArticles = parsed;
+    } catch {}
+  }
+
   const allArticles = [];
   const usedImagesInEdition = new Set();
   const globalSeenHeadlines = new Set();
+  for (const prev of existingArticles) {
+    if (prev.title) {
+      globalSeenHeadlines.add(prev.title.toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 42));
+    }
+  }
   let totalCount = 0;
   let trendingCount = 0;
   const deskSummary = [];
@@ -1048,7 +1063,7 @@ async function main() {
       const headlineText = cleanHeadline(synthesized.title || realItem.rawHeadline);
       let img = realItem.image;
       if (!img || usedImagesInEdition.has(img)) {
-        img = resolveEditorialImage(headlineText, desk.slug, usedImagesInEdition);
+        img = await resolveSmartEditorialImage(headlineText, desk.slug, usedImagesInEdition);
       } else {
         usedImagesInEdition.add(img);
       }
@@ -1105,7 +1120,6 @@ async function main() {
   }
 
   // Ensure output directory exists
-  const dataDir = path.join(ROOT_DIR, 'data');
   if (!fs.existsSync(dataDir)) {
     fs.mkdirSync(dataDir, { recursive: true });
   }
@@ -1121,25 +1135,39 @@ async function main() {
     }
   }
 
-  const outputPath = path.join(dataDir, 'daily-edition.json');
-  fs.writeFileSync(outputPath, JSON.stringify(allArticles, null, 2), 'utf8');
+  const MAX_ROLLING_ARTICLES = parseInt(process.env.MAX_ARCHIVE_ARTICLES, 10) || 1000;
+  const seenSlugs = new Set();
+  const mergedArticles = [];
+  for (const article of [...allArticles, ...existingArticles]) {
+    const key = article.slug || article.id;
+    if (!key || seenSlugs.has(key)) continue;
+    seenSlugs.add(key);
+    mergedArticles.push({
+      ...article,
+      isLead: mergedArticles.length === 0
+    });
+    if (mergedArticles.length >= MAX_ROLLING_ARTICLES) break;
+  }
+
+  fs.writeFileSync(outputPath, JSON.stringify(mergedArticles, null, 2), 'utf8');
 
   const metaPath = path.join(dataDir, 'daily-edition-meta.json');
   const metadata = {
     generatedAt: new Date().toISOString(),
     formattedDate: todayStr,
-    articleCount: allArticles.length,
-    trendingCount: trendingCount,
+    articleCount: mergedArticles.length,
+    newArticlesAdded: allArticles.length,
+    trendingCount: mergedArticles.filter(a => a.isTrending).length,
     desks: deskSummary,
     generator: 'TRINITY Autonomous Real-World Ingestion & Synthesis Engine v3.0'
   };
   fs.writeFileSync(metaPath, JSON.stringify(metadata, null, 2), 'utf8');
 
   // Auto-generate SEO sitemaps (sitemap.xml, news-sitemap.xml) & RSS 2.0 feed (rss.xml)
-  generateSeoFiles(allArticles, DESKS);
+  generateSeoFiles(mergedArticles, DESKS, allArticles);
 
   console.log('\n================================================================================');
-  console.log(`✅ SUCCESS: Published ${allArticles.length} authentic, full-length original articles!`);
+  console.log(`✅ SUCCESS: Published ${allArticles.length} new articles (${mergedArticles.length} total in rolling archive)!`);
   console.log(`🔥 Trending Dispatches: ${trendingCount} articles tagged with live velocity & rank.`);
   console.log(`🔍 SEO Auto-Updated: sitemap.xml, news-sitemap.xml, and rss.xml`);
   console.log(`📁 File: ${outputPath}`);
@@ -1158,21 +1186,16 @@ function xmlEscape(str) {
     .replace(/'/g, '&apos;');
 }
 
-function generateSeoFiles(articles, desks) {
+function generateSeoFiles(articles, desks, newArticles = articles) {
   const baseUrl = (process.env.SITE_URL || 'https://www.trinity9.online').replace(/\/+$/, '');
   const nowIso = new Date().toISOString();
 
-  // 0. Pre-render real static SEO HTML pages at /news/<slug>.html for Google Search & Discover
+  // 0. Pre-render static SEO HTML pages at /news/<slug>.html (preserve older permalinks!)
   const newsDir = path.join(ROOT_DIR, 'news');
   if (!fs.existsSync(newsDir)) {
     fs.mkdirSync(newsDir, { recursive: true });
-  } else {
-    // Prune previous edition HTML files so git stays lightweight over time
-    for (const f of fs.readdirSync(newsDir)) {
-      if (f.endsWith('.html')) fs.unlinkSync(path.join(newsDir, f));
-    }
   }
-  for (const a of articles) {
+  for (const a of newArticles) {
     const slug = a.slug || a.id;
     const pageUrl = `${baseUrl}/news/${slug}.html`;
     const interactiveUrl = `/#/article/${slug}`;

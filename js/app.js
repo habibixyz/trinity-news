@@ -1297,7 +1297,7 @@ class TrinityMarketsApp {
     const leadHtml = `
       <article class="lead-story-card">
         <a href="${slugLink}" class="lead-media-wrap">
-          <img src="${leadArticle.image}" alt="${leadArticle.title}" loading="lazy">
+          <img src="${leadArticle.image || 'https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=900&auto=format&fit=crop&q=85'}" alt="${leadArticle.title}" loading="lazy" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=900&auto=format&fit=crop&q=85';">
           <div class="lead-category-pill">${leadArticle.category}</div>
         </a>
         <div class="lead-body">
@@ -1440,7 +1440,7 @@ class TrinityMarketsApp {
       const cardHtml = `
         <article class="story-card" data-article-id="${story.id}">
           <a href="${slugLink}" class="story-media">
-            <img src="${story.image || 'https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=900&auto=format&fit=crop&q=85'}" alt="${story.title}" loading="lazy">
+            <img src="${story.image || 'https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=900&auto=format&fit=crop&q=85'}" alt="${story.title}" loading="lazy" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=900&auto=format&fit=crop&q=85';">
             <div class="story-tags-overlay">
               ${isTrending ? `<span class="story-trending-tag">🔥 TRENDING</span>` : ''}
               <span class="story-category-tag">${story.category}</span>
@@ -1971,7 +1971,7 @@ class TrinityMarketsApp {
           return `
           <article class="story-card">
             <a href="#/article/${story.slug || story.id}" class="story-media">
-              <img src="${story.image || 'https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=900&auto=format&fit=crop&q=85'}" alt="${story.title}" loading="lazy">
+              <img src="${story.image || 'https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=900&auto=format&fit=crop&q=85'}" alt="${story.title}" loading="lazy" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=900&auto=format&fit=crop&q=85';">
               <div class="story-tags-overlay">
                 <span class="story-category-tag">${story.category || catData.name}</span>
               </div>
