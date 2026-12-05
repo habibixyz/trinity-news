@@ -43,7 +43,7 @@ export const CONFIG = {
 
   // Google AdSense Monetization Defaults (can also be overridden in #/settings)
   ADSENSE: {
-    PUB_ID: '',
+    PUB_ID: 'ca-pub-3875311247701868',
     SLOT_LEADERBOARD: '',
     SLOT_RAIL_TOP: '',
     SLOT_RAIL_STICKY: '',

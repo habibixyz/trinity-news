@@ -1107,6 +1107,7 @@ function generateSeoFiles(articles, desks) {
   <meta name="twitter:description" content="${xmlEscape(a.metaDescription || a.subtitle || '')}">
   <meta name="twitter:image" content="${xmlEscape(a.image || '')}">
   <script type="application/ld+json">${schemaJson}</script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3875311247701868" crossorigin="anonymous"></script>
   <link rel="stylesheet" href="/styles/main.css?v=22.2">
 </head>
 <body class="theme-dark" style="padding: 1.5rem; max-width: 900px; margin: 0 auto;">
