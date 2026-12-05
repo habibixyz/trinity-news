@@ -2065,35 +2065,6 @@ class TrinityMarketsApp {
     const isStarred = watchlist.includes(activeAsset?.symbol);
 
     container.innerHTML = `
-      <!-- Global Market Telemetry Strip (Live CoinGecko + Alternative.me Fear & Greed) -->
-      <div class="global-market-telemetry-bar" id="globalTelemetryBar">
-        <div class="global-stat-item">
-          <span class="global-stat-label">Assets Monitored:</span>
-          <span class="global-stat-value">${rawData.length} Primary Feeds</span>
-        </div>
-        <div class="global-stat-item">
-          <span class="global-stat-label">Total Crypto Cap:</span>
-          <span class="global-stat-value" id="gtTotalCap">${this.state.globalTelemetry?.totalCap || 'Loading…'}</span>
-          <span id="gtCapChg">${this.state.globalTelemetry?.capChgHtml || ''}</span>
-        </div>
-        <div class="global-stat-item">
-          <span class="global-stat-label">24h Global Vol:</span>
-          <span class="global-stat-value" id="gtTotalVol">${this.state.globalTelemetry?.totalVol || '--'}</span>
-        </div>
-        <div class="global-stat-item">
-          <span class="global-stat-label">BTC Dominance:</span>
-          <span class="global-stat-value" id="gtBtcDom">${this.state.globalTelemetry?.btcDom || '--'}</span>
-        </div>
-        <div class="global-stat-item">
-          <span class="global-stat-label">ETH Dominance:</span>
-          <span class="global-stat-value" id="gtEthDom">${this.state.globalTelemetry?.ethDom || '--'}</span>
-        </div>
-        <div class="global-stat-item">
-          <span class="global-stat-label">Fear &amp; Greed:</span>
-          <span class="stat-pill-badge ${this.state.globalTelemetry?.fngClass || ''}" id="gtFearGreed">${this.state.globalTelemetry?.fngText || 'Loading…'}</span>
-        </div>
-      </div>
-
       <!-- Section Title -->
       <div class="section-head" style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1.5rem;">
         <div>

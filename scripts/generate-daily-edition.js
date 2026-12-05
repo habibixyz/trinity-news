@@ -610,7 +610,10 @@ async function scrapeNewsItems(desk, limit = 6) {
 
         const snippet = cleanHtml(descMatch ? descMatch[1] : '');
         const pubDate = pubMatch ? new Date(pubMatch[1]) : new Date();
-        const itemImage = mediaMatch ? mediaMatch[1].trim() : null;
+        let itemImage = mediaMatch ? mediaMatch[1].trim() : null;
+        if (itemImage && /default_image|section_default|news18_|placeholder|fallback|no-image|breaking_default/i.test(itemImage)) {
+          itemImage = null;
+        }
 
         const candidate = {
           rawHeadline: headline,
@@ -653,8 +656,16 @@ async function scrapeNewsItems(desk, limit = 6) {
 async function synthesizeWithGemini(realEvent, desk, apiKey, todayStr) {
   const models = ['gemini-3.8-flash', 'gemini-3.6-flash'];
 
-  const prompt = `
-You are ${desk.author.name}, ${desk.author.role} at TRINITY MARKETS (an institutional financial intelligence journal of Financial Times / Forbes calibre).
+  const financeSlugs = new Set([
+    'stocks-and-equities', 'macro-and-banking', 'indian-markets',
+    'crypto-and-digital-assets', 'energy-and-commodities',
+    'private-equity-and-vc', 'commercial-real-estate',
+    'banking-and-fintech', 'policy-and-ratecuts'
+  ]);
+  const isFinance = financeSlugs.has(desk.slug);
+
+  const prompt = isFinance ? `
+You are ${desk.author.name}, ${desk.author.role} at TRINITY9 (an institutional financial intelligence desk).
 
 A real verified market event has just occurred in your coverage beat (${desk.name}):
 TOPIC / HEADLINE: "${realEvent.rawHeadline}"
@@ -662,36 +673,49 @@ RAW WIRE FACTS: "${realEvent.snippet}"
 DATE: ${todayStr}
 
 TASK:
-Write an authoritative, 100% original, deeply researched institutional financial dispatch (450 to 550 words).
-Do NOT write a short 3-line summary. Write a comprehensive, deep-dive analysis explaining:
-1. Exactly what transpired, the primary corporate actors, metrics, and dollar/percentage figures involved.
-2. The macroeconomic and structural backdrop: WHY this happened now, interest rate dynamics, and balance sheet pressures.
-3. The cross-asset market reaction: liquidity impact, corporate credit spreads, valuation multiples, and equity flows.
-4. Strategic forward outlook: what portfolio managers and allocators must watch over the next 2-4 quarters.
+Write an authoritative, 100% original, deeply researched financial news dispatch (350 to 450 words).
+Explain what happened, key figures/companies, market impact, and what to watch next.
 
 EDITORIAL RULES:
-- DO NOT mention or cite any external news organizations (no Reuters, Bloomberg, CNBC, etc.). Write as TRINITY MARKETS' own exclusive dispatch.
-- Format the content with rich HTML:
-  * Start with <p class="lead-para"> for an executive, hook-driven opening.
-  * Include at least two <h3> subheadings (e.g. "<h3>Structural Drivers & Capital Mechanics</h3>", "<h3>Portfolio Allocation Implications</h3>").
-  * Bold all key numbers, basis points, multiples, and company names with <strong>.
-- Provide a sharp subtitle / deck (under 160 characters).
-- Provide exactly 3 high-conviction, actionable portfolio takeaways with precise numbers.
+- DO NOT mention or cite external news organizations (no News18, Reuters, Bloomberg, CNBC, etc.). Write as TRINITY9's own dispatch.
+- Format with clean HTML: <p class="lead-para">, two <h3> subheadings, and <strong> on key figures.
+- Provide a sharp subtitle under 160 characters and 3 concise key takeaways.
 
-Return ONLY a valid JSON object with these exact keys:
+Return ONLY a valid JSON object:
 {
-  "title": "Sharpened institutional headline under 95 characters",
-  "subtitle": "Clear, informative deck explaining the core thesis under 160 characters",
-  "takeaways": [
-    "First actionable portfolio takeaway with precise metric or percentage",
-    "Second key insight on market liquidity or valuation multiples",
-    "Third forward risk factor or regulatory consideration"
-  ],
-  "readTime": "5 min read",
+  "title": "Sharpened headline under 95 characters",
+  "subtitle": "Clear deck under 160 characters",
+  "takeaways": ["Takeaway 1", "Takeaway 2", "Takeaway 3"],
+  "readTime": "4 min read",
   "content": "<p class=\\"lead-para\\">...</p><h3>...</h3><p>...</p><h3>...</h3><p>...</p>"
 }
+Return raw JSON only. Zero markdown backticks.
+` : `
+You are ${desk.author.name}, ${desk.author.role} at TRINITY9.
 
-Return raw JSON only. Zero markdown backticks. Zero extra prose.
+A real verified news event has just occurred in your coverage beat (${desk.name}):
+TOPIC / HEADLINE: "${realEvent.rawHeadline}"
+RAW WIRE FACTS: "${realEvent.snippet}"
+DATE: ${todayStr}
+
+TASK:
+Write a crisp, 100% original, engaging news article (300 to 400 words) for general readers.
+Stick strictly to the verified facts in the headline and wire summary — do NOT invent statistics or use Wall Street/finance jargon.
+
+EDITORIAL RULES:
+- DO NOT mention or cite external news organizations (no News18, Reuters, PTI, ANI, etc.). Write as TRINITY9's own report.
+- Format with clean HTML: <p class="lead-para">, two <h3> subheadings, and <strong> on key names/places.
+- Provide a clear subtitle under 160 characters and 3 concise key takeaways.
+
+Return ONLY a valid JSON object:
+{
+  "title": "Crisp, high-CTR news headline under 95 characters",
+  "subtitle": "Clear summary deck under 160 characters",
+  "takeaways": ["Key fact 1", "Key fact 2", "What to watch next"],
+  "readTime": "3 min read",
+  "content": "<p class=\\"lead-para\\">...</p><h3>...</h3><p>...</p><h3>...</h3><p>...</p>"
+}
+Return raw JSON only. Zero markdown backticks.
 `;
 
   for (const model of models) {
@@ -699,6 +723,7 @@ Return raw JSON only. Zero markdown backticks. Zero extra prose.
       const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`;
       const res = await fetch(url, {
         method: 'POST',
+        signal: AbortSignal.timeout(20000),
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           contents: [{ parts: [{ text: prompt }] }],
@@ -981,28 +1006,30 @@ async function main() {
 
     let deskArticlesCount = 0;
 
-    for (let j = 0; j < realNewsItems.length; j++) {
-      const realItem = realNewsItems[j];
-      totalCount++;
-      deskArticlesCount++;
-
+    // Synthesize all items in this desk in parallel for 6-8x faster daily builds
+    const synthesizedList = await Promise.all(realNewsItems.map(async (realItem, j) => {
       let synthesized = null;
-      if (apiKey) {
-        process.stdout.write(`    ↳ [${j + 1}/${realNewsItems.length}] Synthesizing with Gemini: "${realItem.rawHeadline.slice(0, 40)}..." `);
+      if (apiKey && !cliArgs['no-ai']) {
         synthesized = await synthesizeWithGemini(realItem, desk, apiKey, todayStr);
-        if (synthesized) {
-          process.stdout.write('✓\n');
-        } else {
-          process.stdout.write('(fallback to autonomous synthesizer)\n');
-        }
       }
-
       if (!synthesized) {
         synthesized = autonomousSynthesize(realItem, desk, todayStr);
       }
+      return { realItem, synthesized, j };
+    }));
+    console.log(`    ↳ Synthesized ${synthesizedList.length} articles${apiKey && !cliArgs['no-ai'] ? ' (Gemini parallel)' : ''}.`);
+
+    for (const { realItem, synthesized, j } of synthesizedList) {
+      totalCount++;
+      deskArticlesCount++;
 
       const headlineText = cleanHeadline(synthesized.title || realItem.rawHeadline);
-      const img = realItem.image || resolveEditorialImage(headlineText, desk.slug, usedImagesInEdition);
+      let img = realItem.image;
+      if (!img || usedImagesInEdition.has(img)) {
+        img = resolveEditorialImage(headlineText, desk.slug, usedImagesInEdition);
+      } else {
+        usedImagesInEdition.add(img);
+      }
       const isLead = (totalCount === 1);
       const isTrending = desk.isTrendingDesk || j === 0 || totalCount <= 8;
       if (isTrending) trendingCount++;
