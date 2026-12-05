@@ -7650,6 +7650,12 @@ body.sidebar-collapsed .topbar-brand {
   padding: 0.65rem 0.75rem;
 }
 
+.story-media img,
+.web-story-card img,
+.recommended-card img,
+.standalone-hero-img img {
+  color: transparent;
+}
 .recommended-card-cat {
   font-family: var(--font-mono);
   font-size: 0.58rem;
@@ -7960,6 +7966,12 @@ body.sidebar-collapsed .topbar-brand {
 }
 .breaking-ticker-link:hover {
   color: #c8102e;
+}
+.story-media img,
+.web-story-card img,
+.recommended-card img,
+.standalone-hero-img img {
+  color: transparent;
 }
 .recommended-card-cat {
   font-family: var(--font-sans);

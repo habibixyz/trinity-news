@@ -82,6 +82,7 @@ class TrinityMarketsApp {
     this.updateBookmarkCount();
     this.setupEventListeners();
     this.initCookieNotice();
+    this.initGlobalImageFallback();
 
     // Kick off daily edition load immediately and retain promise for direct link resolvers
     this.articlesLoadPromise = this.loadGeminiArticles().catch(err => console.warn('[TRINITY AI]', err));
@@ -611,6 +612,20 @@ class TrinityMarketsApp {
   }
 
   /* ==================== PAGE VIEW 1: Home Cover View (Morning Briefing per Upgrade Brief) ==================== */
+  initGlobalImageFallback() {
+    document.addEventListener('error', (e) => {
+      const img = e.target;
+      if (!img || img.tagName !== 'IMG') return;
+      if (!img.dataset.fallbackApplied) {
+        img.dataset.fallbackApplied = '1';
+        img.src = 'https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=900&auto=format&fit=crop&q=80';
+      } else if (img.dataset.fallbackApplied === '1') {
+        img.dataset.fallbackApplied = '2';
+        img.style.opacity = '0';
+      }
+    }, true);
+  }
+
   initCookieNotice() {
     try {
       if (localStorage.getItem('trinity9_cookie_consent') === '1') return;
