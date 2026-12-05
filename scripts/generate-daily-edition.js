@@ -1102,6 +1102,8 @@ function generateSeoFiles(articles, desks) {
   <meta property="og:description" content="${xmlEscape(a.metaDescription || a.subtitle || '')}">
   <meta property="og:url" content="${xmlEscape(pageUrl)}">
   <meta property="og:image" content="${xmlEscape(a.image || '')}">
+  <meta property="article:published_time" content="${xmlEscape(a.publishedIso || nowIso)}">
+  <meta property="article:section" content="${xmlEscape(a.category || 'News')}">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="${xmlEscape(a.title)}">
   <meta name="twitter:description" content="${xmlEscape(a.metaDescription || a.subtitle || '')}">
@@ -1131,13 +1133,9 @@ function generateSeoFiles(articles, desks) {
     fs.writeFileSync(path.join(newsDir, `${slug}.html`), staticHtml, 'utf8');
   }
 
-  // 1. Standard sitemap.xml (Home, Desks, and all 120+ real /news/<slug>.html Articles)
+  // 1. Standard sitemap.xml (Clean crawlable URLs only — no #/ hash fragments)
   const staticUrls = [
-    { loc: `${baseUrl}/`, changefreq: 'hourly', priority: '1.0' },
-    { loc: `${baseUrl}/#/trending`, changefreq: 'hourly', priority: '0.9' },
-    { loc: `${baseUrl}/#/charts`, changefreq: 'hourly', priority: '0.8' },
-    { loc: `${baseUrl}/#/terminal`, changefreq: 'daily', priority: '0.8' },
-    ...desks.map(d => ({ loc: `${baseUrl}/#/category/${d.slug}`, changefreq: 'hourly', priority: '0.8' }))
+    { loc: `${baseUrl}/`, changefreq: 'hourly', priority: '1.0' }
   ];
 
   const articleUrls = articles.map(a => ({
@@ -1150,8 +1148,8 @@ function generateSeoFiles(articles, desks) {
   const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[...staticUrls, ...articleUrls].map(u => `  <url>\n    <loc>${xmlEscape(u.loc)}</loc>${u.lastmod ? `\n    <lastmod>${xmlEscape(u.lastmod)}</lastmod>` : ''}\n    <changefreq>${u.changefreq}</changefreq>\n    <priority>${u.priority}</priority>\n  </url>`).join('\n')}\n</urlset>\n`;
   fs.writeFileSync(path.join(ROOT_DIR, 'sitemap.xml'), sitemapXml, 'utf8');
 
-  // 2. Google News XML Sitemap (news-sitemap.xml)
-  const newsSitemapXml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"\n        xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">\n${articles.slice(0, 100).map(a => `  <url>\n    <loc>${xmlEscape(`${baseUrl}/news/${a.slug || a.id}.html`)}</loc>\n    <news:news>\n      <news:publication>\n        <news:name>TRINITY9</news:name>\n        <news:language>en</news:language>\n      </news:publication>\n      <news:publication_date>${xmlEscape(a.publishedIso || nowIso)}</news:publication_date>\n      <news:title>${xmlEscape(a.title)}</news:title>\n      <news:keywords>${xmlEscape((a.tags || []).join(', '))}</news:keywords>\n    </news:news>\n  </url>`).join('\n')}\n</urlset>\n`;
+  // 2. Google News XML Sitemap (news-sitemap.xml — strict Google News schema)
+  const newsSitemapXml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"\n        xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">\n${articles.slice(0, 100).map(a => `  <url>\n    <loc>${xmlEscape(`${baseUrl}/news/${a.slug || a.id}.html`)}</loc>\n    <news:news>\n      <news:publication>\n        <news:name>TRINITY9</news:name>\n        <news:language>en</news:language>\n      </news:publication>\n      <news:publication_date>${xmlEscape(a.publishedIso || nowIso)}</news:publication_date>\n      <news:title>${xmlEscape(a.title)}</news:title>\n    </news:news>\n  </url>`).join('\n')}\n</urlset>\n`;
   fs.writeFileSync(path.join(ROOT_DIR, 'news-sitemap.xml'), newsSitemapXml, 'utf8');
 
   // 3. RSS 2.0 Feed (rss.xml) for top 50 high-CTR stories

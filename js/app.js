@@ -2959,9 +2959,18 @@ class TrinityMarketsApp {
     const cleanQuery = (this.state.aiTerminalQuery || '').trim();
     const rawMarkets = this.marketService ? this.marketService.getMarkets() : MARKET_DATA;
     const allArticles = this.getAllArticles();
+    const quantSlugs = new Set([
+      'stocks-and-equities', 'crypto-and-digital-assets', 'macro-and-banking',
+      'indian-markets', 'policy-and-ratecuts', 'ai-and-frontier-tech',
+      'energy-and-commodities', 'private-equity-and-vc', 'commercial-real-estate',
+      'banking-and-fintech', 'global-trade'
+    ]);
+    const quantArticles = allArticles.filter(a => quantSlugs.has(a.categorySlug));
+    const isGlobalSearch = (this.state.currentRoute || '').startsWith('search');
+    const terminalArticles = isGlobalSearch ? allArticles : (quantArticles.length > 0 ? quantArticles : allArticles);
 
     const matchedAsset = this.findMatchingAssetForQuery(cleanQuery, rawMarkets);
-    const matchingArticles = this.findMatchingArticlesForQuery(cleanQuery, allArticles);
+    const matchingArticles = this.findMatchingArticlesForQuery(cleanQuery, terminalArticles);
 
     const promptChips = [
       "Why is BTC moving today?",
@@ -3013,7 +3022,7 @@ class TrinityMarketsApp {
       <div id="aiTerminalBody" class="ai-terminal-content-body">
         ${cleanQuery 
           ? this.renderAITerminalResultsHtml(cleanQuery, matchedAsset, matchingArticles) 
-          : this.renderAITerminalInitialStateHtml(rawMarkets, allArticles)}
+          : this.renderAITerminalInitialStateHtml(rawMarkets, terminalArticles)}
       </div>
     `;
 

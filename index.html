@@ -24,18 +24,33 @@
   <meta name="twitter:description" id="meta-tw-desc" content="TRINITY9 delivers 24/7 breaking news and authoritative analysis across India, World, Politics, Finance, Stocks, Crypto, Bollywood, Hollywood, Paparazzi, Sports, Tech &amp; Auto.">
   <meta name="twitter:image" id="meta-tw-image" content="https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?w=1200&amp;auto=format&amp;fit=crop&amp;q=80">
 
-  <!-- Canonical Tag -->
+  <!-- Canonical & RSS Discovery -->
   <link rel="canonical" id="canonical-url" href="https://www.trinity9.online/">
+  <link rel="alternate" type="application/rss+xml" title="TRINITY9 RSS Feed" href="https://www.trinity9.online/rss.xml">
 
   <!-- JSON-LD Structured Data -->
   <script type="application/ld+json" id="json-ld-schema">
   {
     "@context": "https://schema.org",
-    "@type": "NewsMediaOrganization",
-    "name": "TRINITY9",
-    "url": "https://www.trinity9.online",
-    "logo": "https://www.trinity9.online/logo.png",
-    "description": "24/7 breaking news and intelligence across India, World, Politics, Finance, Crypto, Stocks, Bollywood, Hollywood, Sports & Auto."
+    "@graph": [
+      {
+        "@type": "NewsMediaOrganization",
+        "name": "TRINITY9",
+        "url": "https://www.trinity9.online",
+        "logo": "https://www.trinity9.online/logo.png",
+        "description": "24/7 breaking news and intelligence across India, World, Politics, Finance, Crypto, Stocks, Bollywood, Hollywood, Sports & Auto."
+      },
+      {
+        "@type": "WebSite",
+        "name": "TRINITY9",
+        "url": "https://www.trinity9.online",
+        "potentialAction": {
+          "@type": "SearchAction",
+          "target": "https://www.trinity9.online/#/search?q={search_term_string}",
+          "query-input": "required name=search_term_string"
+        }
+      }
+    ]
   }
   </script>
   
