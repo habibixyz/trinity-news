@@ -79,8 +79,25 @@
     window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
   </script>
   <script defer src="/_vercel/insights/script.js"></script>
+  <!-- Prevent white flash on dark mode load -->
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('trinity_theme') || 'light';
+        document.documentElement.style.backgroundColor = (t === 'dark') ? '#09090d' : '#ffffff';
+      } catch (e) {}
+    })();
+  </script>
 </head>
 <body class="theme-light">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('trinity_theme') || 'light';
+        document.body.className = (t === 'dark') ? 'theme-dark' : 'theme-light';
+      } catch (e) {}
+    })();
+  </script>
 
   <!-- ==================== SLIM TOP BAR ==================== -->
   <header class="topbar" id="siteTopbar">
