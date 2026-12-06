@@ -1329,7 +1329,12 @@ function generateSeoFiles(articles, desks, newArticles = articles) {
 
   // 1. Standard sitemap.xml (Clean crawlable URLs only — no #/ hash fragments)
   const staticUrls = [
-    { loc: `${baseUrl}/`, changefreq: 'hourly', priority: '1.0' }
+    { loc: `${baseUrl}/`, changefreq: 'hourly', priority: '1.0' },
+    { loc: `${baseUrl}/about.html`, changefreq: 'monthly', priority: '0.6' },
+    { loc: `${baseUrl}/privacy.html`, changefreq: 'monthly', priority: '0.6' },
+    { loc: `${baseUrl}/terms.html`, changefreq: 'monthly', priority: '0.5' },
+    { loc: `${baseUrl}/disclaimer.html`, changefreq: 'monthly', priority: '0.5' },
+    { loc: `${baseUrl}/contact.html`, changefreq: 'monthly', priority: '0.6' }
   ];
 
   const articleUrls = articles.map(a => ({
