@@ -148,9 +148,9 @@ const DESKS = [
     name: 'Trending & Market Movers',
     slug: 'trending',
     feedUrls: [
-      'https://www.livemint.com/rss/news',
-      'https://www.hindustantimes.com/feeds/rss/trending/rssfeed.xml',
-      'https://www.news18.com/commonfeeds/v1/eng/rss/latest.xml',
+      'https://www.livemint.com/rss/markets',
+      'https://www.livemint.com/rss/companies',
+      'https://decrypt.co/feed',
       'https://news.google.com/rss/headlines/section/topic/BUSINESS?hl=en-US&gl=US&ceid=US:en'
     ],
     query: 'trending+stocks+wall+street+earnings+breaking+market',
@@ -369,7 +369,6 @@ const DESKS = [
     region: 'Frankfurt / Geneva',
     articleCount: IS_FAST_MODE ? 2 : 5
   },
-  // News18 Full-Spectrum Desks (India, World, Politics, Cricket & Sports, Movies, Auto, Education, Viral)
   {
     name: 'India News',
     slug: 'india',
@@ -440,7 +439,7 @@ const DESKS = [
     },
     images: ['https://images.unsplash.com/photo-1531415074968-036ba1b575da?w=1200&auto=format&fit=crop&q=80'],
     region: 'Stadiums / Global',
-    articleCount: IS_FAST_MODE ? 2 : 8
+    articleCount: IS_FAST_MODE ? 2 : 6
   },
   {
     name: 'Bollywood',
@@ -457,7 +456,7 @@ const DESKS = [
     },
     images: ['https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=1200&auto=format&fit=crop&q=80'],
     region: 'Mumbai / Film City',
-    articleCount: IS_FAST_MODE ? 2 : 7
+    articleCount: IS_FAST_MODE ? 2 : 5
   },
   {
     name: 'Hollywood',
@@ -474,7 +473,7 @@ const DESKS = [
     },
     images: ['https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=1200&auto=format&fit=crop&q=80'],
     region: 'Los Angeles / Hollywood',
-    articleCount: IS_FAST_MODE ? 2 : 7
+    articleCount: IS_FAST_MODE ? 2 : 5
   },
   {
     name: 'Paparazzi & Celebrity',
@@ -488,7 +487,7 @@ const DESKS = [
     },
     images: ['https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=1200&auto=format&fit=crop&q=80'],
     region: 'Mumbai / Beverly Hills',
-    articleCount: IS_FAST_MODE ? 2 : 6
+    articleCount: IS_FAST_MODE ? 2 : 5
   },
   {
     name: 'Auto & Mobility',
@@ -502,7 +501,7 @@ const DESKS = [
     },
     images: ['https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=1200&auto=format&fit=crop&q=80'],
     region: 'Mobility Desk',
-    articleCount: IS_FAST_MODE ? 2 : 6
+    articleCount: IS_FAST_MODE ? 2 : 5
   },
   {
     name: 'Education & Careers',
@@ -517,7 +516,7 @@ const DESKS = [
       role: 'Education & Careers Correspondent',
       avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80'
     },
-    images: ['https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=1200&auto=format&fit=crop&q=80'],
+    images: ['https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=1200&auto=format&fit=crop&q=80'],
     region: 'Education Desk',
     articleCount: IS_FAST_MODE ? 2 : 4
   },
@@ -612,13 +611,48 @@ function isLowQualityOrSpam(headline, snippet = '') {
     /\b(crypto\s+presale|token\s+presale|airdrop\s+alert|100x\s+gem|next\s+shiba|price\s+prediction\s+20[3-9]\d)\b/i,
     /\b(lottery\s+result|karunya|win-win|sthree\s+sakthi|akshaya|satta|matka|dream11|fantasy\s+tips|betting\s+odds)\b/i,
     /\b(horoscope\s+today|rashifal|astrology\s+prediction|zodiac\s+signs|tarot\s+reading)\b/i,
-    /\b(how\s+to\s+check\s+result|direct\s+link\s+to\s+download|step-by-step\s+guide|click\s+here\s+to)\b/i
+    /\b(how\s+to\s+check\s+result|direct\s+link\s+to\s+download|step-by-step\s+guide|click\s+here\s+to)\b/i,
+    /\b(bigg\s*boss|pokemon|pikachu)\b/i
   ];
   return blockedPatterns.some(rx => rx.test(text));
 }
 
-// Scrape helper for any RSS feed or query (fetches candidate pool & picks highest-importance stories without cross-desk duplicates)
-async function scrapeNewsItems(desk, limit = 6, globalSeenHeadlines = new Set()) {
+const DEDUP_STOPWORDS = new Set([
+  'the', 'and', 'for', 'with', 'from', 'that', 'this', 'into', 'over', 'after', 'amid',
+  'ahead', 'says', 'said', 'will', 'new', 'more', 'than', 'what', 'why', 'how', 'when',
+  'where', 'are', 'was', 'were', 'has', 'have', 'had', 'its', 'their', 'about', 'under',
+  'between', 'report', 'reports', 'news', 'today', 'live', 'update', 'updates', 'amidst'
+]);
+
+function extractHeadlineTokens(headline) {
+  const words = (headline || '')
+    .toLowerCase()
+    .replace(/[^a-z0-9\s]/g, ' ')
+    .split(/\s+/)
+    .filter(w => w.length >= 3 && !DEDUP_STOPWORDS.has(w));
+  return new Set(words);
+}
+
+function isNearDuplicateHeadline(headline, seenTokenSets) {
+  const tokens = extractHeadlineTokens(headline);
+  if (tokens.size < 2) return false;
+  for (const prevTokens of seenTokenSets) {
+    if (!prevTokens || prevTokens.size < 2) continue;
+    let overlap = 0;
+    for (const t of tokens) {
+      if (prevTokens.has(t)) overlap++;
+    }
+    const minSize = Math.min(tokens.size, prevTokens.size);
+    const unionSize = tokens.size + prevTokens.size - overlap;
+    if (overlap >= 3 && (overlap / minSize >= 0.55 || overlap / unionSize >= 0.42)) {
+      return true;
+    }
+  }
+  return false;
+}
+
+// Scrape helper for any RSS feed or query (fetches candidate pool & picks highest-importance stories without cross-desk or semantic duplicates)
+async function scrapeNewsItems(desk, limit = 6, globalSeenHeadlines = new Set(), globalSeenTokenSets = []) {
   const seenHeadlines = new Set();
   const candidates = [];
   const poolLimit = Math.max(limit * 4, 28);
@@ -662,7 +696,9 @@ async function scrapeNewsItems(desk, limit = 6, globalSeenHeadlines = new Set())
         if (isLowQualityOrSpam(headline, snippet)) continue;
         const normKey = headline.toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 42);
         if (seenHeadlines.has(normKey) || globalSeenHeadlines.has(normKey)) continue;
+        if (isNearDuplicateHeadline(headline, globalSeenTokenSets)) continue;
         seenHeadlines.add(normKey);
+        globalSeenTokenSets.push(extractHeadlineTokens(headline));
 
         const pubDate = pubMatch ? new Date(pubMatch[1]) : new Date();
         let itemImage = mediaMatch ? mediaMatch[1].trim() : null;
@@ -713,7 +749,7 @@ async function scrapeNewsItems(desk, limit = 6, globalSeenHeadlines = new Set())
 
 // 2. Call Gemini AI to synthesize the real event into deep 450-word report
 async function synthesizeWithGemini(realEvent, desk, apiKey, todayStr) {
-  const models = ['gemini-3.5-flash-lite', 'gemini-3.8-flash', 'gemini-3.6-flash'];
+  const models = ['gemini-3.5-flash-lite', 'gemini-3.8-flash'];
 
   const financeSlugs = new Set([
     'stocks-and-equities', 'macro-and-banking', 'indian-markets',
@@ -800,7 +836,9 @@ Return raw JSON only. Zero markdown backticks.
         });
 
         if (res.status === 429 || res.status === 503) {
-          await new Promise(r => setTimeout(r, 2500 * (attempt + 1)));
+          const errText = await res.text().catch(() => '');
+          if (/exceeded your current quota/i.test(errText)) break;
+          await new Promise(r => setTimeout(r, 2000 * (attempt + 1)));
           continue;
         }
         if (!res.ok) break;
@@ -1065,7 +1103,11 @@ async function main() {
   });
 
   console.log(`📅 Today's Edition Date: ${todayStr}`);
-  const targetDesks = IS_TRENDING_ONLY ? DESKS.filter(d => d.isTrendingDesk) : DESKS;
+  let targetDesks = IS_TRENDING_ONLY ? DESKS.filter(d => d.isTrendingDesk) : DESKS;
+  if (cliArgs.desks) {
+    const wanted = new Set(String(cliArgs.desks).split(',').map(s => s.trim()));
+    targetDesks = DESKS.filter(d => wanted.has(d.slug));
+  }
   console.log(`📡 Ingesting verified real-time trending news across ${targetDesks.length} global desks...\n`);
 
   const dataDir = path.join(ROOT_DIR, 'data');
@@ -1081,9 +1123,15 @@ async function main() {
   const allArticles = [];
   const usedImagesInEdition = new Set();
   const globalSeenHeadlines = new Set();
+  const globalSeenTokenSets = [];
   for (const prev of existingArticles) {
     if (prev.title) {
       globalSeenHeadlines.add(prev.title.toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 42));
+      globalSeenTokenSets.push(extractHeadlineTokens(prev.title));
+    }
+    if (prev.verifiedSourceEvent) {
+      globalSeenHeadlines.add(prev.verifiedSourceEvent.toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 42));
+      globalSeenTokenSets.push(extractHeadlineTokens(prev.verifiedSourceEvent));
     }
   }
   let totalCount = 0;
@@ -1094,7 +1142,7 @@ async function main() {
     const desk = targetDesks[i];
     console.log(`[${i + 1}/${targetDesks.length}] Scanning live wire for: ${desk.name}...`);
 
-    const realNewsItems = await scrapeNewsItems(desk, desk.articleCount, globalSeenHeadlines);
+    const realNewsItems = await scrapeNewsItems(desk, desk.articleCount, globalSeenHeadlines, globalSeenTokenSets);
     console.log(`    ↳ Found ${realNewsItems.length} verified real breaking events.`);
 
     let deskArticlesCount = 0;
@@ -1257,10 +1305,16 @@ function generateSeoFiles(articles, desks, newArticles = articles) {
   const baseUrl = (process.env.SITE_URL || 'https://www.trinity9.online').replace(/\/+$/, '');
   const nowIso = new Date().toISOString();
 
-  // 0. Pre-render static SEO HTML pages at /news/<slug>.html (preserve older permalinks!)
+  // 0. Pre-render static SEO HTML pages at /news/<slug>.html and prune orphan files not in archive
   const newsDir = path.join(ROOT_DIR, 'news');
   if (!fs.existsSync(newsDir)) {
     fs.mkdirSync(newsDir, { recursive: true });
+  }
+  const activeHtmlFiles = new Set(articles.map(a => `${a.slug || a.id}.html`));
+  for (const existingFile of fs.readdirSync(newsDir)) {
+    if (existingFile.endsWith('.html') && !activeHtmlFiles.has(existingFile)) {
+      fs.unlinkSync(path.join(newsDir, existingFile));
+    }
   }
   for (const a of newArticles) {
     const slug = a.slug || a.id;

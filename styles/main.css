@@ -7349,20 +7349,26 @@ body.sidebar-collapsed .topbar-brand {
 /* Google AdSense & Monetization Slots */
 .ad-slot-wrap {
   width: 100%;
+  min-height: 90px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   margin: 0.75rem 0 1.25rem;
+  overflow: hidden;
+  position: relative;
+  z-index: 1;
 }
 
 .ad-slot-rail {
   margin: 0;
+  min-height: 250px;
 }
 
 .ad-slot-infeed {
   grid-column: 1 / -1;
   margin: 0.5rem 0;
+  min-height: 110px;
 }
 
 .ad-slot-inarticle {
