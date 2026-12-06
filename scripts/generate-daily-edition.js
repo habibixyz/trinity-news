@@ -392,6 +392,8 @@ const DESKS = [
     name: 'World & Geopolitics',
     slug: 'world',
     feedUrls: [
+      'https://news.google.com/rss/headlines/section/topic/WORLD?hl=en-US&gl=US&ceid=US:en',
+      'https://feeds.bbci.co.uk/news/world/rss.xml',
       'https://www.hindustantimes.com/feeds/rss/world-news/rssfeed.xml',
       'https://www.news18.com/commonfeeds/v1/eng/rss/world.xml'
     ],
