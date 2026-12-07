@@ -457,11 +457,14 @@ const DESKS = [
     name: 'Cricket & Sports',
     slug: 'cricket-and-sports',
     feedUrls: [
+      'https://www.espncricinfo.com/rss/content/story/feeds/0.xml',
+      'https://feeds.bbci.co.uk/sport/rss.xml',
+      'https://www.espn.com/espn/rss/news',
       'https://www.hindustantimes.com/feeds/rss/cricket/rssfeed.xml',
       'https://www.news18.com/commonfeeds/v1/eng/rss/cricket.xml',
       'https://www.news18.com/commonfeeds/v1/eng/rss/sports.xml'
     ],
-    query: 'cricket+ipl+icc+test+match+sports+football',
+    query: 'cricket+ipl+icc+football+f1+nba+ufc+viral+sports',
     author: {
       name: 'Vikramaditya Rao',
       role: 'Sports & Cricket Desk Lead',
@@ -469,60 +472,28 @@ const DESKS = [
     },
     images: ['https://images.unsplash.com/photo-1531415074968-036ba1b575da?w=1200&auto=format&fit=crop&q=80'],
     region: 'Stadiums / Global',
-    articleCount: IS_FAST_MODE ? 2 : 6
+    articleCount: IS_FAST_MODE ? 4 : 10
   },
   {
-    name: 'Bollywood',
-    slug: 'bollywood',
+    name: 'Entertainment',
+    slug: 'entertainment',
     feedUrls: [
+      'https://variety.com/feed/',
+      'https://deadline.com/feed/',
+      'https://www.hollywoodreporter.com/feed/',
+      'https://indianexpress.com/section/entertainment/feed/',
       'https://www.koimoi.com/feed/',
-      'https://www.hindustantimes.com/feeds/rss/entertainment/bollywood/rssfeed.xml',
-      'https://www.news18.com/commonfeeds/v1/eng/rss/movies/bollywood.xml'
+      'https://www.hindustantimes.com/feeds/rss/entertainment/bollywood/rssfeed.xml'
     ],
-    query: 'bollywood+hindi+cinema+box+office+mumbai+ott',
+    query: 'cinema+film+box+office+streaming+netflix+music+awards+viral',
     author: {
       name: 'Meera Kapoor',
-      role: 'Bollywood & Cinema Editor',
+      role: 'Entertainment & Culture Editor',
       avatar: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?w=150&auto=format&fit=crop&q=80'
     },
     images: ['https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=1200&auto=format&fit=crop&q=80'],
-    region: 'Mumbai / Film City',
-    articleCount: IS_FAST_MODE ? 2 : 5
-  },
-  {
-    name: 'Hollywood',
-    slug: 'hollywood',
-    feedUrls: [
-      'https://variety.com/feed/',
-      'https://www.hindustantimes.com/feeds/rss/entertainment/hollywood/rssfeed.xml',
-      'https://www.news18.com/commonfeeds/v1/eng/rss/movies/hollywood.xml'
-    ],
-    query: 'hollywood+movies+oscars+box+office+netflix+disney',
-    author: {
-      name: 'Julian Mercer',
-      role: 'Hollywood & Global Cinema Correspondent',
-      avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&auto=format&fit=crop&q=80'
-    },
-    images: ['https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=1200&auto=format&fit=crop&q=80'],
-    region: 'Los Angeles / Hollywood',
-    articleCount: IS_FAST_MODE ? 2 : 5
-  },
-  {
-    name: 'Paparazzi & Celebrity',
-    slug: 'paparazzi',
-    feedUrls: [
-      'https://hollywoodlife.com/feed/',
-      'https://www.news18.com/commonfeeds/v1/eng/rss/entertainment.xml'
-    ],
-    query: 'celebrity+paparazzi+spotted+red+carpet+fashion+airport+look',
-    author: {
-      name: 'Rhea Malhotra',
-      role: 'Celebrity & Paparazzi Wire Editor',
-      avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80'
-    },
-    images: ['https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=1200&auto=format&fit=crop&q=80'],
-    region: 'Mumbai / Beverly Hills',
-    articleCount: IS_FAST_MODE ? 2 : 5
+    region: 'Los Angeles / Mumbai',
+    articleCount: IS_FAST_MODE ? 4 : 10
   },
   {
     name: 'Auto & Mobility',
@@ -557,23 +528,6 @@ const DESKS = [
     },
     images: ['https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=1200&auto=format&fit=crop&q=80'],
     region: 'Education Desk',
-    articleCount: IS_FAST_MODE ? 2 : 4
-  },
-  {
-    name: 'Viral & Buzz',
-    slug: 'viral',
-    feedUrls: [
-      'https://www.hindustantimes.com/feeds/rss/trending/rssfeed.xml',
-      'https://www.news18.com/commonfeeds/v1/eng/rss/viral.xml'
-    ],
-    query: 'viral+trending+social+media+internet',
-    author: {
-      name: 'TRINITY Viral Desk',
-      role: 'Social & Digital Culture Team',
-      avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80'
-    },
-    images: ['https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=1200&auto=format&fit=crop&q=80'],
-    region: 'Digital Pulse',
     articleCount: IS_FAST_MODE ? 2 : 4
   }
 ];
@@ -651,7 +605,7 @@ function isLowQualityOrSpam(headline, snippet = '') {
     /\b(lottery\s+result|karunya|win-win|sthree\s+sakthi|akshaya|satta|matka|dream11|fantasy\s+tips|betting\s+odds)\b/i,
     /\b(horoscope\s+today|rashifal|astrology\s+prediction|zodiac\s+signs|tarot\s+reading)\b/i,
     /\b(how\s+to\s+check\s+result|direct\s+link\s+to\s+download|step-by-step\s+guide|click\s+here\s+to)\b/i,
-    /\b(bigg\s*boss|pokemon|pikachu)\b/i
+    /\b(bigg\s*boss|pokemon|pikachu|airport\s+look|pics\s+inside|see\s+photos|viral\s+photo|watch\s+viral\s+video|netizens\s+react\s+to)\b/i
   ];
   return blockedPatterns.some(rx => rx.test(text));
 }

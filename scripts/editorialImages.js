@@ -303,6 +303,14 @@ export const DESK_FALLBACK_POOLS = {
     'https://images.unsplash.com/photo-1461896836934-ffe607ba8211?w=1200&auto=format&fit=crop&q=80',
     'https://images.unsplash.com/photo-1517649763962-0c623066013b?w=1200&auto=format&fit=crop&q=80'
   ],
+  'entertainment': [
+    'https://images.unsplash.com/photo-1478720568477-152d9b164e26?w=1200&auto=format&fit=crop&q=80',
+    'https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=1200&auto=format&fit=crop&q=80',
+    'https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?w=1200&auto=format&fit=crop&q=80',
+    'https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=1200&auto=format&fit=crop&q=80',
+    'https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?w=1200&auto=format&fit=crop&q=80',
+    'https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=1200&auto=format&fit=crop&q=80'
+  ],
   'bollywood': [
     'https://images.unsplash.com/photo-1478720568477-152d9b164e26?w=1200&auto=format&fit=crop&q=80',
     'https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=1200&auto=format&fit=crop&q=80',
@@ -417,8 +425,9 @@ function extractSubjectQueries(headline) {
 
   const stopEntities = new Set([
     'Today', 'Breaking', 'Update', 'Report', 'News', 'Live', 'Watch', 'Why', 'How',
-    'What', 'When', 'Where', 'Amid', 'After', 'Ahead', 'Over', 'Under', 'Near',
-    'New', 'Big', 'Top', 'Best', 'More', 'Here', 'This', 'That', 'With', 'From'
+    'What', 'When', 'Where', 'Who', 'Meet', 'See', 'Inside', 'Look', 'Amid', 'After',
+    'Ahead', 'Over', 'Under', 'Near', 'New', 'Big', 'Top', 'Best', 'More', 'Here',
+    'This', 'That', 'With', 'From', 'Is', 'Are', 'Was'
   ]);
 
   const queries = [];
@@ -535,7 +544,7 @@ export async function resolveSmartEditorialImage(headline, categorySlug = 'trend
     if (!candidates.includes(q)) candidates.push(q);
   }
 
-  for (const q of candidates.slice(0, 2)) {
+  for (const q of candidates.slice(0, 3)) {
     if (Date.now() < wikiCooldownUntil) break;
     const wikiImg = await fetchWikipediaImage(q, usedImages);
     if (wikiImg) return wikiImg;

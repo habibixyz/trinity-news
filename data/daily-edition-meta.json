@@ -1,25 +1,17 @@
 {
-  "generatedAt": "2026-12-07T10:31:31.359Z",
+  "generatedAt": "2026-12-07T15:10:29.086Z",
   "formattedDate": "Monday, December 7, 2026",
-  "articleCount": 331,
-  "newArticlesAdded": 3,
-  "trendingCount": 95,
+  "articleCount": 325,
+  "newArticlesAdded": 11,
+  "trendingCount": 99,
   "desks": [
     {
-      "desk": "Bollywood",
-      "count": 1
+      "desk": "Cricket & Sports",
+      "count": 4
     },
     {
-      "desk": "Hollywood",
-      "count": 0
-    },
-    {
-      "desk": "Paparazzi & Celebrity",
-      "count": 1
-    },
-    {
-      "desk": "Auto & Mobility",
-      "count": 1
+      "desk": "Entertainment",
+      "count": 7
     }
   ],
   "generator": "TRINITY Autonomous Real-World Ingestion & Synthesis Engine v3.0"

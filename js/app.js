@@ -100,13 +100,21 @@ class TrinityMarketsApp {
       console.warn('[TRINITY] Service start note:', e);
     }
 
-    // Register PWA Service Worker for offline intelligence
+    // Register self-healing Service Worker and purge any legacy stale caches
     if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('./sw.js').then(reg => {
+      navigator.serviceWorker.register('/sw.js').then(reg => {
+        reg.update().catch(() => {});
         console.log('[TRINITY] Service Worker active with scope:', reg.scope);
       }).catch(err => {
         console.warn('[TRINITY] Service Worker registration note:', err.message);
       });
+    }
+    if ('caches' in window) {
+      caches.keys().then(keys => {
+        keys.forEach(k => {
+          if (k !== 'trinity9-v28-clean') caches.delete(k).catch(() => {});
+        });
+      }).catch(() => {});
     }
   }
 
@@ -4278,8 +4286,15 @@ Adopt a barbell capital allocation: 60% high-cash-flow enterprise technology and
     const track = document.getElementById('marketsTrack');
     if (!track) return;
     const data = customData || (this.marketService ? this.marketService.getMarkets() : MARKET_DATA);
+    const flagshipSet = new Set([
+      'BTC-USD', 'ETH-USD', 'SOL-USD', 'NVDA', 'AAPL', 'MSFT',
+      'NIFTY50', 'SENSEX', 'GOLD', 'BRENT', 'USD-INR', 'EUR-USD',
+      'DXY', 'US10Y', 'SP500', 'NASDAQ'
+    ]);
+    const tickerItems = data.filter(m => flagshipSet.has(m.symbol)).slice(0, 16);
+    const list = tickerItems.length > 0 ? tickerItems : data.slice(0, 16);
 
-    const itemsHtml = data.map(m => {
+    const itemsHtml = list.map(m => {
       return `
         <a href="#/ticker/${m.symbol}" class="market-item" title="View ${m.name || m.symbol} dedicated quote page">
           <span class="market-category-tag">${m.category}</span>
