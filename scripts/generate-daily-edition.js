@@ -84,7 +84,7 @@ function cleanHeadline(title) {
   if (!title) return 'Trinity News Update';
   let clean = title
     .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/gi, '$1')
-    .replace(/\s*-\s*(News18|Livemint|Mint|Hindustan Times|HT|Decrypt|Variety|Koimoi|Car and Driver|Bike EXIF|HollywoodLife|Reuters|Bloomberg|CNBC|CNN|BBC|AP|AFP|[A-Za-z0-9\.]+\.(com|in|org|co))$/i, '')
+    .replace(/\s*-\s*(News18|Livemint|Mint|Hindustan Times|HT|Decrypt|Variety|Koimoi|Car and Driver|Bike EXIF|HollywoodLife|MarketWatch|TechCrunch|Ars Technica|Reuters|Bloomberg|CNBC|CNN|BBC|AP|AFP|[A-Za-z0-9\.]+\.(com|in|org|co))$/i, '')
     .replace(/\s*\|\s*[A-Za-z0-9\.\s]+$/, '')
     .replace(/\s*—\s*[A-Za-z0-9\.\s]+$/, '')
     .replace(/&amp;/g, '&')
@@ -170,10 +170,11 @@ const DESKS = [
     name: 'Trending & Market Movers',
     slug: 'trending',
     feedUrls: [
+      'https://feeds.content.dowjones.io/public/rss/mw_topstories',
+      'https://feeds.bbci.co.uk/news/business/rss.xml',
+      'https://techcrunch.com/feed/',
       'https://www.livemint.com/rss/markets',
-      'https://www.livemint.com/rss/companies',
-      'https://decrypt.co/feed',
-      'https://news.google.com/rss/headlines/section/topic/BUSINESS?hl=en-US&gl=US&ceid=US:en'
+      'https://decrypt.co/feed'
     ],
     query: 'trending+stocks+wall+street+earnings+breaking+market',
     author: {
@@ -194,10 +195,10 @@ const DESKS = [
     name: 'AI & Frontier Tech',
     slug: 'ai-and-frontier-tech',
     feedUrls: [
-      'https://decrypt.co/feed',
-      'https://www.livemint.com/rss/technology',
-      'https://www.news18.com/commonfeeds/v1/eng/rss/tech.xml',
-      'https://news.google.com/rss/headlines/section/topic/TECHNOLOGY?hl=en-US&gl=US&ceid=US:en'
+      'https://techcrunch.com/feed/',
+      'https://feeds.bbci.co.uk/news/technology/rss.xml',
+      'https://feeds.arstechnica.com/arstechnica/index',
+      'https://decrypt.co/feed'
     ],
     query: 'nvidia+artificial+intelligence+chips+openai+semiconductor+capex',
     author: {
@@ -216,9 +217,9 @@ const DESKS = [
     name: 'Stocks & Equities',
     slug: 'stocks-and-equities',
     feedUrls: [
-      'https://www.livemint.com/rss/markets',
-      'https://www.hindustantimes.com/feeds/rss/business/rssfeed.xml',
-      'https://www.news18.com/commonfeeds/v1/eng/rss/business.xml'
+      'https://feeds.content.dowjones.io/public/rss/mw_topstories',
+      'https://feeds.bbci.co.uk/news/business/rss.xml',
+      'https://www.livemint.com/rss/markets'
     ],
     query: 'stocks+wall+street+earnings+sp500+nasdaq',
     author: {
@@ -237,6 +238,10 @@ const DESKS = [
   {
     name: 'Macro & Banking',
     slug: 'macro-and-banking',
+    feedUrls: [
+      'https://feeds.bbci.co.uk/news/business/rss.xml',
+      'https://feeds.content.dowjones.io/public/rss/mw_topstories'
+    ],
     query: 'federal+reserve+inflation+treasury+yields+macro',
     author: {
       name: 'Elena Rostova',
@@ -311,6 +316,9 @@ const DESKS = [
   {
     name: 'Private Equity & VC',
     slug: 'private-equity-and-vc',
+    feedUrls: [
+      'https://techcrunch.com/feed/'
+    ],
     query: 'private+equity+venture+capital+funding+acquisition',
     author: {
       name: 'Claire Moreau',
@@ -852,7 +860,7 @@ Stick strictly to verified facts — do NOT invent quotes, statistics, or use Wa
 EDITORIAL RULES:
 - Write like a senior editor at a tier-1 global newsroom: strictly factual, objective, clear, and engaging without hype or clickbait.
 - Zero spam, zero affiliate/promotional language, zero fabricated quotes or invented statistics.
-- DO NOT mention or cite external news organizations (no News18, HT, Livemint, Variety, Koimoi, Car and Driver, Bike EXIF, HollywoodLife, Reuters, PTI, ANI, etc.). Write as TRINITY9's own report and completely paraphrase all prose in original words.
+- DO NOT mention or cite external news organizations (no News18, HT, Livemint, Variety, Koimoi, Car and Driver, Bike EXIF, HollywoodLife, MarketWatch, TechCrunch, Ars Technica, BBC, Reuters, PTI, ANI, etc.). Write as TRINITY9's own report and completely paraphrase all prose in original words.
 - Format with clean HTML: <p class="lead-para"> followed by short 2-3 sentence <p> paragraphs under four <h2> subheadings: <h2>What Happened</h2>, <h2>By the Numbers</h2>, <h2>Why It Matters</h2>, and <h2>What to Watch Next</h2>. Use <strong> on key names/places.
 - Provide a clear subtitle under 160 characters, 3 concise key takeaways, and 3 concrete visual search phrases ("imageQueries") for Wikimedia Commons / stock scene photography.
 
