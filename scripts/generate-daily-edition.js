@@ -702,7 +702,7 @@ async function scrapeNewsItems(desk, limit = 6, globalSeenHeadlines = new Set(),
 
         const pubDate = pubMatch ? new Date(pubMatch[1]) : new Date();
         let itemImage = mediaMatch ? mediaMatch[1].trim() : null;
-        if (itemImage && /news18|default_image|section_default|placeholder|fallback|no-image|breaking_default/i.test(itemImage)) {
+        if (itemImage && /news18|Politics_1545994646567|\/lm-img\/.*\/logo\/|default_image|section_default|placeholder|fallback|no-image|breaking_default/i.test(itemImage)) {
           itemImage = null;
         }
 
@@ -1121,7 +1121,7 @@ async function main() {
   }
 
   const allArticles = [];
-  const usedImagesInEdition = new Set();
+  const usedImagesInEdition = new Set(existingArticles.map(a => a.image).filter(Boolean));
   const globalSeenHeadlines = new Set();
   const globalSeenTokenSets = [];
   for (const prev of existingArticles) {
