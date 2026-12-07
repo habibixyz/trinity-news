@@ -79,7 +79,7 @@ export const TOPIC_RULES = [
     keywords: ['inflation', 'fed', 'federal reserve', 'powell', 'warsh', 'central bank', 'treasury', 'yield', 'rate cuts', 'rate cut', 'rates', 'monetary', 'bonds', 'imf'],
     images: [
       'https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?w=1200&auto=format&fit=crop&q=80', // Currency bank notes
-      'https://images.unsplash.com/photo-1502920917128-1aa500764cbd?w=1200&auto=format&fit=crop&q=80', // Central bank pillars
+      'https://images.unsplash.com/photo-1501167786227-4cba60f6d58f?w=1200&auto=format&fit=crop&q=80', // Central bank pillars
       'https://images.unsplash.com/photo-1621981386829-9b458a2cddde?w=1200&auto=format&fit=crop&q=80', // Global foreign exchange
       'https://images.unsplash.com/photo-1580519542036-c47de6196ba5?w=1200&auto=format&fit=crop&q=80', // Sovereign currency stack
       'https://images.unsplash.com/photo-1444723121867-7a241cacace9?w=1200&auto=format&fit=crop&q=80'  // Government treasury dome
@@ -223,7 +223,7 @@ export const DESK_FALLBACK_POOLS = {
   ],
   'macro-and-banking': [
     'https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?w=1200&auto=format&fit=crop&q=80',
-    'https://images.unsplash.com/photo-1502920917128-1aa500764cbd?w=1200&auto=format&fit=crop&q=80',
+    'https://images.unsplash.com/photo-1501167786227-4cba60f6d58f?w=1200&auto=format&fit=crop&q=80',
     'https://images.unsplash.com/photo-1444723121867-7a241cacace9?w=1200&auto=format&fit=crop&q=80',
     'https://images.unsplash.com/photo-1580519542036-c47de6196ba5?w=1200&auto=format&fit=crop&q=80'
   ],
@@ -270,7 +270,7 @@ export const DESK_FALLBACK_POOLS = {
     'https://images.unsplash.com/photo-1621981386829-9b458a2cddde?w=1200&auto=format&fit=crop&q=80'
   ],
   'policy-and-ratecuts': [
-    'https://images.unsplash.com/photo-1502920917128-1aa500764cbd?w=1200&auto=format&fit=crop&q=80',
+    'https://images.unsplash.com/photo-1501167786227-4cba60f6d58f?w=1200&auto=format&fit=crop&q=80',
     'https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?w=1200&auto=format&fit=crop&q=80',
     'https://images.unsplash.com/photo-1444723121867-7a241cacace9?w=1200&auto=format&fit=crop&q=80',
     'https://images.unsplash.com/photo-1580519542036-c47de6196ba5?w=1200&auto=format&fit=crop&q=80'
@@ -382,8 +382,30 @@ export function resolveEditorialImage(headline, categorySlug = 'trending', usedI
     }
   }
 
-  // 3. Fallback to any random desk image
-  return deskPool[Math.floor(Math.random() * deskPool.length)];
+  // 3. Search all other desk & topic pools before ever repeating an image
+  for (const pool of Object.values(DESK_FALLBACK_POOLS)) {
+    for (const img of pool) {
+      if (!usedImages.has(img)) {
+        usedImages.add(img);
+        return img;
+      }
+    }
+  }
+  for (const rule of TOPIC_RULES) {
+    for (const img of rule.images) {
+      if (!usedImages.has(img)) {
+        usedImages.add(img);
+        return img;
+      }
+    }
+  }
+
+  // 4. Deterministic headline-hash rotation across deskPool (avoids consecutive repeats)
+  let hash = 0;
+  for (let i = 0; i < normTitle.length; i++) {
+    hash = ((hash << 5) - hash + normTitle.charCodeAt(i)) | 0;
+  }
+  return deskPool[Math.abs(hash) % deskPool.length];
 }
 
 /**

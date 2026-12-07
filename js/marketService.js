@@ -5,11 +5,33 @@
  */
 
 import { MARKET_DATA } from './newsData.js';
+import { TOP_100_STOCKS } from './top100Stocks.js';
 import { CONFIG } from './config.js';
 
 export class MarketService {
   constructor(onUpdateCallback) {
     this.data = JSON.parse(JSON.stringify(MARKET_DATA));
+    const bySymbol = new Map(this.data.map(m => [m.symbol, m]));
+    for (const s of TOP_100_STOCKS) {
+      const existing = bySymbol.get(s.symbol);
+      if (!existing) {
+        this.data.push(s);
+        bySymbol.set(s.symbol, s);
+      } else {
+        existing.rank = s.rank;
+        existing.marketCap = s.marketCap;
+        existing.exchange = s.exchange;
+        existing.category = 'Stocks';
+      }
+    }
+    try {
+      if (typeof localStorage !== 'undefined') {
+        const cached = JSON.parse(localStorage.getItem('trinity_top100_crypto_cache') || 'null');
+        if (cached && Array.isArray(cached.coins)) {
+          this.applyCoinGeckoCoins(cached.coins);
+        }
+      }
+    } catch {}
     this.onUpdate = onUpdateCallback;
     this.isFetching = false;
     this.lastUpdated = new Date();
@@ -79,67 +101,95 @@ export class MarketService {
     }
   }
 
-  /* ==================== SOURCE 1: CoinGecko Crypto (No Key Required) ==================== */
+  applyCoinGeckoCoins(coins) {
+    if (!Array.isArray(coins)) return;
+    coins.forEach((coin, idx) => {
+        const sym = `${String(coin.symbol || '').toUpperCase()}-USD`;
+        if (!sym || sym === '-USD') return;
+
+        const price = coin.current_price || 0;
+        const change1h = coin.price_change_percentage_1h_in_currency ?? 0;
+        const change24h = coin.price_change_percentage_24h ?? 0;
+        const change7d = coin.price_change_percentage_7d_in_currency ?? 0;
+        const high = coin.high_24h || price * 1.02;
+        const low = coin.low_24h || price * 0.98;
+        const fmtCirc = coin.circulating_supply
+          ? `${this.formatLargeNumber(coin.circulating_supply).replace(/^\$/, '')} ${String(coin.symbol || '').toUpperCase()}`
+          : 'Global';
+
+        let target = this.data.find(m => m.symbol === sym);
+        if (!target) {
+          target = {
+            symbol: sym,
+            name: coin.name || sym,
+            category: 'Crypto',
+            exchange: 'SPOT',
+            rank: coin.market_cap_rank || idx + 1,
+            rawPrice: price,
+            value: this.formatPrice(price, true),
+            change: `${change24h >= 0 ? '+' : ''}${change24h.toFixed(2)}%`,
+            change1h: `${change1h >= 0 ? '+' : ''}${change1h.toFixed(2)}%`,
+            change7d: `${change7d >= 0 ? '+' : ''}${change7d.toFixed(2)}%`,
+            positive: change24h >= 0,
+            high24h: this.formatPrice(high, true),
+            low24h: this.formatPrice(low, true),
+            ath: coin.ath ? this.formatPrice(coin.ath, true) : '--',
+            marketCap: this.formatLargeNumber(coin.market_cap || 0),
+            volume: this.formatLargeNumber(coin.total_volume || 0),
+            circulating: fmtCirc,
+            image: coin.image || '',
+            dataSource: 'CoinGecko Live'
+          };
+          this.data.push(target);
+        } else {
+          target.rank = coin.market_cap_rank || target.rank || idx + 1;
+          target.direction = price >= target.rawPrice ? 'up' : 'down';
+          target.rawPrice = price;
+          target.value = this.formatPrice(price, true);
+          target.change = `${change24h >= 0 ? '+' : ''}${change24h.toFixed(2)}%`;
+          target.change1h = `${change1h >= 0 ? '+' : ''}${change1h.toFixed(2)}%`;
+          target.change7d = `${change7d >= 0 ? '+' : ''}${change7d.toFixed(2)}%`;
+          target.changeVal = coin.price_change_24h || 0;
+          target.positive = change24h >= 0;
+          target.high24h = this.formatPrice(high, true);
+          target.low24h = this.formatPrice(low, true);
+          if (coin.ath) target.ath = this.formatPrice(coin.ath, true);
+          target.marketCap = this.formatLargeNumber(coin.market_cap || 0);
+          target.volume = this.formatLargeNumber(coin.total_volume || 0);
+          target.circulating = fmtCirc;
+          if (coin.image) target.image = coin.image;
+          target.lastTick = Date.now();
+          target.dataSource = 'CoinGecko Live';
+        }
+      });
+  }
+
+  /* ==================== SOURCE 1: CoinGecko Top 100 Crypto (No Key Required) ==================== */
   async fetchCryptoFromCoinGecko() {
     try {
-      const ids = 'bitcoin,ethereum,solana,binancecoin,ripple,dogecoin';
-      const url = `${CONFIG.COINGECKO_BASE}/coins/markets?vs_currency=usd&ids=${ids}&order=market_cap_desc&price_change_percentage=24h&sparkline=false`;
+      const url = `${CONFIG.COINGECKO_BASE}/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=100&page=1&sparkline=false&price_change_percentage=1h,24h,7d`;
 
-      const res = await fetch(url, { headers: { 'Accept': 'application/json' } });
+      const res = await fetch(url, { signal: AbortSignal.timeout(8000), headers: { 'Accept': 'application/json' } });
       if (!res.ok) throw new Error(`CoinGecko HTTP ${res.status}`);
       const coins = await res.json();
+      this.applyCoinGeckoCoins(coins);
 
-      // Mapping CoinGecko id → our MARKET_DATA symbol
-      const geckoToSymbol = {
-        bitcoin: 'BTC-USD',
-        ethereum: 'ETH-USD',
-        solana: 'SOL-USD',
-        binancecoin: 'BNB-USD',
-        ripple: 'XRP-USD',
-        dogecoin: 'DOGE-USD'
-      };
-
-      coins.forEach(coin => {
-        const sym = geckoToSymbol[coin.id];
-        if (!sym) return;
-        const target = this.data.find(m => m.symbol === sym);
-        if (!target) return;
-
-        const price = coin.current_price;
-        const changePct = coin.price_change_percentage_24h || 0;
-        const high = coin.high_24h;
-        const low = coin.low_24h;
-        const marketCap = coin.market_cap;
-        const volume = coin.total_volume;
-
-        target.direction = price >= target.rawPrice ? 'up' : 'down';
-        target.rawPrice = price;
-        target.value = this.formatPrice(price, true);
-        target.change = `${changePct >= 0 ? '+' : ''}${changePct.toFixed(2)}%`;
-        target.changeVal = coin.price_change_24h || 0;
-        target.positive = changePct >= 0;
-        target.high24h = this.formatPrice(high, true);
-        target.low24h = this.formatPrice(low, true);
-        if (coin.ath) {
-          target.ath = this.formatPrice(coin.ath, true);
+      try {
+        if (typeof localStorage !== 'undefined' && Array.isArray(coins) && coins.length > 0) {
+          localStorage.setItem('trinity_top100_crypto_cache', JSON.stringify({ ts: Date.now(), coins }));
         }
-        target.marketCap = this.formatLargeNumber(marketCap);
-        target.volume = this.formatLargeNumber(volume);
-        target.lastTick = Date.now();
-        target.dataSource = 'CoinGecko Live';
-      });
+      } catch {}
 
-      console.log('[TRINITY] ✅ CoinGecko crypto prices updated');
+      console.log(`[TRINITY] ✅ CoinGecko Top ${coins.length} crypto prices updated`);
     } catch (e) {
       console.warn('[TRINITY] CoinGecko fetch failed, falling back to Binance:', e.message);
-      // Fallback to Binance if CoinGecko fails
       await this.fetchCryptoFromBinanceFallback();
     }
   }
 
   async fetchCryptoFromBinanceFallback() {
     try {
-      const symbols = ['BTCUSDT', 'ETHUSDT', 'SOLUSDT'];
+      const symbols = ['BTCUSDT', 'ETHUSDT', 'SOLUSDT', 'BNBUSDT', 'XRPUSDT', 'DOGEUSDT', 'ADAUSDT', 'AVAXUSDT', 'LINKUSDT', 'DOTUSDT', 'TONUSDT', 'TRXUSDT', 'SUIUSDT'];
       const url = `https://api.binance.com/api/v3/ticker/24hr?symbols=${encodeURIComponent(JSON.stringify(symbols))}`;
       const res = await fetch(url);
       if (!res.ok) return;

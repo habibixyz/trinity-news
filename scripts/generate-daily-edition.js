@@ -683,7 +683,7 @@ function isNearDuplicateHeadline(headline, seenTokenSets) {
     }
     const minSize = Math.min(tokens.size, prevTokens.size);
     const unionSize = tokens.size + prevTokens.size - overlap;
-    if (overlap >= 3 && (overlap / minSize >= 0.55 || overlap / unionSize >= 0.42)) {
+    if (overlap >= 3 && (overlap / minSize >= 0.45 || overlap / unionSize >= 0.36)) {
       return true;
     }
   }

@@ -50,6 +50,7 @@ class TrinityMarketsApp {
       theme: savedTheme,
       currentRoute: '',
       terminalCategory: 'All',
+      chartsPrimaryTab: 'Crypto',
       terminalSearchQuery: '',
       savedBookmarks: savedBookmarks,
       watchlist: savedWatchlist,
@@ -1929,6 +1930,25 @@ class TrinityMarketsApp {
       );
     });
 
+    const liveMarkets = this.marketService ? this.marketService.getMarkets() : [];
+    const benchmarkMap = {
+      'crypto-and-digital-assets': { sym: 'BTC-USD', label: 'BTC' },
+      'ai-and-frontier-tech': { sym: 'NVDA', label: 'NVDA' },
+      'stocks-and-equities': { sym: 'SPX', label: 'S&P 500' },
+      'indian-markets': { sym: 'NIFTY50', label: 'NIFTY 50' },
+      'india': { sym: 'NIFTY50', label: 'NIFTY 50' },
+      'energy-and-commodities': { sym: 'GOLD', label: 'GOLD' },
+      'banking-and-fintech': { sym: 'JPM', label: 'JPM' }
+    };
+    let liveBenchmarkText = catData.leadTicker;
+    const bm = benchmarkMap[catSlug];
+    if (bm) {
+      const m = liveMarkets.find(x => x.symbol === bm.sym);
+      if (m && m.value) {
+        liveBenchmarkText = `${bm.label}: ${m.value} (${m.change || '0.00%'})`;
+      }
+    }
+
     container.innerHTML = `
       <div class="sector-hero-banner">
         <div class="sector-hero-content">
@@ -1939,7 +1959,7 @@ class TrinityMarketsApp {
         <div class="sector-ticker-pill">
           <span style="color: #10b981;">●</span>
           <span>LIVE BENCHMARK:</span>
-          <strong style="color: var(--text-primary);">${catData.leadTicker}</strong>
+          <strong style="color: var(--text-primary);">${liveBenchmarkText}</strong>
         </div>
       </div>
 
@@ -2004,30 +2024,41 @@ class TrinityMarketsApp {
     if (!container) return;
 
     const rawData = this.marketService ? this.marketService.getMarkets() : MARKET_DATA;
-    const cat = this.state.terminalCategory || 'All';
+    const primaryTab = this.state.chartsPrimaryTab || 'Crypto';
+    const subFilter = this.state.terminalCategory || 'All';
     const query = (this.state.terminalSearchQuery || '').toLowerCase().trim();
     const watchlist = this.state.watchlist || [];
 
-    // Filter assets
-    let filtered = rawData.filter(item => {
-      let matchCat = true;
-      if (cat === 'Watchlist') {
-        matchCat = watchlist.includes(item.symbol);
-      } else if (cat === 'Gainers') {
-        matchCat = item.positive === true;
-      } else if (cat !== 'All') {
-        matchCat = (item.category === cat);
+    const cryptoItems = rawData
+      .filter(i => i.category === 'Crypto')
+      .sort((a, b) => (a.rank || 999) - (b.rank || 999))
+      .slice(0, 100);
+    const excludeFromTop100Stocks = new Set(['SP500', 'NASDAQ', 'DOW', 'NIFTY50', 'SENSEX', 'RELIANCE', 'HDFCBANK', 'TCS', 'ICICIBANK', 'INFY']);
+    const stockItems = rawData
+      .filter(i => i.category === 'Stocks' && !excludeFromTop100Stocks.has(i.symbol))
+      .sort((a, b) => (a.rank || 999) - (b.rank || 999))
+      .slice(0, 100);
+    this._lastRenderedCryptoCount = cryptoItems.length;
+
+    const tabPool = primaryTab === 'Stocks' ? stockItems : cryptoItems;
+
+    // Filter assets strictly within the active tab (Crypto OR Stocks, never mixed)
+    let filtered = tabPool.filter(item => {
+      let matchSub = true;
+      if (subFilter === 'Watchlist') {
+        matchSub = watchlist.includes(item.symbol);
+      } else if (subFilter === 'Gainers') {
+        matchSub = item.positive === true;
       }
 
-      const matchQuery = !query || 
-        item.symbol.toLowerCase().includes(query) || 
-        (item.name && item.name.toLowerCase().includes(query)) ||
-        item.category.toLowerCase().includes(query);
+      const matchQuery = !query ||
+        item.symbol.toLowerCase().includes(query) ||
+        (item.name && item.name.toLowerCase().includes(query));
 
-      return matchCat && matchQuery;
+      return matchSub && matchQuery;
     });
 
-    if (cat === 'Gainers') {
+    if (subFilter === 'Gainers') {
       filtered.sort((a, b) => {
         const aVal = parseFloat(String(a.change).replace(/[^0-9.-]+/g, '')) || 0;
         const bVal = parseFloat(String(b.change).replace(/[^0-9.-]+/g, '')) || 0;
@@ -2035,9 +2066,9 @@ class TrinityMarketsApp {
       });
     }
 
-    // Active Asset for Pro Chart Workstation
-    let activeSymbol = this.state.terminalActiveSymbol || 'BTC-USD';
-    let activeAsset = rawData.find(m => m.symbol === activeSymbol) || filtered[0] || rawData[0];
+    // Active Asset for Pro Chart Workstation (must belong to active tabPool)
+    let activeSymbol = this.state.terminalActiveSymbol || (primaryTab === 'Stocks' ? 'NVDA' : 'BTC-USD');
+    let activeAsset = tabPool.find(m => m.symbol === activeSymbol) || filtered[0] || tabPool[0] || rawData[0];
     if (activeAsset) this.state.terminalActiveSymbol = activeAsset.symbol;
 
     // Calculate 24h range needle position (0% - 100%)
@@ -2064,6 +2095,18 @@ class TrinityMarketsApp {
           <span style="width: 7px; height: 7px; border-radius: 50%; background: #10b981; display: inline-block;"></span>
           <span>STREAMING QUOTES ACTIVE</span>
         </div>
+      </div>
+
+      <!-- Primary 2-Tab Switcher: Top 100 Crypto vs Top 100 Stocks (Never Mixed) -->
+      <div class="charts-primary-tabs" id="chartsPrimaryTabs">
+        <button class="charts-primary-tab ${primaryTab === 'Crypto' ? 'active' : ''}" data-primary="Crypto">
+          <span>🪙 Top 100 Crypto</span>
+          <span class="tab-count-pill">${cryptoItems.length}</span>
+        </button>
+        <button class="charts-primary-tab ${primaryTab === 'Stocks' ? 'active' : ''}" data-primary="Stocks">
+          <span>📈 Top 100 Stocks</span>
+          <span class="tab-count-pill">${stockItems.length}</span>
+        </button>
       </div>
 
       <!-- Pro Chart Workstation Studio -->
@@ -2143,18 +2186,14 @@ class TrinityMarketsApp {
       <div class="screener-section-wrap">
         <div class="screener-filter-bar">
           <div class="screener-tabs-list" id="screenerTabsList">
-            <button class="screener-tab-btn ${cat === 'All' ? 'active' : ''}" data-cat="All">All Assets (${rawData.length})</button>
-            <button class="screener-tab-btn ${cat === 'Watchlist' ? 'active' : ''}" data-cat="Watchlist">
-              <span style="color: #f59e0b;">★</span> Watchlist (${watchlist.length})
+            <button class="screener-tab-btn ${subFilter === 'All' ? 'active' : ''}" data-cat="All">All ${primaryTab} (${tabPool.length})</button>
+            <button class="screener-tab-btn ${subFilter === 'Watchlist' ? 'active' : ''}" data-cat="Watchlist">
+              <span style="color: #f59e0b;">★</span> Watchlist (${tabPool.filter(i => watchlist.includes(i.symbol)).length})
             </button>
-            <button class="screener-tab-btn ${cat === 'Gainers' ? 'active' : ''}" data-cat="Gainers">🔥 Top Gainers</button>
-            <button class="screener-tab-btn ${cat === 'Crypto' ? 'active' : ''}" data-cat="Crypto">🪙 Crypto &amp; Digital</button>
-            <button class="screener-tab-btn ${cat === 'Stocks' ? 'active' : ''}" data-cat="Stocks">🇺🇸 US Tech &amp; Equities</button>
-            <button class="screener-tab-btn ${cat === 'India' ? 'active' : ''}" data-cat="India">🇮🇳 Indian Bluechips</button>
-            <button class="screener-tab-btn ${cat === 'Macro' || cat === 'Forex' || cat === 'Real Estate' ? 'active' : ''}" data-cat="Macro">🥇 Commodities &amp; Macro</button>
+            <button class="screener-tab-btn ${subFilter === 'Gainers' ? 'active' : ''}" data-cat="Gainers">🔥 Top Gainers</button>
           </div>
 
-          <input type="text" class="screener-search-input" id="screenerSearchInput" placeholder="🔍 Search asset, symbol, ticker..." value="${this.state.terminalSearchQuery || ''}">
+          <input type="text" class="screener-search-input" id="screenerSearchInput" placeholder="🔍 Search ${primaryTab === 'Stocks' ? 'stocks, ticker...' : 'tokens, symbol...'}" value="${this.state.terminalSearchQuery || ''}">
         </div>
 
         <div class="screener-table-wrap">
@@ -2187,7 +2226,7 @@ class TrinityMarketsApp {
               ${filtered.length === 0 ? `
                 <tr>
                   <td colspan="9" style="text-align: center; padding: 3rem; color: var(--text-muted);">
-                    ${cat === 'Watchlist' ? 'No assets in your Watchlist yet. Click the star ★ next to any asset to save it here!' : 'No assets match your search criteria.'}
+                    ${subFilter === 'Watchlist' ? 'No assets in your Watchlist yet. Click the star ★ next to any asset to save it here!' : 'No assets match your search criteria.'}
                   </td>
                 </tr>
               ` : filtered.map(m => {
@@ -2264,7 +2303,7 @@ class TrinityMarketsApp {
           </div>
           ${filtered.length === 0 ? `
             <div style="text-align: center; padding: 2rem 1rem; color: var(--text-muted); font-size: 0.82rem;">
-              ${cat === 'Watchlist' ? 'No assets in your Watchlist yet.' : 'No assets match your search.'}
+              ${subFilter === 'Watchlist' ? 'No assets in your Watchlist yet.' : 'No assets match your search.'}
             </div>
           ` : filtered.map(m => {
             const isSelected = m.symbol === activeAsset?.symbol;
@@ -2272,12 +2311,15 @@ class TrinityMarketsApp {
               ? m.value
               : (m.category === 'India' || m.symbol.includes('INR') ? `₹${m.value}` : `$${m.value}`);
             const miniSpark = this.chartService ? this.chartService.generateSvgSparkline(m.value, m.symbol, m.positive, 64, 22) : '';
-            const shortSym = m.symbol.replace(/-USD$|-INR$/i, '');
+            const shortSym = m.symbol.replace(/-USD$|-INR$|\.NS$/i, '');
+            const iconHtml = m.image
+              ? `<img src="${m.image}" alt="${shortSym}" style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;" loading="lazy">`
+              : shortSym.slice(0, 3);
             return `
               <div class="cmc-token-row ${isSelected ? 'active-chart-row' : ''}" onclick="window.trinityApp.selectAssetForProChart('${m.symbol}'); window.scrollTo({top: 0, behavior: 'smooth'});">
                 <span class="cmc-rank">${m.rank || '--'}</span>
                 <div class="cmc-asset-col">
-                  <div class="cmc-asset-circle">${shortSym.slice(0, 3)}</div>
+                  <div class="cmc-asset-circle">${iconHtml}</div>
                   <div class="cmc-asset-meta">
                     <span class="cmc-asset-sym">${shortSym}</span>
                     <span class="cmc-asset-cap">${this.formatMarketCapDisplay(m.marketCap)}</span>
@@ -2302,13 +2344,26 @@ class TrinityMarketsApp {
       }
     }, 40);
 
+    // Attach Primary 2-Tab Switcher (Top 100 Crypto vs Top 100 Stocks)
+    document.querySelectorAll('#chartsPrimaryTabs .charts-primary-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const nextTab = btn.dataset.primary;
+        if (nextTab === this.state.chartsPrimaryTab) return;
+        this.state.chartsPrimaryTab = nextTab;
+        this.state.terminalCategory = 'All';
+        this.state.terminalSearchQuery = '';
+        this.state.terminalActiveSymbol = nextTab === 'Stocks' ? 'NVDA' : 'BTC-USD';
+        this.renderMarketsView();
+      });
+    });
+
     // Attach Screener Tab Filter Listeners
     document.querySelectorAll('#screenerTabsList .screener-tab-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('#screenerTabsList .screener-tab-btn').forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
         this.state.terminalCategory = btn.dataset.cat;
-        this.renderTerminalView();
+        this.renderMarketsView();
       });
     });
 
@@ -2317,7 +2372,7 @@ class TrinityMarketsApp {
     if (searchInput) {
       searchInput.addEventListener('input', (e) => {
         this.state.terminalSearchQuery = e.target.value;
-        this.renderTerminalView();
+        this.renderMarketsView();
         const reInput = document.getElementById('screenerSearchInput');
         if (reInput) {
           reInput.focus();
@@ -4126,6 +4181,11 @@ Adopt a barbell capital allocation: 60% high-cash-flow enterprise technology and
 
     const route = this.state.currentRoute || '';
     if (route === 'terminal' || route === 'charts' || route === 'markets') {
+      const currentCryptoCount = data.filter(m => m.category === 'Crypto').length;
+      if (this._lastRenderedCryptoCount !== undefined && currentCryptoCount > this._lastRenderedCryptoCount) {
+        this.renderMarketsView();
+        return;
+      }
       const activeSym = this.state.terminalActiveSymbol || 'BTC-USD';
       const updatedAsset = data.find(m => m.symbol === activeSym);
       if (updatedAsset) {
