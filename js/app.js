@@ -296,7 +296,7 @@ class TrinityMarketsApp {
       .replace(/&lt;\/a&gt;/gi, '')
       .replace(/<a[^>]*>/gi, '')
       .replace(/<\/a>/gi, '')
-      .replace(/https?:\/\/[^\s"'<>]+/gi, '')
+      .replace(/(?<!src=["'])https?:\/\/[^\s"'<>]+/gi, '')
       .replace(/target=["'][^"']*["']/gi, '')
       .replace(/href=["'][^"']*["']/gi, '')
       .replace(/<p>\s*<\/p>/gi, '')
@@ -1674,6 +1674,19 @@ class TrinityMarketsApp {
             </div>
           </header>
 
+          <!-- Key Takeaways -->
+          ${article.takeaways && article.takeaways.length ? `
+          <div class="takeaways-box" style="margin: 1.25rem 0 1.5rem;">
+            <div class="takeaways-title">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+              Key Takeaways
+            </div>
+            <ul class="takeaways-list">
+              ${article.takeaways.map(t => `<li>${t}</li>`).join('')}
+            </ul>
+          </div>
+          ` : ''}
+
           <!-- Article Body -->
           <div class="reader-article-prose" id="readerProseContent">
             ${this.cleanProseContent(article.content)}
@@ -1681,21 +1694,8 @@ class TrinityMarketsApp {
 
           <!-- Editorial Notice -->
           <div class="article-editorial-note" style="margin: 2rem 0; padding: 1rem 1.25rem; border-left: 3px solid var(--border-subtle); background: var(--bg-surface); font-size: 0.8rem; color: var(--text-secondary); line-height: 1.5; border-radius: var(--radius-sm);">
-            <strong>Editorial Notice:</strong> TRINITY NEWS delivers breaking dispatches and institutional intelligence across India, World, Politics, Markets, Sports, Tech &amp; Entertainment.
+            <strong>Editorial Notice:</strong> TRINITY9 delivers breaking dispatches and institutional intelligence across India, World, Politics, Markets, Sports, Tech &amp; Entertainment.
           </div>
-
-          <!-- Key Takeaways -->
-          ${article.takeaways && article.takeaways.length ? `
-          <div class="takeaways-box">
-            <div class="takeaways-title">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
-              Key Takeaways for Portfolio Managers
-            </div>
-            <ul class="takeaways-list">
-              ${article.takeaways.map(t => `<li>${t}</li>`).join('')}
-            </ul>
-          </div>
-          ` : ''}
 
           <!-- Share Bar -->
           <div class="article-share-bar">

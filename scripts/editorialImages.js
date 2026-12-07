@@ -474,15 +474,109 @@ async function fetchWikipediaImage(query, usedImages) {
 }
 
 /**
- * Smart async image resolver: tries Wikipedia subject photography first (1 query, rate-limit safe),
- * then falls back to topic/desk curated editorial pools without repeating images.
+ * Queries Pexels free commercial-use API if PEXELS_API_KEY is configured in .env.
  */
-export async function resolveSmartEditorialImage(headline, categorySlug = 'trending', usedImages = new Set()) {
-  const queries = extractSubjectQueries(headline);
-  for (const q of queries.slice(0, 2)) {
+async function fetchPexelsImage(query, usedImages) {
+  const pexelsKey = (process.env.PEXELS_API_KEY || '').trim();
+  if (!pexelsKey || !query) return null;
+  try {
+    const url = `https://api.pexels.com/v1/search?query=${encodeURIComponent(query)}&per_page=5&orientation=landscape`;
+    const res = await fetch(url, {
+      signal: AbortSignal.timeout(4500),
+      headers: { Authorization: pexelsKey }
+    });
+    if (!res.ok) return null;
+    const data = await res.json();
+    for (const photo of data.photos || []) {
+      const src = photo.src?.large2x || photo.src?.large;
+      if (src && !usedImages.has(src)) {
+        usedImages.add(src);
+        return {
+          url: src,
+          caption: photo.alt || `${query} — Editorial scene`,
+          source: photo.photographer ? `Photo by ${photo.photographer} via Pexels` : 'Photo via Pexels'
+        };
+      }
+    }
+  } catch {}
+  return null;
+}
+
+/**
+ * Smart async image resolver: tries preferredQuery / Wikipedia subject photography first,
+ * then Pexels API (if key set), then topic/desk curated editorial pools without repeating images.
+ */
+export async function resolveSmartEditorialImage(headline, categorySlug = 'trending', usedImages = new Set(), preferredQuery = '') {
+  const candidates = [];
+  if (preferredQuery) candidates.push(preferredQuery);
+  for (const q of extractSubjectQueries(headline)) {
+    if (!candidates.includes(q)) candidates.push(q);
+  }
+
+  for (const q of candidates.slice(0, 2)) {
     if (Date.now() < wikiCooldownUntil) break;
     const wikiImg = await fetchWikipediaImage(q, usedImages);
     if (wikiImg) return wikiImg;
   }
-  return resolveEditorialImage(headline, categorySlug, usedImages);
+
+  if (preferredQuery) {
+    const pexels = await fetchPexelsImage(preferredQuery, usedImages);
+    if (pexels) return pexels.url;
+  }
+
+  return resolveEditorialImage(`${preferredQuery} ${headline}`.trim(), categorySlug, usedImages);
+}
+
+/**
+ * Resolves a complete, non-repeating set of copyright-safe images for an article:
+ * 1 card/hero image + 1-2 distinct inline body images with clean captions & attribution.
+ */
+export async function resolveArticleImageSet(headline, categorySlug = 'trending', usedImages = new Set(), imageQueries = []) {
+  const queries = Array.isArray(imageQueries) ? imageQueries.filter(Boolean) : [];
+  const heroQuery = queries[0] || '';
+  const heroUrl = await resolveSmartEditorialImage(headline, categorySlug, usedImages, heroQuery);
+
+  const inline = [];
+  const inlineQueries = queries.slice(1, 3);
+  if (inlineQueries.length === 0) {
+    inlineQueries.push(headline);
+  }
+
+  for (let idx = 0; idx < inlineQueries.length; idx++) {
+    const q = inlineQueries[idx];
+    let imgObj = null;
+
+    if (Date.now() >= wikiCooldownUntil) {
+      const wikiUrl = await fetchWikipediaImage(q, usedImages);
+      if (wikiUrl) {
+        imgObj = {
+          url: wikiUrl,
+          caption: `${q} — Photo via Wikimedia Commons`,
+          source: 'Wikimedia Commons'
+        };
+      }
+    }
+
+    if (!imgObj) {
+      imgObj = await fetchPexelsImage(q, usedImages);
+    }
+
+    if (!imgObj) {
+      const fallbackUrl = resolveEditorialImage(`${q} ${headline}`.trim(), categorySlug, usedImages);
+      if (fallbackUrl && fallbackUrl !== heroUrl && !inline.some(x => x.url === fallbackUrl)) {
+        usedImages.add(fallbackUrl);
+        imgObj = {
+          url: fallbackUrl,
+          caption: q && q !== headline ? `${q} — TRINITY9 Editorial Archive` : `${headline.slice(0, 75)} — TRINITY9 Editorial Archive`,
+          source: 'Unsplash Editorial'
+        };
+      }
+    }
+
+    if (imgObj && imgObj.url !== heroUrl && !inline.some(x => x.url === imgObj.url)) {
+      inline.push(imgObj);
+    }
+  }
+
+  return { heroUrl, inline };
 }

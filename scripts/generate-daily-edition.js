@@ -20,7 +20,7 @@
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import { resolveEditorialImage, resolveSmartEditorialImage } from './editorialImages.js';
+import { resolveEditorialImage, resolveSmartEditorialImage, resolveArticleImageSet } from './editorialImages.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -84,7 +84,7 @@ function cleanHeadline(title) {
   if (!title) return 'Trinity News Update';
   let clean = title
     .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/gi, '$1')
-    .replace(/\s*-\s*(News18|Livemint|Mint|Hindustan Times|HT|Decrypt|Reuters|Bloomberg|CNBC|CNN|BBC|AP|AFP|[A-Za-z0-9\.]+\.(com|in|org|co))$/i, '')
+    .replace(/\s*-\s*(News18|Livemint|Mint|Hindustan Times|HT|Decrypt|Variety|Koimoi|Car and Driver|Bike EXIF|HollywoodLife|Reuters|Bloomberg|CNBC|CNN|BBC|AP|AFP|[A-Za-z0-9\.]+\.(com|in|org|co))$/i, '')
     .replace(/\s*\|\s*[A-Za-z0-9\.\s]+$/, '')
     .replace(/\s*—\s*[A-Za-z0-9\.\s]+$/, '')
     .replace(/&amp;/g, '&')
@@ -114,6 +114,28 @@ function cleanHtml(str) {
     .replace(/https?:\/\/[^\s"'<>]+/gi, '') // Strip raw URLs
     .replace(/\s+/g, ' ')
     .trim();
+}
+
+function injectInlineFigures(html, inlineImages) {
+  if (!html || !Array.isArray(inlineImages) || inlineImages.length === 0) return html;
+  const makeFigure = (img) => `
+<figure class="article-inline-figure">
+  <img src="${img.url}" alt="${xmlEscape(img.caption || '')}" width="1200" height="675" loading="lazy" referrerpolicy="no-referrer">
+  <figcaption>${xmlEscape(img.caption || 'TRINITY9 Editorial Archive')}</figcaption>
+</figure>`;
+
+  let result = html;
+  let inserted = 0;
+  result = result.replace(/(<\/h[23]>\s*<p>[\s\S]*?<\/p>)/gi, (match) => {
+    if (inserted < inlineImages.length) {
+      const fig = makeFigure(inlineImages[inserted]);
+      inserted++;
+      return `${match}\n${fig}`;
+    }
+    return match;
+  });
+
+  return result;
 }
 
 function sanitizeArticleContent(html) {
@@ -445,6 +467,7 @@ const DESKS = [
     name: 'Bollywood',
     slug: 'bollywood',
     feedUrls: [
+      'https://www.koimoi.com/feed/',
       'https://www.hindustantimes.com/feeds/rss/entertainment/bollywood/rssfeed.xml',
       'https://www.news18.com/commonfeeds/v1/eng/rss/movies/bollywood.xml'
     ],
@@ -462,6 +485,7 @@ const DESKS = [
     name: 'Hollywood',
     slug: 'hollywood',
     feedUrls: [
+      'https://variety.com/feed/',
       'https://www.hindustantimes.com/feeds/rss/entertainment/hollywood/rssfeed.xml',
       'https://www.news18.com/commonfeeds/v1/eng/rss/movies/hollywood.xml'
     ],
@@ -478,7 +502,10 @@ const DESKS = [
   {
     name: 'Paparazzi & Celebrity',
     slug: 'paparazzi',
-    feedUrls: ['https://www.news18.com/commonfeeds/v1/eng/rss/entertainment.xml'],
+    feedUrls: [
+      'https://hollywoodlife.com/feed/',
+      'https://www.news18.com/commonfeeds/v1/eng/rss/entertainment.xml'
+    ],
     query: 'celebrity+paparazzi+spotted+red+carpet+fashion+airport+look',
     author: {
       name: 'Rhea Malhotra',
@@ -492,7 +519,11 @@ const DESKS = [
   {
     name: 'Auto & Mobility',
     slug: 'auto',
-    feedUrls: ['https://www.news18.com/commonfeeds/v1/eng/rss/auto.xml'],
+    feedUrls: [
+      'https://www.caranddriver.com/rss/all.xml/',
+      'https://www.bikeexif.com/feed',
+      'https://www.news18.com/commonfeeds/v1/eng/rss/auto.xml'
+    ],
     query: 'automobile+cars+suv+ev+electric+vehicle+launch',
     author: {
       name: 'Kabir Sethi',
@@ -684,13 +715,14 @@ async function scrapeNewsItems(desk, limit = 6, globalSeenHeadlines = new Set(),
         feedCount++;
 
         const titleMatch = rawItem.match(/<title>([\s\S]*?)<\/title>/);
+        const linkMatch = rawItem.match(/<link>([\s\S]*?)<\/link>/);
         const descMatch = rawItem.match(/<description>([\s\S]*?)<\/description>/);
         const pubMatch = rawItem.match(/<pubDate>([\s\S]*?)<\/pubDate>/);
-        const mediaMatch = rawItem.match(/<media:content[^>]+url=["']([^"']+)["']/i) || rawItem.match(/<enclosure[^>]+url=["']([^"']+)["']/i);
 
         const rawTitle = titleMatch ? titleMatch[1] : '';
         const headline = cleanHeadline(rawTitle);
         const snippet = cleanHtml(descMatch ? descMatch[1] : '');
+        const itemLink = linkMatch ? linkMatch[1].replace(/<!\[CDATA\[([\s\S]*?)\]\]>/gi, '$1').trim() : '';
 
         if (!headline || headline.length < 24) continue;
         if (isLowQualityOrSpam(headline, snippet)) continue;
@@ -701,17 +733,14 @@ async function scrapeNewsItems(desk, limit = 6, globalSeenHeadlines = new Set(),
         globalSeenTokenSets.push(extractHeadlineTokens(headline));
 
         const pubDate = pubMatch ? new Date(pubMatch[1]) : new Date();
-        let itemImage = mediaMatch ? mediaMatch[1].trim() : null;
-        if (itemImage && /news18|Politics_1545994646567|\/lm-img\/.*\/logo\/|default_image|section_default|placeholder|fallback|no-image|breaking_default/i.test(itemImage)) {
-          itemImage = null;
-        }
 
         const candidate = {
           rawHeadline: headline,
           normKey,
-          snippet: snippet.slice(0, 350),
+          snippet: snippet.slice(0, 450),
+          link: itemLink,
           date: pubDate,
-          image: itemImage
+          image: null // Never use external news site RSS images (copyright safety)
         };
         candidate.clickScore = scoreClickPotential(candidate, desk);
         candidates.push(candidate);
@@ -727,6 +756,25 @@ async function scrapeNewsItems(desk, limit = 6, globalSeenHeadlines = new Set(),
   for (const r of results) {
     if (r.normKey) globalSeenHeadlines.add(r.normKey);
   }
+
+  // Fetch extra verified <p> facts from source <link> for the selected top items (never copy-pasted, only used as factual context)
+  await Promise.all(results.map(async (r) => {
+    if (!r.link || r.link.includes('news.google.com')) return;
+    try {
+      const res = await fetch(r.link, {
+        signal: AbortSignal.timeout(4500),
+        headers: { 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) TRINITY/3.0' }
+      });
+      if (!res.ok) return;
+      const html = await res.text();
+      const paras = [...html.matchAll(/<p[^>]*>([\s\S]*?)<\/p>/gi)]
+        .map(m => cleanHtml(m[1]))
+        .filter(t => t.length > 60 && !/cookie|subscribe|sign up|newsletter|copyright|all rights reserved|advertisement/i.test(t));
+      if (paras.length > 0) {
+        r.fullContext = paras.slice(0, 8).join(' ').slice(0, 2200);
+      }
+    } catch {}
+  }));
 
   if (results.length === 0) {
     console.warn(`  [SCRAPER NOTE] Empty feed results for ${desk.name}. Injecting institutional reserve telemetry.`);
@@ -759,32 +807,34 @@ async function synthesizeWithGemini(realEvent, desk, apiKey, todayStr) {
   ]);
   const isFinance = financeSlugs.has(desk.slug);
 
+  const factContext = realEvent.fullContext || realEvent.snippet;
   const prompt = isFinance ? `
 You are ${desk.author.name}, ${desk.author.role} at TRINITY9 (an institutional financial intelligence desk).
 
 A real verified market event has just occurred in your coverage beat (${desk.name}):
 TOPIC / HEADLINE: "${realEvent.rawHeadline}"
-RAW WIRE FACTS: "${realEvent.snippet}"
+VERIFIED SOURCE FACTS: "${factContext}"
 DATE: ${todayStr}
 
 TASK:
-Write an authoritative, 100% original, deeply researched financial news dispatch (350 to 450 words).
-Explain what happened, key figures/companies, market impact, and what to watch next.
+Write an authoritative, 100% original, deeply engaging financial report (550 to 750 words) in Daily Mail / Bloomberg style: crisp, scannable 2-3 sentence paragraphs packed with real context.
+Stick strictly to verified facts — do NOT invent quotes, statistics, or unverified claims.
 
 EDITORIAL RULES:
 - Write like a senior editor at a tier-1 global newsroom: strictly factual, objective, crisp, and high-signal.
 - Zero spam, zero affiliate/promotional language, zero fabricated quotes or invented numbers.
-- DO NOT mention or cite external news organizations (no News18, Reuters, Bloomberg, CNBC, etc.). Write as TRINITY9's own dispatch.
-- Format with clean HTML: <p class="lead-para">, two <h3> subheadings, and <strong> on key figures.
-- Provide a sharp subtitle under 160 characters and 3 concise key takeaways.
+- DO NOT mention or cite external news organizations (no News18, Livemint, HT, Decrypt, Reuters, Bloomberg, CNBC, etc.). Write as TRINITY9's own dispatch.
+- Format with clean HTML: <p class="lead-para"> followed by short 2-3 sentence <p> paragraphs under four <h2> subheadings: <h2>What Happened</h2>, <h2>By the Numbers</h2>, <h2>Why It Matters</h2>, and <h2>What to Watch Next</h2>. Use <strong> on key figures and names.
+- Provide a sharp subtitle under 160 characters, 3 concise key takeaways, and 3 concrete visual search phrases ("imageQueries") for Wikimedia Commons / stock scene photography (e.g. ["Reserve Bank of India Mumbai", "stock market trading floor", "Indian rupee banknotes"]).
 
 Return ONLY a valid JSON object:
 {
   "title": "Sharpened headline under 95 characters",
   "subtitle": "Clear deck under 160 characters",
   "takeaways": ["Takeaway 1", "Takeaway 2", "Takeaway 3"],
+  "imageQueries": ["Primary person/company/landmark", "Secondary scene/industry", "Third visual context"],
   "readTime": "4 min read",
-  "content": "<p class=\\"lead-para\\">...</p><h3>...</h3><p>...</p><h3>...</h3><p>...</p>"
+  "content": "<p class=\\"lead-para\\">...</p><h2>What Happened</h2><p>...</p><p>...</p><h2>By the Numbers</h2><p>...</p><h2>Why It Matters</h2><p>...</p><p>...</p><h2>What to Watch Next</h2><p>...</p>"
 }
 Return raw JSON only. Zero markdown backticks.
 ` : `
@@ -792,27 +842,28 @@ You are ${desk.author.name}, ${desk.author.role} at TRINITY9.
 
 A real verified news event has just occurred in your coverage beat (${desk.name}):
 TOPIC / HEADLINE: "${realEvent.rawHeadline}"
-RAW WIRE FACTS: "${realEvent.snippet}"
+VERIFIED SOURCE FACTS: "${factContext}"
 DATE: ${todayStr}
 
 TASK:
-Write a crisp, 100% original, engaging news article (300 to 400 words) for general readers.
-Stick strictly to the verified facts in the headline and wire summary — do NOT invent statistics or use Wall Street/finance jargon.
+Write a crisp, 100% original, engaging news report (500 to 700 words) for general readers in Daily Mail-style scannable format: short 2-3 sentence paragraphs that keep readers hooked while staying 100% factual.
+Stick strictly to verified facts — do NOT invent quotes, statistics, or use Wall Street jargon.
 
 EDITORIAL RULES:
 - Write like a senior editor at a tier-1 global newsroom: strictly factual, objective, clear, and engaging without hype or clickbait.
 - Zero spam, zero affiliate/promotional language, zero fabricated quotes or invented statistics.
-- DO NOT mention or cite external news organizations (no News18, Reuters, PTI, ANI, etc.). Write as TRINITY9's own report.
-- Format with clean HTML: <p class="lead-para">, two <h3> subheadings, and <strong> on key names/places.
-- Provide a clear subtitle under 160 characters and 3 concise key takeaways.
+- DO NOT mention or cite external news organizations (no News18, HT, Livemint, Variety, Koimoi, Car and Driver, Bike EXIF, HollywoodLife, Reuters, PTI, ANI, etc.). Write as TRINITY9's own report and completely paraphrase all prose in original words.
+- Format with clean HTML: <p class="lead-para"> followed by short 2-3 sentence <p> paragraphs under four <h2> subheadings: <h2>What Happened</h2>, <h2>By the Numbers</h2>, <h2>Why It Matters</h2>, and <h2>What to Watch Next</h2>. Use <strong> on key names/places.
+- Provide a clear subtitle under 160 characters, 3 concise key takeaways, and 3 concrete visual search phrases ("imageQueries") for Wikimedia Commons / stock scene photography.
 
 Return ONLY a valid JSON object:
 {
-  "title": "Crisp, high-CTR news headline under 95 characters",
+  "title": "Crisp, engaging news headline under 95 characters",
   "subtitle": "Clear summary deck under 160 characters",
   "takeaways": ["Key fact 1", "Key fact 2", "What to watch next"],
-  "readTime": "3 min read",
-  "content": "<p class=\\"lead-para\\">...</p><h3>...</h3><p>...</p><h3>...</h3><p>...</p>"
+  "imageQueries": ["Primary person/place/institution", "Secondary scene/context", "Third visual context"],
+  "readTime": "4 min read",
+  "content": "<p class=\\"lead-para\\">...</p><h2>What Happened</h2><p>...</p><p>...</p><h2>By the Numbers</h2><p>...</p><h2>Why It Matters</h2><p>...</p><p>...</p><h2>What to Watch Next</h2><p>...</p>"
 }
 Return raw JSON only. Zero markdown backticks.
 `;
@@ -1158,13 +1209,14 @@ async function main() {
         if (apiKey && !cliArgs['no-ai']) {
           synthesized = await synthesizeWithGemini(realItem, desk, apiKey, todayStr);
           if (synthesized) aiSuccessCount++;
+          else if (existingArticles.length > 0) return null; // Skip short fallback stubs when archive already exists
         }
         if (!synthesized) {
           synthesized = autonomousSynthesize(realItem, desk, todayStr);
         }
         return { realItem, synthesized, j };
       }));
-      synthesizedList.push(...batchResults);
+      synthesizedList.push(...batchResults.filter(Boolean));
       if (k + 2 < realNewsItems.length) {
         await new Promise(r => setTimeout(r, 350));
       }
@@ -1176,12 +1228,14 @@ async function main() {
       deskArticlesCount++;
 
       const headlineText = cleanHeadline(synthesized.title || realItem.rawHeadline);
-      let img = realItem.image;
-      if (!img || usedImagesInEdition.has(img)) {
-        img = await resolveSmartEditorialImage(headlineText, desk.slug, usedImagesInEdition);
-      } else {
-        usedImagesInEdition.add(img);
-      }
+      const imageSet = await resolveArticleImageSet(
+        headlineText,
+        desk.slug,
+        usedImagesInEdition,
+        synthesized.imageQueries || []
+      );
+      const img = imageSet.heroUrl;
+      const cleanBody = injectInlineFigures(sanitizeArticleContent(synthesized.content), imageSet.inline);
       const isLead = (totalCount === 1);
       const isTrending = desk.isTrendingDesk || j === 0 || totalCount <= 8;
       if (isTrending) trendingCount++;
@@ -1218,10 +1272,11 @@ async function main() {
         publishedIso: publishedIso,
         readTime: synthesized.readTime || '5 min read',
         image: img,
+        inlineImages: imageSet.inline,
         caption: `TRINITY9 · ${desk.name} Desk`,
         tags: seoKeywords,
         takeaways: (synthesized.takeaways || []).map(t => cleanHtml(t)),
-        content: sanitizeArticleContent(synthesized.content),
+        content: cleanBody,
         verifiedSourceEvent: cleanHeadline(realItem.rawHeadline)
       };
 
@@ -1370,6 +1425,7 @@ function generateSeoFiles(articles, desks, newArticles = articles) {
     <div style="font-family:var(--font-mono);font-size:0.72rem;color:#10b981;font-weight:700;text-transform:uppercase;margin-bottom:0.5rem;">${xmlEscape(a.category)} &bull; ${xmlEscape(a.date)} &bull; ${xmlEscape(a.readTime)}</div>
     <h1 style="font-family:var(--font-serif);font-size:2rem;line-height:1.2;margin:0 0 0.75rem;">${xmlEscape(a.title)}</h1>
     <p style="font-size:1.05rem;color:var(--text-secondary);line-height:1.5;margin:0 0 1.25rem;">${xmlEscape(a.subtitle || '')}</p>
+    ${Array.isArray(a.takeaways) && a.takeaways.length ? `<div class="takeaways-box" style="margin:0 0 1.5rem;"><div class="takeaways-title">Key Takeaways</div><ul class="takeaways-list">${a.takeaways.map(t => `<li>${xmlEscape(t)}</li>`).join('')}</ul></div>` : ''}
     <div class="article-body" style="line-height:1.75;font-size:1.02rem;">${a.content || ''}</div>
   </article>
   <footer style="margin-top:2.5rem;padding-top:1rem;border-top:1px solid var(--border-subtle);display:flex;justify-content:space-between;font-size:0.8rem;color:var(--text-muted);">
