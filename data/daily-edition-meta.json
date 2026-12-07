@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-06T23:46:22.630Z",
-  "formattedDate": "Sunday, December 6, 2026",
-  "articleCount": 116,
-  "newArticlesAdded": 116,
-  "trendingCount": 29,
+  "generatedAt": "2026-12-07T05:03:25.305Z",
+  "formattedDate": "Monday, December 7, 2026",
+  "articleCount": 235,
+  "newArticlesAdded": 119,
+  "trendingCount": 58,
   "desks": [
     {
       "desk": "Trending & Market Movers",
@@ -43,7 +43,7 @@
     },
     {
       "desk": "Commercial Real Estate",
-      "count": 2
+      "count": 5
     },
     {
       "desk": "Banking & Global Fintech",
