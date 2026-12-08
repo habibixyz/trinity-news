@@ -1509,6 +1509,54 @@ class TrinityMarketsApp {
     this.renderDaily10Cards(filterId);
   }
 
+  getUniqueGridImage(story, usedGridImages) {
+    const fallbackPool = [
+      'https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=900&auto=format&fit=crop&q=85',
+      'https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f?w=900&auto=format&fit=crop&q=85',
+      'https://images.unsplash.com/photo-1535320903710-d993d3d77d29?w=900&auto=format&fit=crop&q=85',
+      'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=900&auto=format&fit=crop&q=85',
+      'https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?w=900&auto=format&fit=crop&q=85',
+      'https://images.unsplash.com/photo-1553877522-43269d4ea984?w=900&auto=format&fit=crop&q=85',
+      'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=900&auto=format&fit=crop&q=85',
+      'https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=900&auto=format&fit=crop&q=85',
+      'https://images.unsplash.com/photo-1551836022-d5d88e9218df?w=900&auto=format&fit=crop&q=85',
+      'https://images.unsplash.com/photo-1596176530529-78163a4f7af2?w=900&auto=format&fit=crop&q=85',
+      'https://images.unsplash.com/photo-1524492412937-b28074a5d7da?w=900&auto=format&fit=crop&q=85',
+      'https://images.unsplash.com/photo-1567157577867-05ccb1388e66?w=900&auto=format&fit=crop&q=85',
+      'https://images.unsplash.com/photo-1570168007204-dfb528c6958f?w=900&auto=format&fit=crop&q=85',
+      'https://images.unsplash.com/photo-1620712943543-bcc4688e7485?w=900&auto=format&fit=crop&q=85',
+      'https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=900&auto=format&fit=crop&q=85',
+      'https://images.unsplash.com/photo-1677442136019-21780ecad995?w=900&auto=format&fit=crop&q=85',
+      'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=900&auto=format&fit=crop&q=85',
+      'https://images.unsplash.com/photo-1531297484001-80022131f5a1?w=900&auto=format&fit=crop&q=85',
+      'https://images.unsplash.com/photo-1621416894569-0f39ed31d247?w=900&auto=format&fit=crop&q=85',
+      'https://images.unsplash.com/photo-1518546305927-5a555bb7020d?w=900&auto=format&fit=crop&q=85',
+      'https://images.unsplash.com/photo-1639762681485-074b7f938ba0?w=900&auto=format&fit=crop&q=85',
+      'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=900&auto=format&fit=crop&q=85',
+      'https://images.unsplash.com/photo-1610375461246-83df859d849d?w=900&auto=format&fit=crop&q=85',
+      'https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=900&auto=format&fit=crop&q=85',
+      'https://images.unsplash.com/photo-1531415074968-036ba1b575da?w=900&auto=format&fit=crop&q=85',
+      'https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=900&auto=format&fit=crop&q=85',
+      'https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=900&auto=format&fit=crop&q=85',
+      'https://images.unsplash.com/photo-1501167786227-4cba60f6d58f?w=900&auto=format&fit=crop&q=85',
+      'https://images.unsplash.com/photo-1444723121867-7a241cacace9?w=900&auto=format&fit=crop&q=85',
+      'https://images.unsplash.com/photo-1580519542036-c47de6196ba5?w=900&auto=format&fit=crop&q=85'
+    ];
+    const baseKey = (u) => (u || '').split('?')[0];
+    const primary = story && story.image ? story.image : fallbackPool[0];
+    if (!usedGridImages.has(baseKey(primary))) {
+      usedGridImages.add(baseKey(primary));
+      return primary;
+    }
+    for (const candidate of fallbackPool) {
+      if (!usedGridImages.has(baseKey(candidate))) {
+        usedGridImages.add(baseKey(candidate));
+        return candidate;
+      }
+    }
+    return primary;
+  }
+
   renderDaily10Cards(filterCategory = null) {
     const container = document.getElementById('newsCardsGrid');
     if (!container) return;
@@ -1534,16 +1582,18 @@ class TrinityMarketsApp {
       return;
     }
 
+    const usedGridImages = new Set();
     container.innerHTML = items.map((story, idx) => {
       const isSaved = this.state.savedBookmarks.includes(story.id);
       const slugLink = `#/article/${story.slug || story.id}`;
       const auth = this.getSafeAuthor(story.author);
       const isTrending = story.isTrending || story.categorySlug === 'trending';
+      const cardImg = this.getUniqueGridImage(story, usedGridImages);
 
       const cardHtml = `
         <article class="story-card" data-article-id="${story.id}">
           <a href="${slugLink}" class="story-media">
-            <img src="${story.image || 'https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=900&auto=format&fit=crop&q=85'}" alt="${story.title}" loading="lazy" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=900&auto=format&fit=crop&q=85';">
+            <img src="${cardImg}" alt="${story.title}" loading="lazy" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=900&auto=format&fit=crop&q=85';">
             <div class="story-tags-overlay">
               ${isTrending ? `<span class="story-trending-tag">🔥 TRENDING</span>` : ''}
               <span class="story-category-tag">${story.category}</span>
@@ -2252,12 +2302,15 @@ class TrinityMarketsApp {
       </div>
 
       <div class="news-cards-grid">
-        ${articles.map(story => {
+        ${(() => {
+          const usedGridImages = new Set();
+          return articles.map(story => {
           const auth = this.getSafeAuthor(story.author);
+          const cardImg = this.getUniqueGridImage(story, usedGridImages);
           return `
           <article class="story-card">
             <a href="#/article/${story.slug || story.id}" class="story-media">
-              <img src="${story.image || 'https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=900&auto=format&fit=crop&q=85'}" alt="${story.title}" loading="lazy" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=900&auto=format&fit=crop&q=85';">
+              <img src="${cardImg}" alt="${story.title}" loading="lazy" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=900&auto=format&fit=crop&q=85';">
               <div class="story-tags-overlay">
                 <span class="story-category-tag">${story.category || catData.name}</span>
               </div>
@@ -2290,7 +2343,8 @@ class TrinityMarketsApp {
             </div>
           </article>
         `;
-        }).join('')}
+        }).join('');
+        })()}
       </div>
     `;
   }

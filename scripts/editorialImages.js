@@ -231,7 +231,13 @@ export const DESK_FALLBACK_POOLS = {
     'https://images.unsplash.com/photo-1570168007204-dfb528c6958f?w=1200&auto=format&fit=crop&q=80',
     'https://images.unsplash.com/photo-1596176530529-78163a4f7af2?w=1200&auto=format&fit=crop&q=80',
     'https://images.unsplash.com/photo-1524492412937-b28074a5d7da?w=1200&auto=format&fit=crop&q=80',
-    'https://images.unsplash.com/photo-1567157577867-05ccb1388e66?w=1200&auto=format&fit=crop&q=80'
+    'https://images.unsplash.com/photo-1567157577867-05ccb1388e66?w=1200&auto=format&fit=crop&q=80',
+    'https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=1200&auto=format&fit=crop&q=80',
+    'https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f?w=1200&auto=format&fit=crop&q=80',
+    'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1200&auto=format&fit=crop&q=80',
+    'https://images.unsplash.com/photo-1553877522-43269d4ea984?w=1200&auto=format&fit=crop&q=80',
+    'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=1200&auto=format&fit=crop&q=80',
+    'https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=1200&auto=format&fit=crop&q=80'
   ],
   'crypto-and-digital-assets': [
     'https://images.unsplash.com/photo-1621416894569-0f39ed31d247?w=1200&auto=format&fit=crop&q=80',
@@ -408,12 +414,35 @@ export function resolveEditorialImage(headline, categorySlug = 'trending', usedI
     }
   }
 
-  // 4. Deterministic headline-hash rotation across deskPool (avoids consecutive repeats)
+  // 4. Least-used rotation across deskPool + all curated pools (prevents Gateway-of-India/skyline clusters)
+  if (!resolveEditorialImage._runCounts) {
+    resolveEditorialImage._runCounts = new Map();
+  }
+  const counts = resolveEditorialImage._runCounts;
+  const allCandidates = Array.from(new Set([
+    ...deskPool,
+    ...Object.values(DESK_FALLBACK_POOLS).flat(),
+    ...TOPIC_RULES.flatMap(r => r.images)
+  ]));
+
   let hash = 0;
   for (let i = 0; i < normTitle.length; i++) {
     hash = ((hash << 5) - hash + normTitle.charCodeAt(i)) | 0;
   }
-  return deskPool[Math.abs(hash) % deskPool.length];
+  const start = Math.abs(hash) % allCandidates.length;
+  let bestImg = allCandidates[start];
+  let bestCount = counts.get(bestImg) || 0;
+  for (let offset = 1; offset < allCandidates.length; offset++) {
+    const candidate = allCandidates[(start + offset) % allCandidates.length];
+    const c = counts.get(candidate) || 0;
+    if (c < bestCount) {
+      bestImg = candidate;
+      bestCount = c;
+      if (bestCount === 0) break;
+    }
+  }
+  counts.set(bestImg, bestCount + 1);
+  return bestImg;
 }
 
 /**
