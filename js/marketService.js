@@ -118,9 +118,16 @@ export class MarketService {
           : 'Global';
 
         let target = this.data.find(m => m.symbol === sym);
+        const rawSpark = coin.sparkline_in_7d && Array.isArray(coin.sparkline_in_7d.price) ? coin.sparkline_in_7d.price : null;
+        let sparkline7d = null;
+        if (rawSpark && rawSpark.length >= 6) {
+          const step = Math.max(1, Math.floor(rawSpark.length / 24));
+          sparkline7d = rawSpark.filter((_, i) => i % step === 0 || i === rawSpark.length - 1);
+        }
         if (!target) {
           target = {
             symbol: sym,
+            coingeckoId: coin.id || '',
             name: coin.name || sym,
             category: 'Crypto',
             exchange: 'SPOT',
@@ -137,11 +144,13 @@ export class MarketService {
             marketCap: this.formatLargeNumber(coin.market_cap || 0),
             volume: this.formatLargeNumber(coin.total_volume || 0),
             circulating: fmtCirc,
+            sparkline7d,
             image: coin.image || '',
             dataSource: 'CoinGecko Live'
           };
           this.data.push(target);
         } else {
+          if (coin.id) target.coingeckoId = coin.id;
           target.rank = coin.market_cap_rank || target.rank || idx + 1;
           target.direction = price >= target.rawPrice ? 'up' : 'down';
           target.rawPrice = price;
@@ -157,6 +166,7 @@ export class MarketService {
           target.marketCap = this.formatLargeNumber(coin.market_cap || 0);
           target.volume = this.formatLargeNumber(coin.total_volume || 0);
           target.circulating = fmtCirc;
+          if (sparkline7d) target.sparkline7d = sparkline7d;
           if (coin.image) target.image = coin.image;
           target.lastTick = Date.now();
           target.dataSource = 'CoinGecko Live';
@@ -167,7 +177,7 @@ export class MarketService {
   /* ==================== SOURCE 1: CoinGecko Top 100 Crypto (No Key Required) ==================== */
   async fetchCryptoFromCoinGecko() {
     try {
-      const url = `${CONFIG.COINGECKO_BASE}/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=100&page=1&sparkline=false&price_change_percentage=1h,24h,7d`;
+      const url = `${CONFIG.COINGECKO_BASE}/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=100&page=1&sparkline=true&price_change_percentage=1h,24h,7d`;
 
       const res = await fetch(url, { signal: AbortSignal.timeout(8000), headers: { 'Accept': 'application/json' } });
       if (!res.ok) throw new Error(`CoinGecko HTTP ${res.status}`);
@@ -424,5 +434,182 @@ export class MarketService {
 
   sleep(ms) {
     return new Promise(resolve => setTimeout(resolve, ms));
+  }
+
+  /* ==================== CoinGecko Extended Telemetry (Cached) ==================== */
+  readCgCache(key, maxAgeMs = 300000) {
+    try {
+      if (typeof localStorage === 'undefined') return null;
+      const raw = localStorage.getItem(key);
+      if (!raw) return null;
+      const parsed = JSON.parse(raw);
+      if (parsed && (Date.now() - (parsed.ts || 0) < maxAgeMs)) {
+        return parsed.data;
+      }
+    } catch {}
+    return null;
+  }
+
+  writeCgCache(key, data) {
+    try {
+      if (typeof localStorage !== 'undefined') {
+        localStorage.setItem(key, JSON.stringify({ ts: Date.now(), data }));
+      }
+    } catch {}
+  }
+
+  getUsdToInrRate() {
+    const inrAsset = this.data.find(m => m.symbol === 'USDINR' || m.symbol === 'USD/INR');
+    const parsed = inrAsset ? parseFloat(String(inrAsset.rawPrice || inrAsset.value || '').replace(/[^0-9.]/g, '')) : NaN;
+    return (!isNaN(parsed) && parsed > 50) ? parsed : (this._usdInrRate || 84.5);
+  }
+
+  async refreshUsdInrRate() {
+    const cached = this.readCgCache('trinity_cg_usdinr', 600000);
+    if (cached) {
+      this._usdInrRate = cached;
+      return cached;
+    }
+    try {
+      const res = await fetch(`${CONFIG.COINGECKO_BASE}/simple/price?ids=tether&vs_currencies=inr`, { signal: AbortSignal.timeout(5000) });
+      if (res.ok) {
+        const json = await res.json();
+        const rate = json?.tether?.inr;
+        if (rate && rate > 50) {
+          this._usdInrRate = rate;
+          this.writeCgCache('trinity_cg_usdinr', rate);
+          return rate;
+        }
+      }
+    } catch {}
+    return this.getUsdToInrRate();
+  }
+
+  formatInrPrice(usdPrice) {
+    const num = Number(usdPrice);
+    if (isNaN(num)) return '--';
+    const inr = num * this.getUsdToInrRate();
+    if (inr >= 1000) {
+      return `₹${inr.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+    }
+    if (inr >= 1) return `₹${inr.toFixed(2)}`;
+    return `₹${inr.toFixed(4)}`;
+  }
+
+  async fetchTrendingCoins() {
+    const cached = this.readCgCache('trinity_cg_trending_v1', 300000);
+    if (cached) return cached;
+    try {
+      const res = await fetch(`${CONFIG.COINGECKO_BASE}/search/trending`, { signal: AbortSignal.timeout(7000) });
+      if (!res.ok) throw new Error(`Trending HTTP ${res.status}`);
+      const json = await res.json();
+      const items = (json?.coins || []).slice(0, 7).map(c => {
+        const it = c.item || {};
+        const chg = it.data?.price_change_percentage_24h?.usd;
+        return {
+          id: it.id || '',
+          symbol: String(it.symbol || '').toUpperCase(),
+          name: it.name || '',
+          rank: it.market_cap_rank || '--',
+          thumb: it.small || it.thumb || '',
+          priceUsd: it.data?.price || '',
+          change24h: typeof chg === 'number' ? chg : null
+        };
+      });
+      if (items.length > 0) this.writeCgCache('trinity_cg_trending_v1', items);
+      return items;
+    } catch {
+      return [];
+    }
+  }
+
+  async fetchCryptoCategories() {
+    const cached = this.readCgCache('trinity_cg_categories_v1', 300000);
+    if (cached) return cached;
+    try {
+      const res = await fetch(`${CONFIG.COINGECKO_BASE}/coins/categories`, { signal: AbortSignal.timeout(7000) });
+      if (!res.ok) throw new Error(`Categories HTTP ${res.status}`);
+      const list = await res.json();
+      if (!Array.isArray(list)) return [];
+      const wanted = [
+        { match: /artificial intelligence|ai/i, label: 'AI Tokens' },
+        { match: /layer 1/i, label: 'Layer 1' },
+        { match: /decentralized finance|defi/i, label: 'DeFi' },
+        { match: /real world assets|rwa/i, label: 'RWA' },
+        { match: /meme/i, label: 'Meme' },
+        { match: /gaming|gamefi/i, label: 'Gaming' }
+      ];
+      const picked = [];
+      for (const w of wanted) {
+        const found = list.find(c => w.match.test(c.name || '') && typeof c.market_cap_change_24h === 'number');
+        if (found) {
+          picked.push({
+            id: found.id,
+            label: w.label,
+            change24h: found.market_cap_change_24h,
+            marketCap: this.formatLargeNumber(found.market_cap || 0)
+          });
+        }
+      }
+      if (picked.length > 0) this.writeCgCache('trinity_cg_categories_v1', picked);
+      return picked;
+    } catch {
+      return [];
+    }
+  }
+
+  async fetchCoinMarketChart(coinId, timeframe = '1M') {
+    if (!coinId) return null;
+    const tfDays = { '1H': '1', '24H': '1', '1D': '1', '7D': '7', '1W': '7', '1M': '30', '1Y': '365', 'ALL': '365', '5Y': '365' };
+    const days = tfDays[timeframe] || '30';
+    const cacheKey = `trinity_cg_chart_${coinId}_${days}`;
+    const cached = this.readCgCache(cacheKey, 180000);
+    if (cached) return cached;
+
+    try {
+      const url = `${CONFIG.COINGECKO_BASE}/coins/${encodeURIComponent(coinId)}/market_chart?vs_currency=usd&days=${days}`;
+      const res = await fetch(url, { signal: AbortSignal.timeout(8000) });
+      if (!res.ok) return null;
+      const json = await res.json();
+      const prices = Array.isArray(json?.prices) ? json.prices : [];
+      const vols = Array.isArray(json?.total_volumes) ? json.total_volumes : [];
+      if (prices.length < 10) return null;
+
+      // Downsample to ~48 clean points for crisp OHLC/line rendering
+      const step = Math.max(1, Math.floor(prices.length / 48));
+      const sampled = [];
+      for (let i = 0; i < prices.length; i += step) {
+        sampled.push({ ts: prices[i][0], price: prices[i][1], vol: vols[i] ? vols[i][1] : 0 });
+      }
+      const last = prices[prices.length - 1];
+      if (sampled[sampled.length - 1]?.ts !== last[0]) {
+        sampled.push({ ts: last[0], price: last[1], vol: vols[vols.length - 1]?.[1] || 0 });
+      }
+
+      const series = sampled.map((pt, idx) => {
+        const prev = idx > 0 ? sampled[idx - 1].price : pt.price;
+        const close = pt.price;
+        const open = prev;
+        const spread = Math.abs(close - open) * 0.35 + close * 0.002;
+        const dt = new Date(pt.ts);
+        const timeLabel = days === '1'
+          ? dt.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: false })
+          : dt.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+        return {
+          timestamp: dt,
+          time: timeLabel,
+          open,
+          high: Math.max(open, close) + spread,
+          low: Math.min(open, close) - spread,
+          close,
+          volume: pt.vol || 0
+        };
+      });
+
+      this.writeCgCache(cacheKey, series);
+      return series;
+    } catch {
+      return null;
+    }
   }
 }

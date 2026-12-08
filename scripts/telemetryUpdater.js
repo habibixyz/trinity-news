@@ -1,0 +1,858 @@
+/**
+ * TRINITY MARKETS — 24/7 Live Institutional Telemetry Aggregator
+ *
+ * Fetches real-time / official data from public financial APIs with zero API keys required:
+ *   - Alternative.me Fear & Greed Index (Market Sentiment)
+ *   - CoinGecko Global & Derivatives Exchanges (Crypto Market Cap, Derivatives Open Interest)
+ *   - Yahoo Finance Chart API (Live ETF prices, 24h change, dollar volume, VIX, US10Y, US3M, USD/INR)
+ *   - NSE India Official API (FII/FPI & DII Cash Market Net Flows)
+ *   - FRED CSV Official Series (Fed Target Range, Core PCE, US Real GDP, US M2, ECB DFR, Euro HICP, India 10Y)
+ *   - Reserve Bank of India & Bank of England Official Pages (RBI Repo Rate, BoE Bank Rate)
+ *   - World Bank API (Official Real GDP Growth)
+ *
+ * Preserves last-known-good values per metric if a single upstream source temporarily times out,
+ * and persists the snapshot to `data/live-telemetry.json`.
+ */
+
+import fs from 'fs';
+import path from 'path';
+import { fileURLToPath } from 'url';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+const ROOT_DIR = path.resolve(__dirname, '..');
+const DATA_DIR = path.join(ROOT_DIR, 'data');
+export const TELEMETRY_FILE = path.join(DATA_DIR, 'live-telemetry.json');
+
+const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36';
+
+async function fetchJson(url, timeoutMs = 8000, extraHeaders = {}) {
+  const res = await fetch(url, {
+    signal: AbortSignal.timeout(timeoutMs),
+    headers: { 'User-Agent': UA, 'Accept': 'application/json,text/plain,*/*', ...extraHeaders }
+  });
+  if (!res.ok) throw new Error(`HTTP ${res.status} for ${url}`);
+  return res.json();
+}
+
+async function fetchText(url, timeoutMs = 8000, extraHeaders = {}) {
+  const res = await fetch(url, {
+    signal: AbortSignal.timeout(timeoutMs),
+    headers: { 'User-Agent': UA, ...extraHeaders }
+  });
+  if (!res.ok) throw new Error(`HTTP ${res.status} for ${url}`);
+  return res.text();
+}
+
+function fmtUsdCompact(num) {
+  if (!Number.isFinite(num)) return '--';
+  const sign = num < 0 ? '-' : '';
+  const abs = Math.abs(num);
+  if (abs >= 1e12) return `${sign}$${(abs / 1e12).toFixed(2)}T`;
+  if (abs >= 1e9) return `${sign}$${(abs / 1e9).toFixed(2)}B`;
+  if (abs >= 1e6) return `${sign}$${(abs / 1e6).toFixed(1)}M`;
+  if (abs >= 1e3) return `${sign}$${(abs / 1e3).toFixed(1)}K`;
+  return `${sign}$${abs.toFixed(2)}`;
+}
+
+function fmtSignedUsdCompact(num) {
+  if (!Number.isFinite(num)) return '--';
+  return (num >= 0 ? '+' : '') + fmtUsdCompact(num);
+}
+
+function fmtInrCrore(num) {
+  if (!Number.isFinite(num)) return '--';
+  const sign = num > 0 ? '+' : num < 0 ? '-' : '';
+  return `${sign}₹${Math.abs(num).toLocaleString('en-IN', { maximumFractionDigits: 2 })} Cr`;
+}
+
+function parseFredCsv(csv) {
+  const rows = [];
+  for (const line of csv.trim().split('\n').slice(1)) {
+    const [date, valStr] = line.split(',');
+    const val = parseFloat(valStr);
+    if (date && Number.isFinite(val)) {
+      rows.push({ date: date.trim(), value: val });
+    }
+  }
+  return rows;
+}
+
+function computeYoYFromIndex(rows) {
+  if (!rows || rows.length < 13) return null;
+  const latest = rows[rows.length - 1];
+  const prevYear = rows[rows.length - 13];
+  if (!latest || !prevYear || prevYear.value === 0) return null;
+  const yoy = ((latest.value - prevYear.value) / prevYear.value) * 100;
+  return { yoy: Number(yoy.toFixed(2)), date: latest.date };
+}
+
+async function fetchYahooQuote(symbol) {
+  const data = await fetchJson(`https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(symbol)}?range=5d&interval=1d`);
+  const result = data?.chart?.result?.[0];
+  const meta = result?.meta;
+  if (!meta || !Number.isFinite(meta.regularMarketPrice)) return null;
+
+  const price = meta.regularMarketPrice;
+  const prevClose = Number.isFinite(meta.chartPreviousClose) ? meta.chartPreviousClose : price;
+  const chgPct = Number.isFinite(meta.regularMarketChangePercent)
+    ? meta.regularMarketChangePercent
+    : (prevClose ? ((price - prevClose) / prevClose) * 100 : 0);
+  const volume = Number(meta.regularMarketVolume || 0);
+
+  // Also grab prior day close for 1-day delta if chartPreviousClose is 5d start
+  const closes = result?.indicators?.quote?.[0]?.close?.filter(v => Number.isFinite(v)) || [];
+  const prev1dClose = closes.length >= 2 ? closes[closes.length - 2] : prevClose;
+  const dayChgPct = Number.isFinite(meta.regularMarketChangePercent)
+    ? meta.regularMarketChangePercent
+    : (prev1dClose ? ((price - prev1dClose) / prev1dClose) * 100 : chgPct);
+
+  return {
+    symbol: meta.symbol || symbol,
+    name: meta.longName || meta.shortName || symbol,
+    currency: meta.currency || 'USD',
+    exchange: meta.fullExchangeName || meta.exchangeName || '',
+    price,
+    dayChgPct,
+    volume,
+    dollarVolume: price * volume,
+    marketTime: meta.regularMarketTime ? new Date(meta.regularMarketTime * 1000).toISOString() : null
+  };
+}
+
+async function fetchWorldBankLatest(countryCode, indicator) {
+  const data = await fetchJson(`https://api.worldbank.org/v2/country/${countryCode}/indicator/${indicator}?format=json&per_page=5`);
+  const rows = Array.isArray(data?.[1]) ? data[1] : [];
+  const valid = rows.find(r => r && r.value !== null && r.value !== undefined);
+  return valid ? { value: Number(valid.value.toFixed(2)), date: String(valid.date) } : null;
+}
+
+export function readCachedTelemetry() {
+  try {
+    if (fs.existsSync(TELEMETRY_FILE)) {
+      return JSON.parse(fs.readFileSync(TELEMETRY_FILE, 'utf8'));
+    }
+  } catch {}
+  return null;
+}
+
+let inFlightRefresh = null;
+
+export async function refreshTelemetry({ force = false, maxAgeMs = 120_000 } = {}) {
+  const prev = readCachedTelemetry();
+  if (!force && prev?.updatedAt) {
+    const age = Date.now() - new Date(prev.updatedAt).getTime();
+    if (age >= 0 && age < maxAgeMs) {
+      return prev;
+    }
+  }
+
+  if (inFlightRefresh) return inFlightRefresh;
+
+  inFlightRefresh = (async () => {
+    const nowIso = new Date().toISOString();
+
+    const [
+      fngRes,
+      cnnFngRes,
+      cgGlobalRes,
+      cgDerivRes,
+      btcYahooRes,
+      vixRes,
+      us10yRes,
+      us3mRes,
+      inrFxRes,
+      nseFiiDiiRes,
+      etfQuotesRes,
+      worldMarketsRes,
+      fredFedLowRes,
+      fredFedHighRes,
+      fredPceRes,
+      fredUsGdpRes,
+      fredM2Res,
+      fredEcbRateRes,
+      fredEuroHicpRes,
+      fredIndia10yRes,
+      fredIndiaCpiRes,
+      fredUkCpiRes,
+      rbiHtmlRes,
+      boeHtmlRes,
+      wbIndiaGdpRes,
+      wbEuroGdpRes,
+      wbUkGdpRes,
+      wbWorldCapRes,
+      wbUsCapRes,
+      wbIndiaCapRes
+    ] = await Promise.allSettled([
+      fetchJson('https://api.alternative.me/fng/?limit=2'),
+      fetchJson('https://production.dataviz.cnn.io/index/fearandgreed/graphdata', 8000, {
+        'Referer': 'https://www.cnn.com/markets/fear-and-greed',
+        'Accept': 'application/json'
+      }),
+      fetchJson('https://api.coingecko.com/api/v3/global'),
+      fetchJson('https://api.coingecko.com/api/v3/derivatives/exchanges?per_page=25'),
+      fetchYahooQuote('BTC-USD'),
+      fetchYahooQuote('^VIX'),
+      fetchYahooQuote('^TNX'),
+      fetchYahooQuote('^IRX'),
+      fetchYahooQuote('INR=X'),
+      fetchJson('https://www.nseindia.com/api/fiidiiTradeReact', 8000, {
+        'Referer': 'https://www.nseindia.com/reports/fii-dii',
+        'Accept': 'application/json'
+      }),
+      Promise.allSettled([
+        fetchYahooQuote('IBIT'),
+        fetchYahooQuote('FBTC'),
+        fetchYahooQuote('ETHA'),
+        fetchYahooQuote('INDA'),
+        fetchYahooQuote('VNQ'),
+        fetchYahooQuote('GLD'),
+        fetchYahooQuote('SPY'),
+        fetchYahooQuote('NIFTYBEES.NS')
+      ]),
+      Promise.allSettled([
+        fetchYahooQuote('ACWI'),
+        fetchYahooQuote('VT'),
+        fetchYahooQuote('^GSPC'),
+        fetchYahooQuote('^IXIC'),
+        fetchYahooQuote('^W5000'),
+        fetchYahooQuote('^NSEI'),
+        fetchYahooQuote('^BSESN'),
+        fetchYahooQuote('^FTSE'),
+        fetchYahooQuote('^GDAXI'),
+        fetchYahooQuote('^N225'),
+        fetchYahooQuote('^HSI'),
+        fetchYahooQuote('QQQ'),
+        fetchYahooQuote('EEM'),
+        fetchYahooQuote('TLT'),
+        fetchYahooQuote('GC=F'),
+        fetchYahooQuote('CL=F'),
+        fetchYahooQuote('DX-Y.NYB')
+      ]),
+      fetchText('https://fred.stlouisfed.org/graph/fredgraph.csv?id=DFEDTARL'),
+      fetchText('https://fred.stlouisfed.org/graph/fredgraph.csv?id=DFEDTARU'),
+      fetchText('https://fred.stlouisfed.org/graph/fredgraph.csv?id=PCEPILFE'),
+      fetchText('https://fred.stlouisfed.org/graph/fredgraph.csv?id=A191RL1Q225SBEA'),
+      fetchText('https://fred.stlouisfed.org/graph/fredgraph.csv?id=WM2NS'),
+      fetchText('https://fred.stlouisfed.org/graph/fredgraph.csv?id=ECBDFR'),
+      fetchText('https://fred.stlouisfed.org/graph/fredgraph.csv?id=CP0000EZ19M086NEST'),
+      fetchText('https://fred.stlouisfed.org/graph/fredgraph.csv?id=INDIRLTLT01STM'),
+      fetchText('https://fred.stlouisfed.org/graph/fredgraph.csv?id=INDCPIALLMINMEI'),
+      fetchText('https://fred.stlouisfed.org/graph/fredgraph.csv?id=GBRCPIALLMINMEI'),
+      fetchText('https://www.rbi.org.in/'),
+      fetchText('https://www.bankofengland.co.uk/boeapps/database/Bank-Rate.asp'),
+      fetchWorldBankLatest('IND', 'NY.GDP.MKTP.KD.ZG'),
+      fetchWorldBankLatest('EMU', 'NY.GDP.MKTP.KD.ZG'),
+      fetchWorldBankLatest('GBR', 'NY.GDP.MKTP.KD.ZG'),
+      fetchWorldBankLatest('WLD', 'CM.MKT.LCAP.CD'),
+      fetchWorldBankLatest('USA', 'CM.MKT.LCAP.CD'),
+      fetchWorldBankLatest('IND', 'CM.MKT.LCAP.CD')
+    ]);
+
+    // 1. Sentiment (Alternative.me Fear & Greed)
+    let sentiment = prev?.kpis?.find(k => k.id === 'sentiment') || null;
+    if (fngRes.status === 'fulfilled' && Array.isArray(fngRes.value?.data) && fngRes.value.data[0]) {
+      const latest = fngRes.value.data[0];
+      const prior = fngRes.value.data[1];
+      const val = Number(latest.value);
+      const delta = prior ? val - Number(prior.value) : 0;
+      sentiment = {
+        id: 'sentiment',
+        label: 'Market Sentiment',
+        value: `${val} / 100`,
+        change: `${delta >= 0 ? '+' : ''}${delta} pts (24h)`,
+        subtext: `${latest.value_classification} · 24h Sentiment Gauge`,
+        positive: val >= 50,
+        icon: '⚡'
+      };
+    }
+
+    // 2. Live BTC Price & Derivatives Open Interest (CoinGecko Derivatives Exchanges)
+    let btcPrice = btcYahooRes.status === 'fulfilled' && btcYahooRes.value?.price ? btcYahooRes.value.price : null;
+    if (!btcPrice && cgGlobalRes.status === 'fulfilled') {
+      // Fallback: derive rough or keep prev
+      btcPrice = prev?._meta?.btcPrice || null;
+    }
+
+    let derivativesOiKpi = prev?.kpis?.find(k => k.id === 'derivatives-oi') || null;
+    if (cgDerivRes.status === 'fulfilled' && Array.isArray(cgDerivRes.value) && btcPrice) {
+      const totalOiBtc = cgDerivRes.value.reduce((acc, ex) => acc + (Number(ex.open_interest_btc) || 0), 0);
+      const totalVolBtc = cgDerivRes.value.reduce((acc, ex) => acc + (Number(ex.trade_volume_24h_btc) || 0), 0);
+      const totalOiUsd = totalOiBtc * btcPrice;
+      const totalVolUsd = totalVolBtc * btcPrice;
+      if (totalOiUsd > 0) {
+        derivativesOiKpi = {
+          id: 'derivatives-oi',
+          label: 'Derivatives OI',
+          value: fmtUsdCompact(totalOiUsd),
+          change: `Vol ${fmtUsdCompact(totalVolUsd)}`,
+          subtext: `Top ${cgDerivRes.value.length} Exchanges · Live Perpetuals`,
+          positive: true,
+          icon: '📈'
+        };
+      }
+    }
+
+    // 3. Global Crypto Market Cap & Dominance (CoinGecko Global)
+    let cryptoGlobal = prev?.cryptoGlobal || null;
+    if (cgGlobalRes.status === 'fulfilled' && cgGlobalRes.value?.data) {
+      const g = cgGlobalRes.value.data;
+      const mcap = g.total_market_cap?.usd;
+      const vol = g.total_volume?.usd;
+      const chg = g.market_cap_change_percentage_24h_usd;
+      cryptoGlobal = {
+        totalMarketCap: fmtUsdCompact(mcap),
+        totalVolume24h: fmtUsdCompact(vol),
+        marketCapChange24h: typeof chg === 'number' ? Number(chg.toFixed(2)) : null,
+        btcDominance: g.market_cap_percentage?.btc ? `${g.market_cap_percentage.btc.toFixed(1)}%` : '--',
+        ethDominance: g.market_cap_percentage?.eth ? `${g.market_cap_percentage.eth.toFixed(1)}%` : '--'
+      };
+    }
+
+    // 4. NSE India FII / DII Cash Market Flows (Real daily depository/exchange figures)
+    let nseFlows = prev?.nseFlows || null;
+    let indiaFlowKpi = prev?.kpis?.find(k => k.id === 'india-flow') || null;
+    const usdInr = inrFxRes.status === 'fulfilled' && inrFxRes.value?.price ? inrFxRes.value.price : (prev?._meta?.usdInr || 85);
+
+    if (nseFiiDiiRes.status === 'fulfilled' && Array.isArray(nseFiiDiiRes.value) && nseFiiDiiRes.value.length > 0) {
+      const diiRow = nseFiiDiiRes.value.find(r => /dii/i.test(r.category || ''));
+      const fiiRow = nseFiiDiiRes.value.find(r => /fii|fpi/i.test(r.category || ''));
+      const diiNet = diiRow ? parseFloat(diiRow.netValue) : null;
+      const fiiNet = fiiRow ? parseFloat(fiiRow.netValue) : null;
+      const asOfDate = diiRow?.date || fiiRow?.date || 'Latest Session';
+
+      nseFlows = {
+        asOfDate,
+        diiNetCr: diiNet,
+        diiNetFormatted: fmtInrCrore(diiNet),
+        diiBuyCr: diiRow ? parseFloat(diiRow.buyValue) : null,
+        diiSellCr: diiRow ? parseFloat(diiRow.sellValue) : null,
+        fiiNetCr: fiiNet,
+        fiiNetFormatted: fmtInrCrore(fiiNet),
+        fiiBuyCr: fiiRow ? parseFloat(fiiRow.buyValue) : null,
+        fiiSellCr: fiiRow ? parseFloat(fiiRow.sellValue) : null
+      };
+
+      if (Number.isFinite(diiNet)) {
+        const netTotalCr = diiNet + (Number.isFinite(fiiNet) ? fiiNet : 0);
+        const fiiCompact = Number.isFinite(fiiNet) ? `${fiiNet >= 0 ? '+' : '-'}₹${Math.round(Math.abs(fiiNet)).toLocaleString('en-IN')} Cr` : '--';
+        indiaFlowKpi = {
+          id: 'india-flow',
+          label: 'Dalal St DII Net',
+          value: fmtInrCrore(diiNet),
+          change: `FII ${fiiCompact}`,
+          subtext: `Net ${fmtInrCrore(netTotalCr)} · ${asOfDate}`,
+          positive: diiNet >= 0,
+          icon: '🏛️'
+        };
+      }
+    }
+
+    // 5. US M2 Money Supply (Official Federal Reserve FRED WM2NS)
+    let m2Kpi = prev?.kpis?.find(k => k.id === 'liquidity-index') || null;
+    if (fredM2Res.status === 'fulfilled') {
+      const rows = parseFredCsv(fredM2Res.value);
+      const latest = rows[rows.length - 1];
+      const yoyObj = computeYoYFromIndex(rows.slice(-60).length >= 53 ? rows.filter((_, idx) => idx % 4 === 0 || idx === rows.length - 1) : rows);
+      const yrAgo = rows.length >= 53 ? rows[rows.length - 53] : null;
+      if (latest) {
+        const m2Trillions = latest.value / 1000; // WM2NS is in Billions USD
+        const yoyDelta = yrAgo ? ((latest.value - yrAgo.value) / yrAgo.value) * 100 : yoyObj?.yoy;
+        m2Kpi = {
+          id: 'liquidity-index',
+          label: 'US M2 Money Supply',
+          value: `$${m2Trillions.toFixed(2)} Trillion`,
+          change: Number.isFinite(yoyDelta) ? `${yoyDelta >= 0 ? '+' : ''}${yoyDelta.toFixed(2)}% YoY` : 'Official Release',
+          subtext: `As of ${latest.date} · Monetary Supply`,
+          positive: !Number.isFinite(yoyDelta) || yoyDelta >= 0,
+          icon: '🌐'
+        };
+      }
+    }
+
+    // 6. Live ETF Table (Real Exchange Price, 24h Change %, 24h Dollar Volume & Signed Volume Impulse)
+    const etfDefinitions = [
+      { ticker: 'IBIT', name: 'iShares Bitcoin Trust (BlackRock)', yahoo: 'IBIT' },
+      { ticker: 'FBTC', name: 'Fidelity Wise Origin Bitcoin', yahoo: 'FBTC' },
+      { ticker: 'ETHA', name: 'iShares Ethereum Trust', yahoo: 'ETHA' },
+      { ticker: 'INDA', name: 'iShares MSCI India ETF', yahoo: 'INDA' },
+      { ticker: 'NIFTYBEES', name: 'Nippon India ETF Nifty 50 BeES', yahoo: 'NIFTYBEES.NS' },
+      { ticker: 'VNQ', name: 'Vanguard Real Estate ETF', yahoo: 'VNQ' },
+      { ticker: 'GLD', name: 'SPDR Gold Shares', yahoo: 'GLD' },
+      { ticker: 'SPY', name: 'SPDR S&P 500 ETF Trust', yahoo: 'SPY' }
+    ];
+
+    let etfRows = prev?.etfs || [];
+    let etfVolumeKpi = prev?.kpis?.find(k => k.id === 'etf-volume') || null;
+    if (etfQuotesRes.status === 'fulfilled') {
+      const quotesBySymbol = new Map();
+      for (const item of etfQuotesRes.value) {
+        if (item.status === 'fulfilled' && item.value) {
+          quotesBySymbol.set(item.value.symbol, item.value);
+        }
+      }
+
+      const built = [];
+      let totalCryptoEtfDollarVol = 0;
+      let weightedCryptoChg = 0;
+
+      for (const def of etfDefinitions) {
+        const q = quotesBySymbol.get(def.yahoo);
+        if (!q) continue;
+        const isInr = q.currency === 'INR';
+        const dollarVolUsd = isInr ? q.dollarVolume / usdInr : q.dollarVolume;
+        const signedVolProxy = dollarVolUsd * (q.dayChgPct / 100);
+
+        if (['IBIT', 'FBTC', 'ETHA'].includes(def.ticker)) {
+          totalCryptoEtfDollarVol += dollarVolUsd;
+          weightedCryptoChg += dollarVolUsd * q.dayChgPct;
+        }
+
+        built.push({
+          ticker: def.ticker,
+          name: def.name,
+          exchange: q.exchange,
+          priceFormatted: isInr ? `₹${q.price.toFixed(2)}` : `$${q.price.toFixed(2)}`,
+          changePct: Number(q.dayChgPct.toFixed(2)),
+          changeFormatted: `${q.dayChgPct >= 0 ? '+' : ''}${q.dayChgPct.toFixed(2)}%`,
+          turnoverFormatted: fmtUsdCompact(dollarVolUsd),
+          dollarFlowProxyFormatted: fmtSignedUsdCompact(signedVolProxy),
+          positive: q.dayChgPct >= 0,
+          marketTime: q.marketTime
+        });
+      }
+
+      if (built.length > 0) {
+        etfRows = built;
+        if (totalCryptoEtfDollarVol > 0) {
+          const avgChg = weightedCryptoChg / totalCryptoEtfDollarVol;
+          etfVolumeKpi = {
+            id: 'etf-volume',
+            label: 'US Crypto ETF Vol.',
+            value: fmtUsdCompact(totalCryptoEtfDollarVol),
+            change: `${avgChg >= 0 ? '+' : ''}${avgChg.toFixed(2)}% Avg`,
+            subtext: 'IBIT + FBTC + ETHA · 24h Turnover',
+            positive: avgChg >= 0,
+            icon: '📊'
+          };
+        }
+      }
+    }
+
+    // 7. Macro Yield & Liquidity Spreads (Real US10Y, India10Y, VIX, NSE FII/DII, USD/INR)
+    const us10y = us10yRes.status === 'fulfilled' && us10yRes.value?.price ? us10yRes.value.price : (prev?.macro?.us10y ?? null);
+    const us3m = us3mRes.status === 'fulfilled' && us3mRes.value?.price ? us3mRes.value.price : (prev?.macro?.us3m ?? null);
+
+    let india10y = prev?.macro?.india10y ?? null;
+    let india10yDate = prev?.macro?.india10yDate ?? null;
+    if (fredIndia10yRes.status === 'fulfilled') {
+      const rows = parseFredCsv(fredIndia10yRes.value);
+      const latest = rows[rows.length - 1];
+      if (latest) {
+        india10y = Number(latest.value.toFixed(3));
+        india10yDate = latest.date;
+      }
+    }
+
+    const spreadBps = (Number.isFinite(india10y) && Number.isFinite(us10y))
+      ? Math.round((india10y - us10y) * 100)
+      : (prev?.macro?.spreadBps ?? null);
+
+    const vix = vixRes.status === 'fulfilled' && vixRes.value
+      ? {
+          price: Number(vixRes.value.price.toFixed(2)),
+          chgPct: Number(vixRes.value.dayChgPct.toFixed(2)),
+          formatted: `${vixRes.value.price.toFixed(2)} (${vixRes.value.dayChgPct >= 0 ? '+' : ''}${vixRes.value.dayChgPct.toFixed(2)}%)`,
+          positive: vixRes.value.dayChgPct <= 0
+        }
+      : (prev?.macro?.vix || null);
+
+    const macro = {
+      us10y: Number.isFinite(us10y) ? Number(us10y.toFixed(3)) : null,
+      us3m: Number.isFinite(us3m) ? Number(us3m.toFixed(3)) : null,
+      india10y,
+      india10yDate,
+      spreadBps,
+      usdInr: Number.isFinite(usdInr) ? Number(usdInr.toFixed(2)) : null,
+      vix
+    };
+
+    // 8. Global Central Bank Easing Matrix (Official FRED + RBI + BoE + World Bank)
+    const fedLowRows = fredFedLowRes.status === 'fulfilled' ? parseFredCsv(fredFedLowRes.value) : [];
+    const fedHighRows = fredFedHighRes.status === 'fulfilled' ? parseFredCsv(fredFedHighRes.value) : [];
+    const fedLow = fedLowRows[fedLowRows.length - 1];
+    const fedHigh = fedHighRows[fedHighRows.length - 1];
+    const fedMid = (fedLow && fedHigh) ? (fedLow.value + fedHigh.value) / 2 : null;
+    const pceYoY = fredPceRes.status === 'fulfilled' ? computeYoYFromIndex(parseFredCsv(fredPceRes.value)) : null;
+    const usGdpRows = fredUsGdpRes.status === 'fulfilled' ? parseFredCsv(fredUsGdpRes.value) : [];
+    const usGdpLatest = usGdpRows[usGdpRows.length - 1];
+
+    // Market-implied 25bps cut probability proxy from 3-month T-Bill (^IRX) vs current Fed midpoint
+    let fedCutProb = null;
+    if (Number.isFinite(fedMid) && Number.isFinite(us3m)) {
+      const spreadBpsFed = (fedMid - us3m) * 100;
+      fedCutProb = Math.max(0, Math.min(99, Math.round((spreadBpsFed / 25) * 50 + 50)));
+    }
+
+    // RBI Official Repo Rate
+    let rbiRepo = null;
+    if (rbiHtmlRes.status === 'fulfilled') {
+      const m = rbiHtmlRes.value.match(/Policy Repo Rate[\s\S]{0,120}?([0-9]+\.[0-9]+)%/i);
+      if (m) rbiRepo = parseFloat(m[1]);
+    }
+    const indiaCpiYoY = fredIndiaCpiRes.status === 'fulfilled' ? computeYoYFromIndex(parseFredCsv(fredIndiaCpiRes.value)) : null;
+    const indiaGdp = wbIndiaGdpRes.status === 'fulfilled' ? wbIndiaGdpRes.value : null;
+
+    // ECB Official Deposit Facility Rate
+    const ecbRows = fredEcbRateRes.status === 'fulfilled' ? parseFredCsv(fredEcbRateRes.value) : [];
+    const ecbLatest = ecbRows[ecbRows.length - 1];
+    const euroHicpYoY = fredEuroHicpRes.status === 'fulfilled' ? computeYoYFromIndex(parseFredCsv(fredEuroHicpRes.value)) : null;
+    const euroGdp = wbEuroGdpRes.status === 'fulfilled' ? wbEuroGdpRes.value : null;
+
+    // BoE Official Bank Rate
+    let boeRate = null;
+    let boeDate = null;
+    if (boeHtmlRes.status === 'fulfilled') {
+      const m = boeHtmlRes.value.match(/<tr[^>]*>\s*<td[^>]*>\s*(\d{1,2}\s+[A-Za-z]{3}\s+\d{2,4})\s*<\/td>\s*<td[^>]*>\s*([0-9.]+)\s*<\/td>/i);
+      if (m) {
+        boeDate = m[1].trim();
+        boeRate = parseFloat(m[2]);
+      }
+    }
+    const ukCpiYoY = fredUkCpiRes.status === 'fulfilled' ? computeYoYFromIndex(parseFredCsv(fredUkCpiRes.value)) : null;
+    const ukGdp = wbUkGdpRes.status === 'fulfilled' ? wbUkGdpRes.value : null;
+
+    const prevBanks = new Map((prev?.centralBanks || []).map(b => [b.id, b]));
+    const centralBanks = [
+      {
+        id: 'fed',
+        centralBank: 'US Federal Reserve (FOMC)',
+        currentRate: (fedLow && fedHigh) ? `${fedLow.value.toFixed(2)}% – ${fedHigh.value.toFixed(2)}%` : (prevBanks.get('fed')?.currentRate || '--'),
+        policyStance: Number.isFinite(us3m) && Number.isFinite(fedMid)
+          ? (us3m < fedMid - 0.15 ? 'Market Pricing Easing' : us3m > fedMid + 0.15 ? 'Restrictive / Hold' : 'Neutral Calibration')
+          : (prevBanks.get('fed')?.policyStance || 'Target Policy Range'),
+        metricLabel: Number.isFinite(fedCutProb) ? 'Market-Implied Easing Signal (3M T-Bill)' : 'Target Midpoint',
+        metricValue: Number.isFinite(fedCutProb) ? `${fedCutProb}%` : (Number.isFinite(fedMid) ? `${fedMid.toFixed(2)}%` : '--'),
+        barPct: Number.isFinite(fedCutProb) ? fedCutProb : 50,
+        inflationRate: pceYoY ? `${pceYoY.yoy}% Core PCE (${pceYoY.date.slice(0, 7)})` : (prevBanks.get('fed')?.inflationRate || '--'),
+        growthOutlook: usGdpLatest ? `${usGdpLatest.value}% Real GDP (${usGdpLatest.date.slice(0, 7)})` : (prevBanks.get('fed')?.growthOutlook || '--'),
+        context: `Official FOMC target range (as of ${fedHigh?.date || 'latest'}); 3M Treasury yield at ${Number.isFinite(us3m) ? us3m.toFixed(2) + '%' : '--'}.`
+      },
+      {
+        id: 'rbi',
+        centralBank: 'Reserve Bank of India (RBI)',
+        currentRate: Number.isFinite(rbiRepo) ? `${rbiRepo.toFixed(2)}%` : (prevBanks.get('rbi')?.currentRate || '--'),
+        policyStance: 'Official Policy Repo Rate',
+        metricLabel: '10Y G-Sec vs Repo Term Spread',
+        metricValue: (Number.isFinite(rbiRepo) && Number.isFinite(india10y)) ? `+${Math.round((india10y - rbiRepo) * 100)} bps` : '--',
+        barPct: Number.isFinite(rbiRepo) ? Math.min(100, Math.round((rbiRepo / 10) * 100)) : 60,
+        inflationRate: indiaCpiYoY ? `${indiaCpiYoY.yoy}% CPI (${indiaCpiYoY.date.slice(0, 7)})` : (prevBanks.get('rbi')?.inflationRate || '--'),
+        growthOutlook: indiaGdp ? `${indiaGdp.value}% Real GDP (${indiaGdp.date})` : (prevBanks.get('rbi')?.growthOutlook || '--'),
+        context: `Official RBI Policy Repo Rate paired with latest CPI & Real GDP data.`
+      },
+      {
+        id: 'ecb',
+        centralBank: 'European Central Bank (ECB)',
+        currentRate: ecbLatest ? `${ecbLatest.value.toFixed(2)}%` : (prevBanks.get('ecb')?.currentRate || '--'),
+        policyStance: 'Deposit Facility Rate',
+        metricLabel: 'Real Rate vs HICP Inflation',
+        metricValue: (ecbLatest && euroHicpYoY) ? `${(ecbLatest.value - euroHicpYoY.yoy) >= 0 ? '+' : ''}${(ecbLatest.value - euroHicpYoY.yoy).toFixed(2)}%` : '--',
+        barPct: ecbLatest ? Math.min(100, Math.round((ecbLatest.value / 6) * 100)) : 50,
+        inflationRate: euroHicpYoY ? `${euroHicpYoY.yoy}% HICP (${euroHicpYoY.date.slice(0, 7)})` : (prevBanks.get('ecb')?.inflationRate || '--'),
+        growthOutlook: euroGdp ? `${euroGdp.value}% Real GDP (${euroGdp.date})` : (prevBanks.get('ecb')?.growthOutlook || '--'),
+        context: `Official ECB Deposit Facility Rate (${ecbLatest?.date || 'latest'}) & Eurozone HICP.`
+      },
+      {
+        id: 'boe',
+        centralBank: 'Bank of England (BoE)',
+        currentRate: Number.isFinite(boeRate) ? `${boeRate.toFixed(2)}%` : (prevBanks.get('boe')?.currentRate || '--'),
+        policyStance: 'Official Bank Rate',
+        metricLabel: 'Real Rate vs UK CPI',
+        metricValue: (Number.isFinite(boeRate) && ukCpiYoY) ? `${(boeRate - ukCpiYoY.yoy) >= 0 ? '+' : ''}${(boeRate - ukCpiYoY.yoy).toFixed(2)}%` : '--',
+        barPct: Number.isFinite(boeRate) ? Math.min(100, Math.round((boeRate / 8) * 100)) : 50,
+        inflationRate: ukCpiYoY ? `${ukCpiYoY.yoy}% CPI (${ukCpiYoY.date.slice(0, 7)})` : (prevBanks.get('boe')?.inflationRate || '--'),
+        growthOutlook: ukGdp ? `${ukGdp.value}% Real GDP (${ukGdp.date})` : (prevBanks.get('boe')?.growthOutlook || '--'),
+        context: `Official BoE Bank Rate (${boeDate || 'latest'}) with UK CPI & Real GDP.`
+      }
+    ];
+
+    // 8B. World Equities, Global/US/India Stock Market Caps, Stock Fear & Greed, and Global Money Flows
+    let stockFearGreed = prev?.stockFearGreed || null;
+    if (cnnFngRes.status === 'fulfilled' && cnnFngRes.value?.fear_and_greed) {
+      const fg = cnnFngRes.value.fear_and_greed;
+      const score = Math.round(Number(fg.score));
+      const prevClose = Number(fg.previous_close);
+      const delta = Number.isFinite(prevClose) ? Number((fg.score - prevClose).toFixed(1)) : 0;
+      const ratingRaw = String(fg.rating || '').trim();
+      const rating = ratingRaw ? ratingRaw.replace(/\b\w/g, c => c.toUpperCase()) : (score >= 55 ? 'Greed' : score <= 45 ? 'Fear' : 'Neutral');
+      if (Number.isFinite(score)) {
+        stockFearGreed = {
+          score,
+          rating,
+          delta,
+          deltaFormatted: `${delta >= 0 ? '+' : ''}${delta} pts`,
+          previousClose: Number.isFinite(prevClose) ? Math.round(prevClose) : null,
+          positive: score >= 50
+        };
+      }
+    }
+
+    let cryptoFearGreed = prev?.cryptoFearGreed || null;
+    if (fngRes.status === 'fulfilled' && Array.isArray(fngRes.value?.data) && fngRes.value.data[0]) {
+      const latest = fngRes.value.data[0];
+      const prior = fngRes.value.data[1];
+      const score = Number(latest.value);
+      const delta = prior ? score - Number(prior.value) : 0;
+      cryptoFearGreed = {
+        score,
+        rating: latest.value_classification || (score >= 55 ? 'Greed' : score <= 45 ? 'Fear' : 'Neutral'),
+        delta,
+        deltaFormatted: `${delta >= 0 ? '+' : ''}${delta} pts`,
+        positive: score >= 50
+      };
+    }
+
+    const wmBySymbol = new Map();
+    if (worldMarketsRes.status === 'fulfilled') {
+      for (const item of worldMarketsRes.value) {
+        if (item.status === 'fulfilled' && item.value) {
+          wmBySymbol.set(item.value.symbol, item.value);
+        }
+      }
+    }
+    // Also reuse ETF quotes map if needed
+    const etfBySymbol = new Map();
+    if (etfQuotesRes.status === 'fulfilled') {
+      for (const item of etfQuotesRes.value) {
+        if (item.status === 'fulfilled' && item.value) {
+          etfBySymbol.set(item.value.symbol, item.value);
+        }
+      }
+    }
+
+    const worldCapWb = wbWorldCapRes.status === 'fulfilled' && wbWorldCapRes.value ? wbWorldCapRes.value : null;
+    const usCapWb = wbUsCapRes.status === 'fulfilled' && wbUsCapRes.value ? wbUsCapRes.value : null;
+    const indCapWb = wbIndiaCapRes.status === 'fulfilled' && wbIndiaCapRes.value ? wbIndiaCapRes.value : null;
+
+    const acwiQ = wmBySymbol.get('ACWI');
+    const vtQ = wmBySymbol.get('VT');
+    const w5000Q = wmBySymbol.get('^W5000');
+    const worldIndexRef = acwiQ || vtQ;
+    const wbRawWorld = wbWorldCapRes.status === 'fulfilled' && wbWorldCapRes.value ? wbWorldCapRes.value.value : null;
+    const wbRawUs = wbUsCapRes.status === 'fulfilled' && wbUsCapRes.value ? wbUsCapRes.value.value : null;
+    const wbRawInd = wbIndiaCapRes.status === 'fulfilled' && wbIndiaCapRes.value ? wbIndiaCapRes.value.value : null;
+
+    // World Bank CM.MKT.LCAP.CD is in raw USD (e.g. 141300000000000), fetchWorldBankLatest rounded to 2 decimals
+    const globalStockCapUsd = wbRawWorld || prev?.worldEquities?.globalCapUsd || null;
+    const usLiveCapUsd = w5000Q ? w5000Q.price * 1e9 : (wbRawUs || prev?.worldEquities?.usCapUsd || null);
+    const indiaCapUsd = wbRawInd || prev?.worldEquities?.indiaCapUsd || null;
+
+    const worldEquities = {
+      globalCapFormatted: globalStockCapUsd ? fmtUsdCompact(globalStockCapUsd) : (prev?.worldEquities?.globalCapFormatted || '--'),
+      globalCapUsd: globalStockCapUsd,
+      globalCapYear: worldCapWb?.date || prev?.worldEquities?.globalCapYear || 'Latest',
+      globalIndexName: acwiQ ? 'MSCI All-Country World (ACWI)' : 'Total World Index (VT)',
+      globalIndexChgPct: worldIndexRef ? Number(worldIndexRef.dayChgPct.toFixed(2)) : (prev?.worldEquities?.globalIndexChgPct ?? null),
+      globalIndexPrice: worldIndexRef ? `$${worldIndexRef.price.toFixed(2)}` : (prev?.worldEquities?.globalIndexPrice || '--'),
+      usCapFormatted: usLiveCapUsd ? fmtUsdCompact(usLiveCapUsd) : (prev?.worldEquities?.usCapFormatted || '--'),
+      usCapUsd: usLiveCapUsd,
+      indiaCapFormatted: indiaCapUsd ? fmtUsdCompact(indiaCapUsd) : (prev?.worldEquities?.indiaCapFormatted || '--'),
+      indiaCapUsd: indiaCapUsd
+    };
+
+    const indexDefs = [
+      { symbol: 'ACWI', label: 'All-Country World', region: 'Global', unit: '$' },
+      { symbol: '^GSPC', label: 'S&P 500', region: 'USA', unit: '' },
+      { symbol: '^IXIC', label: 'Nasdaq Composite', region: 'USA Tech', unit: '' },
+      { symbol: '^NSEI', label: 'NIFTY 50', region: 'India', unit: '' },
+      { symbol: '^BSESN', label: 'BSE SENSEX', region: 'India', unit: '' },
+      { symbol: '^FTSE', label: 'FTSE 100', region: 'UK', unit: '' },
+      { symbol: '^GDAXI', label: 'DAX 40', region: 'Germany', unit: '' },
+      { symbol: '^N225', label: 'Nikkei 225', region: 'Japan', unit: '' },
+      { symbol: '^HSI', label: 'Hang Seng', region: 'Hong Kong', unit: '' }
+    ];
+
+    const worldIndices = indexDefs
+      .map(def => {
+        const q = wmBySymbol.get(def.symbol);
+        if (!q) return null;
+        return {
+          symbol: def.symbol,
+          name: def.label,
+          region: def.region,
+          priceFormatted: `${def.unit}${q.price.toLocaleString('en-US', { maximumFractionDigits: 2 })}`,
+          changePct: Number(q.dayChgPct.toFixed(2)),
+          changeFormatted: `${q.dayChgPct >= 0 ? '+' : ''}${q.dayChgPct.toFixed(2)}%`,
+          positive: q.dayChgPct >= 0
+        };
+      })
+      .filter(Boolean);
+
+    // Build Global Money Flow Buckets (Where is world capital moving today?)
+    const qqqQ = wmBySymbol.get('QQQ');
+    const spyQ = etfBySymbol.get('SPY') || wmBySymbol.get('^GSPC');
+    const eemQ = wmBySymbol.get('EEM');
+    const gldQ = etfBySymbol.get('GLD') || wmBySymbol.get('GC=F');
+    const tltQ = wmBySymbol.get('TLT');
+    const dxyQ = wmBySymbol.get('DX-Y.NYB');
+    const oilQ = wmBySymbol.get('CL=F');
+    const cryptoChg = cryptoGlobal?.marketCapChange24h;
+
+    const moneyFlows = [
+      qqqQ && {
+        id: 'us-tech',
+        bucket: 'US Tech & AI Equities',
+        proxy: 'Nasdaq 100 (QQQ)',
+        icon: '💻',
+        changePct: Number(qqqQ.dayChgPct.toFixed(2)),
+        changeFormatted: `${qqqQ.dayChgPct >= 0 ? '+' : ''}${qqqQ.dayChgPct.toFixed(2)}%`,
+        volumeFormatted: fmtUsdCompact(qqqQ.dollarVolume),
+        direction: qqqQ.dayChgPct >= 0 ? 'Inflow' : 'Outflow',
+        positive: qqqQ.dayChgPct >= 0,
+        note: 'Big Tech, AI & Semiconductors'
+      },
+      eemQ && {
+        id: 'emerging',
+        bucket: 'Emerging Markets & India',
+        proxy: 'MSCI EM (EEM) / NIFTY',
+        icon: '🌏',
+        changePct: Number(eemQ.dayChgPct.toFixed(2)),
+        changeFormatted: `${eemQ.dayChgPct >= 0 ? '+' : ''}${eemQ.dayChgPct.toFixed(2)}%`,
+        volumeFormatted: fmtUsdCompact(eemQ.dollarVolume),
+        direction: eemQ.dayChgPct >= 0 ? 'Inflow' : 'Outflow',
+        positive: eemQ.dayChgPct >= 0,
+        note: nseFlows ? `DII ${nseFlows.diiNetFormatted} · FII ${nseFlows.fiiNetFormatted}` : 'Asia, India & LatAm Growth'
+      },
+      spyQ && {
+        id: 'broad-stocks',
+        bucket: 'Broad Global & US Stocks',
+        proxy: 'S&P 500 (SPY)',
+        icon: '🏢',
+        changePct: Number(spyQ.dayChgPct.toFixed(2)),
+        changeFormatted: `${spyQ.dayChgPct >= 0 ? '+' : ''}${spyQ.dayChgPct.toFixed(2)}%`,
+        volumeFormatted: spyQ.dollarVolume ? fmtUsdCompact(spyQ.dollarVolume) : '--',
+        direction: spyQ.dayChgPct >= 0 ? 'Inflow' : 'Outflow',
+        positive: spyQ.dayChgPct >= 0,
+        note: `World Equity Cap: ${worldEquities.globalCapFormatted}`
+      },
+      gldQ && {
+        id: 'gold',
+        bucket: 'Gold & Safe Havens',
+        proxy: 'Gold Trust (GLD)',
+        icon: '🪙',
+        changePct: Number(gldQ.dayChgPct.toFixed(2)),
+        changeFormatted: `${gldQ.dayChgPct >= 0 ? '+' : ''}${gldQ.dayChgPct.toFixed(2)}%`,
+        volumeFormatted: gldQ.dollarVolume ? fmtUsdCompact(gldQ.dollarVolume) : '--',
+        direction: gldQ.dayChgPct >= 0 ? 'Inflow' : 'Outflow',
+        positive: gldQ.dayChgPct >= 0,
+        note: 'Traditional Inflation & Crisis Hedge'
+      },
+      tltQ && {
+        id: 'bonds',
+        bucket: 'US Treasury Bonds (20Y+)',
+        proxy: 'Long Bonds (TLT)',
+        icon: '🏛️',
+        changePct: Number(tltQ.dayChgPct.toFixed(2)),
+        changeFormatted: `${tltQ.dayChgPct >= 0 ? '+' : ''}${tltQ.dayChgPct.toFixed(2)}%`,
+        volumeFormatted: fmtUsdCompact(tltQ.dollarVolume),
+        direction: tltQ.dayChgPct >= 0 ? 'Inflow' : 'Outflow',
+        positive: tltQ.dayChgPct >= 0,
+        note: `US 10Y Yield: ${macro.us10y != null ? macro.us10y.toFixed(2) + '%' : '--'}`
+      },
+      cryptoGlobal && {
+        id: 'crypto',
+        bucket: 'Crypto & Digital Assets',
+        proxy: `Total Cap ${cryptoGlobal.totalMarketCap}`,
+        icon: '₿',
+        changePct: Number((cryptoChg || 0).toFixed(2)),
+        changeFormatted: `${(cryptoChg || 0) >= 0 ? '+' : ''}${Number(cryptoChg || 0).toFixed(2)}%`,
+        volumeFormatted: cryptoGlobal.totalVolume24h,
+        direction: (cryptoChg || 0) >= 0 ? 'Inflow' : 'Outflow',
+        positive: (cryptoChg || 0) >= 0,
+        note: `BTC Dominance: ${cryptoGlobal.btcDominance}`
+      }
+    ].filter(Boolean).sort((a, b) => b.changePct - a.changePct);
+
+    const extraMacro = {
+      dxy: dxyQ ? { price: Number(dxyQ.price.toFixed(2)), chgPct: Number(dxyQ.dayChgPct.toFixed(2)), positive: dxyQ.dayChgPct >= 0 } : (prev?.macro?.dxy || null),
+      oil: oilQ ? { price: Number(oilQ.price.toFixed(2)), chgPct: Number(oilQ.dayChgPct.toFixed(2)), positive: oilQ.dayChgPct >= 0 } : (prev?.macro?.oil || null),
+      gold: wmBySymbol.get('GC=F') ? { price: Number(wmBySymbol.get('GC=F').price.toFixed(2)), chgPct: Number(wmBySymbol.get('GC=F').dayChgPct.toFixed(2)), positive: wmBySymbol.get('GC=F').dayChgPct >= 0 } : (prev?.macro?.gold || null)
+    };
+    Object.assign(macro, extraMacro);
+
+    // Plain-English live story explaining where world money is flowing right now
+    let flowNarrative = prev?.flowNarrative || '';
+    if (moneyFlows.length >= 2) {
+      const topWinner = moneyFlows[0];
+      const topRunner = moneyFlows[1];
+      const laggard = moneyFlows[moneyFlows.length - 1];
+      const stockMood = stockFearGreed ? `${stockFearGreed.rating} (${stockFearGreed.score}/100)` : 'Cautious';
+      const cryptoMood = cryptoFearGreed ? `${cryptoFearGreed.rating} (${cryptoFearGreed.score}/100)` : 'Cautious';
+      flowNarrative = `Global mood is cautious — Stocks show ${stockMood} while Crypto sits in ${cryptoMood}. Today, money is flowing fastest into ${topWinner.bucket} (${topWinner.changeFormatted}) and ${topRunner.bucket} (${topRunner.changeFormatted}), while rotating out of ${laggard.bucket} (${laggard.changeFormatted}).`;
+    }
+
+    const kpis = [
+      sentiment,
+      etfVolumeKpi,
+      indiaFlowKpi,
+      derivativesOiKpi,
+      m2Kpi
+    ].filter(Boolean);
+
+    const payload = {
+      updatedAt: nowIso,
+      kpis,
+      stockFearGreed,
+      cryptoFearGreed,
+      worldEquities,
+      worldIndices: worldIndices.length ? worldIndices : (prev?.worldIndices || []),
+      moneyFlows: moneyFlows.length ? moneyFlows : (prev?.moneyFlows || []),
+      flowNarrative,
+      etfs: etfRows,
+      nseFlows,
+      macro,
+      cryptoGlobal,
+      centralBanks,
+      _meta: {
+        btcPrice,
+        usdInr,
+        sources: [
+          'Alternative.me',
+          'CoinGecko',
+          'Yahoo Finance',
+          'NSE India',
+          'Federal Reserve FRED',
+          'Reserve Bank of India',
+          'Bank of England',
+          'World Bank'
+        ]
+      }
+    };
+
+    if (!fs.existsSync(DATA_DIR)) {
+      fs.mkdirSync(DATA_DIR, { recursive: true });
+    }
+    fs.writeFileSync(TELEMETRY_FILE, JSON.stringify(payload, null, 2), 'utf8');
+    return payload;
+  })().finally(() => {
+    inFlightRefresh = null;
+  });
+
+  return inFlightRefresh;
+}
+
+// Allow direct CLI execution: `node scripts/telemetryUpdater.js`
+if (process.argv[1] && path.resolve(process.argv[1]) === __filename) {
+  refreshTelemetry({ force: true })
+    .then((data) => {
+      console.log(`✅ Live telemetry updated at ${data.updatedAt}`);
+      console.log(`   KPIs: ${data.kpis.length}, ETFs: ${data.etfs.length}, Central Banks: ${data.centralBanks.length}`);
+      if (data.nseFlows) {
+        console.log(`   NSE (${data.nseFlows.asOfDate}): DII ${data.nseFlows.diiNetFormatted} | FII ${data.nseFlows.fiiNetFormatted}`);
+      }
+    })
+    .catch((err) => {
+      console.error('❌ Telemetry update failed:', err.message);
+      process.exit(1);
+    });
+}

@@ -3,6 +3,7 @@ import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { spawn } from 'child_process';
+import { refreshTelemetry, readCachedTelemetry } from './scripts/telemetryUpdater.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -90,6 +91,35 @@ const server = http.createServer((req, res) => {
   const urlParts = req.url.split('?');
   const urlPath = urlParts[0];
 
+  // API Route: Live Institutional Telemetry (24/7 auto-updated)
+  if (urlPath === '/api/telemetry') {
+    res.writeHead(200, {
+      'Content-Type': 'application/json; charset=utf-8',
+      'Cache-Control': 'no-store',
+      'Access-Control-Allow-Origin': req.headers.origin && req.headers.origin.includes('localhost') ? req.headers.origin : 'http://localhost:' + PORT
+    });
+    (async () => {
+      try {
+        const force = (urlParts[1] || '').includes('force=1');
+        const cached = readCachedTelemetry();
+        const ageMs = cached?.updatedAt ? (Date.now() - new Date(cached.updatedAt).getTime()) : Infinity;
+        if (force || !cached) {
+          const fresh = await refreshTelemetry({ force: true });
+          res.end(JSON.stringify(fresh));
+          return;
+        }
+        if (ageMs >= 120_000) {
+          refreshTelemetry({ force: true }).catch(() => {});
+        }
+        res.end(JSON.stringify(cached));
+      } catch (err) {
+        const fallback = readCachedTelemetry();
+        res.end(JSON.stringify(fallback || { error: err.message }));
+      }
+    })();
+    return;
+  }
+
   // API Route: Trigger refresh
   if (urlPath === '/api/refresh-edition') {
     res.writeHead(200, {
@@ -163,4 +193,9 @@ server.listen(PORT, () => {
   checkAutonomousRefresh();
   // Check every 30 minutes for autonomous daily/6-hour schedule
   setInterval(checkAutonomousRefresh, 30 * 60 * 1000);
+  // Keep institutional telemetry fresh 24/7 (boot + every 5 minutes)
+  refreshTelemetry().catch(err => console.warn('[TRINITY TELEMETRY] Boot refresh warning:', err.message));
+  setInterval(() => {
+    refreshTelemetry({ force: true }).catch(err => console.warn('[TRINITY TELEMETRY] Scheduled refresh warning:', err.message));
+  }, 5 * 60 * 1000);
 });

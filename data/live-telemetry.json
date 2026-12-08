@@ -1,0 +1,444 @@
+{
+  "updatedAt": "2026-12-08T23:02:11.650Z",
+  "kpis": [
+    {
+      "id": "sentiment",
+      "label": "Market Sentiment",
+      "value": "7 / 100",
+      "change": "+1 pts (24h)",
+      "subtext": "Extreme Fear · 24h Sentiment Gauge",
+      "positive": false,
+      "icon": "⚡"
+    },
+    {
+      "id": "etf-volume",
+      "label": "US Crypto ETF Vol.",
+      "value": "$3.40B",
+      "change": "-0.51% Avg",
+      "subtext": "IBIT + FBTC + ETHA · 24h Turnover",
+      "positive": false,
+      "icon": "📊"
+    },
+    {
+      "id": "india-flow",
+      "label": "Dalal St DII Net",
+      "value": "+₹14,879.4 Cr",
+      "change": "FII -₹10,230 Cr",
+      "subtext": "Net +₹4,649.01 Cr · 08-Dec-2026",
+      "positive": true,
+      "icon": "🏛️"
+    },
+    {
+      "id": "derivatives-oi",
+      "label": "Derivatives OI",
+      "value": "$94.85B",
+      "change": "Vol $299.32B",
+      "subtext": "Top 25 Exchanges · Live Perpetuals",
+      "positive": true,
+      "icon": "📈"
+    },
+    {
+      "id": "liquidity-index",
+      "label": "US M2 Money Supply",
+      "value": "$23.49 Trillion",
+      "change": "+5.69% YoY",
+      "subtext": "As of 2026-11-02 · Monetary Supply",
+      "positive": true,
+      "icon": "🌐"
+    }
+  ],
+  "stockFearGreed": {
+    "score": 31,
+    "rating": "Fear",
+    "delta": -1.3,
+    "deltaFormatted": "-1.3 pts",
+    "previousClose": 32,
+    "positive": false
+  },
+  "cryptoFearGreed": {
+    "score": 7,
+    "rating": "Extreme Fear",
+    "delta": 1,
+    "deltaFormatted": "+1 pts",
+    "positive": false
+  },
+  "worldEquities": {
+    "globalCapFormatted": "$141.30T",
+    "globalCapUsd": 141297217290000,
+    "globalCapYear": "2025",
+    "globalIndexName": "MSCI All-Country World (ACWI)",
+    "globalIndexChgPct": 0.47,
+    "globalIndexPrice": "$150.69",
+    "usCapFormatted": "$72.24T",
+    "usCapUsd": 72240200000000,
+    "indiaCapFormatted": "$10.56T",
+    "indiaCapUsd": 10559581760000
+  },
+  "worldIndices": [
+    {
+      "symbol": "ACWI",
+      "name": "All-Country World",
+      "region": "Global",
+      "priceFormatted": "$150.69",
+      "changePct": 0.47,
+      "changeFormatted": "+0.47%",
+      "positive": true
+    },
+    {
+      "symbol": "^GSPC",
+      "name": "S&P 500",
+      "region": "USA",
+      "priceFormatted": "7,257.08",
+      "changePct": 0.48,
+      "changeFormatted": "+0.48%",
+      "positive": true
+    },
+    {
+      "symbol": "^IXIC",
+      "name": "Nasdaq Composite",
+      "region": "USA Tech",
+      "priceFormatted": "24,026.11",
+      "changePct": 0.84,
+      "changeFormatted": "+0.84%",
+      "positive": true
+    },
+    {
+      "symbol": "^NSEI",
+      "name": "NIFTY 50",
+      "region": "India",
+      "priceFormatted": "25,935.35",
+      "changePct": 0.06,
+      "changeFormatted": "+0.06%",
+      "positive": true
+    },
+    {
+      "symbol": "^BSESN",
+      "name": "BSE SENSEX",
+      "region": "India",
+      "priceFormatted": "84,539.02",
+      "changePct": 0.07,
+      "changeFormatted": "+0.07%",
+      "positive": true
+    },
+    {
+      "symbol": "^FTSE",
+      "name": "FTSE 100",
+      "region": "UK",
+      "priceFormatted": "10,951.74",
+      "changePct": -0.23,
+      "changeFormatted": "-0.23%",
+      "positive": false
+    },
+    {
+      "symbol": "^GDAXI",
+      "name": "DAX 40",
+      "region": "Germany",
+      "priceFormatted": "25,758.99",
+      "changePct": -0.16,
+      "changeFormatted": "-0.16%",
+      "positive": false
+    },
+    {
+      "symbol": "^N225",
+      "name": "Nikkei 225",
+      "region": "Japan",
+      "priceFormatted": "60,012.33",
+      "changePct": 0.65,
+      "changeFormatted": "+0.65%",
+      "positive": true
+    },
+    {
+      "symbol": "^HSI",
+      "name": "Hang Seng",
+      "region": "Hong Kong",
+      "priceFormatted": "22,552.78",
+      "changePct": 0.9,
+      "changeFormatted": "+0.90%",
+      "positive": true
+    }
+  ],
+  "moneyFlows": [
+    {
+      "id": "us-tech",
+      "bucket": "US Tech & AI Equities",
+      "proxy": "Nasdaq 100 (QQQ)",
+      "icon": "💻",
+      "changePct": 0.86,
+      "changeFormatted": "+0.86%",
+      "volumeFormatted": "$21.04B",
+      "direction": "Inflow",
+      "positive": true,
+      "note": "Big Tech, AI & Semiconductors"
+    },
+    {
+      "id": "emerging",
+      "bucket": "Emerging Markets & India",
+      "proxy": "MSCI EM (EEM) / NIFTY",
+      "icon": "🌏",
+      "changePct": 0.67,
+      "changeFormatted": "+0.67%",
+      "volumeFormatted": "$1.04B",
+      "direction": "Inflow",
+      "positive": true,
+      "note": "DII +₹14,879.4 Cr · FII -₹10,230.39 Cr"
+    },
+    {
+      "id": "broad-stocks",
+      "bucket": "Broad Global & US Stocks",
+      "proxy": "S&P 500 (SPY)",
+      "icon": "🏢",
+      "changePct": 0.45,
+      "changeFormatted": "+0.45%",
+      "volumeFormatted": "$24.04B",
+      "direction": "Inflow",
+      "positive": true,
+      "note": "World Equity Cap: $141.30T"
+    },
+    {
+      "id": "bonds",
+      "bucket": "US Treasury Bonds (20Y+)",
+      "proxy": "Long Bonds (TLT)",
+      "icon": "🏛️",
+      "changePct": -0.31,
+      "changeFormatted": "-0.31%",
+      "volumeFormatted": "$1.92B",
+      "direction": "Outflow",
+      "positive": false,
+      "note": "US 10Y Yield: 5.00%"
+    },
+    {
+      "id": "gold",
+      "bucket": "Gold & Safe Havens",
+      "proxy": "Gold Trust (GLD)",
+      "icon": "🪙",
+      "changePct": -0.51,
+      "changeFormatted": "-0.51%",
+      "volumeFormatted": "$2.10B",
+      "direction": "Outflow",
+      "positive": false,
+      "note": "Traditional Inflation & Crisis Hedge"
+    },
+    {
+      "id": "crypto",
+      "bucket": "Crypto & Digital Assets",
+      "proxy": "Total Cap $1.76T",
+      "icon": "₿",
+      "changePct": -3.04,
+      "changeFormatted": "-3.04%",
+      "volumeFormatted": "$71.85B",
+      "direction": "Outflow",
+      "positive": false,
+      "note": "BTC Dominance: 54.4%"
+    }
+  ],
+  "flowNarrative": "Global mood is cautious — Stocks show Fear (31/100) while Crypto sits in Extreme Fear (7/100). Today, money is flowing fastest into US Tech & AI Equities (+0.86%) and Emerging Markets & India (+0.67%), while rotating out of Crypto & Digital Assets (-3.04%).",
+  "etfs": [
+    {
+      "ticker": "IBIT",
+      "name": "iShares Bitcoin Trust (BlackRock)",
+      "exchange": "NasdaqGM",
+      "priceFormatted": "$26.85",
+      "changePct": -0.41,
+      "changeFormatted": "-0.41%",
+      "turnoverFormatted": "$2.57B",
+      "dollarFlowProxyFormatted": "-$10.5M",
+      "positive": false,
+      "marketTime": "2026-12-08T21:00:00.000Z"
+    },
+    {
+      "ticker": "FBTC",
+      "name": "Fidelity Wise Origin Bitcoin",
+      "exchange": "Cboe US",
+      "priceFormatted": "$41.26",
+      "changePct": -0.46,
+      "changeFormatted": "-0.46%",
+      "turnoverFormatted": "$545.7M",
+      "dollarFlowProxyFormatted": "-$2.5M",
+      "positive": false,
+      "marketTime": "2026-12-08T21:00:00.000Z"
+    },
+    {
+      "ticker": "ETHA",
+      "name": "iShares Ethereum Trust",
+      "exchange": "NasdaqGM",
+      "priceFormatted": "$32.41",
+      "changePct": -1.61,
+      "changeFormatted": "-1.61%",
+      "turnoverFormatted": "$279.4M",
+      "dollarFlowProxyFormatted": "-$4.5M",
+      "positive": false,
+      "marketTime": "2026-12-08T21:00:01.000Z"
+    },
+    {
+      "ticker": "INDA",
+      "name": "iShares MSCI India ETF",
+      "exchange": "Cboe US",
+      "priceFormatted": "$53.23",
+      "changePct": 0.47,
+      "changeFormatted": "+0.47%",
+      "turnoverFormatted": "$243.4M",
+      "dollarFlowProxyFormatted": "+$1.1M",
+      "positive": true,
+      "marketTime": "2026-12-08T21:00:00.000Z"
+    },
+    {
+      "ticker": "NIFTYBEES",
+      "name": "Nippon India ETF Nifty 50 BeES",
+      "exchange": "NSE",
+      "priceFormatted": "₹296.29",
+      "changePct": 0.4,
+      "changeFormatted": "+0.40%",
+      "turnoverFormatted": "$28.2M",
+      "dollarFlowProxyFormatted": "+$113.7K",
+      "positive": true,
+      "marketTime": "2026-12-08T10:00:03.000Z"
+    },
+    {
+      "ticker": "VNQ",
+      "name": "Vanguard Real Estate ETF",
+      "exchange": "NYSEArca",
+      "priceFormatted": "$95.93",
+      "changePct": -0.33,
+      "changeFormatted": "-0.33%",
+      "turnoverFormatted": "$487.5M",
+      "dollarFlowProxyFormatted": "-$1.6M",
+      "positive": false,
+      "marketTime": "2026-12-08T21:00:00.000Z"
+    },
+    {
+      "ticker": "GLD",
+      "name": "SPDR Gold Shares",
+      "exchange": "NYSEArca",
+      "priceFormatted": "$344.61",
+      "changePct": -0.51,
+      "changeFormatted": "-0.51%",
+      "turnoverFormatted": "$2.10B",
+      "dollarFlowProxyFormatted": "-$10.7M",
+      "positive": false,
+      "marketTime": "2026-12-08T21:00:00.000Z"
+    },
+    {
+      "ticker": "SPY",
+      "name": "SPDR S&P 500 ETF Trust",
+      "exchange": "NYSEArca",
+      "priceFormatted": "$724.36",
+      "changePct": 0.45,
+      "changeFormatted": "+0.45%",
+      "turnoverFormatted": "$24.04B",
+      "dollarFlowProxyFormatted": "+$107.5M",
+      "positive": true,
+      "marketTime": "2026-12-08T21:00:00.000Z"
+    }
+  ],
+  "nseFlows": {
+    "asOfDate": "08-Dec-2026",
+    "diiNetCr": 14879.4,
+    "diiNetFormatted": "+₹14,879.4 Cr",
+    "diiBuyCr": 30565.22,
+    "diiSellCr": 15685.82,
+    "fiiNetCr": -10230.39,
+    "fiiNetFormatted": "-₹10,230.39 Cr",
+    "fiiBuyCr": 18907.62,
+    "fiiSellCr": 29138.01
+  },
+  "macro": {
+    "us10y": 5.004,
+    "us3m": 4.247,
+    "india10y": 7.38,
+    "india10yDate": "2026-10-01",
+    "spreadBps": 238,
+    "usdInr": 92.53,
+    "vix": {
+      "price": 21.83,
+      "chgPct": -6.15,
+      "formatted": "21.83 (-6.15%)",
+      "positive": true
+    },
+    "dxy": {
+      "price": 104.74,
+      "chgPct": 0.09,
+      "positive": true
+    },
+    "oil": {
+      "price": 82.28,
+      "chgPct": -0.01,
+      "positive": false
+    },
+    "gold": {
+      "price": 3783.6,
+      "chgPct": -0.36,
+      "positive": false
+    }
+  },
+  "cryptoGlobal": {
+    "totalMarketCap": "$1.76T",
+    "totalVolume24h": "$71.85B",
+    "marketCapChange24h": -3.04,
+    "btcDominance": "54.4%",
+    "ethDominance": "10.0%"
+  },
+  "centralBanks": [
+    {
+      "id": "fed",
+      "centralBank": "US Federal Reserve (FOMC)",
+      "currentRate": "3.75% – 4.00%",
+      "policyStance": "Restrictive / Hold",
+      "metricLabel": "Market-Implied Easing Signal (3M T-Bill)",
+      "metricValue": "0%",
+      "barPct": 0,
+      "inflationRate": "3.26% Core PCE (2026-10)",
+      "growthOutlook": "4.3% Real GDP (2026-07)",
+      "context": "Official FOMC target range (as of 2026-12-08); 3M Treasury yield at 4.25%."
+    },
+    {
+      "id": "rbi",
+      "centralBank": "Reserve Bank of India (RBI)",
+      "currentRate": "6.00%",
+      "policyStance": "Official Policy Repo Rate",
+      "metricLabel": "10Y G-Sec vs Repo Term Spread",
+      "metricValue": "+138 bps",
+      "barPct": 60,
+      "inflationRate": "2.95% CPI (2025-03)",
+      "growthOutlook": "7.57% Real GDP (2025)",
+      "context": "Official RBI Policy Repo Rate paired with latest CPI & Real GDP data."
+    },
+    {
+      "id": "ecb",
+      "centralBank": "European Central Bank (ECB)",
+      "currentRate": "2.50%",
+      "policyStance": "Deposit Facility Rate",
+      "metricLabel": "Real Rate vs HICP Inflation",
+      "metricValue": "-1.51%",
+      "barPct": 42,
+      "inflationRate": "4.01% HICP (2026-10)",
+      "growthOutlook": "1.41% Real GDP (2025)",
+      "context": "Official ECB Deposit Facility Rate (2026-12-08) & Eurozone HICP."
+    },
+    {
+      "id": "boe",
+      "centralBank": "Bank of England (BoE)",
+      "currentRate": "4.00%",
+      "policyStance": "Official Bank Rate",
+      "metricLabel": "Real Rate vs UK CPI",
+      "metricValue": "+0.58%",
+      "barPct": 50,
+      "inflationRate": "3.42% CPI (2025-03)",
+      "growthOutlook": "1.39% Real GDP (2025)",
+      "context": "Official BoE Bank Rate (05 Nov 26) with UK CPI & Real GDP."
+    }
+  ],
+  "_meta": {
+    "btcPrice": 47512.84,
+    "usdInr": 92.525,
+    "sources": [
+      "Alternative.me",
+      "CoinGecko",
+      "Yahoo Finance",
+      "NSE India",
+      "Federal Reserve FRED",
+      "Reserve Bank of India",
+      "Bank of England",
+      "World Bank"
+    ]
+  }
+}

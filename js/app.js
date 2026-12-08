@@ -60,7 +60,9 @@ class TrinityMarketsApp {
       isSpeaking: false,
       speechUtterance: null,
       aiArticles: [],
-      aiArticlesLoading: true
+      aiArticlesLoading: true,
+      liveTelemetry: null,
+      liveTelemetryLoading: false
     };
 
     this.marketService = new MarketService((data, meta) => this.onMarketUpdate(data, meta));
@@ -605,6 +607,9 @@ class TrinityMarketsApp {
   }
 
   showView(viewId) {
+    if (viewId !== 'viewData') {
+      this.stopTelemetryAutoRefresh();
+    }
     document.querySelectorAll('.app-page-view').forEach(v => {
       v.classList.toggle('hidden', v.id !== viewId);
     });
@@ -1001,7 +1006,7 @@ class TrinityMarketsApp {
       </div>
       <div class="briefing-snapshot-grid">
         ${snapshotAssets.map(m => {
-          const sparklineSvg = this.chartService ? this.chartService.generateSvgSparkline(m.value, m.symbol, m.positive, 125, 28) : '';
+          const sparklineSvg = this.chartService ? this.chartService.generateSvgSparkline(m.value, m.symbol, m.positive, 125, 28, m.sparkline7d) : '';
           return `
             <div class="briefing-snapshot-card" onclick="window.trinityApp.selectAssetAndGoToCharts('${m.symbol}')" title="Analyze ${m.name || m.symbol} in Pro Chart Studio">
               <div class="snapshot-card-top">
@@ -1510,48 +1515,77 @@ class TrinityMarketsApp {
   }
 
   getUniqueGridImage(story, usedGridImages) {
-    const fallbackPool = [
-      'https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=900&auto=format&fit=crop&q=85',
-      'https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f?w=900&auto=format&fit=crop&q=85',
-      'https://images.unsplash.com/photo-1535320903710-d993d3d77d29?w=900&auto=format&fit=crop&q=85',
-      'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=900&auto=format&fit=crop&q=85',
-      'https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?w=900&auto=format&fit=crop&q=85',
-      'https://images.unsplash.com/photo-1553877522-43269d4ea984?w=900&auto=format&fit=crop&q=85',
-      'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=900&auto=format&fit=crop&q=85',
-      'https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=900&auto=format&fit=crop&q=85',
-      'https://images.unsplash.com/photo-1551836022-d5d88e9218df?w=900&auto=format&fit=crop&q=85',
-      'https://images.unsplash.com/photo-1596176530529-78163a4f7af2?w=900&auto=format&fit=crop&q=85',
-      'https://images.unsplash.com/photo-1524492412937-b28074a5d7da?w=900&auto=format&fit=crop&q=85',
-      'https://images.unsplash.com/photo-1567157577867-05ccb1388e66?w=900&auto=format&fit=crop&q=85',
-      'https://images.unsplash.com/photo-1570168007204-dfb528c6958f?w=900&auto=format&fit=crop&q=85',
-      'https://images.unsplash.com/photo-1620712943543-bcc4688e7485?w=900&auto=format&fit=crop&q=85',
-      'https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=900&auto=format&fit=crop&q=85',
-      'https://images.unsplash.com/photo-1677442136019-21780ecad995?w=900&auto=format&fit=crop&q=85',
-      'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=900&auto=format&fit=crop&q=85',
-      'https://images.unsplash.com/photo-1531297484001-80022131f5a1?w=900&auto=format&fit=crop&q=85',
-      'https://images.unsplash.com/photo-1621416894569-0f39ed31d247?w=900&auto=format&fit=crop&q=85',
-      'https://images.unsplash.com/photo-1518546305927-5a555bb7020d?w=900&auto=format&fit=crop&q=85',
-      'https://images.unsplash.com/photo-1639762681485-074b7f938ba0?w=900&auto=format&fit=crop&q=85',
-      'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=900&auto=format&fit=crop&q=85',
-      'https://images.unsplash.com/photo-1610375461246-83df859d849d?w=900&auto=format&fit=crop&q=85',
-      'https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=900&auto=format&fit=crop&q=85',
-      'https://images.unsplash.com/photo-1531415074968-036ba1b575da?w=900&auto=format&fit=crop&q=85',
-      'https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=900&auto=format&fit=crop&q=85',
-      'https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=900&auto=format&fit=crop&q=85',
-      'https://images.unsplash.com/photo-1501167786227-4cba60f6d58f?w=900&auto=format&fit=crop&q=85',
-      'https://images.unsplash.com/photo-1444723121867-7a241cacace9?w=900&auto=format&fit=crop&q=85',
-      'https://images.unsplash.com/photo-1580519542036-c47de6196ba5?w=900&auto=format&fit=crop&q=85'
-    ];
+    const categoryPools = {
+      'crypto-and-digital-assets': [
+        'https://images.unsplash.com/photo-1621416894569-0f39ed31d247?w=900&auto=format&fit=crop&q=85',
+        'https://images.unsplash.com/photo-1518546305927-5a555bb7020d?w=900&auto=format&fit=crop&q=85',
+        'https://images.unsplash.com/photo-1639762681485-074b7f938ba0?w=900&auto=format&fit=crop&q=85'
+      ],
+      'ai-and-frontier-tech': [
+        'https://images.unsplash.com/photo-1620712943543-bcc4688e7485?w=900&auto=format&fit=crop&q=85',
+        'https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=900&auto=format&fit=crop&q=85',
+        'https://images.unsplash.com/photo-1677442136019-21780ecad995?w=900&auto=format&fit=crop&q=85',
+        'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=900&auto=format&fit=crop&q=85',
+        'https://images.unsplash.com/photo-1531297484001-80022131f5a1?w=900&auto=format&fit=crop&q=85',
+        'https://images.unsplash.com/photo-1518770660439-4636190af475?w=900&auto=format&fit=crop&q=85'
+      ],
+      'stocks-and-equities': [
+        'https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=900&auto=format&fit=crop&q=85',
+        'https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f?w=900&auto=format&fit=crop&q=85',
+        'https://images.unsplash.com/photo-1535320903710-d993d3d77d29?w=900&auto=format&fit=crop&q=85',
+        'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=900&auto=format&fit=crop&q=85',
+        'https://images.unsplash.com/photo-1612010167108-3e6b327405f0?w=900&auto=format&fit=crop&q=85'
+      ],
+      'macro-and-banking': [
+        'https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?w=900&auto=format&fit=crop&q=85',
+        'https://images.unsplash.com/photo-1501167786227-4cba60f6d58f?w=900&auto=format&fit=crop&q=85',
+        'https://images.unsplash.com/photo-1444723121867-7a241cacace9?w=900&auto=format&fit=crop&q=85',
+        'https://images.unsplash.com/photo-1580519542036-c47de6196ba5?w=900&auto=format&fit=crop&q=85'
+      ],
+      'energy-and-commodities': [
+        'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=900&auto=format&fit=crop&q=85',
+        'https://images.unsplash.com/photo-1513836279014-a89f7a76ae86?w=900&auto=format&fit=crop&q=85',
+        'https://images.unsplash.com/photo-1610375461246-83df859d849d?w=900&auto=format&fit=crop&q=85',
+        'https://images.unsplash.com/photo-1545205597-3d9d02c29597?w=900&auto=format&fit=crop&q=85'
+      ],
+      'cricket-and-sports': [
+        'https://images.unsplash.com/photo-1531415074968-036ba1b575da?w=900&auto=format&fit=crop&q=85',
+        'https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?w=900&auto=format&fit=crop&q=85',
+        'https://images.unsplash.com/photo-1461896836934-ffe607ba8211?w=900&auto=format&fit=crop&q=85',
+        'https://images.unsplash.com/photo-1517649763962-0c623066013b?w=900&auto=format&fit=crop&q=85'
+      ],
+      'entertainment': [
+        'https://images.unsplash.com/photo-1478720568477-152d9b164e26?w=900&auto=format&fit=crop&q=85',
+        'https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=900&auto=format&fit=crop&q=85',
+        'https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?w=900&auto=format&fit=crop&q=85',
+        'https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=900&auto=format&fit=crop&q=85'
+      ],
+      'auto': [
+        'https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=900&auto=format&fit=crop&q=85',
+        'https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=900&auto=format&fit=crop&q=85',
+        'https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=900&auto=format&fit=crop&q=85',
+        'https://images.unsplash.com/photo-1560958089-b8a1929cea89?w=900&auto=format&fit=crop&q=85'
+      ]
+    };
+    const defaultImg = 'https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=900&auto=format&fit=crop&q=85';
+    const primary = story && story.image ? story.image : defaultImg;
+    if (primary.includes('.svg')) return primary;
     const baseKey = (u) => (u || '').split('?')[0];
-    const primary = story && story.image ? story.image : fallbackPool[0];
+
     if (!usedGridImages.has(baseKey(primary))) {
       usedGridImages.add(baseKey(primary));
       return primary;
     }
-    for (const candidate of fallbackPool) {
-      if (!usedGridImages.has(baseKey(candidate))) {
-        usedGridImages.add(baseKey(candidate));
-        return candidate;
+
+    // Only rotate within the story's own category pool so we never swap to an unrelated topic
+    const slug = (story && story.categorySlug) || '';
+    const sameCategoryPool = categoryPools[slug];
+    if (sameCategoryPool) {
+      for (const candidate of sameCategoryPool) {
+        if (!usedGridImages.has(baseKey(candidate))) {
+          usedGridImages.add(baseKey(candidate));
+          return candidate;
+        }
       }
     }
     return primary;
@@ -1739,7 +1773,7 @@ class TrinityMarketsApp {
         </div>
         <div class="amc-grid">
           ${matched.map(m => {
-            const spark = this.chartService ? this.chartService.generateSvgSparkline(m.value, m.symbol, m.positive, 110, 26) : '';
+            const spark = this.chartService ? this.chartService.generateSvgSparkline(m.value, m.symbol, m.positive, 110, 26, m.sparkline7d) : '';
             return `
               <div class="amc-card" onclick="window.trinityApp.selectAssetAndGoToCharts('${m.symbol}')" title="Open ${this.escapeHtml(m.name || m.symbol)} chart">
                 <div class="amc-card-top">
@@ -2429,16 +2463,25 @@ class TrinityMarketsApp {
       </div>
 
       <!-- Primary 2-Tab Switcher: Top 100 Crypto vs Top 100 Stocks (Never Mixed) -->
-      <div class="charts-primary-tabs" id="chartsPrimaryTabs">
-        <button class="charts-primary-tab ${primaryTab === 'Crypto' ? 'active' : ''}" data-primary="Crypto">
-          <span>🪙 Top 100 Crypto</span>
-          <span class="tab-count-pill">${cryptoItems.length}</span>
-        </button>
-        <button class="charts-primary-tab ${primaryTab === 'Stocks' ? 'active' : ''}" data-primary="Stocks">
-          <span>📈 Top 100 Stocks</span>
-          <span class="tab-count-pill">${stockItems.length}</span>
-        </button>
+      <div class="charts-primary-tabs-row">
+        <div class="charts-primary-tabs" id="chartsPrimaryTabs">
+          <button class="charts-primary-tab ${primaryTab === 'Crypto' ? 'active' : ''}" data-primary="Crypto">
+            <span>🪙 Top 100 Crypto</span>
+            <span class="tab-count-pill">${cryptoItems.length}</span>
+          </button>
+          <button class="charts-primary-tab ${primaryTab === 'Stocks' ? 'active' : ''}" data-primary="Stocks">
+            <span>📈 Top 100 Stocks</span>
+            <span class="tab-count-pill">${stockItems.length}</span>
+          </button>
+        </div>
+        ${primaryTab === 'Crypto' ? `
+          <div class="cg-currency-toggle" id="cgCurrencyToggle" role="group" aria-label="Crypto Display Currency">
+            <button class="cg-curr-btn ${(this.state.cryptoCurrency || 'USD') === 'USD' ? 'active' : ''}" data-curr="USD">USD $</button>
+            <button class="cg-curr-btn ${this.state.cryptoCurrency === 'INR' ? 'active' : ''}" data-curr="INR">INR ₹</button>
+          </div>
+        ` : ''}
       </div>
+      ${primaryTab === 'Crypto' ? `<div id="cgHeatmapStrip" class="cg-strip-wrap"></div>` : ''}
 
       <!-- Pro Chart Workstation Studio -->
       <div class="pro-chart-workstation" id="proChartStudioBox">
@@ -2459,7 +2502,7 @@ class TrinityMarketsApp {
 
           <div class="pro-chart-price-block">
             <div style="display: flex; align-items: baseline; gap: 0.75rem;">
-              <span class="pro-chart-big-price" id="proChartPriceDisplay">${activeAsset?.value}</span>
+              <span class="pro-chart-big-price" id="proChartPriceDisplay">${(primaryTab === 'Crypto' && this.state.cryptoCurrency === 'INR' && activeAsset?.rawPrice && this.marketService) ? this.marketService.formatInrPrice(activeAsset.rawPrice) : activeAsset?.value}</span>
               <span id="proChartTrendBadgeWrap">${this.renderTrendBadge(activeAsset?.change, activeAsset?.positive, 'pro-chart-badge-style')}</span>
             </div>
             <div class="pro-chart-range-bar-wrap">
@@ -2566,11 +2609,14 @@ class TrinityMarketsApp {
                 const isPos1h = (m.change1h || '').startsWith('+');
                 const isPos7d = (m.change7d || '').startsWith('+');
 
-                const displayPrice = m.value.startsWith('$') || m.value.startsWith('₹') 
-                  ? m.value 
-                  : (m.category === 'India' || m.symbol.includes('INR') ? `₹${m.value}` : `$${m.value}`);
+                const rawDisp = (primaryTab === 'Crypto' && this.state.cryptoCurrency === 'INR' && m.rawPrice && this.marketService)
+                  ? this.marketService.formatInrPrice(m.rawPrice)
+                  : m.value;
+                const displayPrice = rawDisp.startsWith('$') || rawDisp.startsWith('₹') 
+                  ? rawDisp 
+                  : (m.category === 'India' || m.symbol.includes('INR') ? `₹${rawDisp}` : `$${rawDisp}`);
 
-                const sparklineSvg = this.chartService ? this.chartService.generateSvgSparkline(m.value, m.symbol, m.positive, 120, 36) : '';
+                const sparklineSvg = this.chartService ? this.chartService.generateSvgSparkline(m.value, m.symbol, m.positive, 120, 36, m.sparkline7d) : '';
 
                 return `
                   <tr class="screener-row ${isSelected ? 'active-chart-row' : ''}" onclick="window.trinityApp.selectAssetForProChart('${m.symbol}')" title="Click to view interactive chart for ${m.name || m.symbol}">
@@ -2638,10 +2684,13 @@ class TrinityMarketsApp {
             </div>
           ` : filtered.map(m => {
             const isSelected = m.symbol === activeAsset?.symbol;
-            const displayPrice = m.value.startsWith('$') || m.value.startsWith('₹')
-              ? m.value
-              : (m.category === 'India' || m.symbol.includes('INR') ? `₹${m.value}` : `$${m.value}`);
-            const miniSpark = this.chartService ? this.chartService.generateSvgSparkline(m.value, m.symbol, m.positive, 64, 22) : '';
+            const rawMobDisp = (primaryTab === 'Crypto' && this.state.cryptoCurrency === 'INR' && m.rawPrice && this.marketService)
+              ? this.marketService.formatInrPrice(m.rawPrice)
+              : m.value;
+            const displayPrice = rawMobDisp.startsWith('$') || rawMobDisp.startsWith('₹')
+              ? rawMobDisp
+              : (m.category === 'India' || m.symbol.includes('INR') ? `₹${rawMobDisp}` : `$${rawMobDisp}`);
+            const miniSpark = this.chartService ? this.chartService.generateSvgSparkline(m.value, m.symbol, m.positive, 64, 22, m.sparkline7d) : '';
             const shortSym = m.symbol.replace(/-USD$|-INR$|\.NS$/i, '');
             const iconHtml = m.image
               ? `<img src="${m.image}" alt="${shortSym}" style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;" loading="lazy">`
@@ -2712,6 +2761,42 @@ class TrinityMarketsApp {
       });
     }
     this.loadLiveGlobalTelemetry();
+    if (primaryTab === 'Crypto') {
+      document.querySelectorAll('#cgCurrencyToggle .cg-curr-btn').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          const next = btn.dataset.curr || 'USD';
+          if (next === (this.state.cryptoCurrency || 'USD')) return;
+          this.state.cryptoCurrency = next;
+          if (next === 'INR' && this.marketService) {
+            await this.marketService.refreshUsdInrRate();
+          }
+          this.renderMarketsView();
+        });
+      });
+      this.loadCoinGeckoHeatmapInto('cgHeatmapStrip');
+    }
+  }
+
+  async loadCoinGeckoHeatmapInto(containerId) {
+    const el = document.getElementById(containerId);
+    if (!el || !this.marketService) return;
+    const cats = await this.marketService.fetchCryptoCategories();
+    if (!cats || !cats.length) return;
+
+    el.innerHTML = `
+      <div class="cg-strip-label">📊 CRYPTO SECTORS (24H)</div>
+      <div class="cg-strip-scroll">
+        ${cats.map(c => {
+          const pos = c.change24h >= 0;
+          return `
+            <div class="cg-sector-chip">
+              <span class="cg-sector-name">${this.escapeHtml(c.label)}</span>
+              <span class="cg-chg ${pos ? 'pos' : 'neg'}">${pos ? '+' : ''}${c.change24h.toFixed(2)}%</span>
+            </div>
+          `;
+        }).join('')}
+      </div>
+    `;
   }
 
   async loadLiveGlobalTelemetry() {
@@ -2776,6 +2861,14 @@ class TrinityMarketsApp {
 
   selectAssetAndGoToCharts(symbol) {
     this.state.terminalActiveSymbol = symbol;
+    const rawData = this.marketService ? this.marketService.getMarkets() : MARKET_DATA;
+    const found = Array.isArray(rawData) ? rawData.find(m => m.symbol === symbol) : null;
+    if (found) {
+      this.state.chartsPrimaryTab = found.category === 'Crypto' ? 'Crypto' : 'Stocks';
+    }
+    this.closeExplainMove();
+    document.getElementById('aiCopilotDrawer')?.classList.add('hidden');
+    document.getElementById('copilotBackdrop')?.classList.add('hidden');
     this.navigate('charts');
   }
 
@@ -2822,7 +2915,15 @@ class TrinityMarketsApp {
     const container = document.getElementById('tickerPageContainer');
     if (!container) return;
 
-    const ticker = findTickerBySymbol(symbol);
+    const liveMarkets = this.marketService ? this.marketService.getMarkets() : [];
+    const ticker = liveMarkets.find(m => m.symbol === symbol) || findTickerBySymbol(symbol) || {
+      symbol: symbol || 'ASSET',
+      name: symbol || 'Market Asset',
+      category: 'Market',
+      value: '--',
+      change: '0.00%',
+      positive: true
+    };
     document.title = `${ticker.symbol} Quote & Financial Telemetry | TRINITY MARKETS`;
 
     // Related sector news
@@ -3515,7 +3616,7 @@ class TrinityMarketsApp {
               <span>⚡</span>
               <span>Explain This Move</span>
             </button>
-            <a href="#/charts" class="btn-ai-asset-action chart" onclick="setTimeout(() => window.trinityApp.selectAssetForProChart('${matchedAsset.symbol}'), 100)">
+            <a href="#/charts" class="btn-ai-asset-action chart" onclick="event.preventDefault(); window.trinityApp.selectAssetAndGoToCharts('${matchedAsset.symbol}');">
               <span>📈</span>
               <span>Open Pro Candlestick &rarr;</span>
             </a>
@@ -3532,7 +3633,7 @@ class TrinityMarketsApp {
           </div>
           <div class="ai-synthesis-status-badge">
             <span style="width: 6px; height: 6px; border-radius: 50%; background: #10b981; display: inline-block;"></span>
-            <span>MODEL ACTIVE &bull; VERIFIED</span>
+            <span>LIVE DATA &bull; INFORMATIONAL</span>
           </div>
         </div>
         <div class="ai-synthesis-body" id="aiSynthesisContent">
@@ -3767,60 +3868,63 @@ Hyperscaler capex guidance from Microsoft, Alphabet, and Meta confirms durable h
 Family offices and alternative credit funds are allocating 2% to 4% into uncorrelated bearer assets with mathematically fixed supply caps. High-grade vintage collectibles function as proven inflationary hedges with zero sovereign default risk.`;
     }
 
-    if (q.includes('rbi') || q.includes('rate') || q.includes('fed') || q.includes('cpi') || q.includes('inflation')) {
-      return `### 🏛️ TRINITY Quantitative Insights: Central Bank Easing Cycle & Sovereign Yields
+    const matchedArticles = this.getAllArticles()
+      .filter(a => `${a.title || ''} ${a.subtitle || ''} ${a.category || ''}`.toLowerCase().includes(q.trim()))
+      .slice(0, 3);
 
-**Macro Telemetry**: Sovereign Fixed Income & Monetary Policy Path
-- **Easing Probability**: Money market swap models price a **68% probability** of an upcoming RBI repo rate easing to 6.25%, with US FOMC projections signaling 50-75bps in cumulative easing.
-- **Yield Curve Mechanics**: Indian 10-Year G-Sec yield compressed to **6.82%**, while US 10-Year duration stabilizes near **4.18%**, providing borrowing relief for corporate debt syndicates.
-- **Currency Impact**: Real rate differentials support Indian Rupee stability amidst record FII/DII institutional equity inflows of **₹4,800 Cr weekly**.
+    if (matchedAsset) {
+      const m = matchedAsset;
+      const trendLabel = m.positive ? 'positive momentum' : 'pullback / consolidation';
+      const headlinesList = matchedArticles.length > 0
+        ? matchedArticles.map(a => `- **${a.category}**: ${a.title}`).join('\n')
+        : `- No recent archive headline specifically matched \`${query}\` — use the live chart or Explain This Move above for telemetry.`;
 
-**Actionable Quantitative Verdict**:
-Extend duration in high-grade sovereign paper and sovereign infrastructure REITs. Lower financing hurdles will unlock leveraged private equity deployment across commercial trophy real estate.`;
+      return `### 📊 TRINITY Live Market Brief: ${m.name || m.symbol} (${m.symbol})
+
+**Live Quote Telemetry (${m.dataSource || 'Market Feed'})**:
+- **Current Price & 24h Move**: **${m.value}** (**${m.change || '0.00%'}** over 24h${m.change7d ? `, **${m.change7d}** over 7d` : ''}), showing ${trendLabel}.
+- **24h Range & Liquidity**: Low **${m.low24h || '--'}** / High **${m.high24h || '--'}** &bull; 24h Volume: **${m.volume || '--'}** &bull; Market Cap: **${m.marketCap || '--'}**.
+${m.ath && m.ath !== '--' ? `- **All-Time High**: **${m.ath}** (${m.circulating || m.category}).` : ''}
+
+**Related TRINITY9 Coverage**:
+${headlinesList}
+
+*Informational market summary only — not investment or financial advice.*`;
     }
 
-    return `### 🏛️ TRINITY Quantitative Intelligence Synthesis
+    const headlinesList = matchedArticles.length > 0
+      ? matchedArticles.map(a => `- **${a.category}** (${a.date || 'Recent'}): ${a.title}`).join('\n')
+      : `- No exact archived dispatches matched "${query}". Try searching a ticker (BTC, SOL, NVDA, NIFTY) or topic (AI, RBI, IPL, Box Office).`;
 
-**Multi-Asset Telemetry**: Query context across Global Macro, Equities & Alternatives
-- **Global Liquidity Regime**: Aggregate M2 fiat liquidity expansion crossed **\$108.4 Trillion**, pushing institutional capital down the risk curve into defensive assets and real assets.
-- **Private Market Deployment**: Global private equity dry powder stands at **\$2.49 Trillion**, actively pivoting into sovereign energy grid infrastructure and logistics.
-- **Market Volatility (VIX)**: VIX remains subdued at **14.82**, indicating robust risk appetite across equity mega-caps and alternative asset classes.
+    return `### 📰 TRINITY9 Archive Brief: "${query}"
 
-**Actionable Quantitative Verdict**:
-Adopt a barbell capital allocation: 60% high-cash-flow enterprise technology and sovereign silicon, 20% defensive duration assets, and 20% uncorrelated alternative stores of value.`;
+**Matching Dispatches (${matchedArticles.length} found)**:
+${headlinesList}
+
+*Informational summary from live TRINITY9 archive — not financial or legal advice.*`;
   }
 
   getSyntheticFactDataInterpretation(query, matchedAsset) {
     const q = (query || '').toLowerCase();
+    const matchedArticles = this.getAllArticles()
+      .filter(a => `${a.title || ''} ${a.subtitle || ''}`.toLowerCase().includes(q.trim()));
 
-    if (q.includes('pokemon') || q.includes('card') || q.includes('collectible')) {
+    if (matchedAsset) {
       return {
-        fact: "Sotheby's and Geneva FreePort private banking escrow finalized legal transfer of the 1998 CoroCoro Illustrator Pikachu at $6.2M.",
-        data: "Auction houses log $12.4B annual TCG volume, with PSA 10 gem-mint specimens delivering a 28.6% trailing 5-year compound annual growth rate.",
-        interpretation: "Trinity Quantitative Desk classifies holy-grail pop-counts as zero-beta sovereign inflation hedges with mathematically frozen supply."
-      };
-    }
-
-    if (q.includes('nvda') || q.includes('chip') || q.includes('semiconductor')) {
-      return {
-        fact: "SEC Form 10-K and hyperscaler quarterly capex filings confirm multi-billion dollar long-term purchase commitments for advanced packaging compute nodes.",
-        data: "TSMC and foundry syndicates report 14% higher forward average selling prices on 2nm/3nm wafers, with data center utilization exceeding 98%.",
-        interpretation: "Energy interconnect capacity rather than model algorithms represents the structural economic bottleneck for sovereign artificial intelligence."
-      };
-    }
-
-    if (q.includes('rate') || q.includes('rbi') || q.includes('fed') || q.includes('inflation')) {
-      return {
-        fact: "Central bank MPC minutes and sovereign debt issuance calendars confirm shift from liquidity tightening to neutral-to-accommodative monetary posture.",
-        data: "Sovereign 10-year G-Sec yields eased to 6.82% while money market futures price a 68% probability of policy rate reduction within the calendar quarter.",
-        interpretation: "Easing monetary constraints will compress AAA corporate borrowing spreads and catalyze second-half real estate recapitalizations."
+        fact: `${matchedAsset.name || matchedAsset.symbol} (${matchedAsset.symbol}) is currently trading at ${matchedAsset.value} (${matchedAsset.change || '0.00%'} 24h) via ${matchedAsset.dataSource || 'live feed'}.`,
+        data: `24h Range: ${matchedAsset.low24h || '--'} – ${matchedAsset.high24h || '--'} | Volume: ${matchedAsset.volume || '--'} | Market Cap: ${matchedAsset.marketCap || '--'}.`,
+        interpretation: matchedArticles.length > 0
+          ? `${matchedArticles.length} matching TRINITY9 news dispatch(es) found for "${query}". Click Open Pro Candlestick or Explain This Move above for live chart & driver context.`
+          : `Live quote telemetry loaded from market feed. Informational data only — not financial advice.`
       };
     }
 
     return {
-      fact: "SEC Form 13F and global institutional disclosures confirm sovereign wealth and pension fund allocations into hard assets and technology monopolies.",
-      data: "Aggregated exchange order book depth and interbank repo volume demonstrate persistent institutional bidding during price consolidation intervals.",
-      interpretation: "Trinity Quantitative Desk evaluates current asset pricing as orderly capital accumulation backed by global monetary expansion."
+      fact: `Searched TRINITY9's live archive for "${query}" (${matchedArticles.length} matching dispatch${matchedArticles.length === 1 ? '' : 'es'}).`,
+      data: matchedArticles[0]
+        ? `Top match (${matchedArticles[0].category}): "${matchedArticles[0].title}"`
+        : `No direct archive match for "${query}".`,
+      interpretation: `Results reflect real-time TRINITY9 editorial archive & live market feeds without fabricated estimates.`
     };
   }
 
@@ -3839,48 +3943,245 @@ Adopt a barbell capital allocation: 60% high-cash-flow enterprise technology and
   /* ==================== PAGE VIEW 14: Dedicated The Block-Style Data Dashboard ==================== */
 
   /* ==================== PAGE VIEW 14: Dedicated The Block-Style Data Dashboard ==================== */
-  renderDataDashboardView() {
+  startTelemetryAutoRefresh() {
+    if (this.telemetryInterval) return;
+    this.telemetryInterval = setInterval(() => {
+      const viewEl = document.getElementById('viewData');
+      if (viewEl && !viewEl.classList.contains('hidden')) {
+        this.loadLiveDashboardTelemetry(false);
+      } else {
+        this.stopTelemetryAutoRefresh();
+      }
+    }, 60000);
+  }
+
+  stopTelemetryAutoRefresh() {
+    if (this.telemetryInterval) {
+      clearInterval(this.telemetryInterval);
+      this.telemetryInterval = null;
+    }
+  }
+
+  async loadLiveDashboardTelemetry(force = false) {
+    if (this.state.liveTelemetryLoading) return;
+    this.state.liveTelemetryLoading = true;
+    try {
+      let data = null;
+      try {
+        const res = await fetch(`/api/telemetry${force ? '?force=1' : ''}`, { cache: 'no-store' });
+        if (res.ok) data = await res.json();
+      } catch {}
+
+      if (!data || data.error) {
+        try {
+          const staticRes = await fetch(`data/live-telemetry.json?t=${Date.now()}`, { cache: 'no-store' });
+          if (staticRes.ok) data = await staticRes.json();
+        } catch {}
+      }
+
+      if (data && !data.error) {
+        this.state.liveTelemetry = data;
+      }
+    } catch (err) {
+      console.warn('[TRINITY TELEMETRY]', err);
+    } finally {
+      this.state.liveTelemetryLoading = false;
+      const viewEl = document.getElementById('viewData');
+      if (viewEl && !viewEl.classList.contains('hidden')) {
+        this.renderDataDashboardView(true);
+      }
+    }
+  }
+
+  renderDataDashboardView(skipFetch = false) {
     const container = document.getElementById('dataPageContainer');
     if (!container) return;
+
+    this.startTelemetryAutoRefresh();
+    const data = this.state.liveTelemetry;
+    const isStale = !data?.updatedAt || (Date.now() - new Date(data.updatedAt).getTime() > 90000);
+    if (!skipFetch && (!data || isStale)) {
+      this.loadLiveDashboardTelemetry(false);
+    }
+
+    const etfs = data?.etfs || [];
+    const macro = data?.macro || {};
+    const nse = data?.nseFlows || {};
+    const centralBanks = data?.centralBanks || [];
+    const stockFG = data?.stockFearGreed || null;
+    const cryptoFG = data?.cryptoFearGreed || null;
+    const worldEq = data?.worldEquities || {};
+    const cryptoGlob = data?.cryptoGlobal || {};
+    const worldIndices = data?.worldIndices || [];
+    const moneyFlows = data?.moneyFlows || [];
+    const flowNarrative = data?.flowNarrative || '';
+    const m2Kpi = (data?.kpis || []).find(k => k.id === 'liquidity-index');
+    const syncedAt = data?.updatedAt
+      ? new Date(data.updatedAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' })
+      : 'Syncing...';
+
+    const fgColor = (score) => {
+      if (score == null) return '#64748b';
+      if (score <= 25) return '#ef4444';
+      if (score <= 45) return '#f97316';
+      if (score <= 55) return '#eab308';
+      return '#10b981';
+    };
+
+    const maxAbsFlow = moneyFlows.length ? Math.max(...moneyFlows.map(f => Math.abs(f.changePct || 0)), 1) : 1;
+
+    const loadingStateHtml = !data ? `
+      <div style="padding: 2rem; text-align: center; font-family: var(--font-mono); font-size: 0.85rem; color: var(--text-muted); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); background: var(--bg-card); margin-bottom: 2rem;">
+        Syncing live global equity, crypto, sentiment &amp; money flow telemetry...
+      </div>
+    ` : '';
 
     container.innerHTML = `
       <div class="section-head">
         <div>
-          <div class="header-edition-tag">INSTITUTIONAL TELEMETRY DESK</div>
-          <h1 class="section-title">Institutional Data & ETF Inflow Dashboard</h1>
-          <p class="section-subtitle">Real-Time Global ETF Capital Flows, Derivatives Open Interest, Sovereign Spreads & Dalal Street Inflows</p>
+          <div class="header-edition-tag">GLOBAL CAPITAL FLOW &amp; SENTIMENT RADAR</div>
+          <h1 class="section-title">World Money Flow &amp; Market Pulse</h1>
+          <p class="section-subtitle">Global Stocks &amp; Crypto Full Market Cap, Dual Fear &amp; Greed Gauges, World Indices &amp; Where Capital Is Rotating Right Now</p>
         </div>
-        <div style="font-family: var(--font-mono); font-size: 0.72rem; color: #10b981; display: inline-flex; align-items: center; gap: 0.35rem; border: 1px solid rgba(16, 185, 129, 0.3); padding: 0.25rem 0.6rem; border-radius: 4px; background: rgba(16, 185, 129, 0.05);">
-          <span style="width: 7px; height: 7px; border-radius: 50%; background: #10b981; display: inline-block;"></span>
-          <span>LIVE INFLOW DESK</span>
+        <div style="display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap;">
+          <div style="font-family: var(--font-mono); font-size: 0.72rem; color: #10b981; display: inline-flex; align-items: center; gap: 0.35rem; border: 1px solid rgba(16, 185, 129, 0.3); padding: 0.25rem 0.6rem; border-radius: 4px; background: rgba(16, 185, 129, 0.05);">
+            <span style="width: 7px; height: 7px; border-radius: 50%; background: #10b981; display: inline-block;"></span>
+            <span>LIVE 24/7 AUTO-SYNC · ${syncedAt}</span>
+          </div>
+          <button onclick="window.trinityApp.loadLiveDashboardTelemetry(true)" style="font-family: var(--font-mono); font-size: 0.7rem; padding: 0.28rem 0.6rem; border-radius: 4px; border: 1px solid var(--border-subtle); background: var(--bg-tertiary); color: var(--text-primary); cursor: pointer;">
+            ${this.state.liveTelemetryLoading ? 'Syncing…' : '↻ Refresh'}
+          </button>
         </div>
       </div>
 
-      <!-- High-Level KPI Strip -->
-      <div class="market-pulse-barometer" style="margin-bottom: 2.5rem;">
+      ${loadingStateHtml}
+
+      <!-- 1. Top World Pulse Strip: Full Market Caps + Dual Fear & Greed + Liquidity -->
+      <div class="market-pulse-barometer" style="margin-bottom: 2rem;">
         <div class="market-pulse-grid">
-          ${MARKET_PULSE_KPIS.map(kpi => `
-            <div class="pulse-kpi-card">
-              <div class="pulse-kpi-top">
-                <span class="pulse-kpi-label">${kpi.icon || ''} ${kpi.label}</span>
-                ${kpi.change ? this.renderTrendBadge(kpi.change, kpi.positive) : ''}
+          <div class="pulse-kpi-card">
+            <div class="pulse-kpi-top">
+              <span class="pulse-kpi-label">🌍 Global Stocks Cap</span>
+              ${worldEq.globalIndexChgPct != null ? this.renderTrendBadge(`${worldEq.globalIndexChgPct >= 0 ? '+' : ''}${worldEq.globalIndexChgPct}%`, worldEq.globalIndexChgPct >= 0) : ''}
+            </div>
+            <div class="pulse-kpi-value">${worldEq.globalCapFormatted || '--'}</div>
+            <div class="pulse-kpi-subtext">US ${worldEq.usCapFormatted || '--'} · India ${worldEq.indiaCapFormatted || '--'}</div>
+          </div>
+
+          <div class="pulse-kpi-card">
+            <div class="pulse-kpi-top">
+              <span class="pulse-kpi-label">📊 Stocks Fear &amp; Greed</span>
+              ${stockFG ? this.renderTrendBadge(stockFG.deltaFormatted, stockFG.delta >= 0) : ''}
+            </div>
+            <div class="pulse-kpi-value" style="color: ${fgColor(stockFG?.score)};">${stockFG ? `${stockFG.score} / 100` : '--'}</div>
+            <div style="height: 5px; width: 100%; background: var(--bg-tertiary); border-radius: 99px; overflow: hidden; margin: 0.35rem 0;">
+              <div style="height: 100%; width: ${stockFG?.score || 0}%; background: ${fgColor(stockFG?.score)};"></div>
+            </div>
+            <div class="pulse-kpi-subtext">${stockFG ? `${stockFG.rating} · US Equities Mood` : 'Loading...'}</div>
+          </div>
+
+          <div class="pulse-kpi-card">
+            <div class="pulse-kpi-top">
+              <span class="pulse-kpi-label">₿ Crypto Full Cap</span>
+              ${cryptoGlob.marketCapChange24h != null ? this.renderTrendBadge(`${cryptoGlob.marketCapChange24h >= 0 ? '+' : ''}${cryptoGlob.marketCapChange24h}%`, cryptoGlob.marketCapChange24h >= 0) : ''}
+            </div>
+            <div class="pulse-kpi-value">${cryptoGlob.totalMarketCap || '--'}</div>
+            <div class="pulse-kpi-subtext">24h Vol ${cryptoGlob.totalVolume24h || '--'} · BTC ${cryptoGlob.btcDominance || '--'}</div>
+          </div>
+
+          <div class="pulse-kpi-card">
+            <div class="pulse-kpi-top">
+              <span class="pulse-kpi-label">⚡ Crypto Fear &amp; Greed</span>
+              ${cryptoFG ? this.renderTrendBadge(cryptoFG.deltaFormatted, cryptoFG.delta >= 0) : ''}
+            </div>
+            <div class="pulse-kpi-value" style="color: ${fgColor(cryptoFG?.score)};">${cryptoFG ? `${cryptoFG.score} / 100` : '--'}</div>
+            <div style="height: 5px; width: 100%; background: var(--bg-tertiary); border-radius: 99px; overflow: hidden; margin: 0.35rem 0;">
+              <div style="height: 100%; width: ${cryptoFG?.score || 0}%; background: ${fgColor(cryptoFG?.score)};"></div>
+            </div>
+            <div class="pulse-kpi-subtext">${cryptoFG ? `${cryptoFG.rating} · Digital Assets Mood` : 'Loading...'}</div>
+          </div>
+
+          <div class="pulse-kpi-card">
+            <div class="pulse-kpi-top">
+              <span class="pulse-kpi-label">🌐 US M2 &amp; Dollar</span>
+              ${m2Kpi?.change ? this.renderTrendBadge(m2Kpi.change, m2Kpi.positive) : ''}
+            </div>
+            <div class="pulse-kpi-value">${m2Kpi?.value || '--'}</div>
+            <div class="pulse-kpi-subtext">DXY ${macro.dxy ? `${macro.dxy.price} (${macro.dxy.chgPct >= 0 ? '+' : ''}${macro.dxy.chgPct}%)` : '--'} · Gold ${macro.gold ? `$${macro.gold.price.toLocaleString()}` : '--'}</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Plain-English Global Money Story + Where World Money Is Flowing -->
+      <div style="background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 1.5rem; margin-bottom: 2.25rem;">
+        <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; flex-wrap: wrap; border-bottom: 1px solid var(--border-subtle); padding-bottom: 1rem; margin-bottom: 1.25rem;">
+          <div>
+            <h2 style="font-family: var(--font-serif); font-size: 1.4rem; margin: 0; color: var(--text-primary);">Where Is The World's Money Flowing Right Now?</h2>
+            <p style="font-family: var(--font-sans); font-size: 0.88rem; color: var(--text-secondary); margin: 0.45rem 0 0 0; line-height: 1.5;">
+              ${flowNarrative || 'Tracking live capital rotation across global equities, emerging markets, bonds, gold, and digital assets.'}
+            </p>
+          </div>
+          <span style="font-family: var(--font-mono); font-size: 0.7rem; color: var(--text-muted); white-space: nowrap;">SORTED BY 24H ROTATION</span>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem;">
+          ${moneyFlows.map(flow => {
+            const barWidth = Math.max(8, Math.round((Math.abs(flow.changePct || 0) / maxAbsFlow) * 100));
+            const color = flow.positive ? '#10b981' : '#ef4444';
+            return `
+              <div style="padding: 1rem; border-radius: var(--radius-sm); background: var(--bg-tertiary); border: 1px solid var(--border-subtle); display: flex; flex-direction: column; gap: 0.5rem;">
+                <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem;">
+                  <span style="font-weight: 700; font-size: 0.88rem; color: var(--text-primary);">${flow.icon} ${flow.bucket}</span>
+                  <span style="font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; padding: 0.15rem 0.45rem; border-radius: 4px; color: ${color}; background: ${flow.positive ? 'rgba(16,185,129,0.12)' : 'rgba(239,68,68,0.12)'};">
+                    ${flow.direction} · ${flow.changeFormatted}
+                  </span>
+                </div>
+                <div style="height: 6px; width: 100%; background: var(--bg-card); border-radius: 99px; overflow: hidden;">
+                  <div style="height: 100%; width: ${barWidth}%; background: ${color}; border-radius: 99px;"></div>
+                </div>
+                <div style="display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-muted);">
+                  <span>${flow.proxy}</span>
+                  <span>24h Vol: ${flow.volumeFormatted}</span>
+                </div>
+                <div style="font-size: 0.74rem; color: var(--text-secondary);">${flow.note}</div>
               </div>
-              <div class="pulse-kpi-value">${kpi.value}</div>
-              <div class="pulse-kpi-subtext">${kpi.subtext || kpi.sublabel || ''}</div>
+            `;
+          }).join('')}
+        </div>
+      </div>
+
+      <!-- 3. Full World Stock Indices Scorecard -->
+      <div style="background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 1.5rem; margin-bottom: 2.25rem;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; border-bottom: 1px solid var(--border-subtle); padding-bottom: 0.75rem; flex-wrap: wrap; gap: 0.5rem;">
+          <div>
+            <h3 style="font-family: var(--font-serif); font-size: 1.3rem; margin: 0; color: var(--text-primary);">Full World Equity Index Pulse</h3>
+            <p style="font-family: var(--font-sans); font-size: 0.78rem; color: var(--text-muted); margin: 0.2rem 0 0 0;">Live benchmark performance across Global, US, India, Europe &amp; Asia-Pacific markets</p>
+          </div>
+          <span style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-muted);">GLOBAL BENCHMARKS</span>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 0.85rem;">
+          ${worldIndices.map(idx => `
+            <div style="padding: 0.85rem; border-radius: var(--radius-sm); background: var(--bg-tertiary); border: 1px solid var(--border-subtle);">
+              <div style="display: flex; justify-content: space-between; align-items: center; font-family: var(--font-mono); font-size: 0.7rem; color: var(--text-muted); margin-bottom: 0.3rem;">
+                <span>${idx.region.toUpperCase()}</span>
+                <span style="font-weight: 800; color: ${idx.positive ? '#10b981' : '#ef4444'};">${idx.changeFormatted}</span>
+              </div>
+              <div style="font-weight: 700; font-size: 0.85rem; color: var(--text-primary); margin-bottom: 0.2rem;">${idx.name}</div>
+              <div style="font-family: var(--font-mono); font-size: 0.98rem; font-weight: 800; color: var(--text-primary);">${idx.priceFormatted}</div>
             </div>
           `).join('')}
         </div>
       </div>
 
       <div class="data-dashboard-grid" style="display: grid; grid-template-columns: 2fr 1fr; gap: 2rem; margin-bottom: 3rem;">
-        <!-- ETF Flows Table -->
+        <!-- 4. ETF Flows Table -->
         <div class="etf-flows-card" style="background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 1.5rem;">
-          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem; border-bottom: 1px solid var(--border-subtle); padding-bottom: 0.75rem;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem; border-bottom: 1px solid var(--border-subtle); padding-bottom: 0.75rem; gap: 0.75rem; flex-wrap: wrap;">
             <div>
-              <h3 style="font-family: var(--font-serif); font-size: 1.3rem; margin: 0; color: var(--text-primary);">Global & Dalal Street ETF Net Inflows</h3>
-              <p style="font-family: var(--font-sans); font-size: 0.78rem; color: var(--text-muted); margin: 0.2rem 0 0 0;">24-Hour Rolling Net Creation/Redemption Volumes</p>
+              <h3 style="font-family: var(--font-serif); font-size: 1.3rem; margin: 0; color: var(--text-primary);">Global &amp; Dalal Street ETF Flows &amp; Volume</h3>
+              <p style="font-family: var(--font-sans); font-size: 0.78rem; color: var(--text-muted); margin: 0.2rem 0 0 0;">Live Exchange Quotes, 24h Dollar Turnover &amp; Signed Dollar Flow Impulse</p>
             </div>
-            <span style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-muted);">SOURCE: BLOOMBERG / DEPOSITORIES</span>
+            <span style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-muted);">TRINITY TELEMETRY DESK</span>
           </div>
 
           <div class="data-table-responsive" style="overflow-x: auto;">
@@ -3889,20 +4190,24 @@ Adopt a barbell capital allocation: 60% high-cash-flow enterprise technology and
                 <tr style="border-bottom: 1px solid var(--border-subtle); text-align: left; color: var(--text-muted); font-size: 0.75rem; font-family: var(--font-mono);">
                   <th style="padding: 0.6rem 0.5rem;">TICKER</th>
                   <th style="padding: 0.6rem 0.5rem;">FUND NAME</th>
-                  <th style="padding: 0.6rem 0.5rem; text-align: right;">AUM</th>
-                  <th style="padding: 0.6rem 0.5rem; text-align: right;">24H NET INFLOW</th>
+                  <th style="padding: 0.6rem 0.5rem; text-align: right;">PRICE</th>
+                  <th style="padding: 0.6rem 0.5rem; text-align: right;">24H CHG</th>
+                  <th style="padding: 0.6rem 0.5rem; text-align: right;">24H TURNOVER</th>
+                  <th style="padding: 0.6rem 0.5rem; text-align: right;">EST. DOLLAR FLOW</th>
                 </tr>
               </thead>
               <tbody>
-                ${ETF_FLOW_DATA.map(etf => `
+                ${etfs.map(etf => `
                   <tr style="border-bottom: 1px solid var(--border-subtle);">
                     <td style="padding: 0.8rem 0.5rem; font-family: var(--font-mono); font-weight: 700; color: var(--text-primary);">
                       <a href="#/terminal" style="text-decoration: none; color: inherit;">${etf.ticker}</a>
                     </td>
                     <td style="padding: 0.8rem 0.5rem; color: var(--text-secondary); font-weight: 500;">${etf.name}</td>
-                    <td style="padding: 0.8rem 0.5rem; text-align: right; font-family: var(--font-mono); font-weight: 700;">${etf.aum}</td>
+                    <td style="padding: 0.8rem 0.5rem; text-align: right; font-family: var(--font-mono); font-weight: 700;">${etf.priceFormatted}</td>
+                    <td style="padding: 0.8rem 0.5rem; text-align: right; font-family: var(--font-mono); font-weight: 700; color: ${etf.positive ? '#10b981' : '#ef4444'};">${etf.changeFormatted}</td>
+                    <td style="padding: 0.8rem 0.5rem; text-align: right; font-family: var(--font-mono); font-weight: 700;">${etf.turnoverFormatted}</td>
                     <td style="padding: 0.8rem 0.5rem; text-align: right; font-family: var(--font-mono); font-weight: 800; color: ${etf.positive ? '#10b981' : '#ef4444'};">
-                      ${etf.netFlow24h}
+                      ${etf.dollarFlowProxyFormatted}
                     </td>
                   </tr>
                 `).join('')}
@@ -3911,64 +4216,72 @@ Adopt a barbell capital allocation: 60% high-cash-flow enterprise technology and
           </div>
         </div>
 
-        <!-- Macro Liquidity Radar -->
-        <div class="liquidity-metrics-card" style="background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 1.5rem; display: flex; flex-direction: column; gap: 1.25rem;">
+        <!-- 5. Macro Liquidity, Commodities & Dalal Street Flows -->
+        <div class="liquidity-metrics-card" style="background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 1.5rem; display: flex; flex-direction: column; gap: 1rem;">
           <div style="border-bottom: 1px solid var(--border-subtle); padding-bottom: 0.75rem;">
-            <h3 style="font-family: var(--font-serif); font-size: 1.3rem; margin: 0; color: var(--text-primary);">Macro Yield & Liquidity Spreads</h3>
-            <p style="font-family: var(--font-sans); font-size: 0.78rem; color: var(--text-muted); margin: 0.2rem 0 0 0;">Sovereign Debt Differential & Volatility Indices</p>
+            <h3 style="font-family: var(--font-serif); font-size: 1.3rem; margin: 0; color: var(--text-primary);">Safe Havens, Commodities &amp; Dalal St</h3>
+            <p style="font-family: var(--font-sans); font-size: 0.78rem; color: var(--text-muted); margin: 0.2rem 0 0 0;">Sovereign Bonds, Gold, Oil &amp; Institutional Cash Flows</p>
           </div>
 
-          <div style="display: flex; flex-direction: column; gap: 1rem;">
-            <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.75rem; background: var(--bg-tertiary); border-radius: var(--radius-sm);">
+          <div style="display: flex; flex-direction: column; gap: 0.8rem;">
+            <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.7rem; background: var(--bg-tertiary); border-radius: var(--radius-sm);">
+              <div>
+                <div style="font-size: 0.8rem; font-weight: 700; color: var(--text-primary);">Gold &amp; Crude Oil</div>
+                <div style="font-size: 0.7rem; color: var(--text-muted);">WTI Crude: ${macro.oil ? `$${macro.oil.price.toFixed(2)} (${macro.oil.chgPct >= 0 ? '+' : ''}${macro.oil.chgPct}%)` : '--'}</div>
+              </div>
+              <div style="font-family: var(--font-mono); font-size: 0.98rem; font-weight: 800; color: ${macro.gold?.positive ? '#10b981' : '#ef4444'};">${macro.gold ? `$${macro.gold.price.toLocaleString()} (${macro.gold.chgPct >= 0 ? '+' : ''}${macro.gold.chgPct}%)` : '--'}</div>
+            </div>
+
+            <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.7rem; background: var(--bg-tertiary); border-radius: var(--radius-sm);">
               <div>
                 <div style="font-size: 0.8rem; font-weight: 700; color: var(--text-primary);">India 10Y vs US 10Y Spread</div>
-                <div style="font-size: 0.7rem; color: var(--text-muted);">IN10Y (6.824%) - US10Y (4.182%)</div>
+                <div style="font-size: 0.7rem; color: var(--text-muted);">IN10Y (${macro.india10y != null ? macro.india10y.toFixed(2) + '%' : '--'}) - US10Y (${macro.us10y != null ? macro.us10y.toFixed(2) + '%' : '--'})</div>
               </div>
-              <div style="font-family: var(--font-mono); font-size: 1.05rem; font-weight: 800; color: var(--text-primary);">+264 bps</div>
+              <div style="font-family: var(--font-mono); font-size: 0.98rem; font-weight: 800; color: var(--text-primary);">${macro.spreadBps != null ? (macro.spreadBps >= 0 ? '+' : '') + macro.spreadBps + ' bps' : '--'}</div>
             </div>
 
-            <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.75rem; background: var(--bg-tertiary); border-radius: var(--radius-sm);">
+            <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.7rem; background: var(--bg-tertiary); border-radius: var(--radius-sm);">
               <div>
-                <div style="font-size: 0.8rem; font-weight: 700; color: var(--text-primary);">FII Monthly Dalal St Net Flow</div>
-                <div style="font-size: 0.7rem; color: var(--text-muted);">Foreign Institutional Inflows (Equities)</div>
+                <div style="font-size: 0.8rem; font-weight: 700; color: var(--text-primary);">FII/FPI Cash Net Flow</div>
+                <div style="font-size: 0.7rem; color: var(--text-muted);">Session: ${nse.asOfDate || '--'} · Foreign Institutional</div>
               </div>
-              <div style="font-family: var(--font-mono); font-size: 1.05rem; font-weight: 800; color: #10b981;">+₹28,450 Cr</div>
+              <div style="font-family: var(--font-mono); font-size: 0.98rem; font-weight: 800; color: ${(nse.fiiNetCr || 0) >= 0 ? '#10b981' : '#ef4444'};">${nse.fiiNetFormatted || '--'}</div>
             </div>
 
-            <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.75rem; background: var(--bg-tertiary); border-radius: var(--radius-sm);">
+            <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.7rem; background: var(--bg-tertiary); border-radius: var(--radius-sm);">
+              <div>
+                <div style="font-size: 0.8rem; font-weight: 700; color: var(--text-primary);">DII Cash Net &amp; USD/INR</div>
+                <div style="font-size: 0.7rem; color: var(--text-muted);">FX Spot: ₹${macro.usdInr != null ? macro.usdInr.toFixed(2) : '--'}/USD · ${nse.asOfDate || '--'}</div>
+              </div>
+              <div style="font-family: var(--font-mono); font-size: 0.98rem; font-weight: 800; color: ${(nse.diiNetCr || 0) >= 0 ? '#10b981' : '#ef4444'};">${nse.diiNetFormatted || '--'}</div>
+            </div>
+
+            <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.7rem; background: var(--bg-tertiary); border-radius: var(--radius-sm);">
               <div>
                 <div style="font-size: 0.8rem; font-weight: 700; color: var(--text-primary);">CBOE Volatility Index (VIX)</div>
-                <div style="font-size: 0.7rem; color: var(--text-muted);">Implied 30-day S&P 500 Volatility</div>
+                <div style="font-size: 0.7rem; color: var(--text-muted);">Stock Market Fear Gauge (30-Day Implied)</div>
               </div>
-              <div style="font-family: var(--font-mono); font-size: 1.05rem; font-weight: 800; color: #10b981;">14.82 (-3.4%)</div>
-            </div>
-
-            <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.75rem; background: var(--bg-tertiary); border-radius: var(--radius-sm);">
-              <div>
-                <div style="font-size: 0.8rem; font-weight: 700; color: var(--text-primary);">India Domestic SIP Run-Rate</div>
-                <div style="font-size: 0.7rem; color: var(--text-muted);">Monthly Retail Mutual Fund Inflow</div>
-              </div>
-              <div style="font-family: var(--font-mono); font-size: 1.05rem; font-weight: 800; color: #10b981;">₹24,500 Cr/mo</div>
+              <div style="font-family: var(--font-mono); font-size: 0.98rem; font-weight: 800; color: ${macro.vix?.positive ? '#10b981' : '#ef4444'};">${macro.vix?.formatted || '--'}</div>
             </div>
           </div>
 
-          <div style="margin-top: auto; padding-top: 1rem; border-top: 1px solid var(--border-subtle);">
+          <div style="margin-top: auto; padding-top: 0.75rem; border-top: 1px solid var(--border-subtle);">
             <a href="#/terminal" class="btn-scrape-now" style="width: 100%; text-align: center; justify-content: center;">Open Full Terminal Quotes →</a>
           </div>
         </div>
       </div>
 
-      <!-- Rate Cut Probability Radar Included on Data Dashboard -->
+      <!-- 6. Global Central Bank Policy Matrix -->
       <div class="macro-radar-section" style="margin-bottom: 3rem;">
         <div class="section-head">
           <div>
-            <h2 class="section-title">🏛️ Global Central Bank Easing Matrix</h2>
-            <p class="section-subtitle">Real-Time Rate Cut Probabilities & Sovereign Guidance</p>
+            <h2 class="section-title">🏛️ Global Central Bank Policy Matrix</h2>
+            <p class="section-subtitle">How Interest Rates Drive World Money Flow — Official Policy Rates, Inflation &amp; Real GDP</p>
           </div>
         </div>
         <div class="rate-cut-cards-grid">
-          ${RATE_CUT_TRACKER.map(cb => {
-            const probNum = parseInt(cb.cutProbability25bps) || 50;
+          ${centralBanks.map(cb => {
+            const barPct = Number.isFinite(cb.barPct) ? cb.barPct : 50;
             return `
               <div class="rate-cut-card">
                 <div class="rate-cut-header">
@@ -3981,16 +4294,16 @@ Adopt a barbell capital allocation: 60% high-cash-flow enterprise technology and
 
                 <div class="cb-prob-bar-wrap">
                   <div class="cb-prob-label">
-                    <span>Rate Cut Probability (25 bps)</span>
-                    <span style="font-weight: 800; color: var(--text-primary);">${cb.cutProbability25bps}</span>
+                    <span>${cb.metricLabel || 'Policy Metric'}</span>
+                    <span style="font-weight: 800; color: var(--text-primary);">${cb.metricValue || '--'}</span>
                   </div>
                   <div class="cb-prob-bar-bg">
-                    <div class="cb-prob-bar-fill" style="width: ${probNum}%;"></div>
+                    <div class="cb-prob-bar-fill" style="width: ${barPct}%;"></div>
                   </div>
                 </div>
 
                 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; font-family: var(--font-mono); font-size: 0.72rem; padding: 0.4rem 0; border-top: 1px solid var(--border-subtle);">
-                  <div><span style="color: var(--text-muted);">Inflation:</span> <span style="font-weight: 700; color: var(--text-primary);">${cb.inflationRate.split(' ')[0]}</span></div>
+                  <div><span style="color: var(--text-muted);">Inflation:</span> <span style="font-weight: 700; color: var(--text-primary);">${cb.inflationRate}</span></div>
                   <div><span style="color: var(--text-muted);">Real GDP:</span> <span style="font-weight: 700; color: var(--text-primary);">${cb.growthOutlook}</span></div>
                 </div>
 
@@ -4551,7 +4864,6 @@ Adopt a barbell capital allocation: 60% high-cash-flow enterprise technology and
         }
       });
     }
-    this.loadLiveGlobalTelemetry();
   }
 
   async loadLiveGlobalTelemetry() {

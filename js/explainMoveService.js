@@ -32,7 +32,7 @@ export class ExplainMoveService {
     };
 
     const isPos = asset.positive !== false && !String(asset.change).startsWith('-');
-    const specificData = this.getAssetSpecificKnowledge(symbol, isPos);
+    const specificData = this.getAssetSpecificKnowledge(symbol, isPos, asset);
 
     // Find real related dispatches in library to cite
     const relatedDispatches = this.findRelatedArticles(symbol, asset, articles);
@@ -63,7 +63,7 @@ export class ExplainMoveService {
   /**
    * Asset-specific macro driver knowledge base adhering to institutional reality.
    */
-  getAssetSpecificKnowledge(sym, isPos) {
+  getAssetSpecificKnowledge(sym, isPos, asset = {}) {
     const k = sym.toUpperCase();
 
     // 1. BITCOIN (BTC-USD)

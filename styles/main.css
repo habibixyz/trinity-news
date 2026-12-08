@@ -3111,18 +3111,32 @@ body.sidebar-collapsed .topbar-brand {
   }
 
   .editorial-dateline-strip {
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.5rem;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 0.45rem;
     padding: 0.45rem 0;
     margin-bottom: 0.4rem;
   }
 
   .dateline-edition,
-  .dateline-sep,
-  .dateline-right {
+  .dateline-sep {
     display: none !important;
+  }
+
+  .dateline-right {
+    display: flex !important;
+    width: 100%;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.55rem 0.9rem;
+    padding-top: 0.25rem;
+    border-top: 1px dashed var(--border-subtle);
+  }
+
+  .dateline-link {
+    font-size: 0.7rem;
+    font-weight: 700;
   }
 
   .dateline-left {
@@ -3136,6 +3150,11 @@ body.sidebar-collapsed .topbar-brand {
   .news-cards-grid {
     grid-template-columns: 1fr;
     gap: 1rem;
+  }
+
+  .data-dashboard-grid {
+    grid-template-columns: 1fr !important;
+    gap: 1.25rem !important;
   }
 
   .standalone-headline {
@@ -8904,5 +8923,151 @@ body.sidebar-collapsed .topbar-brand {
   }
   .partner-cta-btn {
     width: 100%;
+  }
+}
+
+/* ==========================================================================
+   CoinGecko Extended Strips (Trending, Sector Heatmap, USD/INR Toggle)
+   ========================================================================== */
+.charts-primary-tabs-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-bottom: 0.75rem;
+}
+.charts-primary-tabs-row .charts-primary-tabs {
+  margin-bottom: 0;
+}
+.cg-currency-toggle {
+  display: inline-flex;
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--bg-card);
+}
+.cg-curr-btn {
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.42rem 0.75rem;
+  cursor: pointer;
+}
+.cg-curr-btn.active {
+  background: #10b981;
+  color: #000000;
+}
+.cg-strip-wrap {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.55rem 0.75rem;
+  padding: 0.6rem 0.8rem;
+  margin-bottom: 0.85rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  background: var(--bg-card);
+  max-width: 100%;
+  box-sizing: border-box;
+}
+.cg-strip-wrap:empty {
+  display: none;
+}
+.cg-strip-label {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.cg-strip-scroll {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  min-width: 0;
+  flex: 1 1 280px;
+}
+.cg-pill,
+.cg-sector-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.3rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  white-space: nowrap;
+  max-width: 100%;
+}
+.cg-pill {
+  cursor: pointer;
+}
+.cg-pill:hover {
+  border-color: #10b981;
+}
+.cg-pill-icon {
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.cg-chg.pos {
+  color: #10b981;
+}
+.cg-chg.neg {
+  color: #ef4444;
+}
+@media (max-width: 768px) {
+  .cg-strip-wrap {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.45rem;
+    padding: 0.55rem 0.65rem;
+  }
+  .cg-strip-scroll {
+    flex: 1 1 auto;
+    gap: 0.38rem;
+  }
+  .cg-pill,
+  .cg-sector-chip {
+    font-size: 0.68rem;
+    padding: 0.26rem 0.5rem;
+  }
+  .charts-primary-tabs-row {
+    align-items: stretch;
+  }
+  .charts-primary-tabs {
+    width: 100%;
+  }
+  .charts-primary-tab {
+    flex: 1;
+    justify-content: center;
+    padding: 0.5rem 0.6rem;
+    font-size: 0.76rem;
+  }
+  .cg-currency-toggle {
+    align-self: flex-end;
+  }
+  .pro-chart-workstation,
+  .ticker-hero-box,
+  .daily-brief-banner,
+  .article-market-context {
+    max-width: 100%;
+    box-sizing: border-box;
+    overflow-x: hidden;
+  }
+  .amc-grid {
+    grid-template-columns: 1fr;
   }
 }

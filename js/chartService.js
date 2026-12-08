@@ -38,32 +38,39 @@ export class ChartService {
    * @param {number} width 
    * @param {number} height 
    */
-  generateSvgSparkline(basePrice, symbol = 'ASSET', isPositive = true, width = 135, height = 40) {
-    const numericBase = parseFloat(String(basePrice).replace(/[^0-9.-]+/g, '')) || 100;
-    let seed = 0;
-    for (let i = 0; i < symbol.length; i++) {
-      seed += symbol.charCodeAt(i) * (i + 13);
-    }
-    const pseudoRandom = () => {
-      seed = (seed * 9301 + 49297) % 233280;
-      return seed / 233280;
-    };
-
-    const pointsCount = 22;
-    const values = [numericBase];
-    const targetTrend = isPositive ? 1.05 : 0.95;
-    
-    for (let i = 1; i < pointsCount; i++) {
-      const progress = i / (pointsCount - 1);
-      const noise = (pseudoRandom() - 0.5) * 0.04;
-      const trend = 1 + (targetTrend - 1) * progress;
-      values.push(numericBase * trend * (1 + noise));
+  generateSvgSparkline(basePrice, symbol = 'ASSET', isPositive = true, width = 135, height = 40, realSeries = null) {
+    let values = null;
+    if (Array.isArray(realSeries) && realSeries.length >= 4) {
+      values = realSeries.map(Number).filter(n => !isNaN(n) && n > 0);
     }
 
-    if (isPositive && values[values.length - 1] <= values[0]) {
-      values[values.length - 1] = values[0] * 1.03;
-    } else if (!isPositive && values[values.length - 1] >= values[0]) {
-      values[values.length - 1] = values[0] * 0.97;
+    if (!values || values.length < 4) {
+      const numericBase = parseFloat(String(basePrice).replace(/[^0-9.-]+/g, '')) || 100;
+      let seed = 0;
+      for (let i = 0; i < symbol.length; i++) {
+        seed += symbol.charCodeAt(i) * (i + 13);
+      }
+      const pseudoRandom = () => {
+        seed = (seed * 9301 + 49297) % 233280;
+        return seed / 233280;
+      };
+
+      const pointsCount = 22;
+      values = [numericBase];
+      const targetTrend = isPositive ? 1.05 : 0.95;
+
+      for (let i = 1; i < pointsCount; i++) {
+        const progress = i / (pointsCount - 1);
+        const noise = (pseudoRandom() - 0.5) * 0.04;
+        const trend = 1 + (targetTrend - 1) * progress;
+        values.push(numericBase * trend * (1 + noise));
+      }
+
+      if (isPositive && values[values.length - 1] <= values[0]) {
+        values[values.length - 1] = values[0] * 1.03;
+      } else if (!isPositive && values[values.length - 1] >= values[0]) {
+        values[values.length - 1] = values[0] * 0.97;
+      }
     }
 
     const min = Math.min(...values);
@@ -74,7 +81,7 @@ export class ChartService {
     const chartW = width - pad * 2;
 
     const coords = values.map((val, idx) => {
-      const x = pad + (idx / (pointsCount - 1)) * chartW;
+      const x = pad + (idx / Math.max(1, values.length - 1)) * chartW;
       const y = pad + chartH - ((val - min) / range) * chartH;
       return [x, y];
     });
@@ -434,12 +441,28 @@ export class ChartService {
 
   updateChart() {
     if (!this.currentAsset) return;
+    const targetSymbol = this.currentAsset.symbol || 'ASSET';
+    const targetTf = this.activeTimeframe;
     this.currentData = this.generateTimeSeries(
       this.currentAsset.rawPrice || this.currentAsset.value || this.currentAsset.price || 100,
-      this.currentAsset.symbol || 'ASSET',
-      this.activeTimeframe
+      targetSymbol,
+      targetTf
     );
     this.drawChart();
+
+    const cgId = this.currentAsset.coingeckoId;
+    const ms = typeof window !== 'undefined' ? window.trinityApp?.marketService : null;
+    if (cgId && ms && typeof ms.fetchCoinMarketChart === 'function') {
+      ms.fetchCoinMarketChart(cgId, targetTf).then((liveSeries) => {
+        if (!liveSeries || liveSeries.length < 10) return;
+        if (!this.currentAsset || this.currentAsset.symbol !== targetSymbol || this.activeTimeframe !== targetTf) return;
+        this.calculateSMA(liveSeries, 10, 'sma10');
+        this.calculateSMA(liveSeries, 20, 'sma20');
+        this.calculateRSI(liveSeries, 14);
+        this.currentData = liveSeries;
+        this.drawChart();
+      }).catch(() => {});
+    }
   }
 
   drawChart() {

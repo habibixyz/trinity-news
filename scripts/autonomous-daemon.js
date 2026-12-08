@@ -16,6 +16,7 @@ import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { spawn } from 'child_process';
+import { refreshTelemetry } from './telemetryUpdater.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -113,13 +114,19 @@ async function startDaemon() {
 
   // Initial check on boot
   await checkAndRun();
+  await refreshTelemetry().catch(err => log(`⚠️ Telemetry boot warning: ${err.message}`));
 
-  // Set recurring interval
+  // Set recurring interval for news generation
   setInterval(async () => {
     await checkAndRun();
   }, Math.min(REFRESH_INTERVAL_MS, 30 * 60 * 1000)); // Checks at least every 30 mins to ensure precision
 
-  log(`🟢 Autonomous daemon is active and monitoring market wire.`);
+  // Set recurring 5-minute interval for 24/7 live market & macro telemetry
+  setInterval(async () => {
+    await refreshTelemetry({ force: true }).catch(err => log(`⚠️ Telemetry cycle warning: ${err.message}`));
+  }, 5 * 60 * 1000);
+
+  log(`🟢 Autonomous daemon is active and monitoring market wire + 24/7 telemetry.`);
 }
 
 // Graceful shutdown

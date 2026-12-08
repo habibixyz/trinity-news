@@ -1,45 +1,45 @@
 {
-  "generatedAt": "2026-12-08T06:08:04.916Z",
-  "formattedDate": "Tuesday, December 8, 2026",
-  "articleCount": 488,
-  "newArticlesAdded": 81,
-  "trendingCount": 138,
+  "generatedAt": "2026-12-08T20:02:56.505Z",
+  "formattedDate": "Wednesday, December 9, 2026",
+  "articleCount": 584,
+  "newArticlesAdded": 13,
+  "trendingCount": 169,
   "desks": [
     {
       "desk": "Trending & Market Movers",
-      "count": 3
+      "count": 8
     },
     {
       "desk": "AI & Frontier Tech",
-      "count": 5
+      "count": 4
     },
     {
       "desk": "Stocks & Equities",
-      "count": 3
+      "count": 1
     },
     {
       "desk": "Macro & Banking",
-      "count": 5
+      "count": 0
     },
     {
       "desk": "Indian Markets & Dalal St",
-      "count": 4
+      "count": 0
     },
     {
       "desk": "Crypto & Digital Assets",
-      "count": 4
+      "count": 0
     },
     {
       "desk": "Energy & Critical Commodities",
-      "count": 5
+      "count": 0
     },
     {
       "desk": "Private Equity & VC",
-      "count": 5
+      "count": 0
     },
     {
       "desk": "Global Trade & Geopolitics",
-      "count": 4
+      "count": 0
     },
     {
       "desk": "Commercial Real Estate",
@@ -47,39 +47,35 @@
     },
     {
       "desk": "Banking & Global Fintech",
-      "count": 2
+      "count": 0
     },
     {
       "desk": "Policy & Rate Cuts",
-      "count": 1
+      "count": 0
     },
     {
       "desk": "India News",
-      "count": 6
+      "count": 0
     },
     {
-      "desk": "World & Geopolitics",
-      "count": 6
-    },
-    {
-      "desk": "Politics",
-      "count": 3
+      "desk": "World & Politics",
+      "count": 0
     },
     {
       "desk": "Cricket & Sports",
-      "count": 9
+      "count": 0
     },
     {
       "desk": "Entertainment",
-      "count": 9
+      "count": 0
     },
     {
       "desk": "Auto & Mobility",
-      "count": 4
+      "count": 0
     },
     {
       "desk": "Education & Careers",
-      "count": 3
+      "count": 0
     }
   ],
   "generator": "TRINITY Autonomous Real-World Ingestion & Synthesis Engine v3.0"

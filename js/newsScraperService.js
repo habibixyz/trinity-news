@@ -210,8 +210,8 @@ export class NewsScraperService {
         const pubDateStr = this.getNodeText(itemNode, ['pubDate', 'published', 'dc\\:date', 'date']);
         const pubDate = pubDateStr ? new Date(pubDateStr) : new Date();
 
-        const image = this.extractImage(itemNode, rawDesc, idx);
         const category = this.inferFinancialCategory(title, cleanDesc, channel.defaultCategory);
+        const image = this.extractImage(category, title, idx);
 
         return {
           id: `live-${channel.id}-${Date.now()}-${idx}`,
@@ -290,21 +290,38 @@ export class NewsScraperService {
     return el.getAttribute('href') || el.textContent.trim() || '';
   }
 
-  extractImage(itemNode, rawDesc, idx) {
-    const enc = itemNode.querySelector('enclosure');
-    if (enc && enc.getAttribute('url')) return enc.getAttribute('url');
-
-    const mediaContent = itemNode.querySelector('media\\:content, content');
-    if (mediaContent && mediaContent.getAttribute('url')) return mediaContent.getAttribute('url');
-
-    const match = rawDesc.match(/src=["'](https?:\/\/[^"']+\.(?:jpg|jpeg|png|webp))/i);
-    if (match && match[1]) return match[1];
+  extractImage(category, title, idx) {
+    // Use copyright-safe Unsplash editorial photography aligned with category & headline
+    const text = `${title || ''}`.toLowerCase();
+    if (/\b(bitcoin|ethereum|crypto|solana|blockchain|token)\b/.test(text) || category === 'Crypto & Digital Assets') {
+      const pool = [
+        'https://images.unsplash.com/photo-1621416894569-0f39ed31d247?w=800&auto=format&fit=crop&q=80',
+        'https://images.unsplash.com/photo-1518546305927-5a555bb7020d?w=800&auto=format&fit=crop&q=80',
+        'https://images.unsplash.com/photo-1639762681485-074b7f938ba0?w=800&auto=format&fit=crop&q=80'
+      ];
+      return pool[idx % pool.length];
+    }
+    if (/\b(ai|artificial intelligence|nvidia|chip|semiconductor|openai|openai|cloud)\b/.test(text)) {
+      const pool = [
+        'https://images.unsplash.com/photo-1518770660439-4636190af475?w=800&auto=format&fit=crop&q=80',
+        'https://images.unsplash.com/photo-1620712943543-bcc4688e7485?w=800&auto=format&fit=crop&q=80'
+      ];
+      return pool[idx % pool.length];
+    }
+    if (category === 'Commercial Real Estate') {
+      return 'https://images.unsplash.com/photo-1577495508048-b635879837f1?w=800&auto=format&fit=crop&q=80';
+    }
+    if (category === 'Private Equity & VC') {
+      return 'https://images.unsplash.com/photo-1553877522-43269d4ea984?w=800&auto=format&fit=crop&q=80';
+    }
+    if (category === 'Macro & Banking') {
+      return 'https://images.unsplash.com/photo-1501167786227-4cba60f6d58f?w=800&auto=format&fit=crop&q=80';
+    }
 
     const defaults = [
       'https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=800&auto=format&fit=crop&q=80',
-      'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=800&auto=format&fit=crop&q=80',
-      'https://images.unsplash.com/photo-1621416894569-0f39ed31d247?w=800&auto=format&fit=crop&q=80',
-      'https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f?w=800&auto=format&fit=crop&q=80'
+      'https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f?w=800&auto=format&fit=crop&q=80',
+      'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=800&auto=format&fit=crop&q=80'
     ];
     return defaults[idx % defaults.length];
   }
