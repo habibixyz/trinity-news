@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-12-08T20:02:56.505Z",
-  "formattedDate": "Wednesday, December 9, 2026",
-  "articleCount": 584,
-  "newArticlesAdded": 13,
-  "trendingCount": 169,
+  "generatedAt": "2026-12-08T17:51:27.943Z",
+  "formattedDate": "Tuesday, December 8, 2026",
+  "articleCount": 563,
+  "newArticlesAdded": 75,
+  "trendingCount": 159,
   "desks": [
     {
       "desk": "Trending & Market Movers",
-      "count": 8
+      "count": 4
     },
     {
       "desk": "AI & Frontier Tech",
@@ -15,15 +15,15 @@
     },
     {
       "desk": "Stocks & Equities",
-      "count": 1
+      "count": 2
     },
     {
       "desk": "Macro & Banking",
-      "count": 0
+      "count": 3
     },
     {
       "desk": "Indian Markets & Dalal St",
-      "count": 0
+      "count": 5
     },
     {
       "desk": "Crypto & Digital Assets",
@@ -31,15 +31,15 @@
     },
     {
       "desk": "Energy & Critical Commodities",
-      "count": 0
+      "count": 2
     },
     {
       "desk": "Private Equity & VC",
-      "count": 0
+      "count": 5
     },
     {
       "desk": "Global Trade & Geopolitics",
-      "count": 0
+      "count": 4
     },
     {
       "desk": "Commercial Real Estate",
@@ -47,35 +47,35 @@
     },
     {
       "desk": "Banking & Global Fintech",
-      "count": 0
+      "count": 2
     },
     {
       "desk": "Policy & Rate Cuts",
-      "count": 0
+      "count": 4
     },
     {
       "desk": "India News",
-      "count": 0
+      "count": 6
     },
     {
       "desk": "World & Politics",
-      "count": 0
+      "count": 8
     },
     {
       "desk": "Cricket & Sports",
-      "count": 0
+      "count": 8
     },
     {
       "desk": "Entertainment",
-      "count": 0
+      "count": 10
     },
     {
       "desk": "Auto & Mobility",
-      "count": 0
+      "count": 5
     },
     {
       "desk": "Education & Careers",
-      "count": 0
+      "count": 3
     }
   ],
   "generator": "TRINITY Autonomous Real-World Ingestion & Synthesis Engine v3.0"
