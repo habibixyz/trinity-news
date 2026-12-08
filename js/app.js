@@ -1710,6 +1710,41 @@ class TrinityMarketsApp {
     `;
   }
 
+  renderArticlePartnerOffer(article) {
+    if (!article) return '';
+    const isCryptoDesk = article.categorySlug === 'crypto-and-digital-assets';
+    const text = `${article.title || ''} ${article.subtitle || ''}`;
+    const mentionsCrypto = /\b(bitcoin|btc|ethereum|eth|solana|sol|crypto|wallet|self-custody|blockchain|ledger)\b/i.test(text);
+    if (!isCryptoDesk && !mentionsCrypto) return '';
+
+    return `
+      <aside class="partner-tool-card" aria-label="Partner Security Resource">
+        <div class="partner-tool-top">
+          <span class="partner-badge">PARTNER RESOURCE &bull; SPONSORED</span>
+          <a href="/disclaimer.html" class="partner-disclosure-link">Affiliate Disclosure</a>
+        </div>
+        <div class="partner-tool-body">
+          <div class="partner-tool-thumb" aria-hidden="true">
+            <svg width="40" height="40" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="8" y="6" width="22" height="36" rx="4" fill="#111827" stroke="#10b981" stroke-width="2"/>
+              <rect x="13" y="12" width="12" height="12" rx="2" fill="#050507" stroke="#34d399" stroke-width="1.5"/>
+              <circle cx="19" cy="33" r="3" fill="#10b981"/>
+              <path d="M27 22H36C38.2 22 40 23.8 40 26V36C40 38.2 38.2 40 36 40H24" stroke="#6ee7b7" stroke-width="2" stroke-linecap="round"/>
+              <path d="M16 18L18 20L22 16" stroke="#10b981" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="partner-tool-copy">
+            <div class="partner-tool-title">Protect Your Crypto Off Exchanges with Ledger</div>
+            <p class="partner-tool-desc">Keep Bitcoin, Ethereum, and Solana private keys offline in cold storage. TRINITY9 may earn a commission at no extra cost to you.</p>
+          </div>
+          <a href="https://shop.ledger.com/?r=60993ea1317a&tracker=trinity9" target="_blank" rel="sponsored noopener noreferrer" class="partner-cta-btn">
+            Explore Ledger &rarr;
+          </a>
+        </div>
+      </aside>
+    `;
+  }
+
   async renderArticleView(slug) {
     const container = document.getElementById('standaloneArticleContainer');
     if (!container) return;
@@ -1895,6 +1930,9 @@ class TrinityMarketsApp {
           <div class="reader-article-prose" id="readerProseContent">
             ${this.cleanProseContent(article.content)}
           </div>
+
+          <!-- Contextual Partner Resource (Sponsored) -->
+          ${this.renderArticlePartnerOffer(article)}
 
           <!-- Editorial Notice -->
           <div class="article-editorial-note" style="margin: 2rem 0; padding: 1rem 1.25rem; border-left: 3px solid var(--border-subtle); background: var(--bg-surface); font-size: 0.8rem; color: var(--text-secondary); line-height: 1.5; border-radius: var(--radius-sm);">
