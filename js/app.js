@@ -1713,9 +1713,45 @@ class TrinityMarketsApp {
   renderArticlePartnerOffer(article) {
     if (!article) return '';
     const isCryptoDesk = article.categorySlug === 'crypto-and-digital-assets';
+    const isTaxOrFinanceDesk = ['macro-and-banking', 'stocks-and-equities', 'indian-markets'].includes(article.categorySlug);
     const text = `${article.title || ''} ${article.subtitle || ''}`;
-    const mentionsCrypto = /\b(bitcoin|btc|ethereum|eth|solana|sol|crypto|wallet|self-custody|blockchain|ledger)\b/i.test(text);
-    if (!isCryptoDesk && !mentionsCrypto) return '';
+    const mentionsCrypto = /\b(bitcoin|btc|ethereum|eth|solana|sol|crypto|wallet|self-custody|blockchain|ledger|coinbase|binance)\b/i.test(text);
+    const mentionsTax = /\b(tax|irs|capital gains|filing|audit|compliance|accounting|report)\b/i.test(text);
+
+    if (!isCryptoDesk && !mentionsCrypto && !(isTaxOrFinanceDesk && mentionsTax)) return '';
+
+    // Pick CoinLedger for tax/exchange/trading context, Ledger for custody/hack context, or alternate cleanly
+    const mentionsCustody = /\b(wallet|self-custody|cold storage|hack|breach|ledger|seed phrase|quantum)\b/i.test(text);
+    let useCoinLedger = false;
+    if (mentionsTax && !mentionsCustody) {
+      useCoinLedger = true;
+    } else if (!mentionsCustody) {
+      const seed = (article.slug || article.id || '').length;
+      useCoinLedger = seed % 2 === 1;
+    }
+
+    if (useCoinLedger) {
+      return `
+        <aside class="partner-tool-card" aria-label="Partner Tax Resource">
+          <div class="partner-tool-top">
+            <span class="partner-badge">PARTNER RESOURCE &bull; SPONSORED</span>
+            <a href="/disclaimer.html" class="partner-disclosure-link">Affiliate Disclosure</a>
+          </div>
+          <div class="partner-tool-body">
+            <a href="https://coinledger.io?fpr=trinity9" target="_blank" rel="sponsored noopener noreferrer" class="partner-banner-link">
+              <img src="/assets/coinledger-banner.jpg" alt="CoinLedger Crypto Taxes Done In Minutes" class="partner-banner-img" loading="lazy">
+            </a>
+            <div class="partner-tool-copy">
+              <div class="partner-tool-title">Crypto Taxes Done in Minutes with CoinLedger</div>
+              <p class="partner-tool-desc">Import trades automatically and generate tax reports fast. Use code <strong>CRYPTOTAX10</strong> for <strong>10% off</strong>. TRINITY9 may earn a commission at no extra cost to you.</p>
+            </div>
+            <a href="https://coinledger.io?fpr=trinity9" target="_blank" rel="sponsored noopener noreferrer" class="partner-cta-btn">
+              Get 10% Off &rarr;
+            </a>
+          </div>
+        </aside>
+      `;
+    }
 
     return `
       <aside class="partner-tool-card" aria-label="Partner Security Resource">

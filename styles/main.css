@@ -8878,3 +8878,31 @@ body.sidebar-collapsed .topbar-brand {
   align-items: center;
   justify-content: center;
 }
+.partner-banner-link {
+  display: block;
+  flex-shrink: 0;
+}
+.partner-banner-img {
+  width: 140px;
+  height: auto;
+  border-radius: 8px;
+  border: 1px solid var(--border-subtle);
+  display: block;
+  object-fit: cover;
+}
+@media (max-width: 600px) {
+  .partner-tool-body {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .partner-tool-copy {
+    min-width: 0;
+  }
+  .partner-banner-img {
+    width: 100%;
+    max-width: 100%;
+  }
+  .partner-cta-btn {
+    width: 100%;
+  }
+}
