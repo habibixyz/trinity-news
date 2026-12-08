@@ -1,37 +1,37 @@
 {
-  "generatedAt": "2026-12-08T06:08:04.916Z",
+  "generatedAt": "2026-12-08T17:51:27.943Z",
   "formattedDate": "Tuesday, December 8, 2026",
-  "articleCount": 488,
-  "newArticlesAdded": 81,
-  "trendingCount": 138,
+  "articleCount": 563,
+  "newArticlesAdded": 75,
+  "trendingCount": 159,
   "desks": [
     {
       "desk": "Trending & Market Movers",
-      "count": 3
+      "count": 4
     },
     {
       "desk": "AI & Frontier Tech",
-      "count": 5
+      "count": 4
     },
     {
       "desk": "Stocks & Equities",
-      "count": 3
+      "count": 2
     },
     {
       "desk": "Macro & Banking",
-      "count": 5
+      "count": 3
     },
     {
       "desk": "Indian Markets & Dalal St",
-      "count": 4
+      "count": 5
     },
     {
       "desk": "Crypto & Digital Assets",
-      "count": 4
+      "count": 0
     },
     {
       "desk": "Energy & Critical Commodities",
-      "count": 5
+      "count": 2
     },
     {
       "desk": "Private Equity & VC",
@@ -51,31 +51,27 @@
     },
     {
       "desk": "Policy & Rate Cuts",
-      "count": 1
+      "count": 4
     },
     {
       "desk": "India News",
       "count": 6
     },
     {
-      "desk": "World & Geopolitics",
-      "count": 6
-    },
-    {
-      "desk": "Politics",
-      "count": 3
+      "desk": "World & Politics",
+      "count": 8
     },
     {
       "desk": "Cricket & Sports",
-      "count": 9
+      "count": 8
     },
     {
       "desk": "Entertainment",
-      "count": 9
+      "count": 10
     },
     {
       "desk": "Auto & Mobility",
-      "count": 4
+      "count": 5
     },
     {
       "desk": "Education & Careers",
