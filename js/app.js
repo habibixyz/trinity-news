@@ -732,6 +732,7 @@ class TrinityMarketsApp {
 
   renderHomeView() {
     this.renderBreakingTicker();
+    this.renderDailyBriefBanner();
     this.renderMarketSnapshot();
     this.renderBriefingHero();
     this.renderBriefingCalendar();
@@ -743,6 +744,99 @@ class TrinityMarketsApp {
     this.renderHomeAds();
     this.renderMacroRadar();
     this.renderPerspectivesList();
+  }
+
+  renderDailyBriefBanner() {
+    const container = document.getElementById('dailyBriefBanner');
+    if (!container) return;
+
+    const all = this.getAllArticles();
+    if (!all.length) {
+      container.innerHTML = '';
+      return;
+    }
+
+    // Pick up to 5 diverse top stories across desks for a 60-second scan
+    const preferredOrder = [
+      'indian-markets',
+      'stocks-and-equities',
+      'crypto-and-digital-assets',
+      'macro-and-banking',
+      'india',
+      'world',
+      'ai-and-frontier-tech',
+      'cricket-and-sports',
+      'entertainment'
+    ];
+    const picked = [];
+    const usedIds = new Set();
+
+    for (const slug of preferredOrder) {
+      if (picked.length >= 5) break;
+      const match = all.find(a => a.categorySlug === slug && !usedIds.has(a.id));
+      if (match) {
+        picked.push(match);
+        usedIds.add(match.id);
+      }
+    }
+    for (const a of all) {
+      if (picked.length >= 5) break;
+      if (!usedIds.has(a.id)) {
+        picked.push(a);
+        usedIds.add(a.id);
+      }
+    }
+
+    this._dailyBriefStories = picked;
+    const isCollapsed = localStorage.getItem('trinity_daily_brief_collapsed') === '1';
+    const todayLabel = new Date().toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
+
+    container.innerHTML = `
+      <div class="daily-brief-head">
+        <div class="daily-brief-title-wrap">
+          <span class="daily-brief-kicker">⚡ 60-SECOND DAILY BRIEF</span>
+          <span class="daily-brief-date">${todayLabel} &bull; India + Global</span>
+        </div>
+        <div class="daily-brief-actions">
+          <button class="daily-brief-listen-btn" onclick="window.trinityApp.play60SecondBrief()" title="Listen to 60-Second Audio Brief">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            <span>Listen (60s)</span>
+          </button>
+          <button class="daily-brief-toggle-btn" onclick="window.trinityApp.toggleDailyBrief()" title="${isCollapsed ? 'Expand' : 'Collapse'}">
+            ${isCollapsed ? 'Show Brief' : 'Minimize'}
+          </button>
+        </div>
+      </div>
+      ${isCollapsed ? '' : `
+        <div class="daily-brief-grid">
+          ${picked.map((a, idx) => `
+            <a href="#/article/${a.slug || a.id}" class="daily-brief-item">
+              <div class="daily-brief-item-top">
+                <span class="daily-brief-num">0${idx + 1}</span>
+                <span class="daily-brief-cat">${this.escapeHtml(a.category || 'Brief')}</span>
+              </div>
+              <div class="daily-brief-headline">${this.escapeHtml(a.title)}</div>
+            </a>
+          `).join('')}
+        </div>
+      `}
+    `;
+  }
+
+  toggleDailyBrief() {
+    const next = localStorage.getItem('trinity_daily_brief_collapsed') === '1' ? '0' : '1';
+    localStorage.setItem('trinity_daily_brief_collapsed', next);
+    this.renderDailyBriefBanner();
+  }
+
+  play60SecondBrief() {
+    const stories = this._dailyBriefStories || [];
+    if (!stories.length) return;
+    const script = [
+      'Welcome to the TRINITY9 60-Second Daily Brief. Here are today’s top five developments across India and Global markets.',
+      ...stories.map((s, i) => `Number ${i + 1}, ${s.category || 'News'}: ${s.title}. ${s.subtitle || ''}`)
+    ].join(' ');
+    audioService.speakText(script, 'TRINITY9 60-SECOND BRIEF');
   }
 
   renderBreakingTicker() {
@@ -767,7 +861,7 @@ class TrinityMarketsApp {
     const strip = document.getElementById('webStoriesStrip');
     if (!strip) return;
 
-    const visualSlugs = new Set(['bollywood', 'hollywood', 'paparazzi', 'cricket-and-sports', 'auto', 'viral', 'trending']);
+    const visualSlugs = new Set(['entertainment', 'cricket-and-sports', 'auto', 'trending']);
     const all = this.getAllArticles();
     let stories = all.filter(a => visualSlugs.has(a.categorySlug) && a.image).slice(0, 10);
     if (stories.length < 6) stories = all.filter(a => a.image).slice(0, 10);
@@ -1518,6 +1612,104 @@ class TrinityMarketsApp {
   }
 
   /* ==================== PAGE VIEW 2: Dedicated Standalone Article Page ==================== */
+  renderArticleMarketContext(article) {
+    if (!article) return '';
+    const rawData = this.marketService ? this.marketService.getMarkets() : MARKET_DATA;
+    if (!Array.isArray(rawData) || !rawData.length) return '';
+
+    const text = `${article.title || ''} ${article.subtitle || ''} ${(article.content || '').replace(/<[^>]+>/g, ' ')}`.toLowerCase();
+
+    const rules = [
+      { re: /\b(bitcoin|btc)\b/, syms: ['BTC-USD', 'BTC'] },
+      { re: /\b(ethereum|eth)\b/, syms: ['ETH-USD', 'ETH'] },
+      { re: /\b(solana|sol)\b/, syms: ['SOL-USD', 'SOL'] },
+      { re: /\b(nvidia|nvda)\b/, syms: ['NVDA'] },
+      { re: /\b(apple|aapl)\b/, syms: ['AAPL'] },
+      { re: /\b(tesla|tsla)\b/, syms: ['TSLA'] },
+      { re: /\b(microsoft|msft)\b/, syms: ['MSFT'] },
+      { re: /\b(google|alphabet|googl)\b/, syms: ['GOOGL'] },
+      { re: /\b(amazon|amzn)\b/, syms: ['AMZN'] },
+      { re: /\b(meta|facebook)\b/, syms: ['META'] },
+      { re: /\b(nifty|dalal street|nse)\b/, syms: ['NIFTY50', 'NIFTY'] },
+      { re: /\b(sensex|bse)\b/, syms: ['SENSEX'] },
+      { re: /\b(reliance)\b/, syms: ['RELIANCE', 'RELIANCE.NS'] },
+      { re: /\b(tcs)\b/, syms: ['TCS', 'TCS.NS'] },
+      { re: /\b(hdfc)\b/, syms: ['HDFCBANK', 'HDFCBANK.NS'] },
+      { re: /\b(infosys|infy)\b/, syms: ['INFY'] },
+      { re: /\b(gold|bullion|mcx gold)\b/, syms: ['GOLD'] },
+      { re: /\b(crude|brent|opec|oil price)\b/, syms: ['BRENT'] },
+      { re: /\b(nasdaq|ai stocks|tech stocks|semiconductor)\b/, syms: ['NASDAQ'] },
+      { re: /\b(s&p 500|wall street|fed|federal reserve|treasury|yields)\b/, syms: ['SP500'] },
+      { re: /\b(dollar|dxy|rupee|forex)\b/, syms: ['DXY'] }
+    ];
+
+    const matched = [];
+    const seenSym = new Set();
+    const findAsset = (symlist) => rawData.find(m => symlist.includes(m.symbol));
+
+    for (const rule of rules) {
+      if (matched.length >= 3) break;
+      if (rule.re.test(text)) {
+        const asset = findAsset(rule.syms);
+        if (asset && !seenSym.has(asset.symbol)) {
+          seenSym.add(asset.symbol);
+          matched.push(asset);
+        }
+      }
+    }
+
+    // Category-level fallback only for financial/markets/macro desks
+    if (matched.length === 0) {
+      const catFallbacks = {
+        'crypto-and-digital-assets': ['BTC-USD', 'ETH-USD'],
+        'indian-markets': ['NIFTY50', 'SENSEX'],
+        'stocks-and-equities': ['SP500', 'NASDAQ'],
+        'macro-and-banking': ['SP500', 'US10Y'],
+        'energy-and-commodities': ['GOLD', 'BRENT']
+      };
+      const fb = catFallbacks[article.categorySlug];
+      if (fb) {
+        for (const sym of fb) {
+          const asset = rawData.find(m => m.symbol === sym);
+          if (asset && !seenSym.has(asset.symbol)) {
+            seenSym.add(asset.symbol);
+            matched.push(asset);
+          }
+        }
+      }
+    }
+
+    if (matched.length === 0) return '';
+
+    return `
+      <div class="article-market-context" aria-label="Live Market Context">
+        <div class="amc-header">
+          <span class="amc-kicker">● LIVE MARKET CONTEXT</span>
+          <a href="#/charts" class="amc-screener-link">Open Terminal Charts &rarr;</a>
+        </div>
+        <div class="amc-grid">
+          ${matched.map(m => {
+            const spark = this.chartService ? this.chartService.generateSvgSparkline(m.value, m.symbol, m.positive, 110, 26) : '';
+            return `
+              <div class="amc-card" onclick="window.trinityApp.selectAssetAndGoToCharts('${m.symbol}')" title="Open ${this.escapeHtml(m.name || m.symbol)} chart">
+                <div class="amc-card-top">
+                  <span class="amc-sym">${this.escapeHtml(m.symbol)}</span>
+                  ${this.renderTrendBadge(m.change, m.positive)}
+                </div>
+                <div class="amc-price">${this.escapeHtml(m.value)}</div>
+                <div class="amc-spark">${spark}</div>
+                <div class="amc-foot">
+                  <span class="amc-name">${this.escapeHtml(m.name || m.symbol)}</span>
+                  <button class="btn-explain-move compact" onclick="event.stopPropagation(); window.trinityApp.openExplainMove('${m.symbol}')" title="Explain why ${this.escapeHtml(m.symbol)} moved">⚡ Why?</button>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      </div>
+    `;
+  }
+
   async renderArticleView(slug) {
     const container = document.getElementById('standaloneArticleContainer');
     if (!container) return;
@@ -1682,6 +1874,9 @@ class TrinityMarketsApp {
               </div>
             </div>
           </header>
+
+          <!-- Live Market Context (Auto-Linked Mini-Charts) -->
+          ${this.renderArticleMarketContext(article)}
 
           <!-- Key Takeaways -->
           ${article.takeaways && article.takeaways.length ? `

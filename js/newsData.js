@@ -84,16 +84,16 @@ export const CATEGORY_MAP = {
     leadTicker: "NIFTY 50: 25,380.45 (+0.62%)"
   },
   "world": {
-    name: "World & Geopolitics",
-    tagline: "International Affairs, Diplomacy, Global Conflicts & Cross-Border Developments",
+    name: "World & Politics",
+    tagline: "International Affairs, Geopolitics, Diplomacy, Parliament & Policy",
     icon: "🌍",
-    leadTicker: "Global Pulse: Active"
+    leadTicker: "World & Politics Desk: Live"
   },
   "politics": {
-    name: "Politics",
-    tagline: "Parliament, Elections, Policy Debates & Cabinet Decisions",
+    name: "World & Politics",
+    tagline: "International Affairs, Geopolitics, Diplomacy, Parliament & Policy",
     icon: "🏛️",
-    leadTicker: "Policy Desk: Live"
+    leadTicker: "World & Politics Desk: Live"
   },
   "cricket-and-sports": {
     name: "Cricket & Sports",

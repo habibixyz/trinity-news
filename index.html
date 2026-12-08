@@ -71,7 +71,7 @@
      crossorigin="anonymous"></script>
 
   <!-- Main Stylesheet (root-absolute + automatic retry fallback) -->
-  <link id="trinityMainStylesheet" rel="stylesheet" href="/styles/main.css?v=27.6" onerror="if(!this.dataset.retried){this.dataset.retried='1';this.href='/styles/main.css?v=27.6&amp;t='+Date.now();}">
+  <link id="trinityMainStylesheet" rel="stylesheet" href="/styles/main.css?v=27.7" onerror="if(!this.dataset.retried){this.dataset.retried='1';this.href='/styles/main.css?v=27.7&amp;t='+Date.now();}">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><polygon points=%2250,5 95,85 5,85%22 fill=%22%23ffffff%22/><circle cx=%2250%22 cy=%2255%22 r=%2215%22 fill=%22%23000000%22/></svg>">
 
   <!-- Vercel Web Analytics -->
@@ -181,11 +181,7 @@
         </a>
 
         <a href="#/category/world" class="sidebar-link" data-route="category/world">
-          <span>World &amp; Geopolitics</span>
-        </a>
-
-        <a href="#/category/politics" class="sidebar-link" data-route="category/politics">
-          <span>Politics</span>
+          <span>World &amp; Politics</span>
         </a>
 
         <a href="#/category/stocks-and-equities" class="sidebar-link" data-route="category/stocks-and-equities">
@@ -294,8 +290,7 @@
           <a href="#/" class="desk-strip-pill active" data-desk="all">Top News</a>
           <a href="#/trending" class="desk-strip-pill breaking-pill" data-desk="trending">Breaking &amp; Live</a>
           <a href="#/category/india" class="desk-strip-pill" data-desk="india">India</a>
-          <a href="#/category/world" class="desk-strip-pill" data-desk="world">World</a>
-          <a href="#/category/politics" class="desk-strip-pill" data-desk="politics">Politics</a>
+          <a href="#/category/world" class="desk-strip-pill" data-desk="world">World &amp; Politics</a>
           <a href="#/category/stocks-and-equities" class="desk-strip-pill" data-desk="stocks-and-equities">Business &amp; Markets</a>
           <a href="#/category/cricket-and-sports" class="desk-strip-pill" data-desk="cricket-and-sports">Cricket &amp; Sports</a>
           <a href="#/category/entertainment" class="desk-strip-pill" data-desk="entertainment">Entertainment</a>
@@ -311,12 +306,15 @@
         <!-- Desktop 2-Column Portal Layout (Main Feed + Sticky Right Rail) -->
         <div class="portal-desktop-grid">
           <div class="portal-main-col">
+            <!-- 0. 60-Second Daily Brief Banner (Morning Brew x Bloomberg Terminal) -->
+            <section class="daily-brief-banner" id="dailyBriefBanner" aria-label="60-Second Daily Brief"></section>
+
             <!-- 1. Latest News & Top Dispatches (All News Desks - Above the Fold) -->
             <div class="news-feed-section" style="margin-top: 0.25rem;">
               <div class="section-head" style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 0.75rem;">
                 <div>
                   <h2 class="section-title">Latest News &amp; Top Dispatches <span id="articleCountBadge"></span></h2>
-                  <p class="section-subtitle">24/7 Real-Time Coverage &middot; India, World, Politics, Finance, Bollywood, Hollywood, Sports &amp; Auto</p>
+                  <p class="section-subtitle">24/7 Real-Time Coverage &middot; India, World, Politics, Finance, Entertainment, Sports &amp; Auto</p>
                 </div>
                 <div id="autonomousSyncStatusBadge" style="font-family: var(--font-mono); font-size: 0.72rem; color: #10b981; display: inline-flex; align-items: center; gap: 0.35rem; border: 1px solid rgba(16, 185, 129, 0.3); padding: 0.25rem 0.6rem; border-radius: 4px; background: rgba(16, 185, 129, 0.05);">
                   <span style="width: 7px; height: 7px; border-radius: 50%; background: #10b981; display: inline-block;"></span>
@@ -337,7 +335,7 @@
               <div class="section-head" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.85rem;">
                 <div>
                   <h2 class="section-title" style="font-size:1.15rem;">Visual Web Stories</h2>
-                  <p class="section-subtitle" style="font-size:0.75rem;">Swipeable 9:16 Stories &middot; Bollywood, Paparazzi, Cricket &amp; Viral</p>
+                  <p class="section-subtitle" style="font-size:0.75rem;">Swipeable 9:16 Stories &middot; Entertainment, Cricket &amp; Sports</p>
                 </div>
                 <span style="font-family:var(--font-mono);font-size:0.65rem;color:#ef4444;font-weight:800;letter-spacing:0.06em;">TAP TO VIEW</span>
               </div>
@@ -558,8 +556,7 @@
           <div class="footer-heading">News Desks</div>
           <ul class="footer-links-list">
             <li><a href="#/category/india">India News</a></li>
-            <li><a href="#/category/world">World &amp; Geopolitics</a></li>
-            <li><a href="#/category/politics">Politics</a></li>
+            <li><a href="#/category/world">World &amp; Politics</a></li>
             <li><a href="#/category/stocks-and-equities">Business &amp; Markets</a></li>
             <li><a href="#/category/cricket-and-sports">Cricket &amp; Sports</a></li>
             <li><a href="#/category/entertainment">Entertainment</a></li>
@@ -671,7 +668,7 @@
   </div>
 
   <!-- Scripts -->
-  <script type="module" src="/js/app.js?v=27.6"></script>
+  <script type="module" src="/js/app.js?v=27.7"></script>
 
   <!-- Sidebar toggle script (inline, no module dependency) -->
   <script>

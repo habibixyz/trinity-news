@@ -404,7 +404,7 @@ const DESKS = [
     slug: 'india',
     feedUrls: [
       'https://www.hindustantimes.com/feeds/rss/india-news/rssfeed.xml',
-      'https://www.livemint.com/rss/news',
+      'https://indianexpress.com/section/india/feed/',
       'https://www.news18.com/commonfeeds/v1/eng/rss/india.xml'
     ],
     query: 'india+news+delhi+mumbai+parliament+supreme+court',
@@ -418,40 +418,25 @@ const DESKS = [
     articleCount: IS_FAST_MODE ? 2 : 6
   },
   {
-    name: 'World & Geopolitics',
+    name: 'World & Politics',
     slug: 'world',
     feedUrls: [
       'https://news.google.com/rss/headlines/section/topic/WORLD?hl=en-US&gl=US&ceid=US:en',
       'https://feeds.bbci.co.uk/news/world/rss.xml',
       'https://www.hindustantimes.com/feeds/rss/world-news/rssfeed.xml',
-      'https://www.news18.com/commonfeeds/v1/eng/rss/world.xml'
-    ],
-    query: 'world+news+global+diplomacy+summit+international',
-    author: {
-      name: 'Sonia Verma',
-      role: 'International Affairs Correspondent',
-      avatar: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=150&auto=format&fit=crop&q=80'
-    },
-    images: ['https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1200&auto=format&fit=crop&q=80'],
-    region: 'Global Desk',
-    articleCount: IS_FAST_MODE ? 2 : 6
-  },
-  {
-    name: 'Politics',
-    slug: 'politics',
-    feedUrls: [
+      'https://www.news18.com/commonfeeds/v1/eng/rss/world.xml',
       'https://www.livemint.com/rss/politics',
       'https://www.news18.com/commonfeeds/v1/eng/rss/politics.xml'
     ],
-    query: 'politics+election+parliament+policy+government',
+    query: 'world+news+geopolitics+politics+diplomacy+parliament+policy',
     author: {
-      name: 'Rohan Kulkarni',
-      role: 'Chief Political Correspondent',
-      avatar: 'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=150&auto=format&fit=crop&q=80'
+      name: 'Sonia Verma',
+      role: 'World & Political Affairs Editor',
+      avatar: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=150&auto=format&fit=crop&q=80'
     },
-    images: ['https://images.unsplash.com/photo-1541872703-74c5e44368f9?w=1200&auto=format&fit=crop&q=80'],
-    region: 'New Delhi / Capitals',
-    articleCount: IS_FAST_MODE ? 2 : 5
+    images: ['https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1200&auto=format&fit=crop&q=80'],
+    region: 'Global / Capitals',
+    articleCount: IS_FAST_MODE ? 3 : 8
   },
   {
     name: 'Cricket & Sports',
@@ -644,6 +629,22 @@ function isNearDuplicateHeadline(headline, seenTokenSets) {
   return false;
 }
 
+function isDeskMismatch(desk, headline, snippet) {
+  const slug = (desk && desk.slug) || '';
+  const text = `${headline || ''} ${snippet || ''}`;
+  if (slug === 'india') {
+    const hasIndia = /\b(india|indian|delhi|new delhi|mumbai|bengaluru|bangalore|chennai|kolkata|hyderabad|pune|ahmedabad|modi|bjp|congress|rbi|lok sabha|rajya sabha|supreme court|parliament|maharashtra|karnataka|tamil nadu|uttar pradesh|kerala|odisha|gujarat|bihar|assam|rajasthan|punjab|rupee|sebi|isro|nifty|sensex|aadhaar|upi)\b/i.test(text);
+    const hasForeignDomestic = /\b(trump|biden|white house|u\.s\.|united states|pentagon|ukraine|zelensky|kyiv|putin|kremlin|gaza|israel|netanyahu|starmer|downing street|xi jinping|european union|brussels|canada|australia)\b/i.test(text);
+    if (!hasIndia && hasForeignDomestic) return true;
+  }
+  if (slug === 'indian-markets') {
+    const hasIndianMarket = /\b(india|indian|nse|bse|nifty|sensex|sebi|rbi|rupee|inr|dalal|mumbai|crore|lakh|adani|reliance|tcs|infosys|hdfc|icici|sbi|wipro|tata|maruti|zomato|paytm)\b/i.test(text);
+    const hasForeignOnly = /\b(wall street|dow jones|nasdaq|s&p 500|federal reserve|ecb|bank of england)\b/i.test(text);
+    if (!hasIndianMarket && hasForeignOnly) return true;
+  }
+  return false;
+}
+
 // Scrape helper for any RSS feed or query (fetches candidate pool & picks highest-importance stories without cross-desk or semantic duplicates)
 async function scrapeNewsItems(desk, limit = 6, globalSeenHeadlines = new Set(), globalSeenTokenSets = []) {
   const seenHeadlines = new Set();
@@ -688,6 +689,7 @@ async function scrapeNewsItems(desk, limit = 6, globalSeenHeadlines = new Set(),
 
         if (!headline || headline.length < 24) continue;
         if (isLowQualityOrSpam(headline, snippet)) continue;
+        if (isDeskMismatch(desk, headline, snippet)) continue;
         const normKey = headline.toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 42);
         if (seenHeadlines.has(normKey) || globalSeenHeadlines.has(normKey)) continue;
         if (isNearDuplicateHeadline(headline, globalSeenTokenSets)) continue;
