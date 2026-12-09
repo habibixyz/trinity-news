@@ -1,11 +1,11 @@
 {
-  "updatedAt": "2026-12-08T23:02:11.650Z",
+  "updatedAt": "2026-12-09T02:58:45.178Z",
   "kpis": [
     {
       "id": "sentiment",
       "label": "Market Sentiment",
-      "value": "7 / 100",
-      "change": "+1 pts (24h)",
+      "value": "5 / 100",
+      "change": "-2 pts (24h)",
       "subtext": "Extreme Fear · 24h Sentiment Gauge",
       "positive": false,
       "icon": "⚡"
@@ -31,8 +31,8 @@
     {
       "id": "derivatives-oi",
       "label": "Derivatives OI",
-      "value": "$94.85B",
-      "change": "Vol $299.32B",
+      "value": "$92.38B",
+      "change": "Vol $286.76B",
       "subtext": "Top 25 Exchanges · Live Perpetuals",
       "positive": true,
       "icon": "📈"
@@ -56,10 +56,10 @@
     "positive": false
   },
   "cryptoFearGreed": {
-    "score": 7,
+    "score": 5,
     "rating": "Extreme Fear",
-    "delta": 1,
-    "deltaFormatted": "+1 pts",
+    "delta": -2,
+    "deltaFormatted": "-2 pts",
     "positive": false
   },
   "worldEquities": {
@@ -142,19 +142,19 @@
       "symbol": "^N225",
       "name": "Nikkei 225",
       "region": "Japan",
-      "priceFormatted": "60,012.33",
-      "changePct": 0.65,
-      "changeFormatted": "+0.65%",
-      "positive": true
+      "priceFormatted": "59,438.66",
+      "changePct": -0.96,
+      "changeFormatted": "-0.96%",
+      "positive": false
     },
     {
       "symbol": "^HSI",
       "name": "Hang Seng",
       "region": "Hong Kong",
-      "priceFormatted": "22,552.78",
-      "changePct": 0.9,
-      "changeFormatted": "+0.90%",
-      "positive": true
+      "priceFormatted": "22,364.85",
+      "changePct": -0.83,
+      "changeFormatted": "-0.83%",
+      "positive": false
     }
   ],
   "moneyFlows": [
@@ -221,17 +221,17 @@
     {
       "id": "crypto",
       "bucket": "Crypto & Digital Assets",
-      "proxy": "Total Cap $1.76T",
+      "proxy": "Total Cap $1.75T",
       "icon": "₿",
-      "changePct": -3.04,
-      "changeFormatted": "-3.04%",
-      "volumeFormatted": "$71.85B",
+      "changePct": -2.44,
+      "changeFormatted": "-2.44%",
+      "volumeFormatted": "$67.15B",
       "direction": "Outflow",
       "positive": false,
       "note": "BTC Dominance: 54.4%"
     }
   ],
-  "flowNarrative": "Global mood is cautious — Stocks show Fear (31/100) while Crypto sits in Extreme Fear (7/100). Today, money is flowing fastest into US Tech & AI Equities (+0.86%) and Emerging Markets & India (+0.67%), while rotating out of Crypto & Digital Assets (-3.04%).",
+  "flowNarrative": "Global mood is cautious — Stocks show Fear (31/100) while Crypto sits in Extreme Fear (5/100). Today, money is flowing fastest into US Tech & AI Equities (+0.86%) and Emerging Markets & India (+0.67%), while rotating out of Crypto & Digital Assets (-2.44%).",
   "etfs": [
     {
       "ticker": "IBIT",
@@ -355,27 +355,27 @@
       "positive": true
     },
     "dxy": {
-      "price": 104.74,
-      "chgPct": 0.09,
-      "positive": true
-    },
-    "oil": {
-      "price": 82.28,
+      "price": 104.73,
       "chgPct": -0.01,
       "positive": false
     },
+    "oil": {
+      "price": 82.1,
+      "chgPct": -0.23,
+      "positive": false
+    },
     "gold": {
-      "price": 3783.6,
-      "chgPct": -0.36,
+      "price": 3768.6,
+      "chgPct": -0.75,
       "positive": false
     }
   },
   "cryptoGlobal": {
-    "totalMarketCap": "$1.76T",
-    "totalVolume24h": "$71.85B",
-    "marketCapChange24h": -3.04,
+    "totalMarketCap": "$1.75T",
+    "totalVolume24h": "$67.15B",
+    "marketCapChange24h": -2.44,
     "btcDominance": "54.4%",
-    "ethDominance": "10.0%"
+    "ethDominance": "9.9%"
   },
   "centralBanks": [
     {
@@ -383,12 +383,12 @@
       "centralBank": "US Federal Reserve (FOMC)",
       "currentRate": "3.75% – 4.00%",
       "policyStance": "Restrictive / Hold",
-      "metricLabel": "Market-Implied Easing Signal (3M T-Bill)",
-      "metricValue": "0%",
-      "barPct": 0,
+      "metricLabel": "Target Midpoint",
+      "metricValue": "--",
+      "barPct": 50,
       "inflationRate": "3.26% Core PCE (2026-10)",
       "growthOutlook": "4.3% Real GDP (2026-07)",
-      "context": "Official FOMC target range (as of 2026-12-08); 3M Treasury yield at 4.25%."
+      "context": "Official FOMC target range (as of latest); 3M Treasury yield at 4.25%."
     },
     {
       "id": "rbi",
@@ -408,11 +408,11 @@
       "currentRate": "2.50%",
       "policyStance": "Deposit Facility Rate",
       "metricLabel": "Real Rate vs HICP Inflation",
-      "metricValue": "-1.51%",
-      "barPct": 42,
+      "metricValue": "--",
+      "barPct": 50,
       "inflationRate": "4.01% HICP (2026-10)",
       "growthOutlook": "1.41% Real GDP (2025)",
-      "context": "Official ECB Deposit Facility Rate (2026-12-08) & Eurozone HICP."
+      "context": "Official ECB Deposit Facility Rate (latest) & Eurozone HICP."
     },
     {
       "id": "boe",
@@ -420,7 +420,7 @@
       "currentRate": "4.00%",
       "policyStance": "Official Bank Rate",
       "metricLabel": "Real Rate vs UK CPI",
-      "metricValue": "+0.58%",
+      "metricValue": "--",
       "barPct": 50,
       "inflationRate": "3.42% CPI (2025-03)",
       "growthOutlook": "1.39% Real GDP (2025)",
@@ -428,7 +428,7 @@
     }
   ],
   "_meta": {
-    "btcPrice": 47512.84,
+    "btcPrice": 47051.14,
     "usdInr": 92.525,
     "sources": [
       "Alternative.me",
