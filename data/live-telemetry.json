@@ -383,9 +383,9 @@
       "centralBank": "US Federal Reserve (FOMC)",
       "currentRate": "3.75% – 4.00%",
       "policyStance": "Restrictive / Hold",
-      "metricLabel": "Market-Implied Easing Signal (3M T-Bill)",
-      "metricValue": "0%",
-      "barPct": 0,
+      "metricLabel": "Target Midpoint",
+      "metricValue": "--",
+      "barPct": 50,
       "inflationRate": "3.26% Core PCE (2026-10)",
       "growthOutlook": "4.3% Real GDP (2026-07)",
       "context": "Official FOMC target range (as of 2026-12-09); 3M Treasury yield at 4.24%."
@@ -408,8 +408,8 @@
       "currentRate": "2.50%",
       "policyStance": "Deposit Facility Rate",
       "metricLabel": "Real Rate vs HICP Inflation",
-      "metricValue": "-1.51%",
-      "barPct": 42,
+      "metricValue": "--",
+      "barPct": 50,
       "inflationRate": "4.01% HICP (2026-10)",
       "growthOutlook": "1.41% Real GDP (2025)",
       "context": "Official ECB Deposit Facility Rate (2026-12-09) & Eurozone HICP."
@@ -427,6 +427,88 @@
       "context": "Official BoE Bank Rate (05 Nov 26) with UK CPI & Real GDP."
     }
   ],
+  "wealthBenchmarks": {
+    "historyUpdatedAt": "2026-12-09T19:33:53.821Z",
+    "history": {
+      "2019": {
+        "goldUsdOz": 1319.7,
+        "sp500": 2704.1,
+        "nasdaq": 7281.74,
+        "nifty50": 10792.5,
+        "btcUsd": 3457.79,
+        "usdInr": 71.12
+      },
+      "2020": {
+        "goldUsdOz": 1582.9,
+        "sp500": 3225.52,
+        "nasdaq": 9150.94,
+        "nifty50": 11201.75,
+        "btcUsd": 9350.53,
+        "usdInr": 71.64
+      },
+      "2021": {
+        "goldUsdOz": 1847.3,
+        "sp500": 3714.24,
+        "nasdaq": 13070.69,
+        "nifty50": 14529.15,
+        "btcUsd": 33114.36,
+        "usdInr": 72.91
+      },
+      "2022": {
+        "goldUsdOz": 1795,
+        "sp500": 4515.55,
+        "nasdaq": 14239.88,
+        "nifty50": 16793.9,
+        "btcUsd": 38483.13,
+        "usdInr": 75.04
+      },
+      "2023": {
+        "goldUsdOz": 1836.7,
+        "sp500": 4076.6,
+        "nasdaq": 11584.55,
+        "nifty50": 17303.95,
+        "btcUsd": 23139.28,
+        "usdInr": 81.58
+      },
+      "2024": {
+        "goldUsdOz": 2048.4,
+        "sp500": 4845.65,
+        "nasdaq": 15164.01,
+        "nifty50": 21982.8,
+        "btcUsd": 42582.61,
+        "usdInr": 83.11
+      },
+      "2025": {
+        "goldUsdOz": 2812.5,
+        "sp500": 6040.53,
+        "nasdaq": 19627.44,
+        "nifty50": 22124.7,
+        "btcUsd": 102405.02,
+        "usdInr": 86.65
+      },
+      "2026": {
+        "goldUsdOz": 4745.1,
+        "sp500": 6939.03,
+        "nasdaq": 23461.82,
+        "nifty50": 25178.65,
+        "btcUsd": 78621.12,
+        "usdInr": 91.68
+      }
+    },
+    "current": {
+      "goldUsdOz": 3751.9,
+      "goldUsdPerGram": 120.63,
+      "goldInrPer10g": 111491,
+      "sp500": 7197.77,
+      "nasdaq": 23840.34,
+      "nifty50": 25963.35,
+      "btcUsd": 49573.75,
+      "btcChgPct": 4.03,
+      "usdInr": 92.43,
+      "indiaCpiYoY": null,
+      "usPceYoY": null
+    }
+  },
   "_meta": {
     "btcPrice": 50149.89,
     "usdInr": 92.427,
