@@ -3214,48 +3214,114 @@ class TrinityMarketsApp {
   }
 
   /* ==================== PAGE VIEW 9: Dedicated Morning Briefing Page ==================== */
-  renderBriefingView() {
+  renderBriefingView(skipFetch = false) {
     const container = document.getElementById('briefingPageContainer');
     if (!container) return;
 
-    const allArticles = this.getAllArticles().slice(0, 10);
+    const lt = this.state.liveTelemetry;
+    const isStale = !lt?.updatedAt || (Date.now() - new Date(lt.updatedAt).getTime() > 90000);
+    if (!skipFetch && (!lt || isStale) && !this.state.liveTelemetryLoading) {
+      this.loadLiveDashboardTelemetry(false);
+    }
+
+    const all = this.getAllArticles();
+    // Pick top 10 trending-first dispatches with diverse categories
+    const prioritized = [...all.filter(a => a.isTrending), ...all.filter(a => !a.isTrending)];
+    const seen = new Set();
+    const allArticles = [];
+    for (const a of prioritized) {
+      const id = a.slug || a.id;
+      if (!id || seen.has(id)) continue;
+      seen.add(id);
+      allArticles.push(a);
+      if (allArticles.length >= 10) break;
+    }
+    this._dailyBriefStories = allArticles.slice(0, 5);
+
     const now = new Date();
     const dateStr = now.toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+    const bySym = new Map((lt?.worldIndices || []).map(i => [i.symbol, i]));
+    const nifty = bySym.get('^NSEI');
+    const sp500 = bySym.get('^GSPC');
+    const gold = lt?.macro?.gold;
+    const oil = lt?.macro?.oil;
+    const usdInr = lt?.macro?.usdInr;
+    const btcPrice = lt?.wealthBenchmarks?.current?.btcUsd || lt?._meta?.btcPrice;
+    const stockFg = lt?.stockFearGreed;
+
+    const pulseTiles = [
+      { label: 'NIFTY 50', val: nifty?.priceFormatted || '--', chg: nifty?.changeFormatted || '', pos: nifty?.positive ?? true },
+      { label: 'S&P 500', val: sp500?.priceFormatted || '--', chg: sp500?.changeFormatted || '', pos: sp500?.positive ?? true },
+      { label: 'Gold (oz)', val: gold?.price ? `$${Number(gold.price).toLocaleString('en-US', { maximumFractionDigits: 1 })}` : '--', chg: gold ? `${gold.chgPct >= 0 ? '+' : ''}${gold.chgPct}%` : '', pos: gold?.positive ?? true },
+      { label: 'WTI Oil', val: oil?.price ? `$${Number(oil.price).toFixed(2)}` : '--', chg: oil ? `${oil.chgPct >= 0 ? '+' : ''}${oil.chgPct}%` : '', pos: oil?.positive ?? true },
+      { label: 'USD / INR', val: usdInr ? `₹${Number(usdInr).toFixed(2)}` : '--', chg: 'FX Spot', pos: true },
+      { label: 'Bitcoin', val: btcPrice ? `$${Math.round(btcPrice).toLocaleString('en-US')}` : '--', chg: stockFg ? `Stocks Mood ${stockFg.score}/100` : '', pos: true }
+    ];
 
     container.innerHTML = `
       <div class="sector-hero-banner">
         <div class="sector-hero-content">
-          <div class="sector-meta-badge">DAILY EDITION BRIEFING</div>
+          <div class="sector-meta-badge">DAILY EDITION BRIEFING &bull; ${this.escapeHtml(dateStr.toUpperCase())}</div>
           <h1 class="sector-title">The Daily Morning Briefing</h1>
-          <p class="sector-tagline">${dateStr} • Top 10 Dispatches &amp; Key Market Stories</p>
+          <p class="sector-tagline">Today's 10 essential stories across India, global markets, policy &amp; technology — scannable in 90 seconds.</p>
+        </div>
+        <div class="briefing-hero-actions">
+          <button type="button" class="btn-scrape-now" onclick="window.trinityApp.play60SecondBrief()" style="background:#10b981;color:#042f2e;border-color:#10b981;font-weight:800;">Listen Audio Brief</button>
+          <a href="#/wealth" class="btn-scrape-now">Morning Card PNG &rarr;</a>
+          <a href="#/data" class="btn-scrape-now">World Money Flow</a>
         </div>
       </div>
 
-      <div class="section-head">
-        <div>
-          <h2 class="section-title">Today's 10 Key Dispatches</h2>
-          <p class="section-subtitle">Curated Daily News &amp; Market Summaries</p>
-        </div>
-      </div>
-
-      <div style="display: flex; flex-direction: column; gap: 1.5rem; margin-top: 2rem;">
-        ${allArticles.map((art, idx) => `
-          <div class="wire-full-card">
-            <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 0.5rem;">
-              <span class="wire-tag">DISPATCH #${idx + 1} • ${art.category}</span>
-              <span style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-muted);">${art.readTime}</span>
-            </div>
-            <h3 style="font-family: var(--font-serif); font-size: 1.4rem; font-weight: 700; margin-bottom: 0.5rem;">
-              <a href="#/article/${art.slug || art.id}">${art.title}</a>
-            </h3>
-            <p style="color: var(--text-secondary); line-height: 1.55; margin-bottom: 1rem;">
-              ${art.subtitle}
-            </p>
-            <div style="display: flex; gap: 1rem; align-items: center;">
-              <a href="#/article/${art.slug || art.id}" class="btn-scrape-now">Read Full Dispatch →</a>
-            </div>
+      <div class="briefing-pulse-strip">
+        ${pulseTiles.map(t => `
+          <div class="briefing-pulse-pill">
+            <span class="briefing-pulse-lbl">${this.escapeHtml(t.label)}</span>
+            <span class="briefing-pulse-val">${this.escapeHtml(t.val)}</span>
+            ${t.chg ? `<span class="briefing-pulse-chg ${t.pos ? 'pos' : 'neg'}">${this.escapeHtml(t.chg)}</span>` : ''}
           </div>
         `).join('')}
+      </div>
+
+      <div class="section-head" style="margin-top: 1.5rem;">
+        <div>
+          <h2 class="section-title">Today's 10 Key Dispatches</h2>
+          <p class="section-subtitle">${lt?.flowNarrative ? this.escapeHtml(lt.flowNarrative) : 'Curated daily news and key takeaways'}</p>
+        </div>
+        <a href="/archive.html" class="btn-scrape-now">Full Archive (${all.length}) &rarr;</a>
+      </div>
+
+      <div class="briefing-list">
+        ${allArticles.map((art, idx) => {
+          const slug = art.slug || art.id;
+          const takeaways = Array.isArray(art.takeaways) ? art.takeaways.slice(0, 2) : [];
+          return `
+            <article class="briefing-item-card">
+              <a href="#/article/${slug}" class="briefing-item-media">
+                <img src="${art.image || 'https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=900&auto=format&fit=crop&q=85'}" alt="${this.escapeHtml(art.title)}" loading="lazy" referrerpolicy="no-referrer">
+              </a>
+              <div class="briefing-item-body">
+                <div class="briefing-item-meta">
+                  <span class="briefing-num">#${String(idx + 1).padStart(2, '0')}</span>
+                  <span class="wire-tag">${this.escapeHtml(art.category || 'News')}</span>
+                  <span>${this.escapeHtml(art.date || 'Today')}</span>
+                  <span>&bull; ${this.escapeHtml(art.readTime || '4 min read')}</span>
+                </div>
+                <h3 class="briefing-item-title">
+                  <a href="#/article/${slug}">${this.escapeHtml(art.title)}</a>
+                </h3>
+                ${art.subtitle ? `<p class="briefing-item-sub">${this.escapeHtml(art.subtitle)}</p>` : ''}
+                ${takeaways.length ? `
+                  <ul class="briefing-takeaways">
+                    ${takeaways.map(t => `<li>${this.escapeHtml(t)}</li>`).join('')}
+                  </ul>
+                ` : ''}
+                <div class="briefing-item-foot">
+                  <a href="#/article/${slug}" class="btn-scrape-now">Read Full Dispatch &rarr;</a>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join('')}
       </div>
     `;
   }
@@ -4123,6 +4189,10 @@ ${lt.flowNarrative ? `**Today's Global Market Context**: ${lt.flowNarrative}\n` 
       const termEl = document.getElementById('viewTerminal');
       if (termEl && !termEl.classList.contains('hidden') && this.state.aiTerminalQuery) {
         this.updateAITerminalResults(this.state.aiTerminalQuery);
+      }
+      const briefEl = document.getElementById('viewBriefing');
+      if (briefEl && !briefEl.classList.contains('hidden')) {
+        this.renderBriefingView(true);
       }
     }
   }
