@@ -1404,6 +1404,7 @@ function generateSeoFiles(articles, desks, newArticles = articles) {
   // 1. Standard sitemap.xml (Clean crawlable URLs only — no #/ hash fragments)
   const staticUrls = [
     { loc: `${baseUrl}/`, changefreq: 'hourly', priority: '1.0' },
+    { loc: `${baseUrl}/wealth.html`, changefreq: 'daily', priority: '0.9' },
     { loc: `${baseUrl}/about.html`, changefreq: 'monthly', priority: '0.6' },
     { loc: `${baseUrl}/privacy.html`, changefreq: 'monthly', priority: '0.6' },
     { loc: `${baseUrl}/terms.html`, changefreq: 'monthly', priority: '0.5' },

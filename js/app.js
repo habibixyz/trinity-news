@@ -28,6 +28,7 @@ import { NewsScraperService } from './newsScraperService.js';
 import { GeminiArticleService } from './geminiArticleService.js';
 import { ChartService } from './chartService.js';
 import { audioService } from './audioService.js';
+import { renderWealthAndMorningView } from './wealthPulse.js';
 import { aiCopilotService } from './aiCopilotService.js';
 import { calendarService } from './calendarService.js';
 import { ExplainMoveService } from './explainMoveService.js';
@@ -44,7 +45,7 @@ class TrinityMarketsApp {
         savedBookmarks = JSON.parse(localStorage.getItem('trinity_bookmarks') || '[]');
         savedWatchlist = JSON.parse(localStorage.getItem('trinity_watchlist') || '["BTC-USD", "NVDA", "NIFTY50", "GOLD"]');
       }
-    } catch {}
+    } catch { }
 
     this.state = {
       theme: savedTheme,
@@ -105,7 +106,7 @@ class TrinityMarketsApp {
     // Register self-healing Service Worker and purge any legacy stale caches
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.register('/sw.js').then(reg => {
-        reg.update().catch(() => {});
+        reg.update().catch(() => { });
         console.log('[TRINITY] Service Worker active with scope:', reg.scope);
       }).catch(err => {
         console.warn('[TRINITY] Service Worker registration note:', err.message);
@@ -114,9 +115,9 @@ class TrinityMarketsApp {
     if ('caches' in window) {
       caches.keys().then(keys => {
         keys.forEach(k => {
-          if (k !== 'trinity9-v28-clean') caches.delete(k).catch(() => {});
+          if (k !== 'trinity9-v28-clean') caches.delete(k).catch(() => { });
         });
-      }).catch(() => {});
+      }).catch(() => { });
     }
   }
 
@@ -158,7 +159,7 @@ class TrinityMarketsApp {
           this.updateArticleCountBadge(edition.length);
           try {
             localStorage.setItem('trinity_ai_articles_v3', JSON.stringify(edition));
-          } catch {}
+          } catch { }
 
           // Ingest metadata if available
           try {
@@ -170,7 +171,7 @@ class TrinityMarketsApp {
                 console.log(`[TRINITY] 🔥 ${meta.trendingCount} trending high-velocity dispatches active`);
               }
             }
-          } catch {}
+          } catch { }
 
           this.startAutonomousLiveWatcher();
           this.reRenderCurrentRoute();
@@ -362,8 +363,13 @@ class TrinityMarketsApp {
       description = 'TRINITY9 delivers 24/7 breaking news and authoritative analysis across India, World, Politics, Finance, Stocks, Crypto, Bollywood, Hollywood, Paparazzi, Sports, Tech & Auto.',
       image = 'https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?w=1200&auto=format&fit=crop&q=80',
       type = 'website',
-      article = null
+      article = null,
+      canonicalUrl = null
     } = options;
+
+    const cleanCanonical = canonicalUrl || (article
+      ? `https://www.trinity9.online/news/${article.slug || article.id}.html`
+      : 'https://www.trinity9.online/');
 
     document.title = title;
 
@@ -371,7 +377,7 @@ class TrinityMarketsApp {
     if (metaDesc) metaDesc.setAttribute('content', description);
 
     const canonical = document.getElementById('canonical-url');
-    if (canonical) canonical.setAttribute('href', window.location.href);
+    if (canonical) canonical.setAttribute('href', cleanCanonical);
 
     const ogTitle = document.getElementById('meta-og-title');
     if (ogTitle) ogTitle.setAttribute('content', title);
@@ -383,7 +389,7 @@ class TrinityMarketsApp {
     if (ogType) ogType.setAttribute('content', type);
 
     const ogUrl = document.getElementById('meta-og-url');
-    if (ogUrl) ogUrl.setAttribute('content', window.location.href);
+    if (ogUrl) ogUrl.setAttribute('content', cleanCanonical);
 
     const ogImg = document.getElementById('meta-og-image');
     if (ogImg) ogImg.setAttribute('content', image);
@@ -465,11 +471,11 @@ class TrinityMarketsApp {
         const isTerminalMatch = (routeAttr === 'terminal' || routeAttr === 'search') && (hash === 'terminal' || hash.startsWith('terminal') || hash === 'search' || hash.startsWith('search'));
         const isSwapMatch = (routeAttr === 'swap' || routeAttr === 'bridge') && (hash === 'swap' || hash.startsWith('swap') || hash === 'bridge' || hash.startsWith('bridge'));
         const isMatch = (routeAttr === 'home' && (!hash || hash === '/' || hash === 'home')) ||
-                        isChartsMatch ||
-                        isTerminalMatch ||
-                        isSwapMatch ||
-                        (routeAttr && hash === routeAttr) ||
-                        (routeAttr && hash.startsWith(routeAttr));
+          isChartsMatch ||
+          isTerminalMatch ||
+          isSwapMatch ||
+          (routeAttr && hash === routeAttr) ||
+          (routeAttr && hash.startsWith(routeAttr));
         btn.classList.toggle('active', isMatch);
       });
 
@@ -502,6 +508,14 @@ class TrinityMarketsApp {
         this.updateSEO({
           title: "Institutional Data & ETF Dashboard | TRINITY MARKETS",
           description: "Real-time macroeconomic telemetry, sector heatmaps, ETF flows, and rate decision analytics."
+        });
+      } else if (hash === 'wealth' || hash.startsWith('wealth') || hash === 'pulse' || hash.startsWith('pulse')) {
+        this.showView('viewWealth');
+        this.renderWealthView();
+        this.updateSEO({
+          title: "Real Wealth Check & Morning Market Card | TRINITY9",
+          description: "Measure your salary, raise, or portfolio in Gold, USD, NIFTY 50, S&P 500 & Bitcoin and download your daily Morning Market Card.",
+          canonicalUrl: "https://www.trinity9.online/wealth.html"
         });
       } else if (hash === 'research' || hash.startsWith('research')) {
         this.showView('viewResearch');
@@ -645,7 +659,7 @@ class TrinityMarketsApp {
       if (localStorage.getItem('trinity9_cookie_consent') === '1') return;
       const bar = document.getElementById('cookieConsentBar');
       if (bar) bar.classList.remove('hidden');
-    } catch {}
+    } catch { }
   }
 
   renderLegalView(page) {
@@ -1006,8 +1020,8 @@ class TrinityMarketsApp {
       </div>
       <div class="briefing-snapshot-grid">
         ${snapshotAssets.map(m => {
-          const sparklineSvg = this.chartService ? this.chartService.generateSvgSparkline(m.value, m.symbol, m.positive, 125, 28, m.sparkline7d) : '';
-          return `
+      const sparklineSvg = this.chartService ? this.chartService.generateSvgSparkline(m.value, m.symbol, m.positive, 125, 28, m.sparkline7d) : '';
+      return `
             <div class="briefing-snapshot-card" onclick="window.trinityApp.selectAssetAndGoToCharts('${m.symbol}')" title="Analyze ${m.name || m.symbol} in Pro Chart Studio">
               <div class="snapshot-card-top">
                 <span class="snapshot-sym">${m.symbol}</span>
@@ -1026,7 +1040,7 @@ class TrinityMarketsApp {
               </div>
             </div>
           `;
-        }).join('')}
+    }).join('')}
       </div>
     `;
   }
@@ -1071,14 +1085,14 @@ class TrinityMarketsApp {
         <div class="narrative-takeaways">
           <div class="narrative-takeaways-title">Executive Takeaways & Direct Market Impact</div>
           <ul class="narrative-takeaways-list">
-            ${leadArticle.takeaways && leadArticle.takeaways.length > 0 
-              ? leadArticle.takeaways.slice(0, 3).map(t => `<li>${t}</li>`).join('') 
-              : `
+            ${leadArticle.takeaways && leadArticle.takeaways.length > 0
+        ? leadArticle.takeaways.slice(0, 3).map(t => `<li>${t}</li>`).join('')
+        : `
                 <li><strong>Liquidity Expansion:</strong> Global M2 money supply accelerates past $108T as Fed, ECB, and RBI ease reserves simultaneously.</li>
                 <li><strong>Duration Compression:</strong> 10-Year sovereign yields reflect declining risk-free hurdle rates, forcing treasuries into high-dividend equities.</li>
                 <li><strong>Hard Asset Premium:</strong> Physical gold spot ($4,360+) and programmatic digital bearer assets command sovereign reserve inflows.</li>
               `
-            }
+      }
           </ul>
         </div>
 
@@ -1124,11 +1138,11 @@ class TrinityMarketsApp {
 
         <div class="what-matters-list">
           ${top5.map((item, idx) => {
-            const num = String(idx + 1).padStart(2, '0');
-            const isHigh = idx < 3 || item.isTrending;
-            const itemSlug = `#/article/${item.slug || item.id}`;
+      const num = String(idx + 1).padStart(2, '0');
+      const isHigh = idx < 3 || item.isTrending;
+      const itemSlug = `#/article/${item.slug || item.id}`;
 
-            return `
+      return `
               <div class="what-matters-item">
                 <div class="what-matters-num">${num}</div>
                 <div class="what-matters-body">
@@ -1141,7 +1155,7 @@ class TrinityMarketsApp {
                 </div>
               </div>
             `;
-          }).join('')}
+    }).join('')}
         </div>
       </div>
     `;
@@ -1181,10 +1195,10 @@ class TrinityMarketsApp {
 
       <div class="calendar-table-rows">
         ${events.map(evt => {
-          const impactLevel = evt.impact === 'CRITICAL' || evt.impact === 'HIGH' ? 'high' : (evt.impact === 'MEDIUM' ? 'medium' : 'low');
-          const impactLabel = evt.impact === 'CRITICAL' ? 'HIGH IMPACT' : (evt.impact || 'MEDIUM');
+      const impactLevel = evt.impact === 'CRITICAL' || evt.impact === 'HIGH' ? 'high' : (evt.impact === 'MEDIUM' ? 'medium' : 'low');
+      const impactLabel = evt.impact === 'CRITICAL' ? 'HIGH IMPACT' : (evt.impact || 'MEDIUM');
 
-          return `
+      return `
             <div class="calendar-event-row">
               <div class="calendar-col-time">${evt.time || '14:00 EST'}</div>
               <div class="calendar-col-event">
@@ -1203,7 +1217,7 @@ class TrinityMarketsApp {
               </div>
             </div>
           `;
-        }).join('')}
+    }).join('')}
       </div>
 
       <div style="margin-top: 1rem; display: flex; justify-content: flex-end;">
@@ -1284,9 +1298,9 @@ class TrinityMarketsApp {
         </a>
       </div>
       ${radarAssets.map(m => {
-        const sparklineSvg = this.chartService ? this.chartService.generateSvgSparkline(m.value, m.symbol, m.positive, 160, 38) : '';
+      const sparklineSvg = this.chartService ? this.chartService.generateSvgSparkline(m.value, m.symbol, m.positive, 160, 38) : '';
 
-        return `
+      return `
           <div class="sparkline-radar-card" onclick="window.trinityApp.selectAssetAndGoToCharts('${m.symbol}')" title="Analyze ${m.name || m.symbol} in Pro Chart Studio">
             <div class="radar-card-top">
               <span class="radar-card-sym">${m.symbol}</span>
@@ -1298,7 +1312,7 @@ class TrinityMarketsApp {
             </div>
           </div>
         `;
-      }).join('')}
+    }).join('')}
     `;
   }
 
@@ -1330,8 +1344,8 @@ class TrinityMarketsApp {
       <div class="macro-radar-wrapper">
         <div class="rate-cut-cards-grid">
           ${RATE_CUT_TRACKER.map(cb => {
-            const probNum = parseInt(cb.cutProbability25bps) || 50;
-            return `
+      const probNum = parseInt(cb.cutProbability25bps) || 50;
+      return `
               <div class="rate-cut-card">
                 <div class="rate-cut-header">
                   <div>
@@ -1359,7 +1373,7 @@ class TrinityMarketsApp {
                 <p class="cb-context">${cb.context}</p>
               </div>
             `;
-          }).join('')}
+    }).join('')}
         </div>
 
         <div class="events-ledger-card">
@@ -1773,8 +1787,8 @@ class TrinityMarketsApp {
         </div>
         <div class="amc-grid">
           ${matched.map(m => {
-            const spark = this.chartService ? this.chartService.generateSvgSparkline(m.value, m.symbol, m.positive, 110, 26, m.sparkline7d) : '';
-            return `
+      const spark = this.chartService ? this.chartService.generateSvgSparkline(m.value, m.symbol, m.positive, 110, 26, m.sparkline7d) : '';
+      return `
               <div class="amc-card" onclick="window.trinityApp.selectAssetAndGoToCharts('${m.symbol}')" title="Open ${this.escapeHtml(m.name || m.symbol)} chart">
                 <div class="amc-card-top">
                   <span class="amc-sym">${this.escapeHtml(m.symbol)}</span>
@@ -1788,7 +1802,7 @@ class TrinityMarketsApp {
                 </div>
               </div>
             `;
-          }).join('')}
+    }).join('')}
         </div>
       </div>
     `;
@@ -1802,67 +1816,67 @@ class TrinityMarketsApp {
     const mentionsCrypto = /\b(bitcoin|btc|ethereum|eth|solana|sol|crypto|wallet|self-custody|blockchain|ledger|coinbase|binance)\b/i.test(text);
     const mentionsTax = /\b(tax|irs|capital gains|filing|audit|compliance|accounting|report)\b/i.test(text);
 
-    if (!isCryptoDesk && !mentionsCrypto && !(isTaxOrFinanceDesk && mentionsTax)) return '';
+    if (isCryptoDesk || mentionsCrypto || (isTaxOrFinanceDesk && mentionsTax)) {
+      const mentionsCustody = /\b(wallet|self-custody|cold storage|hack|breach|ledger|seed phrase|quantum)\b/i.test(text);
+      let useCoinLedger = false;
+      if (mentionsTax && !mentionsCustody) {
+        useCoinLedger = true;
+      } else if (!mentionsCustody) {
+        const seed = (article.slug || article.id || '').length;
+        useCoinLedger = seed % 2 === 1;
+      }
 
-    // Pick CoinLedger for tax/exchange/trading context, Ledger for custody/hack context, or alternate cleanly
-    const mentionsCustody = /\b(wallet|self-custody|cold storage|hack|breach|ledger|seed phrase|quantum)\b/i.test(text);
-    let useCoinLedger = false;
-    if (mentionsTax && !mentionsCustody) {
-      useCoinLedger = true;
-    } else if (!mentionsCustody) {
-      const seed = (article.slug || article.id || '').length;
-      useCoinLedger = seed % 2 === 1;
-    }
+      if (useCoinLedger) {
+        return `
+          <aside class="partner-tool-card" aria-label="Partner Tax Resource">
+            <div class="partner-tool-top">
+              <span class="partner-badge">PARTNER RESOURCE &bull; SPONSORED</span>
+              <a href="/disclaimer.html" class="partner-disclosure-link">Affiliate Disclosure</a>
+            </div>
+            <div class="partner-tool-body">
+              <a href="https://coinledger.io?fpr=trinity9" target="_blank" rel="sponsored noopener noreferrer" class="partner-banner-link">
+                <img src="/assets/coinledger-banner.jpg" alt="CoinLedger Crypto Taxes Done In Minutes" class="partner-banner-img" loading="lazy">
+              </a>
+              <div class="partner-tool-copy">
+                <div class="partner-tool-title">Crypto Taxes Done in Minutes with CoinLedger</div>
+                <p class="partner-tool-desc">Import trades automatically and generate tax reports fast. Use code <strong>CRYPTOTAX10</strong> for <strong>10% off</strong>. TRINITY9 may earn a commission at no extra cost to you.</p>
+              </div>
+              <a href="https://coinledger.io?fpr=trinity9" target="_blank" rel="sponsored noopener noreferrer" class="partner-cta-btn">
+                Get 10% Off &rarr;
+              </a>
+            </div>
+          </aside>
+        `;
+      }
 
-    if (useCoinLedger) {
       return `
-        <aside class="partner-tool-card" aria-label="Partner Tax Resource">
+        <aside class="partner-tool-card" aria-label="Partner Security Resource">
           <div class="partner-tool-top">
             <span class="partner-badge">PARTNER RESOURCE &bull; SPONSORED</span>
             <a href="/disclaimer.html" class="partner-disclosure-link">Affiliate Disclosure</a>
           </div>
           <div class="partner-tool-body">
-            <a href="https://coinledger.io?fpr=trinity9" target="_blank" rel="sponsored noopener noreferrer" class="partner-banner-link">
-              <img src="/assets/coinledger-banner.jpg" alt="CoinLedger Crypto Taxes Done In Minutes" class="partner-banner-img" loading="lazy">
-            </a>
-            <div class="partner-tool-copy">
-              <div class="partner-tool-title">Crypto Taxes Done in Minutes with CoinLedger</div>
-              <p class="partner-tool-desc">Import trades automatically and generate tax reports fast. Use code <strong>CRYPTOTAX10</strong> for <strong>10% off</strong>. TRINITY9 may earn a commission at no extra cost to you.</p>
+            <div class="partner-tool-thumb" aria-hidden="true">
+              <svg width="40" height="40" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="8" y="6" width="22" height="36" rx="4" fill="#111827" stroke="#10b981" stroke-width="2"/>
+                <rect x="13" y="12" width="12" height="12" rx="2" fill="#050507" stroke="#34d399" stroke-width="1.5"/>
+                <circle cx="19" cy="33" r="3" fill="#10b981"/>
+                <path d="M27 22H36C38.2 22 40 23.8 40 26V36C40 38.2 38.2 40 36 40H24" stroke="#6ee7b7" stroke-width="2" stroke-linecap="round"/>
+                <path d="M16 18L18 20L22 16" stroke="#10b981" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
             </div>
-            <a href="https://coinledger.io?fpr=trinity9" target="_blank" rel="sponsored noopener noreferrer" class="partner-cta-btn">
-              Get 10% Off &rarr;
+            <div class="partner-tool-copy">
+              <div class="partner-tool-title">Protect Your Crypto Off Exchanges with Ledger</div>
+              <p class="partner-tool-desc">Keep Bitcoin, Ethereum, and Solana private keys offline in cold storage. TRINITY9 may earn a commission at no extra cost to you.</p>
+            </div>
+            <a href="https://shop.ledger.com/?r=60993ea1317a&tracker=trinity9" target="_blank" rel="sponsored noopener noreferrer" class="partner-cta-btn">
+              Explore Ledger &rarr;
             </a>
           </div>
         </aside>
       `;
     }
-
-    return `
-      <aside class="partner-tool-card" aria-label="Partner Security Resource">
-        <div class="partner-tool-top">
-          <span class="partner-badge">PARTNER RESOURCE &bull; SPONSORED</span>
-          <a href="/disclaimer.html" class="partner-disclosure-link">Affiliate Disclosure</a>
-        </div>
-        <div class="partner-tool-body">
-          <div class="partner-tool-thumb" aria-hidden="true">
-            <svg width="40" height="40" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <rect x="8" y="6" width="22" height="36" rx="4" fill="#111827" stroke="#10b981" stroke-width="2"/>
-              <rect x="13" y="12" width="12" height="12" rx="2" fill="#050507" stroke="#34d399" stroke-width="1.5"/>
-              <circle cx="19" cy="33" r="3" fill="#10b981"/>
-              <path d="M27 22H36C38.2 22 40 23.8 40 26V36C40 38.2 38.2 40 36 40H24" stroke="#6ee7b7" stroke-width="2" stroke-linecap="round"/>
-              <path d="M16 18L18 20L22 16" stroke="#10b981" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </div>
-          <div class="partner-tool-copy">
-            <div class="partner-tool-title">Protect Your Crypto Off Exchanges with Ledger</div>
-            <p class="partner-tool-desc">Keep Bitcoin, Ethereum, and Solana private keys offline in cold storage. TRINITY9 may earn a commission at no extra cost to you.</p>
-          </div>
-          <a href="https://shop.ledger.com/?r=60993ea1317a&tracker=trinity9" target="_blank" rel="sponsored noopener noreferrer" class="partner-cta-btn">
-            Explore Ledger &rarr;
-          </a>
-        </div>
-      </aside>
-    `;
+    return '';
   }
 
   async renderArticleView(slug) {
@@ -1906,7 +1920,7 @@ class TrinityMarketsApp {
         await this.articlesLoadPromise;
         all = this.getAllArticles();
         article = findMatch(all) || findArticleBySlugOrId(slug, this.scraperService ? this.scraperService.getArticles() : [], this.state.aiArticles || []);
-      } catch (e) {}
+      } catch (e) { }
     }
 
     // Safety fallback: direct fetch of daily-edition.json
@@ -1921,7 +1935,7 @@ class TrinityMarketsApp {
             this.updateArticleCountBadge(directList.length);
           }
         }
-      } catch (e) {}
+      } catch (e) { }
     }
 
     if (!article) {
@@ -2337,8 +2351,8 @@ class TrinityMarketsApp {
 
       <div class="news-cards-grid">
         ${(() => {
-          const usedGridImages = new Set();
-          return articles.map(story => {
+        const usedGridImages = new Set();
+        return articles.map(story => {
           const auth = this.getSafeAuthor(story.author);
           const cardImg = this.getUniqueGridImage(story, usedGridImages);
           return `
@@ -2378,7 +2392,7 @@ class TrinityMarketsApp {
           </article>
         `;
         }).join('');
-        })()}
+      })()}
       </div>
     `;
   }
@@ -2604,21 +2618,21 @@ class TrinityMarketsApp {
                   </td>
                 </tr>
               ` : filtered.map(m => {
-                const isSelected = m.symbol === activeAsset?.symbol;
-                const starActive = watchlist.includes(m.symbol);
-                const isPos1h = (m.change1h || '').startsWith('+');
-                const isPos7d = (m.change7d || '').startsWith('+');
+      const isSelected = m.symbol === activeAsset?.symbol;
+      const starActive = watchlist.includes(m.symbol);
+      const isPos1h = (m.change1h || '').startsWith('+');
+      const isPos7d = (m.change7d || '').startsWith('+');
 
-                const rawDisp = (primaryTab === 'Crypto' && this.state.cryptoCurrency === 'INR' && m.rawPrice && this.marketService)
-                  ? this.marketService.formatInrPrice(m.rawPrice)
-                  : m.value;
-                const displayPrice = rawDisp.startsWith('$') || rawDisp.startsWith('₹') 
-                  ? rawDisp 
-                  : (m.category === 'India' || m.symbol.includes('INR') ? `₹${rawDisp}` : `$${rawDisp}`);
+      const rawDisp = (primaryTab === 'Crypto' && this.state.cryptoCurrency === 'INR' && m.rawPrice && this.marketService)
+        ? this.marketService.formatInrPrice(m.rawPrice)
+        : m.value;
+      const displayPrice = rawDisp.startsWith('$') || rawDisp.startsWith('₹')
+        ? rawDisp
+        : (m.category === 'India' || m.symbol.includes('INR') ? `₹${rawDisp}` : `$${rawDisp}`);
 
-                const sparklineSvg = this.chartService ? this.chartService.generateSvgSparkline(m.value, m.symbol, m.positive, 120, 36, m.sparkline7d) : '';
+      const sparklineSvg = this.chartService ? this.chartService.generateSvgSparkline(m.value, m.symbol, m.positive, 120, 36, m.sparkline7d) : '';
 
-                return `
+      return `
                   <tr class="screener-row ${isSelected ? 'active-chart-row' : ''}" onclick="window.trinityApp.selectAssetForProChart('${m.symbol}')" title="Click to view interactive chart for ${m.name || m.symbol}">
                     <td class="screener-rank-cell">
                       <div class="screener-rank-wrap">
@@ -2665,7 +2679,7 @@ class TrinityMarketsApp {
                     </td>
                   </tr>
                 `;
-              }).join('')}
+    }).join('')}
             </tbody>
           </table>
         </div>
@@ -2683,19 +2697,19 @@ class TrinityMarketsApp {
               ${subFilter === 'Watchlist' ? 'No assets in your Watchlist yet.' : 'No assets match your search.'}
             </div>
           ` : filtered.map(m => {
-            const isSelected = m.symbol === activeAsset?.symbol;
-            const rawMobDisp = (primaryTab === 'Crypto' && this.state.cryptoCurrency === 'INR' && m.rawPrice && this.marketService)
-              ? this.marketService.formatInrPrice(m.rawPrice)
-              : m.value;
-            const displayPrice = rawMobDisp.startsWith('$') || rawMobDisp.startsWith('₹')
-              ? rawMobDisp
-              : (m.category === 'India' || m.symbol.includes('INR') ? `₹${rawMobDisp}` : `$${rawMobDisp}`);
-            const miniSpark = this.chartService ? this.chartService.generateSvgSparkline(m.value, m.symbol, m.positive, 64, 22, m.sparkline7d) : '';
-            const shortSym = m.symbol.replace(/-USD$|-INR$|\.NS$/i, '');
-            const iconHtml = m.image
-              ? `<img src="${m.image}" alt="${shortSym}" style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;" loading="lazy">`
-              : shortSym.slice(0, 3);
-            return `
+      const isSelected = m.symbol === activeAsset?.symbol;
+      const rawMobDisp = (primaryTab === 'Crypto' && this.state.cryptoCurrency === 'INR' && m.rawPrice && this.marketService)
+        ? this.marketService.formatInrPrice(m.rawPrice)
+        : m.value;
+      const displayPrice = rawMobDisp.startsWith('$') || rawMobDisp.startsWith('₹')
+        ? rawMobDisp
+        : (m.category === 'India' || m.symbol.includes('INR') ? `₹${rawMobDisp}` : `$${rawMobDisp}`);
+      const miniSpark = this.chartService ? this.chartService.generateSvgSparkline(m.value, m.symbol, m.positive, 64, 22, m.sparkline7d) : '';
+      const shortSym = m.symbol.replace(/-USD$|-INR$|\.NS$/i, '');
+      const iconHtml = m.image
+        ? `<img src="${m.image}" alt="${shortSym}" style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;" loading="lazy">`
+        : shortSym.slice(0, 3);
+      return `
               <div class="cmc-token-row ${isSelected ? 'active-chart-row' : ''}" onclick="window.trinityApp.selectAssetForProChart('${m.symbol}'); window.scrollTo({top: 0, behavior: 'smooth'});">
                 <span class="cmc-rank">${m.rank || '--'}</span>
                 <div class="cmc-asset-col">
@@ -2712,7 +2726,7 @@ class TrinityMarketsApp {
                 </div>
               </div>
             `;
-          }).join('')}
+    }).join('')}
         </div>
       </div>
     `;
@@ -2787,14 +2801,14 @@ class TrinityMarketsApp {
       <div class="cg-strip-label">📊 CRYPTO SECTORS (24H)</div>
       <div class="cg-strip-scroll">
         ${cats.map(c => {
-          const pos = c.change24h >= 0;
-          return `
+      const pos = c.change24h >= 0;
+      return `
             <div class="cg-sector-chip">
               <span class="cg-sector-name">${this.escapeHtml(c.label)}</span>
               <span class="cg-chg ${pos ? 'pos' : 'neg'}">${pos ? '+' : ''}${c.change24h.toFixed(2)}%</span>
             </div>
           `;
-        }).join('')}
+    }).join('')}
       </div>
     `;
   }
@@ -2847,7 +2861,7 @@ class TrinityMarketsApp {
         fngEl.textContent = telemetry.fngText;
         fngEl.className = `stat-pill-badge ${telemetry.fngClass}`;
       }
-    } catch {}
+    } catch { }
   }
 
   selectAssetForProChart(symbol) {
@@ -2885,7 +2899,7 @@ class TrinityMarketsApp {
     this.state.watchlist = list;
     try {
       localStorage.setItem('trinity_watchlist', JSON.stringify(list));
-    } catch {}
+    } catch { }
 
     if (this.state.currentRoute === 'charts' || this.state.currentRoute === 'markets') {
       this.renderMarketsView();
@@ -2986,9 +3000,9 @@ class TrinityMarketsApp {
 
         <!-- Signature Intelligence: Explain This Move Inline Section (Section 5 of Brief) -->
         ${(() => {
-          const exp = this.explainMoveService ? this.explainMoveService.explainMove(ticker.symbol, this.getAllArticles()) : null;
-          if (!exp) return '';
-          return `
+        const exp = this.explainMoveService ? this.explainMoveService.explainMove(ticker.symbol, this.getAllArticles()) : null;
+        if (!exp) return '';
+        return `
             <div style="margin-top: 2rem; background: var(--bg-primary); border: 1px solid var(--border-subtle); border-radius: 4px; padding: 1.5rem;">
               <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; border-bottom: 1px solid var(--border-subtle); padding-bottom: 0.75rem; flex-wrap: wrap; gap: 0.5rem;">
                 <div style="font-family: var(--font-mono); font-size: 0.78rem; font-weight: 800; color: #10b981; letter-spacing: 0.06em; text-transform: uppercase; display: flex; align-items: center; gap: 0.4rem;">
@@ -3043,7 +3057,7 @@ class TrinityMarketsApp {
               </div>
             </div>
           `;
-        })()}
+      })()}
       </div>
 
       <div class="section-head">
@@ -3254,9 +3268,9 @@ class TrinityMarketsApp {
     if (!container) return;
 
     const allArticles = this.getAllArticles();
-    const pmArticles = allArticles.filter(a => 
-      (a.category || '').toLowerCase().includes('private') || 
-      (a.category || '').toLowerCase().includes('real estate') || 
+    const pmArticles = allArticles.filter(a =>
+      (a.category || '').toLowerCase().includes('private') ||
+      (a.category || '').toLowerCase().includes('real estate') ||
       (a.tags || []).some(t => t.toLowerCase().includes('pe') || t.toLowerCase().includes('vc') || t.toLowerCase().includes('buyout') || t.toLowerCase().includes('credit'))
     );
 
@@ -3344,10 +3358,10 @@ class TrinityMarketsApp {
 
         <div class="news-cards-grid" style="margin-top: 1.25rem;">
           ${displayArticles.map(art => {
-            const safeArt = this.getSafeArticle(art);
-            const slug = `#/article/${safeArt.slug || safeArt.id}`;
-            const auth = this.getSafeAuthor(safeArt.author);
-            return `
+      const safeArt = this.getSafeArticle(art);
+      const slug = `#/article/${safeArt.slug || safeArt.id}`;
+      const auth = this.getSafeAuthor(safeArt.author);
+      return `
               <article class="story-card">
                 <a href="${slug}" class="story-media">
                   <img src="${safeArt.image}" alt="${safeArt.title}" loading="lazy">
@@ -3378,7 +3392,7 @@ class TrinityMarketsApp {
                 </div>
               </article>
             `;
-          }).join('')}
+    }).join('')}
         </div>
       </div>
     `;
@@ -3469,17 +3483,17 @@ class TrinityMarketsApp {
     return rawMarkets.find(m => {
       const sym = m.symbol.toUpperCase();
       const name = (m.name || '').toUpperCase();
-      return q === sym || 
-             q.includes(sym) || 
-             (sym.length > 2 && q.includes(sym.replace(/[^A-Z0-9]/g, ''))) ||
-             (name && q.includes(name)) ||
-             (q.includes('BITCOIN') && sym.includes('BTC')) ||
-             (q.includes('ETHEREUM') && sym.includes('ETH')) ||
-             (q.includes('SOLANA') && sym.includes('SOL')) ||
-             (q.includes('GOLD') && sym.includes('GOLD')) ||
-             (q.includes('NVIDIA') && sym.includes('NVDA')) ||
-             (q.includes('TREASURY') && sym.includes('US10Y')) ||
-             (q.includes('DOLLAR') && sym.includes('DXY'));
+      return q === sym ||
+        q.includes(sym) ||
+        (sym.length > 2 && q.includes(sym.replace(/[^A-Z0-9]/g, ''))) ||
+        (name && q.includes(name)) ||
+        (q.includes('BITCOIN') && sym.includes('BTC')) ||
+        (q.includes('ETHEREUM') && sym.includes('ETH')) ||
+        (q.includes('SOLANA') && sym.includes('SOL')) ||
+        (q.includes('GOLD') && sym.includes('GOLD')) ||
+        (q.includes('NVIDIA') && sym.includes('NVDA')) ||
+        (q.includes('TREASURY') && sym.includes('US10Y')) ||
+        (q.includes('DOLLAR') && sym.includes('DXY'));
     });
   }
 
@@ -3567,9 +3581,9 @@ class TrinityMarketsApp {
 
       <!-- Dynamic Content Body -->
       <div id="aiTerminalBody" class="ai-terminal-content-body">
-        ${cleanQuery 
-          ? this.renderAITerminalResultsHtml(cleanQuery, matchedAsset, matchingArticles) 
-          : this.renderAITerminalInitialStateHtml(rawMarkets, terminalArticles)}
+        ${cleanQuery
+        ? this.renderAITerminalResultsHtml(cleanQuery, matchedAsset, matchingArticles)
+        : this.renderAITerminalInitialStateHtml(rawMarkets, terminalArticles)}
       </div>
     `;
 
@@ -3970,13 +3984,13 @@ ${headlinesList}
       try {
         const res = await fetch(`/api/telemetry${force ? '?force=1' : ''}`, { cache: 'no-store' });
         if (res.ok) data = await res.json();
-      } catch {}
+      } catch { }
 
       if (!data || data.error) {
         try {
           const staticRes = await fetch(`data/live-telemetry.json?t=${Date.now()}`, { cache: 'no-store' });
           if (staticRes.ok) data = await staticRes.json();
-        } catch {}
+        } catch { }
       }
 
       if (data && !data.error) {
@@ -3990,7 +4004,24 @@ ${headlinesList}
       if (viewEl && !viewEl.classList.contains('hidden')) {
         this.renderDataDashboardView(true);
       }
+      const wealthEl = document.getElementById('viewWealth');
+      if (wealthEl && !wealthEl.classList.contains('hidden')) {
+        this.renderWealthView(true);
+      }
     }
+  }
+
+  renderWealthView(skipFetch = false) {
+    const container = document.getElementById('wealthPageContainer');
+    if (!container) return;
+    const data = this.state.liveTelemetry;
+    const isStale = !data?.updatedAt || !data?.wealthBenchmarks?.history || (Date.now() - new Date(data.updatedAt).getTime() > 90000);
+    if (!skipFetch && (!data || isStale)) {
+      this.loadLiveDashboardTelemetry(false);
+    }
+    renderWealthAndMorningView(container, data || {}, {
+      showToast: (msg) => this.showToast?.(msg)
+    });
   }
 
   renderDataDashboardView(skipFetch = false) {
@@ -4126,9 +4157,9 @@ ${headlinesList}
 
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem;">
           ${moneyFlows.map(flow => {
-            const barWidth = Math.max(8, Math.round((Math.abs(flow.changePct || 0) / maxAbsFlow) * 100));
-            const color = flow.positive ? '#10b981' : '#ef4444';
-            return `
+      const barWidth = Math.max(8, Math.round((Math.abs(flow.changePct || 0) / maxAbsFlow) * 100));
+      const color = flow.positive ? '#10b981' : '#ef4444';
+      return `
               <div style="padding: 1rem; border-radius: var(--radius-sm); background: var(--bg-tertiary); border: 1px solid var(--border-subtle); display: flex; flex-direction: column; gap: 0.5rem;">
                 <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem;">
                   <span style="font-weight: 700; font-size: 0.88rem; color: var(--text-primary);">${flow.icon} ${flow.bucket}</span>
@@ -4146,7 +4177,7 @@ ${headlinesList}
                 <div style="font-size: 0.74rem; color: var(--text-secondary);">${flow.note}</div>
               </div>
             `;
-          }).join('')}
+    }).join('')}
         </div>
       </div>
 
@@ -4175,7 +4206,7 @@ ${headlinesList}
 
       <div class="data-dashboard-grid" style="display: grid; grid-template-columns: 2fr 1fr; gap: 2rem; margin-bottom: 3rem;">
         <!-- 4. ETF Flows Table -->
-        <div class="etf-flows-card" style="background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 1.5rem;">
+        <div class="etf-flows-card" style="min-width: 0; max-width: 100%; background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 1.5rem;">
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem; border-bottom: 1px solid var(--border-subtle); padding-bottom: 0.75rem; gap: 0.75rem; flex-wrap: wrap;">
             <div>
               <h3 style="font-family: var(--font-serif); font-size: 1.3rem; margin: 0; color: var(--text-primary);">Global &amp; Dalal Street ETF Flows &amp; Volume</h3>
@@ -4217,51 +4248,51 @@ ${headlinesList}
         </div>
 
         <!-- 5. Macro Liquidity, Commodities & Dalal Street Flows -->
-        <div class="liquidity-metrics-card" style="background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 1.5rem; display: flex; flex-direction: column; gap: 1rem;">
+        <div class="liquidity-metrics-card" style="min-width: 0; max-width: 100%; background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 1.5rem; display: flex; flex-direction: column; gap: 1rem;">
           <div style="border-bottom: 1px solid var(--border-subtle); padding-bottom: 0.75rem;">
             <h3 style="font-family: var(--font-serif); font-size: 1.3rem; margin: 0; color: var(--text-primary);">Safe Havens, Commodities &amp; Dalal St</h3>
             <p style="font-family: var(--font-sans); font-size: 0.78rem; color: var(--text-muted); margin: 0.2rem 0 0 0;">Sovereign Bonds, Gold, Oil &amp; Institutional Cash Flows</p>
           </div>
 
           <div style="display: flex; flex-direction: column; gap: 0.8rem;">
-            <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.7rem; background: var(--bg-tertiary); border-radius: var(--radius-sm);">
-              <div>
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.45rem; padding: 0.7rem; background: var(--bg-tertiary); border-radius: var(--radius-sm);">
+              <div style="min-width: 0; flex: 1 1 150px;">
                 <div style="font-size: 0.8rem; font-weight: 700; color: var(--text-primary);">Gold &amp; Crude Oil</div>
                 <div style="font-size: 0.7rem; color: var(--text-muted);">WTI Crude: ${macro.oil ? `$${macro.oil.price.toFixed(2)} (${macro.oil.chgPct >= 0 ? '+' : ''}${macro.oil.chgPct}%)` : '--'}</div>
               </div>
-              <div style="font-family: var(--font-mono); font-size: 0.98rem; font-weight: 800; color: ${macro.gold?.positive ? '#10b981' : '#ef4444'};">${macro.gold ? `$${macro.gold.price.toLocaleString()} (${macro.gold.chgPct >= 0 ? '+' : ''}${macro.gold.chgPct}%)` : '--'}</div>
+              <div style="font-family: var(--font-mono); font-size: 0.92rem; font-weight: 800; color: ${macro.gold?.positive ? '#10b981' : '#ef4444'};">${macro.gold ? `$${macro.gold.price.toLocaleString()} (${macro.gold.chgPct >= 0 ? '+' : ''}${macro.gold.chgPct}%)` : '--'}</div>
             </div>
 
-            <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.7rem; background: var(--bg-tertiary); border-radius: var(--radius-sm);">
-              <div>
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.45rem; padding: 0.7rem; background: var(--bg-tertiary); border-radius: var(--radius-sm);">
+              <div style="min-width: 0; flex: 1 1 150px;">
                 <div style="font-size: 0.8rem; font-weight: 700; color: var(--text-primary);">India 10Y vs US 10Y Spread</div>
                 <div style="font-size: 0.7rem; color: var(--text-muted);">IN10Y (${macro.india10y != null ? macro.india10y.toFixed(2) + '%' : '--'}) - US10Y (${macro.us10y != null ? macro.us10y.toFixed(2) + '%' : '--'})</div>
               </div>
-              <div style="font-family: var(--font-mono); font-size: 0.98rem; font-weight: 800; color: var(--text-primary);">${macro.spreadBps != null ? (macro.spreadBps >= 0 ? '+' : '') + macro.spreadBps + ' bps' : '--'}</div>
+              <div style="font-family: var(--font-mono); font-size: 0.92rem; font-weight: 800; color: var(--text-primary);">${macro.spreadBps != null ? (macro.spreadBps >= 0 ? '+' : '') + macro.spreadBps + ' bps' : '--'}</div>
             </div>
 
-            <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.7rem; background: var(--bg-tertiary); border-radius: var(--radius-sm);">
-              <div>
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.45rem; padding: 0.7rem; background: var(--bg-tertiary); border-radius: var(--radius-sm);">
+              <div style="min-width: 0; flex: 1 1 150px;">
                 <div style="font-size: 0.8rem; font-weight: 700; color: var(--text-primary);">FII/FPI Cash Net Flow</div>
                 <div style="font-size: 0.7rem; color: var(--text-muted);">Session: ${nse.asOfDate || '--'} · Foreign Institutional</div>
               </div>
-              <div style="font-family: var(--font-mono); font-size: 0.98rem; font-weight: 800; color: ${(nse.fiiNetCr || 0) >= 0 ? '#10b981' : '#ef4444'};">${nse.fiiNetFormatted || '--'}</div>
+              <div style="font-family: var(--font-mono); font-size: 0.92rem; font-weight: 800; color: ${(nse.fiiNetCr || 0) >= 0 ? '#10b981' : '#ef4444'};">${nse.fiiNetFormatted || '--'}</div>
             </div>
 
-            <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.7rem; background: var(--bg-tertiary); border-radius: var(--radius-sm);">
-              <div>
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.45rem; padding: 0.7rem; background: var(--bg-tertiary); border-radius: var(--radius-sm);">
+              <div style="min-width: 0; flex: 1 1 150px;">
                 <div style="font-size: 0.8rem; font-weight: 700; color: var(--text-primary);">DII Cash Net &amp; USD/INR</div>
                 <div style="font-size: 0.7rem; color: var(--text-muted);">FX Spot: ₹${macro.usdInr != null ? macro.usdInr.toFixed(2) : '--'}/USD · ${nse.asOfDate || '--'}</div>
               </div>
-              <div style="font-family: var(--font-mono); font-size: 0.98rem; font-weight: 800; color: ${(nse.diiNetCr || 0) >= 0 ? '#10b981' : '#ef4444'};">${nse.diiNetFormatted || '--'}</div>
+              <div style="font-family: var(--font-mono); font-size: 0.92rem; font-weight: 800; color: ${(nse.diiNetCr || 0) >= 0 ? '#10b981' : '#ef4444'};">${nse.diiNetFormatted || '--'}</div>
             </div>
 
-            <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.7rem; background: var(--bg-tertiary); border-radius: var(--radius-sm);">
-              <div>
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.45rem; padding: 0.7rem; background: var(--bg-tertiary); border-radius: var(--radius-sm);">
+              <div style="min-width: 0; flex: 1 1 150px;">
                 <div style="font-size: 0.8rem; font-weight: 700; color: var(--text-primary);">CBOE Volatility Index (VIX)</div>
                 <div style="font-size: 0.7rem; color: var(--text-muted);">Stock Market Fear Gauge (30-Day Implied)</div>
               </div>
-              <div style="font-family: var(--font-mono); font-size: 0.98rem; font-weight: 800; color: ${macro.vix?.positive ? '#10b981' : '#ef4444'};">${macro.vix?.formatted || '--'}</div>
+              <div style="font-family: var(--font-mono); font-size: 0.92rem; font-weight: 800; color: ${macro.vix?.positive ? '#10b981' : '#ef4444'};">${macro.vix?.formatted || '--'}</div>
             </div>
           </div>
 
@@ -4281,8 +4312,8 @@ ${headlinesList}
         </div>
         <div class="rate-cut-cards-grid">
           ${centralBanks.map(cb => {
-            const barPct = Number.isFinite(cb.barPct) ? cb.barPct : 50;
-            return `
+      const barPct = Number.isFinite(cb.barPct) ? cb.barPct : 50;
+      return `
               <div class="rate-cut-card">
                 <div class="rate-cut-header">
                   <div>
@@ -4310,7 +4341,47 @@ ${headlinesList}
                 <p class="cb-context">${cb.context}</p>
               </div>
             `;
-          }).join('')}
+    }).join('')}
+        </div>
+      </div>
+
+      ${this.renderDashboardPartnerTools()}
+    `;
+  }
+
+  renderDashboardPartnerTools() {
+    const offers = this.state.partnerOffers || [];
+    const pick = (re) => offers.find(o => re.test(o.brand || ''));
+    const featured = [
+      pick(/axis|hdfc/i),
+      pick(/nordvpn|surfshark/i),
+      pick(/coursera|edx/i)
+    ].filter(Boolean);
+
+    if (!featured.length) return '';
+
+    return `
+      <div style="background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 1.5rem; margin-bottom: 2.5rem;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; border-bottom: 1px solid var(--border-subtle); padding-bottom: 0.75rem; flex-wrap: wrap; gap: 0.5rem;">
+          <div>
+            <h3 style="font-family: var(--font-serif); font-size: 1.25rem; margin: 0; color: var(--text-primary);">Featured Financial &amp; Security Partners</h3>
+            <p style="font-family: var(--font-sans); font-size: 0.78rem; color: var(--text-muted); margin: 0.2rem 0 0 0;">Sponsored tools for banking, cybersecurity, and executive upskilling</p>
+          </div>
+          <a href="/disclaimer.html" style="font-family: var(--font-mono); font-size: 0.7rem; color: var(--text-muted);">SPONSORED · AFFILIATE DISCLOSURE</a>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem;">
+          ${featured.map(o => `
+            <div style="padding: 1rem; border-radius: var(--radius-sm); background: var(--bg-tertiary); border: 1px solid var(--border-subtle); display: flex; flex-direction: column; justify-content: space-between; gap: 0.75rem;">
+              <div>
+                <div style="font-family: var(--font-mono); font-size: 0.65rem; color: #10b981; font-weight: 700; margin-bottom: 0.3rem;">${this.escapeHtml(o.badge)}</div>
+                <div style="font-weight: 700; font-size: 0.92rem; color: var(--text-primary); margin-bottom: 0.35rem;">${this.escapeHtml(o.title)}</div>
+                <p style="font-size: 0.78rem; color: var(--text-secondary); margin: 0; line-height: 1.45;">${this.escapeHtml(o.description)}</p>
+              </div>
+              <a href="${this.escapeHtml(o.trackingUrl)}" target="_blank" rel="sponsored noopener noreferrer" class="partner-cta-btn" style="align-self: flex-start;">
+                ${this.escapeHtml(o.cta || 'Explore →')}
+              </a>
+            </div>
+          `).join('')}
         </div>
       </div>
     `;
@@ -4914,7 +4985,7 @@ ${headlinesList}
         fngEl.textContent = telemetry.fngText;
         fngEl.className = `stat-pill-badge ${telemetry.fngClass}`;
       }
-    } catch {}
+    } catch { }
   }
 
   renderMarketTickerBar(customData = null) {
@@ -4999,7 +5070,7 @@ ${headlinesList}
     try {
       // Use new v3 cache key with 100% unique curated high-res images
       storedAi = JSON.parse(localStorage.getItem('trinity_ai_articles_v3') || '[]');
-    } catch {}
+    } catch { }
     const scraped = this.scraperService ? this.scraperService.getArticles() : [];
 
     // Combine AI articles (100/day), curated ARTICLES fallback library, and live scraped wire items
@@ -5141,7 +5212,7 @@ ${headlinesList}
 
     const today = new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
     const citation = `${article.author?.name || 'TRINITY Intelligence Desk'}. "${article.title}." TRINITY MARKETS Journal, ${article.date || today}, ${window.location.href}.`;
-    
+
     if (navigator.clipboard) {
       navigator.clipboard.writeText(citation).then(() => {
         this.showToast('📋 Bibliographic citation copied to clipboard');

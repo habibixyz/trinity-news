@@ -127,6 +127,55 @@ async function fetchWorldBankLatest(countryCode, indicator) {
   return valid ? { value: Number(valid.value.toFixed(2)), date: String(valid.date) } : null;
 }
 
+async function fetchYahooYearlySeries(symbol) {
+  const data = await fetchJson(`https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(symbol)}?range=10y&interval=1mo`);
+  const r = data?.chart?.result?.[0];
+  const ts = r?.timestamp || [];
+  const closes = r?.indicators?.quote?.[0]?.close || [];
+  const byYear = {};
+  for (let i = 0; i < ts.length; i++) {
+    if (!Number.isFinite(closes[i])) continue;
+    const yr = new Date(ts[i] * 1000).getUTCFullYear();
+    if (yr >= 2019 && yr <= 2030 && !byYear[yr]) {
+      byYear[yr] = Number(closes[i].toFixed(2));
+    }
+  }
+  return byYear;
+}
+
+async function fetchWealthBenchmarkHistory(prevBenchmarks) {
+  const prevAge = prevBenchmarks?.historyUpdatedAt
+    ? (Date.now() - new Date(prevBenchmarks.historyUpdatedAt).getTime())
+    : Infinity;
+  if (prevBenchmarks?.history && Object.keys(prevBenchmarks.history).length >= 5 && prevAge < 12 * 3600_000) {
+    return { history: prevBenchmarks.history, historyUpdatedAt: prevBenchmarks.historyUpdatedAt };
+  }
+
+  const keys = [
+    ['goldUsdOz', 'GC=F'],
+    ['sp500', '^GSPC'],
+    ['nasdaq', '^IXIC'],
+    ['nifty50', '^NSEI'],
+    ['btcUsd', 'BTC-USD'],
+    ['usdInr', 'USDINR=X']
+  ];
+  const settled = await Promise.allSettled(keys.map(([, sym]) => fetchYahooYearlySeries(sym)));
+  const history = {};
+  for (let i = 0; i < keys.length; i++) {
+    const [field] = keys[i];
+    const res = settled[i];
+    if (res.status !== 'fulfilled' || !res.value) continue;
+    for (const [yr, val] of Object.entries(res.value)) {
+      if (!history[yr]) history[yr] = {};
+      history[yr][field] = val;
+    }
+  }
+  if (Object.keys(history).length === 0 && prevBenchmarks?.history) {
+    return { history: prevBenchmarks.history, historyUpdatedAt: prevBenchmarks.historyUpdatedAt };
+  }
+  return { history, historyUpdatedAt: new Date().toISOString() };
+}
+
 export function readCachedTelemetry() {
   try {
     if (fs.existsSync(TELEMETRY_FILE)) {
@@ -182,7 +231,8 @@ export async function refreshTelemetry({ force = false, maxAgeMs = 120_000 } = {
       wbUkGdpRes,
       wbWorldCapRes,
       wbUsCapRes,
-      wbIndiaCapRes
+      wbIndiaCapRes,
+      wealthHistoryRes
     ] = await Promise.allSettled([
       fetchJson('https://api.alternative.me/fng/?limit=2'),
       fetchJson('https://production.dataviz.cnn.io/index/fearandgreed/graphdata', 8000, {
@@ -246,7 +296,8 @@ export async function refreshTelemetry({ force = false, maxAgeMs = 120_000 } = {
       fetchWorldBankLatest('GBR', 'NY.GDP.MKTP.KD.ZG'),
       fetchWorldBankLatest('WLD', 'CM.MKT.LCAP.CD'),
       fetchWorldBankLatest('USA', 'CM.MKT.LCAP.CD'),
-      fetchWorldBankLatest('IND', 'CM.MKT.LCAP.CD')
+      fetchWorldBankLatest('IND', 'CM.MKT.LCAP.CD'),
+      fetchWealthBenchmarkHistory(prev?.wealthBenchmarks)
     ]);
 
     // 1. Sentiment (Alternative.me Fear & Greed)
@@ -799,6 +850,36 @@ export async function refreshTelemetry({ force = false, maxAgeMs = 120_000 } = {
       m2Kpi
     ].filter(Boolean);
 
+    const goldUsdOz = Number(extraMacro.gold?.price || prev?.wealthBenchmarks?.current?.goldUsdOz || 0) || null;
+    const sp500Live = wmBySymbol.get('^GSPC')?.price ?? prev?.wealthBenchmarks?.current?.sp500 ?? null;
+    const nasdaqLive = wmBySymbol.get('^IXIC')?.price ?? prev?.wealthBenchmarks?.current?.nasdaq ?? null;
+    const niftyLive = wmBySymbol.get('^NSEI')?.price ?? prev?.wealthBenchmarks?.current?.nifty50 ?? null;
+    const btcLivePrice = (btcYahooRes.status === 'fulfilled' && btcYahooRes.value?.price) ? Number(btcYahooRes.value.price.toFixed(2)) : btcPrice;
+    const btcChgPct = (btcYahooRes.status === 'fulfilled' && Number.isFinite(btcYahooRes.value?.dayChgPct))
+      ? Number(btcYahooRes.value.dayChgPct.toFixed(2))
+      : (prev?._meta?.btcChgPct ?? null);
+    const histBundle = wealthHistoryRes.status === 'fulfilled' && wealthHistoryRes.value
+      ? wealthHistoryRes.value
+      : { history: prev?.wealthBenchmarks?.history || {}, historyUpdatedAt: prev?.wealthBenchmarks?.historyUpdatedAt || nowIso };
+
+    const wealthBenchmarks = {
+      historyUpdatedAt: histBundle.historyUpdatedAt,
+      history: histBundle.history,
+      current: {
+        goldUsdOz: goldUsdOz ? Number(goldUsdOz.toFixed(2)) : null,
+        goldUsdPerGram: goldUsdOz ? Number((goldUsdOz / 31.1035).toFixed(2)) : null,
+        goldInrPer10g: (goldUsdOz && usdInr) ? Math.round((goldUsdOz / 31.1035) * usdInr * 10) : null,
+        sp500: sp500Live ? Number(sp500Live.toFixed(2)) : null,
+        nasdaq: nasdaqLive ? Number(nasdaqLive.toFixed(2)) : null,
+        nifty50: niftyLive ? Number(niftyLive.toFixed(2)) : null,
+        btcUsd: btcLivePrice || null,
+        btcChgPct,
+        usdInr: usdInr ? Number(usdInr.toFixed(2)) : null,
+        indiaCpiYoY: indiaCpiYoY?.yoy ?? prev?.wealthBenchmarks?.current?.indiaCpiYoY ?? null,
+        usPceYoY: pceYoY?.yoy ?? prev?.wealthBenchmarks?.current?.usPceYoY ?? null
+      }
+    };
+
     const payload = {
       updatedAt: nowIso,
       kpis,
@@ -813,8 +894,10 @@ export async function refreshTelemetry({ force = false, maxAgeMs = 120_000 } = {
       macro,
       cryptoGlobal,
       centralBanks,
+      wealthBenchmarks,
       _meta: {
-        btcPrice,
+        btcPrice: btcLivePrice,
+        btcChgPct,
         usdInr,
         sources: [
           'Alternative.me',

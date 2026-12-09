@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-09T11:02:59.870Z",
+  "updatedAt": "2026-12-09T13:08:00.065Z",
   "kpis": [
     {
       "id": "sentiment",
@@ -22,17 +22,17 @@
     {
       "id": "india-flow",
       "label": "Dalal St DII Net",
-      "value": "+₹14,879.4 Cr",
-      "change": "FII -₹10,230 Cr",
-      "subtext": "Net +₹4,649.01 Cr · 08-Dec-2026",
-      "positive": true,
+      "value": "-₹654.44 Cr",
+      "change": "FII +₹3,412 Cr",
+      "subtext": "Net +₹2,757.79 Cr · 09-Dec-2026",
+      "positive": false,
       "icon": "🏛️"
     },
     {
       "id": "derivatives-oi",
       "label": "Derivatives OI",
-      "value": "$96.43B",
-      "change": "Vol $302.03B",
+      "value": "$97.30B",
+      "change": "Vol $311.58B",
       "subtext": "Top 25 Exchanges · Live Perpetuals",
       "positive": true,
       "icon": "📈"
@@ -48,10 +48,10 @@
     }
   ],
   "stockFearGreed": {
-    "score": 31,
+    "score": 30,
     "rating": "Fear",
-    "delta": -0.1,
-    "deltaFormatted": "-0.1 pts",
+    "delta": -0.5,
+    "deltaFormatted": "-0.5 pts",
     "previousClose": 31,
     "positive": false
   },
@@ -124,18 +124,18 @@
       "symbol": "^FTSE",
       "name": "FTSE 100",
       "region": "UK",
-      "priceFormatted": "10,993.92",
-      "changePct": 0.39,
-      "changeFormatted": "+0.39%",
+      "priceFormatted": "10,971.93",
+      "changePct": 0.18,
+      "changeFormatted": "+0.18%",
       "positive": true
     },
     {
       "symbol": "^GDAXI",
       "name": "DAX 40",
       "region": "Germany",
-      "priceFormatted": "25,903.67",
-      "changePct": 0.56,
-      "changeFormatted": "+0.56%",
+      "priceFormatted": "25,888.7",
+      "changePct": 0.5,
+      "changeFormatted": "+0.50%",
       "positive": true
     },
     {
@@ -180,7 +180,7 @@
       "volumeFormatted": "$1.04B",
       "direction": "Inflow",
       "positive": true,
-      "note": "DII +₹14,879.4 Cr · FII -₹10,230.39 Cr"
+      "note": "DII -₹654.44 Cr · FII +₹3,412.23 Cr"
     },
     {
       "id": "broad-stocks",
@@ -193,6 +193,18 @@
       "direction": "Inflow",
       "positive": true,
       "note": "World Equity Cap: $141.30T"
+    },
+    {
+      "id": "crypto",
+      "bucket": "Crypto & Digital Assets",
+      "proxy": "Total Cap $1.81T",
+      "icon": "₿",
+      "changePct": -0.15,
+      "changeFormatted": "-0.15%",
+      "volumeFormatted": "$72.64B",
+      "direction": "Outflow",
+      "positive": false,
+      "note": "BTC Dominance: 55.1%"
     },
     {
       "id": "bonds",
@@ -217,21 +229,9 @@
       "direction": "Outflow",
       "positive": false,
       "note": "Traditional Inflation & Crisis Hedge"
-    },
-    {
-      "id": "crypto",
-      "bucket": "Crypto & Digital Assets",
-      "proxy": "Total Cap $1.75T",
-      "icon": "₿",
-      "changePct": -1.68,
-      "changeFormatted": "-1.68%",
-      "volumeFormatted": "$69.37B",
-      "direction": "Outflow",
-      "positive": false,
-      "note": "BTC Dominance: 55.7%"
     }
   ],
-  "flowNarrative": "Global mood is cautious — Stocks show Fear (31/100) while Crypto sits in Extreme Fear (5/100). Today, money is flowing fastest into US Tech & AI Equities (+0.86%) and Emerging Markets & India (+0.67%), while rotating out of Crypto & Digital Assets (-1.68%).",
+  "flowNarrative": "Global mood is cautious — Stocks show Fear (30/100) while Crypto sits in Extreme Fear (5/100). Today, money is flowing fastest into US Tech & AI Equities (+0.86%) and Emerging Markets & India (+0.67%), while rotating out of Gold & Safe Havens (-0.51%).",
   "etfs": [
     {
       "ticker": "IBIT",
@@ -331,15 +331,15 @@
     }
   ],
   "nseFlows": {
-    "asOfDate": "08-Dec-2026",
-    "diiNetCr": 14879.4,
-    "diiNetFormatted": "+₹14,879.4 Cr",
-    "diiBuyCr": 30565.22,
-    "diiSellCr": 15685.82,
-    "fiiNetCr": -10230.39,
-    "fiiNetFormatted": "-₹10,230.39 Cr",
-    "fiiBuyCr": 18907.62,
-    "fiiSellCr": 29138.01
+    "asOfDate": "09-Dec-2026",
+    "diiNetCr": -654.44,
+    "diiNetFormatted": "-₹654.44 Cr",
+    "diiBuyCr": 14969.54,
+    "diiSellCr": 15623.98,
+    "fiiNetCr": 3412.23,
+    "fiiNetFormatted": "+₹3,412.23 Cr",
+    "fiiBuyCr": 21051.96,
+    "fiiSellCr": 17639.73
   },
   "macro": {
     "us10y": 5.004,
@@ -347,40 +347,35 @@
     "india10y": 7.38,
     "india10yDate": "2026-10-01",
     "spreadBps": 238,
-    "usdInr": 92.52,
+    "usdInr": 92.43,
     "vix": {
-      "price": 22.87,
-      "chgPct": 4.76,
-      "formatted": "22.87 (+4.76%)",
+      "price": 22.26,
+      "chgPct": 1.97,
+      "formatted": "22.26 (+1.97%)",
       "positive": false
     },
     "dxy": {
-      "price": 104.76,
-      "chgPct": 0.02,
+      "price": 104.65,
+      "chgPct": -0.09,
+      "positive": false
+    },
+    "oil": {
+      "price": 82.5,
+      "chgPct": 0.26,
       "positive": true
     },
-    "oil": {
-      "price": 81.88,
-      "chgPct": -0.5,
-      "positive": false
-    },
-    "oil": {
-      "price": 82.1,
-      "chgPct": -0.23,
-      "positive": false
-    },
     "gold": {
-      "price": 3806.7,
-      "chgPct": 0.25,
+      "price": 3801.3,
+      "chgPct": 0.11,
       "positive": true
     }
   },
   "cryptoGlobal": {
-    "totalMarketCap": "$1.75T",
-    "totalVolume24h": "$69.37B",
-    "marketCapChange24h": -1.68,
-    "btcDominance": "55.7%",
-    "ethDominance": "10.1%"
+    "totalMarketCap": "$1.81T",
+    "totalVolume24h": "$72.64B",
+    "marketCapChange24h": -0.15,
+    "btcDominance": "55.1%",
+    "ethDominance": "9.9%"
   },
   "centralBanks": [
     {
@@ -388,12 +383,12 @@
       "centralBank": "US Federal Reserve (FOMC)",
       "currentRate": "3.75% – 4.00%",
       "policyStance": "Restrictive / Hold",
-      "metricLabel": "Target Midpoint",
-      "metricValue": "--",
-      "barPct": 50,
+      "metricLabel": "Market-Implied Easing Signal (3M T-Bill)",
+      "metricValue": "0%",
+      "barPct": 0,
       "inflationRate": "3.26% Core PCE (2026-10)",
       "growthOutlook": "4.3% Real GDP (2026-07)",
-      "context": "Official FOMC target range (as of latest); 3M Treasury yield at 4.25%."
+      "context": "Official FOMC target range (as of 2026-12-09); 3M Treasury yield at 4.25%."
     },
     {
       "id": "rbi",
@@ -413,11 +408,11 @@
       "currentRate": "2.50%",
       "policyStance": "Deposit Facility Rate",
       "metricLabel": "Real Rate vs HICP Inflation",
-      "metricValue": "--",
-      "barPct": 50,
+      "metricValue": "-1.51%",
+      "barPct": 42,
       "inflationRate": "4.01% HICP (2026-10)",
       "growthOutlook": "1.41% Real GDP (2025)",
-      "context": "Official ECB Deposit Facility Rate (latest) & Eurozone HICP."
+      "context": "Official ECB Deposit Facility Rate (2026-12-08) & Eurozone HICP."
     },
     {
       "id": "boe",
@@ -429,12 +424,12 @@
       "barPct": 50,
       "inflationRate": "3.42% CPI (2025-03)",
       "growthOutlook": "1.39% Real GDP (2025)",
-      "context": "Official BoE Bank Rate (05 Nov 26) with UK CPI & Real GDP."
+      "context": "Official BoE Bank Rate (latest) with UK CPI & Real GDP."
     }
   ],
   "_meta": {
-    "btcPrice": 48631.19,
-    "usdInr": 92.52,
+    "btcPrice": 49777.14,
+    "usdInr": 92.427,
     "sources": [
       "Alternative.me",
       "CoinGecko",
