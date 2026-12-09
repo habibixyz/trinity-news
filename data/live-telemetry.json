@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-09T13:08:00.065Z",
+  "updatedAt": "2026-12-09T19:33:53.260Z",
   "kpis": [
     {
       "id": "sentiment",
@@ -13,10 +13,10 @@
     {
       "id": "etf-volume",
       "label": "US Crypto ETF Vol.",
-      "value": "$3.40B",
-      "change": "-0.51% Avg",
+      "value": "$3.53B",
+      "change": "+4.35% Avg",
       "subtext": "IBIT + FBTC + ETHA · 24h Turnover",
-      "positive": false,
+      "positive": true,
       "icon": "📊"
     },
     {
@@ -31,8 +31,8 @@
     {
       "id": "derivatives-oi",
       "label": "Derivatives OI",
-      "value": "$97.30B",
-      "change": "Vol $311.58B",
+      "value": "$98.88B",
+      "change": "Vol $355.23B",
       "subtext": "Top 25 Exchanges · Live Perpetuals",
       "positive": true,
       "icon": "📈"
@@ -48,10 +48,10 @@
     }
   ],
   "stockFearGreed": {
-    "score": 30,
+    "score": 28,
     "rating": "Fear",
-    "delta": -0.5,
-    "deltaFormatted": "-0.5 pts",
+    "delta": -2.9,
+    "deltaFormatted": "-2.9 pts",
     "previousClose": 31,
     "positive": false
   },
@@ -67,8 +67,8 @@
     "globalCapUsd": 141297217290000,
     "globalCapYear": "2025",
     "globalIndexName": "MSCI All-Country World (ACWI)",
-    "globalIndexChgPct": 0.47,
-    "globalIndexPrice": "$150.69",
+    "globalIndexChgPct": -0.73,
+    "globalIndexPrice": "$149.59",
     "usCapFormatted": "$72.57T",
     "usCapUsd": 72573100000000,
     "indiaCapFormatted": "$10.56T",
@@ -79,28 +79,28 @@
       "symbol": "ACWI",
       "name": "All-Country World",
       "region": "Global",
-      "priceFormatted": "$150.69",
-      "changePct": 0.47,
-      "changeFormatted": "+0.47%",
-      "positive": true
+      "priceFormatted": "$149.59",
+      "changePct": -0.73,
+      "changeFormatted": "-0.73%",
+      "positive": false
     },
     {
       "symbol": "^GSPC",
       "name": "S&P 500",
       "region": "USA",
-      "priceFormatted": "7,257.08",
-      "changePct": 0.48,
-      "changeFormatted": "+0.48%",
-      "positive": true
+      "priceFormatted": "7,197.77",
+      "changePct": -0.82,
+      "changeFormatted": "-0.82%",
+      "positive": false
     },
     {
       "symbol": "^IXIC",
       "name": "Nasdaq Composite",
       "region": "USA Tech",
-      "priceFormatted": "24,026.11",
-      "changePct": 0.84,
-      "changeFormatted": "+0.84%",
-      "positive": true
+      "priceFormatted": "23,840.34",
+      "changePct": -0.77,
+      "changeFormatted": "-0.77%",
+      "positive": false
     },
     {
       "symbol": "^NSEI",
@@ -124,18 +124,18 @@
       "symbol": "^FTSE",
       "name": "FTSE 100",
       "region": "UK",
-      "priceFormatted": "10,971.93",
-      "changePct": 0.18,
-      "changeFormatted": "+0.18%",
+      "priceFormatted": "10,978.17",
+      "changePct": 0.24,
+      "changeFormatted": "+0.24%",
       "positive": true
     },
     {
       "symbol": "^GDAXI",
       "name": "DAX 40",
       "region": "Germany",
-      "priceFormatted": "25,888.7",
-      "changePct": 0.5,
-      "changeFormatted": "+0.50%",
+      "priceFormatted": "25,975.26",
+      "changePct": 0.84,
+      "changeFormatted": "+0.84%",
       "positive": true
     },
     {
@@ -159,127 +159,127 @@
   ],
   "moneyFlows": [
     {
-      "id": "us-tech",
-      "bucket": "US Tech & AI Equities",
-      "proxy": "Nasdaq 100 (QQQ)",
-      "icon": "💻",
-      "changePct": 0.86,
-      "changeFormatted": "+0.86%",
-      "volumeFormatted": "$21.04B",
+      "id": "bonds",
+      "bucket": "US Treasury Bonds (20Y+)",
+      "proxy": "Long Bonds (TLT)",
+      "icon": "🏛️",
+      "changePct": 0.95,
+      "changeFormatted": "+0.95%",
+      "volumeFormatted": "$1.54B",
       "direction": "Inflow",
       "positive": true,
-      "note": "Big Tech, AI & Semiconductors"
+      "note": "US 10Y Yield: 4.97%"
     },
     {
       "id": "emerging",
       "bucket": "Emerging Markets & India",
       "proxy": "MSCI EM (EEM) / NIFTY",
       "icon": "🌏",
-      "changePct": 0.67,
-      "changeFormatted": "+0.67%",
-      "volumeFormatted": "$1.04B",
-      "direction": "Inflow",
-      "positive": true,
+      "changePct": -0.34,
+      "changeFormatted": "-0.34%",
+      "volumeFormatted": "$773.0M",
+      "direction": "Outflow",
+      "positive": false,
       "note": "DII -₹654.44 Cr · FII +₹3,412.23 Cr"
     },
     {
-      "id": "broad-stocks",
-      "bucket": "Broad Global & US Stocks",
-      "proxy": "S&P 500 (SPY)",
-      "icon": "🏢",
-      "changePct": 0.45,
-      "changeFormatted": "+0.45%",
-      "volumeFormatted": "$24.04B",
-      "direction": "Inflow",
-      "positive": true,
-      "note": "World Equity Cap: $141.30T"
+      "id": "us-tech",
+      "bucket": "US Tech & AI Equities",
+      "proxy": "Nasdaq 100 (QQQ)",
+      "icon": "💻",
+      "changePct": -0.39,
+      "changeFormatted": "-0.39%",
+      "volumeFormatted": "$15.87B",
+      "direction": "Outflow",
+      "positive": false,
+      "note": "Big Tech, AI & Semiconductors"
     },
     {
       "id": "crypto",
       "bucket": "Crypto & Digital Assets",
-      "proxy": "Total Cap $1.81T",
+      "proxy": "Total Cap $1.80T",
       "icon": "₿",
-      "changePct": -0.15,
-      "changeFormatted": "-0.15%",
-      "volumeFormatted": "$72.64B",
+      "changePct": -0.41,
+      "changeFormatted": "-0.41%",
+      "volumeFormatted": "$80.23B",
       "direction": "Outflow",
       "positive": false,
-      "note": "BTC Dominance: 55.1%"
-    },
-    {
-      "id": "bonds",
-      "bucket": "US Treasury Bonds (20Y+)",
-      "proxy": "Long Bonds (TLT)",
-      "icon": "🏛️",
-      "changePct": -0.31,
-      "changeFormatted": "-0.31%",
-      "volumeFormatted": "$1.92B",
-      "direction": "Outflow",
-      "positive": false,
-      "note": "US 10Y Yield: 5.00%"
+      "note": "BTC Dominance: 55.2%"
     },
     {
       "id": "gold",
       "bucket": "Gold & Safe Havens",
       "proxy": "Gold Trust (GLD)",
       "icon": "🪙",
-      "changePct": -0.51,
-      "changeFormatted": "-0.51%",
-      "volumeFormatted": "$2.10B",
+      "changePct": -0.5,
+      "changeFormatted": "-0.50%",
+      "volumeFormatted": "$2.06B",
       "direction": "Outflow",
       "positive": false,
       "note": "Traditional Inflation & Crisis Hedge"
+    },
+    {
+      "id": "broad-stocks",
+      "bucket": "Broad Global & US Stocks",
+      "proxy": "S&P 500 (SPY)",
+      "icon": "🏢",
+      "changePct": -0.8,
+      "changeFormatted": "-0.80%",
+      "volumeFormatted": "$16.17B",
+      "direction": "Outflow",
+      "positive": false,
+      "note": "World Equity Cap: $141.30T"
     }
   ],
-  "flowNarrative": "Global mood is cautious — Stocks show Fear (30/100) while Crypto sits in Extreme Fear (5/100). Today, money is flowing fastest into US Tech & AI Equities (+0.86%) and Emerging Markets & India (+0.67%), while rotating out of Gold & Safe Havens (-0.51%).",
+  "flowNarrative": "Global mood is cautious — Stocks show Fear (28/100) while Crypto sits in Extreme Fear (5/100). Today, money is flowing fastest into US Treasury Bonds (20Y+) (+0.95%) and Emerging Markets & India (-0.34%), while rotating out of Broad Global & US Stocks (-0.80%).",
   "etfs": [
     {
       "ticker": "IBIT",
       "name": "iShares Bitcoin Trust (BlackRock)",
       "exchange": "NasdaqGM",
-      "priceFormatted": "$26.85",
-      "changePct": -0.41,
-      "changeFormatted": "-0.41%",
-      "turnoverFormatted": "$2.57B",
-      "dollarFlowProxyFormatted": "-$10.5M",
-      "positive": false,
-      "marketTime": "2026-12-08T21:00:00.000Z"
+      "priceFormatted": "$28.05",
+      "changePct": 4.49,
+      "changeFormatted": "+4.49%",
+      "turnoverFormatted": "$2.66B",
+      "dollarFlowProxyFormatted": "+$119.5M",
+      "positive": true,
+      "marketTime": "2026-12-09T19:33:49.000Z"
     },
     {
       "ticker": "FBTC",
       "name": "Fidelity Wise Origin Bitcoin",
       "exchange": "Cboe US",
-      "priceFormatted": "$41.26",
-      "changePct": -0.46,
-      "changeFormatted": "-0.46%",
-      "turnoverFormatted": "$545.7M",
-      "dollarFlowProxyFormatted": "-$2.5M",
-      "positive": false,
-      "marketTime": "2026-12-08T21:00:00.000Z"
+      "priceFormatted": "$43.11",
+      "changePct": 4.49,
+      "changeFormatted": "+4.49%",
+      "turnoverFormatted": "$505.1M",
+      "dollarFlowProxyFormatted": "+$22.7M",
+      "positive": true,
+      "marketTime": "2026-12-09T19:33:51.000Z"
     },
     {
       "ticker": "ETHA",
       "name": "iShares Ethereum Trust",
       "exchange": "NasdaqGM",
-      "priceFormatted": "$32.41",
-      "changePct": -1.61,
-      "changeFormatted": "-1.61%",
-      "turnoverFormatted": "$279.4M",
-      "dollarFlowProxyFormatted": "-$4.5M",
-      "positive": false,
-      "marketTime": "2026-12-08T21:00:01.000Z"
+      "priceFormatted": "$33.42",
+      "changePct": 3.13,
+      "changeFormatted": "+3.13%",
+      "turnoverFormatted": "$360.9M",
+      "dollarFlowProxyFormatted": "+$11.3M",
+      "positive": true,
+      "marketTime": "2026-12-09T19:33:53.000Z"
     },
     {
       "ticker": "INDA",
       "name": "iShares MSCI India ETF",
       "exchange": "Cboe US",
-      "priceFormatted": "$53.23",
-      "changePct": 0.47,
-      "changeFormatted": "+0.47%",
-      "turnoverFormatted": "$243.4M",
-      "dollarFlowProxyFormatted": "+$1.1M",
-      "positive": true,
-      "marketTime": "2026-12-08T21:00:00.000Z"
+      "priceFormatted": "$52.95",
+      "changePct": -0.54,
+      "changeFormatted": "-0.54%",
+      "turnoverFormatted": "$197.7M",
+      "dollarFlowProxyFormatted": "-$1.1M",
+      "positive": false,
+      "marketTime": "2026-12-09T19:33:44.000Z"
     },
     {
       "ticker": "NIFTYBEES",
@@ -297,37 +297,37 @@
       "ticker": "VNQ",
       "name": "Vanguard Real Estate ETF",
       "exchange": "NYSEArca",
-      "priceFormatted": "$95.93",
-      "changePct": -0.33,
-      "changeFormatted": "-0.33%",
-      "turnoverFormatted": "$487.5M",
-      "dollarFlowProxyFormatted": "-$1.6M",
+      "priceFormatted": "$95.18",
+      "changePct": -0.78,
+      "changeFormatted": "-0.78%",
+      "turnoverFormatted": "$195.7M",
+      "dollarFlowProxyFormatted": "-$1.5M",
       "positive": false,
-      "marketTime": "2026-12-08T21:00:00.000Z"
+      "marketTime": "2026-12-09T19:33:52.000Z"
     },
     {
       "ticker": "GLD",
       "name": "SPDR Gold Shares",
       "exchange": "NYSEArca",
-      "priceFormatted": "$344.61",
-      "changePct": -0.51,
-      "changeFormatted": "-0.51%",
-      "turnoverFormatted": "$2.10B",
-      "dollarFlowProxyFormatted": "-$10.7M",
+      "priceFormatted": "$342.88",
+      "changePct": -0.5,
+      "changeFormatted": "-0.50%",
+      "turnoverFormatted": "$2.06B",
+      "dollarFlowProxyFormatted": "-$10.3M",
       "positive": false,
-      "marketTime": "2026-12-08T21:00:00.000Z"
+      "marketTime": "2026-12-09T19:33:41.000Z"
     },
     {
       "ticker": "SPY",
       "name": "SPDR S&P 500 ETF Trust",
       "exchange": "NYSEArca",
-      "priceFormatted": "$724.36",
-      "changePct": 0.45,
-      "changeFormatted": "+0.45%",
-      "turnoverFormatted": "$24.04B",
-      "dollarFlowProxyFormatted": "+$107.5M",
-      "positive": true,
-      "marketTime": "2026-12-08T21:00:00.000Z"
+      "priceFormatted": "$718.60",
+      "changePct": -0.8,
+      "changeFormatted": "-0.80%",
+      "turnoverFormatted": "$16.17B",
+      "dollarFlowProxyFormatted": "-$128.5M",
+      "positive": false,
+      "marketTime": "2026-12-09T19:33:42.000Z"
     }
   ],
   "nseFlows": {
@@ -342,40 +342,40 @@
     "fiiSellCr": 17639.73
   },
   "macro": {
-    "us10y": 5.004,
-    "us3m": 4.247,
+    "us10y": 4.973,
+    "us3m": 4.245,
     "india10y": 7.38,
     "india10yDate": "2026-10-01",
-    "spreadBps": 238,
+    "spreadBps": 241,
     "usdInr": 92.43,
     "vix": {
-      "price": 22.26,
-      "chgPct": 1.97,
-      "formatted": "22.26 (+1.97%)",
+      "price": 22.96,
+      "chgPct": 5.18,
+      "formatted": "22.96 (+5.18%)",
       "positive": false
     },
     "dxy": {
-      "price": 104.65,
-      "chgPct": -0.09,
-      "positive": false
+      "price": 105.2,
+      "chgPct": 0.43,
+      "positive": true
     },
     "oil": {
-      "price": 82.5,
-      "chgPct": 0.26,
-      "positive": true
+      "price": 82.1,
+      "chgPct": -0.23,
+      "positive": false
     },
     "gold": {
-      "price": 3801.3,
-      "chgPct": 0.11,
-      "positive": true
+      "price": 3751.9,
+      "chgPct": -1.19,
+      "positive": false
     }
   },
   "cryptoGlobal": {
-    "totalMarketCap": "$1.81T",
-    "totalVolume24h": "$72.64B",
-    "marketCapChange24h": -0.15,
-    "btcDominance": "55.1%",
-    "ethDominance": "9.9%"
+    "totalMarketCap": "$1.80T",
+    "totalVolume24h": "$80.23B",
+    "marketCapChange24h": -0.41,
+    "btcDominance": "55.2%",
+    "ethDominance": "10.0%"
   },
   "centralBanks": [
     {
@@ -383,12 +383,12 @@
       "centralBank": "US Federal Reserve (FOMC)",
       "currentRate": "3.75% – 4.00%",
       "policyStance": "Restrictive / Hold",
-      "metricLabel": "Market-Implied Easing Signal (3M T-Bill)",
-      "metricValue": "0%",
-      "barPct": 0,
+      "metricLabel": "Target Midpoint",
+      "metricValue": "--",
+      "barPct": 50,
       "inflationRate": "3.26% Core PCE (2026-10)",
       "growthOutlook": "4.3% Real GDP (2026-07)",
-      "context": "Official FOMC target range (as of 2026-12-09); 3M Treasury yield at 4.25%."
+      "context": "Official FOMC target range (as of latest); 3M Treasury yield at 4.25%."
     },
     {
       "id": "rbi",
@@ -408,11 +408,11 @@
       "currentRate": "2.50%",
       "policyStance": "Deposit Facility Rate",
       "metricLabel": "Real Rate vs HICP Inflation",
-      "metricValue": "-1.51%",
-      "barPct": 42,
+      "metricValue": "--",
+      "barPct": 50,
       "inflationRate": "4.01% HICP (2026-10)",
       "growthOutlook": "1.41% Real GDP (2025)",
-      "context": "Official ECB Deposit Facility Rate (2026-12-08) & Eurozone HICP."
+      "context": "Official ECB Deposit Facility Rate (latest) & Eurozone HICP."
     },
     {
       "id": "boe",
@@ -424,11 +424,94 @@
       "barPct": 50,
       "inflationRate": "3.42% CPI (2025-03)",
       "growthOutlook": "1.39% Real GDP (2025)",
-      "context": "Official BoE Bank Rate (latest) with UK CPI & Real GDP."
+      "context": "Official BoE Bank Rate (05 Nov 26) with UK CPI & Real GDP."
     }
   ],
+  "wealthBenchmarks": {
+    "historyUpdatedAt": "2026-12-09T19:33:53.821Z",
+    "history": {
+      "2019": {
+        "goldUsdOz": 1319.7,
+        "sp500": 2704.1,
+        "nasdaq": 7281.74,
+        "nifty50": 10792.5,
+        "btcUsd": 3457.79,
+        "usdInr": 71.12
+      },
+      "2020": {
+        "goldUsdOz": 1582.9,
+        "sp500": 3225.52,
+        "nasdaq": 9150.94,
+        "nifty50": 11201.75,
+        "btcUsd": 9350.53,
+        "usdInr": 71.64
+      },
+      "2021": {
+        "goldUsdOz": 1847.3,
+        "sp500": 3714.24,
+        "nasdaq": 13070.69,
+        "nifty50": 14529.15,
+        "btcUsd": 33114.36,
+        "usdInr": 72.91
+      },
+      "2022": {
+        "goldUsdOz": 1795,
+        "sp500": 4515.55,
+        "nasdaq": 14239.88,
+        "nifty50": 16793.9,
+        "btcUsd": 38483.13,
+        "usdInr": 75.04
+      },
+      "2023": {
+        "goldUsdOz": 1836.7,
+        "sp500": 4076.6,
+        "nasdaq": 11584.55,
+        "nifty50": 17303.95,
+        "btcUsd": 23139.28,
+        "usdInr": 81.58
+      },
+      "2024": {
+        "goldUsdOz": 2048.4,
+        "sp500": 4845.65,
+        "nasdaq": 15164.01,
+        "nifty50": 21982.8,
+        "btcUsd": 42582.61,
+        "usdInr": 83.11
+      },
+      "2025": {
+        "goldUsdOz": 2812.5,
+        "sp500": 6040.53,
+        "nasdaq": 19627.44,
+        "nifty50": 22124.7,
+        "btcUsd": 102405.02,
+        "usdInr": 86.65
+      },
+      "2026": {
+        "goldUsdOz": 4745.1,
+        "sp500": 6939.03,
+        "nasdaq": 23461.82,
+        "nifty50": 25178.65,
+        "btcUsd": 78621.12,
+        "usdInr": 91.68
+      }
+    },
+    "current": {
+      "goldUsdOz": 3751.9,
+      "goldUsdPerGram": 120.63,
+      "goldInrPer10g": 111491,
+      "sp500": 7197.77,
+      "nasdaq": 23840.34,
+      "nifty50": 25963.35,
+      "btcUsd": 49573.75,
+      "btcChgPct": 4.03,
+      "usdInr": 92.43,
+      "indiaCpiYoY": null,
+      "usPceYoY": null
+    }
+  },
   "_meta": {
-    "btcPrice": 49777.14,
+    "btcPrice": 49573.75,
+    "btcChgPct": 4.03,
     "usdInr": 92.427,
     "sources": [
       "Alternative.me",
