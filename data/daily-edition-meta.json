@@ -18,6 +18,14 @@
       "count": 6
     },
     {
+      "desk": "AI & Frontier Tech",
+      "count": 1
+    },
+    {
+      "desk": "Stocks & Equities",
+      "count": 1
+    },
+    {
       "desk": "Macro & Banking",
       "count": 6
     },
@@ -31,11 +39,11 @@
     },
     {
       "desk": "Energy & Critical Commodities",
-      "count": 2
+      "count": 0
     },
     {
       "desk": "Private Equity & VC",
-      "count": 5
+      "count": 0
     },
     {
       "desk": "Global Trade & Geopolitics",
@@ -55,11 +63,11 @@
     },
     {
       "desk": "India News",
-      "count": 6
+      "count": 0
     },
     {
       "desk": "World & Politics",
-      "count": 8
+      "count": 0
     },
     {
       "desk": "Cricket & Sports",
@@ -67,11 +75,11 @@
     },
     {
       "desk": "Entertainment",
-      "count": 10
+      "count": 0
     },
     {
       "desk": "Auto & Mobility",
-      "count": 5
+      "count": 0
     },
     {
       "desk": "Education & Careers",

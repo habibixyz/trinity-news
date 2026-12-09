@@ -364,6 +364,11 @@
       "chgPct": -0.5,
       "positive": false
     },
+    "oil": {
+      "price": 82.1,
+      "chgPct": -0.23,
+      "positive": false
+    },
     "gold": {
       "price": 3806.7,
       "chgPct": 0.25,
@@ -383,12 +388,12 @@
       "centralBank": "US Federal Reserve (FOMC)",
       "currentRate": "3.75% – 4.00%",
       "policyStance": "Restrictive / Hold",
-      "metricLabel": "Market-Implied Easing Signal (3M T-Bill)",
-      "metricValue": "0%",
-      "barPct": 0,
+      "metricLabel": "Target Midpoint",
+      "metricValue": "--",
+      "barPct": 50,
       "inflationRate": "3.26% Core PCE (2026-10)",
       "growthOutlook": "4.3% Real GDP (2026-07)",
-      "context": "Official FOMC target range (as of 2026-12-08); 3M Treasury yield at 4.25%."
+      "context": "Official FOMC target range (as of latest); 3M Treasury yield at 4.25%."
     },
     {
       "id": "rbi",
@@ -408,11 +413,11 @@
       "currentRate": "2.50%",
       "policyStance": "Deposit Facility Rate",
       "metricLabel": "Real Rate vs HICP Inflation",
-      "metricValue": "-1.51%",
-      "barPct": 42,
+      "metricValue": "--",
+      "barPct": 50,
       "inflationRate": "4.01% HICP (2026-10)",
       "growthOutlook": "1.41% Real GDP (2025)",
-      "context": "Official ECB Deposit Facility Rate (2026-12-08) & Eurozone HICP."
+      "context": "Official ECB Deposit Facility Rate (latest) & Eurozone HICP."
     },
     {
       "id": "boe",
@@ -420,7 +425,7 @@
       "currentRate": "4.00%",
       "policyStance": "Official Bank Rate",
       "metricLabel": "Real Rate vs UK CPI",
-      "metricValue": "+0.58%",
+      "metricValue": "--",
       "barPct": 50,
       "inflationRate": "3.42% CPI (2025-03)",
       "growthOutlook": "1.39% Real GDP (2025)",
