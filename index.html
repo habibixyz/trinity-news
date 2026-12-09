@@ -82,8 +82,8 @@
     crossorigin="anonymous"></script>
 
   <!-- Main Stylesheet (root-absolute + automatic retry fallback) -->
-  <link id="trinityMainStylesheet" rel="stylesheet" href="/styles/main.css?v=30.3"
-    onerror="if(!this.dataset.retried){this.dataset.retried='1';this.href='/styles/main.css?v=30.3&amp;t='+Date.now();}">
+  <link id="trinityMainStylesheet" rel="stylesheet" href="/styles/main.css?v=30.5"
+    onerror="if(!this.dataset.retried){this.dataset.retried='1';this.href='/styles/main.css?v=30.5&amp;t='+Date.now();}">
   <link rel="icon"
     href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><polygon points=%2250,5 95,85 5,85%22 fill=%22%23ffffff%22/><circle cx=%2250%22 cy=%2255%22 r=%2215%22 fill=%22%23000000%22/></svg>">
 
@@ -535,13 +535,11 @@
         <!-- Newsletter Banner -->
         <div class="newsletter-banner">
           <div class="newsletter-inner">
-            <div class="newsletter-badge">EXECUTIVE INTELLIGENCE BRIEFING</div>
-            <h2 class="newsletter-title">Receive The Morning Markets Dispatch</h2>
-            <p class="newsletter-desc">Delivered daily at 06:00 GMT to 250,000+ portfolio managers, sovereign wealth
-              officers, and private equity executives worldwide.</p>
+            <div class="newsletter-badge">DAILY EDITION BRIEFING</div>
+            <h2 class="newsletter-title">The Morning Markets &amp; World Dispatch</h2>
+            <p class="newsletter-desc">Daily breaking news, global market movers, and live capital-flow updates — curated cleanly every morning by TRINITY9.</p>
             <div style="display: flex; justify-content: center; gap: 1rem;">
-              <a href="#/briefing" class="btn-newsletter-submit" style="display: inline-block;">Open Daily Briefing
-                Edition &rarr;</a>
+              <a href="#/briefing" class="btn-newsletter-submit" style="display: inline-block;">Open Daily Briefing &rarr;</a>
             </div>
           </div>
         </div>
@@ -606,10 +604,10 @@
         <div class="saved-page-container" id="savedPageContainer">
           <div class="section-head">
             <div>
-              <h1 class="section-title">Saved Reading Portfolio</h1>
-              <p class="section-subtitle">Your Bookmarked Institutional Financial Intelligence</p>
+              <h1 class="section-title">Saved Reading List</h1>
+              <p class="section-subtitle">Your Bookmarked Stories &amp; Market Dispatches</p>
             </div>
-            <a href="#/" class="btn-scrape-now">â† Back to Cover</a>
+            <a href="#/" class="btn-scrape-now">&larr; Back to Cover</a>
           </div>
           <div class="news-cards-grid" id="savedCardsGrid"></div>
         </div>
@@ -620,9 +618,8 @@
         <div class="search-page-container" id="searchPageContainer">
           <div class="section-head">
             <div>
-              <h1 class="section-title">Intelligence Search Terminal</h1>
-              <p class="section-subtitle">Query our archive of verified institutional dispatches, tickers, and analysis
-              </p>
+              <h1 class="section-title">Search TRINITY9</h1>
+              <p class="section-subtitle">Search breaking news, tickers, sectors, and interactive market dispatches</p>
             </div>
           </div>
           <div class="search-page-input-wrap">
@@ -700,6 +697,10 @@
                 target="_blank" rel="noopener">RSS</a></li>
           </ul>
         </div>
+      </div>
+      <div class="footer-disclaimer-box" role="note" aria-label="Important Disclaimer">
+        <a href="/disclaimer.html" class="footer-disclaimer-link">IMPORTANT DISCLAIMER:</a>
+        All news dispatches, live market feeds, interactive calculators, linked pages, social channels, and commentary published across <strong>TRINITY9</strong> (<code>trinity9.online</code> and related properties) are provided strictly for general informational and educational reference only and are compiled from public third-party and automated data sources. TRINITY9 makes no representations or warranties regarding accuracy, completeness, or timeliness. Nothing published here constitutes financial, investment, legal, tax, or professional advice, nor is any material a solicitation or offer to buy or sell securities, commodities, or digital assets. Markets and trading involve significant risk of capital loss; always verify data independently and consult a qualified advisor before acting on any information. Any reliance placed on content from TRINITY9 is strictly at your own discretion and risk.
       </div>
       <div class="footer-bottom-bar">
         <div>&copy; 2026 TRINITY9 (trinity9.online). All rights reserved. Informational purposes only &middot; Not
@@ -814,7 +815,7 @@
   </div>
 
   <!-- Scripts -->
-  <script type="module" src="/js/app.js?v=30.1"></script>
+  <script type="module" src="/js/app.js?v=30.2"></script>
 
   <!-- Sidebar toggle script (inline, no module dependency) -->
   <script>

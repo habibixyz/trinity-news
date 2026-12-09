@@ -422,15 +422,15 @@ class TrinityMarketsApp {
           },
           "publisher": {
             "@type": "Organization",
-            "name": "TRINITY MARKETS",
+            "name": "TRINITY9",
             "logo": {
               "@type": "ImageObject",
-              "url": "https://trinitymarkets.com/logo.png"
+              "url": "https://www.trinity9.online/logo.png"
             }
           },
           "mainEntityOfPage": {
             "@type": "WebPage",
-            "@id": window.location.href
+            "@id": cleanCanonical
           }
         };
         jsonLdScript.textContent = JSON.stringify(schemaData, null, 2);
@@ -438,8 +438,9 @@ class TrinityMarketsApp {
         const schemaData = {
           "@context": "https://schema.org",
           "@type": "NewsMediaOrganization",
-          "name": "TRINITY MARKETS",
-          "url": "https://trinitymarkets.com",
+          "name": "TRINITY9",
+          "url": "https://www.trinity9.online",
+          "logo": "https://www.trinity9.online/logo.png",
           "description": description
         };
         jsonLdScript.textContent = JSON.stringify(schemaData, null, 2);
@@ -499,15 +500,15 @@ class TrinityMarketsApp {
         this.showView('viewCategory');
         this.renderCategoryView('trending');
         this.updateSEO({
-          title: "Trending Market Movers & High-Velocity Telemetry | TRINITY MARKETS",
-          description: "Real-time trending market dispatches, volume anomalies, volatility breakouts, and high-beta catalysts."
+          title: "Trending News & Market Movers | TRINITY9",
+          description: "Real-time trending news, market movers, and global catalysts."
         });
       } else if (hash === 'data' || hash.startsWith('data')) {
         this.showView('viewData');
         this.renderDataDashboardView();
         this.updateSEO({
-          title: "Institutional Data & ETF Dashboard | TRINITY MARKETS",
-          description: "Real-time macroeconomic telemetry, sector heatmaps, ETF flows, and rate decision analytics."
+          title: "World Money Flow & Market Pulse | TRINITY9",
+          description: "Live global equity and crypto market caps, Fear & Greed gauges, world indices, ETF flows, and central bank rates."
         });
       } else if (hash === 'wealth' || hash.startsWith('wealth') || hash === 'pulse' || hash.startsWith('pulse')) {
         this.showView('viewWealth');
@@ -521,29 +522,29 @@ class TrinityMarketsApp {
         this.showView('viewResearch');
         this.renderResearchView();
         this.updateSEO({
-          title: "Institutional Research & Intelligence Reports | TRINITY MARKETS",
-          description: "Deep research papers, institutional filings, and macro financial models."
+          title: "Deep-Dive Research & Reports | TRINITY9",
+          description: "Market research reports, macro models, and sector analysis from TRINITY9."
         });
       } else if (hash === 'live' || hash.startsWith('live')) {
         this.showView('viewLive');
         this.renderLiveStudioView();
         this.updateSEO({
-          title: "24/7 AI Audio Broadcast Studio | TRINITY MARKETS",
-          description: "Live financial broadcast stream with AI audio anchor, lower-third telemetry, and breaking market dispatches."
+          title: "24/7 Audio Broadcast | TRINITY9",
+          description: "Live audio briefings and breaking market dispatches on TRINITY9."
         });
       } else if (hash === 'calendar' || hash.startsWith('calendar')) {
         this.showView('viewCalendar');
         this.renderCalendarView();
         this.updateSEO({
-          title: "Macro Economic Calendar & Earnings Matrix | TRINITY MARKETS",
-          description: "Central Bank rate decisions, CPI releases, jobs reports, and quarterly earnings beat/miss track records."
+          title: "Macro Economic Calendar & Earnings | TRINITY9",
+          description: "Central bank rate decisions, inflation prints, jobs reports, and major earnings events."
         });
       } else if (hash === 'charts' || hash.startsWith('charts') || hash === 'markets' || hash.startsWith('markets')) {
         this.showView('viewMarkets');
         this.renderMarketsView();
         this.updateSEO({
-          title: "Institutional Pro Charts & Market Screener | TRINITY MARKETS",
-          description: "Live interactive candlestick & line charting studio with technical indicators, multi-asset screener, and 7-day sparklines."
+          title: "Live Charts & Market Screener | TRINITY9",
+          description: "Interactive candlestick and line charts, multi-asset screener, and market movers."
         });
       } else if (hash.startsWith('ticker/')) {
         const symbol = hash.replace('ticker/', '').split('?')[0];
@@ -553,15 +554,15 @@ class TrinityMarketsApp {
         this.showView('viewWire');
         this.renderWireView();
         this.updateSEO({
-          title: "Live Telemetry Radar Wire | TRINITY MARKETS",
-          description: "Breaking financial radar wire updating live with global rate cuts, M&A filings, and market telemetry."
+          title: "Live Breaking Wire | TRINITY9",
+          description: "Real-time news and market updates across India, World, Policy, and Equities."
         });
       } else if (hash === 'perspectives' || hash.startsWith('perspectives')) {
         this.showView('viewPerspectives');
         this.renderPerspectivesView();
         this.updateSEO({
-          title: "Institutional Perspectives & Columnists | TRINITY MARKETS",
-          description: "Exclusive opinion columns and strategic macro breakdowns from chief economists and quantitative analysts."
+          title: "Perspectives & Analysis | TRINITY9",
+          description: "Opinion columns and strategic macro commentary from TRINITY9 writers."
         });
       } else if (hash.startsWith('perspective/')) {
         const id = hash.replace('perspective/', '').split('?')[0];
@@ -571,22 +572,22 @@ class TrinityMarketsApp {
         this.showView('viewBriefing');
         this.renderBriefingView();
         this.updateSEO({
-          title: "Daily Executive 10 Briefing | TRINITY MARKETS",
-          description: "Curated daily executive 10 briefing summarizing market movers, rate decisions, and capital flows."
+          title: "Daily Morning Briefing | TRINITY9",
+          description: "Today's top 10 curated global news and market dispatches from TRINITY9."
         });
       } else if (hash.startsWith('private-markets') || hash.startsWith('bureaus')) {
         this.showView('viewPrivateMarkets');
         this.renderPrivateMarketsView();
         this.updateSEO({
-          title: "Private Markets & Alternatives | TRINITY MARKETS",
-          description: "Institutional intelligence across Private Equity, Venture Capital, Private Credit, and Sovereign Wealth Allocations."
+          title: "Private Markets & Capital | TRINITY9",
+          description: "Coverage of private equity, venture capital, private credit, and alternative assets."
         });
       } else if (hash.startsWith('saved')) {
         this.showView('viewSaved');
         this.renderSavedView();
         this.updateSEO({
-          title: "Saved Portfolio | TRINITY MARKETS",
-          description: "Your saved institutional intelligence reports and bookmarks."
+          title: "Saved Reading List | TRINITY9",
+          description: "Your saved articles and market dispatches on TRINITY9."
         });
       } else if (hash === 'terminal' || hash.startsWith('terminal') || hash === 'search' || hash.startsWith('search')) {
         this.showView('viewTerminal');
@@ -594,8 +595,8 @@ class TrinityMarketsApp {
         const query = urlParams.get('q') || (hash.startsWith('search/') ? decodeURIComponent(hash.replace('search/', '')) : (hash.startsWith('terminal/') ? decodeURIComponent(hash.replace('terminal/', '')) : ''));
         this.renderAITerminalView(query);
         this.updateSEO({
-          title: "Trinity AI Financial Terminal & Intelligence Search | TRINITY MARKETS",
-          description: "Institutional natural-language quantitative analyst, live asset telemetry, and verified research archive search."
+          title: "AI Market Terminal & Search | TRINITY9",
+          description: "Search TRINITY9 dispatches, analyze market assets, and explore live quotes."
         });
       } else if (hash.startsWith('settings')) {
         this.showView('viewSettings');
@@ -707,8 +708,8 @@ class TrinityMarketsApp {
         title: 'Editorial & Financial Disclaimer',
         subtitle: 'Important Notice for Readers',
         body: `
-          <p>All news articles, market data, cryptocurrency prices, stock commentary, and AI-assisted briefings published on <strong>TRINITY9</strong> are for <strong>general informational and educational purposes only</strong>.</p>
-          <p>Nothing on this website constitutes financial, investment, legal, tax, or medical advice. Always conduct your own due diligence and consult a licensed professional before making financial or legal decisions.</p>
+          <p><strong>IMPORTANT DISCLAIMER:</strong> All news dispatches, live market feeds, interactive tools (including the Real Wealth Check &amp; Morning Market Card), linked sites, social media accounts, and commentary across <strong>TRINITY9</strong> (<code>https://www.trinity9.online</code>) are provided solely for <strong>general informational and educational purposes only</strong>, compiled from third-party and public data sources.</p>
+          <p>TRINITY9 makes no warranties of any kind regarding accuracy, completeness, or real-time timeliness. No part of our content constitutes financial, investment, legal, tax, or professional advice, nor is any material a solicitation or offer. Trading and investing involve major risk of loss; always conduct your own independent research and consult a licensed advisor before making any decision. Any reliance on content from TRINITY9 is solely at your own risk and discretion.</p>
         `
       },
       contact: {
@@ -2204,7 +2205,7 @@ class TrinityMarketsApp {
           <!-- Disclaimer -->
           <div class="article-sidebar-card article-sidebar-disclaimer">
             <div class="sidebar-card-label">Disclaimer</div>
-            <p>TRINITY MARKETS content is AI-generated for informational purposes only. This is <strong>not financial advice</strong>. Past performance does not guarantee future results. Always consult a licensed financial advisor.</p>
+            <p>TRINITY9 content is compiled and synthesized for informational purposes only. This is <strong>not financial or investment advice</strong>. Always consult a qualified advisor before making financial decisions.</p>
           </div>
 
         </aside>
@@ -2274,8 +2275,8 @@ class TrinityMarketsApp {
     };
 
     this.updateSEO({
-      title: `${catData.name} | TRINITY MARKETS`,
-      description: `Institutional market intelligence, deep research dispatches, and filing analytics for ${catData.name}.`,
+      title: `${catData.name} | TRINITY9`,
+      description: `Latest breaking news, market updates, and analysis across ${catData.name} on TRINITY9.`,
       type: 'website'
     });
     const all = this.getAllArticles();
@@ -2912,7 +2913,7 @@ class TrinityMarketsApp {
 
   copyPrice(symbol, price, event) {
     if (event) event.stopPropagation();
-    const text = `${symbol}: ${price} via TRINITY MARKETS (https://trinity-news.vercel.app/#/ticker/${symbol})`;
+    const text = `${symbol}: ${price} via TRINITY9 (https://www.trinity9.online/#/ticker/${symbol})`;
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(() => {
         this.showToast(`✓ Copied ${symbol} quote: ${price}`);
@@ -2938,7 +2939,7 @@ class TrinityMarketsApp {
       change: '0.00%',
       positive: true
     };
-    document.title = `${ticker.symbol} Quote & Financial Telemetry | TRINITY MARKETS`;
+    document.title = `${ticker.symbol} Quote & Telemetry | TRINITY9`;
 
     // Related sector news
     const relatedNews = this.getAllArticles().slice(0, 3);
@@ -3178,7 +3179,7 @@ class TrinityMarketsApp {
     if (!container) return;
 
     const op = findPerspectiveBySlugOrId(slugOrId);
-    document.title = `${op.title} | TRINITY MARKETS`;
+    document.title = `${op.title} | TRINITY9`;
 
     container.innerHTML = `
       <nav class="article-breadcrumb">
@@ -3227,16 +3228,16 @@ class TrinityMarketsApp {
     container.innerHTML = `
       <div class="sector-hero-banner">
         <div class="sector-hero-content">
-          <div class="sector-meta-badge">DAILY 06:00 GMT EXECUTIVE INTELLIGENCE</div>
-          <h1 class="sector-title">The Daily Executive Briefing</h1>
-          <p class="sector-tagline">${dateStr} • Top 10 Curated Market Dispatches for Global Allocators</p>
+          <div class="sector-meta-badge">DAILY EDITION BRIEFING</div>
+          <h1 class="sector-title">The Daily Morning Briefing</h1>
+          <p class="sector-tagline">${dateStr} • Top 10 Dispatches &amp; Key Market Stories</p>
         </div>
       </div>
 
       <div class="section-head">
         <div>
-          <h2 class="section-title">Today's 10 Core Briefing Items</h2>
-          <p class="section-subtitle">Verified Institutional Intelligence Summaries</p>
+          <h2 class="section-title">Today's 10 Key Dispatches</h2>
+          <p class="section-subtitle">Curated Daily News &amp; Market Summaries</p>
         </div>
       </div>
 
@@ -3283,8 +3284,8 @@ class TrinityMarketsApp {
             <span class="narrative-badge">ALTERNATIVE ASSETS &amp; SOVEREIGN CAPITAL</span>
             <span style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-muted);">Q3/Q4 2026 RUN-RATE</span>
           </div>
-          <h1 class="section-title">Private Markets Intelligence</h1>
-          <p class="section-subtitle">Institutional tracking of Global Dry Powder, Sovereign Wealth Allocations, Private Debt &amp; Secondary Liquidity</p>
+          <h1 class="section-title">Private Markets &amp; Capital</h1>
+          <p class="section-subtitle">Tracking Venture Capital, Private Equity, Private Credit &amp; Alternative Liquidity</p>
         </div>
         <div style="display: flex; gap: 0.75rem;">
           <a href="#/terminal?q=Analyze+Private+Markets+Dry+Powder+and+LBO+Valuations" class="btn-scrape-now" style="font-size: 0.78rem;">
@@ -4395,9 +4396,9 @@ ${headlinesList}
     container.innerHTML = `
       <div class="section-head">
         <div>
-          <div class="header-edition-tag">INSTITUTIONAL RESEARCH DESK</div>
-          <h1 class="section-title">Institutional Deep-Dive Reports & Whitepapers</h1>
-          <p class="section-subtitle">Exhaustive Quantitative Research for Sovereign Wealth Funds, Private Equity General Partners, and Institutional Allocators</p>
+          <div class="header-edition-tag">TRINITY9 RESEARCH DESK</div>
+          <h1 class="section-title">Deep-Dive Research &amp; Market Reports</h1>
+          <p class="section-subtitle">Macro Analysis, Valuation Perspectives &amp; Cross-Asset Research Reports</p>
         </div>
         <a href="#/" class="btn-scrape-now">← Back to Cover</a>
       </div>
@@ -5211,7 +5212,7 @@ ${headlinesList}
     if (!article) return;
 
     const today = new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
-    const citation = `${article.author?.name || 'TRINITY Intelligence Desk'}. "${article.title}." TRINITY MARKETS Journal, ${article.date || today}, ${window.location.href}.`;
+    const citation = `${article.author?.name || 'TRINITY9 Editorial Desk'}. "${article.title}." TRINITY9, ${article.date || today}, ${window.location.href}.`;
 
     if (navigator.clipboard) {
       navigator.clipboard.writeText(citation).then(() => {
