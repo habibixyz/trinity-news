@@ -3479,43 +3479,121 @@ class TrinityMarketsApp {
   }
 
   findMatchingAssetForQuery(query, rawMarkets) {
-    const q = (query || '').toUpperCase().trim();
-    if (!q) return null;
-    return rawMarkets.find(m => {
-      const sym = m.symbol.toUpperCase();
+    const qRaw = (query || '').toUpperCase().trim();
+    if (!qRaw || !Array.isArray(rawMarkets)) return null;
+
+    const aliasMap = [
+      { re: /\b(BTC|BITCOIN)\b/, keys: ['BTC', 'BTC-USD', 'BITCOIN'] },
+      { re: /\b(ETH|ETHEREUM)\b/, keys: ['ETH', 'ETH-USD', 'ETHEREUM'] },
+      { re: /\b(SOL|SOLANA)\b/, keys: ['SOL', 'SOL-USD', 'SOLANA'] },
+      { re: /\b(NVDA|NVIDIA|SEMICONDUCTOR|CHIP)\b/, keys: ['NVDA', 'NVIDIA'] },
+      { re: /\b(AAPL|APPLE)\b/, keys: ['AAPL', 'APPLE'] },
+      { re: /\b(TSLA|TESLA)\b/, keys: ['TSLA', 'TESLA'] },
+      { re: /\b(MSFT|MICROSOFT)\b/, keys: ['MSFT', 'MICROSOFT'] },
+      { re: /\b(GOLD|XAU)\b/, keys: ['GOLD', 'XAUUSD', 'GC=F', 'GLD'] },
+      { re: /\b(OIL|CRUDE|BRENT|WTI)\b/, keys: ['OIL', 'CL=F', 'WTI', 'BRENT'] },
+      { re: /\b(NIFTY|SENSEX|DALAL)\b/, keys: ['NIFTY', 'NIFTY 50', '^NSEI', 'NIFTYBEES'] },
+      { re: /\b(S&P|SP500|SPY)\b/, keys: ['S&P', 'SPY', '^GSPC', 'S&P 500'] },
+      { re: /\b(NASDAQ|QQQ)\b/, keys: ['NASDAQ', 'QQQ', '^IXIC'] },
+      { re: /\b(DOLLAR|DXY)\b/, keys: ['DXY', 'DX-Y.NYB', 'US DOLLAR'] },
+      { re: /\b(TREASURY|US10Y|BOND|YIELD)\b/, keys: ['US10Y', '^TNX', 'TLT'] },
+      { re: /\b(VISA)\b/, keys: ['V', 'VISA'] }
+    ];
+
+    const findByKey = (keys) => rawMarkets.find(m => {
+      const sym = (m.symbol || '').toUpperCase();
       const name = (m.name || '').toUpperCase();
-      return q === sym ||
-        q.includes(sym) ||
-        (sym.length > 2 && q.includes(sym.replace(/[^A-Z0-9]/g, ''))) ||
-        (name && q.includes(name)) ||
-        (q.includes('BITCOIN') && sym.includes('BTC')) ||
-        (q.includes('ETHEREUM') && sym.includes('ETH')) ||
-        (q.includes('SOLANA') && sym.includes('SOL')) ||
-        (q.includes('GOLD') && sym.includes('GOLD')) ||
-        (q.includes('NVIDIA') && sym.includes('NVDA')) ||
-        (q.includes('TREASURY') && sym.includes('US10Y')) ||
-        (q.includes('DOLLAR') && sym.includes('DXY'));
+      return keys.some(k => sym === k || sym.startsWith(k + '-') || name.includes(k));
     });
+
+    // 1. Exact ticker match
+    const exact = rawMarkets.find(m => (m.symbol || '').toUpperCase() === qRaw);
+    if (exact) return exact;
+
+    // 2. Word-boundary symbol match (never substring-match single-letter tickers like V in MOVING)
+    const wordBoundMatch = rawMarkets.find(m => {
+      const sym = (m.symbol || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+      if (!sym) return false;
+      const re = new RegExp(`(?:^|[^A-Z0-9])${sym}(?:$|[^A-Z0-9])`);
+      return re.test(qRaw);
+    });
+    if (wordBoundMatch) return wordBoundMatch;
+
+    // 3. Semantic alias match
+    for (const entry of aliasMap) {
+      if (entry.re.test(qRaw)) {
+        const hit = findByKey(entry.keys);
+        if (hit) return hit;
+      }
+    }
+
+    // 4. Full company/asset name match (min 4 chars)
+    return rawMarkets.find(m => {
+      const name = (m.name || '').toUpperCase().replace(/\s*(INC\.?|CORP\.?|PLC)\s*/g, '').trim();
+      return name.length >= 4 && new RegExp(`\\b${name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`).test(qRaw);
+    }) || null;
+  }
+
+  extractTerminalKeywords(query) {
+    const stop = new Set([
+      'why', 'what', 'how', 'when', 'where', 'is', 'are', 'was', 'the', 'a', 'an', 'in', 'on', 'at', 'of', 'to', 'for',
+      'and', 'or', 'vs', 'with', 'today', 'now', 'moving', 'move', 'price', 'doing', 'path', 'supercycle', 'real'
+    ]);
+    const rawTokens = (query || '').toLowerCase().replace(/[^a-z0-9\s]/g, ' ').split(/\s+/).filter(t => t.length >= 2 && !stop.has(t));
+    const expanded = new Set(rawTokens);
+    const synonyms = {
+      btc: 'bitcoin',
+      eth: 'ethereum',
+      sol: 'solana',
+      nvda: 'nvidia',
+      fed: 'federal reserve',
+      fomc: 'rate',
+      mpc: 'rbi',
+      dxy: 'dollar',
+      reit: 'real estate'
+    };
+    for (const t of rawTokens) {
+      if (synonyms[t]) expanded.add(synonyms[t]);
+    }
+    return Array.from(expanded);
   }
 
   findMatchingArticlesForQuery(query, allArticles) {
     const q = (query || '').toLowerCase().trim();
-    if (!q) return [];
-    return allArticles.filter(a => {
-      return (
-        (a.title && a.title.toLowerCase().includes(q)) ||
-        (a.subtitle && a.subtitle.toLowerCase().includes(q)) ||
-        (a.category && a.category.toLowerCase().includes(q)) ||
-        (a.categorySlug && a.categorySlug.toLowerCase().includes(q)) ||
-        (a.tags && a.tags.some(t => t.toLowerCase().includes(q))) ||
-        (a.content && a.content.toLowerCase().includes(q))
-      );
-    });
+    if (!q || !Array.isArray(allArticles)) return [];
+    const tokens = this.extractTerminalKeywords(q);
+
+    const scored = [];
+    for (const a of allArticles) {
+      const title = (a.title || '').toLowerCase();
+      const sub = (a.subtitle || '').toLowerCase();
+      const cat = (a.category || '').toLowerCase();
+      const tags = (a.tags || []).join(' ').toLowerCase();
+      const haystack = `${title} ${sub} ${cat} ${tags}`;
+
+      if (haystack.includes(q)) {
+        scored.push({ a, score: 100 });
+        continue;
+      }
+      if (!tokens.length) continue;
+      let hits = 0;
+      for (const tok of tokens) {
+        if (title.includes(tok)) hits += 3;
+        else if (tags.includes(tok) || sub.includes(tok)) hits += 2;
+        else if ((a.content || '').toLowerCase().includes(tok)) hits += 1;
+      }
+      if (hits > 0) scored.push({ a, score: hits });
+    }
+    return scored.sort((x, y) => y.score - x.score).map(x => x.a).slice(0, 12);
   }
 
   renderAITerminalView(query = '') {
     const container = document.getElementById('terminalPageContainer');
     if (!container) return;
+
+    if (!this.state.liveTelemetry?.updatedAt && !this.state.liveTelemetryLoading) {
+      this.loadLiveDashboardTelemetry(false);
+    }
 
     if (query) this.state.aiTerminalQuery = query;
     const cleanQuery = (this.state.aiTerminalQuery || '').trim();
@@ -3538,9 +3616,9 @@ class TrinityMarketsApp {
       "Why is BTC moving today?",
       "NVDA & Semiconductor Capex",
       "RBI MPC & Fed Rate Path",
-      "Pokemon Collectibles Supercycle",
-      "Prime Commercial Real Estate Buyouts",
-      "Spot Gold vs Dollar Index"
+      "NIFTY 50 & Dalal Street Flows",
+      "Spot Gold vs US Dollar (DXY)",
+      "Stocks & Crypto Fear & Greed"
     ];
 
     container.innerHTML = `
@@ -3759,12 +3837,12 @@ class TrinityMarketsApp {
             <div class="ai-starter-action">Analyze Setup &amp; View Dispatches &rarr;</div>
           </div>
 
-          <div class="ai-starter-card" onclick="window.trinityApp.setAITerminalQuery('Pokemon Cards $12B Collectibles Alternative Assets Supercycle')">
+          <div class="ai-starter-card" onclick="window.trinityApp.setAITerminalQuery('Spot Gold vs US Dollar (DXY)')">
             <div class="ai-starter-card-top">
-              <div class="ai-starter-tag">Alternatives &bull; Private Wealth</div>
-              <h3 class="ai-starter-headline">The $12B TCG Supercycle: Record $6.2M Illustrator Pikachu &amp; PSA 10 Arbitrage</h3>
+              <div class="ai-starter-tag">Commodities &bull; Hard Assets</div>
+              <h3 class="ai-starter-headline">Spot Gold vs US Dollar (DXY) &amp; Global Capital Rotation</h3>
             </div>
-            <div class="ai-starter-action">Analyze Setup &amp; View Dispatches &rarr;</div>
+            <div class="ai-starter-action">Analyze Live Gold &amp; FX Telemetry &rarr;</div>
           </div>
         </div>
       </div>
@@ -3846,91 +3924,133 @@ class TrinityMarketsApp {
 
   generateSyntheticQuantitativeResponse(query, matchedAsset, rawMarkets) {
     const q = (query || '').toLowerCase();
+    const lt = this.state.liveTelemetry || {};
+    const macro = lt.macro || {};
+    const nse = lt.nseFlows || {};
+    const cBanks = lt.centralBanks || [];
+    const etfs = lt.etfs || [];
+    const matchedArticles = this.findMatchingArticlesForQuery(query, this.getAllArticles()).slice(0, 3);
+    const headlinesList = matchedArticles.length > 0
+      ? matchedArticles.map(a => `- **${a.category}** (${a.date || 'Recent'}): ${a.title}`).join('\n')
+      : `- No exact headline matched "${query}" — telemetry below reflects live verified TRINITY9 market feeds.`;
 
-    if (q.includes('btc') || q.includes('bitcoin') || q.includes('crypto')) {
-      return `### 🏛️ TRINITY Quantitative Insights: Digital Assets & Institutional Reserve Allocation
+    // Live Crypto / BTC analysis using real live-telemetry.json + CoinGecko/Yahoo data
+    if (/\b(btc|bitcoin|crypto|eth|ethereum|sol|solana)\b/i.test(q) || (matchedAsset && matchedAsset.category === 'Crypto')) {
+      const m = matchedAsset || rawMarkets.find(x => x.symbol === 'BTC');
+      const ibit = etfs.find(e => e.ticker === 'IBIT');
+      const fbtc = etfs.find(e => e.ticker === 'FBTC');
+      const cg = lt.cryptoGlobal || {};
+      const cfg = lt.cryptoFearGreed;
+      const oiKpi = (lt.kpis || []).find(k => k.id === 'derivatives-oi');
 
-**Asset Telemetry**: Bitcoin (BTC-USD) &bull; Global Capitalization: **\$1.48 Trillion**
-- **ETF Absorption Metric**: Spot ETF daily net inflows (BlackRock IBIT, Fidelity FBTC) average **+\$418M daily**, absorbing 3.2x virgin post-halving miner supply.
-- **Macro Correlation**: Inverse beta against US Dollar Index (DXY) sits at **-0.74**, amplifying upside during Federal Reserve liquidity easing cycles.
-- **Derivatives Structure**: Perpetual swap funding rates hold neutral at **0.008%**, confirming spot-driven accumulation rather than leveraged speculative froth.
+      return `### 📊 TRINITY9 Live Crypto Desk: ${m ? `${m.name || m.symbol} (${m.symbol})` : 'Bitcoin & Digital Assets'}
 
-**Actionable Quantitative Verdict**:
-Structural institutional floor established at **\$72,400**. As sovereign balance sheets explore digital reserve diversification, institutional portfolio weighting between 2.5% and 5% remains mathematically optimal for Sharpe ratio expansion.`;
+**Live Spot & Global Market Telemetry**:
+- **Live Price & 24h Change**: **${m?.value || (lt._meta?.btcPrice ? '$' + Math.round(lt._meta.btcPrice).toLocaleString('en-US') : '--')}** (${m?.change || '--'} 24h${m?.low24h && m.low24h !== '--' ? ` • Range: ${m.low24h} – ${m.high24h}` : ''})
+- **Total Crypto Market Cap**: **${cg.totalMarketCap || '--'}** (${cg.marketCapChange24h != null ? `${cg.marketCapChange24h >= 0 ? '+' : ''}${cg.marketCapChange24h}%` : '--'} 24h) &bull; **24h Volume**: **${cg.totalVolume24h || '--'}** &bull; **BTC Dominance**: **${cg.btcDominance || '--'}**
+- **Crypto Fear & Greed Index**: **${cfg ? `${cfg.score} / 100 (${cfg.rating})` : '--'}** &bull; **Derivatives Open Interest**: **${oiKpi?.value || '--'}**
+- **Spot ETF Session Flows**: ${ibit ? `IBIT **${ibit.priceFormatted}** (${ibit.changeFormatted}, Est. Flow **${ibit.dollarFlowProxyFormatted}**)` : 'IBIT --'} &bull; ${fbtc ? `FBTC **${fbtc.priceFormatted}** (${fbtc.changeFormatted}, Est. Flow **${fbtc.dollarFlowProxyFormatted}**)` : 'FBTC --'}
+- **Macro Backdrop**: US Dollar Index (DXY) at **${macro.dxy?.price ?? '--'}** (${macro.dxy ? `${macro.dxy.chgPct >= 0 ? '+' : ''}${macro.dxy.chgPct}%` : '--'}) &bull; US 10Y Yield: **${macro.us10y != null ? macro.us10y.toFixed(2) + '%' : '--'}**
+
+**Related TRINITY9 Dispatches**:
+${headlinesList}
+
+*Live public feed synthesis — informational only, not financial or investment advice.*`;
     }
 
-    if (q.includes('nvda') || q.includes('nvidia') || q.includes('chip') || q.includes('semiconductor') || q.includes('ai')) {
-      return `### 🏛️ TRINITY Quantitative Insights: Semiconductor Monopolies & Sovereign AI
+    // Live Fed / RBI / Rate Cut analysis from FRED, RBI & BoE feeds
+    if (/\b(rbi|fed|fomc|mpc|rate|rates|yield|bond|ecb|boe|inflation|cpi)\b/i.test(q) && cBanks.length > 0) {
+      const bankBullets = cBanks.map(cb =>
+        `- **${cb.centralBank}**: **${cb.currentRate}** (${cb.policyStance}) &bull; ${cb.inflationRate} &bull; ${cb.growthOutlook}`
+      ).join('\n');
 
-**Asset Telemetry**: NVIDIA (NVDA) / Hyperscaler Capex Fabric
-- **Silicon Pricing Power**: 2nm and 3nm forward compute wafer ASPs reflect **+14% contractual increases** through late 2027.
-- **Grid Bottleneck**: Megawatt-scale interconnects now command higher enterprise valuation multiples than physical real estate, driving **\$100B in private equity grid co-investments**.
-- **Valuation Multiple**: Trading at 32.8x forward consensus cash flow against a **38% YoY projected operating income CAGR**.
+      return `### 🏛️ TRINITY9 Central Bank & Rates Monitor
 
-**Actionable Quantitative Verdict**:
-Hyperscaler capex guidance from Microsoft, Alphabet, and Meta confirms durable hardware demand. Support consolidated at **\$198.50**, with institutional forward upside target at **\$242.00**.`;
+**Live Official Policy & Yield Telemetry**:
+${bankBullets}
+- **Sovereign Yields**: US 10Y **${macro.us10y != null ? macro.us10y.toFixed(2) + '%' : '--'}** &bull; US 3M **${macro.us3m != null ? macro.us3m.toFixed(2) + '%' : '--'}** &bull; India 10Y **${macro.india10y != null ? macro.india10y.toFixed(2) + '%' : '--'}** (Spread: **${macro.spreadBps != null ? '+' + macro.spreadBps + ' bps' : '--'}**)
+- **FX & Safe Havens**: USD/INR **₹${macro.usdInr ?? '--'}** &bull; Gold **$${macro.gold?.price?.toLocaleString() ?? '--'}** &bull; WTI Oil **$${macro.oil?.price?.toFixed(2) ?? '--'}**
+
+**Related TRINITY9 Dispatches**:
+${headlinesList}
+
+*Sourced from Federal Reserve FRED, RBI, ECB, BoE & World Bank — informational only.*`;
     }
 
-    if (q.includes('pokemon') || q.includes('card') || q.includes('collectible') || q.includes('pikachu')) {
-      return `### 🏛️ TRINITY Quantitative Insights: Alternative Asset Supercycle & Collectibles
+    // Live India / NIFTY / FII-DII or Gold / DXY macro analysis
+    if (/\b(nifty|sensex|dalal|india|fii|dii)\b/i.test(q)) {
+      const niftyIdx = (lt.worldIndices || []).find(i => i.symbol === '^NSEI');
+      const sensexIdx = (lt.worldIndices || []).find(i => i.symbol === '^BSESN');
+      const inda = etfs.find(e => e.ticker === 'INDA');
+      const bees = etfs.find(e => e.ticker === 'NIFTYBEES');
+      return `### 🇮🇳 TRINITY9 India Markets & Institutional Flow Pulse
 
-**Asset Telemetry**: Grade-Certified TCG Assets & Vault Custody
-- **Compound Outperformance**: PSA 10 Gem-Mint vintage 1999 Base Set collectibles compounded at a **28.6% 5-year CAGR**, outperforming the S&P 500 (+82%) and physical Gold bullion (+64%).
-- **Record Liquidity Print**: Historic **\$6.2M private OTC sale** of the 1998 Illustrator Pikachu closed in Geneva FreePort escrow, establishing a new zero-beta valuation benchmark.
-- **Credit Securitization**: Tier-1 vault custodians now extend collateralized private debt lines up to **65% LTV** against authenticated population-capped assets insured by Lloyd's of London.
+**Live Benchmark & NSE Flow Telemetry**:
+- **NIFTY 50**: **${niftyIdx?.priceFormatted || '--'}** (${niftyIdx?.changeFormatted || '--'}) &bull; **BSE SENSEX**: **${sensexIdx?.priceFormatted || '--'}** (${sensexIdx?.changeFormatted || '--'})
+- **Dalal St Cash Flows (${nse.asOfDate || 'Latest'})**: DII Net **${nse.diiNetFormatted || '--'}** &bull; FII/FPI Net **${nse.fiiNetFormatted || '--'}**
+- **India ETFs & Currency**: ${bees ? `NIFTYBEES **${bees.priceFormatted}** (${bees.changeFormatted})` : ''} &bull; ${inda ? `MSCI India INDA **${inda.priceFormatted}** (${inda.changeFormatted})` : ''} &bull; **USD/INR**: **₹${macro.usdInr ?? '--'}**
 
-**Actionable Quantitative Verdict**:
-Family offices and alternative credit funds are allocating 2% to 4% into uncorrelated bearer assets with mathematically fixed supply caps. High-grade vintage collectibles function as proven inflationary hedges with zero sovereign default risk.`;
+**Related TRINITY9 Dispatches**:
+${headlinesList}
+
+*Sourced from NSE India & Yahoo Finance — informational only, not investment advice.*`;
     }
 
-    const matchedArticles = this.getAllArticles()
-      .filter(a => `${a.title || ''} ${a.subtitle || ''} ${a.category || ''}`.toLowerCase().includes(q.trim()))
-      .slice(0, 3);
+    if (/\b(gold|xau|dollar|dxy|oil|fear|greed)\b/i.test(q) && !matchedAsset?.symbol?.includes('BTC')) {
+      const sfg = lt.stockFearGreed;
+      const cfg = lt.cryptoFearGreed;
+      const topFlow = (lt.moneyFlows || [])[0];
+      const lagFlow = (lt.moneyFlows || []).slice(-1)[0];
+      return `### 🌍 TRINITY9 Macro, Gold & Sentiment Telemetry
+
+**Live Cross-Asset Snapshot**:
+- **Spot Gold (GC=F)**: **$${macro.gold?.price?.toLocaleString() ?? '--'}/oz** (${macro.gold ? `${macro.gold.chgPct >= 0 ? '+' : ''}${macro.gold.chgPct}%` : '--'}) &bull; **US Dollar Index (DXY)**: **${macro.dxy?.price ?? '--'}** (${macro.dxy ? `${macro.dxy.chgPct >= 0 ? '+' : ''}${macro.dxy.chgPct}%` : '--'})
+- **Crude Oil (CL=F)**: **$${macro.oil?.price?.toFixed(2) ?? '--'}/bbl** (${macro.oil ? `${macro.oil.chgPct >= 0 ? '+' : ''}${macro.oil.chgPct}%` : '--'}) &bull; **VIX**: **${macro.vix?.formatted || '--'}**
+- **Fear & Greed Gauges**: Stocks **${sfg ? `${sfg.score}/100 (${sfg.rating})` : '--'}** &bull; Crypto **${cfg ? `${cfg.score}/100 (${cfg.rating})` : '--'}**
+${topFlow ? `- **Capital Flow Leaders**: Top Inflow **${topFlow.bucket} (${topFlow.changeFormatted})** | Biggest Outflow **${lagFlow?.bucket} (${lagFlow?.changeFormatted})**` : ''}
+
+**Related TRINITY9 Dispatches**:
+${headlinesList}
+
+*Live public feed synthesis — informational only, not financial advice.*`;
+    }
 
     if (matchedAsset) {
       const m = matchedAsset;
       const trendLabel = m.positive ? 'positive momentum' : 'pullback / consolidation';
-      const headlinesList = matchedArticles.length > 0
-        ? matchedArticles.map(a => `- **${a.category}**: ${a.title}`).join('\n')
-        : `- No recent archive headline specifically matched \`${query}\` — use the live chart or Explain This Move above for telemetry.`;
-
-      return `### 📊 TRINITY Live Market Brief: ${m.name || m.symbol} (${m.symbol})
+      return `### 📊 TRINITY9 Live Asset Brief: ${m.name || m.symbol} (${m.symbol})
 
 **Live Quote Telemetry (${m.dataSource || 'Market Feed'})**:
 - **Current Price & 24h Move**: **${m.value}** (**${m.change || '0.00%'}** over 24h${m.change7d ? `, **${m.change7d}** over 7d` : ''}), showing ${trendLabel}.
 - **24h Range & Liquidity**: Low **${m.low24h || '--'}** / High **${m.high24h || '--'}** &bull; 24h Volume: **${m.volume || '--'}** &bull; Market Cap: **${m.marketCap || '--'}**.
 ${m.ath && m.ath !== '--' ? `- **All-Time High**: **${m.ath}** (${m.circulating || m.category}).` : ''}
 
-**Related TRINITY9 Coverage**:
+**Related TRINITY9 Dispatches**:
 ${headlinesList}
 
 *Informational market summary only — not investment or financial advice.*`;
     }
 
-    const headlinesList = matchedArticles.length > 0
-      ? matchedArticles.map(a => `- **${a.category}** (${a.date || 'Recent'}): ${a.title}`).join('\n')
-      : `- No exact archived dispatches matched "${query}". Try searching a ticker (BTC, SOL, NVDA, NIFTY) or topic (AI, RBI, IPL, Box Office).`;
-
-    return `### 📰 TRINITY9 Archive Brief: "${query}"
+    return `### 📰 TRINITY9 Research & Archive Brief: "${query}"
 
 **Matching Dispatches (${matchedArticles.length} found)**:
 ${headlinesList}
 
-*Informational summary from live TRINITY9 archive — not financial or legal advice.*`;
+${lt.flowNarrative ? `**Today's Global Market Context**: ${lt.flowNarrative}\n` : ''}
+*Informational summary from live TRINITY9 archive & market feeds — not financial or legal advice.*`;
   }
 
   getSyntheticFactDataInterpretation(query, matchedAsset) {
-    const q = (query || '').toLowerCase();
-    const matchedArticles = this.getAllArticles()
-      .filter(a => `${a.title || ''} ${a.subtitle || ''}`.toLowerCase().includes(q.trim()));
+    const lt = this.state.liveTelemetry || {};
+    const matchedArticles = this.findMatchingArticlesForQuery(query, this.getAllArticles());
 
     if (matchedAsset) {
       return {
-        fact: `${matchedAsset.name || matchedAsset.symbol} (${matchedAsset.symbol}) is currently trading at ${matchedAsset.value} (${matchedAsset.change || '0.00%'} 24h) via ${matchedAsset.dataSource || 'live feed'}.`,
+        fact: `${matchedAsset.name || matchedAsset.symbol} (${matchedAsset.symbol}) is trading at ${matchedAsset.value} (${matchedAsset.change || '0.00%'} 24h) via ${matchedAsset.dataSource || 'live feed'}.`,
         data: `24h Range: ${matchedAsset.low24h || '--'} – ${matchedAsset.high24h || '--'} | Volume: ${matchedAsset.volume || '--'} | Market Cap: ${matchedAsset.marketCap || '--'}.`,
         interpretation: matchedArticles.length > 0
           ? `${matchedArticles.length} matching TRINITY9 news dispatch(es) found for "${query}". Click Open Pro Candlestick or Explain This Move above for live chart & driver context.`
-          : `Live quote telemetry loaded from market feed. Informational data only — not financial advice.`
+          : `Live quote telemetry loaded from public market feed. Informational data only — not financial advice.`
       };
     }
 
@@ -3938,8 +4058,8 @@ ${headlinesList}
       fact: `Searched TRINITY9's live archive for "${query}" (${matchedArticles.length} matching dispatch${matchedArticles.length === 1 ? '' : 'es'}).`,
       data: matchedArticles[0]
         ? `Top match (${matchedArticles[0].category}): "${matchedArticles[0].title}"`
-        : `No direct archive match for "${query}".`,
-      interpretation: `Results reflect real-time TRINITY9 editorial archive & live market feeds without fabricated estimates.`
+        : (lt.flowNarrative || `Live market telemetry synced (${lt.updatedAt ? new Date(lt.updatedAt).toLocaleTimeString() : 'Active'}).`),
+      interpretation: `Results reflect live TRINITY9 market feeds and editorial archive without fabricated estimates.`
     };
   }
 
@@ -4008,6 +4128,10 @@ ${headlinesList}
       const wealthEl = document.getElementById('viewWealth');
       if (wealthEl && !wealthEl.classList.contains('hidden')) {
         this.renderWealthView(true);
+      }
+      const termEl = document.getElementById('viewTerminal');
+      if (termEl && !termEl.classList.contains('hidden') && this.state.aiTerminalQuery) {
+        this.updateAITerminalResults(this.state.aiTerminalQuery);
       }
     }
   }

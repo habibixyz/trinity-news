@@ -9,14 +9,9 @@ export class AICopilotService {
   constructor() {
     this.apiKey = this.getApiKey();
     this.history = [];
-    this.systemPrompt = `You are TRINITY AI, the Lead Financial Analyst & Macro Strategist at TRINITY MARKETS.
-You provide institutional-grade, highly precise quantitative financial analysis across Stocks, Commercial Real Estate (REITs), Crypto/Digital Assets, Private Equity, and Global Macro.
-
-Style & Directives:
-1. Editorial tone: Bloomberg Terminal / Financial Times institutional rigor. High density of insights, concise, data-driven.
-2. Structure responses with clear markdown subheadings, bold metrics, and bulleted key takeaways.
-3. When given real-time asset data, directly reference actual market quotes and yield metrics.
-4. Avoid generic disclaimers. Speak like a senior Wall Street portfolio manager or macro researcher.`;
+    this.systemPrompt = `You are TRINITY AI, the Market & Macro Research Assistant at TRINITY9.
+Provide clear, concise, factual financial analysis across Equities, Commodities, Bonds, Crypto, and Global Macro using only the live telemetry and article context provided.
+Never invent prices or flow figures. Format cleanly with markdown headings, bold numbers, and concise bullets.`;
   }
 
   getApiKey() {
@@ -25,7 +20,7 @@ Style & Directives:
         const stored = localStorage.getItem('gemini_api_key');
         if (stored && stored.trim()) return stored.trim();
       }
-    } catch {}
+    } catch { }
     return CONFIG.GEMINI_API_KEY || '';
   }
 
@@ -35,7 +30,7 @@ Style & Directives:
       if (typeof localStorage !== 'undefined') {
         localStorage.setItem('gemini_api_key', this.apiKey);
       }
-    } catch {}
+    } catch { }
   }
 
   async ask(userQuery, marketTelemetry = [], currentArticle = null) {
@@ -47,7 +42,7 @@ Style & Directives:
     // Build context
     let telemetrySnippet = '';
     if (marketTelemetry && marketTelemetry.length > 0) {
-      telemetrySnippet = `Live Telemetry Snippet:\n` + 
+      telemetrySnippet = `Live Telemetry Snippet:\n` +
         marketTelemetry.slice(0, 10).map(m => `- ${m.symbol} (${m.name}): ${m.price} [${m.change || '0%'}]`).join('\n');
     }
 
@@ -65,7 +60,7 @@ User Question: ${userQuery}
 
 Provide a crisp, institutional quantitative response with bold key metrics and strategic actionable takeaways:`;
 
-    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${key}`;
+    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${key}`;
 
     const requestBody = {
       contents: [{
@@ -119,39 +114,16 @@ Provide a crisp, institutional quantitative response with bold key metrics and s
   }
 
   generateOfflineFallback(query, marketTelemetry) {
-    const q = query.toLowerCase();
-    if (q.includes('nvda') || q.includes('nvidia') || q.includes('chip') || q.includes('tech')) {
-      return `### 🏛️ TRINITY Quantitative Insights: Semiconductor & AI Hardware
+    const list = Array.isArray(marketTelemetry) ? marketTelemetry.slice(0, 6) : [];
+    const lines = list.length > 0
+      ? list.map(m => `- **${m.symbol} (${m.name || m.symbol})**: **${m.value || m.price || '--'}** (${m.change || '--'})`).join('\n')
+      : '- Live market feed is syncing — check the live ticker bar or World Money Flow dashboard.';
+    return `### 📊 TRINITY9 Live Market Snapshot: "${query}"
 
-**Asset Focus**: NVDA / Enterprise AI Telemetry
-- **Intraday Valuation**: Trading at \$128.50 (+2.40% daily delta).
-- **Macro Driver**: Enterprise hyperscaler capex expansion continues to outperform conservative consensus model projections.
-- **Yield & Multiple Analysis**: Forward P/E multiple sits at 34.2x against projected EPS growth of +42% YoY.
+**Active Live Quotes**:
+${lines}
 
-**Strategic Actionable Takeaway**:
-Maintain overweight allocation. Downside support anchored at \$121.80 with upside target tested at \$136.50.`;
-    }
-
-    if (q.includes('cpi') || q.includes('reit') || q.includes('real estate') || q.includes('property')) {
-      return `### 🏛️ TRINITY Quantitative Insights: Macro Inflation & REIT Sensitivity
-
-**Sector Focus**: Commercial Real Estate (VNQ, PLD, EQIX)
-- **Yield Spread**: US 10-Year Treasury yield at **4.22%** compresses cap rates across Logistics & Data Center portfolios.
-- **Occupancy Metric**: Logistics vacancy remains tight at 95.8%, preserving pricing power despite sticky interest rate pressure.
-
-**Strategic Actionable Takeaway**:
-Focus capital allocation on Industrial Logistics (PLD) and Digital Infrastructure REITs (EQIX) which hedge CPI inflation via annual escalators.`;
-    }
-
-    return `### 🏛️ TRINITY Executive Analyst Dispatch
-
-**Macro Telemetry Summary**:
-- **Equities (SPY)**: \$512.40 (+0.85%) — Momentum driven by mega-cap technology and resilient labor market prints.
-- **Yield Telemetry (US10Y)**: 4.22% (-3bps) — Rate expectations shifting toward 25bps Fed cut by late Q3.
-- **Digital Assets (BTC)**: \$67,450 (+1.90%) — Institutional ETF inflows averaging \$310M daily net creation.
-
-**Key Recommendation**:
-Maintain balanced multi-asset barbell strategy (60% Quality Tech Equities / 20% Inflation Escalator REITs / 20% Macro Hedges & Commodities).`;
+*Live feed snapshot (no Gemini API key active for custom prose synthesis) — informational only.*`;
   }
 }
 
