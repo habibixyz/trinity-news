@@ -124,31 +124,38 @@ export const TOPIC_RULES = [
       'https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f?w=1200&auto=format&fit=crop&q=80',
       'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1200&auto=format&fit=crop&q=80',
       'https://images.unsplash.com/photo-1535320903710-d993d3d77d29?w=1200&auto=format&fit=crop&q=80',
-      'https://images.unsplash.com/photo-1612010167108-3e6b327405f0?w=1200&auto=format&fit=crop&q=80'
+      'https://images.unsplash.com/photo-1612010167108-3e6b327405f0?w=1200&auto=format&fit=crop&q=80',
+      'https://images.unsplash.com/photo-1569025690938-a00729c9e1f9?w=1200&auto=format&fit=crop&q=80'
     ]
   },
 
-  // 11. Crude Oil, Petroleum, Energy, Gas, OPEC & Tankers
+  // 11. Crude Oil, Petroleum, Energy, Gas, Nuclear, OPEC & Tankers
   {
     id: 'energy',
-    keywords: ['oil', 'crude', 'wti', 'brent', 'petroleum', 'energy', 'gas', 'opec', 'refinery', 'barrel', 'fuel', 'pipeline', 'tanker', 'hormuz', 'solar', 'power'],
+    keywords: ['oil', 'crude', 'wti', 'brent', 'petroleum', 'energy', 'gas', 'opec', 'refinery', 'barrel', 'fuel', 'pipeline', 'tanker', 'hormuz', 'solar', 'power', 'nuclear', 'uranium', 'wind'],
     images: [
-      'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=1200&auto=format&fit=crop&q=80',
-      'https://images.unsplash.com/photo-1513836279014-a89f7a76ae86?w=1200&auto=format&fit=crop&q=80',
-      'https://images.unsplash.com/photo-1545205597-3d9d02c29597?w=1200&auto=format&fit=crop&q=80',
-      'https://images.unsplash.com/photo-1497440001374-f26997328c1b?w=1200&auto=format&fit=crop&q=80',
-      'https://images.unsplash.com/photo-1541872703-74c5e44368f9?w=1200&auto=format&fit=crop&q=80'
+      'https://images.rawpixel.com/editor_1024/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDIyLTExL2ZsMzkzMTAwNzUxMy1pbWFnZS5qcGc.jpg',
+      'https://live.staticflickr.com/65535/52938087932_2e4482ba70_b.jpg',
+      'https://images.rawpixel.com/editor_1024/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvcHUyMzI0Mjc4LWltYWdlLWt3dnduNTcxLmpwZw.jpg',
+      'https://images.rawpixel.com/editor_1024/cHJpdmF0ZS9zdGF0aWMvaW1hZ2Uvd2Vic2l0ZS8yMDIyLTA0L2xyL3B4MTI0NzM1Ni1pbWFnZS1rd3Z3NGl4di5qcGc.jpg',
+      'https://images.rawpixel.com/editor_1024/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDIyLTA0L3drNjk1NDQ0NS13aWtpbWVkaWEtaW1hZ2Uta3A2aXR4b2QuanBn.jpg',
+      'https://live.staticflickr.com/65535/52543818999_c5f6093b56_b.jpg',
+      'https://live.staticflickr.com/65535/52323309204_54cec544c4_b.jpg',
+      'https://images.unsplash.com/photo-1497440001374-f26997328c1b?w=1200&auto=format&fit=crop&q=80'
     ]
   },
 
-  // 12. Gold, Silver, Mining, Copper, Uranium & Commodities
+  // 12. Gold, Silver, Mining, Copper & Commodities
   {
     id: 'commodities',
-    keywords: ['gold', 'silver', 'xauusd', 'metals', 'mining', 'copper', 'uranium', 'bullion', 'commodities', 'commodity', 'natural resources'],
+    keywords: ['gold', 'silver', 'xauusd', 'metals', 'mining', 'copper', 'bullion', 'commodities', 'commodity', 'natural resources', 'bauxite', 'lithium'],
     images: [
       'https://images.unsplash.com/photo-1610375461246-83df859d849d?w=1200&auto=format&fit=crop&q=80',
-      'https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?w=1200&auto=format&fit=crop&q=80',
-      'https://images.unsplash.com/photo-1578328819058-b69f3a3b0f6b?w=1200&auto=format&fit=crop&q=80',
+      'https://images.rawpixel.com/editor_1024/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDIyLTA0L3drMzM5Nzk5MjAtaW1hZ2Uta3A2Y2luMnAuanBn.jpg',
+      'https://images.rawpixel.com/editor_1024/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvd2s3MDAwMzIyNi1pbWFnZS1rcDZja3l5NC5qcGc.jpg',
+      'https://images.rawpixel.com/editor_1024/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDIyLTExL3drODM3NzI5My1pbWFnZS5qcGc.jpg',
+      'https://pd.w.org/2022/01/61861f030e5039a13.98486407-2048x1536.jpg',
+      'https://live.staticflickr.com/65535/52162949216_a4d0641275_b.jpg',
       'https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=1200&auto=format&fit=crop&q=80'
     ]
   },
@@ -160,8 +167,7 @@ export const TOPIC_RULES = [
     images: [
       'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=1200&auto=format&fit=crop&q=80',
       'https://images.unsplash.com/photo-1578575437130-527eed3abbec?w=1200&auto=format&fit=crop&q=80',
-      'https://images.unsplash.com/photo-1519003722824-194d4455a60c?w=1200&auto=format&fit=crop&q=80',
-      'https://images.unsplash.com/photo-1549465220-1a8b9238cd48?w=1200&auto=format&fit=crop&q=80'
+      'https://images.unsplash.com/photo-1519003722824-194d4455a60c?w=1200&auto=format&fit=crop&q=80'
     ]
   },
 
@@ -185,7 +191,8 @@ export const TOPIC_RULES = [
       'https://images.unsplash.com/photo-1553877522-43269d4ea984?w=1200&auto=format&fit=crop&q=80',
       'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=1200&auto=format&fit=crop&q=80',
       'https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=1200&auto=format&fit=crop&q=80',
-      'https://images.unsplash.com/photo-1551836022-d5d88e9218df?w=1200&auto=format&fit=crop&q=80'
+      'https://images.unsplash.com/photo-1551836022-d5d88e9218df?w=1200&auto=format&fit=crop&q=80',
+      'https://images.unsplash.com/photo-1505373877841-8d25f7d46678?w=1200&auto=format&fit=crop&q=80'
     ]
   },
 
@@ -194,10 +201,11 @@ export const TOPIC_RULES = [
     id: 'real-estate',
     keywords: ['real estate', 'commercial real estate', 'reit', 'reits', 'property', 'skyscraper', 'office space', 'office building', 'lease', 'tenant', 'housing', 'mortgage'],
     images: [
-      'https://images.unsplash.com/photo-1577495508048-b635879837f1?w=1200&auto=format&fit=crop&q=80',
+      'https://live.staticflickr.com/2944/15388333746_25b28c2b3d_b.jpg',
+      'https://cdn.stocksnap.io/img-thumbs/960w/RJ7E7DFMXN.jpg',
       'https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=1200&auto=format&fit=crop&q=80',
       'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=1200&auto=format&fit=crop&q=80',
-      'https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=1200&auto=format&fit=crop&q=80'
+      'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1200&auto=format&fit=crop&q=80'
     ]
   },
 
@@ -223,12 +231,10 @@ export const TOPIC_RULES = [
       'https://images.unsplash.com/photo-1521791136064-7986c2920216?w=1200&auto=format&fit=crop&q=80',
       'https://images.unsplash.com/photo-1540910419892-4a36d2c3266c?w=1200&auto=format&fit=crop&q=80',
       'https://images.unsplash.com/photo-1575320181282-9afab399332c?w=1200&auto=format&fit=crop&q=80',
-      'https://images.unsplash.com/photo-1569025690938-a00729c9e1f9?w=1200&auto=format&fit=crop&q=80',
       'https://images.unsplash.com/photo-1589829545856-d10d557cf95f?w=1200&auto=format&fit=crop&q=80',
-      'https://images.unsplash.com/photo-1505373877841-8d25f7d46678?w=1200&auto=format&fit=crop&q=80',
+      'https://images.unsplash.com/photo-1541872703-74c5e44368f9?w=1200&auto=format&fit=crop&q=80',
       'https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?w=1200&auto=format&fit=crop&q=80',
-      'https://images.unsplash.com/photo-1555848962-6e79363ec58f?w=1200&auto=format&fit=crop&q=80',
-      'https://images.unsplash.com/photo-1526470608268-f674ce90ebd4?w=1200&auto=format&fit=crop&q=80'
+      'https://images.unsplash.com/photo-1555848962-6e79363ec58f?w=1200&auto=format&fit=crop&q=80'
     ]
   },
 
@@ -310,6 +316,7 @@ export const DESK_FALLBACK_POOLS = {
     'https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f?w=1200&auto=format&fit=crop&q=80',
     'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1200&auto=format&fit=crop&q=80',
     'https://images.unsplash.com/photo-1535320903710-d993d3d77d29?w=1200&auto=format&fit=crop&q=80',
+    'https://images.unsplash.com/photo-1569025690938-a00729c9e1f9?w=1200&auto=format&fit=crop&q=80',
     'https://images.unsplash.com/photo-1612010167108-3e6b327405f0?w=1200&auto=format&fit=crop&q=80'
   ],
   'macro-and-banking': [
@@ -333,10 +340,11 @@ export const DESK_FALLBACK_POOLS = {
     'https://images.unsplash.com/photo-1639762681485-074b7f938ba0?w=1200&auto=format&fit=crop&q=80'
   ],
   'energy-and-commodities': [
-    'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=1200&auto=format&fit=crop&q=80',
-    'https://images.unsplash.com/photo-1513836279014-a89f7a76ae86?w=1200&auto=format&fit=crop&q=80',
+    'https://images.rawpixel.com/editor_1024/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDIyLTExL2ZsMzkzMTAwNzUxMy1pbWFnZS5qcGc.jpg',
+    'https://live.staticflickr.com/65535/52938087932_2e4482ba70_b.jpg',
+    'https://images.rawpixel.com/editor_1024/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvcHUyMzI0Mjc4LWltYWdlLWt3dnduNTcxLmpwZw.jpg',
     'https://images.unsplash.com/photo-1610375461246-83df859d849d?w=1200&auto=format&fit=crop&q=80',
-    'https://images.unsplash.com/photo-1545205597-3d9d02c29597?w=1200&auto=format&fit=crop&q=80',
+    'https://images.rawpixel.com/editor_1024/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDIyLTA0L3drMzM5Nzk5MjAtaW1hZ2Uta3A2Y2luMnAuanBn.jpg',
     'https://images.unsplash.com/photo-1497440001374-f26997328c1b?w=1200&auto=format&fit=crop&q=80'
   ],
   'private-equity-and-vc': [
@@ -348,11 +356,11 @@ export const DESK_FALLBACK_POOLS = {
   'global-trade': [
     'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=1200&auto=format&fit=crop&q=80',
     'https://images.unsplash.com/photo-1578575437130-527eed3abbec?w=1200&auto=format&fit=crop&q=80',
-    'https://images.unsplash.com/photo-1519003722824-194d4455a60c?w=1200&auto=format&fit=crop&q=80',
-    'https://images.unsplash.com/photo-1549465220-1a8b9238cd48?w=1200&auto=format&fit=crop&q=80'
+    'https://images.unsplash.com/photo-1519003722824-194d4455a60c?w=1200&auto=format&fit=crop&q=80'
   ],
   'commercial-real-estate': [
-    'https://images.unsplash.com/photo-1577495508048-b635879837f1?w=1200&auto=format&fit=crop&q=80',
+    'https://live.staticflickr.com/2944/15388333746_25b28c2b3d_b.jpg',
+    'https://cdn.stocksnap.io/img-thumbs/960w/RJ7E7DFMXN.jpg',
     'https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=1200&auto=format&fit=crop&q=80',
     'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=1200&auto=format&fit=crop&q=80',
     'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1200&auto=format&fit=crop&q=80'
@@ -387,9 +395,8 @@ export const DESK_FALLBACK_POOLS = {
     'https://images.unsplash.com/photo-1521791136064-7986c2920216?w=1200&auto=format&fit=crop&q=80',
     'https://images.unsplash.com/photo-1540910419892-4a36d2c3266c?w=1200&auto=format&fit=crop&q=80',
     'https://images.unsplash.com/photo-1575320181282-9afab399332c?w=1200&auto=format&fit=crop&q=80',
-    'https://images.unsplash.com/photo-1569025690938-a00729c9e1f9?w=1200&auto=format&fit=crop&q=80',
+    'https://images.unsplash.com/photo-1541872703-74c5e44368f9?w=1200&auto=format&fit=crop&q=80',
     'https://images.unsplash.com/photo-1589829545856-d10d557cf95f?w=1200&auto=format&fit=crop&q=80',
-    'https://images.unsplash.com/photo-1505373877841-8d25f7d46678?w=1200&auto=format&fit=crop&q=80',
     'https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?w=1200&auto=format&fit=crop&q=80',
     'https://images.unsplash.com/photo-1555848962-6e79363ec58f?w=1200&auto=format&fit=crop&q=80'
   ],
@@ -501,7 +508,7 @@ export function getAllowedUnsplashPool(headline, categorySlug = 'trending') {
  * Checks whether an existing Unsplash image URL belongs to the strict matching topic/desk pool.
  */
 export function isUnsplashAligned(headline, categorySlug, imageUrl) {
-  if (!imageUrl || !imageUrl.includes('images.unsplash.com')) return false;
+  if (!imageUrl) return false;
   const base = imageUrl.split('?')[0];
   const allowed = getAllowedUnsplashPool(headline, categorySlug);
   return allowed.some(u => u.split('?')[0] === base);
@@ -622,7 +629,7 @@ async function fetchPexelsImage(query, usedImages) {
         };
       }
     }
-  } catch {}
+  } catch { }
   return null;
 }
 
@@ -717,7 +724,7 @@ Pick the index (0-${slice.length - 1}) ONLY if that photo directly and accuratel
 Reject (-1) any literal wordplay (e.g. a fruit for Apple Inc., a York cathedral for New York, a Brisbane casino for US Treasury, a cliff for Australia/NZ cricket), any historical/19th-century photo, any unrelated person/building, or any chart/logo.
 Reply ONLY with JSON: {"bestIndex": <number or -1>}.`;
 
-    const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`, {
+    const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${apiKey}`, {
       method: 'POST',
       signal: AbortSignal.timeout(6500),
       headers: { 'Content-Type': 'application/json' },
@@ -735,7 +742,7 @@ Reply ONLY with JSON: {"bestIndex": <number or -1>}.`;
     const idx = Number(parsed.bestIndex);
     if (idx === -1) return null;
     if (Number.isInteger(idx) && idx >= 0 && idx < slice.length) return slice[idx];
-  } catch {}
+  } catch { }
   return null;
 }
 
@@ -798,23 +805,6 @@ export async function resolveArticleImageSet(headline, categorySlug = 'trending'
             source: picked.source
           };
         }
-      }
-    }
-
-    if (!imgObj) {
-      // Combine query + headline ONLY to enrich matching topic keywords, but keep strict pool alignment
-      const localUsed = new Set(usedImages);
-      localUsed.add(heroUrl);
-      for (const existing of inline) localUsed.add(existing.url);
-
-      const fallbackUrl = resolveEditorialImage(headline, categorySlug, localUsed);
-      if (fallbackUrl && fallbackUrl !== heroUrl && !inline.some(x => x.url === fallbackUrl)) {
-        usedImages.add(fallbackUrl);
-        imgObj = {
-          url: fallbackUrl,
-          caption: q && q !== headline ? `${q} — TRINITY9 Editorial Archive` : `${headline.slice(0, 75)} — TRINITY9 Editorial Archive`,
-          source: 'Unsplash Editorial'
-        };
       }
     }
 

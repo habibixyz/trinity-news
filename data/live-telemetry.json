@@ -1,11 +1,11 @@
 {
-  "updatedAt": "2026-12-08T23:02:11.650Z",
+  "updatedAt": "2026-12-09T11:02:59.870Z",
   "kpis": [
     {
       "id": "sentiment",
       "label": "Market Sentiment",
-      "value": "7 / 100",
-      "change": "+1 pts (24h)",
+      "value": "5 / 100",
+      "change": "-2 pts (24h)",
       "subtext": "Extreme Fear · 24h Sentiment Gauge",
       "positive": false,
       "icon": "⚡"
@@ -31,8 +31,8 @@
     {
       "id": "derivatives-oi",
       "label": "Derivatives OI",
-      "value": "$94.85B",
-      "change": "Vol $299.32B",
+      "value": "$96.43B",
+      "change": "Vol $302.03B",
       "subtext": "Top 25 Exchanges · Live Perpetuals",
       "positive": true,
       "icon": "📈"
@@ -50,16 +50,16 @@
   "stockFearGreed": {
     "score": 31,
     "rating": "Fear",
-    "delta": -1.3,
-    "deltaFormatted": "-1.3 pts",
-    "previousClose": 32,
+    "delta": -0.1,
+    "deltaFormatted": "-0.1 pts",
+    "previousClose": 31,
     "positive": false
   },
   "cryptoFearGreed": {
-    "score": 7,
+    "score": 5,
     "rating": "Extreme Fear",
-    "delta": 1,
-    "deltaFormatted": "+1 pts",
+    "delta": -2,
+    "deltaFormatted": "-2 pts",
     "positive": false
   },
   "worldEquities": {
@@ -69,8 +69,8 @@
     "globalIndexName": "MSCI All-Country World (ACWI)",
     "globalIndexChgPct": 0.47,
     "globalIndexPrice": "$150.69",
-    "usCapFormatted": "$72.24T",
-    "usCapUsd": 72240200000000,
+    "usCapFormatted": "$72.57T",
+    "usCapUsd": 72573100000000,
     "indiaCapFormatted": "$10.56T",
     "indiaCapUsd": 10559581760000
   },
@@ -106,55 +106,55 @@
       "symbol": "^NSEI",
       "name": "NIFTY 50",
       "region": "India",
-      "priceFormatted": "25,935.35",
-      "changePct": 0.06,
-      "changeFormatted": "+0.06%",
+      "priceFormatted": "25,963.35",
+      "changePct": 0.11,
+      "changeFormatted": "+0.11%",
       "positive": true
     },
     {
       "symbol": "^BSESN",
       "name": "BSE SENSEX",
       "region": "India",
-      "priceFormatted": "84,539.02",
-      "changePct": 0.07,
-      "changeFormatted": "+0.07%",
+      "priceFormatted": "84,492.79",
+      "changePct": 0.1,
+      "changeFormatted": "+0.10%",
       "positive": true
     },
     {
       "symbol": "^FTSE",
       "name": "FTSE 100",
       "region": "UK",
-      "priceFormatted": "10,951.74",
-      "changePct": -0.23,
-      "changeFormatted": "-0.23%",
-      "positive": false
+      "priceFormatted": "10,993.92",
+      "changePct": 0.39,
+      "changeFormatted": "+0.39%",
+      "positive": true
     },
     {
       "symbol": "^GDAXI",
       "name": "DAX 40",
       "region": "Germany",
-      "priceFormatted": "25,758.99",
-      "changePct": -0.16,
-      "changeFormatted": "-0.16%",
-      "positive": false
+      "priceFormatted": "25,903.67",
+      "changePct": 0.56,
+      "changeFormatted": "+0.56%",
+      "positive": true
     },
     {
       "symbol": "^N225",
       "name": "Nikkei 225",
       "region": "Japan",
-      "priceFormatted": "60,012.33",
-      "changePct": 0.65,
-      "changeFormatted": "+0.65%",
-      "positive": true
+      "priceFormatted": "59,354.99",
+      "changePct": -1.09,
+      "changeFormatted": "-1.09%",
+      "positive": false
     },
     {
       "symbol": "^HSI",
       "name": "Hang Seng",
       "region": "Hong Kong",
-      "priceFormatted": "22,552.78",
-      "changePct": 0.9,
-      "changeFormatted": "+0.90%",
-      "positive": true
+      "priceFormatted": "22,443.29",
+      "changePct": -0.48,
+      "changeFormatted": "-0.48%",
+      "positive": false
     }
   ],
   "moneyFlows": [
@@ -221,17 +221,17 @@
     {
       "id": "crypto",
       "bucket": "Crypto & Digital Assets",
-      "proxy": "Total Cap $1.76T",
+      "proxy": "Total Cap $1.75T",
       "icon": "₿",
-      "changePct": -3.04,
-      "changeFormatted": "-3.04%",
-      "volumeFormatted": "$71.85B",
+      "changePct": -1.68,
+      "changeFormatted": "-1.68%",
+      "volumeFormatted": "$69.37B",
       "direction": "Outflow",
       "positive": false,
-      "note": "BTC Dominance: 54.4%"
+      "note": "BTC Dominance: 55.7%"
     }
   ],
-  "flowNarrative": "Global mood is cautious — Stocks show Fear (31/100) while Crypto sits in Extreme Fear (7/100). Today, money is flowing fastest into US Tech & AI Equities (+0.86%) and Emerging Markets & India (+0.67%), while rotating out of Crypto & Digital Assets (-3.04%).",
+  "flowNarrative": "Global mood is cautious — Stocks show Fear (31/100) while Crypto sits in Extreme Fear (5/100). Today, money is flowing fastest into US Tech & AI Equities (+0.86%) and Emerging Markets & India (+0.67%), while rotating out of Crypto & Digital Assets (-1.68%).",
   "etfs": [
     {
       "ticker": "IBIT",
@@ -285,13 +285,13 @@
       "ticker": "NIFTYBEES",
       "name": "Nippon India ETF Nifty 50 BeES",
       "exchange": "NSE",
-      "priceFormatted": "₹296.29",
-      "changePct": 0.4,
-      "changeFormatted": "+0.40%",
-      "turnoverFormatted": "$28.2M",
-      "dollarFlowProxyFormatted": "+$113.7K",
-      "positive": true,
-      "marketTime": "2026-12-08T10:00:03.000Z"
+      "priceFormatted": "₹296.03",
+      "changePct": -0.09,
+      "changeFormatted": "-0.09%",
+      "turnoverFormatted": "$17.2M",
+      "dollarFlowProxyFormatted": "-$15.1K",
+      "positive": false,
+      "marketTime": "2026-12-09T10:00:02.000Z"
     },
     {
       "ticker": "VNQ",
@@ -347,35 +347,35 @@
     "india10y": 7.38,
     "india10yDate": "2026-10-01",
     "spreadBps": 238,
-    "usdInr": 92.53,
+    "usdInr": 92.52,
     "vix": {
-      "price": 21.83,
-      "chgPct": -6.15,
-      "formatted": "21.83 (-6.15%)",
-      "positive": true
+      "price": 22.87,
+      "chgPct": 4.76,
+      "formatted": "22.87 (+4.76%)",
+      "positive": false
     },
     "dxy": {
-      "price": 104.74,
-      "chgPct": 0.09,
+      "price": 104.76,
+      "chgPct": 0.02,
       "positive": true
     },
     "oil": {
-      "price": 82.28,
-      "chgPct": -0.01,
+      "price": 81.88,
+      "chgPct": -0.5,
       "positive": false
     },
     "gold": {
-      "price": 3783.6,
-      "chgPct": -0.36,
-      "positive": false
+      "price": 3806.7,
+      "chgPct": 0.25,
+      "positive": true
     }
   },
   "cryptoGlobal": {
-    "totalMarketCap": "$1.76T",
-    "totalVolume24h": "$71.85B",
-    "marketCapChange24h": -3.04,
-    "btcDominance": "54.4%",
-    "ethDominance": "10.0%"
+    "totalMarketCap": "$1.75T",
+    "totalVolume24h": "$69.37B",
+    "marketCapChange24h": -1.68,
+    "btcDominance": "55.7%",
+    "ethDominance": "10.1%"
   },
   "centralBanks": [
     {
@@ -428,8 +428,8 @@
     }
   ],
   "_meta": {
-    "btcPrice": 47512.84,
-    "usdInr": 92.525,
+    "btcPrice": 48631.19,
+    "usdInr": 92.52,
     "sources": [
       "Alternative.me",
       "CoinGecko",

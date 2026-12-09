@@ -139,11 +139,16 @@ function syncStaticHtml(article, oldHero, inlineReplacements) {
   let changed = false;
 
   if (oldHero && oldHero !== article.image) {
-    const escapedOld = escapeRegExp(oldHero);
-    const updated = html.replace(new RegExp(escapedOld, 'g'), article.image);
-    if (updated !== html) {
-      html = updated;
-      changed = true;
+    const pairs = [
+      [oldHero, article.image],
+      [oldHero.replace(/&/g, '&amp;'), article.image.replace(/&/g, '&amp;')]
+    ];
+    for (const [fromUrl, toUrl] of pairs) {
+      const updated = html.replace(new RegExp(escapeRegExp(fromUrl), 'g'), toUrl);
+      if (updated !== html) {
+        html = updated;
+        changed = true;
+      }
     }
   }
 
@@ -242,7 +247,12 @@ async function main() {
       usedImages.add(img);
       return;
     }
-    // Any third-party publisher (decrypt.co, livemint.com, hindustantimes.com, flickr, etc.)
+    if (isUnsplashAligned(a.title, a.categorySlug, img)) {
+      keptHeroIndices.add(idx);
+      usedImages.add(img);
+      return;
+    }
+    // Any third-party publisher (decrypt.co, livemint.com, hindustantimes.com, unverified urls, etc.)
     try {
       const host = new URL(img).hostname;
       heroRepairReasons.set(idx, `copyright-third-party:${host}`);

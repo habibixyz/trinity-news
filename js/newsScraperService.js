@@ -91,7 +91,7 @@ export class NewsScraperService {
 
   start() {
     this.scrapeAllChannels();
-    
+
     // Auto-stream fresh financial dispatches every 90 seconds
     if (this.autoStream) {
       this.streamInterval = setInterval(() => {
@@ -309,7 +309,7 @@ export class NewsScraperService {
       return pool[idx % pool.length];
     }
     if (category === 'Commercial Real Estate') {
-      return 'https://images.unsplash.com/photo-1577495508048-b635879837f1?w=800&auto=format&fit=crop&q=80';
+      return 'https://live.staticflickr.com/2944/15388333746_25b28c2b3d_b.jpg';
     }
     if (category === 'Private Equity & VC') {
       return 'https://images.unsplash.com/photo-1553877522-43269d4ea984?w=800&auto=format&fit=crop&q=80';

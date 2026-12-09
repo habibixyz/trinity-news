@@ -668,7 +668,7 @@ export const ARTICLES = [
     },
     date: "Today's Executive Edition",
     readTime: "6 min read",
-    image: "https://images.unsplash.com/photo-1513836279014-a89f7a76ae86?w=800&auto=format&fit=crop&q=80",
+    image: "https://images.rawpixel.com/editor_1024/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvcHUyMzI0Mjc4LWltYWdlLWt3dnduNTcxLmpwZw.jpg",
     caption: "Modern carbon-free industrial nuclear power generation facility cooling tower.",
     tags: ["Energy", "Nuclear", "Uranium", "Heavy Industry"],
     takeaways: [
@@ -808,7 +808,7 @@ export const ARTICLES = [
     },
     date: "Today's Executive Edition",
     readTime: "5 min read",
-    image: "https://images.unsplash.com/photo-1577495508048-b635879837f1?w=800&auto=format&fit=crop&q=80",
+    image: "https://cdn.stocksnap.io/img-thumbs/960w/RJ7E7DFMXN.jpg",
     caption: "High-density institutional trading floor in London overlooking Canary Wharf.",
     tags: ["Tokenization", "Real Estate", "Securities", "Smart Contracts"],
     takeaways: [
