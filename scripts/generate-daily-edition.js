@@ -1135,6 +1135,12 @@ async function main() {
     } catch {}
   }
 
+  if (process.argv.includes('--seo-only')) {
+    generateSeoFiles(existingArticles, DESKS, []);
+    console.log(`✅ SEO Refresh Complete: archive.html, sitemap.xml, news-sitemap.xml, rss.xml (${existingArticles.length} articles).`);
+    return;
+  }
+
   const allArticles = [];
   const usedImagesInEdition = new Set(existingArticles.map(a => a.image).filter(Boolean));
   const globalSeenHeadlines = new Set();
@@ -1405,6 +1411,7 @@ function generateSeoFiles(articles, desks, newArticles = articles) {
   const staticUrls = [
     { loc: `${baseUrl}/`, changefreq: 'hourly', priority: '1.0' },
     { loc: `${baseUrl}/wealth.html`, changefreq: 'daily', priority: '0.9' },
+    { loc: `${baseUrl}/archive.html`, changefreq: 'hourly', priority: '0.8' },
     { loc: `${baseUrl}/about.html`, changefreq: 'monthly', priority: '0.6' },
     { loc: `${baseUrl}/privacy.html`, changefreq: 'monthly', priority: '0.6' },
     { loc: `${baseUrl}/terms.html`, changefreq: 'monthly', priority: '0.5' },
@@ -1422,9 +1429,68 @@ function generateSeoFiles(articles, desks, newArticles = articles) {
   const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[...staticUrls, ...articleUrls].map(u => `  <url>\n    <loc>${xmlEscape(u.loc)}</loc>${u.lastmod ? `\n    <lastmod>${xmlEscape(u.lastmod)}</lastmod>` : ''}\n    <changefreq>${u.changefreq}</changefreq>\n    <priority>${u.priority}</priority>\n  </url>`).join('\n')}\n</urlset>\n`;
   fs.writeFileSync(path.join(ROOT_DIR, 'sitemap.xml'), sitemapXml, 'utf8');
 
-  // 2. Google News XML Sitemap (news-sitemap.xml — strict Google News schema)
-  const newsSitemapXml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"\n        xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">\n${articles.slice(0, 100).map(a => `  <url>\n    <loc>${xmlEscape(`${baseUrl}/news/${a.slug || a.id}.html`)}</loc>\n    <news:news>\n      <news:publication>\n        <news:name>TRINITY9</news:name>\n        <news:language>en</news:language>\n      </news:publication>\n      <news:publication_date>${xmlEscape(a.publishedIso || nowIso)}</news:publication_date>\n      <news:title>${xmlEscape(a.title)}</news:title>\n    </news:news>\n  </url>`).join('\n')}\n</urlset>\n`;
+  // 2. Google News XML Sitemap (news-sitemap.xml — strict 48-hour Google News rule)
+  const cutoff48hMs = Date.now() - 48 * 3600 * 1000;
+  const freshNewsArticles = articles.filter(a => {
+    const t = new Date(a.publishedIso || nowIso).getTime();
+    return Number.isFinite(t) && t >= cutoff48hMs;
+  }).slice(0, 100);
+
+  const newsSitemapXml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"\n        xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">\n${freshNewsArticles.map(a => `  <url>\n    <loc>${xmlEscape(`${baseUrl}/news/${a.slug || a.id}.html`)}</loc>\n    <news:news>\n      <news:publication>\n        <news:name>TRINITY9</news:name>\n        <news:language>en</news:language>\n      </news:publication>\n      <news:publication_date>${xmlEscape(a.publishedIso || nowIso)}</news:publication_date>\n      <news:title>${xmlEscape(a.title)}</news:title>\n    </news:news>\n  </url>`).join('\n')}\n</urlset>\n`;
   fs.writeFileSync(path.join(ROOT_DIR, 'news-sitemap.xml'), newsSitemapXml, 'utf8');
+
+  // 3. Static HTML Dispatches Archive (direct crawl hallway from homepage footer -> every /news/*.html page)
+  const archiveItemsHtml = articles.map(a => {
+    const slug = a.slug || a.id;
+    const cat = xmlEscape(a.category || 'News');
+    const dateLabel = xmlEscape(a.date || (a.publishedIso || nowIso).slice(0, 10));
+    const title = xmlEscape(a.title || slug);
+    return `      <li style="padding:0.65rem 0;border-bottom:1px solid var(--border-subtle,rgba(148,163,184,0.2));display:flex;justify-content:space-between;align-items:baseline;gap:1rem;flex-wrap:wrap;">
+        <a href="/news/${xmlEscape(slug)}.html" style="font-weight:700;color:var(--text-primary,#f8fafc);text-decoration:none;line-height:1.4;flex:1 1 320px;">${title}</a>
+        <span style="font-family:var(--font-mono);font-size:0.72rem;color:var(--text-muted,#94a3b8);white-space:nowrap;">${cat} &bull; ${dateLabel}</span>
+      </li>`;
+  }).join('\n');
+
+  const archiveHtml = `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>All News Dispatches Archive (${articles.length} Stories) | TRINITY9</title>
+  <meta name="description" content="Complete chronological index of TRINITY9 news dispatches, market briefings, India &amp; world coverage, crypto updates, and sector analysis.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <link rel="canonical" href="${xmlEscape(baseUrl)}/archive.html">
+  <link rel="alternate" type="application/rss+xml" title="TRINITY9 RSS Feed" href="${xmlEscape(baseUrl)}/rss.xml">
+  <link rel="icon" href="/logo.png">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3875311247701868" crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="/styles/main.css?v=30.5">
+</head>
+<body class="theme-dark" style="padding: 1.5rem; max-width: 980px; margin: 0 auto;">
+  <header style="display:flex;justify-content:space-between;align-items:center;padding-bottom:1rem;border-bottom:1px solid var(--border-subtle);margin-bottom:1.5rem;flex-wrap:wrap;gap:0.75rem;">
+    <a href="/" style="font-weight:900;font-size:1.25rem;color:var(--text-primary);text-decoration:none;">TRINITY9</a>
+    <nav style="display:flex;gap:1rem;font-size:0.82rem;font-weight:700;flex-wrap:wrap;">
+      <a href="/" style="color:#10b981;text-decoration:none;">Home</a>
+      <a href="/wealth.html" style="color:var(--text-primary);text-decoration:none;">Real Wealth</a>
+      <a href="/#/data" style="color:var(--text-primary);text-decoration:none;">World Money Flow</a>
+      <a href="/about.html" style="color:var(--text-muted);text-decoration:none;">About</a>
+    </nav>
+  </header>
+  <main>
+    <h1 style="font-family:var(--font-serif);font-size:1.9rem;margin:0 0 0.4rem;">TRINITY9 All Dispatches Archive</h1>
+    <p style="color:var(--text-secondary);font-size:0.88rem;margin:0 0 1.5rem;">Direct index of all ${articles.length} published TRINITY9 dispatches across global markets, India, world news, tech, crypto, sports, and entertainment.</p>
+    <ul style="list-style:none;padding:0;margin:0;">
+${archiveItemsHtml}
+    </ul>
+  </main>
+  <footer style="margin-top:2.5rem;padding-top:1.25rem;border-top:1px solid var(--border-subtle);font-size:0.78rem;color:var(--text-muted);">
+    <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:0.5rem;">
+      <span>&copy; 2026 TRINITY9 (${xmlEscape(baseUrl.replace(/^https?:\/\//, ''))})</span>
+      <span><a href="/" style="color:#10b981;text-decoration:none;">Top News</a> &middot; <a href="/wealth.html" style="color:inherit;text-decoration:none;">Real Wealth</a> &middot; <a href="/disclaimer.html" style="color:inherit;text-decoration:none;">Disclaimer</a> &middot; <a href="/sitemap.xml" style="color:inherit;text-decoration:none;">Sitemap</a></span>
+    </div>
+  </footer>
+</body>
+</html>\n`;
+  fs.writeFileSync(path.join(ROOT_DIR, 'archive.html'), archiveHtml, 'utf8');
 
   // 3. RSS 2.0 Feed (rss.xml) for top 50 high-CTR stories
   const rssXml = `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0">\n  <channel>\n    <title>TRINITY9 — Top Breaking Stories</title>\n    <link>${xmlEscape(baseUrl)}/</link>\n    <description>Automated daily top news across India, World, Politics, Finance, Crypto, Stocks, Bollywood, Hollywood, Sports &amp; Auto.</description>\n    <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>\n${articles.slice(0, 50).map(a => `    <item>\n      <title>${xmlEscape(a.title)}</title>\n      <link>${xmlEscape(`${baseUrl}/news/${a.slug || a.id}.html`)}</link>\n      <description>${xmlEscape(a.metaDescription || a.subtitle)}</description>\n      <category>${xmlEscape(a.category)}</category>\n      <pubDate>${new Date(a.publishedIso || nowIso).toUTCString()}</pubDate>\n      <guid isPermaLink="false">${xmlEscape(a.id)}</guid>\n    </item>`).join('\n')}\n  </channel>\n</rss>\n`;
