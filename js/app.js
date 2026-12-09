@@ -814,7 +814,7 @@ class TrinityMarketsApp {
     container.innerHTML = `
       <div class="daily-brief-head">
         <div class="daily-brief-title-wrap">
-          <span class="daily-brief-kicker">⚡ 60-SECOND DAILY BRIEF</span>
+          <span class="daily-brief-kicker">60-SECOND DAILY BRIEF</span>
           <span class="daily-brief-date">${todayLabel} &bull; India + Global</span>
         </div>
         <div class="daily-brief-actions">
@@ -1119,7 +1119,7 @@ class TrinityMarketsApp {
           </div>
           <div class="narrative-actions-wrap">
             <button class="btn-explain-move compact" onclick="window.trinityApp.openExplainMove('SP500')" title="Explain why these assets are moving">
-              <span>⚡ Explain Move</span>
+              <span>Explain Move</span>
             </button>
             <a href="${leadSlug}" class="btn-scrape-now" style="font-size: 0.78rem; padding: 0.35rem 0.75rem;">Read Full Dispatch &rarr;</a>
           </div>
@@ -1131,7 +1131,7 @@ class TrinityMarketsApp {
       <div class="briefing-what-matters-box">
         <div class="what-matters-header">
           <div class="what-matters-title">
-            <span style="color: #ef4444;">⚡</span>
+            <span class="live-dot-pulse"></span>
             <span>WHAT MATTERS TODAY &bull; TOP 5 DEVELOPMENTS</span>
           </div>
           <span class="what-matters-sub">Prioritized by Impact</span>
@@ -1640,11 +1640,11 @@ class TrinityMarketsApp {
       const cardImg = this.getUniqueGridImage(story, usedGridImages);
 
       const cardHtml = `
-        <article class="story-card" data-article-id="${story.id}">
+        <article class="story-card${idx === 0 ? ' story-card-lead' : ''}" data-article-id="${story.id}">
           <a href="${slugLink}" class="story-media">
             <img src="${cardImg}" alt="${story.title}" loading="lazy" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=900&auto=format&fit=crop&q=85';">
             <div class="story-tags-overlay">
-              ${isTrending ? `<span class="story-trending-tag">🔥 TRENDING</span>` : ''}
+              ${isTrending ? `<span class="story-trending-tag">TRENDING</span>` : ''}
               <span class="story-category-tag">${story.category}</span>
             </div>
           </a>
@@ -2345,8 +2345,8 @@ class TrinityMarketsApp {
           <p class="section-subtitle">Deep Research, Sector Blogs & Verified Filings</p>
         </div>
         <div style="display: flex; gap: 0.5rem;">
-          <a href="#/data" class="btn-scrape-now">📊 Data Dashboard</a>
-          <a href="#/terminal" class="btn-scrape-now">Open Terminal →</a>
+          <a href="#/data" class="btn-scrape-now">Data Dashboard</a>
+          <a href="#/terminal" class="btn-scrape-now">Market Search &rarr;</a>
         </div>
       </div>
 
@@ -2557,11 +2557,9 @@ class TrinityMarketsApp {
               <span>${isStarred ? 'Saved to Watchlist' : 'Add to Watchlist'}</span>
             </button>
             <button class="btn-chart-action btn-explain-move" onclick="window.trinityApp.openExplainMove('${activeAsset?.symbol}')" style="background: rgba(16, 185, 129, 0.12); color: #10b981; border-color: rgba(16, 185, 129, 0.4);">
-              <span>⚡</span>
               <span>Why is this moving?</span>
             </button>
             <button class="btn-chart-action" onclick="window.trinityApp.copyPrice('${activeAsset?.symbol}', '${activeAsset?.value}', event)">
-              <span>📋</span>
               <span>Copy Price</span>
             </button>
             <a href="#/ticker/${activeAsset?.symbol}" class="btn-chart-action">
@@ -2799,7 +2797,7 @@ class TrinityMarketsApp {
     if (!cats || !cats.length) return;
 
     el.innerHTML = `
-      <div class="cg-strip-label">📊 CRYPTO SECTORS (24H)</div>
+      <div class="cg-strip-label">CRYPTO SECTORS (24H)</div>
       <div class="cg-strip-scroll">
         ${cats.map(c => {
       const pos = c.change24h >= 0;
@@ -3007,7 +3005,6 @@ class TrinityMarketsApp {
             <div style="margin-top: 2rem; background: var(--bg-primary); border: 1px solid var(--border-subtle); border-radius: 4px; padding: 1.5rem;">
               <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; border-bottom: 1px solid var(--border-subtle); padding-bottom: 0.75rem; flex-wrap: wrap; gap: 0.5rem;">
                 <div style="font-family: var(--font-mono); font-size: 0.78rem; font-weight: 800; color: #10b981; letter-spacing: 0.06em; text-transform: uppercase; display: flex; align-items: center; gap: 0.4rem;">
-                  <span>⚡</span>
                   <span>WHY IS ${ticker.symbol} MOVING TODAY? &bull; MACRO &amp; MICRO BREAKDOWN</span>
                 </div>
                 <button class="btn-explain-move" onclick="window.trinityApp.openExplainMove('${ticker.symbol}')">
@@ -3312,8 +3309,7 @@ class TrinityMarketsApp {
       <div class="pm-section-block">
         <div class="pm-block-header">
           <div class="pm-block-title">
-            <span>🏛️</span>
-            <span>ACTIVE VEHICLES &amp; SOVEREIGN ALLOCATIONS</span>
+            <span>ACTIVE VEHICLES &amp; CAPITAL ALLOCATIONS</span>
           </div>
           <span style="font-family: var(--font-mono); font-size: 0.7rem; color: var(--text-muted);">Updated Today • 6 Major Vehicles Tracked</span>
         </div>
@@ -3624,10 +3620,9 @@ class TrinityMarketsApp {
     container.innerHTML = `
       <div class="ai-terminal-hero">
         <div class="ai-terminal-badge">
-          <span>⚡</span>
-          <span>TRINITY INTELLIGENCE TERMINAL &bull; QUANTITATIVE REASONING &bull; RESEARCH ARCHIVE</span>
+          <span>TRINITY9 MARKET DESK &bull; LIVE DATA &amp; ARCHIVE</span>
         </div>
-        <h1 class="ai-terminal-title">Trinity AI Financial Terminal</h1>
+        <h1 class="ai-terminal-title">Trinity Market Search &amp; Insights</h1>
         <p class="ai-terminal-subtitle">
           Natural-language quantitative synthesis, live multi-asset telemetry, and verified journal research archive. Ask macro questions or search across verified dispatches and asset tickers.
         </p>
@@ -3721,8 +3716,7 @@ class TrinityMarketsApp {
       <div class="ai-synthesis-card">
         <div class="ai-synthesis-head">
           <div class="ai-synthesis-title-wrap">
-            <span>🧠</span>
-            <span>TRINITY QUANTITATIVE DESK ANALYSIS</span>
+            <span>TRINITY9 MARKET DESK ANALYSIS</span>
           </div>
           <div class="ai-synthesis-status-badge">
             <span style="width: 6px; height: 6px; border-radius: 50%; background: #10b981; display: inline-block;"></span>
@@ -3740,8 +3734,7 @@ class TrinityMarketsApp {
       <!-- 3. THREE-LAYER INSTITUTIONAL EVIDENCE (FACT vs DATA vs INTERPRETATION) -->
       <div class="ai-evidence-section">
         <div class="ai-section-title">
-          <span>🔍</span>
-          <span>THREE-LAYER INSTITUTIONAL VERIFICATION</span>
+          <span>FACT, DATA &amp; MARKET CONTEXT</span>
         </div>
         <div class="ai-evidence-grid">
           <div class="evidence-block fact-block">
@@ -3774,8 +3767,7 @@ class TrinityMarketsApp {
       <div class="ai-archive-section">
         <div class="ai-section-title" style="justify-content: space-between;">
           <div style="display: flex; align-items: center; gap: 0.45rem;">
-            <span>📄</span>
-            <span>SUPPORTING EDITORIAL DISPATCHES (${matchingArticles.length} MATCHES)</span>
+            <span>SUPPORTING TRINITY9 DISPATCHES (${matchingArticles.length} MATCHES)</span>
           </div>
           <span style="font-family: var(--font-mono); font-size: 0.7rem; color: var(--text-muted);">Archive Query: "${this.escapeHtml(query)}"</span>
         </div>
@@ -3850,7 +3842,6 @@ class TrinityMarketsApp {
       <!-- Live Telemetry Radar -->
       <div style="margin-bottom: 2.25rem;">
         <div class="ai-section-title">
-          <span>📊</span>
           <span>ACTIVE TELEMETRY FEEDS (CLICK TO QUERY)</span>
         </div>
         <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
@@ -3943,7 +3934,7 @@ class TrinityMarketsApp {
       const cfg = lt.cryptoFearGreed;
       const oiKpi = (lt.kpis || []).find(k => k.id === 'derivatives-oi');
 
-      return `### 📊 TRINITY9 Live Crypto Desk: ${m ? `${m.name || m.symbol} (${m.symbol})` : 'Bitcoin & Digital Assets'}
+      return `### TRINITY9 Live Crypto Desk: ${m ? `${m.name || m.symbol} (${m.symbol})` : 'Bitcoin & Digital Assets'}
 
 **Live Spot & Global Market Telemetry**:
 - **Live Price & 24h Change**: **${m?.value || (lt._meta?.btcPrice ? '$' + Math.round(lt._meta.btcPrice).toLocaleString('en-US') : '--')}** (${m?.change || '--'} 24h${m?.low24h && m.low24h !== '--' ? ` • Range: ${m.low24h} – ${m.high24h}` : ''})
@@ -3964,7 +3955,7 @@ ${headlinesList}
         `- **${cb.centralBank}**: **${cb.currentRate}** (${cb.policyStance}) &bull; ${cb.inflationRate} &bull; ${cb.growthOutlook}`
       ).join('\n');
 
-      return `### 🏛️ TRINITY9 Central Bank & Rates Monitor
+      return `### TRINITY9 Central Bank & Rates Monitor
 
 **Live Official Policy & Yield Telemetry**:
 ${bankBullets}
@@ -3983,7 +3974,7 @@ ${headlinesList}
       const sensexIdx = (lt.worldIndices || []).find(i => i.symbol === '^BSESN');
       const inda = etfs.find(e => e.ticker === 'INDA');
       const bees = etfs.find(e => e.ticker === 'NIFTYBEES');
-      return `### 🇮🇳 TRINITY9 India Markets & Institutional Flow Pulse
+      return `### TRINITY9 India Markets & Institutional Flow Pulse
 
 **Live Benchmark & NSE Flow Telemetry**:
 - **NIFTY 50**: **${niftyIdx?.priceFormatted || '--'}** (${niftyIdx?.changeFormatted || '--'}) &bull; **BSE SENSEX**: **${sensexIdx?.priceFormatted || '--'}** (${sensexIdx?.changeFormatted || '--'})
@@ -4001,7 +3992,7 @@ ${headlinesList}
       const cfg = lt.cryptoFearGreed;
       const topFlow = (lt.moneyFlows || [])[0];
       const lagFlow = (lt.moneyFlows || []).slice(-1)[0];
-      return `### 🌍 TRINITY9 Macro, Gold & Sentiment Telemetry
+      return `### TRINITY9 Macro, Gold & Sentiment Telemetry
 
 **Live Cross-Asset Snapshot**:
 - **Spot Gold (GC=F)**: **$${macro.gold?.price?.toLocaleString() ?? '--'}/oz** (${macro.gold ? `${macro.gold.chgPct >= 0 ? '+' : ''}${macro.gold.chgPct}%` : '--'}) &bull; **US Dollar Index (DXY)**: **${macro.dxy?.price ?? '--'}** (${macro.dxy ? `${macro.dxy.chgPct >= 0 ? '+' : ''}${macro.dxy.chgPct}%` : '--'})
@@ -4018,7 +4009,7 @@ ${headlinesList}
     if (matchedAsset) {
       const m = matchedAsset;
       const trendLabel = m.positive ? 'positive momentum' : 'pullback / consolidation';
-      return `### 📊 TRINITY9 Live Asset Brief: ${m.name || m.symbol} (${m.symbol})
+      return `### TRINITY9 Live Asset Brief: ${m.name || m.symbol} (${m.symbol})
 
 **Live Quote Telemetry (${m.dataSource || 'Market Feed'})**:
 - **Current Price & 24h Move**: **${m.value}** (**${m.change || '0.00%'}** over 24h${m.change7d ? `, **${m.change7d}** over 7d` : ''}), showing ${trendLabel}.
@@ -4031,7 +4022,7 @@ ${headlinesList}
 *Informational market summary only — not investment or financial advice.*`;
     }
 
-    return `### 📰 TRINITY9 Research & Archive Brief: "${query}"
+    return `### TRINITY9 Research & Archive Brief: "${query}"
 
 **Matching Dispatches (${matchedArticles.length} found)**:
 ${headlinesList}
@@ -4217,7 +4208,7 @@ ${lt.flowNarrative ? `**Today's Global Market Context**: ${lt.flowNarrative}\n` 
         <div class="market-pulse-grid">
           <div class="pulse-kpi-card">
             <div class="pulse-kpi-top">
-              <span class="pulse-kpi-label">🌍 Global Stocks Cap</span>
+              <span class="pulse-kpi-label">Global Stocks Cap</span>
               ${worldEq.globalIndexChgPct != null ? this.renderTrendBadge(`${worldEq.globalIndexChgPct >= 0 ? '+' : ''}${worldEq.globalIndexChgPct}%`, worldEq.globalIndexChgPct >= 0) : ''}
             </div>
             <div class="pulse-kpi-value">${worldEq.globalCapFormatted || '--'}</div>
@@ -4226,7 +4217,7 @@ ${lt.flowNarrative ? `**Today's Global Market Context**: ${lt.flowNarrative}\n` 
 
           <div class="pulse-kpi-card">
             <div class="pulse-kpi-top">
-              <span class="pulse-kpi-label">📊 Stocks Fear &amp; Greed</span>
+              <span class="pulse-kpi-label">Stocks Fear &amp; Greed</span>
               ${stockFG ? this.renderTrendBadge(stockFG.deltaFormatted, stockFG.delta >= 0) : ''}
             </div>
             <div class="pulse-kpi-value" style="color: ${fgColor(stockFG?.score)};">${stockFG ? `${stockFG.score} / 100` : '--'}</div>
@@ -4247,7 +4238,7 @@ ${lt.flowNarrative ? `**Today's Global Market Context**: ${lt.flowNarrative}\n` 
 
           <div class="pulse-kpi-card">
             <div class="pulse-kpi-top">
-              <span class="pulse-kpi-label">⚡ Crypto Fear &amp; Greed</span>
+              <span class="pulse-kpi-label">Crypto Fear &amp; Greed</span>
               ${cryptoFG ? this.renderTrendBadge(cryptoFG.deltaFormatted, cryptoFG.delta >= 0) : ''}
             </div>
             <div class="pulse-kpi-value" style="color: ${fgColor(cryptoFG?.score)};">${cryptoFG ? `${cryptoFG.score} / 100` : '--'}</div>
@@ -4431,7 +4422,7 @@ ${lt.flowNarrative ? `**Today's Global Market Context**: ${lt.flowNarrative}\n` 
       <div class="macro-radar-section" style="margin-bottom: 3rem;">
         <div class="section-head">
           <div>
-            <h2 class="section-title">🏛️ Global Central Bank Policy Matrix</h2>
+            <h2 class="section-title">Global Central Bank Policy Matrix</h2>
             <p class="section-subtitle">How Interest Rates Drive World Money Flow — Official Policy Rates, Inflation &amp; Real GDP</p>
           </div>
         </div>
@@ -4732,7 +4723,7 @@ ${lt.flowNarrative ? `**Today's Global Market Context**: ${lt.flowNarrative}\n` 
 
         <aside class="studio-side-wire">
           <div style="font-family: var(--font-mono); font-size: 0.8rem; font-weight: 800; color: #fff; text-transform: uppercase; border-bottom: 1px solid #262626; padding-bottom: 0.5rem;">
-            ⚡ LIVE TELEMETRY RADAR WIRE
+            LIVE TELEMETRY RADAR WIRE
           </div>
           <div class="wire-stream-list" style="display: flex; flex-direction: column; gap: 0.85rem;">
             ${topArticles.slice(1, 6).map(a => `
@@ -4808,7 +4799,7 @@ ${lt.flowNarrative ? `**Today's Global Market Context**: ${lt.flowNarrative}\n` 
       </div>
 
       <div style="margin-top: 2rem;">
-        <h3 style="font-family: var(--font-mono); font-size: 0.9rem; text-transform: uppercase; color: var(--text-primary); margin-bottom: 1rem;">📅 Upcoming Central Bank & Macro Releases</h3>
+        <h3 style="font-family: var(--font-mono); font-size: 0.9rem; text-transform: uppercase; color: var(--text-primary); margin-bottom: 1rem;">Upcoming Central Bank &amp; Macro Releases</h3>
         <table class="macro-events-table">
           <thead>
             <tr>
@@ -4836,7 +4827,7 @@ ${lt.flowNarrative ? `**Today's Global Market Context**: ${lt.flowNarrative}\n` 
       </div>
 
       <div style="margin-top: 3rem;">
-        <h3 style="font-family: var(--font-mono); font-size: 0.9rem; text-transform: uppercase; color: var(--text-primary); margin-bottom: 1rem;">📊 Corporate Earnings Beat/Miss Track Record</h3>
+        <h3 style="font-family: var(--font-mono); font-size: 0.9rem; text-transform: uppercase; color: var(--text-primary); margin-bottom: 1rem;">Corporate Earnings Beat/Miss Track Record</h3>
         <table class="macro-events-table">
           <thead>
             <tr>
@@ -4912,7 +4903,7 @@ ${lt.flowNarrative ? `**Today's Global Market Context**: ${lt.flowNarrative}\n` 
 
       const loadingDiv = document.createElement('div');
       loadingDiv.className = 'copilot-msg system';
-      loadingDiv.innerHTML = `<div class="copilot-avatar">🧠</div><div class="msg-content"><em>Analyzing quantitative market telemetry...</em></div>`;
+      loadingDiv.innerHTML = `<div class="copilot-avatar">T9</div><div class="msg-content"><em>Analyzing live market telemetry...</em></div>`;
       copilotBody?.appendChild(loadingDiv);
       copilotBody.scrollTop = copilotBody.scrollHeight;
 
@@ -5660,16 +5651,16 @@ ${lt.flowNarrative ? `**Today's Global Market Context**: ${lt.flowNarrative}\n` 
         <!-- Segmented Tab Navigation -->
         <div class="explain-tabs-nav" role="tablist">
           <button class="explain-tab-btn active" data-tab="drivers" onclick="window.trinityApp.switchExplainTab('drivers')">
-            <span>⚡</span> Key Drivers <span class="tab-count-pill">${d.drivers ? d.drivers.length : 3}</span>
+            Key Drivers <span class="tab-count-pill">${d.drivers ? d.drivers.length : 3}</span>
           </button>
           <button class="explain-tab-btn" data-tab="ripple" onclick="window.trinityApp.switchExplainTab('ripple')">
-            <span>🌐</span> Cross-Asset Ripple <span class="tab-count-pill">${d.crossAssetImpact ? d.crossAssetImpact.length : 3}</span>
+            Cross-Asset Ripple <span class="tab-count-pill">${d.crossAssetImpact ? d.crossAssetImpact.length : 3}</span>
           </button>
           <button class="explain-tab-btn" data-tab="evidence" onclick="window.trinityApp.switchExplainTab('evidence')">
-            <span>🔍</span> Evidence &amp; Sources
+            Evidence &amp; Sources
           </button>
           <button class="explain-tab-btn" data-tab="catalysts" onclick="window.trinityApp.switchExplainTab('catalysts')">
-            <span>⏱</span> Catalysts to Watch
+            Catalysts to Watch
           </button>
         </div>
       </div>

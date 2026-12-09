@@ -75,7 +75,7 @@ function getApiKey() {
         return match[1].trim();
       }
     }
-  } catch {}
+  } catch { }
   return null;
 }
 
@@ -737,7 +737,7 @@ async function scrapeNewsItems(desk, limit = 6, globalSeenHeadlines = new Set(),
       if (paras.length > 0) {
         r.fullContext = paras.slice(0, 8).join(' ').slice(0, 2200);
       }
-    } catch {}
+    } catch { }
   }));
 
   if (results.length === 0) {
@@ -1073,17 +1073,17 @@ function autonomousSynthesize(realEvent, desk, todayStr) {
   const content = `
     <p class="lead-para">Across global financial capitals and institutional asset management desks, today's verified market development in <strong>${headline}</strong> has ignited an immediate recalibration of forward pricing models, compelling portfolio managers to scrutinize underlying liquidity rails, corporate earnings leverage, and benchmark yield differentials.</p>
     
-    <h3>Structural Drivers & Underlying Market Dynamics</h3>
+    <h3>Key Market Drivers</h3>
     <p>The primary catalyst behind this movement reflects deeper macroeconomic shifts that have been compounding over recent trading quarters. As trading volume accelerated throughout early market sessions, quantitative telemetry recorded notable capital rotation out of high-beta momentum assets into cash-generative, defensive market leaders.</p>
     
     <p>According to primary institutional order book metrics and macroeconomic telemetry, sovereign interest rate differentials and persistent core inflation metrics have pressured weighted average cost of capital (WACC) models upwards by <strong>45 to 80 basis points</strong>. For institutional allocators navigating these currents, the primary imperative remains separating transient market noise from fundamental structural capital reallocation.</p>
     
     ${sectorMechanics}
 
-    <h3>Cross-Asset Valuation & Strategic Allocation Outlook</h3>
+    <h3>Broader Economic Context</h3>
     <p>From a cross-asset valuation perspective, the ramifications extend beyond immediate headline equities into private debt facilities, corporate credit spreads, and secondary market liquidity. Valuations that previously commanded rich forward price-to-earnings multiples are being rigorously tested against the prevailing risk-free benchmark yield. Asset allocators are increasingly executing barbell strategies—pairing short-duration sovereign paper with high-conviction equity positions backed by tangible return on invested capital.</p>
     
-    <h3>Governance, Risk Factors & Capital Preservation</h3>
+    <h3>What To Watch Next</h3>
     <p>In addition to primary price adjustments, institutional risk committees are evaluating counterparty exposure, debt covenant headroom, and potential regulatory shifts across major jurisdictional hubs. With macroeconomic cross-currents elevated, asset managers emphasize strict capital preservation protocols, prioritizing balance sheets that demonstrate unencumbered collateral buffers, robust interest coverage ratios (ICR), and transparent capital allocation discipline.</p>
 
     <p>Looking ahead across the coming fiscal cycles, market participants should anticipate sustained volatility clustering around scheduled central bank releases and sovereign debt syndications. As liquidity conditions normalize, portfolio durability will hinge decisively on balance sheet de-leveraging and proactive cash conversion cycles.</p>
@@ -1132,7 +1132,7 @@ async function main() {
     try {
       const parsed = JSON.parse(fs.readFileSync(outputPath, 'utf8'));
       if (Array.isArray(parsed)) existingArticles = parsed;
-    } catch {}
+    } catch { }
   }
 
   if (process.argv.includes('--seo-only')) {

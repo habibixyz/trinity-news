@@ -9680,3 +9680,31 @@ body.sidebar-collapsed .topbar-brand {
 .theme-dark .footer-disclaimer-link {
   color: #f8fafc;
 }
+
+
+/* Front-Page Lead Hero Story Hierarchy (Desktop) */
+@media (min-width: 769px) {
+  .news-cards-grid > .story-card-lead {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 1.22fr 1fr;
+    align-items: stretch;
+  }
+  .news-cards-grid > .story-card-lead .story-media {
+    aspect-ratio: auto;
+    min-height: 290px;
+    height: 100%;
+  }
+  .news-cards-grid > .story-card-lead .story-content {
+    padding: 1.35rem 1.45rem;
+    justify-content: center;
+  }
+  .news-cards-grid > .story-card-lead .story-title {
+    font-size: 1.42rem;
+    line-height: 1.25;
+  }
+  .news-cards-grid > .story-card-lead .story-excerpt {
+    font-size: 0.9rem;
+    -webkit-line-clamp: 4;
+  }
+}
