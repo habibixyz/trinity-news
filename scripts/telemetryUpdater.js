@@ -15,6 +15,7 @@
  */
 
 import fs from 'fs';
+import os from 'os';
 import path from 'path';
 import { fileURLToPath } from 'url';
 
@@ -23,6 +24,7 @@ const __dirname = path.dirname(__filename);
 const ROOT_DIR = path.resolve(__dirname, '..');
 const DATA_DIR = path.join(ROOT_DIR, 'data');
 export const TELEMETRY_FILE = path.join(DATA_DIR, 'live-telemetry.json');
+const TMP_TELEMETRY_FILE = path.join(os.tmpdir(), 'trinity-live-telemetry.json');
 
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36';
 
@@ -87,6 +89,43 @@ function computeYoYFromIndex(rows) {
   return { yoy: Number(yoy.toFixed(2)), date: latest.date };
 }
 
+const US_BENCHMARK_SYMBOLS = [
+  'NVDA', 'AAPL', 'MSFT', 'GOOGL', 'AMZN', 'META', 'TSLA', 'AMD', 'AVGO', 'BRK-B', 'JPM', 'PLD', 'EQIX'
+];
+
+const INDIA_BSE30_DEFS = [
+  { symbol: 'RELIANCE', yahoo: 'RELIANCE.NS', name: 'Reliance Industries', sector: 'Energy & Jio' },
+  { symbol: 'HDFCBANK', yahoo: 'HDFCBANK.NS', name: 'HDFC Bank Ltd', sector: 'Private Banking' },
+  { symbol: 'ICICIBANK', yahoo: 'ICICIBANK.NS', name: 'ICICI Bank Ltd', sector: 'Private Banking' },
+  { symbol: 'INFY', yahoo: 'INFY.NS', name: 'Infosys Ltd', sector: 'IT Services' },
+  { symbol: 'TCS', yahoo: 'TCS.NS', name: 'Tata Consultancy', sector: 'IT Services' },
+  { symbol: 'BHARTIARTL', yahoo: 'BHARTIARTL.NS', name: 'Bharti Airtel Ltd', sector: 'Telecom' },
+  { symbol: 'SBIN', yahoo: 'SBIN.NS', name: 'State Bank of India', sector: 'PSU Banking' },
+  { symbol: 'LT', yahoo: 'LT.NS', name: 'Larsen & Toubro', sector: 'Infrastructure' },
+  { symbol: 'ITC', yahoo: 'ITC.NS', name: 'ITC Limited', sector: 'FMCG' },
+  { symbol: 'AXISBANK', yahoo: 'AXISBANK.NS', name: 'Axis Bank Ltd', sector: 'Private Banking' },
+  { symbol: 'KOTAKBANK', yahoo: 'KOTAKBANK.NS', name: 'Kotak Mahindra Bank', sector: 'Private Banking' },
+  { symbol: 'BAJFINANCE', yahoo: 'BAJFINANCE.NS', name: 'Bajaj Finance Ltd', sector: 'NBFC / Financials' },
+  { symbol: 'M&M', yahoo: 'M&M.NS', name: 'Mahindra & Mahindra', sector: 'Automobiles' },
+  { symbol: 'SUNPHARMA', yahoo: 'SUNPHARMA.NS', name: 'Sun Pharma', sector: 'Pharmaceuticals' },
+  { symbol: 'MARUTI', yahoo: 'MARUTI.NS', name: 'Maruti Suzuki India', sector: 'Automobiles' },
+  { symbol: 'HCLTECH', yahoo: 'HCLTECH.NS', name: 'HCL Technologies', sector: 'IT Services' },
+  { symbol: 'TITAN', yahoo: 'TITAN.NS', name: 'Titan Company Ltd', sector: 'Consumer / Retail' },
+  { symbol: 'NTPC', yahoo: 'NTPC.NS', name: 'NTPC Limited', sector: 'Power & Utilities' },
+  { symbol: 'HINDUNILVR', yahoo: 'HINDUNILVR.NS', name: 'Hindustan Unilever', sector: 'FMCG' },
+  { symbol: 'ULTRACEMCO', yahoo: 'ULTRACEMCO.NS', name: 'UltraTech Cement', sector: 'Cement & Materials' },
+  { symbol: 'TATASTEEL', yahoo: 'TATASTEEL.NS', name: 'Tata Steel Ltd', sector: 'Metals & Mining' },
+  { symbol: 'POWERGRID', yahoo: 'POWERGRID.NS', name: 'Power Grid Corp', sector: 'Power Transmission' },
+  { symbol: 'ADANIPORTS', yahoo: 'ADANIPORTS.NS', name: 'Adani Ports & SEZ', sector: 'Ports & Logistics' },
+  { symbol: 'BAJAJFINSV', yahoo: 'BAJAJFINSV.NS', name: 'Bajaj Finserv Ltd', sector: 'Financial Services' },
+  { symbol: 'ASIANPAINT', yahoo: 'ASIANPAINT.NS', name: 'Asian Paints Ltd', sector: 'Paints & Coatings' },
+  { symbol: 'TECHM', yahoo: 'TECHM.NS', name: 'Tech Mahindra Ltd', sector: 'IT Services' },
+  { symbol: 'NESTLEIND', yahoo: 'NESTLEIND.NS', name: 'Nestle India Ltd', sector: 'FMCG' },
+  { symbol: 'JSWSTEEL', yahoo: 'JSWSTEEL.NS', name: 'JSW Steel Ltd', sector: 'Metals & Mining' },
+  { symbol: 'BEL', yahoo: 'BEL.NS', name: 'Bharat Electronics', sector: 'Defence & Aerospace' },
+  { symbol: 'TRENT', yahoo: 'TRENT.NS', name: 'Trent Limited', sector: 'Retail & Lifestyle' }
+];
+
 async function fetchYahooQuote(symbol) {
   const data = await fetchJson(`https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(symbol)}?range=5d&interval=1d`);
   const result = data?.chart?.result?.[0];
@@ -100,9 +139,15 @@ async function fetchYahooQuote(symbol) {
     : (prevClose ? ((price - prevClose) / prevClose) * 100 : 0);
   const volume = Number(meta.regularMarketVolume || 0);
 
-  // Also grab prior day close for 1-day delta if chartPreviousClose is 5d start
-  const closes = result?.indicators?.quote?.[0]?.close?.filter(v => Number.isFinite(v)) || [];
+  // Also grab prior day close and latest session open
+  const quoteObj = result?.indicators?.quote?.[0] || {};
+  const closes = quoteObj.close?.filter(v => Number.isFinite(v)) || [];
+  const opens = quoteObj.open?.filter(v => Number.isFinite(v)) || [];
   const prev1dClose = closes.length >= 2 ? closes[closes.length - 2] : prevClose;
+  const latestOpen = Number.isFinite(meta.regularMarketOpen)
+    ? meta.regularMarketOpen
+    : (opens.length ? opens[opens.length - 1] : null);
+  const pointsChange = Number.isFinite(prev1dClose) ? (price - prev1dClose) : 0;
   const dayChgPct = Number.isFinite(meta.regularMarketChangePercent)
     ? meta.regularMarketChangePercent
     : (prev1dClose ? ((price - prev1dClose) / prev1dClose) * 100 : chgPct);
@@ -113,6 +158,13 @@ async function fetchYahooQuote(symbol) {
     currency: meta.currency || 'USD',
     exchange: meta.fullExchangeName || meta.exchangeName || '',
     price,
+    open: Number.isFinite(latestOpen) ? latestOpen : null,
+    prevClose: prev1dClose,
+    pointsChange,
+    dayHigh: Number.isFinite(meta.regularMarketDayHigh) ? meta.regularMarketDayHigh : null,
+    dayLow: Number.isFinite(meta.regularMarketDayLow) ? meta.regularMarketDayLow : null,
+    fiftyTwoWeekHigh: Number.isFinite(meta.fiftyTwoWeekHigh) ? meta.fiftyTwoWeekHigh : null,
+    fiftyTwoWeekLow: Number.isFinite(meta.fiftyTwoWeekLow) ? meta.fiftyTwoWeekLow : null,
     dayChgPct,
     volume,
     dollarVolume: price * volume,
@@ -156,6 +208,7 @@ async function fetchWealthBenchmarkHistory(prevBenchmarks) {
     ['sp500', '^GSPC'],
     ['nasdaq', '^IXIC'],
     ['nifty50', '^NSEI'],
+    ['sensex', '^BSESN'],
     ['btcUsd', 'BTC-USD'],
     ['usdInr', 'USDINR=X']
   ];
@@ -177,12 +230,99 @@ async function fetchWealthBenchmarkHistory(prevBenchmarks) {
 }
 
 export function readCachedTelemetry() {
-  try {
-    if (fs.existsSync(TELEMETRY_FILE)) {
-      return JSON.parse(fs.readFileSync(TELEMETRY_FILE, 'utf8'));
-    }
-  } catch {}
+  for (const file of [TMP_TELEMETRY_FILE, TELEMETRY_FILE]) {
+    try {
+      if (fs.existsSync(file)) {
+        return JSON.parse(fs.readFileSync(file, 'utf8'));
+      }
+    } catch { }
+  }
   return null;
+}
+
+const SYMBOL_CHART_MAP = {
+  SENSEX: '^BSESN',
+  NIFTY50: '^NSEI',
+  SP500: '^GSPC',
+  NASDAQ: '^IXIC',
+  DOW: '^DJI',
+  GOLD: 'GC=F',
+  BRENT: 'BZ=F',
+  OIL: 'CL=F',
+  DXY: 'DX-Y.NYB',
+  US10Y: '^TNX',
+  IN10Y: '^NSEI',
+  'USD-INR': 'USDINR=X',
+  'EUR-USD': 'EURUSD=X'
+};
+
+export function resolveYahooChartSymbol(symbol = '') {
+  const sym = String(symbol || '').trim().toUpperCase();
+  if (!sym) return '^GSPC';
+  if (SYMBOL_CHART_MAP[sym]) return SYMBOL_CHART_MAP[sym];
+  const bseMatch = INDIA_BSE30_DEFS.find(d => d.symbol === sym);
+  if (bseMatch) return bseMatch.yahoo;
+  return sym;
+}
+
+export async function fetchLiveChartSeries(symbol, timeframe = '1M') {
+  const yahooSym = resolveYahooChartSymbol(symbol);
+  const tf = String(timeframe || '1M').toUpperCase();
+  let range = '1mo', interval = '1d', formatType = 'date';
+  if (tf === '24H' || tf === '1D' || tf === '1H') {
+    range = '1d'; interval = '15m'; formatType = 'time';
+  } else if (tf === '7D' || tf === '1W') {
+    range = '5d'; interval = '1h'; formatType = 'datetime';
+  } else if (tf === '1Y') {
+    range = '1y'; interval = '1wk'; formatType = 'month';
+  } else if (tf === 'ALL' || tf === '5Y') {
+    range = '5y'; interval = '1mo'; formatType = 'year';
+  }
+
+  const data = await fetchJson(`https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(yahooSym)}?range=${range}&interval=${interval}`);
+  const result = data?.chart?.result?.[0];
+  const ts = result?.timestamp || [];
+  const q = result?.indicators?.quote?.[0] || {};
+  const candles = [];
+
+  for (let i = 0; i < ts.length; i++) {
+    const c = q.close?.[i];
+    if (!Number.isFinite(c)) continue;
+    const o = Number.isFinite(q.open?.[i]) ? q.open[i] : c;
+    const h = Number.isFinite(q.high?.[i]) ? q.high[i] : Math.max(o, c);
+    const l = Number.isFinite(q.low?.[i]) ? q.low[i] : Math.min(o, c);
+    const v = Number.isFinite(q.volume?.[i]) ? q.volume[i] : 0;
+    const d = new Date(ts[i] * 1000);
+    let label = '';
+    if (formatType === 'time') {
+      label = d.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: false });
+    } else if (formatType === 'datetime') {
+      label = d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) + ' ' + d.getHours() + 'h';
+    } else if (formatType === 'date') {
+      label = d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+    } else if (formatType === 'month') {
+      label = d.toLocaleDateString('en-US', { month: 'short', year: '2-digit' });
+    } else {
+      label = String(d.getFullYear());
+    }
+    candles.push({
+      time: ts[i] * 1000,
+      label,
+      open: o,
+      high: h,
+      low: l,
+      close: c,
+      volume: v
+    });
+  }
+
+  return {
+    symbol: String(symbol || yahooSym).toUpperCase(),
+    yahooSymbol: yahooSym,
+    timeframe: tf,
+    source: 'Yahoo Finance Live OHLC',
+    candles
+  };
 }
 
 let inFlightRefresh = null;
@@ -268,6 +408,9 @@ export async function refreshTelemetry({ force = false, maxAgeMs = 120_000 } = {
         fetchYahooQuote('^W5000'),
         fetchYahooQuote('^NSEI'),
         fetchYahooQuote('^BSESN'),
+        fetchYahooQuote('^INDIAVIX'),
+        ...INDIA_BSE30_DEFS.map(d => fetchYahooQuote(d.yahoo)),
+        ...US_BENCHMARK_SYMBOLS.map(s => fetchYahooQuote(s)),
         fetchYahooQuote('^FTSE'),
         fetchYahooQuote('^GDAXI'),
         fetchYahooQuote('^N225'),
@@ -511,11 +654,11 @@ export async function refreshTelemetry({ force = false, maxAgeMs = 120_000 } = {
 
     const vix = vixRes.status === 'fulfilled' && vixRes.value
       ? {
-          price: Number(vixRes.value.price.toFixed(2)),
-          chgPct: Number(vixRes.value.dayChgPct.toFixed(2)),
-          formatted: `${vixRes.value.price.toFixed(2)} (${vixRes.value.dayChgPct >= 0 ? '+' : ''}${vixRes.value.dayChgPct.toFixed(2)}%)`,
-          positive: vixRes.value.dayChgPct <= 0
-        }
+        price: Number(vixRes.value.price.toFixed(2)),
+        chgPct: Number(vixRes.value.dayChgPct.toFixed(2)),
+        formatted: `${vixRes.value.price.toFixed(2)} (${vixRes.value.dayChgPct >= 0 ? '+' : ''}${vixRes.value.dayChgPct.toFixed(2)}%)`,
+        positive: vixRes.value.dayChgPct <= 0
+      }
       : (prev?.macro?.vix || null);
 
     const macro = {
@@ -727,11 +870,77 @@ export async function refreshTelemetry({ force = false, maxAgeMs = 120_000 } = {
       .map(def => {
         const q = wmBySymbol.get(def.symbol);
         if (!q) return null;
+        const fmtIdx = (v) => Number.isFinite(v) ? `${def.unit}${v.toLocaleString('en-US', { maximumFractionDigits: 2 })}` : null;
         return {
           symbol: def.symbol,
           name: def.label,
           region: def.region,
-          priceFormatted: `${def.unit}${q.price.toLocaleString('en-US', { maximumFractionDigits: 2 })}`,
+          priceFormatted: fmtIdx(q.price),
+          openFormatted: fmtIdx(q.open),
+          prevCloseFormatted: fmtIdx(q.prevClose),
+          dayHighFormatted: fmtIdx(q.dayHigh),
+          dayLowFormatted: fmtIdx(q.dayLow),
+          high52wFormatted: fmtIdx(q.fiftyTwoWeekHigh),
+          low52wFormatted: fmtIdx(q.fiftyTwoWeekLow),
+          pointsChange: Number.isFinite(q.pointsChange) ? Number(q.pointsChange.toFixed(2)) : null,
+          changePct: Number(q.dayChgPct.toFixed(2)),
+          changeFormatted: `${q.dayChgPct >= 0 ? '+' : ''}${q.dayChgPct.toFixed(2)}%`,
+          positive: q.dayChgPct >= 0
+        };
+      })
+      .filter(Boolean);
+
+    const sensexHeavyweights = INDIA_BSE30_DEFS
+      .map(def => {
+        const q = wmBySymbol.get(def.yahoo);
+        if (!q) return null;
+        const fmtInr = (v) => Number.isFinite(v) ? `₹${v.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}` : null;
+        return {
+          symbol: def.symbol,
+          name: def.name,
+          sector: def.sector,
+          rawPrice: Number(q.price.toFixed(2)),
+          priceFormatted: fmtInr(q.price),
+          openFormatted: fmtInr(q.open),
+          dayHighFormatted: fmtInr(q.dayHigh),
+          dayLowFormatted: fmtInr(q.dayLow),
+          high52wFormatted: fmtInr(q.fiftyTwoWeekHigh),
+          low52wFormatted: fmtInr(q.fiftyTwoWeekLow),
+          pointsChange: Number.isFinite(q.pointsChange) ? Number(q.pointsChange.toFixed(2)) : null,
+          changePct: Number(q.dayChgPct.toFixed(2)),
+          changeFormatted: `${q.dayChgPct >= 0 ? '+' : ''}${q.dayChgPct.toFixed(2)}%`,
+          positive: q.dayChgPct >= 0
+        };
+      })
+      .filter(Boolean);
+    const vixQ = wmBySymbol.get('^INDIAVIX');
+    const indiaVix = vixQ ? {
+      price: Number(vixQ.price.toFixed(2)),
+      priceFormatted: vixQ.price.toFixed(2),
+      changePct: Number(vixQ.dayChgPct.toFixed(2)),
+      changeFormatted: `${vixQ.dayChgPct >= 0 ? '+' : ''}${vixQ.dayChgPct.toFixed(2)}%`,
+      positive: vixQ.dayChgPct >= 0
+    } : (prev?.indiaMarket?.indiaVix || null);
+    const indiaMarket = {
+      indiaVix,
+      sensexHeavyweights: sensexHeavyweights.length ? sensexHeavyweights : (prev?.indiaMarket?.sensexHeavyweights || [])
+    };
+
+    const usEquities = US_BENCHMARK_SYMBOLS
+      .map(sym => {
+        const q = wmBySymbol.get(sym);
+        if (!q) return null;
+        const fmtUsd = (v) => Number.isFinite(v) ? `$${v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}` : null;
+        return {
+          symbol: sym,
+          rawPrice: Number(q.price.toFixed(2)),
+          priceFormatted: fmtUsd(q.price),
+          openFormatted: fmtUsd(q.open),
+          dayHighFormatted: fmtUsd(q.dayHigh),
+          dayLowFormatted: fmtUsd(q.dayLow),
+          high52wFormatted: fmtUsd(q.fiftyTwoWeekHigh),
+          low52wFormatted: fmtUsd(q.fiftyTwoWeekLow),
+          pointsChange: Number.isFinite(q.pointsChange) ? Number(q.pointsChange.toFixed(2)) : null,
           changePct: Number(q.dayChgPct.toFixed(2)),
           changeFormatted: `${q.dayChgPct >= 0 ? '+' : ''}${q.dayChgPct.toFixed(2)}%`,
           positive: q.dayChgPct >= 0
@@ -895,6 +1104,8 @@ export async function refreshTelemetry({ force = false, maxAgeMs = 120_000 } = {
       cryptoGlobal,
       centralBanks,
       wealthBenchmarks,
+      indiaMarket,
+      usEquities: usEquities.length ? usEquities : (prev?.usEquities || []),
       _meta: {
         btcPrice: btcLivePrice,
         btcChgPct,
@@ -912,10 +1123,14 @@ export async function refreshTelemetry({ force = false, maxAgeMs = 120_000 } = {
       }
     };
 
-    if (!fs.existsSync(DATA_DIR)) {
-      fs.mkdirSync(DATA_DIR, { recursive: true });
+    try {
+      if (!fs.existsSync(DATA_DIR)) {
+        fs.mkdirSync(DATA_DIR, { recursive: true });
+      }
+      fs.writeFileSync(TELEMETRY_FILE, JSON.stringify(payload, null, 2), 'utf8');
+    } catch {
+      try { fs.writeFileSync(TMP_TELEMETRY_FILE, JSON.stringify(payload, null, 2), 'utf8'); } catch { }
     }
-    fs.writeFileSync(TELEMETRY_FILE, JSON.stringify(payload, null, 2), 'utf8');
     return payload;
   })().finally(() => {
     inFlightRefresh = null;

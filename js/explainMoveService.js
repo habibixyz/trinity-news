@@ -1,12 +1,11 @@
 /**
- * TRINITY MARKETS — Explain This Move Service
- * Core Signature Intelligence Feature (Section 5 of Product Upgrade Brief)
+ * TRINITY MARKETS — Live Telemetry & News-Driven Move Intelligence Service
  *
- * Provides institutional breakdowns of "WHY IS THIS MOVING TODAY?":
- * - Primary macro and micro drivers (ETF flows, dollar, yields, liquidations, breadth)
- * - Cross-market ripple effect (positive and inverse correlations)
- * - Three-layer evidence model: FACT vs DATA vs AI INTERPRETATION (Section 8)
- * - Forward-looking triggers ("What to Watch Next")
+ * Computes real-time explanations for ANY stock, index, crypto token, commodity, yield, or FX pair:
+ *   1. Intraday & multi-day momentum metrics from live exchange quotes (CoinGecko + Yahoo Finance)
+ *   2. Real macro cross-currents pulled dynamically from live telemetry (FII/DII, India VIX, DXY, US10Y, ETF flows, Fear & Greed)
+ *   3. Matched real headlines from today's TRINITY9 dispatches
+ *   4. Structured Fact / Data / Analysis layers with zero static fake figures
  */
 
 export class ExplainMoveService {
@@ -14,16 +13,21 @@ export class ExplainMoveService {
     this.marketService = marketService;
   }
 
-  /**
-   * Get complete structured breakdown explaining the move for any symbol.
-   * @param {string} symbol - e.g. 'BTC-USD', 'NVDA', 'SP500', 'GOLD', 'US10Y'
-   * @param {Array} articles - Available editorial dispatches to cite
-   * @returns {Object} Structured explanation model
-   */
+  _num(val) {
+    const n = parseFloat(String(val || '').replace(/[^0-9.-]/g, ''));
+    return Number.isFinite(n) ? n : null;
+  }
+
+  _rangePct(lowStr, highStr, curVal) {
+    const lo = this._num(lowStr), hi = this._num(highStr), cur = this._num(curVal);
+    if (lo === null || hi === null || cur === null || hi <= lo) return null;
+    return Math.max(0, Math.min(100, Math.round(((cur - lo) / (hi - lo)) * 100)));
+  }
+
   explainMove(symbol, articles = []) {
     const rawData = this.marketService ? this.marketService.getMarkets() : [];
     const asset = rawData.find(m => m.symbol === symbol) || {
-      symbol: symbol,
+      symbol,
       name: symbol,
       value: '--',
       change: '0.00%',
@@ -31,11 +35,13 @@ export class ExplainMoveService {
       category: 'Market Asset'
     };
 
-    const isPos = asset.positive !== false && !String(asset.change).startsWith('-');
-    const specificData = this.getAssetSpecificKnowledge(symbol, isPos, asset);
+    const lt = this.marketService?.latestTelemetry
+      || (typeof window !== 'undefined' ? window.trinityApp?.state?.liveTelemetry : null)
+      || null;
 
-    // Find real related dispatches in library to cite
+    const isPos = asset.positive !== false && !String(asset.change).startsWith('-');
     const relatedDispatches = this.findRelatedArticles(symbol, asset, articles);
+    const analysis = this.buildLiveAnalysis(symbol, isPos, asset, rawData, lt, relatedDispatches);
 
     return {
       symbol: asset.symbol,
@@ -44,364 +50,309 @@ export class ExplainMoveService {
       value: asset.value,
       change: asset.change,
       positive: isPos,
-      volume: asset.volume || 'Institutional Volume',
-      marketCap: asset.marketCap || 'Global Capitalization',
-      leadThesis: specificData.leadThesis,
-      drivers: specificData.drivers,
-      crossAssetImpact: specificData.crossAssetImpact,
+      volume: asset.volume || 'Exchange Turnover',
+      marketCap: asset.marketCap || 'Institutional Asset',
+      leadThesis: analysis.leadThesis,
+      drivers: analysis.drivers,
+      crossAssetImpact: analysis.crossAssetImpact,
       evidenceLayer: {
-        fact: specificData.evidenceFact,
-        data: specificData.evidenceData,
-        interpretation: specificData.evidenceInterpretation,
+        fact: analysis.evidenceFact,
+        data: analysis.evidenceData,
+        interpretation: analysis.evidenceInterpretation,
         citations: relatedDispatches
       },
-      whatToWatch: specificData.whatToWatch,
-      generatedAt: new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', timeZoneName: 'short' })
+      whatToWatch: analysis.whatToWatch,
+      generatedAt: lt?.updatedAt
+        ? `Telemetry ${new Date(lt.updatedAt).toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' })}`
+        : new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', timeZoneName: 'short' })
     };
   }
 
-  /**
-   * Asset-specific macro driver knowledge base adhering to institutional reality.
-   */
-  getAssetSpecificKnowledge(sym, isPos, asset = {}) {
-    const k = sym.toUpperCase();
+  buildLiveAnalysis(sym, isPos, asset, rawData, lt, related) {
+    const k = String(sym || '').toUpperCase();
+    const bySym = new Map(rawData.map(m => [m.symbol, m]));
+    const idxBySym = new Map((lt?.worldIndices || []).map(i => [i.symbol, i]));
+    const etfs = lt?.etfs || [];
+    const macro = lt?.macro || {};
+    const vix = lt?.indiaMarket?.indiaVix || null;
+    const nse = lt?.nseFlows || null;
+    const nseCombinedCr = (Number.isFinite(nse?.diiNetCr) && Number.isFinite(nse?.fiiNetCr))
+      ? (nse.diiNetCr + nse.fiiNetCr)
+      : null;
+    const nseCombinedFormatted = nseCombinedCr !== null
+      ? `${nseCombinedCr >= 0 ? '+' : '-'}₹${Math.abs(nseCombinedCr).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} Cr`
+      : null;
+    const fgCrypto = lt?.cryptoFearGreed || null;
+    const fgStocks = lt?.stockFearGreed || null;
 
-    // 1. BITCOIN (BTC-USD)
-    if (k.includes('BTC')) {
-      return {
-        leadThesis: isPos
-          ? "Spot ETF net inflows and institutional sovereign treasury accumulation are absorbing daily miner emissions, while futures funding rates signal spot-led spot price discovery."
-          : "Short-term leverage liquidation cascaded through perpetual swaps as the US Dollar Index (DXY) staged a rebound, testing institutional bids at prior resistance levels.",
-        drivers: [
-          {
-            title: "Spot ETF Institutional Liquidity",
-            category: "Capital Flows",
-            weight: "40% Primary Driver",
-            bias: isPos ? "BULLISH" : "NEUTRAL",
-            summary: "Institutional custodians (BlackRock IBIT, Fidelity FBTC) continue programmatic absorption, establishing a high-floor demand regime independent of retail leverage.",
-            metric: isPos ? "+$428M Net Inflow (24h)" : "-$86M Mild Net Outflow"
-          },
-          {
-            title: "Dollar Index (DXY) & Global Macro",
-            category: "Macro Currency",
-            weight: "30% Secondary Driver",
-            bias: isPos ? "BULLISH" : "BEARISH",
-            summary: "Negative correlation between the US Dollar Index and scarce digital bearer assets remains elevated as market participants digest global terminal rate trajectory.",
-            metric: "DXY 101.42 • Correlation -0.74"
-          },
-          {
-            title: "Derivatives Open Interest & Liquidations",
-            category: "Market Structure",
-            weight: "20% Micro Driver",
-            bias: isPos ? "BULLISH" : "BEARISH",
-            summary: "Perpetual swap funding rates reset to baseline as speculative high-multiple leverage was cleansed across major offshore clearing desks.",
-            metric: "$142M Aggregate Liquidations"
-          },
-          {
-            title: "Global M2 Central Bank Liquidity",
-            category: "Monetary Base",
-            weight: "10% Backdrop",
-            bias: "BULLISH",
-            summary: "Synchronized easing across the Fed, ECB, and RBI expands total fiat money supply past $108 Trillion, historically a multi-quarter tailwind for scarce assets.",
-            metric: "Global M2 +4.8% YoY"
-          }
-        ],
-        crossAssetImpact: [
-          { symbol: "ETH-USD", label: "Ethereum", correlation: "+0.88 Positive", impact: "Moves in beta tandem; Layer-1 collateral pricing responds to BTC direction." },
-          { symbol: "SOL-USD", label: "Solana", correlation: "+0.92 High Beta", impact: "Magnifies BTC directional volatility with higher risk-curve elasticity." },
-          { symbol: "DXY", label: "US Dollar Index", correlation: "-0.74 Inverse", impact: "Strength in US fiat liquidity directly softens crypto bidding pressure." },
-          { symbol: "GOLD", label: "Gold Spot", correlation: "+0.65 Hard Asset", impact: "Both assets benefit simultaneously from long-term sovereign balance sheet debasement." }
-        ],
-        evidenceFact: "SEC Form 13F institutional quarterly disclosures confirm sovereign wealth and pension allocations to spot BTC ETF products.",
-        evidenceData: "Aggregated exchange order book depth shows $380M in resting limit bids within 2.5% of spot trading price.",
-        evidenceInterpretation: "Trinity Quantitative Desk evaluates current price action as structural accumulation rather than speculative mania.",
-        whatToWatch: [
-          "Tomorrow's US CPI release: headline inflation deviations of ±0.2% will trigger immediate yield and crypto repricing.",
-          "Net ETF flow print at 20:00 EST across US authorized participants."
-        ]
-      };
-    }
+    const curPct = this._num(asset.change) ?? 0;
+    const pctStr = asset.change || `${curPct >= 0 ? '+' : ''}${curPct.toFixed(2)}%`;
+    const pct7d = this._num(asset.change7d);
+    const pct1h = this._num(asset.change1h);
+    const dayPos = this._rangePct(asset.low24h, asset.high24h, asset.rawPrice ?? asset.value);
+    const wk52Pos = this._rangePct(asset.low52w, asset.high52w, asset.rawPrice ?? asset.value);
+    const ptsText = Number.isFinite(asset.changeVal) && asset.changeVal !== 0
+      ? ` (${asset.changeVal > 0 ? '+' : ''}${asset.changeVal}${asset.category === 'India' ? ' pts' : ''})`
+      : '';
+    const leadHeadline = related[0]?.title || null;
+    const openGapText = (() => {
+      const o = this._num(asset.open);
+      const p = this._num(asset.prevClose);
+      if (o !== null && p !== null && p > 0) {
+        const g = ((o - p) / p) * 100;
+        return `Opened ${g >= 0 ? '+' : ''}${g.toFixed(2)}% vs prev close (${asset.prevClose})`;
+      }
+      return asset.open ? `Open ${asset.open} vs High ${asset.high24h || '--'}` : `24h Range ${asset.low24h || '--'} – ${asset.high24h || '--'}`;
+    })();
 
-    // 2. NVIDIA (NVDA)
-    if (k === 'NVDA') {
-      return {
-        leadThesis: isPos
-          ? "Accelerated delivery timelines for Blackwell B200 architectures combined with hyperscaler CapEx upgrades (MSFT, META, GOOGL) affirm structural pricing power."
-          : "Minor multiple compression following elevated semiconductor sector beta and rotation into high-dividend sovereign bond yield duration.",
-        drivers: [
-          {
-            title: "Hyperscaler Datacenter CapEx Commitments",
-            category: "Enterprise Fundamentals",
-            weight: "45% Primary Driver",
-            bias: isPos ? "BULLISH" : "NEUTRAL",
-            summary: "Tier-1 cloud operators revised CY2026 enterprise AI infrastructure budgets upward to $210B+, insulating Blackwell delivery pipelines against macro contraction.",
-            metric: "88% Datacenter Market Share"
-          },
-          {
-            title: "Supply Chain & CoWoS Packaging Yields",
-            category: "Manufacturing",
-            weight: "25% Operational",
-            bias: "BULLISH",
-            summary: "TSMC advanced packaging capacity allocations expanded 35% YoY, eliminating delivery bottlenecks that constrained prior GPU delivery runs.",
-            metric: "TSMC Allocation +35% YoY"
-          },
-          {
-            title: "10-Year Treasury Yield Discount Rates",
-            category: "Macro Valuation",
-            weight: "20% Valuation",
-            bias: isPos ? "NEUTRAL" : "BEARISH",
-            summary: "As risk-free benchmark yields hover around 4.18%, long-duration technology multiples face ongoing DCF hurdle rate sensitivity.",
-            metric: "US10Y 4.182% Benchmark"
-          },
-          {
-            title: "Enterprise AI Software Monetization",
-            category: "Demand Durability",
-            weight: "10% Long-term",
-            bias: "BULLISH",
-            summary: "Fortune 500 inference workloads are shifting from experimental pilots into live revenue-generating enterprise agent production.",
-            metric: "Inference Volume +140% YoY"
-          }
-        ],
-        crossAssetImpact: [
-          { symbol: "NASDAQ", label: "Nasdaq Composite", correlation: "+0.85 Direct", impact: "NVDA commands ~8% index weight; moves heavily dictate broader tech breadth." },
-          { symbol: "SP500", label: "S&P 500", correlation: "+0.78 Megacap", impact: "Key contributor to aggregate S&P 500 enterprise earnings growth." },
-          { symbol: "MSFT", label: "Microsoft", correlation: "+0.72 Partner", impact: "Reflects Azure compute infrastructure spend and OpenAI model serving economics." }
-        ],
-        evidenceFact: "Management guidance reaffirmed 75%+ gross margin floor across Blackwell architecture lifecycle in latest SEC 10-Q filing.",
-        evidenceData: "Broker syndicate order book telemetry indicates zero cancellation across top-tier enterprise cloud purchase orders.",
-        evidenceInterpretation: "Trinity Research attributes move to durable compute moat rather than transient cyclical sentiment.",
-        whatToWatch: [
-          "TSMC monthly revenue disclosures for high-performance computing (HPC) subsegment trends.",
-          "Upcoming Federal Reserve rate comments on tech equity duration discount rates."
-        ]
-      };
-    }
+    const priceActionDriver = {
+      title: 'Live Price Action & Range Position',
+      category: 'Real-Time Quote',
+      weight: '40% Session Signal',
+      bias: isPos ? 'BULLISH' : 'BEARISH',
+      summary: `${asset.name || k} sits at ${asset.value} (${pctStr}${ptsText})${dayPos !== null ? `, trading at ${dayPos}% of today's ${asset.low24h}–${asset.high24h} intraday range` : ''}${wk52Pos !== null ? ` and ${wk52Pos}% of its 52-week range` : ''}.`,
+      metric: openGapText
+    };
 
-    // 3. S&P 500 (SP500)
-    if (k === 'SP500' || k === 'SPX') {
-      return {
-        leadThesis: isPos
-          ? "Broad market breadth expansion as corporate earnings revisions hold steady and central bank easing provides liquidity cushion against cyclical headwinds."
-          : "Tactical consolidation at multi-month resistance as benchmark Treasury yields absorb supply and institutional allocators rebalance into defensive fixed income.",
-        drivers: [
-          {
-            title: "Corporate Margin Resiliency & Blended EPS",
-            category: "Fundamentals",
-            weight: "35% Primary",
-            bias: isPos ? "BULLISH" : "NEUTRAL",
-            summary: "S&P 500 blended year-over-year earnings growth rate tracking above +9.4%, led by semiconductors, enterprise software, and commercial banking.",
-            metric: "Forward P/E 21.4x"
-          },
-          {
-            title: "Treasury Yield Curve & Discount Rates",
-            category: "Fixed Income",
-            weight: "30% Macro",
-            bias: isPos ? "NEUTRAL" : "BEARISH",
-            summary: "10-Year sovereign yields dictate the institutional hurdle rate; stabilization below 4.25% supports existing equity risk premiums.",
-            metric: "US 10Y Yield 4.182%"
-          },
-          {
-            title: "Systematic Inflows & Passive Indexation",
-            category: "Liquidity",
-            weight: "25% Flow",
-            bias: "BULLISH",
-            summary: "Bi-weekly retirement contributions and institutional target-date allocations provide uninterrupted passive buying volume on pullbacks.",
-            metric: "+$14.2B Weekly Equity Fund Flow"
-          },
-          {
-            title: "Market Breadth (Advance/Decline Line)",
-            category: "Technical",
-            weight: "10% Breadth",
-            bias: isPos ? "BULLISH" : "NEUTRAL",
-            summary: "Participation extending beyond megacap tech into healthcare, industrials, and financial sector constituents.",
-            metric: "68% Constituents > 200-DMA"
-          }
-        ],
-        crossAssetImpact: [
-          { symbol: "NASDAQ", label: "Nasdaq Composite", correlation: "+0.92 Positive", impact: "Tech weighting remains the dominant factor driving overall index performance." },
-          { symbol: "US10Y", label: "10Y Treasury", correlation: "-0.62 Rate Shock", impact: "Sudden yield spikes directly depress valuation multiples." },
-          { symbol: "DXY", label: "US Dollar Index", correlation: "-0.45 Multi-national", impact: "Stronger dollar trims foreign exchange translation on overseas earnings." }
-        ],
-        evidenceFact: "S&P Dow Jones official index rebalance confirmations and Q2 earnings aggregated audited filing data.",
-        evidenceData: "NYSE trading telemetry shows advance-decline ratio at 1.4:1 with normalized daily block turnover.",
-        evidenceInterpretation: "Trinity Strategy Desk views the broad market as operating in a late-cycle easing regime with contained recession odds.",
-        whatToWatch: [
-          "Upcoming Federal Reserve FOMC policy statement and Jerome Powell press conference.",
-          "Core CPI month-over-month print guiding terminal rate expectations."
-        ]
-      };
-    }
+    const newsDriver = leadHeadline ? {
+      title: 'Today’s Matched News Catalyst',
+      category: 'Live News Wire',
+      weight: '25% Narrative',
+      bias: isPos ? 'BULLISH' : 'NEUTRAL',
+      summary: `Live dispatch context: "${leadHeadline}"${related[1]?.title ? ` • Related: "${related[1].title}"` : ''}.`,
+      metric: `${related.length} Matched Dispatch${related.length > 1 ? 'es' : ''}`
+    } : null;
 
-    // 4. US 10-YEAR TREASURY (US10Y)
-    if (k === 'US10Y') {
-      return {
-        leadThesis: isPos
-          ? "Yield rising (prices falling) due to heavier sovereign debt auction supply and recalibration of federal deficit financing expectations."
-          : "Yield falling (prices rising) as slowing inflation prints and central bank easing expectations pull institutional money into duration-rich fixed income.",
-        drivers: [
-          {
-            title: "Treasury Auction Supply & Deficit Absorption",
-            category: "Sovereign Debt",
-            weight: "40% Primary",
-            bias: isPos ? "YIELD UP" : "YIELD DOWN",
-            summary: "US Treasury quarterly refunding schedules require primary dealers to digest significant coupon volume, impacting term premiums.",
-            metric: "$125B Quarterly Refunding"
-          },
-          {
-            title: "Inflation Expectations & Breakevens",
-            category: "Macro",
-            weight: "30% Macro",
-            bias: isPos ? "YIELD UP" : "YIELD DOWN",
-            summary: "10-Year breakeven inflation rates indicate bond market pricing of long-term consumer price stability around 2.25%.",
-            metric: "10Y Breakeven 2.28%"
-          },
-          {
-            title: "Federal Reserve Terminal Policy Guidance",
-            category: "Central Bank",
-            weight: "20% Policy",
-            bias: "EASING CYCLE",
-            summary: "Fed dot plot shifts guide institutional front-end expectations, transmitting along the sovereign yield curve.",
-            metric: "Fed Funds Target 4.50-4.75%"
-          },
-          {
-            title: "Foreign Sovereign & Pension Allocation",
-            category: "Institutional",
-            weight: "10% Custody",
-            bias: "DEFENSIVE",
-            summary: "Global institutional treasuries lock in 4%+ risk-free yield against multi-year deflationary risk.",
-            metric: "Foreign Holdings $8.4T"
-          }
-        ],
-        crossAssetImpact: [
-          { symbol: "SP500", label: "S&P 500", correlation: "-0.65 Inverse Discount", impact: "Higher bond yields raise the hurdle rate, lowering equity multiples." },
-          { symbol: "VNQ", label: "Real Estate REITs", correlation: "-0.82 Inverse", impact: "REITs compete directly with risk-free bond yields for income seekers." },
-          { symbol: "GOLD", label: "Gold Spot", correlation: "-0.71 Real Rates", impact: "Higher real Treasury yields increase the opportunity cost of holding non-yielding gold." }
-        ],
-        evidenceFact: "Official US Department of the Treasury auction results and Federal Reserve H.15 statistical releases.",
-        evidenceData: "CME FedWatch futures pricing reflects 82% probability of further 25 bps policy cuts.",
-        evidenceInterpretation: "Trinity Fixed Income Desk identifies 4.20% as key psychological pivot between duration expansion and consolidation.",
-        whatToWatch: [
-          "Upcoming 10-Year Treasury auction bid-to-cover ratio and indirect bidder takedown.",
-          "Core PCE inflation deflator monthly print."
-        ]
-      };
-    }
+    // A. CRYPTO ASSETS
+    if (asset.category === 'Crypto' || k.includes('-USD') || k === 'BTC' || k === 'ETH') {
+      const btc = bySym.get('BTC-USD');
+      const ibit = etfs.find(e => e.ticker === 'IBIT');
+      const fbtc = etfs.find(e => e.ticker === 'FBTC');
+      const etha = etfs.find(e => e.ticker === 'ETHA');
+      const dxyVal = macro.dxy?.price;
+      const dxyChg = macro.dxy?.chgPct;
+      const oiKpi = (lt?.kpis || []).find(x => x.id === 'derivatives-oi');
 
-    // 5. GOLD SPOT (GOLD)
-    if (k === 'GOLD') {
-      return {
-        leadThesis: isPos
-          ? "Unprecedented sovereign central bank accumulation (PBoC, RBI, Middle East) combined with sovereign debt expansion elevates bullion to all-time highs."
-          : "Technical profit-taking at historic resistance as speculative paper longs trim exposure amid momentary US dollar consolidation.",
-        drivers: [
-          {
-            title: "Sovereign Central Bank De-Dollarization",
-            category: "Reserve Management",
-            weight: "45% Primary Driver",
-            bias: "STRONGLY BULLISH",
-            summary: "Global central banks added over 1,000 tonnes of physical bullion annually for two consecutive years, prioritizing unencumbered balance sheet assets.",
-            metric: "Central Bank Demand > 1,040T/yr"
-          },
-          {
-            title: "Real Interest Rates & Yield Spread",
-            category: "Macro",
-            weight: "25% Rate Factor",
-            bias: isPos ? "BULLISH" : "NEUTRAL",
-            summary: "Expectations of lower real policy rates reduce the carrying cost of physical gold, encouraging Western institutional ETF re-entry.",
-            metric: "US 10Y Real Rate 1.90%"
-          },
-          {
-            title: "Geopolitical Hedge & Safe-Haven Bidding",
-            category: "Geopolitics",
-            weight: "20% Insurance",
-            bias: "BULLISH",
-            summary: "Cross-border trade fragmentation and sanctions risk incentivize neutral reserve assets with zero counterparty liability.",
-            metric: "Geopolitical Risk Index 142"
-          },
-          {
-            title: "Asian Physical Retail & Jewelry Absorption",
-            category: "Physical Demand",
-            weight: "10% Physical Floor",
-            bias: "BULLISH",
-            summary: "Shanghai Gold Exchange (SGE) physical premiums over London spot confirm persistent consumer and institutional demand in Asia.",
-            metric: "SGE Premium +$18/oz"
-          }
-        ],
-        crossAssetImpact: [
-          { symbol: "DXY", label: "US Dollar Index", correlation: "-0.78 Strong Inverse", impact: "Weakening dollar directly translates to higher dollar-denominated gold quotes." },
-          { symbol: "BTC-USD", label: "Bitcoin", correlation: "+0.68 Hard Asset", impact: "Both benefit from secular global monetary expansion and sovereign debt hedging." },
-          { symbol: "BRENT", label: "Brent Oil", correlation: "+0.55 Commodity Beta", impact: "Commodity complex moves loosely in synchronization during inflation cycles." }
-        ],
-        evidenceFact: "World Gold Council quarterly demand trends and IMF official foreign reserve reports.",
-        evidenceData: "COMEX and London Bullion Market Association (LBMA) physical vault inventories report steady net outflows.",
-        evidenceInterpretation: "Trinity Macro Desk assesses gold's historic run as a permanent re-rating of sovereign risk rather than a short-term speculative bubble.",
-        whatToWatch: [
-          "People's Bank of China (PBoC) monthly reserve asset release for gold purchase confirmation.",
-          "Western Gold ETF (GLD, IAU) net creation/redemption telemetry."
-        ]
-      };
-    }
+      const ethVsBtc = (k !== 'BTC-USD' && btc)
+        ? `Bitcoin reference at ${btc.value} (${btc.change}) sets Layer-1 beta tone.`
+        : `BTC dominance and spot ETF demand drive aggregate market breadth.`;
 
-    // 6. DEFAULT / GENERAL ASSET SYNTHESIS
-    return {
-      leadThesis: isPos
-        ? `Positive market momentum for ${asset.name || sym} supported by favorable sector flows, healthy trading liquidity, and stable macroeconomic risk appetite.`
-        : `Consolidation in ${asset.name || sym} as short-term traders digest recent price levels and broader sector allocations rotate into alternative opportunities.`,
-      drivers: [
+      const drivers = [
+        priceActionDriver,
         {
-          title: "Sector Liquidity & Institutional Inflows",
-          category: "Capital Flows",
-          weight: "40% Primary",
-          bias: isPos ? "BULLISH" : "BEARISH",
-          summary: `Capital allocators are reweighting portfolios across ${asset.category || 'the asset class'}, responding to quarterly earnings revisions and macro guidance.`,
-          metric: asset.volume || "Normal Turnover"
+          title: 'Live Spot ETF Flows & Sentiment Regime',
+          category: 'Institutional Liquidity',
+          weight: '30% Flow Pulse',
+          bias: (ibit?.positive ?? isPos) ? 'BULLISH' : 'BEARISH',
+          summary: `${ibit ? `BlackRock IBIT ${ibit.priceFormatted} (${ibit.changeFormatted}, Vol ${ibit.turnoverFormatted})` : 'Spot ETF liquidity'}${fbtc ? ` & FBTC ${fbtc.changeFormatted}` : ''}${k.startsWith('ETH') && etha ? ` • ETHA ${etha.changeFormatted}` : ''}. ${fgCrypto ? `Crypto Fear & Greed at ${fgCrypto.score}/100 (${fgCrypto.rating}).` : ethVsBtc}`,
+          metric: fgCrypto ? `Sentiment ${fgCrypto.score}/100 • ${fgCrypto.rating}` : (ibit ? `IBIT ${ibit.changeFormatted}` : (asset.volume || 'Spot Turnover'))
         },
         {
-          title: "Macro Environment & Benchmark Beta",
-          category: "Systemic Beta",
-          weight: "35% Macro",
-          bias: isPos ? "BULLISH" : "NEUTRAL",
-          summary: "Broader index performance and sovereign interest rate benchmarks set the underlying valuation framework for this security.",
-          metric: "S&P 500 Correlation 0.65"
-        },
-        {
-          title: "Relative Valuation & Technical Setup",
-          category: "Valuation",
-          weight: "25% Technical",
-          bias: isPos ? "BULLISH" : "NEUTRAL",
-          summary: "Asset price trading near key moving average support levels with balanced bid-ask volume across primary exchanges.",
-          metric: `24h High: ${asset.high24h || '--'} • Low: ${asset.low24h || '--'}`
+          title: 'US Dollar (DXY) & Derivatives Positioning',
+          category: 'Macro Liquidity',
+          weight: '20% Backdrop',
+          bias: (Number.isFinite(dxyChg) && dxyChg < 0) ? 'BULLISH' : (isPos ? 'NEUTRAL' : 'BEARISH'),
+          summary: `${dxyVal ? `US Dollar Index at ${dxyVal} (${dxyChg >= 0 ? '+' : ''}${dxyChg}%)` : 'Dollar liquidity'}${Number.isFinite(macro.us10y) ? ` & US 10Y yield at ${macro.us10y}%` : ''}. ${oiKpi ? `Derivatives OI tracked at ${oiKpi.value} (${oiKpi.change}).` : ethVsBtc}`,
+          metric: `${oiKpi ? `OI ${oiKpi.value}` : (dxyVal ? `DXY ${dxyVal}` : 'Perp & Spot')}${Number.isFinite(pct7d) ? ` • 7D ${pct7d >= 0 ? '+' : ''}${pct7d.toFixed(1)}%` : ''}`
         }
-      ],
+      ];
+      if (newsDriver) drivers.splice(1, 0, newsDriver);
+
+      return {
+        leadThesis: leadHeadline
+          ? `${asset.name || k} moved ${pctStr} today to ${asset.value}${fgCrypto ? ` amid "${fgCrypto.rating}" (${fgCrypto.score}/100) crypto sentiment` : ''}; current coverage highlights: "${leadHeadline}".`
+          : `${asset.name || k} is trading ${isPos ? 'higher' : 'lower'} by ${pctStr} at ${asset.value}${Number.isFinite(pct1h) || Number.isFinite(pct7d) ? ` (1h: ${asset.change1h || '--'}, 7d: ${asset.change7d || '--'})` : ''}${ibit ? ` as IBIT (${ibit.changeFormatted}) and dollar macro cues drive intraday flows` : ''}.`,
+        drivers: drivers.slice(0, 4),
+        crossAssetImpact: [
+          k !== 'BTC-USD' && btc ? { symbol: 'BTC-USD', label: 'Bitcoin', correlation: `Spot ${btc.change}`, impact: `Leads broader digital-asset risk appetite (${btc.value}).` } : { symbol: 'ETH-USD', label: 'Ethereum', correlation: `Spot ${bySym.get('ETH-USD')?.change || '--'}`, impact: 'Primary smart-contract L1 beta pair.' },
+          { symbol: 'DXY', label: 'US Dollar Index', correlation: dxyVal ? `Live ${dxyVal} (${dxyChg >= 0 ? '+' : ''}${dxyChg}%)` : 'Inverse Beta', impact: 'Dollar direction tightens or eases global USD liquidity.' },
+          { symbol: 'GOLD', label: 'Gold Spot', correlation: macro.gold ? `$${macro.gold.price} (${macro.gold.chgPct >= 0 ? '+' : ''}${macro.gold.chgPct}%)` : 'Hard Asset', impact: 'Tracks sovereign debasement & safe-haven flows.' }
+        ],
+        evidenceFact: leadHeadline
+          ? `Latest TRINITY9 Wire: "${leadHeadline}"`
+          : `CoinGecko live market telemetry updates every 60s (24h Vol: ${asset.volume || '--'}, MCap: ${asset.marketCap || '--'}).`,
+        evidenceData: `Spot: ${asset.value} (${pctStr}) • 1h: ${asset.change1h || '--'} • 7d: ${asset.change7d || '--'}${fgCrypto ? ` • Fear & Greed: ${fgCrypto.score}/100` : ''}${ibit ? ` • IBIT ETF Vol: ${ibit.turnoverFormatted}` : ''}.`,
+        evidenceInterpretation: `${isPos ? 'Net bid pressure across spot venues' : 'Pullback / consolidation pressure'} with ${Math.abs(curPct) >= 3 ? 'elevated' : 'contained'} 24-hour realized volatility.`,
+        whatToWatch: [
+          'US equity open ETF net creation/redemption turnover (IBIT, FBTC, ETHA).',
+          `Live DXY (${dxyVal || '--'}) & US 10Y (${macro.us10y ? macro.us10y + '%' : '--'}) reaction to macro releases.`
+        ]
+      };
+    }
+
+    // B. INDIA EQUITIES & BENCHMARKS (SENSEX, NIFTY50, ALL 30 BSE BLUECHIPS)
+    if (asset.category === 'India' && k !== 'USD-INR' && k !== 'IN10Y') {
+      const sensex = bySym.get('SENSEX') || idxBySym.get('^BSESN');
+      const nifty = bySym.get('NIFTY50') || idxBySym.get('^NSEI');
+      const rel = bySym.get('RELIANCE');
+      const hdfc = bySym.get('HDFCBANK');
+      const tcs = bySym.get('TCS');
+      const isBench = k === 'SENSEX' || k === 'NIFTY50';
+      const sectorName = asset.marketCap && !isBench ? asset.marketCap : 'BSE 30 Bluechips';
+
+      const sxChg = sensex?.change || sensex?.changeFormatted || '--';
+      const sxVal = sensex?.value || sensex?.priceFormatted || '--';
+      const nfChg = nifty?.change || nifty?.changeFormatted || '--';
+      const nfVal = nifty?.value || nifty?.priceFormatted || '--';
+
+      const drivers = [
+        priceActionDriver,
+        {
+          title: 'NSE Institutional FII vs. DII Cash Flows',
+          category: 'Institutional Positioning',
+          weight: '30% Flow Pulse',
+          bias: (nse?.fiiNet >= 0 || nse?.diiNet >= 0) ? 'BULLISH' : 'BEARISH',
+          summary: nse
+            ? `Latest NSE provisional cash data (${nse.asOfDate}): Domestic Institutions (DII) ${nse.diiNetFormatted} vs Foreign Institutions (FII) ${nse.fiiNetFormatted}${nseCombinedFormatted ? ` (Net ${nseCombinedFormatted})` : ''}.`
+            : 'Daily Foreign (FII) index positioning and Domestic Mutual Fund (DII) SIP inflows dictate Dalal Street liquidity.',
+          metric: nse ? `DII ${nse.diiNetFormatted} • FII ${nse.fiiNetFormatted}` : 'NSE Provisional Flows'
+        },
+        {
+          title: isBench ? 'Heavyweight Breadth & Volatility' : `${sectorName} Sector & India VIX`,
+          category: 'Index & Macro',
+          weight: '20% Macro Risk',
+          bias: vix && vix.price > 18 ? 'BEARISH' : (isPos ? 'BULLISH' : 'NEUTRAL'),
+          summary: `${vix ? `India VIX sits at ${vix.priceFormatted} (${vix.changeFormatted}). ` : ''}Benchmark BSE SENSEX is ${sxChg} (${sxVal}) & NIFTY 50 is ${nfChg} (${nfVal}).${macro.usdInr ? ` USD/INR at ₹${macro.usdInr}.` : ''}${macro.oil?.price ? ` Crude oil at $${macro.oil.price} (${macro.oil.chgPct >= 0 ? '+' : ''}${macro.oil.chgPct}%).` : ''}`,
+          metric: vix ? `India VIX ${vix.priceFormatted} (${vix.changeFormatted})` : `SENSEX ${sxChg}`
+        }
+      ];
+      if (newsDriver) drivers.splice(1, 0, newsDriver);
+
+      return {
+        leadThesis: leadHeadline
+          ? `${asset.name || k} moved ${pctStr}${ptsText} to ${asset.value}; top related Dalal Street context: "${leadHeadline}".`
+          : `${asset.name || k} is ${isPos ? 'up' : 'down'} ${pctStr}${ptsText} at ${asset.value}${nseCombinedFormatted ? ` alongside NSE net flows of ${nseCombinedFormatted} (${nse.asOfDate})` : ''}${vix ? ` and India VIX at ${vix.priceFormatted}` : ''}.`,
+        drivers: drivers.slice(0, 4),
+        crossAssetImpact: [
+          k !== 'SENSEX' ? { symbol: 'SENSEX', label: 'BSE SENSEX 30', correlation: `${sxChg}`, impact: `Parent benchmark trading at ${sxVal}.` } : { symbol: 'NIFTY50', label: 'NIFTY 50 Index', correlation: `${nfChg}`, impact: `NSE companion index at ${nfVal}.` },
+          k !== 'RELIANCE' && rel ? { symbol: 'RELIANCE', label: 'Reliance Ind.', correlation: `${rel.change}`, impact: `Index heavyweight at ${rel.value}.` } : (hdfc ? { symbol: 'HDFCBANK', label: 'HDFC Bank', correlation: `${hdfc.change}`, impact: `Private banking bellwether at ${hdfc.value}.` } : { symbol: 'TCS', label: 'TCS', correlation: `${tcs?.change || '--'}`, impact: 'IT export heavyweight.' }),
+          { symbol: 'USD-INR', label: 'USD / INR FX', correlation: macro.usdInr ? `₹${macro.usdInr}` : 'FX Spot', impact: 'Rupee stability shapes FII appetite and import inflation.' }
+        ],
+        evidenceFact: leadHeadline
+          ? `Matched Dalal Street Dispatch: "${leadHeadline}"`
+          : `Live NSE/BSE telemetry from Yahoo Finance & NSE India (${nse?.asOfDate || 'latest session'}).`,
+        evidenceData: `Spot: ${asset.value} (${pctStr}${ptsText}) • Open: ${asset.open || '--'} • High/Low: ${asset.high24h || '--'} / ${asset.low24h || '--'}${nse ? ` • FII ${nse.fiiNetFormatted} / DII ${nse.diiNetFormatted}` : ''}.`,
+        evidenceInterpretation: isBench
+          ? `${isPos ? 'Broad institutional accumulation across BSE 30 bluechips' : 'Benchmark consolidation'} with ${vix ? `India VIX at ${vix.priceFormatted} indicating ${vix.price < 15 ? 'calm option pricing' : vix.price > 20 ? 'elevated hedging demand' : 'moderate volatility'}` : 'balanced breadth'}.`
+          : `${asset.name || k} (${sectorName}) tracks ${Math.abs(curPct) > Math.abs(this._num(sxChg) ?? 0) ? 'higher relative beta than' : 'in line with'} BSE SENSEX (${sxChg}).`,
+        whatToWatch: [
+          'Next NSE provisional FII vs. DII institutional cash report after 15:30 IST close.',
+          `Brent/WTI oil ($${macro.oil?.price || '--'}), USD/INR (₹${macro.usdInr || '--'}), and India VIX (${vix?.priceFormatted || '--'}).`
+        ]
+      };
+    }
+
+    // C. GLOBAL STOCKS, COMMODITIES, YIELDS & FX
+    const sp = bySym.get('SP500');
+    const nq = bySym.get('NASDAQ');
+    const spyEtf = etfs.find(e => e.ticker === 'SPY');
+    const gldEtf = etfs.find(e => e.ticker === 'GLD');
+    const us10 = macro.us10y;
+    const dxyVal = macro.dxy?.price;
+    const goldVal = macro.gold?.price;
+    const oilVal = macro.oil?.price;
+
+    const drivers = [
+      priceActionDriver,
+      {
+        title: 'Global Equities, Bonds & Dollar Regime',
+        category: 'Cross-Asset Macro',
+        weight: '30% Macro',
+        bias: isPos ? 'BULLISH' : 'NEUTRAL',
+        summary: `S&P 500 at ${sp?.value || '--'} (${sp?.change || '--'}), Nasdaq ${nq?.value || '--'} (${nq?.change || '--'}).${Number.isFinite(us10) ? ` US 10Y yield ${us10}%.` : ''}${dxyVal ? ` DXY ${dxyVal}.` : ''}${fgStocks ? ` Equities Fear & Greed: ${fgStocks.score}/100 (${fgStocks.rating}).` : ''}`,
+        metric: fgStocks ? `Mood ${fgStocks.score}/100 • US10Y ${us10 ?? '--'}%` : (spyEtf ? `SPY ${spyEtf.changeFormatted}` : `US10Y ${us10 ?? '--'}%`)
+      },
+      {
+        title: 'Commodities & Exchange Turnover',
+        category: 'Hard Assets & Volume',
+        weight: '20% Confirmation',
+        bias: isPos ? 'BULLISH' : 'BEARISH',
+        summary: `${goldVal ? `Gold spot at $${Number(goldVal).toLocaleString('en-US', { maximumFractionDigits: 1 })} (${macro.gold?.chgPct >= 0 ? '+' : ''}${macro.gold?.chgPct ?? '--'}%). ` : ''}${oilVal ? `Crude oil at $${oilVal} (${macro.oil?.chgPct >= 0 ? '+' : ''}${macro.oil?.chgPct ?? '--'}%). ` : ''}Reported 24h liquidity for ${k}: ${asset.volume || 'active turnover'}.`,
+        metric: `${asset.volume || 'Liquid'} • ${gldEtf ? `GLD ${gldEtf.changeFormatted}` : (goldVal ? `Gold $${goldVal}` : 'Global Spot')}`
+      }
+    ];
+    if (newsDriver) drivers.splice(1, 0, newsDriver);
+
+    return {
+      leadThesis: leadHeadline
+        ? `${asset.name || k} moved ${pctStr} to ${asset.value}; live news highlights: "${leadHeadline}".`
+        : `${asset.name || k} is trading ${pctStr} at ${asset.value}${sp ? ` while S&P 500 trades ${sp.change}` : ''}${Number.isFinite(us10) ? ` and US 10-Year yields hold at ${us10}%` : ''}.`,
+      drivers: drivers.slice(0, 4),
       crossAssetImpact: [
-        { symbol: "SP500", label: "S&P 500", correlation: "+0.68 Market Beta", impact: "Tied to broader equity and risk sentiment trends." },
-        { symbol: "US10Y", label: "10Y Treasury", correlation: "-0.45 Discount Rate", impact: "Discount rate changes affect long-term valuation calculations." }
+        k !== 'SP500' && sp ? { symbol: 'SP500', label: 'S&P 500', correlation: `${sp.change}`, impact: `Broad US equity benchmark at ${sp.value}.` } : { symbol: 'NASDAQ', label: 'Nasdaq Composite', correlation: `${nq?.change || '--'}`, impact: 'US technology liquidity barometer.' },
+        k !== 'US10Y' ? { symbol: 'US10Y', label: '10Y US Yield', correlation: Number.isFinite(us10) ? `${us10}%` : 'Discount Rate', impact: 'Risk-free Treasury rate governing equity & commodity valuations.' } : { symbol: 'DXY', label: 'US Dollar Index', correlation: dxyVal ? `${dxyVal}` : 'FX Index', impact: 'Reserve dollar pricing sensitivity.' },
+        k !== 'GOLD' ? { symbol: 'GOLD', label: 'Gold Spot', correlation: goldVal ? `$${goldVal}` : 'Hard Asset', impact: 'Defensive macro & inflation hedge.' } : { symbol: 'BRENT', label: 'Brent Crude', correlation: oilVal ? `$${oilVal}` : 'Energy', impact: 'Global energy & inflation pulse.' }
       ],
-      evidenceFact: `Corporate disclosures, exchange volume records, and sector regulatory filings for ${asset.name || sym}.`,
-      evidenceData: `Exchange market depth telemetry shows ${asset.value} with 24h trading volume of ${asset.volume || 'liquid turnover'}.`,
-      evidenceInterpretation: `Trinity Intelligence Desk tracks ${sym} as part of systematic global capital tracking.`,
+      evidenceFact: leadHeadline
+        ? `Matched TRINITY9 Dispatch: "${leadHeadline}"`
+        : `Live exchange quote & macro telemetry across Yahoo Finance, FRED, and CoinGecko.`,
+      evidenceData: `Spot: ${asset.value} (${pctStr}) • Range: ${asset.low24h || '--'}–${asset.high24h || '--'} • Vol: ${asset.volume || '--'}${Number.isFinite(us10) ? ` • US10Y: ${us10}%` : ''}.`,
+      evidenceInterpretation: `${isPos ? 'Constructive price momentum' : 'Defensive repricing'} relative to live global equity (${sp?.change || '--'}) and yield (${us10 ?? '--'}%) baselines.`,
       whatToWatch: [
-        "Upcoming corporate earnings announcement or major sector regulatory update.",
-        "Macro economic data releases (CPI, interest rate decisions) over the next 5 trading days."
+        `Live reaction to US 10Y yields (${us10 ?? '--'}%) and US Dollar Index (${dxyVal ?? '--'}).`,
+        'Upcoming earnings, central bank speeches, and macroeconomic releases.'
       ]
     };
   }
 
   /**
-   * Search available articles for context matching this asset.
+   * Word-boundary + synonym article matcher so short tickers (LT, V, OIL) never false-match unrelated substrings.
    */
   findRelatedArticles(symbol, asset, articles) {
     if (!articles || articles.length === 0) return [];
-    const symClean = symbol.toLowerCase().replace(/[-_]/g, '');
-    const nameClean = (asset.name || '').toLowerCase();
-    const catClean = (asset.category || '').toLowerCase();
+    const sym = String(symbol || '').trim();
+    const symBase = sym.replace(/-USD$|-INR$|\.NS$/i, '').toUpperCase();
+    const aliasTerms = {
+      'BTC-USD': ['bitcoin', 'btc', 'crypto etf'],
+      'ETH-USD': ['ethereum', 'eth', 'ether'],
+      'SOL-USD': ['solana'],
+      'XRP-USD': ['xrp', 'ripple'],
+      'SENSEX': ['sensex', 'bse', 'dalal street', 'd-street'],
+      'NIFTY50': ['nifty', 'dalal street', 'nse'],
+      'LT': ['larsen', 'toubro'],
+      'M&M': ['mahindra'],
+      'BHARTIARTL': ['airtel', 'bharti'],
+      'HDFCBANK': ['hdfc'],
+      'ICICIBANK': ['icici'],
+      'SBIN': ['sbi', 'state bank'],
+      'RELIANCE': ['reliance', 'jio', 'ambani'],
+      'BAJFINANCE': ['bajaj finance'],
+      'BAJAJFINSV': ['bajaj finserv'],
+      'HINDUNILVR': ['unilever', 'hul'],
+      'SP500': ['s&p 500', 'wall street'],
+      'GOLD': ['gold', 'bullion'],
+      'BRENT': ['crude oil', 'brent', 'opec'],
+      'US10Y': ['treasury yield', 'federal reserve', 'fomc']
+    }[sym.toUpperCase()] || [];
 
+    const nameWords = (asset.name || '')
+      .toLowerCase()
+      .replace(/\b(ltd\.?|limited|inc\.?|corp\.?|corporation|index|plc|the|and|of)\b/g, '')
+      .trim();
+
+    const safeWordRe = symBase.length >= 3
+      ? new RegExp(`\\b${symBase.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'i')
+      : null;
+
+    const directHits = articles.filter(a => {
+      if (!a) return false;
+      const text = `${a.title || ''} ${a.subtitle || ''} ${(a.tags || []).join(' ')}`;
+      const lower = text.toLowerCase();
+      if (safeWordRe && safeWordRe.test(text)) return true;
+      if (nameWords.length >= 4 && lower.includes(nameWords)) return true;
+      return aliasTerms.some(term => lower.includes(term));
+    });
+
+    if (directHits.length > 0) return directHits.slice(0, 3);
+
+    // Fallback cleanly by desk/category (never unrelated random articles)
+    const cat = (asset.category || '').toLowerCase();
     return articles.filter(a => {
       if (!a) return false;
-      const text = `${a.title || ''} ${a.subtitle || ''} ${(a.tags || []).join(' ')}`.toLowerCase();
-      return text.includes(symClean) || 
-             (nameClean.length > 3 && text.includes(nameClean)) ||
-             (catClean.length > 3 && text.includes(catClean));
+      const aCat = `${a.categorySlug || ''} ${a.category || ''}`.toLowerCase();
+      if (cat === 'india') return aCat.includes('india') || aCat.includes('dalal');
+      if (cat === 'crypto') return aCat.includes('crypto');
+      return aCat.includes('stock') || aCat.includes('macro') || aCat.includes('market');
     }).slice(0, 3);
   }
 }

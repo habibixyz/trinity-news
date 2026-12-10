@@ -87,8 +87,8 @@
     crossorigin="anonymous"></script>
 
   <!-- Main Stylesheet (root-absolute + automatic retry fallback) -->
-  <link id="trinityMainStylesheet" rel="stylesheet" href="/styles/main.css?v=31.6"
-    onerror="if(!this.dataset.retried){this.dataset.retried='1';this.href='/styles/main.css?v=31.6&amp;t='+Date.now();}">
+  <link id="trinityMainStylesheet" rel="stylesheet" href="/styles/main.css?v=32.1"
+    onerror="if(!this.dataset.retried){this.dataset.retried='1';this.href='/styles/main.css?v=32.1&amp;t='+Date.now();}">
   <link rel="icon" type="image/svg+xml" href="/assets/trinity9-mark.svg">
 
   <!-- Vercel Web Analytics -->
@@ -296,6 +296,15 @@
           <span class="sidebar-link-badge green">NEW</span>
         </a>
 
+        <a href="/sensex.html" class="sidebar-link">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 17l6-6 4 4 8-8" />
+            <path d="M17 7h4v4" />
+          </svg>
+          <span>BSE SENSEX Live</span>
+          <span class="sidebar-link-badge green">LIVE</span>
+        </a>
+
         <a href="#/calendar" class="sidebar-link" data-route="calendar">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
@@ -403,6 +412,7 @@
             <span class="dateline-status">LIVE EDITION</span>
           </div>
           <div class="dateline-right">
+            <a href="/sensex.html" class="dateline-link">SENSEX</a>
             <a href="#/wealth" class="dateline-link">REAL WEALTH</a>
             <a href="#/data" class="dateline-link">DATA</a>
             <a href="#/calendar" class="dateline-link">CALENDAR</a>
@@ -749,6 +759,8 @@
           <div class="footer-heading">Company &amp; Legal</div>
           <ul class="footer-links-list">
             <li><a href="/about.html">About TRINITY9</a></li>
+            <li><a href="/sensex.html">BSE SENSEX Live</a></li>
+            <li><a href="/wealth.html">Real Wealth Check</a></li>
             <li><a href="/contact.html">Contact &amp; Corrections</a></li>
             <li><a href="/privacy.html">Privacy Policy</a></li>
             <li><a href="/terms.html">Terms of Service</a></li>
@@ -776,7 +788,8 @@
         <div>TRINITY9 Editorial Desk &middot; <a href="https://x.com/Trinity9labs" target="_blank"
             rel="noopener noreferrer" style="color:inherit;text-decoration:underline;">@Trinity9labs on X</a> &middot;
           <a href="mailto:tanizcoldz@gmail.com"
-            style="color:inherit;text-decoration:underline;">tanizcoldz@gmail.com</a></div>
+            style="color:inherit;text-decoration:underline;">tanizcoldz@gmail.com</a>
+        </div>
       </div>
     </footer>
   </div>
@@ -939,7 +952,7 @@
   </nav>
 
   <!-- Scripts -->
-  <script type="module" src="/js/app.js?v=31.6"></script>
+  <script type="module" src="/js/app.js?v=32.1"></script>
 
   <!-- Sidebar toggle script (inline, no module dependency) -->
   <script>

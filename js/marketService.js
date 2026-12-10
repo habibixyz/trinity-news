@@ -24,6 +24,62 @@ export class MarketService {
         existing.category = 'Stocks';
       }
     }
+
+    // Seed full 30 BSE SENSEX constituents so India & SENSEX desk + #/charts work immediately on load
+    const bse30Seed = [
+      ['RELIANCE', 'Reliance Industries', 'Energy & Jio', 1278.8],
+      ['HDFCBANK', 'HDFC Bank Ltd', 'Private Banking', 854.0],
+      ['ICICIBANK', 'ICICI Bank Ltd', 'Private Banking', 1660.0],
+      ['INFY', 'Infosys Limited', 'IT Services', 1228.0],
+      ['TCS', 'Tata Consultancy Services', 'IT Services', 2670.1],
+      ['BHARTIARTL', 'Bharti Airtel Ltd', 'Telecom', 1620.0],
+      ['SBIN', 'State Bank of India', 'PSU Banking', 780.0],
+      ['LT', 'Larsen & Toubro Ltd', 'Infrastructure', 3520.0],
+      ['ITC', 'ITC Limited', 'FMCG', 435.0],
+      ['AXISBANK', 'Axis Bank Ltd', 'Private Banking', 1140.0],
+      ['KOTAKBANK', 'Kotak Mahindra Bank', 'Private Banking', 1780.0],
+      ['BAJFINANCE', 'Bajaj Finance Ltd', 'NBFC / Financials', 7100.0],
+      ['M&M', 'Mahindra & Mahindra', 'Automobiles', 2890.0],
+      ['SUNPHARMA', 'Sun Pharmaceutical', 'Pharmaceuticals', 1790.0],
+      ['MARUTI', 'Maruti Suzuki India', 'Automobiles', 11850.0],
+      ['HCLTECH', 'HCL Technologies Ltd', 'IT Services', 1740.0],
+      ['TITAN', 'Titan Company Ltd', 'Consumer / Retail', 3290.0],
+      ['NTPC', 'NTPC Limited', 'Power & Utilities', 365.0],
+      ['HINDUNILVR', 'Hindustan Unilever Ltd', 'FMCG', 2380.0],
+      ['ULTRACEMCO', 'UltraTech Cement Ltd', 'Cement & Materials', 11250.0],
+      ['TATASTEEL', 'Tata Steel Ltd', 'Metals & Mining', 148.0],
+      ['POWERGRID', 'Power Grid Corp India', 'Power Transmission', 315.0],
+      ['ADANIPORTS', 'Adani Ports & SEZ Ltd', 'Ports & Logistics', 1240.0],
+      ['BAJAJFINSV', 'Bajaj Finserv Ltd', 'Financial Services', 1720.0],
+      ['ASIANPAINT', 'Asian Paints Ltd', 'Paints & Coatings', 2480.0],
+      ['TECHM', 'Tech Mahindra Ltd', 'IT Services', 1640.0],
+      ['NESTLEIND', 'Nestle India Ltd', 'FMCG', 2260.0],
+      ['JSWSTEEL', 'JSW Steel Ltd', 'Metals & Mining', 960.0],
+      ['BEL', 'Bharat Electronics Ltd', 'Defence & Aerospace', 295.0],
+      ['TRENT', 'Trent Limited', 'Retail & Lifestyle', 5850.0]
+    ];
+    bse30Seed.forEach(([sym, name, sector, price], idx) => {
+      if (!bySymbol.has(sym)) {
+        const entry = {
+          rank: 10 + idx,
+          symbol: sym,
+          name,
+          category: 'India',
+          value: `₹${price.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`,
+          rawPrice: price,
+          change1h: '0.00%',
+          change: '0.00%',
+          change7d: '0.00%',
+          positive: true,
+          volume: 'BSE / NSE',
+          marketCap: sector,
+          exchange: 'BSE / NSE',
+          description: `${name} — ${sector} constituent tracked in S&P BSE SENSEX 30.`
+        };
+        this.data.push(entry);
+        bySymbol.set(sym, entry);
+      }
+    });
     try {
       if (typeof localStorage !== 'undefined') {
         const cached = JSON.parse(localStorage.getItem('trinity_top100_crypto_cache') || 'null');
@@ -52,15 +108,21 @@ export class MarketService {
     // First fetch immediately on start
     this.fetchLivePrices();
 
-    // Refresh real prices every 60 seconds (balance rate limits)
+    // Refresh genuine real-time exchange/API quotes automatically every 45 seconds
+    if (this.syncInterval) clearInterval(this.syncInterval);
     this.syncInterval = setInterval(() => {
+      if (typeof document !== 'undefined' && document.hidden) return;
       this.fetchLivePrices();
-    }, 60000);
+    }, 45000);
 
-    // Micro-tick every 3s for live trading feel between API refreshes
-    this.tickInterval = setInterval(() => {
-      this.simulateMicroTick();
-    }, 3000);
+    if (!this._visHandler && typeof document !== 'undefined') {
+      this._visHandler = () => {
+        if (!document.hidden && (Date.now() - this.lastUpdated.getTime()) >= 30000) {
+          this.fetchLivePrices();
+        }
+      };
+      document.addEventListener('visibilitychange', this._visHandler);
+    }
   }
 
   stop() {
@@ -85,10 +147,9 @@ export class MarketService {
 
     if (this.onUpdate) this.onUpdate(this.data, { isSyncing: true, lastUpdated: this.lastUpdated });
 
-    // Run all live sources in parallel — each gracefully degrades if it fails
+    // Run all fast real-time live sources in parallel (~2s total, non-blocking)
     await Promise.allSettled([
       this.fetchCryptoFromCoinGecko(),
-      this.fetchStocksFromAlphaVantage(),
       this.fetchForexFromOpenER(),
       this.fetchFromTrinityTelemetry()
     ]);
@@ -206,7 +267,13 @@ export class MarketService {
       if (!res.ok) return;
       const json = await res.json();
 
-      const map = { 'BTCUSDT': 'BTC-USD', 'ETHUSDT': 'ETH-USD', 'SOLUSDT': 'SOL-USD' };
+      const map = {
+        BTCUSDT: 'BTC-USD', ETHUSDT: 'ETH-USD', SOLUSDT: 'SOL-USD',
+        BNBUSDT: 'BNB-USD', XRPUSDT: 'XRP-USD', DOGEUSDT: 'DOGE-USD',
+        ADAUSDT: 'ADA-USD', AVAXUSDT: 'AVAX-USD', LINKUSDT: 'LINK-USD',
+        DOTUSDT: 'DOT-USD', TONUSDT: 'TON-USD', TRXUSDT: 'TRX-USD',
+        SUIUSDT: 'SUI-USD'
+      };
 
       json.forEach(item => {
         const sym = map[item.symbol];
@@ -224,6 +291,7 @@ export class MarketService {
         target.positive = changePct >= 0;
         target.high24h = this.formatPrice(parseFloat(item.highPrice), true);
         target.low24h = this.formatPrice(parseFloat(item.lowPrice), true);
+        if (item.quoteVolume) target.volume = this.formatLargeNumber(parseFloat(item.quoteVolume));
         target.lastTick = Date.now();
         target.dataSource = 'Binance Live';
       });
@@ -390,8 +458,9 @@ export class MarketService {
         if (staticRes.ok) data = await staticRes.json();
       }
       if (!data || data.error) return;
+      this.latestTelemetry = data;
 
-      const patch = (sym, rawVal, formattedVal, chgPct) => {
+      const patch = (sym, rawVal, formattedVal, chgPct, extras = null) => {
         if (!Number.isFinite(rawVal)) return;
         const target = this.data.find(m => m.symbol === sym);
         if (!target) return;
@@ -402,19 +471,62 @@ export class MarketService {
           target.change = `${chgPct >= 0 ? '+' : ''}${chgPct.toFixed(2)}%`;
           target.positive = chgPct >= 0;
         }
+        if (extras) {
+          if (extras.openFormatted) target.open = extras.openFormatted;
+          if (extras.dayHighFormatted) target.high24h = extras.dayHighFormatted;
+          if (extras.dayLowFormatted) target.low24h = extras.dayLowFormatted;
+          if (extras.high52wFormatted) target.high52w = extras.high52wFormatted;
+          if (extras.low52wFormatted) target.low52w = extras.low52wFormatted;
+          if (extras.prevCloseFormatted) target.prevClose = extras.prevCloseFormatted;
+          if (Number.isFinite(extras.pointsChange)) target.changeVal = extras.pointsChange;
+        }
         target.lastTick = Date.now();
         target.dataSource = 'TRINITY9 Telemetry Live';
       };
 
       const idxBySym = new Map((data.worldIndices || []).map(i => [i.symbol, i]));
-      const sp = idxBySym.get('^GSPC');
-      if (sp) patch('SP500', parseFloat(String(sp.priceFormatted).replace(/[^0-9.-]/g, '')), sp.priceFormatted, sp.changePct);
-      const nq = idxBySym.get('^IXIC');
-      if (nq) patch('NASDAQ', parseFloat(String(nq.priceFormatted).replace(/[^0-9.-]/g, '')), nq.priceFormatted, nq.changePct);
-      const nf = idxBySym.get('^NSEI');
-      if (nf) patch('NIFTY50', parseFloat(String(nf.priceFormatted).replace(/[^0-9.-]/g, '')), nf.priceFormatted, nf.changePct);
-      const sx = idxBySym.get('^BSESN');
-      if (sx) patch('SENSEX', parseFloat(String(sx.priceFormatted).replace(/[^0-9.-]/g, '')), sx.priceFormatted, sx.changePct);
+      const patchIdx = (tickerSym, idxObj) => {
+        if (!idxObj) return;
+        patch(
+          tickerSym,
+          parseFloat(String(idxObj.priceFormatted).replace(/[^0-9.-]/g, '')),
+          idxObj.priceFormatted,
+          idxObj.changePct,
+          idxObj
+        );
+      };
+      patchIdx('SP500', idxBySym.get('^GSPC'));
+      patchIdx('NASDAQ', idxBySym.get('^IXIC'));
+      patchIdx('NIFTY50', idxBySym.get('^NSEI'));
+      patchIdx('SENSEX', idxBySym.get('^BSESN'));
+
+      const heavyweights = data.indiaMarket?.sensexHeavyweights || [];
+      heavyweights.forEach((hw, idx) => {
+        if (!this.data.some(m => m.symbol === hw.symbol)) {
+          this.data.push({
+            rank: 10 + idx,
+            symbol: hw.symbol,
+            name: hw.name || hw.symbol,
+            category: 'India',
+            value: hw.priceFormatted || '--',
+            rawPrice: hw.rawPrice || 0,
+            change1h: '0.00%',
+            change: hw.changeFormatted || '0.00%',
+            change7d: '0.00%',
+            positive: hw.positive ?? true,
+            volume: 'BSE / NSE',
+            marketCap: hw.sector || 'BSE 30 Constituent',
+            exchange: 'BSE / NSE',
+            description: `${hw.name || hw.symbol} — ${hw.sector || 'BSE 30'} constituent tracked in S&P BSE SENSEX 30.`
+          });
+        }
+        patch(hw.symbol, hw.rawPrice, hw.priceFormatted, hw.changePct, hw);
+      });
+
+      const usStocks = data.usEquities || [];
+      for (const us of usStocks) {
+        patch(us.symbol, us.rawPrice, us.priceFormatted, us.changePct, us);
+      }
 
       const m = data.macro || {};
       if (m.gold?.price) patch('GOLD', m.gold.price, `$${Number(m.gold.price).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`, m.gold.chgPct);
@@ -511,9 +623,9 @@ export class MarketService {
   }
 
   getUsdToInrRate() {
-    const inrAsset = this.data.find(m => m.symbol === 'USDINR' || m.symbol === 'USD/INR');
+    const inrAsset = this.data.find(m => m.symbol === 'USD-INR' || m.symbol === 'USDINR' || m.symbol === 'USD/INR');
     const parsed = inrAsset ? parseFloat(String(inrAsset.rawPrice || inrAsset.value || '').replace(/[^0-9.]/g, '')) : NaN;
-    return (!isNaN(parsed) && parsed > 50) ? parsed : (this._usdInrRate || 84.5);
+    return (!isNaN(parsed) && parsed > 50) ? parsed : (this._usdInrRate || 91.5);
   }
 
   async refreshUsdInrRate() {
@@ -649,7 +761,8 @@ export class MarketService {
           : dt.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
         return {
           timestamp: dt,
-          time: timeLabel,
+          time: pt.ts,
+          label: timeLabel,
           open,
           high: Math.max(open, close) + spread,
           low: Math.min(open, close) - spread,

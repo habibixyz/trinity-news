@@ -1,0 +1,13 @@
+# Keep Vercel production bundle light & fast
+.git
+.github
+node_modules
+server.js
+AGENTS.md
+*.log
+.env
+.env.*
+scripts/autonomous-daemon.js
+scripts/generate-daily-edition.js
+scripts/cuelinksSync.js
+data/partner-offers.json

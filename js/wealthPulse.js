@@ -384,6 +384,7 @@ export function drawMorningCardCanvas(canvas, telemetry, format = 'square') {
   const bySym = new Map((telemetry.worldIndices || []).map(i => [i.symbol, i]));
   const sp = bySym.get('^GSPC');
   const nifty = bySym.get('^NSEI');
+  const sensex = bySym.get('^BSESN');
   const gold = telemetry.macro?.gold;
   const oil = telemetry.macro?.oil;
   const usdInr = telemetry.macro?.usdInr;
@@ -391,7 +392,7 @@ export function drawMorningCardCanvas(canvas, telemetry, format = 'square') {
   const btcChg = telemetry.wealthBenchmarks?.current?.btcChgPct ?? telemetry._meta?.btcChgPct ?? telemetry.cryptoGlobal?.marketCapChange24h;
 
   const tiles = [
-    { label: 'NIFTY 50', val: nifty?.priceFormatted || '--', chg: nifty?.changeFormatted || '--', pos: nifty?.positive ?? true },
+    { label: 'NIFTY 50 / SENSEX', val: nifty?.priceFormatted || '--', chg: `${nifty?.changeFormatted || '--'}${sensex?.priceFormatted ? ` · SENSEX ${sensex.priceFormatted}` : ''}`, pos: nifty?.positive ?? true },
     { label: 'S&P 500', val: sp?.priceFormatted || '--', chg: sp?.changeFormatted || '--', pos: sp?.positive ?? true },
     { label: 'GOLD (USD/OZ)', val: gold?.price ? `$${Number(gold.price).toLocaleString('en-US', { maximumFractionDigits: 1 })}` : '--', chg: gold ? fmtPct(gold.chgPct) : '--', pos: gold?.positive ?? true },
     { label: 'BRENT / WTI OIL', val: oil?.price ? `$${Number(oil.price).toFixed(2)}` : '--', chg: oil ? fmtPct(oil.chgPct) : '--', pos: oil?.positive ?? true },
@@ -802,12 +803,14 @@ export function renderWealthAndMorningView(container, telemetry, { showToast }) 
   function buildMorningShareText() {
     const bySym = new Map((telemetry?.worldIndices || []).map(i => [i.symbol, i]));
     const nifty = bySym.get('^NSEI');
+    const sensex = bySym.get('^BSESN');
     const sp = bySym.get('^GSPC');
     const gold = telemetry?.macro?.gold;
     const oil = telemetry?.macro?.oil;
     const usdInr = telemetry?.macro?.usdInr;
     const lines = [
       `TRINITY9 Morning Market Pulse:`,
+      sensex ? `• BSE SENSEX: ${sensex.priceFormatted} (${sensex.changeFormatted})` : null,
       nifty ? `• NIFTY 50: ${nifty.priceFormatted} (${nifty.changeFormatted})` : null,
       sp ? `• S&P 500: ${sp.priceFormatted} (${sp.changeFormatted})` : null,
       gold ? `• Gold: $${gold.price} (${fmtPct(gold.chgPct)})` : null,

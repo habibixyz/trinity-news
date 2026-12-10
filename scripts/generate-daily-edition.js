@@ -1578,6 +1578,7 @@ function generateSeoFiles(articles, desks, newArticles = articles) {
   // 1. Standard sitemap.xml (Clean crawlable URLs only — no #/ hash fragments)
   const staticUrls = [
     { loc: `${baseUrl}/`, changefreq: 'hourly', priority: '1.0' },
+    { loc: `${baseUrl}/sensex.html`, changefreq: 'hourly', priority: '0.95' },
     { loc: `${baseUrl}/wealth.html`, changefreq: 'daily', priority: '0.9' },
     { loc: `${baseUrl}/archive.html`, changefreq: 'hourly', priority: '0.8' },
     { loc: `${baseUrl}/about.html`, changefreq: 'monthly', priority: '0.6' },
@@ -1652,6 +1653,7 @@ ${items.map(a => {
     <a href="/" style="display:inline-flex;align-items:center;gap:0.45rem;font-weight:900;font-size:1.25rem;color:var(--text-primary);text-decoration:none;"><img src="/assets/trinity9-mark.svg" alt="TRINITY9" width="24" height="24" style="border-radius:6px;"><span>TRINITY<span style="color:#c8102e;">9</span></span></a>
     <nav style="display:flex;gap:1rem;font-size:0.82rem;font-weight:700;flex-wrap:wrap;">
       <a href="/" style="color:#10b981;text-decoration:none;">Home</a>
+      <a href="/sensex.html" style="color:var(--text-primary);text-decoration:none;">BSE SENSEX</a>
       <a href="/wealth.html" style="color:var(--text-primary);text-decoration:none;">Real Wealth</a>
       <a href="/#/data" style="color:var(--text-primary);text-decoration:none;">World Money Flow</a>
       <a href="/about.html" style="color:var(--text-muted);text-decoration:none;">About</a>
@@ -1668,7 +1670,7 @@ ${archiveDesks}
   <footer style="margin-top:2.5rem;padding-top:1.25rem;border-top:1px solid var(--border-subtle);font-size:0.78rem;color:var(--text-muted);">
     <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:0.5rem;">
       <span>&copy; 2026 TRINITY9 (${xmlEscape(baseUrl.replace(/^https?:\/\//, ''))})</span>
-      <span><a href="/" style="color:#10b981;text-decoration:none;">Top News</a> &middot; <a href="/wealth.html" style="color:inherit;text-decoration:none;">Real Wealth</a> &middot; <a href="/disclaimer.html" style="color:inherit;text-decoration:none;">Disclaimer</a> &middot; <a href="/sitemap.xml" style="color:inherit;text-decoration:none;">Sitemap</a></span>
+      <span><a href="/" style="color:#10b981;text-decoration:none;">Top News</a> &middot; <a href="/sensex.html" style="color:inherit;text-decoration:none;">BSE SENSEX</a> &middot; <a href="/wealth.html" style="color:inherit;text-decoration:none;">Real Wealth</a> &middot; <a href="/disclaimer.html" style="color:inherit;text-decoration:none;">Disclaimer</a> &middot; <a href="/sitemap.xml" style="color:inherit;text-decoration:none;">Sitemap</a></span>
     </div>
   </footer>
 </body>

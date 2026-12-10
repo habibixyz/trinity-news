@@ -3206,6 +3206,13 @@ body.sidebar-collapsed .topbar-brand {
     display: none !important;
   }
 
+  .topbar-brand.standalone-brand {
+    display: inline-flex !important;
+    align-items: center;
+    gap: 0.45rem;
+    padding-left: 0;
+  }
+
   .wapo-masthead {
     padding: 0.3rem 0 0.3rem;
     margin-bottom: 0.25rem;
@@ -10048,7 +10055,7 @@ body.sidebar-collapsed .topbar-brand {
 
 .briefing-pulse-strip {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  grid-template-columns: repeat(4, 1fr);
   gap: 0.65rem;
   margin: 0.85rem 0 1.25rem;
 }
@@ -10430,5 +10437,409 @@ body.sidebar-collapsed .topbar-brand {
     min-height: 30px;
     padding: 0.2rem 0.55rem;
     font-size: 0.68rem;
+  }
+}
+
+/* ==================== INDIA MARKET & BSE SENSEX PREMIUM TERMINAL ==================== */
+.india-status-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.india-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  padding: 0.26rem 0.68rem;
+  border-radius: 9999px;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-secondary);
+  color: var(--text-secondary);
+}
+
+.india-status-pill.is-open {
+  border-color: rgba(16, 185, 129, 0.35);
+  background: rgba(16, 185, 129, 0.1);
+  color: #10b981;
+}
+
+.india-status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.india-status-pill.is-open .india-status-dot {
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.22);
+}
+
+.india-vix-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  padding: 0.26rem 0.68rem;
+  border-radius: 9999px;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+}
+
+.india-ranges-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 1.1rem 0 0.25rem;
+  padding: 0.9rem 1rem;
+  border-radius: 10px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+}
+
+.india-range-block {
+  min-width: 0;
+}
+
+.india-range-labels {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  margin-bottom: 0.42rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.india-range-labels strong {
+  color: var(--text-primary);
+  font-size: 0.72rem;
+}
+
+.india-range-track {
+  position: relative;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--border-subtle);
+  overflow: visible;
+}
+
+.india-range-fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #ef4444 0%, #f59e0b 48%, #10b981 100%);
+}
+
+.india-range-marker {
+  position: absolute;
+  top: 50%;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--text-primary);
+  border: 2px solid var(--bg-primary);
+  transform: translate(-50%, -50%);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+}
+
+.india-pulse-panel {
+  margin-top: 1.5rem;
+  background: var(--bg-primary);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  padding: 1.35rem;
+}
+
+.india-pulse-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.india-macro-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.india-macro-card {
+  display: block;
+  padding: 0.85rem 0.95rem;
+  border-radius: 10px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  text-decoration: none;
+  color: inherit;
+  min-width: 0;
+  transition: border-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.india-macro-card:hover {
+  border-color: var(--text-primary);
+}
+
+.india-movers-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-bottom: 0.8rem;
+}
+
+.india-movers-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.2rem;
+  border-radius: 9999px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+}
+
+.india-mover-tab {
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 0.32rem 0.72rem;
+  border-radius: 9999px;
+  cursor: pointer;
+  transition: background var(--transition-fast), color var(--transition-fast);
+}
+
+.india-mover-tab.active {
+  background: var(--text-primary);
+  color: var(--bg-primary);
+}
+
+.india-movers-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.7rem;
+}
+
+.india-mover-card {
+  display: block;
+  padding: 0.85rem 0.95rem;
+  border-radius: 10px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  text-decoration: none;
+  color: inherit;
+  min-width: 0;
+  transition: border-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.india-mover-card:hover {
+  border-color: var(--text-primary);
+  transform: translateY(-1px);
+}
+
+.india-mover-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-variant-numeric: tabular-nums;
+  margin-bottom: 0.25rem;
+}
+
+.india-mover-sub {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  margin-bottom: 0.35rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.india-mover-price-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.sensex-faq-list {
+  display: grid;
+  gap: 0.65rem;
+  margin-top: 0.85rem;
+}
+
+.sensex-faq-item {
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  background: var(--bg-secondary);
+  padding: 0.85rem 1rem;
+}
+
+.sensex-faq-item summary {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 0.92rem;
+  color: var(--text-primary);
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.sensex-faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.sensex-faq-item summary::after {
+  content: "+";
+  font-family: var(--font-mono);
+  font-weight: 800;
+  color: var(--text-muted);
+}
+
+.sensex-faq-item[open] summary::after {
+  content: "−";
+}
+
+.sensex-faq-item p {
+  margin: 0.55rem 0 0;
+  font-size: 0.85rem;
+  line-height: 1.58;
+  color: var(--text-secondary);
+}
+
+/* ==================== TICKER HERO & DRIVERS MOBILE POLISH ==================== */
+.ticker-hero-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+}
+
+.ticker-quote-meta {
+  text-align: right;
+}
+
+.ticker-explain-box {
+  margin-top: 1.5rem;
+  background: var(--bg-primary);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  padding: 1.35rem;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.ticker-drivers-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 1.15rem;
+}
+
+.ticker-drivers-grid .explain-driver-card {
+  min-width: 0;
+  box-sizing: border-box;
+  margin-bottom: 0;
+}
+
+@media (max-width: 768px) {
+  .ticker-hero-box {
+    padding: 1.05rem 0.9rem;
+    margin-bottom: 1.5rem;
+    border-radius: 12px;
+  }
+
+  .ticker-quote-meta {
+    text-align: left;
+  }
+
+  .ticker-explain-box {
+    padding: 0.95rem 0.85rem;
+    margin-top: 1.15rem;
+  }
+
+  .ticker-drivers-grid {
+    grid-template-columns: 1fr;
+    gap: 0.65rem;
+  }
+
+  .india-ranges-row {
+    grid-template-columns: 1fr;
+    gap: 0.8rem;
+    padding: 0.8rem 0.85rem;
+  }
+
+  .india-pulse-panel {
+    padding: 1rem 0.9rem;
+    border-radius: 12px;
+  }
+
+  .india-macro-grid {
+    grid-template-columns: 1fr;
+    gap: 0.6rem;
+  }
+
+  .india-movers-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.55rem;
+  }
+
+  .india-mover-card {
+    padding: 0.7rem 0.75rem;
+  }
+
+  .india-movers-tabs {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .india-mover-tab {
+    flex: 1;
+    text-align: center;
+    padding: 0.36rem 0.45rem;
+    font-size: 0.66rem;
+  }
+
+  .ticker-huge-val {
+    font-size: 2.15rem !important;
+    letter-spacing: -0.02em;
+  }
+
+  .ticker-stat-grid {
+    gap: 0.85rem;
+    padding-top: 1.15rem;
+  }
+
+  .ticker-stat-number {
+    font-size: 0.92rem;
   }
 }

@@ -114,6 +114,10 @@ class TrinityMarketsApp {
     try {
       this.marketService.start();
       this.scraperService.start();
+      setInterval(() => {
+        if (typeof document !== 'undefined' && document.hidden) return;
+        this.loadGeminiArticles().catch(() => { });
+      }, 5 * 60 * 1000);
     } catch (e) {
       console.warn('[TRINITY] Service start note:', e);
     }
@@ -489,6 +493,27 @@ class TrinityMarketsApp {
     } else {
       window.location.hash = fallbackHash || '#/';
     }
+  }
+
+  goBackFromTicker(symbol = '', category = '') {
+    this._returningViaBack = true;
+    if (this.routeHistoryStack.length > 1) {
+      window.history.back();
+      return;
+    }
+    try {
+      if (document.referrer && new URL(document.referrer).pathname.includes('sensex.html')) {
+        window.history.back();
+        return;
+      }
+    } catch { }
+    const isIndiaConstituent = category === 'India' && symbol !== 'SENSEX' && symbol !== 'NIFTY50';
+    if (isIndiaConstituent) {
+      window.location.hash = '#/ticker/SENSEX';
+      return;
+    }
+    this.state.chartsPrimaryTab = category === 'Crypto' ? 'Crypto' : (category === 'India' ? 'India' : 'Stocks');
+    window.location.hash = '#/charts';
   }
 
   /* ==================== Unified Multi-Page Routing Engine ==================== */
@@ -1363,8 +1388,8 @@ class TrinityMarketsApp {
     if (!container) return;
 
     const rawData = this.marketService ? this.marketService.getMarkets() : MARKET_DATA;
-    // Featured top assets across Crypto, US Tech, Indian Bluechips, and Commodities
-    const featuredSymbols = ['BTC-USD', 'ETH-USD', 'NVDA', 'NIFTY50', 'GOLD', 'SOL-USD'];
+    // Featured top assets across Indian Benchmarks, Crypto, US Tech, and Commodities
+    const featuredSymbols = ['NIFTY50', 'SENSEX', 'BTC-USD', 'NVDA', 'GOLD', 'ETH-USD'];
     const radarAssets = featuredSymbols
       .map(sym => rawData.find(m => m.symbol === sym))
       .filter(Boolean);
@@ -2598,9 +2623,17 @@ class TrinityMarketsApp {
       .filter(i => i.category === 'Stocks' && !excludeFromTop100Stocks.has(i.symbol))
       .sort((a, b) => (a.rank || 999) - (b.rank || 999))
       .slice(0, 100);
+    const indiaItems = rawData
+      .filter(i => i.category === 'India' && i.symbol !== 'USD-INR' && i.symbol !== 'IN10Y')
+      .sort((a, b) => {
+        const ord = { SENSEX: -2, NIFTY50: -1 };
+        const oa = ord[a.symbol] ?? (a.rank || 999);
+        const ob = ord[b.symbol] ?? (b.rank || 999);
+        return oa - ob;
+      });
     this._lastRenderedCryptoCount = cryptoItems.length;
 
-    const tabPool = primaryTab === 'Stocks' ? stockItems : cryptoItems;
+    const tabPool = primaryTab === 'Stocks' ? stockItems : (primaryTab === 'India' ? indiaItems : cryptoItems);
 
     // Filter assets strictly within the active tab (Crypto OR Stocks, never mixed)
     let filtered = tabPool.filter(item => {
@@ -2627,7 +2660,7 @@ class TrinityMarketsApp {
     }
 
     // Active Asset for Pro Chart Workstation (must belong to active tabPool)
-    let activeSymbol = this.state.terminalActiveSymbol || (primaryTab === 'Stocks' ? 'NVDA' : 'BTC-USD');
+    let activeSymbol = this.state.terminalActiveSymbol || (primaryTab === 'Stocks' ? 'NVDA' : (primaryTab === 'India' ? 'SENSEX' : 'BTC-USD'));
     let activeAsset = tabPool.find(m => m.symbol === activeSymbol) || filtered[0] || tabPool[0] || rawData[0];
     if (activeAsset) this.state.terminalActiveSymbol = activeAsset.symbol;
 
@@ -2657,7 +2690,7 @@ class TrinityMarketsApp {
         </div>
       </div>
 
-      <!-- Primary 2-Tab Switcher: Top 100 Crypto vs Top 100 Stocks (Never Mixed) -->
+      <!-- Primary Tab Switcher: Crypto, Global Stocks & India / BSE SENSEX 30 -->
       <div class="charts-primary-tabs-row">
         <div class="charts-primary-tabs" id="chartsPrimaryTabs">
           <button class="charts-primary-tab ${primaryTab === 'Crypto' ? 'active' : ''}" data-primary="Crypto">
@@ -2667,6 +2700,10 @@ class TrinityMarketsApp {
           <button class="charts-primary-tab ${primaryTab === 'Stocks' ? 'active' : ''}" data-primary="Stocks">
             <span>📈 Top 100 Stocks</span>
             <span class="tab-count-pill">${stockItems.length}</span>
+          </button>
+          <button class="charts-primary-tab ${primaryTab === 'India' ? 'active' : ''}" data-primary="India">
+            <span>🇮🇳 India &amp; SENSEX</span>
+            <span class="tab-count-pill">${indiaItems.length}</span>
           </button>
         </div>
         ${primaryTab === 'Crypto' ? `
@@ -2784,7 +2821,7 @@ class TrinityMarketsApp {
             <button class="screener-tab-btn ${subFilter === 'Gainers' ? 'active' : ''}" data-cat="Gainers">🔥 Top Gainers</button>
           </div>
 
-          <input type="text" class="screener-search-input" id="screenerSearchInput" placeholder="🔍 Search ${primaryTab === 'Stocks' ? 'stocks, ticker...' : 'tokens, symbol...'}" value="${this.state.terminalSearchQuery || ''}">
+          <input type="text" class="screener-search-input" id="screenerSearchInput" placeholder="🔍 Search ${primaryTab === 'Stocks' ? 'US stocks, ticker...' : (primaryTab === 'India' ? 'Sensex 30, symbol...' : 'tokens, symbol...')}" value="${this.state.terminalSearchQuery || ''}">
         </div>
 
         <div class="screener-table-wrap">
@@ -2829,7 +2866,7 @@ class TrinityMarketsApp {
       const rawDisp = (primaryTab === 'Crypto' && this.state.cryptoCurrency === 'INR' && m.rawPrice && this.marketService)
         ? this.marketService.formatInrPrice(m.rawPrice)
         : m.value;
-      const displayPrice = rawDisp.startsWith('$') || rawDisp.startsWith('₹')
+      const displayPrice = rawDisp.startsWith('$') || rawDisp.startsWith('₹') || m.symbol === 'SENSEX' || m.symbol === 'NIFTY50'
         ? rawDisp
         : (m.category === 'India' || m.symbol.includes('INR') ? `₹${rawDisp}` : `$${rawDisp}`);
 
@@ -2904,7 +2941,7 @@ class TrinityMarketsApp {
       const rawMobDisp = (primaryTab === 'Crypto' && this.state.cryptoCurrency === 'INR' && m.rawPrice && this.marketService)
         ? this.marketService.formatInrPrice(m.rawPrice)
         : m.value;
-      const displayPrice = rawMobDisp.startsWith('$') || rawMobDisp.startsWith('₹')
+      const displayPrice = rawMobDisp.startsWith('$') || rawMobDisp.startsWith('₹') || m.symbol === 'SENSEX' || m.symbol === 'NIFTY50'
         ? rawMobDisp
         : (m.category === 'India' || m.symbol.includes('INR') ? `₹${rawMobDisp}` : `$${rawMobDisp}`);
       const miniSpark = this.chartService ? this.chartService.generateSvgSparkline(m.value, m.symbol, m.positive, 64, 22, m.sparkline7d) : '';
@@ -2941,7 +2978,7 @@ class TrinityMarketsApp {
       }
     }, 40);
 
-    // Attach Primary 2-Tab Switcher (Top 100 Crypto vs Top 100 Stocks)
+    // Attach Primary Tab Switcher (Crypto vs Stocks vs India)
     document.querySelectorAll('#chartsPrimaryTabs .charts-primary-tab').forEach(btn => {
       btn.addEventListener('click', () => {
         const nextTab = btn.dataset.primary;
@@ -2949,7 +2986,7 @@ class TrinityMarketsApp {
         this.state.chartsPrimaryTab = nextTab;
         this.state.terminalCategory = 'All';
         this.state.terminalSearchQuery = '';
-        this.state.terminalActiveSymbol = nextTab === 'Stocks' ? 'NVDA' : 'BTC-USD';
+        this.state.terminalActiveSymbol = nextTab === 'Stocks' ? 'NVDA' : (nextTab === 'India' ? 'SENSEX' : 'BTC-USD');
         this.renderMarketsView();
       });
     });
@@ -3081,7 +3118,7 @@ class TrinityMarketsApp {
     const rawData = this.marketService ? this.marketService.getMarkets() : MARKET_DATA;
     const found = Array.isArray(rawData) ? rawData.find(m => m.symbol === symbol) : null;
     if (found) {
-      this.state.chartsPrimaryTab = found.category === 'Crypto' ? 'Crypto' : 'Stocks';
+      this.state.chartsPrimaryTab = found.category === 'Crypto' ? 'Crypto' : (found.category === 'India' ? 'India' : 'Stocks');
     }
     this.closeExplainMove();
     document.getElementById('aiCopilotDrawer')?.classList.add('hidden');
@@ -3143,36 +3180,248 @@ class TrinityMarketsApp {
     };
     document.title = `${ticker.symbol} Quote & Telemetry | TRINITY9`;
 
-    // Related sector news
-    const relatedNews = this.getAllArticles().slice(0, 3);
+    // Related sector news — prioritize India / Markets stories for Indian benchmarks
+    const allStories = this.getAllArticles();
+    const isIndiaAsset = ['SENSEX', 'NIFTY50', 'RELIANCE', 'HDFCBANK', 'TCS', 'ICICIBANK', 'INFY', 'IN10Y', 'USD-INR'].includes(ticker.symbol);
+    let relatedNews = isIndiaAsset
+      ? allStories.filter(s => s.categorySlug === 'indian-markets' || s.categorySlug === 'india' || /\b(sensex|nifty|bse|nse|dalal|rbi|rupee|sebi|reliance|hdfc|tcs|infosys|india)\b/i.test(`${s.title || ''} ${s.subtitle || ''}`))
+      : allStories.filter(s => /\b(stock|market|fed|crypto|gold|oil|ai|tech|treasury|yield)\b/i.test(`${s.title || ''} ${s.subtitle || ''} ${ticker.name || ''}`));
+    if (relatedNews.length < 3) {
+      const seenIds = new Set(relatedNews.map(s => s.id || s.slug));
+      for (const s of allStories) {
+        if (!seenIds.has(s.id || s.slug)) relatedNews.push(s);
+        if (relatedNews.length >= 3) break;
+      }
+    }
+    relatedNews = relatedNews.slice(0, 3);
+
+    const lt = this.state.liveTelemetry;
+    const isIndiaIndex = ticker.symbol === 'SENSEX' || ticker.symbol === 'NIFTY50';
+    const parseNum = (s) => {
+      const n = parseFloat(String(s || '').replace(/[^0-9.-]/g, ''));
+      return Number.isFinite(n) ? n : null;
+    };
+    const rangePct = (lowStr, highStr, curVal) => {
+      const lo = parseNum(lowStr), hi = parseNum(highStr), cur = Number.isFinite(curVal) ? curVal : parseNum(ticker.value);
+      if (lo === null || hi === null || cur === null || hi <= lo) return null;
+      return Math.max(4, Math.min(96, Math.round(((cur - lo) / (hi - lo)) * 100)));
+    };
+
+    const getIstMarketStatus = () => {
+      try {
+        const parts = new Intl.DateTimeFormat('en-GB', {
+          timeZone: 'Asia/Kolkata',
+          weekday: 'short',
+          hour: '2-digit',
+          minute: '2-digit',
+          hour12: false
+        }).formatToParts(new Date());
+        const map = Object.fromEntries(parts.map(p => [p.type, p.value]));
+        const wd = map.weekday || '';
+        const h = parseInt(map.hour || '0', 10);
+        const m = parseInt(map.minute || '0', 10);
+        const mins = h * 60 + m;
+        const isWeekday = !['Sat', 'Sun'].includes(wd);
+        const isLive = isWeekday && mins >= (9 * 60 + 15) && mins <= (15 * 60 + 30);
+        const clock = `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')} IST`;
+        return {
+          isLive,
+          label: isLive ? `BSE / NSE LIVE • ${clock}` : `MARKET CLOSED • ${clock}`
+        };
+      } catch {
+        return { isLive: false, label: 'BSE / NSE • 09:15–15:30 IST' };
+      }
+    };
+
+    const indiaStatus = isIndiaIndex ? getIstMarketStatus() : null;
+    const indiaVix = lt?.indiaMarket?.indiaVix || null;
+    const dayPct = isIndiaIndex ? rangePct(ticker.low24h, ticker.high24h, ticker.rawPrice) : null;
+    const wk52Pct = isIndiaIndex ? rangePct(ticker.low52w, ticker.high52w, ticker.rawPrice) : null;
+
+    const indiaPanelHtml = isIndiaIndex ? (() => {
+      const pairSym = ticker.symbol === 'SENSEX' ? 'NIFTY50' : 'SENSEX';
+      const pairAsset = liveMarkets.find(m => m.symbol === pairSym) || findTickerBySymbol(pairSym);
+      const usdInrAsset = liveMarkets.find(m => m.symbol === 'USD-INR');
+      const in10yAsset = liveMarkets.find(m => m.symbol === 'IN10Y');
+      const fiiDii = lt?.nseFlows || null;
+
+      // Build unified heavyweight list (15 live stocks from telemetry + local market fallback)
+      const fallbackSyms = ['RELIANCE', 'HDFCBANK', 'TCS', 'ICICIBANK', 'INFY'];
+      const telList = Array.isArray(lt?.indiaMarket?.sensexHeavyweights) ? lt.indiaMarket.sensexHeavyweights : [];
+      const heavyMap = new Map();
+      for (const item of telList) {
+        heavyMap.set(item.symbol, item);
+      }
+      for (const sym of fallbackSyms) {
+        if (!heavyMap.has(sym)) {
+          const lm = liveMarkets.find(m => m.symbol === sym) || findTickerBySymbol(sym);
+          if (lm) {
+            heavyMap.set(sym, {
+              symbol: sym,
+              name: lm.name,
+              sector: 'BSE 30 Bluechip',
+              priceFormatted: lm.value,
+              changePct: parseNum(lm.change) ?? 0,
+              changeFormatted: lm.change,
+              positive: lm.positive
+            });
+          }
+        }
+      }
+      const allHeavy = [...heavyMap.values()];
+      this._indiaHeavyweightsCache = allHeavy;
+      const gainers = [...allHeavy].filter(x => (x.changePct ?? 0) >= 0).sort((a, b) => (b.changePct ?? 0) - (a.changePct ?? 0)).slice(0, 6);
+      const losers = [...allHeavy].filter(x => (x.changePct ?? 0) < 0).sort((a, b) => (a.changePct ?? 0) - (b.changePct ?? 0)).slice(0, 6);
+      const activeTab = this._indiaMoversTab || 'all';
+      const activeList = activeTab === 'gainers'
+        ? (gainers.length ? gainers : [...allHeavy].sort((a, b) => (b.changePct ?? 0) - (a.changePct ?? 0)).slice(0, 6))
+        : activeTab === 'losers'
+          ? (losers.length ? losers : [...allHeavy].sort((a, b) => (a.changePct ?? 0) - (b.changePct ?? 0)).slice(0, 6))
+          : allHeavy;
+
+      const renderMoverCards = (items) => items.map(h => {
+        const lm = liveMarkets.find(m => m.symbol === h.symbol);
+        const price = lm?.value || h.priceFormatted || '--';
+        const chg = lm?.change || h.changeFormatted || '0.00%';
+        const pos = lm ? lm.positive : (h.positive ?? true);
+        return `
+          <a href="#/ticker/${h.symbol}" class="india-mover-card">
+            <div class="india-mover-top">
+              <strong style="color:var(--text-primary);">${this.escapeHtml(h.symbol)}</strong>
+              <span style="font-weight:800;color:${pos ? '#10b981' : '#ef4444'};">${this.escapeHtml(chg)}</span>
+            </div>
+            <div class="india-mover-sub">${this.escapeHtml(h.name || h.symbol)} &bull; ${this.escapeHtml(h.sector || 'BSE 30')}</div>
+            <div class="india-mover-price-row">
+              <span style="font-size:0.95rem;font-weight:800;color:var(--text-primary);">${this.escapeHtml(price)}</span>
+              ${Number.isFinite(h.pointsChange) ? `<span style="font-size:0.68rem;color:var(--text-muted);">${h.pointsChange > 0 ? `+${h.pointsChange}` : h.pointsChange}</span>` : ''}
+            </div>
+          </a>
+        `;
+      }).join('');
+      this._renderIndiaMoverCardsFn = renderMoverCards;
+
+      return `
+        <div class="india-pulse-panel">
+          <div class="india-pulse-head">
+            <div>
+              <div style="font-family: var(--font-mono); font-size: 0.72rem; font-weight: 800; color: #10b981; letter-spacing: 0.06em; text-transform: uppercase;">DALAL STREET &amp; BSE 30 SNAPSHOT</div>
+              <h3 style="font-family: var(--font-serif); font-size: 1.22rem; margin: 0.15rem 0 0; color: var(--text-primary);">${ticker.symbol === 'SENSEX' ? 'BSE SENSEX Session Pulse &amp; Index Movers' : 'NIFTY 50 Session Pulse &amp; Index Movers'}</h3>
+            </div>
+            <div style="display:flex;gap:0.75rem;flex-wrap:wrap;align-items:center;">
+              <a href="/sensex.html" style="font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; color: var(--text-secondary); text-decoration: none;">Dedicated SENSEX Desk &rarr;</a>
+              <a href="#/data" style="font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; color: #10b981; text-decoration: none;">Full Macro &amp; FII Flows &rarr;</a>
+            </div>
+          </div>
+
+          <div class="india-macro-grid">
+            <a href="#/ticker/${pairSym}" class="india-macro-card">
+              <div style="font-family:var(--font-mono);font-size:0.68rem;color:var(--text-muted);text-transform:uppercase;">${pairSym === 'NIFTY50' ? 'NSE Companion Benchmark' : 'BSE Companion Benchmark'}</div>
+              <div style="font-weight:800;font-size:1.02rem;color:var(--text-primary);margin:0.2rem 0;font-variant-numeric:tabular-nums;">${pairAsset?.name || pairSym}: ${pairAsset?.value || '--'}</div>
+              <div style="font-family:var(--font-mono);font-size:0.75rem;font-weight:700;color:${pairAsset?.positive ? '#10b981' : '#ef4444'};">${pairAsset?.change || '--'}${Number.isFinite(pairAsset?.changeVal) ? ` (${pairAsset.changeVal > 0 ? `+${pairAsset.changeVal}` : pairAsset.changeVal} pts)` : ''}</div>
+            </a>
+            <div class="india-macro-card">
+              <div style="font-family:var(--font-mono);font-size:0.68rem;color:var(--text-muted);text-transform:uppercase;">Institutional FII / DII Cash${fiiDii?.asOfDate ? ` (${this.escapeHtml(fiiDii.asOfDate)})` : ''}</div>
+              <div style="font-weight:800;font-size:0.95rem;color:var(--text-primary);margin:0.2rem 0;font-variant-numeric:tabular-nums;">DII: ${this.escapeHtml(fiiDii?.diiNetFormatted || '--')}</div>
+              <div style="font-family:var(--font-mono);font-size:0.75rem;color:var(--text-secondary);font-variant-numeric:tabular-nums;">FII: ${this.escapeHtml(fiiDii?.fiiNetFormatted || '--')}</div>
+            </div>
+            <a href="#/ticker/USD-INR" class="india-macro-card">
+              <div style="font-family:var(--font-mono);font-size:0.68rem;color:var(--text-muted);text-transform:uppercase;">Currency &amp; India Volatility</div>
+              <div style="font-weight:800;font-size:0.98rem;color:var(--text-primary);margin:0.2rem 0;font-variant-numeric:tabular-nums;">USD/INR: ₹${usdInrAsset?.value || (lt?.macro?.usdInr ?? '--')}</div>
+              <div style="font-family:var(--font-mono);font-size:0.75rem;color:var(--text-secondary);font-variant-numeric:tabular-nums;">10Y Yield: ${in10yAsset?.value || (lt?.macro?.india10y ? `${lt.macro.india10y}%` : '--')}${indiaVix ? ` &bull; VIX: ${indiaVix.priceFormatted}` : ''}</div>
+            </a>
+          </div>
+
+          <div class="india-movers-head">
+            <div style="font-family:var(--font-mono);font-size:0.7rem;font-weight:800;color:var(--text-muted);letter-spacing:0.05em;text-transform:uppercase;">
+              BSE SENSEX Constituents (${allHeavy.length} Live Bluechips)
+            </div>
+            <div class="india-movers-tabs" role="tablist" aria-label="Filter Sensex Movers">
+              <button type="button" class="india-mover-tab ${activeTab === 'all' ? 'active' : ''}" onclick="window.trinityApp.setIndiaMoversTab('all', this)">All (${allHeavy.length})</button>
+              <button type="button" class="india-mover-tab ${activeTab === 'gainers' ? 'active' : ''}" onclick="window.trinityApp.setIndiaMoversTab('gainers', this)">Top Gainers</button>
+              <button type="button" class="india-mover-tab ${activeTab === 'losers' ? 'active' : ''}" onclick="window.trinityApp.setIndiaMoversTab('losers', this)">Top Losers</button>
+            </div>
+          </div>
+          <div class="india-movers-grid" id="indiaMoversGrid">
+            ${renderMoverCards(activeList)}
+          </div>
+        </div>
+      `;
+    })() : '';
+
+    const faqHtml = ticker.symbol === 'SENSEX' ? `
+      <div class="india-pulse-panel" style="margin-top: 1.5rem;">
+        <div style="font-family: var(--font-mono); font-size: 0.72rem; font-weight: 800; color: #10b981; letter-spacing: 0.06em; text-transform: uppercase;">BSE SENSEX REFERENCE</div>
+        <h3 style="font-family: var(--font-serif); font-size: 1.18rem; margin: 0.15rem 0 0; color: var(--text-primary);">Frequently Asked Questions</h3>
+        <div class="sensex-faq-list">
+          <details class="sensex-faq-item" open>
+            <summary>What are BSE SENSEX trading hours in IST?</summary>
+            <p>Normal equity trading on BSE and NSE runs Monday to Friday from <strong>9:15 AM to 3:30 PM IST</strong>, with a 15-minute pre-open session from 9:00 AM to 9:15 AM IST.</p>
+          </details>
+          <details class="sensex-faq-item">
+            <summary>Which heavyweights drive daily SENSEX points movement?</summary>
+            <p>S&amp;P BSE SENSEX tracks 30 large-cap companies by free-float market capitalization. Private financials (HDFC Bank, ICICI Bank, Axis Bank), Reliance Industries, IT majors (TCS, Infosys), Bharti Airtel, L&amp;T, and ITC carry the largest point weightage.</p>
+          </details>
+          <details class="sensex-faq-item">
+            <summary>Why follow India VIX and FII/DII data alongside SENSEX?</summary>
+            <p>India VIX reflects expected 30-day volatility priced into NSE index options, while daily provisional FII and domestic institutional (DII / SIP) cash flows show whether moves are foreign-driven or domestic-supported.</p>
+          </details>
+        </div>
+      </div>
+    ` : '';
+
+    if (ticker.dataSource === 'TRINITY9 Telemetry Live') {
+      this._tickerLiveSyncedFor = ticker.symbol;
+    }
+
+    const isIndiaConstituent = ticker.category === 'India' && !isIndiaIndex;
+    const parentTargetTab = ticker.category === 'Crypto' ? 'Crypto' : (ticker.category === 'India' ? 'India' : 'Stocks');
+    const parentBreadcrumb = isIndiaConstituent
+      ? `<a href="#/ticker/SENSEX">BSE SENSEX</a>`
+      : `<a href="#/charts" onclick="window.trinityApp.state.chartsPrimaryTab='${parentTargetTab}'">${ticker.category === 'Crypto' ? 'Crypto' : (ticker.category === 'India' ? 'India &amp; SENSEX' : 'Stocks')}</a>`;
+    const backBtnLabel = isIndiaConstituent ? 'Sensex' : (ticker.category === 'Crypto' ? 'Crypto' : (ticker.category === 'India' ? 'Charts' : 'Stocks'));
 
     container.innerHTML = `
-      <nav class="article-breadcrumb">
+      <nav class="article-breadcrumb" aria-label="Breadcrumb">
+        <button type="button" class="article-back-btn" onclick="window.trinityApp.goBackFromTicker('${this.escapeHtml(ticker.symbol)}', '${this.escapeHtml(ticker.category || '')}')">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+          <span>Back to ${backBtnLabel}</span>
+        </button>
+        <span class="breadcrumb-sep" aria-hidden="true">&middot;</span>
         <a href="#/">Cover</a>
         <span>/</span>
-        <a href="#/charts">Pro Charts &amp; Screener</a>
+        ${parentBreadcrumb}
         <span>/</span>
         <span>${ticker.symbol}</span>
       </nav>
 
       <div class="ticker-hero-box">
-        <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 1rem;">
-          <div>
-            <span class="market-badge-type" style="font-size: 0.75rem;">${ticker.category} • ${ticker.exchange || 'GLOBAL EXCHANGE'}</span>
-            <h1 style="font-family: var(--font-mono); font-size: 2.75rem; font-weight: 900; margin: 0.25rem 0;">${ticker.symbol}</h1>
-            <p style="color: var(--text-secondary); font-size: 1.1rem;">${ticker.name}</p>
+        ${isIndiaIndex ? `
+          <div class="india-status-row">
+            <span class="india-status-pill ${indiaStatus.isLive ? 'is-open' : ''}">
+              <span class="india-status-dot"></span>
+              <span>${this.escapeHtml(indiaStatus.label)}</span>
+            </span>
+            ${indiaVix ? `<span class="india-vix-pill">India VIX: <strong>${this.escapeHtml(indiaVix.priceFormatted)}</strong> <span style="color:${indiaVix.positive ? '#ef4444' : '#10b981'};">(${this.escapeHtml(indiaVix.changeFormatted)})</span></span>` : ''}
           </div>
-          <div style="text-align: right;">
-            <div style="display: flex; align-items: center; justify-content: flex-end; gap: 0.4rem;">
+        ` : ''}
+
+        <div class="ticker-hero-head">
+          <div style="min-width:0;">
+            <span class="market-badge-type" style="font-size: 0.75rem;">${ticker.category} • ${ticker.exchange || 'GLOBAL EXCHANGE'}</span>
+            <h1 style="font-family: var(--font-mono); font-size: 2.35rem; font-weight: 900; margin: 0.25rem 0; word-break: break-word;">${ticker.symbol}</h1>
+            <p style="color: var(--text-secondary); font-size: 1.02rem; margin: 0;">${ticker.name}</p>
+          </div>
+          <div class="ticker-quote-meta">
+            <div style="display: flex; align-items: center; gap: 0.45rem; flex-wrap: wrap;">
               ${this.renderTrendBadge(ticker.change, ticker.positive, 'pro-chart-badge-style')}
-              ${ticker.changeVal ? `<span style="font-size: 0.85rem; color: var(--text-muted); font-family: var(--font-mono); font-variant-numeric: tabular-nums;">(${ticker.changeVal > 0 ? `+${ticker.changeVal}` : ticker.changeVal})</span>` : ''}
+              ${Number.isFinite(ticker.changeVal) && ticker.changeVal !== 0 ? `<span style="font-size: 0.86rem; color: var(--text-muted); font-family: var(--font-mono); font-variant-numeric: tabular-nums;">(${ticker.changeVal > 0 ? `+${ticker.changeVal}` : ticker.changeVal}${isIndiaIndex ? ' pts' : ''})</span>` : ''}
             </div>
-            <div style="font-size: 0.72rem; color: var(--text-muted); font-family: var(--font-mono); margin-top: 0.25rem;">REAL-TIME QUOTE &bull; ${this.marketService ? this.marketService.getLastUpdatedTime() : 'LIVE'}</div>
+            <div style="font-size: 0.72rem; color: var(--text-muted); font-family: var(--font-mono); margin-top: 0.25rem;">${ticker.dataSource === 'TRINITY9 Telemetry Live' ? 'LIVE TELEMETRY QUOTE' : 'MARKET QUOTE'} &bull; ${this.marketService ? this.marketService.getLastUpdatedTime() : 'LIVE'}</div>
           </div>
         </div>
 
         <div class="ticker-big-price-row">
-          <div class="ticker-huge-val">${ticker.value}</div>
+          <div class="ticker-huge-val" style="font-variant-numeric: tabular-nums;">${ticker.value}</div>
         </div>
 
         <p style="color: var(--text-secondary); max-width: 800px; line-height: 1.6; margin-bottom: 1rem;">
@@ -3181,35 +3430,69 @@ class TrinityMarketsApp {
 
         <div class="ticker-stat-grid">
           <div class="ticker-stat-item">
-            <div class="ticker-stat-label">24h High Range</div>
-            <div class="ticker-stat-number">${ticker.high24h || '--'}</div>
+            <div class="ticker-stat-label">${isIndiaIndex ? 'Session Open' : '24h High Range'}</div>
+            <div class="ticker-stat-number">${isIndiaIndex ? (ticker.open || '--') : (ticker.high24h || '--')}</div>
           </div>
           <div class="ticker-stat-item">
-            <div class="ticker-stat-label">24h Low Range</div>
-            <div class="ticker-stat-number">${ticker.low24h || '--'}</div>
+            <div class="ticker-stat-label">${ticker.prevClose ? 'Prev. Close' : '24h Low Range'}</div>
+            <div class="ticker-stat-number">${ticker.prevClose || ticker.low24h || '--'}</div>
           </div>
           <div class="ticker-stat-item">
-            <div class="ticker-stat-label">Estimated Volume</div>
-            <div class="ticker-stat-number">${ticker.volume || '$14.2B'}</div>
+            <div class="ticker-stat-label">${isIndiaIndex ? 'Day High' : 'Estimated Volume'}</div>
+            <div class="ticker-stat-number">${isIndiaIndex ? (ticker.high24h || '--') : (ticker.volume || '$14.2B')}</div>
           </div>
           <div class="ticker-stat-item">
-            <div class="ticker-stat-label">Market Capitalization</div>
-            <div class="ticker-stat-number">${ticker.marketCap || 'Institutional Asset'}</div>
+            <div class="ticker-stat-label">${isIndiaIndex ? 'Day Low' : 'Market Capitalization'}</div>
+            <div class="ticker-stat-number">${isIndiaIndex ? (ticker.low24h || '--') : (ticker.marketCap || 'Institutional Asset')}</div>
           </div>
         </div>
 
+        ${isIndiaIndex && (dayPct !== null || wk52Pct !== null) ? `
+          <div class="india-ranges-row">
+            ${dayPct !== null ? `
+              <div class="india-range-block">
+                <div class="india-range-labels">
+                  <span>Day Low: <strong>${this.escapeHtml(ticker.low24h)}</strong></span>
+                  <span>TODAY'S RANGE</span>
+                  <span>Day High: <strong>${this.escapeHtml(ticker.high24h)}</strong></span>
+                </div>
+                <div class="india-range-track">
+                  <div class="india-range-fill" style="width:${dayPct}%;"></div>
+                  <div class="india-range-marker" style="left:${dayPct}%;"></div>
+                </div>
+              </div>
+            ` : ''}
+            ${wk52Pct !== null ? `
+              <div class="india-range-block">
+                <div class="india-range-labels">
+                  <span>52W Low: <strong>${this.escapeHtml(ticker.low52w)}</strong></span>
+                  <span>52-WEEK RANGE</span>
+                  <span>52W High: <strong>${this.escapeHtml(ticker.high52w)}</strong></span>
+                </div>
+                <div class="india-range-track">
+                  <div class="india-range-fill" style="width:${wk52Pct}%;"></div>
+                  <div class="india-range-marker" style="left:${wk52Pct}%;"></div>
+                </div>
+              </div>
+            ` : ''}
+          </div>
+        ` : ''}
+
         <!-- Interactive Institutional Chart Engine -->
         <div id="tickerChartContainer" style="margin-top: 1.5rem;"></div>
+
+        ${indiaPanelHtml}
+        ${faqHtml}
 
         <!-- Signature Intelligence: Explain This Move Inline Section (Section 5 of Brief) -->
         ${(() => {
         const exp = this.explainMoveService ? this.explainMoveService.explainMove(ticker.symbol, this.getAllArticles()) : null;
         if (!exp) return '';
         return `
-            <div style="margin-top: 2rem; background: var(--bg-primary); border: 1px solid var(--border-subtle); border-radius: 4px; padding: 1.5rem;">
+            <div class="ticker-explain-box">
               <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; border-bottom: 1px solid var(--border-subtle); padding-bottom: 0.75rem; flex-wrap: wrap; gap: 0.5rem;">
-                <div style="font-family: var(--font-mono); font-size: 0.78rem; font-weight: 800; color: #10b981; letter-spacing: 0.06em; text-transform: uppercase; display: flex; align-items: center; gap: 0.4rem;">
-                  <span>WHY IS ${ticker.symbol} MOVING TODAY? &bull; MACRO &amp; MICRO BREAKDOWN</span>
+                <div style="font-family: var(--font-mono); font-size: 0.76rem; font-weight: 800; color: #10b981; letter-spacing: 0.05em; text-transform: uppercase; display: flex; align-items: center; gap: 0.4rem;">
+                  <span>WHY IS ${ticker.symbol} MOVING TODAY? &bull; MACRO &amp; MICRO</span>
                 </div>
                 <button class="btn-explain-move" onclick="window.trinityApp.openExplainMove('${ticker.symbol}')">
                   <span>Inspect Full Telemetry &rarr;</span>
@@ -3217,13 +3500,13 @@ class TrinityMarketsApp {
               </div>
 
               <!-- Lead Thesis -->
-              <div class="explain-thesis-box" style="margin-bottom: 1.25rem;">
+              <div class="explain-thesis-box" style="margin-bottom: 1.15rem;">
                 <div class="explain-thesis-label">Primary Market Thesis</div>
                 <p class="explain-thesis-text">${exp.leadThesis}</p>
               </div>
 
               <!-- Drivers Grid -->
-              <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0.75rem; margin-bottom: 1.25rem;">
+              <div class="ticker-drivers-grid">
                 ${exp.drivers.map(drv => `
                   <div class="explain-driver-card" style="margin-bottom: 0;">
                     <div class="driver-card-top">
@@ -3293,6 +3576,28 @@ class TrinityMarketsApp {
         this.chartService.mount('tickerChartContainer', ticker);
       }
     }, 50);
+  }
+
+  setIndiaMoversTab(tab = 'all', btn = null) {
+    this._indiaMoversTab = tab;
+    const grid = document.getElementById('indiaMoversGrid');
+    const allHeavy = this._indiaHeavyweightsCache || [];
+    if (!grid || !allHeavy.length || !this._renderIndiaMoverCardsFn) return;
+
+    if (btn && btn.parentElement) {
+      btn.parentElement.querySelectorAll('.india-mover-tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    const gainers = [...allHeavy].filter(x => (x.changePct ?? 0) >= 0).sort((a, b) => (b.changePct ?? 0) - (a.changePct ?? 0)).slice(0, 6);
+    const losers = [...allHeavy].filter(x => (x.changePct ?? 0) < 0).sort((a, b) => (a.changePct ?? 0) - (b.changePct ?? 0)).slice(0, 6);
+    const list = tab === 'gainers'
+      ? (gainers.length ? gainers : [...allHeavy].sort((a, b) => (b.changePct ?? 0) - (a.changePct ?? 0)).slice(0, 6))
+      : tab === 'losers'
+        ? (losers.length ? losers : [...allHeavy].sort((a, b) => (a.changePct ?? 0) - (b.changePct ?? 0)).slice(0, 6))
+        : allHeavy;
+
+    grid.innerHTML = this._renderIndiaMoverCardsFn(list);
   }
 
   /* ==================== PAGE VIEW 6: Dedicated Live Wire Page ==================== */
@@ -3446,20 +3751,24 @@ class TrinityMarketsApp {
     const dateStr = now.toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
     const bySym = new Map((lt?.worldIndices || []).map(i => [i.symbol, i]));
     const nifty = bySym.get('^NSEI');
+    const sensex = bySym.get('^BSESN');
     const sp500 = bySym.get('^GSPC');
     const gold = lt?.macro?.gold;
     const oil = lt?.macro?.oil;
     const usdInr = lt?.macro?.usdInr;
+    const india10y = lt?.macro?.india10y;
     const btcPrice = lt?.wealthBenchmarks?.current?.btcUsd || lt?._meta?.btcPrice;
     const stockFg = lt?.stockFearGreed;
 
     const pulseTiles = [
-      { label: 'NIFTY 50', val: nifty?.priceFormatted || '--', chg: nifty?.changeFormatted || '', pos: nifty?.positive ?? true },
-      { label: 'S&P 500', val: sp500?.priceFormatted || '--', chg: sp500?.changeFormatted || '', pos: sp500?.positive ?? true },
-      { label: 'Gold (oz)', val: gold?.price ? `$${Number(gold.price).toLocaleString('en-US', { maximumFractionDigits: 1 })}` : '--', chg: gold ? `${gold.chgPct >= 0 ? '+' : ''}${gold.chgPct}%` : '', pos: gold?.positive ?? true },
-      { label: 'WTI Oil', val: oil?.price ? `$${Number(oil.price).toFixed(2)}` : '--', chg: oil ? `${oil.chgPct >= 0 ? '+' : ''}${oil.chgPct}%` : '', pos: oil?.positive ?? true },
-      { label: 'USD / INR', val: usdInr ? `₹${Number(usdInr).toFixed(2)}` : '--', chg: 'FX Spot', pos: true },
-      { label: 'Bitcoin', val: btcPrice ? `$${Math.round(btcPrice).toLocaleString('en-US')}` : '--', chg: stockFg ? `Stocks Mood ${stockFg.score}/100` : '', pos: true }
+      { label: 'BSE SENSEX', href: '#/ticker/SENSEX', val: sensex?.priceFormatted || '--', chg: sensex?.changeFormatted || '', pos: sensex?.positive ?? true },
+      { label: 'NIFTY 50', href: '#/ticker/NIFTY50', val: nifty?.priceFormatted || '--', chg: nifty?.changeFormatted || '', pos: nifty?.positive ?? true },
+      { label: 'S&P 500', href: '#/ticker/SP500', val: sp500?.priceFormatted || '--', chg: sp500?.changeFormatted || '', pos: sp500?.positive ?? true },
+      { label: 'Bitcoin', href: '#/ticker/BTC-USD', val: btcPrice ? `$${Math.round(btcPrice).toLocaleString('en-US')}` : '--', chg: stockFg ? `Stocks Mood ${stockFg.score}/100` : '', pos: true },
+      { label: 'Gold (oz)', href: '#/ticker/GOLD', val: gold?.price ? `$${Number(gold.price).toLocaleString('en-US', { maximumFractionDigits: 1 })}` : '--', chg: gold ? `${gold.chgPct >= 0 ? '+' : ''}${gold.chgPct}%` : '', pos: gold?.positive ?? true },
+      { label: 'WTI Oil', href: '#/ticker/BRENT', val: oil?.price ? `$${Number(oil.price).toFixed(2)}` : '--', chg: oil ? `${oil.chgPct >= 0 ? '+' : ''}${oil.chgPct}%` : '', pos: oil?.positive ?? true },
+      { label: 'USD / INR', href: '#/ticker/USD-INR', val: usdInr ? `₹${Number(usdInr).toFixed(2)}` : '--', chg: 'FX Spot', pos: true },
+      { label: 'India 10Y', href: '#/ticker/IN10Y', val: india10y ? `${Number(india10y).toFixed(2)}%` : '--', chg: 'G-Sec Yield', pos: true }
     ];
 
     container.innerHTML = `
@@ -3478,11 +3787,11 @@ class TrinityMarketsApp {
 
       <div class="briefing-pulse-strip">
         ${pulseTiles.map(t => `
-          <div class="briefing-pulse-pill">
+          <a href="${t.href || '#/data'}" class="briefing-pulse-pill" style="text-decoration:none;color:inherit;">
             <span class="briefing-pulse-lbl">${this.escapeHtml(t.label)}</span>
             <span class="briefing-pulse-val">${this.escapeHtml(t.val)}</span>
             ${t.chg ? `<span class="briefing-pulse-chg ${t.pos ? 'pos' : 'neg'}">${this.escapeHtml(t.chg)}</span>` : ''}
-          </div>
+          </a>
         `).join('')}
       </div>
 
@@ -3758,7 +4067,8 @@ class TrinityMarketsApp {
       { re: /\b(MSFT|MICROSOFT)\b/, keys: ['MSFT', 'MICROSOFT'] },
       { re: /\b(GOLD|XAU)\b/, keys: ['GOLD', 'XAUUSD', 'GC=F', 'GLD'] },
       { re: /\b(OIL|CRUDE|BRENT|WTI)\b/, keys: ['OIL', 'CL=F', 'WTI', 'BRENT'] },
-      { re: /\b(NIFTY|SENSEX|DALAL)\b/, keys: ['NIFTY', 'NIFTY 50', '^NSEI', 'NIFTYBEES'] },
+      { re: /\b(SENSEX|BSESN|BSE 30|BSE)\b/, keys: ['SENSEX', 'BSE SENSEX'] },
+      { re: /\b(NIFTY|DALAL|NSE)\b/, keys: ['NIFTY', 'NIFTY 50', '^NSEI', 'NIFTYBEES'] },
       { re: /\b(S&P|SP500|SPY)\b/, keys: ['S&P', 'SPY', '^GSPC', 'S&P 500'] },
       { re: /\b(NASDAQ|QQQ)\b/, keys: ['NASDAQ', 'QQQ', '^IXIC'] },
       { re: /\b(DOLLAR|DXY)\b/, keys: ['DXY', 'DX-Y.NYB', 'US DOLLAR'] },
@@ -4581,16 +4891,22 @@ ${lt.flowNarrative ? `**Today's Global Market Context**: ${lt.flowNarrative}\n` 
           <span style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-muted);">GLOBAL BENCHMARKS</span>
         </div>
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 0.85rem;">
-          ${worldIndices.map(idx => `
-            <div style="padding: 0.85rem; border-radius: var(--radius-sm); background: var(--bg-tertiary); border: 1px solid var(--border-subtle);">
+          ${worldIndices.map(idx => {
+            const symMap = { '^BSESN': 'SENSEX', '^NSEI': 'NIFTY50', '^GSPC': 'SP500', '^IXIC': 'NASDAQ' };
+            const targetSym = symMap[idx.symbol];
+            const cardInner = `
               <div style="display: flex; justify-content: space-between; align-items: center; font-family: var(--font-mono); font-size: 0.7rem; color: var(--text-muted); margin-bottom: 0.3rem;">
                 <span>${idx.region.toUpperCase()}</span>
                 <span style="font-weight: 800; color: ${idx.positive ? '#10b981' : '#ef4444'};">${idx.changeFormatted}</span>
               </div>
               <div style="font-weight: 700; font-size: 0.85rem; color: var(--text-primary); margin-bottom: 0.2rem;">${idx.name}</div>
               <div style="font-family: var(--font-mono); font-size: 0.98rem; font-weight: 800; color: var(--text-primary);">${idx.priceFormatted}</div>
-            </div>
-          `).join('')}
+              ${idx.dayLowFormatted && idx.dayHighFormatted ? `<div style="font-family: var(--font-mono); font-size: 0.66rem; color: var(--text-muted); margin-top: 0.28rem;">Range: ${idx.dayLowFormatted} – ${idx.dayHighFormatted}</div>` : ''}
+            `;
+            return targetSym
+              ? `<a href="#/ticker/${targetSym}" style="display: block; padding: 0.85rem; border-radius: var(--radius-sm); background: var(--bg-tertiary); border: 1px solid var(--border-subtle); text-decoration: none; color: inherit; transition: border-color 0.15s;" title="Open ${idx.name} telemetry">${cardInner}</a>`
+              : `<div style="padding: 0.85rem; border-radius: var(--radius-sm); background: var(--bg-tertiary); border: 1px solid var(--border-subtle);">${cardInner}</div>`;
+          }).join('')}
         </div>
       </div>
 
@@ -5291,6 +5607,15 @@ ${lt.flowNarrative ? `**Today's Global Market Context**: ${lt.flowNarrative}\n` 
     }
 
     const route = this.state.currentRoute || '';
+    if (route.startsWith('ticker/')) {
+      const sym = route.replace('ticker/', '').split('?')[0];
+      const updated = data.find(m => m.symbol === sym);
+      if (updated && updated.dataSource === 'TRINITY9 Telemetry Live' && this._tickerLiveSyncedFor !== sym) {
+        this._tickerLiveSyncedFor = sym;
+        this.renderTickerView(sym);
+        return;
+      }
+    }
     if (route === 'terminal' || route === 'charts' || route === 'markets') {
       const currentCryptoCount = data.filter(m => m.category === 'Crypto').length;
       if (this._lastRenderedCryptoCount !== undefined && currentCryptoCount > this._lastRenderedCryptoCount) {

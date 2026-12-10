@@ -16,10 +16,20 @@ export const NEWS_CHANNELS = [
     name: 'CNBC Markets',
     tag: 'CNBC',
     color: '#000000',
-    feedUrl: 'https://search.cnbc.com/rs/search/combinedlist/view.xml?partnerId=wrss01&id=10000664',
+    feedUrl: 'https://www.cnbc.com/id/10000664/device/rss/rss.html',
     avatar: 'https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=120&auto=format&fit=crop&q=80',
     badgeClass: 'badge-cnbc',
     defaultCategory: 'Stocks & Equities'
+  },
+  {
+    id: 'livemint',
+    name: 'LiveMint Markets (India)',
+    tag: 'DALAL ST',
+    color: '#000000',
+    feedUrl: 'https://www.livemint.com/rss/markets',
+    avatar: 'https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f?w=120&auto=format&fit=crop&q=80',
+    badgeClass: 'badge-marketwatch',
+    defaultCategory: 'India'
   },
   {
     id: 'marketwatch',
@@ -42,11 +52,11 @@ export const NEWS_CHANNELS = [
     defaultCategory: 'Private Equity & VC'
   },
   {
-    id: 'coindesk',
-    name: 'CoinDesk Institutional',
-    tag: 'COINDESK',
+    id: 'decrypt',
+    name: 'Decrypt Crypto & Web3',
+    tag: 'DECRYPT',
     color: '#000000',
-    feedUrl: 'https://www.coindesk.com/arc/outboundfeeds/rss/',
+    feedUrl: 'https://decrypt.co/feed',
     avatar: 'https://images.unsplash.com/photo-1621416894569-0f39ed31d247?w=120&auto=format&fit=crop&q=80',
     badgeClass: 'badge-coindesk',
     defaultCategory: 'Crypto & Digital Assets'
@@ -83,20 +93,31 @@ export class NewsScraperService {
     this.streamInterval = null;
     this.lastScrapedTime = null;
     this.corsProxies = [
+      url => `/api/wire?url=${encodeURIComponent(url)}`,
       url => `https://api.allorigins.win/raw?url=${encodeURIComponent(url)}`,
-      url => `https://corsproxy.io/?url=${encodeURIComponent(url)}`,
-      url => url
+      url => `https://corsproxy.io/?url=${encodeURIComponent(url)}`
     ];
   }
 
   start() {
     this.scrapeAllChannels();
 
-    // Auto-stream fresh financial dispatches every 90 seconds
+    // Auto-stream fresh financial dispatches every 90 seconds (pauses when tab is hidden)
     if (this.autoStream) {
+      if (this.streamInterval) clearInterval(this.streamInterval);
       this.streamInterval = setInterval(() => {
+        if (typeof document !== 'undefined' && document.hidden) return;
         this.scrapeAllChannels(true);
       }, 90000);
+      if (!this._visHandler && typeof document !== 'undefined') {
+        this._visHandler = () => {
+          if (!document.hidden && this.autoStream) {
+            const age = this.lastScrapedTime ? (Date.now() - this.lastScrapedTime.getTime()) : Infinity;
+            if (age >= 60_000) this.scrapeAllChannels(true);
+          }
+        };
+        document.addEventListener('visibilitychange', this._visHandler);
+      }
     }
   }
 

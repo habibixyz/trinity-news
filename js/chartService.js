@@ -28,6 +28,7 @@ export class ChartService {
     } catch {}
     this.theme = savedTheme;
     this.resizeHandler = null;
+    this._liveCandleCache = new Map();
   }
 
   /**
@@ -396,9 +397,10 @@ export class ChartService {
     const changeSign = changePct >= 0 ? '+' : '';
     const color = isBullish ? '#10b981' : '#ef4444';
 
-    let dateStr = point.time.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+    const dObj = point.time instanceof Date ? point.time : new Date(point.time);
+    let dateStr = point.label || dObj.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
     if (point.formatType === 'time') {
-      dateStr = point.time.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+      dateStr = dObj.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
     }
 
     const fmt = (n) => {
@@ -407,6 +409,13 @@ export class ChartService {
       return n.toFixed(4);
     };
 
+    const sym = this.currentAsset?.symbol || '';
+    const isPointUnit = ['SENSEX', 'NIFTY50', 'SP500', 'NASDAQ', 'DOW', 'DXY'].includes(sym);
+    const isPctUnit = ['US10Y', 'IN10Y'].includes(sym);
+    const isInrUnit = !isPointUnit && !isPctUnit && (sym.includes('INR') || this.currentAsset?.category === 'India');
+    const unitPrefix = isPointUnit || isPctUnit ? '' : (isInrUnit ? '₹' : '$');
+    const unitSuffix = isPctUnit ? '%' : '';
+
     this.tooltipEl.innerHTML = `
       <div style="background: ${isDark ? '#0c0c12' : '#ffffff'}; border: 1px solid ${isDark ? 'rgba(255,255,255,0.2)' : 'rgba(0,0,0,0.18)'}; padding: 0.65rem 0.85rem; border-radius: 6px; box-shadow: 0 10px 25px rgba(0,0,0,0.5); font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; min-width: 170px;">
         <div style="color: var(--text-muted); font-size: 0.65rem; margin-bottom: 0.35rem; display: flex; justify-content: space-between;">
@@ -414,7 +423,7 @@ export class ChartService {
           <span style="color: ${color}; font-weight: 700;">${changeSign}${changePct.toFixed(2)}%</span>
         </div>
         <div style="font-size: 1.05rem; font-weight: 800; color: ${color}; margin-bottom: 0.4rem;">
-          ${this.currentAsset?.symbol?.includes('INR') || this.currentAsset?.symbol?.includes('NIFTY') || this.currentAsset?.symbol?.includes('SENSEX') || this.currentAsset?.symbol === 'RELIANCE' || this.currentAsset?.symbol === 'TCS' ? '₹' : '$'}${fmt(point.close)}
+          ${unitPrefix}${fmt(point.close)}${unitSuffix}
         </div>
         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.25rem 0.5rem; color: var(--text-secondary); font-size: 0.68rem;">
           <div><span style="color: var(--text-muted);">Open:</span> ${fmt(point.open)}</div>
@@ -439,10 +448,29 @@ export class ChartService {
     this.tooltipEl.style.top = `${topPos}px`;
   }
 
+  _applyLiveCandles(candles, targetSymbol, targetTf) {
+    if (!Array.isArray(candles) || candles.length < 5) return false;
+    if (!this.currentAsset || this.currentAsset.symbol !== targetSymbol || this.activeTimeframe !== targetTf) return false;
+    const normalized = candles.map(c => ({ ...c, time: new Date(c.time) }));
+    this.calculateSMA(normalized, 10, 'sma10');
+    this.calculateSMA(normalized, 20, 'sma20');
+    this.calculateRSI(normalized, 14);
+    this.currentData = normalized;
+    this.drawChart();
+    return true;
+  }
+
   updateChart() {
     if (!this.currentAsset) return;
     const targetSymbol = this.currentAsset.symbol || 'ASSET';
     const targetTf = this.activeTimeframe;
+    const cacheKey = `${targetSymbol}:${targetTf}`;
+    const cached = this._liveCandleCache.get(cacheKey);
+    if (cached && (Date.now() - cached.ts) < 60_000) {
+      if (this._applyLiveCandles(cached.candles, targetSymbol, targetTf)) return;
+    }
+
+    // Fast baseline render while live OHLC request resolves
     this.currentData = this.generateTimeSeries(
       this.currentAsset.rawPrice || this.currentAsset.value || this.currentAsset.price || 100,
       targetSymbol,
@@ -452,17 +480,36 @@ export class ChartService {
 
     const cgId = this.currentAsset.coingeckoId;
     const ms = typeof window !== 'undefined' ? window.trinityApp?.marketService : null;
-    if (cgId && ms && typeof ms.fetchCoinMarketChart === 'function') {
-      ms.fetchCoinMarketChart(cgId, targetTf).then((liveSeries) => {
-        if (!liveSeries || liveSeries.length < 10) return;
-        if (!this.currentAsset || this.currentAsset.symbol !== targetSymbol || this.activeTimeframe !== targetTf) return;
-        this.calculateSMA(liveSeries, 10, 'sma10');
-        this.calculateSMA(liveSeries, 20, 'sma20');
-        this.calculateRSI(liveSeries, 14);
-        this.currentData = liveSeries;
-        this.drawChart();
-      }).catch(() => {});
-    }
+
+    fetch(`/api/chart?symbol=${encodeURIComponent(targetSymbol)}&tf=${encodeURIComponent(targetTf)}`)
+      .then(r => (r.ok ? r.json() : null))
+      .then((res) => {
+        if (res && Array.isArray(res.candles) && res.candles.length >= 5) {
+          this._liveCandleCache.set(cacheKey, { ts: Date.now(), candles: res.candles });
+          this._applyLiveCandles(res.candles, targetSymbol, targetTf);
+          return true;
+        }
+        return false;
+      })
+      .then((applied) => {
+        if (!applied && cgId && ms && typeof ms.fetchCoinMarketChart === 'function') {
+          return ms.fetchCoinMarketChart(cgId, targetTf).then((liveSeries) => {
+            if (liveSeries && liveSeries.length >= 10) {
+              this._liveCandleCache.set(cacheKey, { ts: Date.now(), candles: liveSeries });
+              this._applyLiveCandles(liveSeries, targetSymbol, targetTf);
+            }
+          });
+        }
+      })
+      .catch(() => {
+        if (cgId && ms && typeof ms.fetchCoinMarketChart === 'function') {
+          ms.fetchCoinMarketChart(cgId, targetTf).then((liveSeries) => {
+            if (liveSeries && liveSeries.length >= 10) {
+              this._applyLiveCandles(liveSeries, targetSymbol, targetTf);
+            }
+          }).catch(() => {});
+        }
+      });
   }
 
   drawChart() {
