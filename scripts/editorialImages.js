@@ -180,7 +180,7 @@ export const TOPIC_RULES = [
   // 11. Crude Oil, Petroleum, Energy, Gas, Nuclear, OPEC & Tankers
   {
     id: 'energy',
-    keywords: ['oil', 'crude', 'wti', 'brent', 'petroleum', 'energy', 'gas', 'opec', 'refinery', 'barrel', 'fuel', 'pipeline', 'tanker', 'hormuz', 'solar', 'power', 'nuclear', 'uranium', 'wind'],
+    keywords: ['oil', 'crude', 'wti', 'brent', 'petroleum', 'energy', 'gas', 'opec', 'refinery', 'barrel', 'fuel', 'pipeline', 'tanker', 'supertanker', 'oil tanker', 'gulf waters', 'maritime', 'vessel', 'hormuz', 'solar', 'power', 'nuclear', 'uranium', 'wind'],
     images: [
       'https://images.rawpixel.com/editor_1024/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDIyLTExL2ZsMzkzMTAwNzUxMy1pbWFnZS5qcGc.jpg',
       'https://live.staticflickr.com/65535/52938087932_2e4482ba70_b.jpg',
@@ -242,13 +242,26 @@ export const TOPIC_RULES = [
   // 15. Private Equity, Venture Capital, Buyouts & Startups
   {
     id: 'pe-vc',
-    keywords: ['private equity', 'venture capital', 'vc', 'buyout', 'acquisition', 'acquires', 'merger', 'dry powder', 'sponsor', 'funding', 'startup', 'unicorn', 'valuation', 'deal'],
+    keywords: ['private equity', 'venture capital', 'vc', 'buyout', 'acquisition', 'acquires', 'merger', 'dry powder', 'sponsor', 'funding', 'startup', 'unicorn', 'valuation', 'deal', 'tiger global', 'sequoia', 'softbank', 'stake'],
     images: [
       'https://images.unsplash.com/photo-1553877522-43269d4ea984?w=1200&auto=format&fit=crop&q=80',
       'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=1200&auto=format&fit=crop&q=80',
       'https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=1200&auto=format&fit=crop&q=80',
       'https://images.unsplash.com/photo-1551836022-d5d88e9218df?w=1200&auto=format&fit=crop&q=80',
       'https://images.unsplash.com/photo-1505373877841-8d25f7d46678?w=1200&auto=format&fit=crop&q=80'
+    ]
+  },
+
+  // 15.5 Wildlife, Tigers & Animal Conservation (animal/reserve specific, never crime/forest fair)
+  {
+    id: 'wildlife',
+    keywords: ['killer tiger', 'big cat', 'leopard', 'cheetah', 'elephant', 'wildlife', 'national park', 'tiger reserve', 'sanctuary', 'poaching', 'safari', 'big cats', 'panther'],
+    images: [
+      'https://upload.wikimedia.org/wikipedia/commons/3/3b/Royal_Bengal_Tiger_at_Kanha_National_Park.jpg',
+      'https://upload.wikimedia.org/wikipedia/commons/1/17/Tiger_in_Ranthambhore.jpg',
+      'https://images.unsplash.com/photo-1549480017-d76466a4b7e8?w=1200&auto=format&fit=crop&q=80',
+      'https://images.unsplash.com/photo-1561731216-c3a4d99437d5?w=1200&auto=format&fit=crop&q=80',
+      'https://images.unsplash.com/photo-1508817628294-5a453fa0b8fb?w=1200&auto=format&fit=crop&q=80'
     ]
   },
 

@@ -679,6 +679,15 @@ function isDeskMismatch(desk, headline, snippet) {
     const hasAiTech = /\b(ai|artificial intelligence|openai|chatgpt|anthropic|claude|gemini|grok|deepseek|llm|nvidia|amd|tsmc|intel|chip|chips|semiconductor|data center|datacenter|cloud|gpu|robot|robotics|quantum|cyber|software|tech|model|agent|compute)\b/i.test(text);
     if (!hasAiTech) return true;
   }
+  if (slug === 'global-trade') {
+    const hasTradeOrGeo = /\b(trade|tariff|tariffs|sanction|sanctions|geopolitic|diplomacy|diplomatic|summit|nato|european union|eu|brussels|wto|treaty|embargo|export|import|supply chain|ceasefire|missile|nuclear|military|conflict|border|prime minister|president|parliament|china|russia|ukraine|iran|israel|gaza|trump|imf|world bank|shipping|red sea|hormuz|supertanker)\b/i.test(text);
+    const isLocalTabloid = /\b(tiger|leopard|cheetah|cricket|bollywood|wedding|horoscope|recipe|raped|murder|laddu|school|exam)\b/i.test(text);
+    if (!hasTradeOrGeo || isLocalTabloid) return true;
+  }
+  if (slug === 'world') {
+    const isIndiaDomestic = /\b(uttar pradesh|maharashtra|bihar|karnataka|tamil nadu|kerala|gujarat|odisha|assam|jharkhand|bjp|congress|lok sabha|assembly elections|tiger|leopard)\b/i.test(text) && !/\b(canada|china|u\.s\.|united states|washington|un|nato|brussels|russia)\b/i.test(text);
+    if (isIndiaDomestic) return true;
+  }
   return false;
 }
 
