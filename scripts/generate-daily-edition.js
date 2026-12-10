@@ -1365,6 +1365,76 @@ function xmlEscape(str) {
     .replace(/'/g, '&apos;');
 }
 
+function buildStaticPartnerHtml(a) {
+  if (!a) return '';
+  const slugSlug = a.categorySlug || '';
+  const text = `${a.title || ''} ${a.subtitle || ''}`;
+  const isCryptoDesk = slugSlug === 'crypto-and-digital-assets';
+  const isTaxOrFinanceDesk = ['macro-and-banking', 'stocks-and-equities', 'indian-markets'].includes(slugSlug);
+  const mentionsCrypto = /\b(bitcoin|btc|ethereum|eth|solana|sol|crypto|wallet|self-custody|blockchain|ledger|coinbase|binance)\b/i.test(text);
+  const mentionsTax = /\b(tax|irs|capital gains|filing|audit|compliance|accounting|report)\b/i.test(text);
+
+  if (isCryptoDesk || mentionsCrypto || (isTaxOrFinanceDesk && mentionsTax)) {
+    const mentionsCustody = /\b(wallet|self-custody|cold storage|hack|breach|ledger|seed phrase|quantum)\b/i.test(text);
+    const useCoinLedger = (mentionsTax && !mentionsCustody) || (!mentionsCustody && ((a.slug || a.id || '').length % 2 === 1));
+    if (useCoinLedger) {
+      return `
+    <aside class="partner-tool-card" aria-label="Partner Tax Resource">
+      <div class="partner-tool-top">
+        <span class="partner-badge">PARTNER RESOURCE &bull; SPONSORED</span>
+        <a href="/disclaimer.html" class="partner-disclosure-link">Affiliate Disclosure</a>
+      </div>
+      <div class="partner-tool-body">
+        <a href="https://coinledger.io?fpr=trinity9" target="_blank" rel="sponsored noopener noreferrer" class="partner-banner-link">
+          <img src="/assets/coinledger-banner.jpg" alt="CoinLedger Crypto Taxes Done In Minutes" class="partner-banner-img" loading="lazy">
+        </a>
+        <div class="partner-tool-copy">
+          <div class="partner-tool-title">Crypto Taxes Done in Minutes with CoinLedger</div>
+          <p class="partner-tool-desc">Import trades automatically and generate tax reports fast. Use code <strong>CRYPTOTAX10</strong> for <strong>10% off</strong>. TRINITY9 may earn a commission at no extra cost to you.</p>
+        </div>
+        <a href="https://coinledger.io?fpr=trinity9" target="_blank" rel="sponsored noopener noreferrer" class="partner-cta-btn">Get 10% Off &rarr;</a>
+      </div>
+    </aside>`;
+    }
+    return `
+    <aside class="partner-tool-card" aria-label="Partner Security Resource">
+      <div class="partner-tool-top">
+        <span class="partner-badge">PARTNER RESOURCE &bull; SPONSORED</span>
+        <a href="/disclaimer.html" class="partner-disclosure-link">Affiliate Disclosure</a>
+      </div>
+      <div class="partner-tool-body">
+        <div class="partner-tool-copy">
+          <div class="partner-tool-title">Protect Your Crypto Off Exchanges with Ledger</div>
+          <p class="partner-tool-desc">Keep Bitcoin, Ethereum, and Solana private keys offline in cold storage. TRINITY9 may earn a commission at no extra cost to you.</p>
+        </div>
+        <a href="https://shop.ledger.com/?r=60993ea1317a&amp;tracker=trinity9" target="_blank" rel="sponsored noopener noreferrer" class="partner-cta-btn">Explore Ledger &rarr;</a>
+      </div>
+    </aside>`;
+  }
+
+  const isTradingOrMarketDesk = ['stocks-and-equities', 'indian-markets', 'macro-and-banking', 'banking-and-fintech', 'policy-and-ratecuts', 'energy-and-commodities', 'global-trade', 'ai-and-frontier-tech', 'private-equity-and-vc', 'commercial-real-estate'].includes(slugSlug);
+  const mentionsMarketSetup = /\b(stock|stocks|share|shares|nifty|sensex|s&p|nasdaq|dow|gold|crude|oil|forex|usd|yield|fed|rbi|earnings|ipo|rally|selloff|breakout|chart|trader|traders|nvidia|nvda|tsmc|apple|aapl|microsoft|msft|tesla|tsla|meta|amazon|amzn|alphabet|googl|broadcom|amd|intel|palantir|arm)\b/i.test(text);
+
+  if (isTradingOrMarketDesk || (slugSlug === 'trending' && mentionsMarketSetup)) {
+    return `
+    <aside class="partner-tool-card" aria-label="TradingView Charting Resource">
+      <div class="partner-tool-top">
+        <span class="partner-badge">PARTNER RESOURCE &bull; SPONSORED</span>
+        <a href="/disclaimer.html" class="partner-disclosure-link">Affiliate Disclosure</a>
+      </div>
+      <div class="partner-tool-body">
+        <div class="partner-tool-copy">
+          <div class="partner-tool-title">Verify Multi-Timeframe Levels on TradingView Before Trading</div>
+          <p class="partner-tool-desc">Inspect RSI, volume profiles, institutional support zones, and custom alerts across global equities, Nifty, forex, and commodities before executing entries. Claim a <strong>$15 credit</strong> on your next TradingView plan.</p>
+        </div>
+        <a href="https://www.tradingview.com/?aff_id=1177343&amp;aff_sub=seo_article&amp;source=trinity9" target="_blank" rel="sponsored noopener noreferrer" class="partner-cta-btn">Open TradingView ($15 Off) &rarr;</a>
+      </div>
+    </aside>`;
+  }
+
+  return '';
+}
+
 function generateSeoFiles(articles, desks, newArticles = articles) {
   const baseUrl = (process.env.SITE_URL || 'https://www.trinity9.online').replace(/\/+$/, '');
   const nowIso = new Date().toISOString();
@@ -1392,6 +1462,7 @@ function generateSeoFiles(articles, desks, newArticles = articles) {
     const relatedPool = articles
       .filter(other => (other.slug || other.id) !== slug && other.categorySlug === catSlug)
       .slice(0, 5);
+    const partnerHtml = buildStaticPartnerHtml(a);
     const relatedHtml = relatedPool.length ? `
     <section aria-label="Related Dispatches" style="margin-top:2.25rem;padding-top:1.25rem;border-top:1px solid var(--border-subtle,rgba(148,163,184,0.2));">
       <h2 style="font-family:var(--font-mono);font-size:0.78rem;letter-spacing:0.06em;text-transform:uppercase;color:#10b981;margin:0 0 0.85rem;">More in ${xmlEscape(a.category || 'Markets')}</h2>
@@ -1465,7 +1536,7 @@ function generateSeoFiles(articles, desks, newArticles = articles) {
   <meta name="twitter:image" content="${xmlEscape(heroImg)}">
   <script type="application/ld+json">${schemaJson}</script>
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3875311247701868" crossorigin="anonymous"></script>
-  <link rel="stylesheet" href="/styles/main.css?v=30.7">
+  <link rel="stylesheet" href="/styles/main.css?v=30.9">
   <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
   <script defer src="/_vercel/insights/script.js"></script>
 </head>
@@ -1489,6 +1560,7 @@ function generateSeoFiles(articles, desks, newArticles = articles) {
     </figure>
     ${Array.isArray(a.takeaways) && a.takeaways.length ? `<div class="takeaways-box" style="margin:0 0 1.5rem;"><div class="takeaways-title">Key Takeaways</div><ul class="takeaways-list">${a.takeaways.map(t => `<li>${xmlEscape(t)}</li>`).join('')}</ul></div>` : ''}
     <div class="article-body" style="line-height:1.75;font-size:1.02rem;">${a.content || ''}</div>
+    ${partnerHtml}
     ${relatedHtml}
   </article>
   <footer style="margin-top:2.5rem;padding-top:1rem;border-top:1px solid var(--border-subtle);display:flex;justify-content:space-between;flex-wrap:wrap;gap:0.5rem;font-size:0.8rem;color:var(--text-muted);">
@@ -1569,7 +1641,7 @@ ${items.map(a => {
   <link rel="alternate" type="application/rss+xml" title="TRINITY9 RSS Feed" href="${xmlEscape(baseUrl)}/rss.xml">
   <link rel="icon" href="/logo.png">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3875311247701868" crossorigin="anonymous"></script>
-  <link rel="stylesheet" href="/styles/main.css?v=30.7">
+  <link rel="stylesheet" href="/styles/main.css?v=30.9">
 </head>
 <body class="theme-dark" style="padding: 1.5rem; max-width: 980px; margin: 0 auto;">
   <header style="display:flex;justify-content:space-between;align-items:center;padding-bottom:1rem;border-bottom:1px solid var(--border-subtle);margin-bottom:1.5rem;flex-wrap:wrap;gap:0.75rem;">

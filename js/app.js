@@ -1933,6 +1933,40 @@ class TrinityMarketsApp {
       `;
     }
 
+    const isTradingOrMarketDesk = ['stocks-and-equities', 'indian-markets', 'macro-and-banking', 'banking-and-fintech', 'policy-and-ratecuts', 'energy-and-commodities', 'global-trade', 'ai-and-frontier-tech', 'private-equity-and-vc', 'commercial-real-estate'].includes(article.categorySlug);
+    const mentionsMarketSetup = /\b(stock|stocks|share|shares|nifty|sensex|s&p|nasdaq|dow|gold|crude|oil|forex|usd|yield|fed|rbi|earnings|ipo|rally|selloff|breakout|chart|trader|traders|nvidia|nvda|tsmc|apple|aapl|microsoft|msft|tesla|tsla|meta|amazon|amzn|alphabet|googl|broadcom|amd|intel|palantir|arm)\b/i.test(text);
+
+    if (isTradingOrMarketDesk || (article.categorySlug === 'trending' && mentionsMarketSetup)) {
+      return `
+        <aside class="partner-tool-card" aria-label="TradingView Charting Resource">
+          <div class="partner-tool-top">
+            <span class="partner-badge">PARTNER RESOURCE &bull; SPONSORED</span>
+            <a href="/disclaimer.html" class="partner-disclosure-link">Affiliate Disclosure</a>
+          </div>
+          <div class="partner-tool-body">
+            <div class="partner-tool-thumb" aria-hidden="true">
+              <svg width="40" height="40" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="6" y="8" width="36" height="32" rx="4" fill="#111827" stroke="#10b981" stroke-width="2"/>
+                <line x1="15" y1="16" x2="15" y2="32" stroke="#34d399" stroke-width="2" stroke-linecap="round"/>
+                <rect x="12.5" y="20" width="5" height="8" rx="1" fill="#10b981"/>
+                <line x1="24" y1="14" x2="24" y2="30" stroke="#f87171" stroke-width="2" stroke-linecap="round"/>
+                <rect x="21.5" y="18" width="5" height="7" rx="1" fill="#ef4444"/>
+                <line x1="33" y1="12" x2="33" y2="29" stroke="#34d399" stroke-width="2" stroke-linecap="round"/>
+                <rect x="30.5" y="15" width="5" height="10" rx="1" fill="#10b981"/>
+              </svg>
+            </div>
+            <div class="partner-tool-copy">
+              <div class="partner-tool-title">Verify Multi-Timeframe Levels on TradingView Before Trading</div>
+              <p class="partner-tool-desc">Inspect RSI, volume profiles, institutional support zones, and custom alerts across global equities, Nifty, forex, and commodities before executing entries. Claim a <strong>$15 credit</strong> on your next TradingView plan.</p>
+            </div>
+            <a href="https://www.tradingview.com/?aff_id=1177343&aff_sub=article&source=trinity9" target="_blank" rel="sponsored noopener noreferrer" class="partner-cta-btn">
+              Open TradingView ($15 Off) &rarr;
+            </a>
+          </div>
+        </aside>
+      `;
+    }
+
     return '';
   }
 
@@ -2631,6 +2665,30 @@ class TrinityMarketsApp {
           </div>
         </div>
       </div>
+
+      <!-- Contextual TradingView Partner Card (Cleanly Disclosed, Below Chart) -->
+      <aside class="partner-tool-card" aria-label="TradingView Pro Charting" style="margin: 1rem 0 1.25rem;">
+        <div class="partner-tool-top">
+          <span class="partner-badge">TRADING WORKFLOW &bull; SPONSORED</span>
+          <a href="/disclaimer.html" class="partner-disclosure-link">Affiliate Disclosure</a>
+        </div>
+        <div class="partner-tool-body">
+          <div class="partner-tool-thumb" aria-hidden="true">
+            <svg width="38" height="38" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="6" y="8" width="36" height="32" rx="4" fill="#111827" stroke="#10b981" stroke-width="2"/>
+              <path d="M13 30L20 22L26 26L35 16" stroke="#34d399" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="35" cy="16" r="2.5" fill="#10b981"/>
+            </svg>
+          </div>
+          <div class="partner-tool-copy">
+            <div class="partner-tool-title">Analyze ${this.escapeHtml(activeAsset?.symbol || 'Global Markets')} With Full Indicators on TradingView</div>
+            <p class="partner-tool-desc">TRINITY9 snapshots highlight macro direction; verify multi-timeframe price action, Pine Script strategies, and live order alerts on TradingView before placing trades. Get a <strong>$15 plan coupon</strong> via TRINITY9.</p>
+          </div>
+          <a href="https://www.tradingview.com/?aff_id=1177343&aff_sub=charts&source=trinity9" target="_blank" rel="sponsored noopener noreferrer" class="partner-cta-btn">
+            Chart on TradingView ($15 Off) &rarr;
+          </a>
+        </div>
+      </aside>
 
       <!-- CoinGecko / CoinMarketCap Style Ranking Screener Table Section -->
       <div class="screener-section-wrap">
