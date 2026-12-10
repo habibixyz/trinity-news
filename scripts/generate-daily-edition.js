@@ -195,12 +195,13 @@ const DESKS = [
     name: 'AI & Frontier Tech',
     slug: 'ai-and-frontier-tech',
     feedUrls: [
+      'https://techcrunch.com/category/artificial-intelligence/feed/',
       'https://techcrunch.com/feed/',
+      'https://www.theverge.com/rss/ai-artificial-intelligence/index.xml',
       'https://feeds.bbci.co.uk/news/technology/rss.xml',
-      'https://feeds.arstechnica.com/arstechnica/index',
-      'https://decrypt.co/feed'
+      'https://feeds.arstechnica.com/arstechnica/index'
     ],
-    query: 'nvidia+artificial+intelligence+chips+openai+semiconductor+capex',
+    query: 'nvidia+artificial+intelligence+chips+openai+anthropic+semiconductor+capex',
     author: {
       name: 'Dr. Aris Thorne',
       role: 'Director of Quantitative Compute & Frontier Assets',
@@ -208,20 +209,21 @@ const DESKS = [
     },
     images: [
       'https://images.unsplash.com/photo-1518770660439-4636190af475?w=1200&auto=format&fit=crop&q=80',
-      'https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1200&auto=format&fit=crop&q=80'
+      'https://images.unsplash.com/photo-1620712943543-bcc4688e7485?w=1200&auto=format&fit=crop&q=80'
     ],
     region: 'Silicon Valley / Austin',
-    articleCount: IS_FAST_MODE ? 2 : 6
+    articleCount: IS_FAST_MODE ? 3 : 9
   },
   {
     name: 'Stocks & Equities',
     slug: 'stocks-and-equities',
     feedUrls: [
+      'https://search.cnbc.com/rs/search/combinedlist/view.xml?partnerId=wrss01&id=10000664',
       'https://feeds.content.dowjones.io/public/rss/mw_topstories',
-      'https://feeds.bbci.co.uk/news/business/rss.xml',
+      'https://www.investing.com/rss/news_25.rss',
       'https://www.livemint.com/rss/markets'
     ],
-    query: 'stocks+wall+street+earnings+sp500+nasdaq',
+    query: 'wall+street+sp500+nasdaq+stocks+earnings+nyse+equities',
     author: {
       name: 'Marcus Vance',
       role: 'Managing Editor, Institutional Capital',
@@ -233,16 +235,17 @@ const DESKS = [
       'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1200&auto=format&fit=crop&q=80'
     ],
     region: 'Wall Street / New York',
-    articleCount: IS_FAST_MODE ? 2 : 6
+    articleCount: IS_FAST_MODE ? 3 : 9
   },
   {
     name: 'Macro & Banking',
     slug: 'macro-and-banking',
     feedUrls: [
+      'https://search.cnbc.com/rs/search/combinedlist/view.xml?partnerId=wrss01&id=20910258',
       'https://feeds.bbci.co.uk/news/business/rss.xml',
       'https://feeds.content.dowjones.io/public/rss/mw_topstories'
     ],
-    query: 'federal+reserve+inflation+treasury+yields+macro',
+    query: 'federal+reserve+inflation+treasury+yields+macro+gdp',
     author: {
       name: 'Elena Rostova',
       role: 'Senior Sovereign Debt & Macro Strategist',
@@ -254,7 +257,7 @@ const DESKS = [
       'https://images.unsplash.com/photo-1444723121867-7a241cacace9?w=1200&auto=format&fit=crop&q=80'
     ],
     region: 'Washington / London',
-    articleCount: IS_FAST_MODE ? 2 : 6
+    articleCount: IS_FAST_MODE ? 2 : 7
   },
   {
     name: 'Indian Markets & Dalal St',
@@ -281,9 +284,11 @@ const DESKS = [
     name: 'Crypto & Digital Assets',
     slug: 'crypto-and-digital-assets',
     feedUrls: [
+      'https://www.coindesk.com/arc/outboundfeeds/rss/',
+      'https://cointelegraph.com/rss',
       'https://decrypt.co/feed'
     ],
-    query: 'bitcoin+crypto+ethereum+sec+etf+solana',
+    query: 'bitcoin+crypto+ethereum+sec+etf+solana+stablecoin+defi',
     author: {
       name: 'Devon Thorne',
       role: 'Head of Digital Asset Research',
@@ -295,7 +300,7 @@ const DESKS = [
       'https://images.unsplash.com/photo-1639762681485-074b7f938ba0?w=1200&auto=format&fit=crop&q=80'
     ],
     region: 'Zug / Singapore',
-    articleCount: IS_FAST_MODE ? 2 : 6
+    articleCount: IS_FAST_MODE ? 3 : 9
   },
   {
     name: 'Energy & Critical Commodities',
@@ -370,7 +375,12 @@ const DESKS = [
   {
     name: 'Banking & Global Fintech',
     slug: 'banking-and-fintech',
-    query: 'jpmorgan+goldman+sachs+banking+fintech+credit+syndicate',
+    feedUrls: [
+      'https://techcrunch.com/category/fintech/feed/',
+      'https://feeds.content.dowjones.io/public/rss/mw_topstories',
+      'https://www.investing.com/rss/news_95.rss'
+    ],
+    query: 'jpmorgan+goldman+sachs+banking+fintech+payments+credit',
     author: {
       name: 'Arthur Sterling',
       role: 'Senior Wall Street Correspondent',
@@ -381,12 +391,16 @@ const DESKS = [
       'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1200&auto=format&fit=crop&q=80'
     ],
     region: 'Wall Street / Charlotte',
-    articleCount: IS_FAST_MODE ? 2 : 5
+    articleCount: IS_FAST_MODE ? 2 : 7
   },
   {
     name: 'Policy & Rate Cuts',
     slug: 'policy-and-ratecuts',
-    query: 'central+bank+interest+rates+monetary+policy+treasury',
+    feedUrls: [
+      'https://search.cnbc.com/rs/search/combinedlist/view.xml?partnerId=wrss01&id=20910258',
+      'https://www.investing.com/rss/news_95.rss'
+    ],
+    query: 'central+bank+interest+rates+monetary+policy+fomc+rbi+ecb',
     author: {
       name: 'Elena Rostova',
       role: 'Senior Central Bank Correspondent',
@@ -397,7 +411,7 @@ const DESKS = [
       'https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1200&auto=format&fit=crop&q=80'
     ],
     region: 'Frankfurt / Geneva',
-    articleCount: IS_FAST_MODE ? 2 : 5
+    articleCount: IS_FAST_MODE ? 2 : 6
   },
   {
     name: 'India News',
@@ -563,16 +577,26 @@ function scoreClickPotential(item, desk = {}) {
   return score;
 }
 
-// Extract clean SEO keywords from headline & desk
-function extractSeoKeywords(headline, deskName) {
-  const stopWords = new Set(['the', 'and', 'for', 'with', 'that', 'this', 'from', 'into', 'over', 'after', 'amid', 'amidst', 'says', 'will', 'have', 'has', 'are', 'was', 'were', 'its', 'his', 'her', 'their', 'about', 'what', 'when', 'where', 'which', 'while', 'how', 'why', 'new', 'more', 'than', 'out', 'all', 'not', 'but']);
+// Extract clean SEO keywords from headline & desk (merges Gemini domain phrases when provided)
+function extractSeoKeywords(headline, deskName, extraPhrases = []) {
+  const stopWords = new Set(['the', 'and', 'for', 'with', 'that', 'this', 'from', 'into', 'over', 'after', 'amid', 'amidst', 'says', 'will', 'have', 'has', 'are', 'was', 'were', 'its', 'his', 'her', 'their', 'about', 'what', 'when', 'where', 'which', 'while', 'how', 'why', 'new', 'more', 'than', 'out', 'all', 'not', 'but', 'tests', 'year', 'hits', 'falls', 'rises', 'jumps']);
+  const deskKeyMap = {
+    'Crypto & Digital Assets': ['cryptocurrency news', 'bitcoin', 'digital assets'],
+    'AI & Frontier Tech': ['artificial intelligence', 'AI infrastructure', 'semiconductors'],
+    'Stocks & Equities': ['stock market', 'Wall Street', 'equities'],
+    'Macro & Banking': ['macroeconomics', 'central banks', 'interest rates'],
+    'Banking & Global Fintech': ['global banking', 'fintech', 'institutional finance'],
+    'Policy & Rate Cuts': ['monetary policy', 'rate cuts', 'Federal Reserve'],
+    'Indian Markets & Dalal St': ['Dalal Street', 'Nifty 50', 'Sensex']
+  };
+  const basePhrases = Array.isArray(extraPhrases) ? extraPhrases.filter(Boolean).slice(0, 5) : [];
   const words = (headline || '')
     .toLowerCase()
     .replace(/[^a-z0-9\s]/g, ' ')
     .split(/\s+/)
     .filter(w => w.length >= 4 && !stopWords.has(w));
-  const unique = [...new Set(words)].slice(0, 8);
-  return [deskName, 'TRINITY NEWS', ...unique];
+  const merged = [deskName, 'TRINITY9', ...basePhrases, ...(deskKeyMap[deskName] || []), ...words];
+  return [...new Set(merged)].slice(0, 12);
 }
 
 // Reject affiliate shopping listicles, press releases, crypto promos, lottery spam, horoscopes, and low-value clickbait
@@ -641,6 +665,19 @@ function isDeskMismatch(desk, headline, snippet) {
     const hasIndianMarket = /\b(india|indian|nse|bse|nifty|sensex|sebi|rbi|rupee|inr|dalal|mumbai|crore|lakh|adani|reliance|tcs|infosys|hdfc|icici|sbi|wipro|tata|maruti|zomato|paytm)\b/i.test(text);
     const hasForeignOnly = /\b(wall street|dow jones|nasdaq|s&p 500|federal reserve|ecb|bank of england)\b/i.test(text);
     if (!hasIndianMarket && hasForeignOnly) return true;
+  }
+  if (slug === 'crypto-and-digital-assets') {
+    const hasCrypto = /\b(bitcoin|btc|ethereum|eth|crypto|cryptocurrency|blockchain|solana|sol|xrp|ripple|stablecoin|usdt|usdc|defi|token|etf|coinbase|binance|kraken|sec|cftc|web3|digital asset)\b/i.test(text);
+    if (!hasCrypto) return true;
+  }
+  if (slug === 'stocks-and-equities') {
+    const hasStocks = /\b(stock|stocks|share|shares|equity|equities|wall street|nyse|nasdaq|s&p|dow jones|earnings|revenue|profit|ipo|dividend|buyback|market cap|investor|investors|valuation|analyst|guidance|fed|rally|selloff|sec|quarter|q[1-4]|ceo)\b/i.test(text);
+    const hasJobScam = /\b(job scam|graduate scam|dating|lottery|horoscope|recipe|wedding)\b/i.test(text);
+    if (!hasStocks || hasJobScam) return true;
+  }
+  if (slug === 'ai-and-frontier-tech') {
+    const hasAiTech = /\b(ai|artificial intelligence|openai|chatgpt|anthropic|claude|gemini|grok|deepseek|llm|nvidia|amd|tsmc|intel|chip|chips|semiconductor|data center|datacenter|cloud|gpu|robot|robotics|quantum|cyber|software|tech|model|agent|compute)\b/i.test(text);
+    if (!hasAiTech) return true;
   }
   return false;
 }
@@ -765,7 +802,7 @@ async function synthesizeWithGemini(realEvent, desk, apiKey, todayStr) {
 
   const financeSlugs = new Set([
     'stocks-and-equities', 'macro-and-banking', 'indian-markets',
-    'crypto-and-digital-assets', 'energy-and-commodities',
+    'crypto-and-digital-assets', 'ai-and-frontier-tech', 'energy-and-commodities',
     'private-equity-and-vc', 'commercial-real-estate',
     'banking-and-fintech', 'policy-and-ratecuts'
   ]);
@@ -789,13 +826,14 @@ EDITORIAL RULES:
 - Zero spam, zero affiliate/promotional language, zero fabricated quotes or invented numbers.
 - DO NOT mention or cite external news organizations (no News18, Livemint, HT, Decrypt, Reuters, Bloomberg, CNBC, etc.). Write as TRINITY9's own dispatch.
 - Format with clean HTML: <p class="lead-para"> followed by short 2-3 sentence <p> paragraphs under four <h2> subheadings: <h2>What Happened</h2>, <h2>By the Numbers</h2>, <h2>Why It Matters</h2>, and <h2>What to Watch Next</h2>. Use <strong> on key figures and names.
-- Provide a sharp subtitle under 160 characters, 3 concise key takeaways, and 3 concrete visual search phrases ("imageQueries") for Wikimedia Commons / stock scene photography (e.g. ["Reserve Bank of India Mumbai", "stock market trading floor", "Indian rupee banknotes"]).
+- Provide a sharp subtitle under 160 characters, 3 concise key takeaways, 4-5 high-intent search keyword phrases ("seoKeywords"), and 3 concrete visual search phrases ("imageQueries") for Wikimedia Commons / stock scene photography (e.g. ["Reserve Bank of India Mumbai", "stock market trading floor", "Indian rupee banknotes"]).
 
 Return ONLY a valid JSON object:
 {
   "title": "Sharpened headline under 95 characters",
   "subtitle": "Clear deck under 160 characters",
   "takeaways": ["Takeaway 1", "Takeaway 2", "Takeaway 3"],
+  "seoKeywords": ["primary search phrase", "ticker or sector keyword", "topic keyword 3", "topic keyword 4"],
   "imageQueries": ["Primary person/company/landmark", "Secondary scene/industry", "Third visual context"],
   "readTime": "4 min read",
   "content": "<p class=\\"lead-para\\">...</p><h2>What Happened</h2><p>...</p><p>...</p><h2>By the Numbers</h2><p>...</p><h2>Why It Matters</h2><p>...</p><p>...</p><h2>What to Watch Next</h2><p>...</p>"
@@ -892,7 +930,7 @@ function autonomousSynthesize(realEvent, desk, todayStr) {
 
   const financeSlugs = new Set([
     'stocks-and-equities', 'macro-and-banking', 'indian-markets',
-    'crypto-and-digital-assets', 'energy-and-commodities',
+    'crypto-and-digital-assets', 'ai-and-frontier-tech', 'energy-and-commodities',
     'private-equity-and-vc', 'commercial-real-estate',
     'banking-and-fintech', 'policy-and-ratecuts'
   ]);
@@ -1136,8 +1174,9 @@ async function main() {
   }
 
   if (process.argv.includes('--seo-only')) {
-    generateSeoFiles(existingArticles, DESKS, []);
-    console.log(`✅ SEO Refresh Complete: archive.html, sitemap.xml, news-sitemap.xml, rss.xml (${existingArticles.length} articles).`);
+    const refreshTarget = process.argv.includes('--refresh-html') ? existingArticles : [];
+    generateSeoFiles(existingArticles, DESKS, refreshTarget);
+    console.log(`✅ SEO Refresh Complete: archive.html, sitemap.xml, news-sitemap.xml, rss.xml (${existingArticles.length} articles${refreshTarget.length ? `, ${refreshTarget.length} HTML pages rebuilt` : ''}).`);
     return;
   }
 
@@ -1210,7 +1249,7 @@ async function main() {
       const isTrending = desk.isTrendingDesk || j === 0 || totalCount <= 8;
       if (isTrending) trendingCount++;
 
-      const seoKeywords = extractSeoKeywords(headlineText, desk.name);
+      const seoKeywords = extractSeoKeywords(headlineText, desk.name, synthesized.seoKeywords || []);
       const publishedIso = (realItem.date instanceof Date && !isNaN(realItem.date))
         ? realItem.date.toISOString()
         : new Date().toISOString();
@@ -1345,18 +1384,60 @@ function generateSeoFiles(articles, desks, newArticles = articles) {
     const slug = a.slug || a.id;
     const pageUrl = `${baseUrl}/news/${slug}.html`;
     const interactiveUrl = `/#/article/${slug}`;
+    const catSlug = a.categorySlug || 'trending';
+    const categoryInteractiveUrl = `/#/category/${catSlug}`;
+    const heroImg = a.image || 'https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=1200&auto=format&fit=crop&q=80';
+    const metaDesc = (a.metaDescription || a.subtitle || `${a.category || 'News'}: ${a.title}`).slice(0, 160);
+
+    const relatedPool = articles
+      .filter(other => (other.slug || other.id) !== slug && other.categorySlug === catSlug)
+      .slice(0, 5);
+    const relatedHtml = relatedPool.length ? `
+    <section aria-label="Related Dispatches" style="margin-top:2.25rem;padding-top:1.25rem;border-top:1px solid var(--border-subtle,rgba(148,163,184,0.2));">
+      <h2 style="font-family:var(--font-mono);font-size:0.78rem;letter-spacing:0.06em;text-transform:uppercase;color:#10b981;margin:0 0 0.85rem;">More in ${xmlEscape(a.category || 'Markets')}</h2>
+      <ul style="list-style:none;padding:0;margin:0;display:grid;gap:0.65rem;">
+        ${relatedPool.map(r => `<li><a href="/news/${xmlEscape(r.slug || r.id)}.html" style="color:var(--text-primary,#f8fafc);text-decoration:none;font-weight:600;line-height:1.4;">${xmlEscape(r.title)}</a> <span style="font-family:var(--font-mono);font-size:0.72rem;color:var(--text-muted,#94a3b8);">&bull; ${xmlEscape(r.date || '')}</span></li>`).join('\n        ')}
+      </ul>
+      <div style="margin-top:1rem;font-family:var(--font-mono);font-size:0.74rem;display:flex;gap:1rem;flex-wrap:wrap;">
+        <a href="/archive.html#${xmlEscape(catSlug)}" style="color:#10b981;text-decoration:none;">Browse ${xmlEscape(a.category || 'All')} Archive &rarr;</a>
+        <a href="/wealth.html" style="color:var(--text-secondary,#cbd5e1);text-decoration:none;">Real Wealth Check</a>
+        <a href="/#/data" style="color:var(--text-secondary,#cbd5e1);text-decoration:none;">World Money Flow</a>
+      </div>
+    </section>` : '';
+
     const schemaJson = JSON.stringify({
       '@context': 'https://schema.org',
-      '@type': 'NewsArticle',
-      headline: a.title,
-      description: a.metaDescription || a.subtitle || '',
-      image: [a.image || ''],
-      datePublished: a.publishedIso || nowIso,
-      dateModified: a.publishedIso || nowIso,
-      articleSection: a.category || 'News',
-      keywords: (a.tags || []).join(', '),
-      author: { '@type': 'Organization', name: 'TRINITY9' },
-      publisher: { '@type': 'Organization', name: 'TRINITY9' }
+      '@graph': [
+        {
+          '@type': 'NewsArticle',
+          mainEntityOfPage: { '@type': 'WebPage', '@id': pageUrl },
+          url: pageUrl,
+          headline: a.title,
+          description: metaDesc,
+          inLanguage: 'en',
+          isAccessibleForFree: true,
+          image: [{ '@type': 'ImageObject', url: heroImg, width: 1200, height: 675 }],
+          datePublished: a.publishedIso || nowIso,
+          dateModified: a.publishedIso || nowIso,
+          articleSection: a.category || 'News',
+          keywords: (a.tags || []).join(', '),
+          author: { '@type': 'Organization', name: 'TRINITY9', url: baseUrl },
+          publisher: {
+            '@type': 'NewsMediaOrganization',
+            name: 'TRINITY9',
+            url: baseUrl,
+            logo: { '@type': 'ImageObject', url: `${baseUrl}/logo.png` }
+          }
+        },
+        {
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'TRINITY9', item: `${baseUrl}/` },
+            { '@type': 'ListItem', position: 2, name: a.category || 'News', item: `${baseUrl}/archive.html#${catSlug}` },
+            { '@type': 'ListItem', position: 3, name: a.title, item: pageUrl }
+          ]
+        }
+      ]
     });
     const staticHtml = `<!DOCTYPE html>
 <html lang="en">
@@ -1364,43 +1445,55 @@ function generateSeoFiles(articles, desks, newArticles = articles) {
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>${xmlEscape(a.seoTitle || a.title + ' | TRINITY9')}</title>
-  <meta name="description" content="${xmlEscape(a.metaDescription || a.subtitle || '')}">
+  <meta name="description" content="${xmlEscape(metaDesc)}">
   <meta name="keywords" content="${xmlEscape((a.tags || []).join(', '))}">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <link rel="canonical" href="${xmlEscape(pageUrl)}">
+  <link rel="alternate" type="application/rss+xml" title="TRINITY9 RSS Feed" href="${xmlEscape(baseUrl)}/rss.xml">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="TRINITY9">
   <meta property="og:title" content="${xmlEscape(a.title)}">
-  <meta property="og:description" content="${xmlEscape(a.metaDescription || a.subtitle || '')}">
+  <meta property="og:description" content="${xmlEscape(metaDesc)}">
   <meta property="og:url" content="${xmlEscape(pageUrl)}">
-  <meta property="og:image" content="${xmlEscape(a.image || '')}">
+  <meta property="og:image" content="${xmlEscape(heroImg)}">
   <meta property="article:published_time" content="${xmlEscape(a.publishedIso || nowIso)}">
   <meta property="article:section" content="${xmlEscape(a.category || 'News')}">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@trinity9news">
   <meta name="twitter:title" content="${xmlEscape(a.title)}">
-  <meta name="twitter:description" content="${xmlEscape(a.metaDescription || a.subtitle || '')}">
-  <meta name="twitter:image" content="${xmlEscape(a.image || '')}">
+  <meta name="twitter:description" content="${xmlEscape(metaDesc)}">
+  <meta name="twitter:image" content="${xmlEscape(heroImg)}">
   <script type="application/ld+json">${schemaJson}</script>
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3875311247701868" crossorigin="anonymous"></script>
-  <link rel="stylesheet" href="/styles/main.css?v=27.5">
+  <link rel="stylesheet" href="/styles/main.css?v=30.7">
   <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
   <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body class="theme-dark" style="padding: 1.5rem; max-width: 900px; margin: 0 auto;">
-  <header style="display:flex;justify-content:space-between;align-items:center;padding-bottom:1rem;border-bottom:1px solid var(--border-subtle);margin-bottom:1.5rem;">
+  <header style="display:flex;justify-content:space-between;align-items:center;padding-bottom:1rem;border-bottom:1px solid var(--border-subtle);margin-bottom:1.25rem;">
     <a href="/" style="font-weight:900;font-size:1.15rem;color:var(--text-primary);text-decoration:none;">TRINITY9</a>
     <a href="${xmlEscape(interactiveUrl)}" style="font-family:var(--font-mono);font-size:0.75rem;color:#10b981;text-decoration:none;font-weight:700;">Open Interactive Edition &rarr;</a>
   </header>
+  <nav aria-label="Breadcrumb" style="font-family:var(--font-mono);font-size:0.72rem;color:var(--text-muted,#94a3b8);margin-bottom:0.85rem;display:flex;gap:0.4rem;flex-wrap:wrap;">
+    <a href="/" style="color:inherit;text-decoration:none;">Home</a><span>/</span>
+    <a href="${xmlEscape(categoryInteractiveUrl)}" style="color:#10b981;text-decoration:none;">${xmlEscape(a.category || 'News')}</a><span>/</span>
+    <span>Dispatch</span>
+  </nav>
   <article>
     <div style="font-family:var(--font-mono);font-size:0.72rem;color:#10b981;font-weight:700;text-transform:uppercase;margin-bottom:0.5rem;">${xmlEscape(a.category)} &bull; ${xmlEscape(a.date)} &bull; ${xmlEscape(a.readTime)}</div>
     <h1 style="font-family:var(--font-serif);font-size:2rem;line-height:1.2;margin:0 0 0.75rem;">${xmlEscape(a.title)}</h1>
     <p style="font-size:1.05rem;color:var(--text-secondary);line-height:1.5;margin:0 0 1.25rem;">${xmlEscape(a.subtitle || '')}</p>
+    <figure style="margin:0 0 1.5rem;border-radius:10px;overflow:hidden;border:1px solid var(--border-subtle,rgba(148,163,184,0.2));">
+      <img src="${xmlEscape(heroImg)}" alt="${xmlEscape(a.title)}" width="1200" height="675" loading="eager" fetchpriority="high" referrerpolicy="no-referrer" style="width:100%;height:auto;max-height:460px;object-fit:cover;display:block;">
+      <figcaption style="padding:0.55rem 0.85rem;font-family:var(--font-mono);font-size:0.72rem;color:var(--text-muted,#94a3b8);">${xmlEscape(a.caption || `${a.category} — TRINITY9 Editorial Desk`)}</figcaption>
+    </figure>
     ${Array.isArray(a.takeaways) && a.takeaways.length ? `<div class="takeaways-box" style="margin:0 0 1.5rem;"><div class="takeaways-title">Key Takeaways</div><ul class="takeaways-list">${a.takeaways.map(t => `<li>${xmlEscape(t)}</li>`).join('')}</ul></div>` : ''}
     <div class="article-body" style="line-height:1.75;font-size:1.02rem;">${a.content || ''}</div>
+    ${relatedHtml}
   </article>
-  <footer style="margin-top:2.5rem;padding-top:1rem;border-top:1px solid var(--border-subtle);display:flex;justify-content:space-between;font-size:0.8rem;color:var(--text-muted);">
+  <footer style="margin-top:2.5rem;padding-top:1rem;border-top:1px solid var(--border-subtle);display:flex;justify-content:space-between;flex-wrap:wrap;gap:0.5rem;font-size:0.8rem;color:var(--text-muted);">
     <span>&copy; 2026 TRINITY9</span>
-    <a href="/" style="color:#10b981;text-decoration:none;">Back to Top News &rarr;</a>
+    <span><a href="/archive.html" style="color:inherit;text-decoration:none;">Archive</a> &middot; <a href="/disclaimer.html" style="color:inherit;text-decoration:none;">Disclaimer</a> &middot; <a href="/" style="color:#10b981;text-decoration:none;">Back to Top News &rarr;</a></span>
   </footer>
 </body>
 </html>`;
@@ -1439,17 +1532,30 @@ function generateSeoFiles(articles, desks, newArticles = articles) {
   const newsSitemapXml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"\n        xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">\n${freshNewsArticles.map(a => `  <url>\n    <loc>${xmlEscape(`${baseUrl}/news/${a.slug || a.id}.html`)}</loc>\n    <news:news>\n      <news:publication>\n        <news:name>TRINITY9</news:name>\n        <news:language>en</news:language>\n      </news:publication>\n      <news:publication_date>${xmlEscape(a.publishedIso || nowIso)}</news:publication_date>\n      <news:title>${xmlEscape(a.title)}</news:title>\n    </news:news>\n  </url>`).join('\n')}\n</urlset>\n`;
   fs.writeFileSync(path.join(ROOT_DIR, 'news-sitemap.xml'), newsSitemapXml, 'utf8');
 
-  // 3. Static HTML Dispatches Archive (direct crawl hallway from homepage footer -> every /news/*.html page)
-  const archiveItemsHtml = articles.map(a => {
-    const slug = a.slug || a.id;
-    const cat = xmlEscape(a.category || 'News');
-    const dateLabel = xmlEscape(a.date || (a.publishedIso || nowIso).slice(0, 10));
-    const title = xmlEscape(a.title || slug);
-    return `      <li style="padding:0.65rem 0;border-bottom:1px solid var(--border-subtle,rgba(148,163,184,0.2));display:flex;justify-content:space-between;align-items:baseline;gap:1rem;flex-wrap:wrap;">
-        <a href="/news/${xmlEscape(slug)}.html" style="font-weight:700;color:var(--text-primary,#f8fafc);text-decoration:none;line-height:1.4;flex:1 1 320px;">${title}</a>
-        <span style="font-family:var(--font-mono);font-size:0.72rem;color:var(--text-muted,#94a3b8);white-space:nowrap;">${cat} &bull; ${dateLabel}</span>
-      </li>`;
-  }).join('\n');
+  // 3. Static HTML Dispatches Archive grouped by Desk so crawlers discover topic hubs cleanly
+  const archiveDesks = desks.map(d => {
+    const items = articles.filter(a => a.categorySlug === d.slug);
+    if (!items.length) return '';
+    return `    <section id="${xmlEscape(d.slug)}" style="margin-bottom:2rem;">
+      <h2 style="font-family:var(--font-mono);font-size:0.85rem;text-transform:uppercase;letter-spacing:0.06em;color:#10b981;border-bottom:1px solid var(--border-subtle,rgba(148,163,184,0.2));padding-bottom:0.4rem;margin:0 0 0.65rem;">${xmlEscape(d.name)} (${items.length})</h2>
+      <ul style="list-style:none;padding:0;margin:0;">
+${items.map(a => {
+      const slug = a.slug || a.id;
+      const dateLabel = xmlEscape(a.date || (a.publishedIso || nowIso).slice(0, 10));
+      const title = xmlEscape(a.title || slug);
+      return `        <li style="padding:0.55rem 0;border-bottom:1px solid var(--border-subtle,rgba(148,163,184,0.12));display:flex;justify-content:space-between;align-items:baseline;gap:1rem;flex-wrap:wrap;">
+          <a href="/news/${xmlEscape(slug)}.html" style="font-weight:700;color:var(--text-primary,#f8fafc);text-decoration:none;line-height:1.4;flex:1 1 320px;">${title}</a>
+          <span style="font-family:var(--font-mono);font-size:0.72rem;color:var(--text-muted,#94a3b8);white-space:nowrap;">${dateLabel}</span>
+        </li>`;
+    }).join('\n')}
+      </ul>
+    </section>`;
+  }).filter(Boolean).join('\n');
+
+  const deskJumpNav = desks
+    .filter(d => articles.some(a => a.categorySlug === d.slug))
+    .map(d => `<a href="#${xmlEscape(d.slug)}" style="padding:0.35rem 0.65rem;border:1px solid var(--border-subtle,rgba(148,163,184,0.25));border-radius:999px;font-family:var(--font-mono);font-size:0.72rem;color:var(--text-primary,#f8fafc);text-decoration:none;">${xmlEscape(d.name)}</a>`)
+    .join('\n      ');
 
   const archiveHtml = `<!DOCTYPE html>
 <html lang="en">
@@ -1457,13 +1563,13 @@ function generateSeoFiles(articles, desks, newArticles = articles) {
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>All News Dispatches Archive (${articles.length} Stories) | TRINITY9</title>
-  <meta name="description" content="Complete chronological index of TRINITY9 news dispatches, market briefings, India &amp; world coverage, crypto updates, and sector analysis.">
+  <meta name="description" content="Complete topic-indexed archive of TRINITY9 dispatches across Crypto &amp; Digital Assets, AI &amp; Frontier Tech, Stocks &amp; Equities, Macro &amp; Banking, India &amp; World News.">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <link rel="canonical" href="${xmlEscape(baseUrl)}/archive.html">
   <link rel="alternate" type="application/rss+xml" title="TRINITY9 RSS Feed" href="${xmlEscape(baseUrl)}/rss.xml">
   <link rel="icon" href="/logo.png">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3875311247701868" crossorigin="anonymous"></script>
-  <link rel="stylesheet" href="/styles/main.css?v=30.5">
+  <link rel="stylesheet" href="/styles/main.css?v=30.7">
 </head>
 <body class="theme-dark" style="padding: 1.5rem; max-width: 980px; margin: 0 auto;">
   <header style="display:flex;justify-content:space-between;align-items:center;padding-bottom:1rem;border-bottom:1px solid var(--border-subtle);margin-bottom:1.5rem;flex-wrap:wrap;gap:0.75rem;">
@@ -1477,10 +1583,11 @@ function generateSeoFiles(articles, desks, newArticles = articles) {
   </header>
   <main>
     <h1 style="font-family:var(--font-serif);font-size:1.9rem;margin:0 0 0.4rem;">TRINITY9 All Dispatches Archive</h1>
-    <p style="color:var(--text-secondary);font-size:0.88rem;margin:0 0 1.5rem;">Direct index of all ${articles.length} published TRINITY9 dispatches across global markets, India, world news, tech, crypto, sports, and entertainment.</p>
-    <ul style="list-style:none;padding:0;margin:0;">
-${archiveItemsHtml}
-    </ul>
+    <p style="color:var(--text-secondary);font-size:0.88rem;margin:0 0 1.25rem;">Topic-organized directory of all ${articles.length} published TRINITY9 dispatches across Crypto, AI, Stocks, Finance, India &amp; Global Markets.</p>
+    <nav aria-label="Desk Categories" style="display:flex;flex-wrap:wrap;gap:0.45rem;margin-bottom:1.75rem;">
+      ${deskJumpNav}
+    </nav>
+${archiveDesks}
   </main>
   <footer style="margin-top:2.5rem;padding-top:1.25rem;border-top:1px solid var(--border-subtle);font-size:0.78rem;color:var(--text-muted);">
     <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:0.5rem;">

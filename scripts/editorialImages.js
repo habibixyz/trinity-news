@@ -10,23 +10,41 @@ export const TOPIC_RULES = [
   // 1. Semiconductors, Microchips, Nvidia, AMD, TSMC & Silicon
   {
     id: 'semiconductors',
-    keywords: ['chip', 'chips', 'chipmaker', 'semiconductor', 'semiconductors', 'nvidia', 'amd', 'intel', 'tsmc', 'wafer', 'arm', 'broadcom', 'qualcomm', 'micron', 'silicon'],
+    keywords: ['chip', 'chips', 'chipmaker', 'semiconductor', 'semiconductors', 'nvidia', 'amd', 'intel', 'tsmc', 'wafer', 'arm', 'broadcom', 'qualcomm', 'micron', 'silicon', 'gpu', 'gpus', 'tpu', 'foundry', 'asml', 'hbm'],
     images: [
       'https://images.unsplash.com/photo-1518770660439-4636190af475?w=1200&auto=format&fit=crop&q=80',
       'https://images.unsplash.com/photo-1591488320449-011701bb6704?w=1200&auto=format&fit=crop&q=80',
       'https://images.unsplash.com/photo-1555680202-c86f0e12f086?w=1200&auto=format&fit=crop&q=80',
-      'https://images.unsplash.com/photo-1581092160607-ee22621dd758?w=1200&auto=format&fit=crop&q=80'
+      'https://images.unsplash.com/photo-1581092160607-ee22621dd758?w=1200&auto=format&fit=crop&q=80',
+      'https://cdn.stocksnap.io/img-thumbs/960w/PUWNNLCU1C.jpg',
+      'https://cdn.stocksnap.io/img-thumbs/960w/FVH1SDZJGI.jpg',
+      'https://cdn.stocksnap.io/img-thumbs/960w/OHPHM6IETL.jpg',
+      'https://cdn.stocksnap.io/img-thumbs/960w/CGZ3XDOZHV.jpg',
+      'https://live.staticflickr.com/955/41294995925_a4c42e764a_b.jpg',
+      'https://live.staticflickr.com/3113/3087836602_be3261b85b_b.jpg',
+      'https://live.staticflickr.com/8624/16825122555_3fa958b022_b.jpg'
     ]
   },
 
   // 2. Cryptocurrency, Bitcoin, Ethereum, Solana & Digital Assets
   {
     id: 'crypto',
-    keywords: ['crypto', 'cryptocurrency', 'bitcoin', 'ethereum', 'solana', 'btc', 'eth', 'blockchain', 'token', 'coinbase', 'binance', 'kucoin', 'bitkey', 'stablecoin', 'defi', 'digital asset', 'digital assets', 'crypto etf', 'bitcoin etf'],
+    keywords: ['crypto', 'cryptocurrency', 'bitcoin', 'ethereum', 'solana', 'btc', 'eth', 'xrp', 'ripple', 'dogecoin', 'cardano', 'blockchain', 'token', 'coinbase', 'binance', 'kucoin', 'bitkey', 'stablecoin', 'usdt', 'usdc', 'defi', 'digital asset', 'digital assets', 'crypto etf', 'bitcoin etf', 'spot etf', 'wallet', 'halving', 'on-chain', 'onchain', 'web3', 'ledger'],
     images: [
       'https://images.unsplash.com/photo-1621416894569-0f39ed31d247?w=1200&auto=format&fit=crop&q=80',
       'https://images.unsplash.com/photo-1518546305927-5a555bb7020d?w=1200&auto=format&fit=crop&q=80',
-      'https://images.unsplash.com/photo-1639762681485-074b7f938ba0?w=1200&auto=format&fit=crop&q=80'
+      'https://images.unsplash.com/photo-1639762681485-074b7f938ba0?w=1200&auto=format&fit=crop&q=80',
+      'https://cdn.stocksnap.io/img-thumbs/960w/BCEODSCQHF.jpg',
+      'https://live.staticflickr.com/2887/12798144524_a76bf73ef0_b.jpg',
+      'https://live.staticflickr.com/7341/12795733984_4e56611314_b.jpg',
+      'https://live.staticflickr.com/4520/37723569205_d8aaef512f_b.jpg',
+      'https://live.staticflickr.com/4578/37893852474_f78ae54a12_b.jpg',
+      'https://live.staticflickr.com/977/41713888251_a1faa3b85e_b.jpg',
+      'https://live.staticflickr.com/8108/8632995730_0487b35db6_b.jpg',
+      'https://images.rawpixel.com/editor_1024/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvaXM3OTAyLWltYWdlLWt3eXM4bm1rLmpwZw.jpg',
+      'https://live.staticflickr.com/65535/51488976788_8d92acee1a_b.jpg',
+      'https://live.staticflickr.com/65535/51488976308_fbbc4c876e_b.jpg',
+      'https://live.staticflickr.com/65535/51489986219_62f69fd926_b.jpg'
     ]
   },
 
@@ -44,23 +62,33 @@ export const TOPIC_RULES = [
   // 4. Data Centers, CoreWeave, Cloud Compute & AI Infrastructure
   {
     id: 'datacenters',
-    keywords: ['data center', 'data centers', 'datacenter', 'coreweave', 'hyperscaler', 'cloud', 'servers', 'compute', 'server', 'rack', 'supercomputer'],
+    keywords: ['data center', 'data centers', 'datacenter', 'coreweave', 'hyperscaler', 'cloud', 'servers', 'compute', 'server', 'rack', 'supercomputer', 'inference', 'cluster'],
     images: [
       'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=1200&auto=format&fit=crop&q=80',
       'https://images.unsplash.com/photo-1544197150-b99a580bb7a8?w=1200&auto=format&fit=crop&q=80',
-      'https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=1200&auto=format&fit=crop&q=80'
+      'https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=1200&auto=format&fit=crop&q=80',
+      'https://images.rawpixel.com/editor_1024/cHJpdmF0ZS9zdGF0aWMvaW1hZ2Uvd2Vic2l0ZS8yMDIyLTA0L2xyL3B4MTI0MTMyNS1pbWFnZS1rd3Z3NGFoMC5qcGc.jpg',
+      'https://images.rawpixel.com/editor_1024/cHJpdmF0ZS9zdGF0aWMvaW1hZ2Uvd2Vic2l0ZS8yMDIyLTA0L2xyL3B4NzE4NTktaW1hZ2Uta3d2djc0czIuanBn.jpg',
+      'https://images.rawpixel.com/image_1300/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvZmw5NTYzMjcxMzAzLWltYWdlLWtwNHZ1emx6LmpwZw.jpg',
+      'https://live.staticflickr.com/65535/55166489144_0afbb227c9_b.jpg'
     ]
   },
 
   // 5. Artificial Intelligence, ChatGPT, OpenAI, Robotics & Automation
   {
     id: 'ai-robotics',
-    keywords: ['ai', 'artificial intelligence', 'chatgpt', 'openai', 'llm', 'anthropic', 'grok', 'deepseek', 'copilot', 'algorithm', 'robot', 'robots', 'robotics', 'automation', 'agent', 'agents', 'model', 'models'],
+    keywords: ['ai', 'artificial intelligence', 'chatgpt', 'openai', 'llm', 'anthropic', 'claude', 'gemini', 'grok', 'deepseek', 'copilot', 'algorithm', 'robot', 'robots', 'robotics', 'automation', 'agent', 'agents', 'model', 'models', 'generative ai', 'machine learning', 'neural'],
     images: [
       'https://images.unsplash.com/photo-1620712943543-bcc4688e7485?w=1200&auto=format&fit=crop&q=80',
       'https://images.unsplash.com/photo-1677442136019-21780ecad995?w=1200&auto=format&fit=crop&q=80',
       'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=1200&auto=format&fit=crop&q=80',
-      'https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=1200&auto=format&fit=crop&q=80'
+      'https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=1200&auto=format&fit=crop&q=80',
+      'https://cdn.stocksnap.io/img-thumbs/960w/WUBMLJRYEK.jpg',
+      'https://live.staticflickr.com/65535/55501059601_6bdc65e99d_b.jpg',
+      'https://live.staticflickr.com/65535/55501146373_053b565cb9_b.jpg',
+      'https://live.staticflickr.com/65535/55501058776_7516f290d7_b.jpg',
+      'https://images.rawpixel.com/editor_1024/cHJpdmF0ZS9zdGF0aWMvaW1hZ2Uvd2Vic2l0ZS8yMDIyLTA0L2xyL3B4NzE4NTktaW1hZ2Uta3d2djc0czIuanBn.jpg',
+      'https://cdn.stocksnap.io/img-thumbs/960w/PUWNNLCU1C.jpg'
     ]
   },
 
@@ -105,27 +133,47 @@ export const TOPIC_RULES = [
   // 9. Federal Reserve, Inflation, Central Banks, Treasury Yields & Macro
   {
     id: 'macro-fed',
-    keywords: ['inflation', 'fed', 'federal reserve', 'fomc', 'powell', 'warsh', 'rbi', 'ecb', 'bank of england', 'central bank', 'treasury', 'yield', 'yields', 'rate cuts', 'rate cut', 'rate hike', 'rate hikes', 'interest rate', 'interest rates', 'rates', 'monetary', 'bonds', 'bond', 'imf', 'forex'],
+    keywords: ['inflation', 'fed', 'federal reserve', 'fomc', 'powell', 'warsh', 'rbi', 'ecb', 'bank of england', 'central bank', 'treasury', 'yield', 'yields', 'rate cuts', 'rate cut', 'rate hike', 'rate hikes', 'interest rate', 'interest rates', 'rates', 'monetary', 'bonds', 'bond', 'imf', 'forex', 'gdp', 'cpi', 'tariff', 'fiscal'],
     images: [
       'https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?w=1200&auto=format&fit=crop&q=80',
       'https://images.unsplash.com/photo-1501167786227-4cba60f6d58f?w=1200&auto=format&fit=crop&q=80',
       'https://images.unsplash.com/photo-1621981386829-9b458a2cddde?w=1200&auto=format&fit=crop&q=80',
       'https://images.unsplash.com/photo-1580519542036-c47de6196ba5?w=1200&auto=format&fit=crop&q=80',
-      'https://images.unsplash.com/photo-1444723121867-7a241cacace9?w=1200&auto=format&fit=crop&q=80'
+      'https://images.unsplash.com/photo-1444723121867-7a241cacace9?w=1200&auto=format&fit=crop&q=80',
+      'https://live.staticflickr.com/65535/49179572796_49dec043dc_b.jpg',
+      'https://live.staticflickr.com/4722/26224196568_bde2f2ee10_b.jpg',
+      'https://live.staticflickr.com/4898/45879048151_5bf8655ec7_b.jpg',
+      'https://live.staticflickr.com/65535/40877065723_172f507480_b.jpg',
+      'https://live.staticflickr.com/65535/53850602637_08e6d86415_b.jpg',
+      'https://live.staticflickr.com/3092/2859859616_fff13d165c_b.jpg',
+      'https://images.rawpixel.com/editor_1024/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvZnJsb25kb25fY2l0eV9za3lsaW5lX25pZ2h0LWltYWdlLWt5Y2djMHc0LmpwZw.jpg',
+      'https://images.rawpixel.com/editor_1024/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDIyLTA5L2xvYzIwMjE3NTYwNTMtaW1hZ2UuanBn.jpg'
     ]
   },
 
   // 10. Stock Market, Wall Street, NYSE, Nasdaq, Dow & Earnings
   {
     id: 'equities',
-    keywords: ['dow', 'nasdaq', 's&p', 'wall street', 'stock', 'stocks', 'stock market', 'equities', 'earnings', 'rally', 'selloff', 'crash', 'rebounds', 'investors', 'ipo', 'shares', 'portfolio'],
+    keywords: ['dow', 'nasdaq', 's&p', 's&p 500', 'nyse', 'wall street', 'stock', 'stocks', 'stock market', 'equities', 'equity', 'earnings', 'eps', 'guidance', 'rally', 'selloff', 'crash', 'rebounds', 'investors', 'ipo', 'shares', 'shareholders', 'buyback', 'dividend', 'portfolio', 'bull market', 'bear market'],
     images: [
       'https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=1200&auto=format&fit=crop&q=80',
       'https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f?w=1200&auto=format&fit=crop&q=80',
       'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1200&auto=format&fit=crop&q=80',
       'https://images.unsplash.com/photo-1535320903710-d993d3d77d29?w=1200&auto=format&fit=crop&q=80',
       'https://images.unsplash.com/photo-1612010167108-3e6b327405f0?w=1200&auto=format&fit=crop&q=80',
-      'https://images.unsplash.com/photo-1569025690938-a00729c9e1f9?w=1200&auto=format&fit=crop&q=80'
+      'https://images.unsplash.com/photo-1569025690938-a00729c9e1f9?w=1200&auto=format&fit=crop&q=80',
+      'https://images.rawpixel.com/editor_1024/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvbnMxODE5LWltYWdlLWt3dnduMWU2LmpwZw.jpg',
+      'https://live.staticflickr.com/44/132198746_a2f53e2ee1_b.jpg',
+      'https://live.staticflickr.com/55/132198840_25ff1bf4db_b.jpg',
+      'https://images.rawpixel.com/editor_1024/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvcHg3Njc0NzEtaW1hZ2Uta3d5b2toOGIuanBn.jpg',
+      'https://images.rawpixel.com/editor_1024/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvbG9jMjAyMDczNjQ1OC1pbWFnZS5qcGc.jpg',
+      'https://images.rawpixel.com/editor_1024/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvbG9jMjAyMDczODEzNi1pbWFnZS5qcGc.jpg',
+      'https://images.rawpixel.com/editor_1024/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvbG9jMjAyMDczNjQ1OS1pbWFnZS5qcGc.jpg',
+      'https://images.rawpixel.com/editor_1024/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvbG9jMjAyMDczNDI2MC1pbWFnZS5qcGc.jpg',
+      'https://cdn.stocksnap.io/img-thumbs/960w/I6XJM4PDE1.jpg',
+      'https://cdn.stocksnap.io/img-thumbs/960w/PWNRDMPYG1.jpg',
+      'https://live.staticflickr.com/4127/5165286348_eb2019dfab_b.jpg',
+      'https://live.staticflickr.com/5218/5526839767_8447099faa_b.jpg'
     ]
   },
 
@@ -174,12 +222,20 @@ export const TOPIC_RULES = [
   // 14. Banking, Wall Street, FinTech & Credit Syndicates
   {
     id: 'banking-fintech',
-    keywords: ['bank', 'banking', 'jpmorgan', 'goldman', 'morgan stanley', 'bofa', 'bank of america', 'unicredit', 'fintech', 'lending', 'debt', 'credit', 'credit facility', 'syndicate', 'pimco'],
+    keywords: ['bank', 'banking', 'jpmorgan', 'goldman', 'morgan stanley', 'bofa', 'bank of america', 'unicredit', 'fintech', 'lending', 'debt', 'credit', 'credit facility', 'syndicate', 'pimco', 'payments', 'neobank', 'stripe'],
     images: [
       'https://images.unsplash.com/photo-1501167786227-4cba60f6d58f?w=1200&auto=format&fit=crop&q=80',
       'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1200&auto=format&fit=crop&q=80',
       'https://images.unsplash.com/photo-1553877522-43269d4ea984?w=1200&auto=format&fit=crop&q=80',
-      'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=1200&auto=format&fit=crop&q=80'
+      'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=1200&auto=format&fit=crop&q=80',
+      'https://live.staticflickr.com/4338/36910566446_5eb86051fa_b.jpg',
+      'https://upload.wikimedia.org/wikipedia/commons/9/95/Toronto_Skyline_at_night_2024-08-23.jpg',
+      'https://upload.wikimedia.org/wikipedia/commons/b/b2/Empire_State_Building_Night_Shot_%28256838521%29.jpeg',
+      'https://live.staticflickr.com/4207/35498701845_e9eec32bcf_b.jpg',
+      'https://images.rawpixel.com/editor_1024/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDIyLTA5L2xvYzIwMjE3NTYwNTMtaW1hZ2UuanBn.jpg',
+      'https://cdn.stocksnap.io/img-thumbs/960w/I6XJM4PDE1.jpg',
+      'https://cdn.stocksnap.io/img-thumbs/960w/PWNRDMPYG1.jpg',
+      'https://live.staticflickr.com/5218/5526839767_8447099faa_b.jpg'
     ]
   },
 
@@ -238,13 +294,49 @@ export const TOPIC_RULES = [
     ]
   },
 
-  // 19. Cricket, Football, Racing, Boxing & Sports
+  // 19. Cricket, Football, Motorsport & General Sports (granular sub-pools + wide verified pool)
   {
-    id: 'sports',
-    keywords: ['cricket', 'wtc', 'ipl', 'test clash', 'football', 'messi', 'fifa', 'var', 'league cup', 'formula 1', 'grand prix', 'boxing', 'tyson fury', 'anthony joshua', 'sports', 'olympics', 'nfl', 'sports betting'],
+    id: 'cricket',
+    keywords: ['cricket', 'ipl', 'bcci', 'wtc', 'test match', 'test clash', 'test veteran', 't20', 'odi', 'ashes', 'kohli', 'rohit', 'bumrah', 'dhoni', 'pant', 'jaiswal', 'stokes', 'sooryavanshi', 'mhatre', 'wicket', 'bowling', 'batting', 'pbks', 'srh', 'csk', 'rcb', 'mumbai indians', 'syed mushtaq', 'vijay hazare', 'u-19', 'shanto', 'jansen', 'waugh', 'bangladesh'],
     images: [
       'https://images.unsplash.com/photo-1531415074968-036ba1b575da?w=1200&auto=format&fit=crop&q=80',
       'https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?w=1200&auto=format&fit=crop&q=80',
+      'https://upload.wikimedia.org/wikipedia/commons/a/ad/Raipur_international_Cricket_stadium_2.png',
+      'https://upload.wikimedia.org/wikipedia/commons/6/6d/Raipur_International_Cricket_Stadium.png',
+      'https://live.staticflickr.com/2826/34111764561_2f4a881956_b.jpg',
+      'https://upload.wikimedia.org/wikipedia/commons/4/4f/Cricket_pitch_Ardingly_College.jpg'
+    ]
+  },
+  {
+    id: 'football',
+    keywords: ['football', 'soccer', 'premier league', 'epl', 'champions league', 'uefa', 'fifa', 'world cup', 'messi', 'ronaldo', 'arsenal', 'liverpool', 'man city', 'manchester', 'chelsea', 'real madrid', 'barcelona', 'mls', 'rugby', 'nfl', 'eriksen', 'bellingham', 'mls cup', 'var', 'league cup', 'scottish'],
+    images: [
+      'https://cdn.stocksnap.io/img-thumbs/960w/UBTHHULIFA.jpg',
+      'https://live.staticflickr.com/589/21482512802_e67dce196e_b.jpg',
+      'https://live.staticflickr.com/8043/8394616378_1a360718fc_b.jpg',
+      'https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?w=1200&auto=format&fit=crop&q=80'
+    ]
+  },
+  {
+    id: 'motorsport',
+    keywords: ['formula 1', 'f1', 'grand prix', 'daytona', 'nascar', 'motogp', 'ferrari', 'mercedes', 'verstappen', 'hamilton', 'corvette', 'drift', 'motorsport', 'racing'],
+    images: [
+      'https://live.staticflickr.com/65535/50032703797_b8cb845620_b.jpg',
+      'https://live.staticflickr.com/774/22052516209_b70f76b683_b.jpg',
+      'https://live.staticflickr.com/8440/7946398044_ae931328fa_b.jpg',
+      'https://live.staticflickr.com/8029/7946393440_01e3bc23b7_b.jpg'
+    ]
+  },
+  {
+    id: 'sports',
+    keywords: ['sports', 'nba', 'basketball', 'tennis', 'wimbledon', 'golf', 'pga', 'chess', 'gukesh', 'boxing', 'ufc', 'wwe', 'tyson fury', 'anthony joshua', 'olympics', 'athletics', 'cycling', 'tour de france', 'marathon', 'stadium', 'coach', 'tournament'],
+    images: [
+      'https://live.staticflickr.com/65535/51936152889_20d81f3ccd_b.jpg',
+      'https://live.staticflickr.com/65535/51974001051_45f6d51a74_b.jpg',
+      'https://live.staticflickr.com/8517/29083115172_9f48652a06_b.jpg',
+      'https://cdn.stocksnap.io/img-thumbs/960w/A4XHGDNAFO.jpg',
+      'https://cdn.stocksnap.io/img-thumbs/960w/DB8EINT6SU.jpg',
+      'https://live.staticflickr.com/7443/9320845849_4ea7da5a4a_b.jpg',
       'https://images.unsplash.com/photo-1461896836934-ffe607ba8211?w=1200&auto=format&fit=crop&q=80',
       'https://images.unsplash.com/photo-1517649763962-0c623066013b?w=1200&auto=format&fit=crop&q=80'
     ]
@@ -309,7 +401,22 @@ export const DESK_FALLBACK_POOLS = {
     'https://images.unsplash.com/photo-1677442136019-21780ecad995?w=1200&auto=format&fit=crop&q=80',
     'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=1200&auto=format&fit=crop&q=80',
     'https://images.unsplash.com/photo-1531297484001-80022131f5a1?w=1200&auto=format&fit=crop&q=80',
-    'https://images.unsplash.com/photo-1518770660439-4636190af475?w=1200&auto=format&fit=crop&q=80'
+    'https://images.unsplash.com/photo-1518770660439-4636190af475?w=1200&auto=format&fit=crop&q=80',
+    'https://cdn.stocksnap.io/img-thumbs/960w/PUWNNLCU1C.jpg',
+    'https://cdn.stocksnap.io/img-thumbs/960w/FVH1SDZJGI.jpg',
+    'https://cdn.stocksnap.io/img-thumbs/960w/OHPHM6IETL.jpg',
+    'https://cdn.stocksnap.io/img-thumbs/960w/CGZ3XDOZHV.jpg',
+    'https://images.rawpixel.com/editor_1024/cHJpdmF0ZS9zdGF0aWMvaW1hZ2Uvd2Vic2l0ZS8yMDIyLTA0L2xyL3B4MTI0MTMyNS1pbWFnZS1rd3Z3NGFoMC5qcGc.jpg',
+    'https://images.rawpixel.com/editor_1024/cHJpdmF0ZS9zdGF0aWMvaW1hZ2Uvd2Vic2l0ZS8yMDIyLTA0L2xyL3B4NzE4NTktaW1hZ2Uta3d2djc0czIuanBn.jpg',
+    'https://images.rawpixel.com/image_1300/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvZmw5NTYzMjcxMzAzLWltYWdlLWtwNHZ1emx6LmpwZw.jpg',
+    'https://cdn.stocksnap.io/img-thumbs/960w/WUBMLJRYEK.jpg',
+    'https://live.staticflickr.com/65535/55501059601_6bdc65e99d_b.jpg',
+    'https://live.staticflickr.com/65535/55501146373_053b565cb9_b.jpg',
+    'https://live.staticflickr.com/65535/55501058776_7516f290d7_b.jpg',
+    'https://live.staticflickr.com/65535/55166489144_0afbb227c9_b.jpg',
+    'https://live.staticflickr.com/955/41294995925_a4c42e764a_b.jpg',
+    'https://live.staticflickr.com/3113/3087836602_be3261b85b_b.jpg',
+    'https://live.staticflickr.com/8624/16825122555_3fa958b022_b.jpg'
   ],
   'stocks-and-equities': [
     'https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=1200&auto=format&fit=crop&q=80',
@@ -317,14 +424,38 @@ export const DESK_FALLBACK_POOLS = {
     'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1200&auto=format&fit=crop&q=80',
     'https://images.unsplash.com/photo-1535320903710-d993d3d77d29?w=1200&auto=format&fit=crop&q=80',
     'https://images.unsplash.com/photo-1569025690938-a00729c9e1f9?w=1200&auto=format&fit=crop&q=80',
-    'https://images.unsplash.com/photo-1612010167108-3e6b327405f0?w=1200&auto=format&fit=crop&q=80'
+    'https://images.unsplash.com/photo-1612010167108-3e6b327405f0?w=1200&auto=format&fit=crop&q=80',
+    'https://images.rawpixel.com/editor_1024/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvbnMxODE5LWltYWdlLWt3dnduMWU2LmpwZw.jpg',
+    'https://live.staticflickr.com/44/132198746_a2f53e2ee1_b.jpg',
+    'https://live.staticflickr.com/55/132198840_25ff1bf4db_b.jpg',
+    'https://images.rawpixel.com/editor_1024/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvcHg3Njc0NzEtaW1hZ2Uta3d5b2toOGIuanBn.jpg',
+    'https://images.rawpixel.com/editor_1024/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvbG9jMjAyMDczNjQ1OC1pbWFnZS5qcGc.jpg',
+    'https://images.rawpixel.com/editor_1024/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvbG9jMjAyMDczODEzNi1pbWFnZS5qcGc.jpg',
+    'https://images.rawpixel.com/editor_1024/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvbG9jMjAyMDczNjQ1OS1pbWFnZS5qcGc.jpg',
+    'https://images.rawpixel.com/editor_1024/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvbG9jMjAyMDczNDI2MC1pbWFnZS5qcGc.jpg',
+    'https://cdn.stocksnap.io/img-thumbs/960w/I6XJM4PDE1.jpg',
+    'https://cdn.stocksnap.io/img-thumbs/960w/PWNRDMPYG1.jpg',
+    'https://live.staticflickr.com/4127/5165286348_eb2019dfab_b.jpg',
+    'https://live.staticflickr.com/5218/5526839767_8447099faa_b.jpg'
   ],
   'macro-and-banking': [
     'https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?w=1200&auto=format&fit=crop&q=80',
     'https://images.unsplash.com/photo-1501167786227-4cba60f6d58f?w=1200&auto=format&fit=crop&q=80',
     'https://images.unsplash.com/photo-1444723121867-7a241cacace9?w=1200&auto=format&fit=crop&q=80',
     'https://images.unsplash.com/photo-1580519542036-c47de6196ba5?w=1200&auto=format&fit=crop&q=80',
-    'https://images.unsplash.com/photo-1621981386829-9b458a2cddde?w=1200&auto=format&fit=crop&q=80'
+    'https://images.unsplash.com/photo-1621981386829-9b458a2cddde?w=1200&auto=format&fit=crop&q=80',
+    'https://live.staticflickr.com/4338/36910566446_5eb86051fa_b.jpg',
+    'https://upload.wikimedia.org/wikipedia/commons/9/95/Toronto_Skyline_at_night_2024-08-23.jpg',
+    'https://upload.wikimedia.org/wikipedia/commons/b/b2/Empire_State_Building_Night_Shot_%28256838521%29.jpeg',
+    'https://live.staticflickr.com/3092/2859859616_fff13d165c_b.jpg',
+    'https://live.staticflickr.com/65535/53850602637_08e6d86415_b.jpg',
+    'https://live.staticflickr.com/4207/35498701845_e9eec32bcf_b.jpg',
+    'https://images.rawpixel.com/editor_1024/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvZnJsb25kb25fY2l0eV9za3lsaW5lX25pZ2h0LWltYWdlLWt5Y2djMHc0LmpwZw.jpg',
+    'https://live.staticflickr.com/65535/49179572796_49dec043dc_b.jpg',
+    'https://live.staticflickr.com/4722/26224196568_bde2f2ee10_b.jpg',
+    'https://live.staticflickr.com/4898/45879048151_5bf8655ec7_b.jpg',
+    'https://live.staticflickr.com/65535/40877065723_172f507480_b.jpg',
+    'https://images.rawpixel.com/editor_1024/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDIyLTA5L2xvYzIwMjE3NTYwNTMtaW1hZ2UuanBn.jpg'
   ],
   'indian-markets': [
     'https://images.unsplash.com/photo-1570168007204-dfb528c6958f?w=1200&auto=format&fit=crop&q=80',
@@ -337,7 +468,18 @@ export const DESK_FALLBACK_POOLS = {
   'crypto-and-digital-assets': [
     'https://images.unsplash.com/photo-1621416894569-0f39ed31d247?w=1200&auto=format&fit=crop&q=80',
     'https://images.unsplash.com/photo-1518546305927-5a555bb7020d?w=1200&auto=format&fit=crop&q=80',
-    'https://images.unsplash.com/photo-1639762681485-074b7f938ba0?w=1200&auto=format&fit=crop&q=80'
+    'https://images.unsplash.com/photo-1639762681485-074b7f938ba0?w=1200&auto=format&fit=crop&q=80',
+    'https://cdn.stocksnap.io/img-thumbs/960w/BCEODSCQHF.jpg',
+    'https://live.staticflickr.com/2887/12798144524_a76bf73ef0_b.jpg',
+    'https://live.staticflickr.com/7341/12795733984_4e56611314_b.jpg',
+    'https://live.staticflickr.com/4520/37723569205_d8aaef512f_b.jpg',
+    'https://live.staticflickr.com/4578/37893852474_f78ae54a12_b.jpg',
+    'https://live.staticflickr.com/977/41713888251_a1faa3b85e_b.jpg',
+    'https://live.staticflickr.com/8108/8632995730_0487b35db6_b.jpg',
+    'https://images.rawpixel.com/editor_1024/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvaXM3OTAyLWltYWdlLWt3eXM4bm1rLmpwZw.jpg',
+    'https://live.staticflickr.com/65535/51488976788_8d92acee1a_b.jpg',
+    'https://live.staticflickr.com/65535/51488976308_fbbc4c876e_b.jpg',
+    'https://live.staticflickr.com/65535/51489986219_62f69fd926_b.jpg'
   ],
   'energy-and-commodities': [
     'https://images.rawpixel.com/editor_1024/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDIyLTExL2ZsMzkzMTAwNzUxMy1pbWFnZS5qcGc.jpg',
@@ -370,13 +512,29 @@ export const DESK_FALLBACK_POOLS = {
     'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1200&auto=format&fit=crop&q=80',
     'https://images.unsplash.com/photo-1553877522-43269d4ea984?w=1200&auto=format&fit=crop&q=80',
     'https://images.unsplash.com/photo-1621981386829-9b458a2cddde?w=1200&auto=format&fit=crop&q=80',
-    'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=1200&auto=format&fit=crop&q=80'
+    'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=1200&auto=format&fit=crop&q=80',
+    'https://live.staticflickr.com/4338/36910566446_5eb86051fa_b.jpg',
+    'https://upload.wikimedia.org/wikipedia/commons/9/95/Toronto_Skyline_at_night_2024-08-23.jpg',
+    'https://upload.wikimedia.org/wikipedia/commons/b/b2/Empire_State_Building_Night_Shot_%28256838521%29.jpeg',
+    'https://live.staticflickr.com/4207/35498701845_e9eec32bcf_b.jpg',
+    'https://images.rawpixel.com/editor_1024/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDIyLTA5L2xvYzIwMjE3NTYwNTMtaW1hZ2UuanBn.jpg',
+    'https://cdn.stocksnap.io/img-thumbs/960w/I6XJM4PDE1.jpg',
+    'https://cdn.stocksnap.io/img-thumbs/960w/PWNRDMPYG1.jpg',
+    'https://live.staticflickr.com/5218/5526839767_8447099faa_b.jpg'
   ],
   'policy-and-ratecuts': [
     'https://images.unsplash.com/photo-1501167786227-4cba60f6d58f?w=1200&auto=format&fit=crop&q=80',
     'https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?w=1200&auto=format&fit=crop&q=80',
     'https://images.unsplash.com/photo-1444723121867-7a241cacace9?w=1200&auto=format&fit=crop&q=80',
-    'https://images.unsplash.com/photo-1580519542036-c47de6196ba5?w=1200&auto=format&fit=crop&q=80'
+    'https://images.unsplash.com/photo-1580519542036-c47de6196ba5?w=1200&auto=format&fit=crop&q=80',
+    'https://images.unsplash.com/photo-1621981386829-9b458a2cddde?w=1200&auto=format&fit=crop&q=80',
+    'https://live.staticflickr.com/65535/49179572796_49dec043dc_b.jpg',
+    'https://live.staticflickr.com/4722/26224196568_bde2f2ee10_b.jpg',
+    'https://live.staticflickr.com/4898/45879048151_5bf8655ec7_b.jpg',
+    'https://live.staticflickr.com/65535/40877065723_172f507480_b.jpg',
+    'https://live.staticflickr.com/65535/53850602637_08e6d86415_b.jpg',
+    'https://live.staticflickr.com/3092/2859859616_fff13d165c_b.jpg',
+    'https://images.rawpixel.com/editor_1024/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvZnJsb25kb25fY2l0eV9za3lsaW5lX25pZ2h0LWltYWdlLWt5Y2djMHc0LmpwZw.jpg'
   ],
   'india': [
     'https://images.unsplash.com/photo-1532375810709-75b1da00537c?w=1200&auto=format&fit=crop&q=80',
@@ -403,6 +561,23 @@ export const DESK_FALLBACK_POOLS = {
   'cricket-and-sports': [
     'https://images.unsplash.com/photo-1531415074968-036ba1b575da?w=1200&auto=format&fit=crop&q=80',
     'https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?w=1200&auto=format&fit=crop&q=80',
+    'https://upload.wikimedia.org/wikipedia/commons/a/ad/Raipur_international_Cricket_stadium_2.png',
+    'https://upload.wikimedia.org/wikipedia/commons/6/6d/Raipur_International_Cricket_Stadium.png',
+    'https://live.staticflickr.com/2826/34111764561_2f4a881956_b.jpg',
+    'https://upload.wikimedia.org/wikipedia/commons/4/4f/Cricket_pitch_Ardingly_College.jpg',
+    'https://cdn.stocksnap.io/img-thumbs/960w/UBTHHULIFA.jpg',
+    'https://live.staticflickr.com/589/21482512802_e67dce196e_b.jpg',
+    'https://live.staticflickr.com/8043/8394616378_1a360718fc_b.jpg',
+    'https://live.staticflickr.com/65535/50032703797_b8cb845620_b.jpg',
+    'https://live.staticflickr.com/774/22052516209_b70f76b683_b.jpg',
+    'https://live.staticflickr.com/8440/7946398044_ae931328fa_b.jpg',
+    'https://live.staticflickr.com/8029/7946393440_01e3bc23b7_b.jpg',
+    'https://live.staticflickr.com/65535/51936152889_20d81f3ccd_b.jpg',
+    'https://live.staticflickr.com/65535/51974001051_45f6d51a74_b.jpg',
+    'https://live.staticflickr.com/8517/29083115172_9f48652a06_b.jpg',
+    'https://cdn.stocksnap.io/img-thumbs/960w/A4XHGDNAFO.jpg',
+    'https://cdn.stocksnap.io/img-thumbs/960w/DB8EINT6SU.jpg',
+    'https://live.staticflickr.com/7443/9320845849_4ea7da5a4a_b.jpg',
     'https://images.unsplash.com/photo-1461896836934-ffe607ba8211?w=1200&auto=format&fit=crop&q=80',
     'https://images.unsplash.com/photo-1517649763962-0c623066013b?w=1200&auto=format&fit=crop&q=80'
   ],
@@ -522,11 +697,22 @@ export function isUnsplashAligned(headline, categorySlug, imageUrl) {
 export function resolveEditorialImage(headline, categorySlug = 'trending', usedImages = new Set()) {
   const matchedRules = getMatchingTopicRules(headline);
   const deskPool = DESK_FALLBACK_POOLS[categorySlug] || DESK_FALLBACK_POOLS['trending'];
+  const sportsRuleIds = new Set(['cricket', 'football', 'motorsport', 'sports']);
+  const deskRuleWhitelist = {
+    'cricket-and-sports': sportsRuleIds,
+    'crypto-and-digital-assets': new Set(['crypto', 'cybersecurity', 'datacenters']),
+    'ai-and-frontier-tech': new Set(['ai-robotics', 'semiconductors', 'datacenters', 'cybersecurity', 'consumer-tech'])
+  };
+
+  // Keep domain-specific desks strictly within domain-aligned visual rules even when generic words appear
+  const allowedIds = deskRuleWhitelist[categorySlug];
+  const effectiveRules = allowedIds
+    ? matchedRules.filter(r => allowedIds.has(r.id))
+    : matchedRules;
 
   // Determine the strict relevant pool:
-  // If topic rules matched, stay inside the top-scoring topic rule(s) first (never drop to generic 'trending')
-  const strictPool = matchedRules.length > 0
-    ? Array.from(new Set(matchedRules[0].images))
+  const strictPool = effectiveRules.length > 0
+    ? Array.from(new Set(effectiveRules[0].images))
     : Array.from(new Set(deskPool));
 
   // 1. Prefer an unused image from the primary matched topic rule (or desk pool if no topic matched)
@@ -538,8 +724,8 @@ export function resolveEditorialImage(headline, categorySlug = 'trending', usedI
   }
 
   // 2. If there are secondary tied/matched topic rules, check unused images there
-  if (matchedRules.length > 1) {
-    for (const rule of matchedRules.slice(1)) {
+  if (effectiveRules.length > 1) {
+    for (const rule of effectiveRules.slice(1)) {
       for (const img of rule.images) {
         if (!usedImages.has(img)) {
           usedImages.add(img);

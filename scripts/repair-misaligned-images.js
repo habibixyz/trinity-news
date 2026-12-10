@@ -217,13 +217,13 @@ async function main() {
       heroRepairReasons.set(idx, 'missing-hero');
       return;
     }
+    if (isUnsplashAligned(a.title, a.categorySlug, img)) {
+      keptHeroIndices.add(idx);
+      usedImages.add(img);
+      return;
+    }
     if (img.includes('images.unsplash.com')) {
-      if (isUnsplashAligned(a.title, a.categorySlug, img)) {
-        keptHeroIndices.add(idx);
-        usedImages.add(img);
-      } else {
-        heroRepairReasons.set(idx, 'misaligned-unsplash');
-      }
+      heroRepairReasons.set(idx, 'misaligned-unsplash');
       return;
     }
     if (img.includes('wikimedia.org')) {

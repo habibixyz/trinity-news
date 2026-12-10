@@ -291,20 +291,29 @@ export class NewsScraperService {
   }
 
   extractImage(category, title, idx) {
-    // Use copyright-safe Unsplash editorial photography aligned with category & headline
+    // Use copyright-safe editorial photography aligned with category & headline
     const text = `${title || ''}`.toLowerCase();
-    if (/\b(bitcoin|ethereum|crypto|solana|blockchain|token)\b/.test(text) || category === 'Crypto & Digital Assets') {
+    if (/\b(bitcoin|ethereum|crypto|solana|blockchain|token|btc|eth|stablecoin|defi)\b/.test(text) || category === 'Crypto & Digital Assets') {
       const pool = [
         'https://images.unsplash.com/photo-1621416894569-0f39ed31d247?w=800&auto=format&fit=crop&q=80',
         'https://images.unsplash.com/photo-1518546305927-5a555bb7020d?w=800&auto=format&fit=crop&q=80',
-        'https://images.unsplash.com/photo-1639762681485-074b7f938ba0?w=800&auto=format&fit=crop&q=80'
+        'https://images.unsplash.com/photo-1639762681485-074b7f938ba0?w=800&auto=format&fit=crop&q=80',
+        'https://cdn.stocksnap.io/img-thumbs/960w/BCEODSCQHF.jpg',
+        'https://live.staticflickr.com/4520/37723569205_d8aaef512f_b.jpg',
+        'https://live.staticflickr.com/4578/37893852474_f78ae54a12_b.jpg',
+        'https://live.staticflickr.com/977/41713888251_a1faa3b85e_b.jpg',
+        'https://images.rawpixel.com/editor_1024/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvaXM3OTAyLWltYWdlLWt3eXM4bm1rLmpwZw.jpg'
       ];
       return pool[idx % pool.length];
     }
-    if (/\b(ai|artificial intelligence|nvidia|chip|semiconductor|openai|openai|cloud)\b/.test(text)) {
+    if (/\b(ai|artificial intelligence|nvidia|chip|semiconductor|openai|anthropic|cloud|robot|data center)\b/.test(text) || category === 'AI & Frontier Tech') {
       const pool = [
         'https://images.unsplash.com/photo-1518770660439-4636190af475?w=800&auto=format&fit=crop&q=80',
-        'https://images.unsplash.com/photo-1620712943543-bcc4688e7485?w=800&auto=format&fit=crop&q=80'
+        'https://images.unsplash.com/photo-1620712943543-bcc4688e7485?w=800&auto=format&fit=crop&q=80',
+        'https://cdn.stocksnap.io/img-thumbs/960w/PUWNNLCU1C.jpg',
+        'https://images.rawpixel.com/editor_1024/cHJpdmF0ZS9zdGF0aWMvaW1hZ2Uvd2Vic2l0ZS8yMDIyLTA0L2xyL3B4NzE4NTktaW1hZ2Uta3d2djc0czIuanBn.jpg',
+        'https://cdn.stocksnap.io/img-thumbs/960w/WUBMLJRYEK.jpg',
+        'https://live.staticflickr.com/65535/55501146373_053b565cb9_b.jpg'
       ];
       return pool[idx % pool.length];
     }
@@ -312,16 +321,31 @@ export class NewsScraperService {
       return 'https://live.staticflickr.com/2944/15388333746_25b28c2b3d_b.jpg';
     }
     if (category === 'Private Equity & VC') {
-      return 'https://images.unsplash.com/photo-1553877522-43269d4ea984?w=800&auto=format&fit=crop&q=80';
+      const pePool = [
+        'https://images.unsplash.com/photo-1553877522-43269d4ea984?w=800&auto=format&fit=crop&q=80',
+        'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=800&auto=format&fit=crop&q=80',
+        'https://cdn.stocksnap.io/img-thumbs/960w/I6XJM4PDE1.jpg'
+      ];
+      return pePool[idx % pePool.length];
     }
     if (category === 'Macro & Banking') {
-      return 'https://images.unsplash.com/photo-1501167786227-4cba60f6d58f?w=800&auto=format&fit=crop&q=80';
+      const macroPool = [
+        'https://images.unsplash.com/photo-1501167786227-4cba60f6d58f?w=800&auto=format&fit=crop&q=80',
+        'https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?w=800&auto=format&fit=crop&q=80',
+        'https://live.staticflickr.com/65535/49179572796_49dec043dc_b.jpg',
+        'https://live.staticflickr.com/4722/26224196568_bde2f2ee10_b.jpg',
+        'https://images.rawpixel.com/editor_1024/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDIyLTA5L2xvYzIwMjE3NTYwNTMtaW1hZ2UuanBn.jpg'
+      ];
+      return macroPool[idx % macroPool.length];
     }
 
     const defaults = [
       'https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=800&auto=format&fit=crop&q=80',
       'https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f?w=800&auto=format&fit=crop&q=80',
-      'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=800&auto=format&fit=crop&q=80'
+      'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=800&auto=format&fit=crop&q=80',
+      'https://images.rawpixel.com/editor_1024/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvbnMxODE5LWltYWdlLWt3dnduMWU2LmpwZw.jpg',
+      'https://live.staticflickr.com/44/132198746_a2f53e2ee1_b.jpg',
+      'https://images.rawpixel.com/editor_1024/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvcHg3Njc0NzEtaW1hZ2Uta3d5b2toOGIuanBn.jpg'
     ];
     return defaults[idx % defaults.length];
   }

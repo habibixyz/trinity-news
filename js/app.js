@@ -1534,7 +1534,16 @@ class TrinityMarketsApp {
       'crypto-and-digital-assets': [
         'https://images.unsplash.com/photo-1621416894569-0f39ed31d247?w=900&auto=format&fit=crop&q=85',
         'https://images.unsplash.com/photo-1518546305927-5a555bb7020d?w=900&auto=format&fit=crop&q=85',
-        'https://images.unsplash.com/photo-1639762681485-074b7f938ba0?w=900&auto=format&fit=crop&q=85'
+        'https://images.unsplash.com/photo-1639762681485-074b7f938ba0?w=900&auto=format&fit=crop&q=85',
+        'https://cdn.stocksnap.io/img-thumbs/960w/BCEODSCQHF.jpg',
+        'https://live.staticflickr.com/2887/12798144524_a76bf73ef0_b.jpg',
+        'https://live.staticflickr.com/7341/12795733984_4e56611314_b.jpg',
+        'https://live.staticflickr.com/4520/37723569205_d8aaef512f_b.jpg',
+        'https://live.staticflickr.com/4578/37893852474_f78ae54a12_b.jpg',
+        'https://live.staticflickr.com/977/41713888251_a1faa3b85e_b.jpg',
+        'https://live.staticflickr.com/8108/8632995730_0487b35db6_b.jpg',
+        'https://images.rawpixel.com/editor_1024/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvaXM3OTAyLWltYWdlLWt3eXM4bm1rLmpwZw.jpg',
+        'https://live.staticflickr.com/65535/51488976788_8d92acee1a_b.jpg'
       ],
       'ai-and-frontier-tech': [
         'https://images.unsplash.com/photo-1620712943543-bcc4688e7485?w=900&auto=format&fit=crop&q=85',
@@ -1542,20 +1551,57 @@ class TrinityMarketsApp {
         'https://images.unsplash.com/photo-1677442136019-21780ecad995?w=900&auto=format&fit=crop&q=85',
         'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=900&auto=format&fit=crop&q=85',
         'https://images.unsplash.com/photo-1531297484001-80022131f5a1?w=900&auto=format&fit=crop&q=85',
-        'https://images.unsplash.com/photo-1518770660439-4636190af475?w=900&auto=format&fit=crop&q=85'
+        'https://images.unsplash.com/photo-1518770660439-4636190af475?w=900&auto=format&fit=crop&q=85',
+        'https://cdn.stocksnap.io/img-thumbs/960w/PUWNNLCU1C.jpg',
+        'https://images.rawpixel.com/editor_1024/cHJpdmF0ZS9zdGF0aWMvaW1hZ2Uvd2Vic2l0ZS8yMDIyLTA0L2xyL3B4NzE4NTktaW1hZ2Uta3d2djc0czIuanBn.jpg',
+        'https://cdn.stocksnap.io/img-thumbs/960w/WUBMLJRYEK.jpg',
+        'https://live.staticflickr.com/65535/55501146373_053b565cb9_b.jpg',
+        'https://live.staticflickr.com/65535/55166489144_0afbb227c9_b.jpg',
+        'https://live.staticflickr.com/8624/16825122555_3fa958b022_b.jpg'
       ],
       'stocks-and-equities': [
         'https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=900&auto=format&fit=crop&q=85',
         'https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f?w=900&auto=format&fit=crop&q=85',
         'https://images.unsplash.com/photo-1535320903710-d993d3d77d29?w=900&auto=format&fit=crop&q=85',
         'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=900&auto=format&fit=crop&q=85',
-        'https://images.unsplash.com/photo-1612010167108-3e6b327405f0?w=900&auto=format&fit=crop&q=85'
+        'https://images.unsplash.com/photo-1612010167108-3e6b327405f0?w=900&auto=format&fit=crop&q=85',
+        'https://images.rawpixel.com/editor_1024/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvbnMxODE5LWltYWdlLWt3dnduMWU2LmpwZw.jpg',
+        'https://live.staticflickr.com/44/132198746_a2f53e2ee1_b.jpg',
+        'https://images.rawpixel.com/editor_1024/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvcHg3Njc0NzEtaW1hZ2Uta3d5b2toOGIuanBn.jpg',
+        'https://cdn.stocksnap.io/img-thumbs/960w/I6XJM4PDE1.jpg',
+        'https://live.staticflickr.com/4127/5165286348_eb2019dfab_b.jpg',
+        'https://live.staticflickr.com/5218/5526839767_8447099faa_b.jpg'
       ],
       'macro-and-banking': [
         'https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?w=900&auto=format&fit=crop&q=85',
         'https://images.unsplash.com/photo-1501167786227-4cba60f6d58f?w=900&auto=format&fit=crop&q=85',
         'https://images.unsplash.com/photo-1444723121867-7a241cacace9?w=900&auto=format&fit=crop&q=85',
-        'https://images.unsplash.com/photo-1580519542036-c47de6196ba5?w=900&auto=format&fit=crop&q=85'
+        'https://images.unsplash.com/photo-1580519542036-c47de6196ba5?w=900&auto=format&fit=crop&q=85',
+        'https://live.staticflickr.com/4338/36910566446_5eb86051fa_b.jpg',
+        'https://live.staticflickr.com/65535/49179572796_49dec043dc_b.jpg',
+        'https://live.staticflickr.com/4722/26224196568_bde2f2ee10_b.jpg',
+        'https://live.staticflickr.com/65535/53850602637_08e6d86415_b.jpg',
+        'https://images.rawpixel.com/editor_1024/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDIyLTA5L2xvYzIwMjE3NTYwNTMtaW1hZ2UuanBn.jpg'
+      ],
+      'banking-and-fintech': [
+        'https://images.unsplash.com/photo-1501167786227-4cba60f6d58f?w=900&auto=format&fit=crop&q=85',
+        'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=900&auto=format&fit=crop&q=85',
+        'https://images.unsplash.com/photo-1553877522-43269d4ea984?w=900&auto=format&fit=crop&q=85',
+        'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=900&auto=format&fit=crop&q=85',
+        'https://live.staticflickr.com/4338/36910566446_5eb86051fa_b.jpg',
+        'https://live.staticflickr.com/4207/35498701845_e9eec32bcf_b.jpg',
+        'https://images.rawpixel.com/editor_1024/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDIyLTA5L2xvYzIwMjE3NTYwNTMtaW1hZ2UuanBn.jpg',
+        'https://cdn.stocksnap.io/img-thumbs/960w/PWNRDMPYG1.jpg'
+      ],
+      'policy-and-ratecuts': [
+        'https://images.unsplash.com/photo-1501167786227-4cba60f6d58f?w=900&auto=format&fit=crop&q=85',
+        'https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?w=900&auto=format&fit=crop&q=85',
+        'https://images.unsplash.com/photo-1444723121867-7a241cacace9?w=900&auto=format&fit=crop&q=85',
+        'https://images.unsplash.com/photo-1580519542036-c47de6196ba5?w=900&auto=format&fit=crop&q=85',
+        'https://live.staticflickr.com/65535/49179572796_49dec043dc_b.jpg',
+        'https://live.staticflickr.com/4722/26224196568_bde2f2ee10_b.jpg',
+        'https://live.staticflickr.com/4898/45879048151_5bf8655ec7_b.jpg',
+        'https://live.staticflickr.com/65535/40877065723_172f507480_b.jpg'
       ],
       'energy-and-commodities': [
         'https://images.rawpixel.com/editor_1024/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDIyLTExL2ZsMzkzMTAwNzUxMy1pbWFnZS5qcGc.jpg',
@@ -1565,7 +1611,15 @@ class TrinityMarketsApp {
       ],
       'cricket-and-sports': [
         'https://images.unsplash.com/photo-1531415074968-036ba1b575da?w=900&auto=format&fit=crop&q=85',
+        'https://upload.wikimedia.org/wikipedia/commons/a/ad/Raipur_international_Cricket_stadium_2.png',
+        'https://cdn.stocksnap.io/img-thumbs/960w/UBTHHULIFA.jpg',
+        'https://live.staticflickr.com/65535/50032703797_b8cb845620_b.jpg',
         'https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?w=900&auto=format&fit=crop&q=85',
+        'https://live.staticflickr.com/65535/51936152889_20d81f3ccd_b.jpg',
+        'https://live.staticflickr.com/8517/29083115172_9f48652a06_b.jpg',
+        'https://cdn.stocksnap.io/img-thumbs/960w/A4XHGDNAFO.jpg',
+        'https://upload.wikimedia.org/wikipedia/commons/6/6d/Raipur_International_Cricket_Stadium.png',
+        'https://live.staticflickr.com/774/22052516209_b70f76b683_b.jpg',
         'https://images.unsplash.com/photo-1461896836934-ffe607ba8211?w=900&auto=format&fit=crop&q=85',
         'https://images.unsplash.com/photo-1517649763962-0c623066013b?w=900&auto=format&fit=crop&q=85'
       ],
@@ -1809,6 +1863,7 @@ class TrinityMarketsApp {
     `;
   }
 
+
   renderArticlePartnerOffer(article) {
     if (!article) return '';
     const isCryptoDesk = article.categorySlug === 'crypto-and-digital-assets';
@@ -1877,6 +1932,7 @@ class TrinityMarketsApp {
         </aside>
       `;
     }
+
     return '';
   }
 
@@ -1964,10 +2020,17 @@ class TrinityMarketsApp {
     const catSlug = article.categorySlug || 'stocks-and-equities';
     const safeAuthor = this.getSafeAuthor(article.author);
 
-    // Get 3 related articles
+    // Get 3 related articles in same category
     const related = this.getAllArticles()
       .filter(a => a.id !== article.id && (a.category === article.category || a.categorySlug === catSlug))
       .slice(0, 3);
+
+    // Get 4 distinct cross-desk recommendations (never duplicating current article or "More from ..." list)
+    const shownRecIds = new Set([article.id, ...related.map(r => r.id)]);
+    const allWithImages = this.getAllArticles().filter(a => !shownRecIds.has(a.id) && a.image);
+    const crossDesk = allWithImages.filter(a => a.categorySlug !== catSlug);
+    const sameDeskExtra = allWithImages.filter(a => a.categorySlug === catSlug);
+    const recommendedArticles = [...crossDesk, ...sameDeskExtra].slice(0, 4);
 
     // Get next/prev articles in the same category
     const sameCategory = this.getAllArticles().filter(a => a.categorySlug === catSlug);
@@ -2155,7 +2218,7 @@ class TrinityMarketsApp {
               </div>
             </div>
             <div class="recommended-grid">
-              ${this.getAllArticles().filter(a => a.id !== article.id && a.image).slice(0, 4).map(rec => `
+              ${recommendedArticles.map(rec => `
                 <a href="#/article/${rec.slug || rec.id}" class="recommended-card">
                   <img src="${rec.image}" alt="${this.escapeHtml(rec.title)}" loading="lazy">
                   <div class="recommended-card-body">

@@ -85,11 +85,12 @@ export class MarketService {
 
     if (this.onUpdate) this.onUpdate(this.data, { isSyncing: true, lastUpdated: this.lastUpdated });
 
-    // Run all three sources in parallel — each gracefully degrades if it fails
+    // Run all live sources in parallel — each gracefully degrades if it fails
     await Promise.allSettled([
       this.fetchCryptoFromCoinGecko(),
       this.fetchStocksFromAlphaVantage(),
-      this.fetchForexFromOpenER()
+      this.fetchForexFromOpenER(),
+      this.fetchFromTrinityTelemetry()
     ]);
 
     this.lastUpdated = new Date();
@@ -373,6 +374,57 @@ export class MarketService {
       console.log('[TRINITY] ✅ Forex rates updated (EUR/USD, USD/INR)');
     } catch (e) {
       console.warn('[TRINITY] Forex fetch failed:', e.message);
+    }
+  }
+
+  /* ==================== SOURCE 4: Live TRINITY9 Telemetry Feed (Indices, Gold, Oil, Yields, DXY) ==================== */
+  async fetchFromTrinityTelemetry() {
+    try {
+      let data = null;
+      try {
+        const res = await fetch('/api/telemetry', { cache: 'no-store', signal: AbortSignal.timeout(4500) });
+        if (res.ok) data = await res.json();
+      } catch {}
+      if (!data || data.error) {
+        const staticRes = await fetch(`data/live-telemetry.json?t=${Date.now()}`, { cache: 'no-store', signal: AbortSignal.timeout(4500) });
+        if (staticRes.ok) data = await staticRes.json();
+      }
+      if (!data || data.error) return;
+
+      const patch = (sym, rawVal, formattedVal, chgPct) => {
+        if (!Number.isFinite(rawVal)) return;
+        const target = this.data.find(m => m.symbol === sym);
+        if (!target) return;
+        target.direction = rawVal >= target.rawPrice ? 'up' : 'down';
+        target.rawPrice = rawVal;
+        target.value = formattedVal;
+        if (Number.isFinite(chgPct)) {
+          target.change = `${chgPct >= 0 ? '+' : ''}${chgPct.toFixed(2)}%`;
+          target.positive = chgPct >= 0;
+        }
+        target.lastTick = Date.now();
+        target.dataSource = 'TRINITY9 Telemetry Live';
+      };
+
+      const idxBySym = new Map((data.worldIndices || []).map(i => [i.symbol, i]));
+      const sp = idxBySym.get('^GSPC');
+      if (sp) patch('SP500', parseFloat(String(sp.priceFormatted).replace(/[^0-9.-]/g, '')), sp.priceFormatted, sp.changePct);
+      const nq = idxBySym.get('^IXIC');
+      if (nq) patch('NASDAQ', parseFloat(String(nq.priceFormatted).replace(/[^0-9.-]/g, '')), nq.priceFormatted, nq.changePct);
+      const nf = idxBySym.get('^NSEI');
+      if (nf) patch('NIFTY50', parseFloat(String(nf.priceFormatted).replace(/[^0-9.-]/g, '')), nf.priceFormatted, nf.changePct);
+      const sx = idxBySym.get('^BSESN');
+      if (sx) patch('SENSEX', parseFloat(String(sx.priceFormatted).replace(/[^0-9.-]/g, '')), sx.priceFormatted, sx.changePct);
+
+      const m = data.macro || {};
+      if (m.gold?.price) patch('GOLD', m.gold.price, `$${Number(m.gold.price).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`, m.gold.chgPct);
+      if (m.oil?.price) patch('OIL', m.oil.price, `$${Number(m.oil.price).toFixed(2)}`, m.oil.chgPct);
+      if (m.dxy?.price) patch('DXY', m.dxy.price, Number(m.dxy.price).toFixed(2), m.dxy.chgPct);
+      if (Number.isFinite(m.us10y)) patch('US10Y', m.us10y, `${m.us10y.toFixed(3)}%`);
+      if (Number.isFinite(m.india10y)) patch('IN10Y', m.india10y, `${m.india10y.toFixed(3)}%`);
+      if (Number.isFinite(m.usdInr)) patch('USD-INR', m.usdInr, m.usdInr.toFixed(2));
+    } catch (e) {
+      console.warn('[TRINITY] Telemetry sync warning:', e.message);
     }
   }
 
