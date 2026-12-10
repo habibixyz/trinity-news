@@ -3024,6 +3024,32 @@ body.sidebar-collapsed .topbar-brand {
   line-height: 1.6;
 }
 
+.footer-social-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  margin-top: 0.75rem;
+  padding: 0.36rem 0.78rem;
+  border-radius: 9999px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-card);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: border-color var(--transition-fast), color var(--transition-fast), transform 0.1s ease;
+}
+
+.footer-social-pill:hover {
+  border-color: #10b981;
+  color: #10b981;
+}
+
+.footer-social-pill:active {
+  transform: scale(0.97);
+}
+
 .footer-heading {
   font-family: var(--font-mono);
   font-size: 0.78rem;

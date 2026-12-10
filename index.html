@@ -25,7 +25,7 @@
 
   <!-- Twitter Card Meta Tags -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:site" content="@trinity9news">
+  <meta name="twitter:site" content="@Trinity9labs">
   <meta name="twitter:title" id="meta-tw-title"
     content="TRINITY9 | Breaking News, India, World, Markets, Tech, Sports &amp; Entertainment">
   <meta name="twitter:description" id="meta-tw-desc"
@@ -46,7 +46,10 @@
         "@type": "NewsMediaOrganization",
         "name": "TRINITY9",
         "url": "https://www.trinity9.online",
-        "logo": "https://www.trinity9.online/logo.png",
+        "logo": "https://www.trinity9.online/assets/trinity9-mark.svg",
+        "sameAs": [
+          "https://x.com/Trinity9labs"
+        ],
         "description": "24/7 breaking news and intelligence across India, World, Politics, Finance, Crypto, Stocks, Bollywood, Hollywood, Sports & Auto."
       },
       {
@@ -84,8 +87,8 @@
     crossorigin="anonymous"></script>
 
   <!-- Main Stylesheet (root-absolute + automatic retry fallback) -->
-  <link id="trinityMainStylesheet" rel="stylesheet" href="/styles/main.css?v=31.5"
-    onerror="if(!this.dataset.retried){this.dataset.retried='1';this.href='/styles/main.css?v=31.5&amp;t='+Date.now();}">
+  <link id="trinityMainStylesheet" rel="stylesheet" href="/styles/main.css?v=31.6"
+    onerror="if(!this.dataset.retried){this.dataset.retried='1';this.href='/styles/main.css?v=31.6&amp;t='+Date.now();}">
   <link rel="icon" type="image/svg+xml" href="/assets/trinity9-mark.svg">
 
   <!-- Vercel Web Analytics -->
@@ -344,6 +347,14 @@
             <line x1="12" y1="8" x2="12.01" y2="8" />
           </svg>
           <span>About TRINITY9</span>
+        </a>
+
+        <a href="https://x.com/Trinity9labs" target="_blank" rel="noopener noreferrer" class="sidebar-link">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path
+              d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.742l7.735-8.835L1.254 2.25H8.08l4.259 5.63zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+          </svg>
+          <span>Follow on X</span>
         </a>
 
         <a href="#/settings" class="sidebar-link" data-route="settings">
@@ -714,6 +725,13 @@
           </div>
           <p class="footer-brand-desc">24/7 breaking news and global intelligence across India, World, Politics,
             Finance, Crypto, Stocks, Entertainment, Sports, Tech &amp; Auto.</p>
+          <a href="https://x.com/Trinity9labs" target="_blank" rel="noopener noreferrer" class="footer-social-pill">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path
+                d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.742l7.735-8.835L1.254 2.25H8.08l4.259 5.63zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+            </svg>
+            <span>Follow @Trinity9labs on X</span>
+          </a>
         </div>
         <div>
           <div class="footer-heading">News Desks</div>
@@ -755,7 +773,9 @@
       <div class="footer-bottom-bar">
         <div>&copy; 2026 TRINITY9 (trinity9.online). All rights reserved. Informational purposes only &middot; Not
           financial or legal advice.</div>
-        <div>TRINITY9 Editorial Desk &middot; <a href="mailto:tanizcoldz@gmail.com"
+        <div>TRINITY9 Editorial Desk &middot; <a href="https://x.com/Trinity9labs" target="_blank"
+            rel="noopener noreferrer" style="color:inherit;text-decoration:underline;">@Trinity9labs on X</a> &middot;
+          <a href="mailto:tanizcoldz@gmail.com"
             style="color:inherit;text-decoration:underline;">tanizcoldz@gmail.com</a></div>
       </div>
     </footer>
@@ -919,7 +939,7 @@
   </nav>
 
   <!-- Scripts -->
-  <script type="module" src="/js/app.js?v=31.5"></script>
+  <script type="module" src="/js/app.js?v=31.6"></script>
 
   <!-- Sidebar toggle script (inline, no module dependency) -->
   <script>
@@ -968,7 +988,7 @@
           closeSidebar();
         }
       });
-  })();
+    })();
   </script>
 </body>
 

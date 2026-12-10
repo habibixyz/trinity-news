@@ -1497,7 +1497,8 @@ function generateSeoFiles(articles, desks, newArticles = articles) {
             '@type': 'NewsMediaOrganization',
             name: 'TRINITY9',
             url: baseUrl,
-            logo: { '@type': 'ImageObject', url: `${baseUrl}/logo.png` }
+            sameAs: ['https://x.com/Trinity9labs'],
+            logo: { '@type': 'ImageObject', url: `${baseUrl}/assets/trinity9-mark.svg` }
           }
         },
         {
@@ -1532,7 +1533,7 @@ function generateSeoFiles(articles, desks, newArticles = articles) {
   <meta property="article:published_time" content="${xmlEscape(a.publishedIso || nowIso)}">
   <meta property="article:section" content="${xmlEscape(a.category || 'News')}">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:site" content="@trinity9news">
+  <meta name="twitter:site" content="@Trinity9labs">
   <meta name="twitter:title" content="${xmlEscape(a.title)}">
   <meta name="twitter:description" content="${xmlEscape(metaDesc)}">
   <meta name="twitter:image" content="${xmlEscape(heroImg)}">
@@ -1567,7 +1568,7 @@ function generateSeoFiles(articles, desks, newArticles = articles) {
   </article>
   <footer style="margin-top:2.5rem;padding-top:1rem;border-top:1px solid var(--border-subtle);display:flex;justify-content:space-between;flex-wrap:wrap;gap:0.5rem;font-size:0.8rem;color:var(--text-muted);">
     <span>&copy; 2026 TRINITY9</span>
-    <span><a href="/archive.html" style="color:inherit;text-decoration:none;">Archive</a> &middot; <a href="/disclaimer.html" style="color:inherit;text-decoration:none;">Disclaimer</a> &middot; <a href="/" style="color:#10b981;text-decoration:none;">Back to Top News &rarr;</a></span>
+    <span><a href="https://x.com/Trinity9labs" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:none;">@Trinity9labs on X</a> &middot; <a href="/archive.html" style="color:inherit;text-decoration:none;">Archive</a> &middot; <a href="/disclaimer.html" style="color:inherit;text-decoration:none;">Disclaimer</a> &middot; <a href="/" style="color:#10b981;text-decoration:none;">Back to Top News &rarr;</a></span>
   </footer>
 </body>
 </html>`;

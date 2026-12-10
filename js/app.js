@@ -471,7 +471,10 @@ class TrinityMarketsApp {
           "@type": "NewsMediaOrganization",
           "name": "TRINITY9",
           "url": "https://www.trinity9.online",
-          "logo": "https://www.trinity9.online/logo.png",
+          "logo": "https://www.trinity9.online/assets/trinity9-mark.svg",
+          "sameAs": [
+            "https://x.com/Trinity9labs"
+          ],
           "description": description
         };
         jsonLdScript.textContent = JSON.stringify(schemaData, null, 2);
@@ -749,8 +752,8 @@ class TrinityMarketsApp {
           <h3>Editorial Standards &amp; Independence</h3>
           <p>Our publication pipeline monitors live international wires and market telemetry continuously, synthesizing primary events into original structured briefings with verified public-domain or properly licensed photography.</p>
           <p>All journalism and telemetry is strictly informational and does not constitute investment, legal, or tax advice. Reader-supported partner links are always labeled <em>Sponsored</em> with transparent disclosure.</p>
-          <h3>Ownership, Corrections &amp; Contact</h3>
-          <p>Have a news tip, correction request, partnership inquiry, or takedown notice? Write directly to our editorial desk at <a href="mailto:tanizcoldz@gmail.com">tanizcoldz@gmail.com</a>.</p>
+          <h3>Ownership, Social &amp; Contact</h3>
+          <p>Follow live dispatches on X at <a href="https://x.com/Trinity9labs" target="_blank" rel="noopener noreferrer">@Trinity9labs</a>, or write directly to our editorial desk at <a href="mailto:tanizcoldz@gmail.com">tanizcoldz@gmail.com</a> for tips, corrections, or partnerships.</p>
         `
       },
       privacy: {
@@ -794,6 +797,7 @@ class TrinityMarketsApp {
         body: `
           <p>We welcome news tips, correction requests, DMCA/copyright notices, and advertising inquiries.</p>
           <ul>
+            <li><strong>X (Twitter)</strong>: <a href="https://x.com/Trinity9labs" target="_blank" rel="noopener noreferrer">@Trinity9labs</a></li>
             <li><strong>Editorial &amp; Corrections</strong>: <a href="mailto:tanizcoldz@gmail.com">tanizcoldz@gmail.com</a></li>
             <li><strong>Website</strong>: <a href="https://www.trinity9.online">https://www.trinity9.online</a></li>
           </ul>
