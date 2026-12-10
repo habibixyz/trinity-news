@@ -74,6 +74,10 @@ class TrinityMarketsApp {
     );
     this.chartService = new ChartService();
     this.explainMoveService = new ExplainMoveService(this.marketService);
+    this.scrollPositions = {};
+    this.routeHistoryStack = [];
+    this._returningViaBack = false;
+    this._suppressScrollSave = false;
     if (typeof window !== 'undefined' && typeof document !== 'undefined') {
       this.init();
     }
@@ -87,11 +91,22 @@ class TrinityMarketsApp {
     this.setupEventListeners();
     this.initCookieNotice();
     this.initGlobalImageFallback();
+    this.initGlobalCardNavigation();
 
     // Kick off daily edition load immediately and retain promise for direct link resolvers
     this.articlesLoadPromise = this.loadGeminiArticles().catch(err => console.warn('[TRINITY AI]', err));
 
-    // Initialize Router immediately so all tabs and navigation work
+    // Initialize Router + passive scroll position memory
+    window.addEventListener('scroll', () => {
+      if (this._suppressScrollSave) return;
+      const key = this.state.currentRoute || '';
+      if (!key.startsWith('article/')) {
+        this.scrollPositions[key] = window.scrollY;
+      }
+    }, { passive: true });
+    window.addEventListener('popstate', () => {
+      this._returningViaBack = true;
+    });
     window.addEventListener('hashchange', () => this.handleRouting());
     this.handleRouting();
 
@@ -119,6 +134,22 @@ class TrinityMarketsApp {
         });
       }).catch(() => { });
     }
+  }
+
+  initGlobalCardNavigation() {
+    document.addEventListener('click', (e) => {
+      if (e.target.closest('button, a, input, select, textarea, .action-btn, .bookmark-btn')) return;
+      const card = e.target.closest('.story-card, .lead-story-card, .recommended-card, .briefing-item-card');
+      if (!card) return;
+      const link = card.querySelector('a[href^="#/article/"], a[href*="/article/"], .story-title a[href]');
+      const href = link && link.getAttribute('href');
+      if (!href) return;
+      if (href.startsWith('#')) {
+        window.location.hash = href;
+      } else {
+        window.open(href, '_blank', 'noopener,noreferrer');
+      }
+    });
   }
 
   /**
@@ -448,11 +479,28 @@ class TrinityMarketsApp {
     }
   }
 
+  goBackFromArticle(fallbackHash = '#/') {
+    this._returningViaBack = true;
+    if (this.routeHistoryStack.length > 1) {
+      window.history.back();
+    } else {
+      window.location.hash = fallbackHash || '#/';
+    }
+  }
+
   /* ==================== Unified Multi-Page Routing Engine ==================== */
   handleRouting() {
     try {
       const rawHash = window.location.hash || '#/';
       const hash = rawHash.replace(/^#\/?/, '').trim(); // clean route
+      const prevRoute = this.state.currentRoute;
+      if (prevRoute !== null && prevRoute !== undefined && !prevRoute.startsWith('article/') && prevRoute !== hash) {
+        this.scrollPositions[prevRoute] = window.scrollY;
+      }
+      if (!this.routeHistoryStack.length || this.routeHistoryStack[this.routeHistoryStack.length - 1] !== hash) {
+        this.routeHistoryStack.push(hash);
+        if (this.routeHistoryStack.length > 30) this.routeHistoryStack.shift();
+      }
       this.state.currentRoute = hash;
 
       // Stop audio narration when changing pages
@@ -461,12 +509,19 @@ class TrinityMarketsApp {
       // Clean up article reading progress bar listener
       if (this._cleanupProgressBar) { this._cleanupProgressBar(); this._cleanupProgressBar = null; }
 
-      // Scroll to top
+      const shouldRestore = !hash.startsWith('article/') &&
+        (this._returningViaBack || (prevRoute && prevRoute.startsWith('article/'))) &&
+        Number.isFinite(this.scrollPositions[hash]) &&
+        this.scrollPositions[hash] > 0;
+      const savedScrollY = shouldRestore ? this.scrollPositions[hash] : 0;
+      this._returningViaBack = false;
+
+      this._suppressScrollSave = true;
       window.scrollTo({ top: 0, behavior: 'instant' });
 
 
-      // Update active nav indicators (sidebar links and hero card)
-      document.querySelectorAll('#categoryNavMenu .sidebar-link, #categoryNavMenu .nav-link-btn, .hero-swap-card').forEach(btn => {
+      // Update active nav indicators (sidebar links, mobile bottom tab bar, and hero card)
+      document.querySelectorAll('#categoryNavMenu .sidebar-link, #categoryNavMenu .nav-link-btn, #mobileBottomNav .mobile-nav-item, .hero-swap-card').forEach(btn => {
         const routeAttr = btn.dataset.route || '';
         const isChartsMatch = (routeAttr === 'charts' || routeAttr === 'markets') && (hash === 'charts' || hash.startsWith('charts') || hash === 'markets' || hash.startsWith('markets'));
         const isTerminalMatch = (routeAttr === 'terminal' || routeAttr === 'search') && (hash === 'terminal' || hash.startsWith('terminal') || hash === 'search' || hash.startsWith('search'));
@@ -616,7 +671,20 @@ class TrinityMarketsApp {
           description: "TRINITY9 delivers 24/7 breaking news and authoritative analysis across India, World, Politics, Finance, Stocks, Crypto, Bollywood, Hollywood, Paparazzi, Sports, Tech & Auto."
         });
       }
+
+      if (savedScrollY > 0) {
+        requestAnimationFrame(() => {
+          window.scrollTo({ top: savedScrollY, behavior: 'instant' });
+          setTimeout(() => {
+            window.scrollTo({ top: savedScrollY, behavior: 'instant' });
+            this._suppressScrollSave = false;
+          }, 80);
+        });
+      } else {
+        this._suppressScrollSave = false;
+      }
     } catch (err) {
+      this._suppressScrollSave = false;
       console.error('[TRINITY ROUTER ERROR]', err);
     }
   }
@@ -670,11 +738,19 @@ class TrinityMarketsApp {
     const pages = {
       about: {
         title: 'About TRINITY9',
-        subtitle: '24/7 Global News, Markets & Entertainment Intelligence',
+        subtitle: 'Truth. Clarity. Perspective. — 24/7 Global News & Market Intelligence',
         body: `
-          <p><strong>TRINITY9</strong> (<code>trinity9.online</code>) is an independent digital news and intelligence publication delivering fast, structured reporting across 22 global desks — including India, World, Politics, Finance, Stocks, Crypto, Bollywood, Hollywood, Paparazzi, Cricket &amp; Sports, Tech &amp; AI, and Automobile.</p>
-          <h3>Editorial Standards &amp; Corrections</h3>
-          <p>Our editorial pipeline synthesizes verified breaking wire developments into clear, readable briefings. If you spot a factual inaccuracy or wish to request a correction, please contact our editorial desk at <a href="mailto:tanizcoldz@gmail.com">tanizcoldz@gmail.com</a>.</p>
+          <p><strong>TRINITY9</strong> (<code>trinity9.online</code>) is an independent global digital newsroom and market intelligence desk built to deliver fast, verified, and readable reporting without clickbait clutter.</p>
+          <h3>Our Coverage &amp; Tools</h3>
+          <ul>
+            <li><strong>Global News Desks:</strong> Breaking coverage across India, World &amp; Politics, Business &amp; Markets, Crypto &amp; Digital Assets, Tech &amp; AI, Cricket &amp; Sports, Entertainment, Auto, and Education.</li>
+            <li><strong>Markets &amp; Telemetry:</strong> Live multi-asset <em>Pro Screener &amp; Charts</em>, <em>World Money Flow &amp; Data</em>, rolling <em>Macro Calendar</em>, <em>Executive Briefing</em>, and the interactive <em>Real Wealth Check &amp; Morning Market Card</em>.</li>
+          </ul>
+          <h3>Editorial Standards &amp; Independence</h3>
+          <p>Our publication pipeline monitors live international wires and market telemetry continuously, synthesizing primary events into original structured briefings with verified public-domain or properly licensed photography.</p>
+          <p>All journalism and telemetry is strictly informational and does not constitute investment, legal, or tax advice. Reader-supported partner links are always labeled <em>Sponsored</em> with transparent disclosure.</p>
+          <h3>Ownership, Corrections &amp; Contact</h3>
+          <p>Have a news tip, correction request, partnership inquiry, or takedown notice? Write directly to our editorial desk at <a href="mailto:tanizcoldz@gmail.com">tanizcoldz@gmail.com</a>.</p>
         `
       },
       privacy: {
@@ -2081,13 +2157,16 @@ class TrinityMarketsApp {
       <!-- Reading Progress Bar -->
       <div class="article-progress-bar" id="articleProgressBar"></div>
 
-      <!-- Breadcrumb -->
-      <nav class="article-breadcrumb">
+      <!-- Breadcrumb + Smart Back -->
+      <nav class="article-breadcrumb" aria-label="Breadcrumb">
+        <button type="button" class="article-back-btn" onclick="window.trinityApp.goBackFromArticle('#/category/${catSlug}')">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+          <span>Back</span>
+        </button>
+        <span class="breadcrumb-sep" aria-hidden="true">&middot;</span>
         <a href="#/">Cover</a>
         <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
         <a href="#/category/${catSlug}">${article.category}</a>
-        <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
-        <span>${(article.slug || article.id).slice(0, 40)}…</span>
       </nav>
 
       <!-- Two-column article layout -->
@@ -5163,6 +5242,12 @@ ${lt.flowNarrative ? `**Today's Global Market Context**: ${lt.flowNarrative}\n` 
     this.state.theme = theme;
     localStorage.setItem('trinity_theme', theme);
     document.body.className = `theme-${theme}`;
+    const bgHex = theme === 'dark' ? '#09090d' : '#ffffff';
+    document.documentElement.style.backgroundColor = bgHex;
+    const themeMeta = document.getElementById('metaThemeColor');
+    if (themeMeta) themeMeta.setAttribute('content', bgHex);
+    const appleStatusMeta = document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]');
+    if (appleStatusMeta) appleStatusMeta.setAttribute('content', theme === 'dark' ? 'black-translucent' : 'default');
 
     // Update hamburger menu theme button label and icon
     const themeLabel = document.getElementById('menuThemeLabel');
@@ -5486,7 +5571,9 @@ ${lt.flowNarrative ? `**Today's Global Market Context**: ${lt.flowNarrative}\n` 
   updateBookmarkCount() {
     const countEl = document.getElementById('bookmarkCountBadge');
     if (countEl) {
-      countEl.textContent = this.state.savedBookmarks.length;
+      const count = this.state.savedBookmarks.length;
+      countEl.textContent = count;
+      countEl.style.display = count > 0 ? 'flex' : 'none';
     }
   }
 

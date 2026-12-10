@@ -1514,8 +1514,10 @@ function generateSeoFiles(articles, desks, newArticles = articles) {
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>${xmlEscape(a.seoTitle || a.title + ' | TRINITY9')}</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/trinity9-mark.svg">
+  <link rel="apple-touch-icon" href="/assets/trinity9-mark.svg">
   <meta name="description" content="${xmlEscape(metaDesc)}">
   <meta name="keywords" content="${xmlEscape((a.tags || []).join(', '))}">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
@@ -1536,13 +1538,13 @@ function generateSeoFiles(articles, desks, newArticles = articles) {
   <meta name="twitter:image" content="${xmlEscape(heroImg)}">
   <script type="application/ld+json">${schemaJson}</script>
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3875311247701868" crossorigin="anonymous"></script>
-  <link rel="stylesheet" href="/styles/main.css?v=30.9">
+  <link rel="stylesheet" href="/styles/main.css?v=31.0">
   <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
   <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body class="theme-dark" style="padding: 1.5rem; max-width: 900px; margin: 0 auto;">
   <header style="display:flex;justify-content:space-between;align-items:center;padding-bottom:1rem;border-bottom:1px solid var(--border-subtle);margin-bottom:1.25rem;">
-    <a href="/" style="font-weight:900;font-size:1.15rem;color:var(--text-primary);text-decoration:none;">TRINITY9</a>
+    <a href="/" style="display:inline-flex;align-items:center;gap:0.45rem;font-weight:900;font-size:1.15rem;color:var(--text-primary);text-decoration:none;"><img src="/assets/trinity9-mark.svg" alt="TRINITY9" width="22" height="22" style="border-radius:6px;"><span>TRINITY<span style="color:#c8102e;">9</span></span></a>
     <a href="${xmlEscape(interactiveUrl)}" style="font-family:var(--font-mono);font-size:0.75rem;color:#10b981;text-decoration:none;font-weight:700;">Open Interactive Edition &rarr;</a>
   </header>
   <nav aria-label="Breadcrumb" style="font-family:var(--font-mono);font-size:0.72rem;color:var(--text-muted,#94a3b8);margin-bottom:0.85rem;display:flex;gap:0.4rem;flex-wrap:wrap;">
@@ -1633,19 +1635,20 @@ ${items.map(a => {
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>All News Dispatches Archive (${articles.length} Stories) | TRINITY9</title>
   <meta name="description" content="Complete topic-indexed archive of TRINITY9 dispatches across Crypto &amp; Digital Assets, AI &amp; Frontier Tech, Stocks &amp; Equities, Macro &amp; Banking, India &amp; World News.">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <link rel="canonical" href="${xmlEscape(baseUrl)}/archive.html">
   <link rel="alternate" type="application/rss+xml" title="TRINITY9 RSS Feed" href="${xmlEscape(baseUrl)}/rss.xml">
-  <link rel="icon" href="/logo.png">
+  <link rel="icon" type="image/svg+xml" href="/assets/trinity9-mark.svg">
+  <link rel="apple-touch-icon" href="/assets/trinity9-mark.svg">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3875311247701868" crossorigin="anonymous"></script>
-  <link rel="stylesheet" href="/styles/main.css?v=30.9">
+  <link rel="stylesheet" href="/styles/main.css?v=31.0">
 </head>
 <body class="theme-dark" style="padding: 1.5rem; max-width: 980px; margin: 0 auto;">
   <header style="display:flex;justify-content:space-between;align-items:center;padding-bottom:1rem;border-bottom:1px solid var(--border-subtle);margin-bottom:1.5rem;flex-wrap:wrap;gap:0.75rem;">
-    <a href="/" style="font-weight:900;font-size:1.25rem;color:var(--text-primary);text-decoration:none;">TRINITY9</a>
+    <a href="/" style="display:inline-flex;align-items:center;gap:0.45rem;font-weight:900;font-size:1.25rem;color:var(--text-primary);text-decoration:none;"><img src="/assets/trinity9-mark.svg" alt="TRINITY9" width="24" height="24" style="border-radius:6px;"><span>TRINITY<span style="color:#c8102e;">9</span></span></a>
     <nav style="display:flex;gap:1rem;font-size:0.82rem;font-weight:700;flex-wrap:wrap;">
       <a href="/" style="color:#10b981;text-decoration:none;">Home</a>
       <a href="/wealth.html" style="color:var(--text-primary);text-decoration:none;">Real Wealth</a>

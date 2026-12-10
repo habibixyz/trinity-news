@@ -3,7 +3,7 @@
 
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>TRINITY9 | Breaking News, India, World, Markets, Tech, Sports &amp; Entertainment</title>
   <meta name="description" id="meta-description"
     content="TRINITY9 delivers 24/7 breaking news and authoritative analysis across India, World, Politics, Finance, Stocks, Crypto, Bollywood, Hollywood, Paparazzi, Sports, Tech &amp; Auto.">
@@ -65,10 +65,12 @@
 
   <!-- PWA & Mobile Web Capabilities -->
   <link rel="manifest" href="/manifest.json">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" id="metaThemeColor" content="#ffffff">
   <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="TRINITY9">
+  <link rel="apple-touch-icon" href="/assets/trinity9-mark.svg">
 
   <!-- Typography: Google Fonts (Playfair Display Masthead + Newsreader + Inter + JetBrains Mono) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -82,22 +84,24 @@
     crossorigin="anonymous"></script>
 
   <!-- Main Stylesheet (root-absolute + automatic retry fallback) -->
-  <link id="trinityMainStylesheet" rel="stylesheet" href="/styles/main.css?v=30.9"
-    onerror="if(!this.dataset.retried){this.dataset.retried='1';this.href='/styles/main.css?v=30.9&amp;t='+Date.now();}">
-  <link rel="icon"
-    href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><polygon points=%2250,5 95,85 5,85%22 fill=%22%23ffffff%22/><circle cx=%2250%22 cy=%2255%22 r=%2215%22 fill=%22%23000000%22/></svg>">
+  <link id="trinityMainStylesheet" rel="stylesheet" href="/styles/main.css?v=31.5"
+    onerror="if(!this.dataset.retried){this.dataset.retried='1';this.href='/styles/main.css?v=31.5&amp;t='+Date.now();}">
+  <link rel="icon" type="image/svg+xml" href="/assets/trinity9-mark.svg">
 
   <!-- Vercel Web Analytics -->
   <script>
     window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
   </script>
   <script defer src="/_vercel/insights/script.js"></script>
-  <!-- Prevent white flash on dark mode load -->
+  <!-- Prevent white flash on dark mode load & tint mobile OS chrome -->
   <script>
     (function () {
       try {
         var t = localStorage.getItem('trinity_theme') || 'light';
-        document.documentElement.style.backgroundColor = (t === 'dark') ? '#09090d' : '#ffffff';
+        var bg = (t === 'dark') ? '#09090d' : '#ffffff';
+        document.documentElement.style.backgroundColor = bg;
+        var m = document.getElementById('metaThemeColor');
+        if (m) m.setAttribute('content', bg);
       } catch (e) { }
     })();
   </script>
@@ -126,7 +130,15 @@
 
     <!-- Brand -->
     <a href="#/" class="topbar-brand" id="logoRefreshBtn">
-      <span class="topbar-brand-name">TRINITY9</span>
+      <svg class="trinity-brand-mark" width="20" height="20" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <rect width="64" height="64" rx="16" fill="#09090d" />
+        <rect x="1.5" y="1.5" width="61" height="61" rx="14.5" stroke="#ffffff" stroke-opacity="0.16"
+          stroke-width="1.5" />
+        <path d="M32 11L52 47H12L32 11Z" stroke="#f8fafc" stroke-width="4.4" stroke-linejoin="round" />
+        <circle cx="32" cy="36" r="5.5" fill="#c8102e" />
+        <circle cx="32" cy="36" r="2" fill="#ffffff" />
+      </svg>
+      <span class="topbar-brand-name">TRINITY<span class="wapo-masthead-accent">9</span></span>
       <span class="topbar-brand-tag">NEWS</span>
     </a>
 
@@ -159,7 +171,7 @@
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <path d="m19 21-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
         </svg>
-        <span class="badge-count" id="bookmarkCountBadge">0</span>
+        <span class="badge-count" id="bookmarkCountBadge" style="display:none;">0</span>
       </a>
 
       <a href="#/settings" class="topbar-btn" title="Settings" aria-label="Settings">
@@ -325,6 +337,15 @@
           <span>Watchlist &amp; Saved</span>
         </a>
 
+        <a href="#/about" class="sidebar-link" data-route="about">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10" />
+            <line x1="12" y1="16" x2="12" y2="12" />
+            <line x1="12" y1="8" x2="12.01" y2="8" />
+          </svg>
+          <span>About TRINITY9</span>
+        </a>
+
         <a href="#/settings" class="sidebar-link" data-route="settings">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <circle cx="12" cy="12" r="3" />
@@ -344,7 +365,18 @@
 
       <!-- Iconic Editorial Masthead -->
       <header class="wapo-masthead" id="siteMasthead">
-        <a href="#/" class="wapo-masthead-title">TRINITY<span class="wapo-masthead-accent">9</span></a>
+        <a href="#/" class="wapo-masthead-title">
+          <svg class="trinity-brand-mark masthead-mark" width="32" height="32" viewBox="0 0 64 64" fill="none"
+            aria-hidden="true">
+            <rect width="64" height="64" rx="16" fill="#09090d" />
+            <rect x="1.5" y="1.5" width="61" height="61" rx="14.5" stroke="#ffffff" stroke-opacity="0.18"
+              stroke-width="1.5" />
+            <path d="M32 11L52 47H12L32 11Z" stroke="#f8fafc" stroke-width="4.4" stroke-linejoin="round" />
+            <circle cx="32" cy="36" r="5.5" fill="#c8102e" />
+            <circle cx="32" cy="36" r="2" fill="#ffffff" />
+          </svg>
+          <span>TRINITY<span class="wapo-masthead-accent">9</span></span>
+        </a>
         <div class="wapo-masthead-motto">Truth. Clarity. Perspective.</div>
       </header>
 
@@ -669,7 +701,17 @@
     <footer class="site-footer">
       <div class="footer-top-grid">
         <div>
-          <div class="footer-brand-title">TRINITY9</div>
+          <div class="footer-brand-title">
+            <svg class="trinity-brand-mark" width="22" height="22" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+              <rect width="64" height="64" rx="16" fill="#09090d" />
+              <rect x="1.5" y="1.5" width="61" height="61" rx="14.5" stroke="#ffffff" stroke-opacity="0.18"
+                stroke-width="1.5" />
+              <path d="M32 11L52 47H12L32 11Z" stroke="#f8fafc" stroke-width="4.4" stroke-linejoin="round" />
+              <circle cx="32" cy="36" r="5.5" fill="#c8102e" />
+              <circle cx="32" cy="36" r="2" fill="#ffffff" />
+            </svg>
+            <span>TRINITY<span class="wapo-masthead-accent">9</span></span>
+          </div>
           <p class="footer-brand-desc">24/7 breaking news and global intelligence across India, World, Politics,
             Finance, Crypto, Stocks, Entertainment, Sports, Tech &amp; Auto.</p>
         </div>
@@ -822,8 +864,62 @@
     <div class="web-story-card-frame" id="webStoryFrame"></div>
   </div>
 
+  <!-- Mobile Bottom Navigation Bar (iOS + Android Flagship Thumb Zone) -->
+  <nav class="mobile-bottom-nav" id="mobileBottomNav" aria-label="Mobile Primary Navigation">
+    <a href="#/" class="mobile-nav-item active" data-route="home">
+      <span class="mobile-nav-icon">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+          <polyline points="9 22 9 12 15 12 15 22" />
+        </svg>
+      </span>
+      <span class="mobile-nav-label">Today</span>
+    </a>
+    <a href="#/charts" class="mobile-nav-item" data-route="charts">
+      <span class="mobile-nav-icon">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="22 7 13.5 15.5 8.5 10.5 2 17" />
+          <polyline points="16 7 22 7 22 13" />
+        </svg>
+      </span>
+      <span class="mobile-nav-label">Charts</span>
+    </a>
+    <a href="#/data" class="mobile-nav-item" data-route="data">
+      <span class="mobile-nav-icon">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10" />
+          <line x1="2" y1="12" x2="22" y2="12" />
+          <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+        </svg>
+      </span>
+      <span class="mobile-nav-label">Flow</span>
+    </a>
+    <a href="#/wealth" class="mobile-nav-item" data-route="wealth">
+      <span class="mobile-nav-icon">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+        </svg>
+      </span>
+      <span class="mobile-nav-label">Wealth</span>
+    </a>
+    <a href="#/terminal" class="mobile-nav-item" data-route="terminal">
+      <span class="mobile-nav-icon">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8" />
+          <path d="m21 21-4.3-4.3" />
+        </svg>
+      </span>
+      <span class="mobile-nav-label">Insights</span>
+    </a>
+  </nav>
+
   <!-- Scripts -->
-  <script type="module" src="/js/app.js?v=30.10"></script>
+  <script type="module" src="/js/app.js?v=31.5"></script>
 
   <!-- Sidebar toggle script (inline, no module dependency) -->
   <script>
@@ -872,7 +968,7 @@
           closeSidebar();
         }
       });
-    })();
+  })();
   </script>
 </body>
 
