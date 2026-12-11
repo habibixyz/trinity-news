@@ -2,6 +2,61 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://www.trinity9.online/news/costco-uses-tariff-refunds-to-cut-prices-on-steaks-and-coffee.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-10T23:32:00.000Z</news:publication_date>
+      <news:title>Costco Uses Tariff Refunds to Cut Prices on Steaks and Coffee</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/gamestop-plunges-as-massive-new-share-offering-proposed.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-11T00:16:00.000Z</news:publication_date>
+      <news:title>GameStop Plunges As Massive New Share Offering Proposed</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/nvidia-loses-nearly-1-trillion-in-market-value-since-jensen-huangs-return.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-10T22:41:00.000Z</news:publication_date>
+      <news:title>Nvidia Loses Nearly $1 Trillion in Market Value Since Jensen Huang&apos;s Return</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/anthropic-chief-dario-amodei-named-time-person-of-the-year-for-2026.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-11T04:44:15.000Z</news:publication_date>
+      <news:title>Anthropic Chief Dario Amodei Named Time Person of the Year for 2026</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/rbi-fixes-sgb-2019-20-series-i-redemption-price-at-12894.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-11T04:57:38.062Z</news:publication_date>
+      <news:title>RBI Fixes SGB 2019-20 Series I Redemption Price at ₹12,894</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://www.trinity9.online/news/coinbase-unveils-race-to-make-bitcoin-quantum-resistant.html</loc>
     <news:news>
       <news:publication>
@@ -1044,61 +1099,6 @@
       </news:publication>
       <news:publication_date>2026-12-09T19:18:38.000Z</news:publication_date>
       <news:title>Fed Unanimously Hikes Rates Amid Sticky Inflation Projections</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/gold-and-silver-etfs-smash-records-with-18355-crore-in-nov.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-10T12:29:04.596Z</news:publication_date>
-      <news:title>Gold and Silver ETFs Smash Records with ₹18,355 Crore in Nov</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/spicejet-seeks-195m-bailout-as-bse-suspends-trade.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-10T12:29:07.142Z</news:publication_date>
-      <news:title>SpiceJet Seeks $195M Bailout as BSE Suspends Trade</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/telangana-court-fines-ai-roti-maker-firm-189-lakh-after-army-colonels-appli.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-10T12:29:10.707Z</news:publication_date>
-      <news:title>Telangana Court Fines AI Roti Maker Firm ₹1.89 Lakh After Army Colonel&apos;s Appliance Fails</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/amfi-equity-mutual-fund-inflows-hit-35-year-low-in-nov.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-10T12:29:13.668Z</news:publication_date>
-      <news:title>AMFI: Equity Mutual Fund Inflows Hit 3.5-Year Low in Nov</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/invesco-mutual-fund-launches-india-nifty-it-etf-in-new-fund-offer.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-10T12:29:16.082Z</news:publication_date>
-      <news:title>Invesco Mutual Fund Launches India Nifty IT ETF in New Fund Offer</news:title>
     </news:news>
   </url>
 </urlset>
