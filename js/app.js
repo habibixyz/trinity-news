@@ -30,6 +30,7 @@ import { ChartService } from './chartService.js';
 import { audioService } from './audioService.js';
 import { renderWealthAndMorningView } from './wealthPulse.js';
 import { aiCopilotService } from './aiCopilotService.js';
+import { matchAmazonPick, renderAmazonPartnerCard } from './amazonPicks.js';
 import { calendarService } from './calendarService.js';
 import { ExplainMoveService } from './explainMoveService.js';
 import { adService } from './partnerSlots.js';
@@ -2036,6 +2037,11 @@ class TrinityMarketsApp {
           </div>
         </aside>
       `;
+    }
+
+    const amazonPick = matchAmazonPick(article);
+    if (amazonPick) {
+      return renderAmazonPartnerCard(amazonPick);
     }
 
     const isTradingOrMarketDesk = ['stocks-and-equities', 'indian-markets', 'macro-and-banking', 'banking-and-fintech', 'policy-and-ratecuts', 'energy-and-commodities', 'global-trade', 'ai-and-frontier-tech', 'private-equity-and-vc', 'commercial-real-estate'].includes(article.categorySlug);

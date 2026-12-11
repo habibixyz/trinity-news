@@ -6,6 +6,8 @@
  * plus a 1-click Canvas PNG Morning Market Card generator for social sharing.
  */
 
+import { renderWealthBooksShelf } from './amazonPicks.js';
+
 const PRESETS = {
   INR: [
     { label: '₹6L Starter', amount: 600000, growth: 20, year: '2022' },
@@ -676,6 +678,8 @@ export function renderWealthAndMorningView(container, telemetry, { showToast }) 
           </div>
         </section>
       </div>
+
+      ${renderWealthBooksShelf()}
     </div>
   `;
 

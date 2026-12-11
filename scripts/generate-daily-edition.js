@@ -21,6 +21,7 @@ import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { resolveEditorialImage, resolveSmartEditorialImage, resolveArticleImageSet } from './editorialImages.js';
+import { matchAmazonPick, renderAmazonPartnerCard } from '../js/amazonPicks.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -1419,6 +1420,11 @@ function buildStaticPartnerHtml(a) {
         <a href="https://shop.ledger.com/?r=60993ea1317a&amp;tracker=trinity9" target="_blank" rel="sponsored noopener noreferrer" class="partner-cta-btn">Explore Ledger &rarr;</a>
       </div>
     </aside>`;
+  }
+
+  const amazonPick = matchAmazonPick({ ...a, categorySlug: slugSlug });
+  if (amazonPick) {
+    return renderAmazonPartnerCard(amazonPick);
   }
 
   const isTradingOrMarketDesk = ['stocks-and-equities', 'indian-markets', 'macro-and-banking', 'banking-and-fintech', 'policy-and-ratecuts', 'energy-and-commodities', 'global-trade', 'ai-and-frontier-tech', 'private-equity-and-vc', 'commercial-real-estate'].includes(slugSlug);
