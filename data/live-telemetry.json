@@ -1,11 +1,11 @@
 {
-  "updatedAt": "2026-12-11T22:34:43.487Z",
+  "updatedAt": "2026-12-12T12:45:53.476Z",
   "kpis": [
     {
       "id": "sentiment",
       "label": "Market Sentiment",
-      "value": "5 / 100",
-      "change": "+0 pts (24h)",
+      "value": "7 / 100",
+      "change": "+2 pts (24h)",
       "subtext": "Extreme Fear · 24h Sentiment Gauge",
       "positive": false,
       "icon": "⚡"
@@ -31,8 +31,8 @@
     {
       "id": "derivatives-oi",
       "label": "Derivatives OI",
-      "value": "$97.19B",
-      "change": "Vol $312.46B",
+      "value": "$94.43B",
+      "change": "Vol $233.69B",
       "subtext": "Top 25 Exchanges · Live Perpetuals",
       "positive": true,
       "icon": "📈"
@@ -56,10 +56,10 @@
     "positive": false
   },
   "cryptoFearGreed": {
-    "score": 5,
+    "score": 7,
     "rating": "Extreme Fear",
-    "delta": 0,
-    "deltaFormatted": "+0 pts",
+    "delta": 2,
+    "deltaFormatted": "+2 pts",
     "positive": false
   },
   "worldEquities": {
@@ -69,8 +69,8 @@
     "globalIndexName": "MSCI All-Country World (ACWI)",
     "globalIndexChgPct": 0.16,
     "globalIndexPrice": "$146.69",
-    "usCapFormatted": "$70.49T",
-    "usCapUsd": 70493000000000,
+    "usCapFormatted": "$70.66T",
+    "usCapUsd": 70662800000000,
     "indiaCapFormatted": "$10.56T",
     "indiaCapUsd": 10559581760000
   },
@@ -129,30 +129,30 @@
       "region": "India",
       "priceFormatted": "25,921.8",
       "openFormatted": "25,590.35",
-      "prevCloseFormatted": "25,963.35",
+      "prevCloseFormatted": "25,719.45",
       "dayHighFormatted": "25,953.9",
       "dayLowFormatted": "25,549.9",
       "high52wFormatted": "26,373.2",
       "low52wFormatted": "22,179.9",
-      "pointsChange": -41.55,
-      "changePct": 0.79,
-      "changeFormatted": "+0.79%",
-      "positive": true
+      "pointsChange": 202.35,
+      "changePct": -0.16,
+      "changeFormatted": "-0.16%",
+      "positive": false
     },
     {
       "symbol": "^BSESN",
       "name": "BSE SENSEX",
       "region": "India",
-      "priceFormatted": "84,623.56",
+      "priceFormatted": "84,605.19",
       "openFormatted": "83,547.4",
-      "prevCloseFormatted": "84,512.45",
+      "prevCloseFormatted": "83,839.77",
       "dayHighFormatted": "84,708.39",
       "dayLowFormatted": "83,317.45",
       "high52wFormatted": "85,883.5",
       "low52wFormatted": "71,292.88",
-      "pointsChange": 111.11,
-      "changePct": 0.94,
-      "changeFormatted": "+0.94%",
+      "pointsChange": 765.42,
+      "changePct": 0.11,
+      "changeFormatted": "+0.11%",
       "positive": true
     },
     {
@@ -160,12 +160,12 @@
       "name": "FTSE 100",
       "region": "UK",
       "priceFormatted": "10,790.92",
-      "openFormatted": "10,877.16",
+      "openFormatted": "10,877.2",
       "prevCloseFormatted": "10,877.3",
       "dayHighFormatted": "10,877.42",
       "dayLowFormatted": "10,665.62",
       "high52wFormatted": "11,025.6",
-      "low52wFormatted": "9,639.3",
+      "low52wFormatted": "9,649",
       "pointsChange": -86.38,
       "changePct": -0.79,
       "changeFormatted": "-0.79%",
@@ -193,12 +193,12 @@
       "region": "Japan",
       "priceFormatted": "57,564.61",
       "openFormatted": "58,816.42",
-      "prevCloseFormatted": "59,354.99",
+      "prevCloseFormatted": "59,814.04",
       "dayHighFormatted": "58,869.91",
       "dayLowFormatted": "57,559.83",
       "high52wFormatted": "72,831.73",
       "low52wFormatted": "48,643.78",
-      "pointsChange": -1790.38,
+      "pointsChange": -2249.43,
       "changePct": -3.76,
       "changeFormatted": "-3.76%",
       "positive": false
@@ -209,12 +209,12 @@
       "region": "Hong Kong",
       "priceFormatted": "22,227.41",
       "openFormatted": "22,044.12",
-      "prevCloseFormatted": "22,443.29",
+      "prevCloseFormatted": "22,424.43",
       "dayHighFormatted": "22,278.24",
       "dayLowFormatted": "21,892.99",
       "high52wFormatted": "28,056.1",
       "low52wFormatted": "21,892.99",
-      "pointsChange": -215.88,
+      "pointsChange": -197.02,
       "changePct": -0.88,
       "changeFormatted": "-0.88%",
       "positive": false
@@ -284,17 +284,17 @@
     {
       "id": "crypto",
       "bucket": "Crypto & Digital Assets",
-      "proxy": "Total Cap $1.74T",
+      "proxy": "Total Cap $1.76T",
       "icon": "₿",
-      "changePct": -3.69,
-      "changeFormatted": "-3.69%",
-      "volumeFormatted": "$65.11B",
+      "changePct": -1.8,
+      "changeFormatted": "-1.80%",
+      "volumeFormatted": "$54.41B",
       "direction": "Outflow",
       "positive": false,
-      "note": "BTC Dominance: 54.1%"
+      "note": "BTC Dominance: 54.3%"
     }
   ],
-  "flowNarrative": "Global mood is cautious — Stocks show Extreme Fear (24/100) while Crypto sits in Extreme Fear (5/100). Today, money is flowing fastest into US Tech & AI Equities (+1.26%) and Gold & Safe Havens (+0.78%), while rotating out of Crypto & Digital Assets (-3.69%).",
+  "flowNarrative": "Global mood is cautious — Stocks show Extreme Fear (24/100) while Crypto sits in Extreme Fear (7/100). Today, money is flowing fastest into US Tech & AI Equities (+1.26%) and Gold & Safe Havens (+0.78%), while rotating out of Crypto & Digital Assets (-1.80%).",
   "etfs": [
     {
       "ticker": "IBIT",
@@ -348,11 +348,11 @@
       "ticker": "NIFTYBEES",
       "name": "Nippon India ETF Nifty 50 BeES",
       "exchange": "NSE",
-      "priceFormatted": "₹295.96",
+      "priceFormatted": "₹295.95",
       "changePct": 0.65,
       "changeFormatted": "+0.65%",
       "turnoverFormatted": "$23.2M",
-      "dollarFlowProxyFormatted": "+$151.0K",
+      "dollarFlowProxyFormatted": "+$149.9K",
       "positive": true,
       "marketTime": "2026-12-11T10:00:03.000Z"
     },
@@ -410,7 +410,7 @@
     "india10y": 7.38,
     "india10yDate": "2026-10-01",
     "spreadBps": 250,
-    "usdInr": 92.32,
+    "usdInr": 92.42,
     "vix": {
       "price": 23.25,
       "chgPct": -11.36,
@@ -419,26 +419,26 @@
     },
     "dxy": {
       "price": 105.49,
-      "chgPct": -0.17,
+      "chgPct": -0.01,
       "positive": false
     },
     "oil": {
-      "price": 76.95,
-      "chgPct": -6.05,
+      "price": 77.2,
+      "chgPct": -5.75,
       "positive": false
     },
     "gold": {
-      "price": 3753.4,
-      "chgPct": 0.2,
-      "positive": true
+      "price": 3743.7,
+      "chgPct": -0.06,
+      "positive": false
     }
   },
   "cryptoGlobal": {
-    "totalMarketCap": "$1.74T",
-    "totalVolume24h": "$65.11B",
-    "marketCapChange24h": -3.69,
-    "btcDominance": "54.1%",
-    "ethDominance": "10.2%"
+    "totalMarketCap": "$1.76T",
+    "totalVolume24h": "$54.41B",
+    "marketCapChange24h": -1.8,
+    "btcDominance": "54.3%",
+    "ethDominance": "10.1%"
   },
   "centralBanks": [
     {
@@ -491,7 +491,7 @@
     }
   ],
   "wealthBenchmarks": {
-    "historyUpdatedAt": "2026-12-11T22:34:43.949Z",
+    "historyUpdatedAt": "2026-12-12T12:45:53.976Z",
     "history": {
       "2019": {
         "goldUsdOz": 1319.7,
@@ -567,15 +567,15 @@
       }
     },
     "current": {
-      "goldUsdOz": 3753.4,
-      "goldUsdPerGram": 120.67,
-      "goldInrPer10g": 111404,
+      "goldUsdOz": 3743.7,
+      "goldUsdPerGram": 120.36,
+      "goldInrPer10g": 111239,
       "sp500": 7066.17,
       "nasdaq": 23587.96,
       "nifty50": 25921.8,
-      "btcUsd": 46740.34,
-      "btcChgPct": -0.41,
-      "usdInr": 92.32,
+      "btcUsd": 47621.2,
+      "btcChgPct": 1.91,
+      "usdInr": 92.42,
       "indiaCpiYoY": 2.95,
       "usPceYoY": 3.26
     }
@@ -584,8 +584,8 @@
     "indiaVix": {
       "price": 14.85,
       "priceFormatted": "14.85",
-      "changePct": 2.24,
-      "changeFormatted": "+2.24%",
+      "changePct": 2.73,
+      "changeFormatted": "+2.73%",
       "positive": true
     },
     "sensexHeavyweights": [
@@ -600,7 +600,7 @@
         "dayLowFormatted": "₹1,269.00",
         "high52wFormatted": "₹1,611.80",
         "low52wFormatted": "₹1,152.20",
-        "pointsChange": -40.2,
+        "pointsChange": 5.9,
         "changePct": 0.46,
         "changeFormatted": "+0.46%",
         "positive": true
@@ -616,7 +616,7 @@
         "dayLowFormatted": "₹848.00",
         "high52wFormatted": "₹1,006.40",
         "low52wFormatted": "₹669.20",
-        "pointsChange": 1.15,
+        "pointsChange": 13.65,
         "changePct": 1.6,
         "changeFormatted": "+1.60%",
         "positive": true
@@ -632,7 +632,7 @@
         "dayLowFormatted": "₹1,645.30",
         "high52wFormatted": "₹1,685.10",
         "low52wFormatted": "₹1,187.60",
-        "pointsChange": 8.7,
+        "pointsChange": 14,
         "changePct": 0.84,
         "changeFormatted": "+0.84%",
         "positive": true
@@ -648,7 +648,7 @@
         "dayLowFormatted": "₹1,201.80",
         "high52wFormatted": "₹1,728.00",
         "low52wFormatted": "₹980.40",
-        "pointsChange": -48.8,
+        "pointsChange": -24,
         "changePct": -1.95,
         "changeFormatted": "-1.95%",
         "positive": false
@@ -664,7 +664,7 @@
         "dayLowFormatted": "₹2,634.90",
         "high52wFormatted": "₹3,350.00",
         "low52wFormatted": "₹1,976.80",
-        "pointsChange": -46.4,
+        "pointsChange": -23.5,
         "changePct": -0.88,
         "changeFormatted": "-0.88%",
         "positive": false
@@ -680,7 +680,7 @@
         "dayLowFormatted": "₹1,980.70",
         "high52wFormatted": "₹2,172.90",
         "low52wFormatted": "₹1,726.30",
-        "pointsChange": -6.9,
+        "pointsChange": 24,
         "changePct": 1.2,
         "changeFormatted": "+1.20%",
         "positive": true
@@ -696,7 +696,7 @@
         "dayLowFormatted": "₹1,119.20",
         "high52wFormatted": "₹1,234.70",
         "low52wFormatted": "₹933.90",
-        "pointsChange": 8.5,
+        "pointsChange": 10.5,
         "changePct": 0.93,
         "changeFormatted": "+0.93%",
         "positive": true
@@ -712,7 +712,7 @@
         "dayLowFormatted": "₹4,080.00",
         "high52wFormatted": "₹4,440.00",
         "low52wFormatted": "₹3,288.10",
-        "pointsChange": 26,
+        "pointsChange": 50.5,
         "changePct": 1.23,
         "changeFormatted": "+1.23%",
         "positive": true
@@ -728,7 +728,7 @@
         "dayLowFormatted": "₹299.10",
         "high52wFormatted": "₹409.50",
         "low52wFormatted": "₹252.80",
-        "pointsChange": 5,
+        "pointsChange": 4.4,
         "changePct": 1.46,
         "changeFormatted": "+1.46%",
         "positive": true
@@ -744,7 +744,7 @@
         "dayLowFormatted": "₹1,415.90",
         "high52wFormatted": "₹1,470.00",
         "low52wFormatted": "₹1,150.30",
-        "pointsChange": 49.2,
+        "pointsChange": 43.5,
         "changePct": 3.06,
         "changeFormatted": "+3.06%",
         "positive": true
@@ -760,7 +760,7 @@
         "dayLowFormatted": "₹504.50",
         "high52wFormatted": "₹537.05",
         "low52wFormatted": "₹345.50",
-        "pointsChange": 1.8,
+        "pointsChange": 10.5,
         "changePct": 2.06,
         "changeFormatted": "+2.06%",
         "positive": true
@@ -776,7 +776,7 @@
         "dayLowFormatted": "₹1,064.00",
         "high52wFormatted": "₹1,176.40",
         "low52wFormatted": "₹787.90",
-        "pointsChange": 5.1,
+        "pointsChange": 22.6,
         "changePct": 2.1,
         "changeFormatted": "+2.10%",
         "positive": true
@@ -792,7 +792,7 @@
         "dayLowFormatted": "₹3,367.40",
         "high52wFormatted": "₹3,839.90",
         "low52wFormatted": "₹2,744.30",
-        "pointsChange": 114,
+        "pointsChange": 74,
         "changePct": 2.17,
         "changeFormatted": "+2.17%",
         "positive": true
@@ -808,7 +808,7 @@
         "dayLowFormatted": "₹1,912.00",
         "high52wFormatted": "₹2,046.90",
         "low52wFormatted": "₹1,583.70",
-        "pointsChange": -10.1,
+        "pointsChange": 9,
         "changePct": 0.47,
         "changeFormatted": "+0.47%",
         "positive": true
@@ -824,7 +824,7 @@
         "dayLowFormatted": "₹13,495.00",
         "high52wFormatted": "₹17,370.00",
         "low52wFormatted": "₹10,985.00",
-        "pointsChange": 250,
+        "pointsChange": 91,
         "changePct": 0.67,
         "changeFormatted": "+0.67%",
         "positive": true
@@ -840,7 +840,7 @@
         "dayLowFormatted": "₹1,530.00",
         "high52wFormatted": "₹1,780.10",
         "low52wFormatted": "₹1,030.00",
-        "pointsChange": -68.5,
+        "pointsChange": -20.4,
         "changePct": -1.31,
         "changeFormatted": "-1.31%",
         "positive": false
@@ -856,7 +856,7 @@
         "dayLowFormatted": "₹4,683.00",
         "high52wFormatted": "₹5,186.70",
         "low52wFormatted": "₹3,825.00",
-        "pointsChange": 46,
+        "pointsChange": -1.9,
         "changePct": -0.04,
         "changeFormatted": "-0.04%",
         "positive": false
@@ -872,7 +872,7 @@
         "dayLowFormatted": "₹312.35",
         "high52wFormatted": "₹414.40",
         "low52wFormatted": "₹292.05",
-        "pointsChange": 0.4,
+        "pointsChange": 4.65,
         "changePct": 1.48,
         "changeFormatted": "+1.48%",
         "positive": true
@@ -888,7 +888,7 @@
         "dayLowFormatted": "₹2,192.80",
         "high52wFormatted": "₹2,479.60",
         "low52wFormatted": "₹1,758.20",
-        "pointsChange": -34.8,
+        "pointsChange": -21.2,
         "changePct": -0.95,
         "changeFormatted": "-0.95%",
         "positive": false
@@ -904,7 +904,7 @@
         "dayLowFormatted": "₹12,053.00",
         "high52wFormatted": "₹13,110.00",
         "low52wFormatted": "₹10,325.00",
-        "pointsChange": -35,
+        "pointsChange": -15,
         "changePct": -0.12,
         "changeFormatted": "-0.12%",
         "positive": false
@@ -920,7 +920,7 @@
         "dayLowFormatted": "₹159.50",
         "high52wFormatted": "₹224.40",
         "low52wFormatted": "₹156.70",
-        "pointsChange": -2.45,
+        "pointsChange": -0.86,
         "changePct": -0.53,
         "changeFormatted": "-0.53%",
         "positive": false
@@ -936,7 +936,7 @@
         "dayLowFormatted": "₹262.00",
         "high52wFormatted": "₹324.95",
         "low52wFormatted": "₹242.30",
-        "pointsChange": -3.55,
+        "pointsChange": 1.55,
         "changePct": 0.59,
         "changeFormatted": "+0.59%",
         "positive": true
@@ -952,7 +952,7 @@
         "dayLowFormatted": "₹1,862.10",
         "high52wFormatted": "₹1,979.00",
         "low52wFormatted": "₹1,292.00",
-        "pointsChange": -36.4,
+        "pointsChange": -10.2,
         "changePct": -0.54,
         "changeFormatted": "-0.54%",
         "positive": false
@@ -968,7 +968,7 @@
         "dayLowFormatted": "₹1,815.70",
         "high52wFormatted": "₹2,118.50",
         "low52wFormatted": "₹1,597.00",
-        "pointsChange": 34,
+        "pointsChange": 29.5,
         "changePct": 1.61,
         "changeFormatted": "+1.61%",
         "positive": true
@@ -984,7 +984,7 @@
         "dayLowFormatted": "₹2,555.00",
         "high52wFormatted": "₹2,914.50",
         "low52wFormatted": "₹2,115.00",
-        "pointsChange": 40.8,
+        "pointsChange": 43.9,
         "changePct": 1.71,
         "changeFormatted": "+1.71%",
         "positive": true
@@ -1000,7 +1000,7 @@
         "dayLowFormatted": "₹941.05",
         "high52wFormatted": "₹972.80",
         "low52wFormatted": "₹652.05",
-        "pointsChange": -6.75,
+        "pointsChange": 7.7,
         "changePct": 0.81,
         "changeFormatted": "+0.81%",
         "positive": true
@@ -1016,7 +1016,7 @@
         "dayLowFormatted": "₹1,274.10",
         "high52wFormatted": "₹1,553.00",
         "low52wFormatted": "₹1,147.40",
-        "pointsChange": -9.3,
+        "pointsChange": 4.9,
         "changePct": 0.38,
         "changeFormatted": "+0.38%",
         "positive": true
@@ -1032,7 +1032,7 @@
         "dayLowFormatted": "₹1,296.10",
         "high52wFormatted": "₹1,370.00",
         "low52wFormatted": "₹1,073.20",
-        "pointsChange": -51.4,
+        "pointsChange": -7.8,
         "changePct": -0.59,
         "changeFormatted": "-0.59%",
         "positive": false
@@ -1048,7 +1048,7 @@
         "dayLowFormatted": "₹416.60",
         "high52wFormatted": "₹473.45",
         "low52wFormatted": "₹354.55",
-        "pointsChange": 9.3,
+        "pointsChange": 1.7,
         "changePct": 0.41,
         "changeFormatted": "+0.41%",
         "positive": true
@@ -1064,7 +1064,7 @@
         "dayLowFormatted": "₹3,206.10",
         "high52wFormatted": "₹4,338.40",
         "low52wFormatted": "₹2,183.67",
-        "pointsChange": -70,
+        "pointsChange": -20.7,
         "changePct": -0.64,
         "changeFormatted": "-0.64%",
         "positive": false
@@ -1076,7 +1076,7 @@
       "symbol": "NVDA",
       "rawPrice": 127.53,
       "priceFormatted": "$127.53",
-      "openFormatted": "$125.33",
+      "openFormatted": "$125.35",
       "dayHighFormatted": "$128.92",
       "dayLowFormatted": "$123.88",
       "high52wFormatted": "$243.37",
@@ -1090,7 +1090,7 @@
       "symbol": "AAPL",
       "rawPrice": 338.65,
       "priceFormatted": "$338.65",
-      "openFormatted": "$341.13",
+      "openFormatted": "$341.42",
       "dayHighFormatted": "$342.35",
       "dayLowFormatted": "$338.17",
       "high52wFormatted": "$360.83",
@@ -1104,7 +1104,7 @@
       "symbol": "MSFT",
       "rawPrice": 439.91,
       "priceFormatted": "$439.91",
-      "openFormatted": "$436.36",
+      "openFormatted": "$436.99",
       "dayHighFormatted": "$443.25",
       "dayLowFormatted": "$435.70",
       "high52wFormatted": "$559.15",
@@ -1118,7 +1118,7 @@
       "symbol": "GOOGL",
       "rawPrice": 268.85,
       "priceFormatted": "$268.85",
-      "openFormatted": "$266.02",
+      "openFormatted": "$266.22",
       "dayHighFormatted": "$269.72",
       "dayLowFormatted": "$262.07",
       "high52wFormatted": "$408.61",
@@ -1132,7 +1132,7 @@
       "symbol": "AMZN",
       "rawPrice": 252.39,
       "priceFormatted": "$252.39",
-      "openFormatted": "$251.00",
+      "openFormatted": "$251.09",
       "dayHighFormatted": "$255.90",
       "dayLowFormatted": "$250.60",
       "high52wFormatted": "$287.20",
@@ -1146,7 +1146,7 @@
       "symbol": "META",
       "rawPrice": 687.34,
       "priceFormatted": "$687.34",
-      "openFormatted": "$667.14",
+      "openFormatted": "$668.05",
       "dayHighFormatted": "$687.93",
       "dayLowFormatted": "$660.53",
       "high52wFormatted": "$779.82",
@@ -1174,7 +1174,7 @@
       "symbol": "AMD",
       "rawPrice": 420.28,
       "priceFormatted": "$420.28",
-      "openFormatted": "$408.02",
+      "openFormatted": "$408.45",
       "dayHighFormatted": "$424.40",
       "dayLowFormatted": "$402.71",
       "high52wFormatted": "$658.52",
@@ -1188,7 +1188,7 @@
       "symbol": "AVGO",
       "rawPrice": 350.8,
       "priceFormatted": "$350.80",
-      "openFormatted": "$330.16",
+      "openFormatted": "$330.02",
       "dayHighFormatted": "$353.22",
       "dayLowFormatted": "$329.50",
       "high52wFormatted": "$495.00",
@@ -1202,7 +1202,7 @@
       "symbol": "BRK-B",
       "rawPrice": 560.72,
       "priceFormatted": "$560.72",
-      "openFormatted": "$562.66",
+      "openFormatted": "$562.67",
       "dayHighFormatted": "$565.14",
       "dayLowFormatted": "$559.62",
       "high52wFormatted": "$596.92",
@@ -1244,11 +1244,11 @@
       "symbol": "EQIX",
       "rawPrice": 985.81,
       "priceFormatted": "$985.81",
-      "openFormatted": "$987.65",
+      "openFormatted": "$986.00",
       "dayHighFormatted": "$1,002.07",
       "dayLowFormatted": "$976.40",
       "high52wFormatted": "$1,128.68",
-      "low52wFormatted": "$726.95",
+      "low52wFormatted": "$739.81",
       "pointsChange": 7.43,
       "changePct": 0.76,
       "changeFormatted": "+0.76%",
@@ -1256,9 +1256,9 @@
     }
   ],
   "_meta": {
-    "btcPrice": 46740.34,
-    "btcChgPct": -0.41,
-    "usdInr": 92.318,
+    "btcPrice": 47621.2,
+    "btcChgPct": 1.91,
+    "usdInr": 92.42,
     "sources": [
       "Alternative.me",
       "CoinGecko",
