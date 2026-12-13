@@ -87,8 +87,8 @@
     crossorigin="anonymous"></script>
 
   <!-- Main Stylesheet (root-absolute + automatic retry fallback) -->
-  <link id="trinityMainStylesheet" rel="stylesheet" href="/styles/main.css?v=32.2"
-    onerror="if(!this.dataset.retried){this.dataset.retried='1';this.href='/styles/main.css?v=32.2&amp;t='+Date.now();}">
+  <link id="trinityMainStylesheet" rel="stylesheet" href="/styles/main.css?v=32.6"
+    onerror="if(!this.dataset.retried){this.dataset.retried='1';this.href='/styles/main.css?v=32.6&amp;t='+Date.now();}">
   <link rel="icon" type="image/svg+xml" href="/assets/trinity9-mark.svg">
 
   <!-- Vercel Web Analytics -->
@@ -485,15 +485,20 @@
             <!-- 2. Visual Web Stories (9:16 Discover Carousel) -->
             <div class="web-stories-section" id="webStoriesSection">
               <div class="section-head"
-                style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.85rem;">
+                style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.85rem;flex-wrap:wrap;gap:0.5rem;">
                 <div>
                   <h2 class="section-title" style="font-size:1.15rem;">Visual Web Stories</h2>
                   <p class="section-subtitle" style="font-size:0.75rem;">Swipeable 9:16 Stories &middot; Markets, Tech,
                     Cricket &amp; Sports</p>
                 </div>
-                <span
-                  style="font-family:var(--font-mono);font-size:0.65rem;color:#ef4444;font-weight:800;letter-spacing:0.06em;">TAP
-                  TO VIEW</span>
+                <div class="web-stories-controls">
+                  <button type="button" class="web-story-scroll-btn" onclick="window.trinityApp?.scrollWebStories(-1)"
+                    aria-label="Scroll stories left">&lsaquo;</button>
+                  <button type="button" class="web-story-scroll-btn" onclick="window.trinityApp?.scrollWebStories(1)"
+                    aria-label="Scroll stories right">&rsaquo;</button>
+                  <button type="button" class="web-stories-tap-btn" onclick="window.trinityApp?.openWebStory(0)">TAP TO
+                    VIEW &rarr;</button>
+                </div>
               </div>
               <div class="web-stories-strip" id="webStoriesStrip">
                 <!-- Injected by JS -->
@@ -782,13 +787,9 @@
         discretion and risk.
       </div>
       <div class="footer-bottom-bar">
-        <div>&copy; 2026 TRINITY9 (trinity9.online). All rights reserved. Informational purposes only &middot; Not
-          financial or legal advice.</div>
-        <div>TRINITY9 Editorial Desk &middot; <a href="https://x.com/Trinity9labs" target="_blank"
-            rel="noopener noreferrer" style="color:inherit;text-decoration:underline;">@Trinity9labs on X</a> &middot;
-          <a href="mailto:tanizcoldz@gmail.com"
-            style="color:inherit;text-decoration:underline;">tanizcoldz@gmail.com</a>
-        </div>
+        <div>&copy; 2026 TRINITY9 &middot; Informational purposes only</div>
+        <div>Made with <span aria-label="love" style="color:#ef4444;">&#10084;&#65039;</span> in India &middot; <a href="https://x.com/Trinity9labs" target="_blank"
+            rel="noopener noreferrer" style="color:inherit;text-decoration:underline;">@Trinity9labs</a></div>
       </div>
     </footer>
   </div>
@@ -892,7 +893,8 @@
   </aside>
 
   <!-- Web Story Fullscreen Modal Viewer -->
-  <div class="web-story-modal hidden" id="webStoryModal" role="dialog" aria-modal="true" aria-label="Web Story Viewer">
+  <div class="web-story-modal hidden" id="webStoryModal" role="dialog" aria-modal="true" aria-label="Web Story Viewer"
+    onclick="if(event.target===this)window.trinityApp?.closeWebStory()">
     <div class="web-story-card-frame" id="webStoryFrame"></div>
   </div>
 
@@ -1000,7 +1002,7 @@
           closeSidebar();
         }
       });
-    })();
+    });
   </script>
 </body>
 

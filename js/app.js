@@ -40,11 +40,13 @@ class TrinityMarketsApp {
     let savedTheme = 'light';
     let savedBookmarks = [];
     let savedWatchlist = ["BTC-USD", "NVDA", "NIFTY50", "GOLD"];
+    let savedPortfolio = {};
     try {
       if (typeof localStorage !== 'undefined') {
         savedTheme = localStorage.getItem('trinity_theme') || 'light';
         savedBookmarks = JSON.parse(localStorage.getItem('trinity_bookmarks') || '[]');
         savedWatchlist = JSON.parse(localStorage.getItem('trinity_watchlist') || '["BTC-USD", "NVDA", "NIFTY50", "GOLD"]');
+        savedPortfolio = JSON.parse(localStorage.getItem('trinity_portfolio_v1') || '{}') || {};
       }
     } catch { }
 
@@ -56,6 +58,8 @@ class TrinityMarketsApp {
       terminalSearchQuery: '',
       savedBookmarks: savedBookmarks,
       watchlist: savedWatchlist,
+      portfolioHoldings: savedPortfolio,
+      portfolioCurrency: 'INR',
       terminalActiveSymbol: 'BTC-USD',
       activeArticle: null,
       fontSizeLevel: 1,
@@ -1053,8 +1057,8 @@ class TrinityMarketsApp {
 
     this._webStoriesList = stories;
     strip.innerHTML = stories.map((s, idx) => `
-      <div class="web-story-card" onclick="window.trinityApp.openWebStory(${idx})" role="button" tabindex="0">
-        <img src="${s.image}" alt="${this.escapeHtml(s.title)}" loading="lazy">
+      <div class="web-story-card" onclick="window.trinityApp.openWebStory(${idx})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();window.trinityApp.openWebStory(${idx});}" role="button" tabindex="0">
+        <img src="${s.image}" alt="${this.escapeHtml(s.title)}" loading="lazy" decoding="async">
         <div class="web-story-overlay">
           <div class="web-story-cat">${s.category || 'Story'}</div>
           <div class="web-story-title">${s.title}</div>
@@ -1063,12 +1067,32 @@ class TrinityMarketsApp {
     `).join('');
   }
 
+  scrollWebStories(dir = 1) {
+    const strip = document.getElementById('webStoriesStrip');
+    if (!strip) return;
+    strip.scrollBy({ left: dir * 340, behavior: 'smooth' });
+  }
+
   openWebStory(index = 0) {
+    if (!this._webStoriesList || !this._webStoriesList.length) {
+      const all = this.getAllArticles();
+      this._webStoriesList = all.filter(a => a.image).slice(0, 10);
+    }
     const stories = this._webStoriesList || [];
     if (!stories.length) return;
     this._webStoryIdx = Math.max(0, Math.min(index, stories.length - 1));
     const modal = document.getElementById('webStoryModal');
     if (modal) modal.classList.remove('hidden');
+    if (!this._webStoryKeyBound) {
+      this._webStoryKeyBound = true;
+      document.addEventListener('keydown', (e) => {
+        const m = document.getElementById('webStoryModal');
+        if (!m || m.classList.contains('hidden')) return;
+        if (e.key === 'Escape') this.closeWebStory();
+        else if (e.key === 'ArrowRight') this.navWebStory(1);
+        else if (e.key === 'ArrowLeft') this.navWebStory(-1);
+      });
+    }
     this.renderActiveWebStory();
   }
 
@@ -2880,6 +2904,561 @@ class TrinityMarketsApp {
     }
   }
 
+  parseQuoteNum(val) {
+    if (typeof val === 'number') return Number.isFinite(val) ? val : null;
+    const n = parseFloat(String(val || '').replace(/[^0-9.-]/g, ''));
+    return Number.isFinite(n) ? n : null;
+  }
+
+  getUsdInrRate() {
+    if (this.marketService && typeof this.marketService.getUsdToInrRate === 'function') {
+      return this.marketService.getUsdToInrRate();
+    }
+    const ltRate = this.state.liveTelemetry?.macro?.usdInr;
+    return Number.isFinite(ltRate) && ltRate > 50 ? ltRate : 91.5;
+  }
+
+  getAssetUnitPrices(asset) {
+    if (!asset) return { usd: 0, inr: 0, native: 'USD' };
+    const isInr = asset.category === 'India' || String(asset.value || '').trim().startsWith('₹');
+    const raw = (Number.isFinite(asset.rawPrice) && asset.rawPrice > 0)
+      ? asset.rawPrice
+      : (this.parseQuoteNum(asset.value) || 0);
+    const fx = this.getUsdInrRate();
+    if (isInr) {
+      return { usd: fx > 0 ? raw / fx : 0, inr: raw, native: 'INR' };
+    }
+    return { usd: raw, inr: raw * fx, native: 'USD' };
+  }
+
+  formatMoneyVal(amount, curr = 'USD', compactDecimals = false) {
+    const n = Number(amount);
+    if (!Number.isFinite(n)) return '--';
+    const abs = Math.abs(n);
+    const sign = n < 0 ? '-' : '';
+    const dec = compactDecimals ? (abs >= 100 ? 0 : 2) : (abs >= 1 ? 2 : 4);
+    if (curr === 'INR') {
+      return `${sign}₹${abs.toLocaleString('en-IN', { minimumFractionDigits: dec, maximumFractionDigits: dec })}`;
+    }
+    return `${sign}$${abs.toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec })}`;
+  }
+
+  persistPortfolio() {
+    try {
+      localStorage.setItem('trinity_portfolio_v1', JSON.stringify(this.state.portfolioHoldings || {}));
+    } catch { }
+  }
+
+  savePortfolioHolding(symbol, qty, avgPrice = null, avgCurrency = null) {
+    const cleanQty = parseFloat(qty);
+    if (!symbol || !Number.isFinite(cleanQty) || cleanQty <= 0) {
+      this.removePortfolioHolding(symbol);
+      return;
+    }
+    const cleanAvg = parseFloat(avgPrice);
+    const holdings = { ...(this.state.portfolioHoldings || {}) };
+    holdings[symbol] = {
+      qty: cleanQty,
+      avgPrice: (Number.isFinite(cleanAvg) && cleanAvg > 0) ? cleanAvg : null,
+      avgCurrency: avgCurrency || null,
+      updatedAt: Date.now()
+    };
+    this.state.portfolioHoldings = holdings;
+    this.persistPortfolio();
+    this.showToast(`💼 Saved ${cleanQty} ${symbol} to Portfolio`);
+    this.reRenderAssetOrCharts();
+  }
+
+  removePortfolioHolding(symbol) {
+    if (!symbol) return;
+    const holdings = { ...(this.state.portfolioHoldings || {}) };
+    if (holdings[symbol]) {
+      delete holdings[symbol];
+      this.state.portfolioHoldings = holdings;
+      this.persistPortfolio();
+      this.showToast(`Removed ${symbol} from Portfolio`);
+      this.reRenderAssetOrCharts();
+    }
+  }
+
+  reRenderAssetOrCharts() {
+    const route = this.state.currentRoute || '';
+    if (route === 'charts' || route === 'markets' || route === 'terminal') {
+      this.renderMarketsView();
+    } else if (route.startsWith('ticker/')) {
+      this.renderTickerView(route.replace('ticker/', '').split('?')[0]);
+    }
+  }
+
+  setPortfolioCurrency(curr) {
+    this.state.portfolioCurrency = curr === 'USD' ? 'USD' : 'INR';
+    this.reRenderAssetOrCharts();
+  }
+
+  toggleInlineHoldingEditor(boxId) {
+    const el = document.getElementById(boxId);
+    if (el) el.classList.toggle('hidden');
+  }
+
+  submitInlineHolding(prefix, symbol, defaultCurr) {
+    const qtyEl = document.getElementById(`${prefix}HoldQty`);
+    const avgEl = document.getElementById(`${prefix}HoldAvg`);
+    const qty = parseFloat(qtyEl?.value || '');
+    const avg = parseFloat(avgEl?.value || '');
+    if (!Number.isFinite(qty) || qty <= 0) {
+      this.showToast('Enter a valid quantity > 0');
+      return;
+    }
+    this.savePortfolioHolding(symbol, qty, Number.isFinite(avg) && avg > 0 ? avg : null, defaultCurr);
+  }
+
+  submitPortfolioForm() {
+    const symEl = document.getElementById('pfAddSymbol');
+    const qtyEl = document.getElementById('pfAddQty');
+    const avgEl = document.getElementById('pfAddAvg');
+    const sym = symEl?.value;
+    const qty = parseFloat(qtyEl?.value || '');
+    const avg = parseFloat(avgEl?.value || '');
+    if (!sym || !Number.isFinite(qty) || qty <= 0) {
+      this.showToast('Choose an asset and enter quantity > 0');
+      return;
+    }
+    const rawData = this.marketService ? this.marketService.getMarkets() : MARKET_DATA;
+    const asset = rawData.find(m => m.symbol === sym);
+    const native = this.getAssetUnitPrices(asset).native;
+    this.savePortfolioHolding(sym, qty, Number.isFinite(avg) && avg > 0 ? avg : null, native);
+  }
+
+  syncConverterInputs(prefix, source, symbol) {
+    const rawData = this.marketService ? this.marketService.getMarkets() : MARKET_DATA;
+    const asset = rawData.find(m => m.symbol === symbol) || findTickerBySymbol(symbol);
+    const { usd, inr } = this.getAssetUnitPrices(asset);
+    if (!usd || !inr) return;
+
+    const qtyEl = document.getElementById(`${prefix}ConvQty`);
+    const inrEl = document.getElementById(`${prefix}ConvInr`);
+    const usdEl = document.getElementById(`${prefix}ConvUsd`);
+    if (!qtyEl || !inrEl || !usdEl) return;
+
+    const fmtInput = (v, d = 2) => {
+      if (!Number.isFinite(v) || v <= 0) return '';
+      if (v < 0.01) return v.toFixed(6).replace(/\.?0+$/, '');
+      if (v < 1) return v.toFixed(4).replace(/\.?0+$/, '');
+      return v.toFixed(d);
+    };
+
+    if (source === 'qty') {
+      const q = parseFloat(qtyEl.value);
+      if (!Number.isFinite(q) || q < 0) { inrEl.value = ''; usdEl.value = ''; return; }
+      inrEl.value = fmtInput(q * inr, 2);
+      usdEl.value = fmtInput(q * usd, 2);
+    } else if (source === 'inr') {
+      const val = parseFloat(inrEl.value);
+      if (!Number.isFinite(val) || val < 0) { qtyEl.value = ''; usdEl.value = ''; return; }
+      const q = val / inr;
+      qtyEl.value = fmtInput(q, 4);
+      usdEl.value = fmtInput(q * usd, 2);
+    } else if (source === 'usd') {
+      const val = parseFloat(usdEl.value);
+      if (!Number.isFinite(val) || val < 0) { qtyEl.value = ''; inrEl.value = ''; return; }
+      const q = val / usd;
+      qtyEl.value = fmtInput(q, 4);
+      inrEl.value = fmtInput(q * inr, 2);
+    }
+  }
+
+  applyConverterPreset(prefix, type, amount, symbol) {
+    const qtyEl = document.getElementById(`${prefix}ConvQty`);
+    const inrEl = document.getElementById(`${prefix}ConvInr`);
+    const usdEl = document.getElementById(`${prefix}ConvUsd`);
+    if (type === 'qty' && qtyEl) {
+      qtyEl.value = String(amount);
+      this.syncConverterInputs(prefix, 'qty', symbol);
+    } else if (type === 'inr' && inrEl) {
+      inrEl.value = String(amount);
+      this.syncConverterInputs(prefix, 'inr', symbol);
+    } else if (type === 'usd' && usdEl) {
+      usdEl.value = String(amount);
+      this.syncConverterInputs(prefix, 'usd', symbol);
+    }
+  }
+
+  renderAssetConverterHtml(asset, prefix = 'asset') {
+    if (!asset) return '';
+    const { usd, inr, native } = this.getAssetUnitPrices(asset);
+    if (!usd || !inr) return '';
+    const shortSym = asset.symbol.replace(/-USD$|-INR$|\.NS$/i, '');
+    const initInr = inr < 1 ? inr.toFixed(4) : inr.toFixed(2);
+    const initUsd = usd < 1 ? usd.toFixed(4) : usd.toFixed(2);
+    const fx = this.getUsdInrRate();
+    const holding = (this.state.portfolioHoldings || {})[asset.symbol];
+    const hValInr = holding ? holding.qty * inr : 0;
+    const hValUsd = holding ? holding.qty * usd : 0;
+
+    return `
+      <div class="asset-tools-strip">
+        <div class="asset-converter-box">
+          <div class="asset-tool-head">
+            <span class="asset-tool-kicker">INSTANT CONVERTER &bull; 1 ${this.escapeHtml(shortSym)} = ${this.formatMoneyVal(inr, 'INR')} (${this.formatMoneyVal(usd, 'USD')})</span>
+            <span class="asset-tool-fx">1 USD = ₹${fx.toFixed(2)}</span>
+          </div>
+          <div class="asset-converter-grid">
+            <label class="conv-field">
+              <span class="conv-label">${this.escapeHtml(shortSym)} Qty</span>
+              <input id="${prefix}ConvQty" type="number" step="any" min="0" value="1" oninput="window.trinityApp.syncConverterInputs('${prefix}', 'qty', '${this.escapeHtml(asset.symbol)}')">
+            </label>
+            <span class="conv-eq" aria-hidden="true">=</span>
+            <label class="conv-field">
+              <span class="conv-label">INR (₹)</span>
+              <input id="${prefix}ConvInr" type="number" step="any" min="0" value="${initInr}" oninput="window.trinityApp.syncConverterInputs('${prefix}', 'inr', '${this.escapeHtml(asset.symbol)}')">
+            </label>
+            <span class="conv-eq" aria-hidden="true">=</span>
+            <label class="conv-field">
+              <span class="conv-label">USD ($)</span>
+              <input id="${prefix}ConvUsd" type="number" step="any" min="0" value="${initUsd}" oninput="window.trinityApp.syncConverterInputs('${prefix}', 'usd', '${this.escapeHtml(asset.symbol)}')">
+            </label>
+          </div>
+          <div class="conv-presets">
+            <button type="button" onclick="window.trinityApp.applyConverterPreset('${prefix}', 'qty', 1, '${this.escapeHtml(asset.symbol)}')">1 ${this.escapeHtml(shortSym)}</button>
+            <button type="button" onclick="window.trinityApp.applyConverterPreset('${prefix}', 'qty', 10, '${this.escapeHtml(asset.symbol)}')">10</button>
+            <button type="button" onclick="window.trinityApp.applyConverterPreset('${prefix}', 'inr', 10000, '${this.escapeHtml(asset.symbol)}')">₹10K</button>
+            <button type="button" onclick="window.trinityApp.applyConverterPreset('${prefix}', 'inr', 100000, '${this.escapeHtml(asset.symbol)}')">₹1L</button>
+            <button type="button" onclick="window.trinityApp.applyConverterPreset('${prefix}', 'usd', 1000, '${this.escapeHtml(asset.symbol)}')">$1K</button>
+          </div>
+        </div>
+
+        <div class="asset-holding-box">
+          <div class="asset-tool-head">
+            <span class="asset-tool-kicker">💼 MY ${this.escapeHtml(shortSym)} HOLDING</span>
+            ${holding ? `<button type="button" class="holding-remove-link" onclick="window.trinityApp.removePortfolioHolding('${this.escapeHtml(asset.symbol)}')">Remove</button>` : ''}
+          </div>
+          ${holding ? `
+            <div class="holding-live-summary">
+              <strong>${holding.qty} ${this.escapeHtml(shortSym)}</strong>
+              <span>= ${this.formatMoneyVal(hValInr, 'INR', true)} <small>(${this.formatMoneyVal(hValUsd, 'USD', true)})</small></span>
+            </div>
+          ` : `
+            <div class="holding-empty-hint">Track quantity &amp; buy price privately in your browser for live P&amp;L.</div>
+          `}
+          <div class="holding-inline-form">
+            <input id="${prefix}HoldQty" type="number" step="any" min="0" placeholder="Qty" value="${holding ? holding.qty : ''}">
+            <input id="${prefix}HoldAvg" type="number" step="any" min="0" placeholder="Avg Cost (${native === 'INR' ? '₹' : '$'})" value="${holding?.avgPrice || ''}">
+            <button type="button" class="holding-save-btn" onclick="window.trinityApp.submitInlineHolding('${prefix}', '${this.escapeHtml(asset.symbol)}', '${native}')">${holding ? 'Update' : '+ Track'}</button>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  renderPeakAndSupplyHtml(asset) {
+    if (!asset || asset.symbol === 'USD-INR' || asset.symbol === 'IN10Y' || asset.symbol === 'US10Y' || asset.symbol === 'DXY') return '';
+    const curPrice = Number.isFinite(asset.rawPrice) && asset.rawPrice > 0 ? asset.rawPrice : this.parseQuoteNum(asset.value);
+    const athRaw = asset.rawAth || this.parseQuoteNum(asset.ath);
+    const hi52 = this.parseQuoteNum(asset.high52w);
+    const lo52 = this.parseQuoteNum(asset.low52w);
+
+    const blocks = [];
+
+    // 1. Peak & % from ATH / 52W High
+    if (athRaw && curPrice && athRaw > 0) {
+      const pctFromPeak = Number.isFinite(asset.athChangePct)
+        ? asset.athChangePct
+        : Number((((curPrice - athRaw) / athRaw) * 100).toFixed(2));
+      const fillPct = Math.max(4, Math.min(100, Math.round((curPrice / athRaw) * 100)));
+      const athDisplay = asset.ath || this.formatMoneyVal(athRaw, this.getAssetUnitPrices(asset).native);
+      const isNearPeak = pctFromPeak >= -5;
+      blocks.push(`
+        <div class="peak-supply-card">
+          <div class="peak-supply-top">
+            <span>ALL-TIME HIGH (ATH)</span>
+            <strong class="${isNearPeak ? 'pos' : 'neg'}">${pctFromPeak >= 0 ? '+' : ''}${pctFromPeak.toFixed(1)}% from peak</strong>
+          </div>
+          <div class="peak-supply-val">${this.escapeHtml(athDisplay)}</div>
+          <div class="peak-bar-track"><div class="peak-bar-fill ${isNearPeak ? 'is-high' : ''}" style="width:${fillPct}%;"></div></div>
+          <div class="peak-supply-foot">Trading at <strong>${fillPct}%</strong> of peak level</div>
+        </div>
+      `);
+    } else if (hi52 && lo52 && curPrice && hi52 > lo52) {
+      const pctFrom52w = Number((((curPrice - hi52) / hi52) * 100).toFixed(2));
+      const rangePos = Math.max(3, Math.min(97, Math.round(((curPrice - lo52) / (hi52 - lo52)) * 100)));
+      const isNearPeak = pctFrom52w >= -5;
+      blocks.push(`
+        <div class="peak-supply-card">
+          <div class="peak-supply-top">
+            <span>52-WEEK PEAK &amp; RANGE</span>
+            <strong class="${isNearPeak ? 'pos' : 'neg'}">${pctFrom52w >= 0 ? '+' : ''}${pctFrom52w.toFixed(1)}% from 52W High</strong>
+          </div>
+          <div class="peak-supply-val">${this.escapeHtml(asset.low52w)} &ndash; ${this.escapeHtml(asset.high52w)}</div>
+          <div class="peak-bar-track">
+            <div class="peak-bar-fill is-high" style="width:${rangePos}%;"></div>
+            <div class="peak-bar-marker" style="left:${rangePos}%;"></div>
+          </div>
+          <div class="peak-supply-foot">At <strong>${rangePos}th percentile</strong> of 52-week band</div>
+        </div>
+      `);
+    }
+
+    // 2. Supply & FDV Card (Crypto / Equity Share float)
+    const maxOrTotal = asset.rawMaxSupply || asset.rawTotalSupply || null;
+    if (asset.circulating || asset.fdv || maxOrTotal) {
+      let supplyPct = null;
+      let maxLabel = '';
+      if (asset.rawCirculating && maxOrTotal && maxOrTotal >= asset.rawCirculating) {
+        supplyPct = Math.min(100, Math.round((asset.rawCirculating / maxOrTotal) * 1000) / 10);
+        const fmtMax = this.marketService ? this.marketService.formatLargeNumber(maxOrTotal).replace(/^\$/, '') : maxOrTotal;
+        maxLabel = `${fmtMax} ${asset.rawMaxSupply ? 'max' : 'total'}`;
+      }
+      blocks.push(`
+        <div class="peak-supply-card">
+          <div class="peak-supply-top">
+            <span>${asset.category === 'Crypto' ? 'SUPPLY & FDV TELEMETRY' : 'FLOAT & SHARE SUPPLY'}</span>
+            ${asset.fdv ? `<strong>FDV: ${this.escapeHtml(asset.fdv)}</strong>` : (supplyPct !== null ? `<strong>${supplyPct}% issued</strong>` : '')}
+          </div>
+          <div class="peak-supply-val">${this.escapeHtml(asset.circulating || '--')}</div>
+          ${supplyPct !== null ? `
+            <div class="peak-bar-track"><div class="peak-bar-fill is-high" style="width:${supplyPct}%;"></div></div>
+            <div class="peak-supply-foot"><strong>${supplyPct}%</strong> circulating of ${this.escapeHtml(maxLabel)}</div>
+          ` : `<div class="peak-supply-foot">Market Cap: <strong>${this.escapeHtml(asset.marketCap || '--')}</strong></div>`}
+        </div>
+      `);
+    }
+
+    if (!blocks.length) return '';
+    return `<div class="peak-supply-grid">${blocks.join('')}</div>`;
+  }
+
+  renderMoversBannerHtml(tabPool, primaryTab) {
+    if (!Array.isArray(tabPool) || tabPool.length < 4) return '';
+    const withChg = tabPool
+      .map(m => ({ m, pct: this.parseQuoteNum(m.change) }))
+      .filter(x => x.pct !== null && x.m.symbol !== 'SENSEX' && x.m.symbol !== 'NIFTY50');
+
+    const gainers = withChg.filter(x => x.pct > 0).sort((a, b) => b.pct - a.pct).slice(0, 4);
+    const losers = withChg.filter(x => x.pct < 0).sort((a, b) => a.pct - b.pct).slice(0, 4);
+    if (!gainers.length && !losers.length) return '';
+
+    const fmtPill = ({ m, pct }) => {
+      const shortSym = m.symbol.replace(/-USD$|-INR$|\.NS$/i, '');
+      const dispVal = (primaryTab === 'Crypto' && this.state.cryptoCurrency === 'INR' && m.rawPrice && this.marketService)
+        ? this.marketService.formatInrPrice(m.rawPrice)
+        : m.value;
+      const pos = pct >= 0;
+      return `
+        <button type="button" class="mover-pill-chip" onclick="window.trinityApp.selectAssetForProChart('${this.escapeHtml(m.symbol)}')">
+          <span class="mover-sym">${this.escapeHtml(shortSym)}</span>
+          <span class="mover-price">${this.escapeHtml(dispVal || '--')}</span>
+          <span class="mover-pct ${pos ? 'pos' : 'neg'}">${pos ? '+' : ''}${pct.toFixed(2)}%</span>
+        </button>
+      `;
+    };
+
+    const scopeLabel = primaryTab === 'India' ? 'SENSEX 30' : (primaryTab === 'Stocks' ? 'US Tech' : 'Top 100 Crypto');
+    return `
+      <div class="movers-banner-grid">
+        <div class="mover-box">
+          <div class="mover-box-head">
+            <span class="mover-box-title pos">▲ 24h Top Gainers</span>
+            <span class="mover-box-scope">${scopeLabel}</span>
+          </div>
+          <div class="mover-chips-row">
+            ${gainers.length ? gainers.map(fmtPill).join('') : '<span class="mover-none">No gainers this session</span>'}
+          </div>
+        </div>
+        <div class="mover-box">
+          <div class="mover-box-head">
+            <span class="mover-box-title neg">▼ 24h Top Losers</span>
+            <span class="mover-box-scope">${scopeLabel}</span>
+          </div>
+          <div class="mover-chips-row">
+            ${losers.length ? losers.map(fmtPill).join('') : '<span class="mover-none">No losers this session</span>'}
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  renderPortfolioSectionHtml(rawData) {
+    const holdings = this.state.portfolioHoldings || {};
+    const pfCurr = this.state.portfolioCurrency === 'USD' ? 'USD' : 'INR';
+    const fx = this.getUsdInrRate();
+
+    const eligible = rawData.filter(m => ['Crypto', 'Stocks', 'India'].includes(m.category) && m.symbol !== 'USD-INR' && m.symbol !== 'IN10Y');
+    const byCat = {
+      India: eligible.filter(m => m.category === 'India'),
+      Crypto: eligible.filter(m => m.category === 'Crypto').slice(0, 60),
+      Stocks: eligible.filter(m => m.category === 'Stocks').slice(0, 60)
+    };
+
+    const rows = [];
+    let totalInr = 0;
+    let totalUsd = 0;
+    let dayPnlInr = 0;
+    let dayPnlUsd = 0;
+    let costKnownValInr = 0;
+    let costKnownBasisInr = 0;
+    const alloc = { Crypto: 0, Stocks: 0, India: 0 };
+
+    for (const [sym, h] of Object.entries(holdings)) {
+      if (!h || !Number.isFinite(h.qty) || h.qty <= 0) continue;
+      const asset = rawData.find(m => m.symbol === sym) || findTickerBySymbol(sym);
+      if (!asset) continue;
+      const { usd, inr, native } = this.getAssetUnitPrices(asset);
+      const valInr = h.qty * inr;
+      const valUsd = h.qty * usd;
+      const chgPct = this.parseQuoteNum(asset.change) || 0;
+      const dPnlInr = chgPct !== -100 ? valInr - (valInr / (1 + chgPct / 100)) : 0;
+      const dPnlUsd = dPnlInr / (fx || 91.5);
+
+      totalInr += valInr;
+      totalUsd += valUsd;
+      dayPnlInr += dPnlInr;
+      dayPnlUsd += dPnlUsd;
+      if (alloc[asset.category] !== undefined) alloc[asset.category] += valInr;
+
+      let costInr = null;
+      let totalRetInr = null;
+      let totalRetPct = null;
+      if (Number.isFinite(h.avgPrice) && h.avgPrice > 0) {
+        const avgCurr = h.avgCurrency || native;
+        const unitCostInr = avgCurr === 'INR' ? h.avgPrice : h.avgPrice * fx;
+        costInr = h.qty * unitCostInr;
+        totalRetInr = valInr - costInr;
+        totalRetPct = costInr > 0 ? ((valInr - costInr) / costInr) * 100 : null;
+        costKnownValInr += valInr;
+        costKnownBasisInr += costInr;
+      }
+
+      rows.push({ sym, asset, qty: h.qty, avgPrice: h.avgPrice, valInr, valUsd, chgPct, dPnlInr, dPnlUsd, totalRetInr, totalRetPct, native });
+    }
+
+    rows.sort((a, b) => b.valInr - a.valInr);
+    const totalDisp = pfCurr === 'INR' ? this.formatMoneyVal(totalInr, 'INR', true) : this.formatMoneyVal(totalUsd, 'USD', true);
+    const altDisp = pfCurr === 'INR' ? this.formatMoneyVal(totalUsd, 'USD', true) : this.formatMoneyVal(totalInr, 'INR', true);
+    const dayPnlDisp = pfCurr === 'INR' ? this.formatMoneyVal(dayPnlInr, 'INR', true) : this.formatMoneyVal(dayPnlUsd, 'USD', true);
+    const prevDayVal = totalInr - dayPnlInr;
+    const dayPnlPct = prevDayVal > 0 ? (dayPnlInr / prevDayVal) * 100 : 0;
+
+    const hasCostBasis = costKnownBasisInr > 0;
+    const unrealInr = costKnownValInr - costKnownBasisInr;
+    const unrealUsd = unrealInr / (fx || 91.5);
+    const unrealDisp = pfCurr === 'INR' ? this.formatMoneyVal(unrealInr, 'INR', true) : this.formatMoneyVal(unrealUsd, 'USD', true);
+    const unrealPct = costKnownBasisInr > 0 ? (unrealInr / costKnownBasisInr) * 100 : 0;
+
+    const mixParts = totalInr > 0
+      ? Object.entries(alloc).filter(([, v]) => v > 0).map(([k, v]) => `${k} ${Math.round((v / totalInr) * 100)}%`).join(' · ')
+      : 'Crypto · US Tech · Sensex 30';
+
+    return `
+      <div class="portfolio-panel">
+        <div class="portfolio-summary-bar">
+          <div>
+            <div class="pf-label">UNIFIED NET WORTH (CRYPTO + US + INDIA)</div>
+            <div class="pf-total-val">${totalDisp} <span class="pf-alt-val">(${altDisp})</span></div>
+            <div class="pf-mix-line">${this.escapeHtml(mixParts)} &bull; Saved privately on this device</div>
+          </div>
+          <div class="pf-metrics-group">
+            <div class="pf-stat-card">
+              <span class="pf-stat-lbl">24h P&amp;L</span>
+              <strong class="${dayPnlInr >= 0 ? 'pos' : 'neg'}">${dayPnlInr >= 0 ? '+' : ''}${dayPnlDisp} (${dayPnlPct >= 0 ? '+' : ''}${dayPnlPct.toFixed(2)}%)</strong>
+            </div>
+            <div class="pf-stat-card">
+              <span class="pf-stat-lbl">Unrealized P&amp;L</span>
+              <strong>${hasCostBasis ? `<span class="${unrealInr >= 0 ? 'pos' : 'neg'}">${unrealInr >= 0 ? '+' : ''}${unrealDisp} (${unrealPct >= 0 ? '+' : ''}${unrealPct.toFixed(1)}%)</span>` : '<span style="color:var(--text-muted);">Add Avg Cost</span>'}</strong>
+            </div>
+            <div class="cg-currency-toggle" role="group" aria-label="Portfolio Display Currency">
+              <button type="button" class="cg-curr-btn ${pfCurr === 'INR' ? 'active' : ''}" onclick="window.trinityApp.setPortfolioCurrency('INR')">INR ₹</button>
+              <button type="button" class="cg-curr-btn ${pfCurr === 'USD' ? 'active' : ''}" onclick="window.trinityApp.setPortfolioCurrency('USD')">USD $</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="pf-add-form">
+          <select id="pfAddSymbol" aria-label="Select Asset">
+            <optgroup label="India & SENSEX">
+              ${byCat.India.map(m => `<option value="${this.escapeHtml(m.symbol)}">${this.escapeHtml(m.symbol)} — ${this.escapeHtml(m.name)}</option>`).join('')}
+            </optgroup>
+            <optgroup label="Top Crypto">
+              ${byCat.Crypto.map(m => `<option value="${this.escapeHtml(m.symbol)}">${this.escapeHtml(m.symbol.replace('-USD', ''))} — ${this.escapeHtml(m.name)}</option>`).join('')}
+            </optgroup>
+            <optgroup label="US Tech & Stocks">
+              ${byCat.Stocks.map(m => `<option value="${this.escapeHtml(m.symbol)}">${this.escapeHtml(m.symbol)} — ${this.escapeHtml(m.name)}</option>`).join('')}
+            </optgroup>
+          </select>
+          <input id="pfAddQty" type="number" step="any" min="0" placeholder="Quantity (e.g. 0.5 or 25)">
+          <input id="pfAddAvg" type="number" step="any" min="0" placeholder="Avg Buy Price (optional)">
+          <button type="button" class="holding-save-btn" onclick="window.trinityApp.submitPortfolioForm()">+ Save Holding</button>
+        </div>
+
+        ${rows.length === 0 ? `
+          <div style="text-align: center; padding: 2.25rem 1rem; color: var(--text-muted); font-size: 0.86rem;">
+            No holdings saved yet. Pick any BTC, NVDA, or RELIANCE holding above — your balances stay privately in your browser's localStorage.
+          </div>
+        ` : `
+          <div class="pf-holdings-list">
+            ${rows.map(r => {
+              const valDisp = pfCurr === 'INR' ? this.formatMoneyVal(r.valInr, 'INR', true) : this.formatMoneyVal(r.valUsd, 'USD', true);
+              const dDisp = pfCurr === 'INR' ? this.formatMoneyVal(r.dPnlInr, 'INR', true) : this.formatMoneyVal(r.dPnlUsd, 'USD', true);
+              const tRetVal = r.totalRetInr !== null ? (pfCurr === 'INR' ? r.totalRetInr : r.totalRetInr / (fx || 91.5)) : null;
+              const tRetDisp = tRetVal !== null ? this.formatMoneyVal(tRetVal, pfCurr, true) : null;
+              return `
+                <div class="pf-holding-row">
+                  <div class="pf-h-asset" onclick="window.trinityApp.navigate('ticker/${this.escapeHtml(r.sym)}')">
+                    <strong>${this.escapeHtml(r.sym.replace('-USD', ''))}</strong>
+                    <span>${this.escapeHtml(r.asset.name)} &bull; ${r.qty} units</span>
+                  </div>
+                  <div class="pf-h-col">
+                    <span class="pf-h-lbl">Value</span>
+                    <strong>${valDisp}</strong>
+                  </div>
+                  <div class="pf-h-col">
+                    <span class="pf-h-lbl">24h P&amp;L</span>
+                    <strong class="${r.dPnlInr >= 0 ? 'pos' : 'neg'}">${r.dPnlInr >= 0 ? '+' : ''}${dDisp} (${r.chgPct >= 0 ? '+' : ''}${r.chgPct.toFixed(2)}%)</strong>
+                  </div>
+                  <div class="pf-h-col">
+                    <span class="pf-h-lbl">Total P&amp;L</span>
+                    <strong>${tRetDisp !== null ? `<span class="${tRetVal >= 0 ? 'pos' : 'neg'}">${tRetVal >= 0 ? '+' : ''}${tRetDisp} (${r.totalRetPct >= 0 ? '+' : ''}${r.totalRetPct.toFixed(1)}%)</span>` : '<span style="color:var(--text-muted);">--</span>'}</strong>
+                  </div>
+                  <div class="pf-h-actions">
+                    <button type="button" class="action-btn" onclick="window.trinityApp.selectAssetForProChart('${this.escapeHtml(r.sym)}')">Chart</button>
+                    <button type="button" class="action-btn" onclick="window.trinityApp.removePortfolioHolding('${this.escapeHtml(r.sym)}')">✕</button>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `}
+      </div>
+    `;
+  }
+
+  getAssetLogoUrl(asset) {
+    if (!asset) return null;
+    if (asset.image && /^https?:\/\//i.test(asset.image)) return asset.image;
+    const sym = String(asset.symbol || '').trim();
+    if (!sym) return null;
+    const skip = new Set(['SENSEX', 'NIFTY50', 'SP500', 'NASDAQ', 'DOW', 'USD-INR', 'IN10Y', 'US10Y', 'DXY', 'GOLD', 'OIL']);
+    if (skip.has(sym)) return null;
+    if (asset.category === 'Stocks') {
+      return `https://financialmodelingprep.com/image-stock/${encodeURIComponent(sym.replace('-', '.'))}.png`;
+    }
+    if (asset.category === 'India') {
+      return `https://financialmodelingprep.com/image-stock/${encodeURIComponent(sym + '.NS')}.png`;
+    }
+    return null;
+  }
+
+  renderAssetIconHtml(asset) {
+    const sym = asset?.symbol || 'A';
+    const shortSym = sym.replace(/-USD$|-INR$|\.NS$/i, '');
+    const fallback = this.escapeHtml(shortSym.slice(0, 3));
+    const url = this.getAssetLogoUrl(asset);
+    if (url) {
+      const isEq = asset?.category === 'Stocks' || asset?.category === 'India';
+      return `<img src="${this.escapeHtml(url)}" alt="${this.escapeHtml(shortSym)}" class="asset-logo-img ${isEq ? 'is-equity' : ''}" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.style.display='none';if(this.nextElementSibling)this.nextElementSibling.style.display='inline';"><span style="display:none;">${fallback}</span>`;
+    }
+    return fallback;
+  }
+
   /* ==================== PAGE VIEW 4: Dedicated Pro Charts & Market Screener Workstation ==================== */
   renderMarketsView() {
     const container = document.getElementById('marketsPageContainer') || document.getElementById('terminalPageContainer');
@@ -2991,13 +3570,14 @@ class TrinityMarketsApp {
         ` : ''}
       </div>
       ${primaryTab === 'Crypto' ? `<div id="cgHeatmapStrip" class="cg-strip-wrap"></div>` : ''}
+      ${this.renderMoversBannerHtml(tabPool, primaryTab)}
 
       <!-- Pro Chart Workstation Studio -->
       <div class="pro-chart-workstation" id="proChartStudioBox">
         <div class="pro-chart-header">
           <div class="pro-chart-asset-info">
             <div class="screener-asset-icon" style="width: 44px; height: 44px; font-size: 1rem; border-color: rgba(255,255,255,0.2);">
-              ${(activeAsset?.symbol || 'A').slice(0, 3)}
+              ${this.renderAssetIconHtml(activeAsset)}
             </div>
             <div>
               <div style="display: flex; align-items: center; gap: 0.6rem;">
@@ -3061,6 +3641,9 @@ class TrinityMarketsApp {
             </a>
           </div>
         </div>
+
+        ${this.renderPeakAndSupplyHtml(activeAsset)}
+        ${this.renderAssetConverterHtml(activeAsset, 'studio')}
       </div>
 
       <!-- Contextual TradingView Partner Card (Cleanly Disclosed, Below Chart) -->
@@ -3095,12 +3678,16 @@ class TrinityMarketsApp {
             <button class="screener-tab-btn ${subFilter === 'Watchlist' ? 'active' : ''}" data-cat="Watchlist">
               <span style="color: #f59e0b;">★</span> Watchlist (${tabPool.filter(i => watchlist.includes(i.symbol)).length})
             </button>
+            <button class="screener-tab-btn ${subFilter === 'Portfolio' ? 'active' : ''}" data-cat="Portfolio">
+              💼 Portfolio P&amp;L (${Object.keys(this.state.portfolioHoldings || {}).length})
+            </button>
             <button class="screener-tab-btn ${subFilter === 'Gainers' ? 'active' : ''}" data-cat="Gainers">🔥 Top Gainers</button>
           </div>
 
-          <input type="text" class="screener-search-input" id="screenerSearchInput" placeholder="🔍 Search ${primaryTab === 'Stocks' ? 'US stocks, ticker...' : (primaryTab === 'India' ? 'Sensex 30, symbol...' : 'tokens, symbol...')}" value="${this.state.terminalSearchQuery || ''}">
+          <input type="text" class="screener-search-input" id="screenerSearchInput" style="${subFilter === 'Portfolio' ? 'display:none;' : ''}" placeholder="🔍 Search ${primaryTab === 'Stocks' ? 'US stocks, ticker...' : (primaryTab === 'India' ? 'Sensex 30, symbol...' : 'tokens, symbol...')}" value="${this.state.terminalSearchQuery || ''}">
         </div>
 
+        ${subFilter === 'Portfolio' ? this.renderPortfolioSectionHtml(rawData) : `
         <div class="screener-table-wrap">
           <table class="screener-table">
             <colgroup>
@@ -3161,7 +3748,7 @@ class TrinityMarketsApp {
                     </td>
                     <td style="padding-left: 0.5rem;">
                       <div class="screener-asset-cell">
-                        <div class="screener-asset-icon">${m.symbol.slice(0, 3)}</div>
+                        <div class="screener-asset-icon">${this.renderAssetIconHtml(m)}</div>
                         <div class="screener-asset-info">
                           <span class="screener-asset-sym">${m.symbol}</span>
                           <span class="screener-asset-name" title="${m.name || m.symbol}">${m.name || m.symbol}</span>
@@ -3223,9 +3810,7 @@ class TrinityMarketsApp {
         : (m.category === 'India' || m.symbol.includes('INR') ? `₹${rawMobDisp}` : `$${rawMobDisp}`);
       const miniSpark = this.chartService ? this.chartService.generateSvgSparkline(m.value, m.symbol, m.positive, 64, 22, m.sparkline7d) : '';
       const shortSym = m.symbol.replace(/-USD$|-INR$|\.NS$/i, '');
-      const iconHtml = m.image
-        ? `<img src="${m.image}" alt="${shortSym}" style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;" loading="lazy">`
-        : shortSym.slice(0, 3);
+      const iconHtml = this.renderAssetIconHtml(m);
       return `
               <div class="cmc-token-row ${isSelected ? 'active-chart-row' : ''}" onclick="window.trinityApp.selectAssetForProChart('${m.symbol}'); window.scrollTo({top: 0, behavior: 'smooth'});">
                 <span class="cmc-rank">${m.rank || '--'}</span>
@@ -3245,6 +3830,7 @@ class TrinityMarketsApp {
             `;
     }).join('')}
         </div>
+        `}
       </div>
     `;
 
@@ -3459,7 +4045,7 @@ class TrinityMarketsApp {
 
     // Related sector news — prioritize India / Markets stories for Indian benchmarks
     const allStories = this.getAllArticles();
-    const isIndiaAsset = ['SENSEX', 'NIFTY50', 'RELIANCE', 'HDFCBANK', 'TCS', 'ICICIBANK', 'INFY', 'IN10Y', 'USD-INR'].includes(ticker.symbol);
+    const isIndiaAsset = ticker.category === 'India' || ['SENSEX', 'NIFTY50', 'IN10Y', 'USD-INR'].includes(ticker.symbol);
     let relatedNews = isIndiaAsset
       ? allStories.filter(s => s.categorySlug === 'indian-markets' || s.categorySlug === 'india' || /\b(sensex|nifty|bse|nse|dalal|rbi|rupee|sebi|reliance|hdfc|tcs|infosys|india)\b/i.test(`${s.title || ''} ${s.subtitle || ''}`))
       : allStories.filter(s => /\b(stock|market|fed|crypto|gold|oil|ai|tech|treasury|yield)\b/i.test(`${s.title || ''} ${s.subtitle || ''} ${ticker.name || ''}`));
@@ -3683,10 +4269,13 @@ class TrinityMarketsApp {
         ` : ''}
 
         <div class="ticker-hero-head">
-          <div style="min-width:0;">
-            <span class="market-badge-type" style="font-size: 0.75rem;">${ticker.category} • ${ticker.exchange || 'GLOBAL EXCHANGE'}</span>
-            <h1 style="font-family: var(--font-mono); font-size: 2.35rem; font-weight: 900; margin: 0.25rem 0; word-break: break-word;">${ticker.symbol}</h1>
-            <p style="color: var(--text-secondary); font-size: 1.02rem; margin: 0;">${ticker.name}</p>
+          <div style="min-width:0;display:flex;align-items:center;gap:0.9rem;">
+            <div class="screener-asset-icon" style="width:52px;height:52px;font-size:1.05rem;">${this.renderAssetIconHtml(ticker)}</div>
+            <div style="min-width:0;">
+              <span class="market-badge-type" style="font-size: 0.75rem;">${ticker.category} • ${ticker.exchange || 'GLOBAL EXCHANGE'}</span>
+              <h1 style="font-family: var(--font-mono); font-size: 2.35rem; font-weight: 900; margin: 0.25rem 0; word-break: break-word;">${ticker.symbol}</h1>
+              <p style="color: var(--text-secondary); font-size: 1.02rem; margin: 0;">${ticker.name}</p>
+            </div>
           </div>
           <div class="ticker-quote-meta">
             <div style="display: flex; align-items: center; gap: 0.45rem; flex-wrap: wrap;">
@@ -3754,6 +4343,9 @@ class TrinityMarketsApp {
             ` : ''}
           </div>
         ` : ''}
+
+        ${!isIndiaIndex ? this.renderPeakAndSupplyHtml(ticker) : ''}
+        ${this.renderAssetConverterHtml(ticker, 'ticker')}
 
         <!-- Interactive Institutional Chart Engine -->
         <div id="tickerChartContainer" style="margin-top: 1.5rem;"></div>
@@ -5045,19 +5637,19 @@ ${lt.flowNarrative ? `**Today's Global Market Context**: ${lt.flowNarrative}\n` 
     ` : '';
 
     container.innerHTML = `
-      <div class="section-head">
+      <div class="section-head data-view-head">
         <div>
-          <div class="header-edition-tag">GLOBAL CAPITAL FLOW &amp; SENTIMENT RADAR</div>
+          <div class="header-edition-tag">WORLD MARKETS &bull; LIVE FLOWS</div>
           <h1 class="section-title">World Money Flow &amp; Market Pulse</h1>
-          <p class="section-subtitle">Global Stocks &amp; Crypto Full Market Cap, Dual Fear &amp; Greed Gauges, World Indices &amp; Where Capital Is Rotating Right Now</p>
+          <p class="section-subtitle">Where money is moving across global stocks, crypto, gold &amp; India today.</p>
         </div>
-        <div style="display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap;">
-          <div style="font-family: var(--font-mono); font-size: 0.72rem; color: #10b981; display: inline-flex; align-items: center; gap: 0.35rem; border: 1px solid rgba(16, 185, 129, 0.3); padding: 0.25rem 0.6rem; border-radius: 4px; background: rgba(16, 185, 129, 0.05);">
-            <span style="width: 7px; height: 7px; border-radius: 50%; background: #10b981; display: inline-block;"></span>
-            <span>LIVE 24/7 AUTO-SYNC · ${syncedAt}</span>
-          </div>
-          <button onclick="window.trinityApp.loadLiveDashboardTelemetry(true)" style="font-family: var(--font-mono); font-size: 0.7rem; padding: 0.28rem 0.6rem; border-radius: 4px; border: 1px solid var(--border-subtle); background: var(--bg-tertiary); color: var(--text-primary); cursor: pointer;">
-            ${this.state.liveTelemetryLoading ? 'Syncing…' : '↻ Refresh'}
+        <div class="data-head-status-row">
+          <span class="data-live-pill">
+            <span class="data-live-dot"></span>
+            <span>LIVE &middot; ${syncedAt}</span>
+          </span>
+          <button type="button" class="data-refresh-btn" onclick="window.trinityApp.loadLiveDashboardTelemetry(true)">
+            ${this.state.liveTelemetryLoading ? 'Syncing&hellip;' : '&#8635; Refresh'}
           </button>
         </div>
       </div>

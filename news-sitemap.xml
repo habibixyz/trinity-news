@@ -882,17 +882,6 @@
     </news:news>
   </url>
   <url>
-    <loc>https://www.trinity9.online/news/sp-500-projected-for-15-earnings-growth-in-2027.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-11T10:13:14.000Z</news:publication_date>
-      <news:title>S&amp;P 500 Projected for 15% Earnings Growth in 2027</news:title>
-    </news:news>
-  </url>
-  <url>
     <loc>https://www.trinity9.online/news/wall-street-week-ahead-investors-seek-balm-in-tech-earnings-after-bruising-.html</loc>
     <news:news>
       <news:publication>
@@ -1099,6 +1088,17 @@
       </news:publication>
       <news:publication_date>2026-12-12T12:52:19.820Z</news:publication_date>
       <news:title>India&apos;s First 100% Indigenous AK-203 Rifle Named &apos;SHER&apos; Rolls Out of Amethi</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/10-arrested-in-kozhikode-after-minor-raped-by-multiple-men.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-12T12:52:21.685Z</news:publication_date>
+      <news:title>10 Arrested in Kozhikode After Minor Raped by Multiple Men</news:title>
     </news:news>
   </url>
 </urlset>

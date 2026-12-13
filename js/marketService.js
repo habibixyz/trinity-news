@@ -209,9 +209,15 @@ export class MarketService {
             high24h: this.formatPrice(high, true),
             low24h: this.formatPrice(low, true),
             ath: coin.ath ? this.formatPrice(coin.ath, true) : '--',
+            rawAth: coin.ath || null,
+            athChangePct: Number.isFinite(coin.ath_change_percentage) ? Number(coin.ath_change_percentage.toFixed(2)) : null,
+            fdv: coin.fully_diluted_valuation ? this.formatLargeNumber(coin.fully_diluted_valuation) : null,
             marketCap: this.formatLargeNumber(coin.market_cap || 0),
             volume: this.formatLargeNumber(coin.total_volume || 0),
             circulating: fmtCirc,
+            rawCirculating: coin.circulating_supply || null,
+            rawTotalSupply: coin.total_supply || null,
+            rawMaxSupply: coin.max_supply || null,
             sparkline7d,
             image: coin.image || '',
             dataSource: 'CoinGecko Live'
@@ -230,10 +236,22 @@ export class MarketService {
           target.positive = change24h >= 0;
           target.high24h = this.formatPrice(high, true);
           target.low24h = this.formatPrice(low, true);
-          if (coin.ath) target.ath = this.formatPrice(coin.ath, true);
+          if (coin.ath) {
+            target.ath = this.formatPrice(coin.ath, true);
+            target.rawAth = coin.ath;
+          }
+          if (Number.isFinite(coin.ath_change_percentage)) {
+            target.athChangePct = Number(coin.ath_change_percentage.toFixed(2));
+          }
+          if (coin.fully_diluted_valuation) {
+            target.fdv = this.formatLargeNumber(coin.fully_diluted_valuation);
+          }
           target.marketCap = this.formatLargeNumber(coin.market_cap || 0);
           target.volume = this.formatLargeNumber(coin.total_volume || 0);
           target.circulating = fmtCirc;
+          if (coin.circulating_supply) target.rawCirculating = coin.circulating_supply;
+          if (coin.total_supply) target.rawTotalSupply = coin.total_supply;
+          if (coin.max_supply) target.rawMaxSupply = coin.max_supply;
           if (sparkline7d) target.sparkline7d = sparkline7d;
           if (coin.image) target.image = coin.image;
           target.lastTick = Date.now();

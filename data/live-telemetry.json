@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-13T10:31:23.883Z",
+  "updatedAt": "2026-12-13T13:18:27.307Z",
   "kpis": [
     {
       "id": "sentiment",
@@ -31,8 +31,8 @@
     {
       "id": "derivatives-oi",
       "label": "Derivatives OI",
-      "value": "$95.18B",
-      "change": "Vol $138.12B",
+      "value": "$94.83B",
+      "change": "Vol $150.36B",
       "subtext": "Top 25 Exchanges · Live Perpetuals",
       "positive": true,
       "icon": "📈"
@@ -286,15 +286,15 @@
       "bucket": "Crypto & Digital Assets",
       "proxy": "Total Cap $1.77T",
       "icon": "₿",
-      "changePct": -2.24,
-      "changeFormatted": "-2.24%",
-      "volumeFormatted": "$37.74B",
+      "changePct": -2.72,
+      "changeFormatted": "-2.72%",
+      "volumeFormatted": "$39.05B",
       "direction": "Outflow",
       "positive": false,
       "note": "BTC Dominance: 54.3%"
     }
   ],
-  "flowNarrative": "Global mood is cautious — Stocks show Extreme Fear (24/100) while Crypto sits in Extreme Fear (7/100). Today, money is flowing fastest into US Tech & AI Equities (+1.26%) and Gold & Safe Havens (+0.78%), while rotating out of Crypto & Digital Assets (-2.24%).",
+  "flowNarrative": "Global mood is cautious — Stocks show Extreme Fear (24/100) while Crypto sits in Extreme Fear (7/100). Today, money is flowing fastest into US Tech & AI Equities (+1.26%) and Gold & Safe Havens (+0.78%), while rotating out of Crypto & Digital Assets (-2.72%).",
   "etfs": [
     {
       "ticker": "IBIT",
@@ -435,8 +435,8 @@
   },
   "cryptoGlobal": {
     "totalMarketCap": "$1.77T",
-    "totalVolume24h": "$37.74B",
-    "marketCapChange24h": -2.24,
+    "totalVolume24h": "$39.05B",
+    "marketCapChange24h": -2.72,
     "btcDominance": "54.3%",
     "ethDominance": "10.2%"
   },
@@ -451,7 +451,7 @@
       "barPct": 26,
       "inflationRate": "3.26% Core PCE (2026-10)",
       "growthOutlook": "4.3% Real GDP (2026-07)",
-      "context": "Official FOMC target range (as of 2026-12-12); 3M Treasury yield at 4.25%."
+      "context": "Official FOMC target range (as of 2026-12-13); 3M Treasury yield at 4.25%."
     },
     {
       "id": "rbi",
@@ -573,8 +573,8 @@
       "sp500": 7066.17,
       "nasdaq": 23587.96,
       "nifty50": 25921.8,
-      "btcUsd": 47826.25,
-      "btcChgPct": 0.28,
+      "btcUsd": 47740.45,
+      "btcChgPct": -0.2,
       "usdInr": 92.42,
       "indiaCpiYoY": 2.95,
       "usPceYoY": 3.26
@@ -1346,8 +1346,8 @@
     }
   ],
   "_meta": {
-    "btcPrice": 47826.25,
-    "btcChgPct": 0.28,
+    "btcPrice": 47740.45,
+    "btcChgPct": -0.2,
     "usdInr": 92.42,
     "sources": [
       "Alternative.me",

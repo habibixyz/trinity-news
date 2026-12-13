@@ -1484,7 +1484,7 @@ function generateSeoFiles(articles, desks, newArticles = articles) {
     ${relatedHtml}
   </article>
   <footer style="margin-top:2.5rem;padding-top:1rem;border-top:1px solid var(--border-subtle);display:flex;justify-content:space-between;flex-wrap:wrap;gap:0.5rem;font-size:0.8rem;color:var(--text-muted);">
-    <span>&copy; 2026 TRINITY9</span>
+    <span>&copy; 2026 TRINITY9 &middot; Made with <span aria-label="love" style="color:#ef4444;">&#10084;&#65039;</span> in India</span>
     <span><a href="https://x.com/Trinity9labs" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:none;">@Trinity9labs on X</a> &middot; <a href="/archive.html" style="color:inherit;text-decoration:none;">Archive</a> &middot; <a href="/disclaimer.html" style="color:inherit;text-decoration:none;">Disclaimer</a> &middot; <a href="/" style="color:#10b981;text-decoration:none;">Back to Top News &rarr;</a></span>
   </footer>
 </body>
@@ -1586,7 +1586,7 @@ ${archiveDesks}
   </main>
   <footer style="margin-top:2.5rem;padding-top:1.25rem;border-top:1px solid var(--border-subtle);font-size:0.78rem;color:var(--text-muted);">
     <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:0.5rem;">
-      <span>&copy; 2026 TRINITY9 (${xmlEscape(baseUrl.replace(/^https?:\/\//, ''))})</span>
+      <span>&copy; 2026 TRINITY9 (${xmlEscape(baseUrl.replace(/^https?:\/\//, ''))}) &middot; Made with <span aria-label="love" style="color:#ef4444;">&#10084;&#65039;</span> in India</span>
       <span><a href="/" style="color:#10b981;text-decoration:none;">Top News</a> &middot; <a href="/sensex.html" style="color:inherit;text-decoration:none;">BSE SENSEX</a> &middot; <a href="/wealth.html" style="color:inherit;text-decoration:none;">Real Wealth</a> &middot; <a href="/disclaimer.html" style="color:inherit;text-decoration:none;">Disclaimer</a> &middot; <a href="/sitemap.xml" style="color:inherit;text-decoration:none;">Sitemap</a></span>
     </div>
   </footer>
