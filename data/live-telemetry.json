@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-13T07:09:17.621Z",
+  "updatedAt": "2026-12-13T08:31:23.648Z",
   "kpis": [
     {
       "id": "sentiment",
@@ -13,7 +13,7 @@
     {
       "id": "etf-volume",
       "label": "US Crypto ETF Vol.",
-      "value": "$1.76B",
+      "value": "$1.78B",
       "change": "-1.79% Avg",
       "subtext": "IBIT + FBTC + ETHA · 24h Turnover",
       "positive": false,
@@ -31,8 +31,8 @@
     {
       "id": "derivatives-oi",
       "label": "Derivatives OI",
-      "value": "$95.35B",
-      "change": "Vol $134.58B",
+      "value": "$95.60B",
+      "change": "Vol $135.76B",
       "subtext": "Top 25 Exchanges · Live Perpetuals",
       "positive": true,
       "icon": "📈"
@@ -228,7 +228,7 @@
       "icon": "💻",
       "changePct": 1.26,
       "changeFormatted": "+1.26%",
-      "volumeFormatted": "$34.68B",
+      "volumeFormatted": "$35.20B",
       "direction": "Inflow",
       "positive": true,
       "note": "Big Tech, AI & Semiconductors"
@@ -240,7 +240,7 @@
       "icon": "🪙",
       "changePct": 0.78,
       "changeFormatted": "+0.78%",
-      "volumeFormatted": "$2.39B",
+      "volumeFormatted": "$2.48B",
       "direction": "Inflow",
       "positive": true,
       "note": "Traditional Inflation & Crisis Hedge"
@@ -252,7 +252,7 @@
       "icon": "🌏",
       "changePct": 0.53,
       "changeFormatted": "+0.53%",
-      "volumeFormatted": "$1.81B",
+      "volumeFormatted": "$1.82B",
       "direction": "Inflow",
       "positive": true,
       "note": "DII +₹1,272.32 Cr · FII -₹444.45 Cr"
@@ -264,7 +264,7 @@
       "icon": "🏛️",
       "changePct": 0.28,
       "changeFormatted": "+0.28%",
-      "volumeFormatted": "$3.38B",
+      "volumeFormatted": "$3.45B",
       "direction": "Inflow",
       "positive": true,
       "note": "US 10Y Yield: 4.88%"
@@ -276,7 +276,7 @@
       "icon": "🏢",
       "changePct": 0.25,
       "changeFormatted": "+0.25%",
-      "volumeFormatted": "$42.71B",
+      "volumeFormatted": "$43.16B",
       "direction": "Inflow",
       "positive": true,
       "note": "World Equity Cap: $141.30T"
@@ -284,17 +284,17 @@
     {
       "id": "crypto",
       "bucket": "Crypto & Digital Assets",
-      "proxy": "Total Cap $1.78T",
+      "proxy": "Total Cap $1.79T",
       "icon": "₿",
-      "changePct": -1.45,
-      "changeFormatted": "-1.45%",
-      "volumeFormatted": "$38.19B",
+      "changePct": -1.25,
+      "changeFormatted": "-1.25%",
+      "volumeFormatted": "$38.01B",
       "direction": "Outflow",
       "positive": false,
       "note": "BTC Dominance: 54.5%"
     }
   ],
-  "flowNarrative": "Global mood is cautious — Stocks show Extreme Fear (24/100) while Crypto sits in Extreme Fear (7/100). Today, money is flowing fastest into US Tech & AI Equities (+1.26%) and Gold & Safe Havens (+0.78%), while rotating out of Crypto & Digital Assets (-1.45%).",
+  "flowNarrative": "Global mood is cautious — Stocks show Extreme Fear (24/100) while Crypto sits in Extreme Fear (7/100). Today, money is flowing fastest into US Tech & AI Equities (+1.26%) and Gold & Safe Havens (+0.78%), while rotating out of Crypto & Digital Assets (-1.25%).",
   "etfs": [
     {
       "ticker": "IBIT",
@@ -303,8 +303,8 @@
       "priceFormatted": "$26.28",
       "changePct": -1.77,
       "changeFormatted": "-1.77%",
-      "turnoverFormatted": "$1.34B",
-      "dollarFlowProxyFormatted": "-$23.8M",
+      "turnoverFormatted": "$1.36B",
+      "dollarFlowProxyFormatted": "-$24.1M",
       "positive": false,
       "marketTime": "2026-12-11T21:00:01.000Z"
     },
@@ -315,7 +315,7 @@
       "priceFormatted": "$40.40",
       "changePct": -1.77,
       "changeFormatted": "-1.77%",
-      "turnoverFormatted": "$267.6M",
+      "turnoverFormatted": "$268.5M",
       "dollarFlowProxyFormatted": "-$4.8M",
       "positive": false,
       "marketTime": "2026-12-11T21:00:00.000Z"
@@ -327,8 +327,8 @@
       "priceFormatted": "$32.45",
       "changePct": -1.96,
       "changeFormatted": "-1.96%",
-      "turnoverFormatted": "$149.9M",
-      "dollarFlowProxyFormatted": "-$2.9M",
+      "turnoverFormatted": "$152.8M",
+      "dollarFlowProxyFormatted": "-$3.0M",
       "positive": false,
       "marketTime": "2026-12-11T21:00:01.000Z"
     },
@@ -339,8 +339,8 @@
       "priceFormatted": "$53.31",
       "changePct": 1.64,
       "changeFormatted": "+1.64%",
-      "turnoverFormatted": "$307.9M",
-      "dollarFlowProxyFormatted": "+$5.0M",
+      "turnoverFormatted": "$308.0M",
+      "dollarFlowProxyFormatted": "+$5.1M",
       "positive": true,
       "marketTime": "2026-12-11T21:00:00.000Z"
     },
@@ -375,8 +375,8 @@
       "priceFormatted": "$340.79",
       "changePct": 0.78,
       "changeFormatted": "+0.78%",
-      "turnoverFormatted": "$2.39B",
-      "dollarFlowProxyFormatted": "+$18.8M",
+      "turnoverFormatted": "$2.48B",
+      "dollarFlowProxyFormatted": "+$19.5M",
       "positive": true,
       "marketTime": "2026-12-11T21:00:00.000Z"
     },
@@ -387,8 +387,8 @@
       "priceFormatted": "$705.29",
       "changePct": 0.25,
       "changeFormatted": "+0.25%",
-      "turnoverFormatted": "$42.71B",
-      "dollarFlowProxyFormatted": "+$108.5M",
+      "turnoverFormatted": "$43.16B",
+      "dollarFlowProxyFormatted": "+$109.6M",
       "positive": true,
       "marketTime": "2026-12-11T21:00:00.000Z"
     }
@@ -434,9 +434,9 @@
     }
   },
   "cryptoGlobal": {
-    "totalMarketCap": "$1.78T",
-    "totalVolume24h": "$38.19B",
-    "marketCapChange24h": -1.45,
+    "totalMarketCap": "$1.79T",
+    "totalVolume24h": "$38.01B",
+    "marketCapChange24h": -1.25,
     "btcDominance": "54.5%",
     "ethDominance": "10.2%"
   },
@@ -444,14 +444,14 @@
     {
       "id": "fed",
       "centralBank": "US Federal Reserve (FOMC)",
-      "currentRate": "3.75% – 4.00%",
-      "policyStance": "Restrictive / Hold",
-      "metricLabel": "Target Midpoint",
-      "metricValue": "--",
-      "barPct": 50,
+      "currentRate": "4.00% – 4.25%",
+      "policyStance": "Neutral Calibration",
+      "metricLabel": "Market-Implied Easing Signal (3M T-Bill)",
+      "metricValue": "26%",
+      "barPct": 26,
       "inflationRate": "3.26% Core PCE (2026-10)",
       "growthOutlook": "4.3% Real GDP (2026-07)",
-      "context": "Official FOMC target range (as of latest); 3M Treasury yield at 4.25%."
+      "context": "Official FOMC target range (as of 2026-12-12); 3M Treasury yield at 4.25%."
     },
     {
       "id": "rbi",
@@ -471,11 +471,11 @@
       "currentRate": "2.50%",
       "policyStance": "Deposit Facility Rate",
       "metricLabel": "Real Rate vs HICP Inflation",
-      "metricValue": "--",
-      "barPct": 50,
+      "metricValue": "-1.51%",
+      "barPct": 42,
       "inflationRate": "4.01% HICP (2026-10)",
       "growthOutlook": "1.41% Real GDP (2025)",
-      "context": "Official ECB Deposit Facility Rate (latest) & Eurozone HICP."
+      "context": "Official ECB Deposit Facility Rate (2026-12-11) & Eurozone HICP."
     },
     {
       "id": "boe",
@@ -483,7 +483,7 @@
       "currentRate": "4.00%",
       "policyStance": "Official Bank Rate",
       "metricLabel": "Real Rate vs UK CPI",
-      "metricValue": "--",
+      "metricValue": "+0.58%",
       "barPct": 50,
       "inflationRate": "3.42% CPI (2025-03)",
       "growthOutlook": "1.39% Real GDP (2025)",
@@ -491,7 +491,7 @@
     }
   ],
   "wealthBenchmarks": {
-    "historyUpdatedAt": "2026-12-13T07:09:18.297Z",
+    "historyUpdatedAt": "2026-12-13T08:07:33.936Z",
     "history": {
       "2019": {
         "goldUsdOz": 1319.7,
@@ -573,8 +573,8 @@
       "sp500": 7066.17,
       "nasdaq": 23587.96,
       "nifty50": 25921.8,
-      "btcUsd": 48399.52,
-      "btcChgPct": 1.97,
+      "btcUsd": 48393.29,
+      "btcChgPct": 1.79,
       "usdInr": 92.42,
       "indiaCpiYoY": 2.95,
       "usPceYoY": 3.26
@@ -603,7 +603,10 @@
         "pointsChange": 5.9,
         "changePct": 0.46,
         "changeFormatted": "+0.46%",
-        "positive": true
+        "positive": true,
+        "marketCapInr": 17291201787109,
+        "marketCapFormatted": "₹17.3 Lakh Cr ($187B)",
+        "volumeFormatted": "₹1,744 Cr"
       },
       {
         "symbol": "HDFCBANK",
@@ -619,7 +622,10 @@
         "pointsChange": 13.65,
         "changePct": 1.6,
         "changeFormatted": "+1.60%",
-        "positive": true
+        "positive": true,
+        "marketCapInr": 13195295051047,
+        "marketCapFormatted": "₹13.2 Lakh Cr ($143B)",
+        "volumeFormatted": "₹2,279 Cr"
       },
       {
         "symbol": "ICICIBANK",
@@ -635,7 +641,10 @@
         "pointsChange": 14,
         "changePct": 0.84,
         "changeFormatted": "+0.84%",
-        "positive": true
+        "positive": true,
+        "marketCapInr": 11917336053930,
+        "marketCapFormatted": "₹11.9 Lakh Cr ($129B)",
+        "volumeFormatted": "₹1,318 Cr"
       },
       {
         "symbol": "INFY",
@@ -651,7 +660,10 @@
         "pointsChange": -24,
         "changePct": -1.95,
         "changeFormatted": "-1.95%",
-        "positive": false
+        "positive": false,
+        "marketCapInr": 4971407989502,
+        "marketCapFormatted": "₹5.0 Lakh Cr ($54B)",
+        "volumeFormatted": "₹2,114 Cr"
       },
       {
         "symbol": "TCS",
@@ -667,7 +679,10 @@
         "pointsChange": -23.5,
         "changePct": -0.88,
         "changeFormatted": "-0.88%",
-        "positive": false
+        "positive": false,
+        "marketCapInr": 9665178135580,
+        "marketCapFormatted": "₹9.7 Lakh Cr ($105B)",
+        "volumeFormatted": "₹712 Cr"
       },
       {
         "symbol": "BHARTIARTL",
@@ -683,7 +698,10 @@
         "pointsChange": 24,
         "changePct": 1.2,
         "changeFormatted": "+1.20%",
-        "positive": true
+        "positive": true,
+        "marketCapInr": 12467755372991,
+        "marketCapFormatted": "₹12.5 Lakh Cr ($135B)",
+        "volumeFormatted": "₹826 Cr"
       },
       {
         "symbol": "SBIN",
@@ -699,7 +717,10 @@
         "pointsChange": 10.5,
         "changePct": 0.93,
         "changeFormatted": "+0.93%",
-        "positive": true
+        "positive": true,
+        "marketCapInr": 10433996802716,
+        "marketCapFormatted": "₹10.4 Lakh Cr ($113B)",
+        "volumeFormatted": "₹755 Cr"
       },
       {
         "symbol": "LT",
@@ -715,7 +736,10 @@
         "pointsChange": 50.5,
         "changePct": 1.23,
         "changeFormatted": "+1.23%",
-        "positive": true
+        "positive": true,
+        "marketCapInr": 5662032632597,
+        "marketCapFormatted": "₹5.7 Lakh Cr ($61B)",
+        "volumeFormatted": "₹652 Cr"
       },
       {
         "symbol": "ITC",
@@ -731,7 +755,10 @@
         "pointsChange": 4.4,
         "changePct": 1.46,
         "changeFormatted": "+1.46%",
-        "positive": true
+        "positive": true,
+        "marketCapInr": 3771088824581,
+        "marketCapFormatted": "₹3.8 Lakh Cr ($41B)",
+        "volumeFormatted": "₹464 Cr"
       },
       {
         "symbol": "AXISBANK",
@@ -747,7 +774,10 @@
         "pointsChange": 43.5,
         "changePct": 3.06,
         "changeFormatted": "+3.06%",
-        "positive": true
+        "positive": true,
+        "marketCapInr": 4433499286377,
+        "marketCapFormatted": "₹4.4 Lakh Cr ($48B)",
+        "volumeFormatted": "₹1,314 Cr"
       },
       {
         "symbol": "KOTAKBANK",
@@ -763,7 +793,10 @@
         "pointsChange": 10.5,
         "changePct": 2.06,
         "changeFormatted": "+2.06%",
-        "positive": true
+        "positive": true,
+        "marketCapInr": 5075932090197,
+        "marketCapFormatted": "₹5.1 Lakh Cr ($55B)",
+        "volumeFormatted": "₹696 Cr"
       },
       {
         "symbol": "BAJFINANCE",
@@ -779,7 +812,10 @@
         "pointsChange": 22.6,
         "changePct": 2.1,
         "changeFormatted": "+2.10%",
-        "positive": true
+        "positive": true,
+        "marketCapInr": 6827224203125,
+        "marketCapFormatted": "₹6.8 Lakh Cr ($74B)",
+        "volumeFormatted": "₹655 Cr"
       },
       {
         "symbol": "M&M",
@@ -795,7 +831,10 @@
         "pointsChange": 74,
         "changePct": 2.17,
         "changeFormatted": "+2.17%",
-        "positive": true
+        "positive": true,
+        "marketCapInr": 4225635780728,
+        "marketCapFormatted": "₹4.2 Lakh Cr ($46B)",
+        "volumeFormatted": "₹750 Cr"
       },
       {
         "symbol": "SUNPHARMA",
@@ -811,7 +850,10 @@
         "pointsChange": 9,
         "changePct": 0.47,
         "changeFormatted": "+0.47%",
-        "positive": true
+        "positive": true,
+        "marketCapInr": 4587900353795,
+        "marketCapFormatted": "₹4.6 Lakh Cr ($50B)",
+        "volumeFormatted": "₹349 Cr"
       },
       {
         "symbol": "MARUTI",
@@ -827,7 +869,10 @@
         "pointsChange": 91,
         "changePct": 0.67,
         "changeFormatted": "+0.67%",
-        "positive": true
+        "positive": true,
+        "marketCapInr": 4289708492798,
+        "marketCapFormatted": "₹4.3 Lakh Cr ($46B)",
+        "volumeFormatted": "₹468 Cr"
       },
       {
         "symbol": "HCLTECH",
@@ -843,7 +888,10 @@
         "pointsChange": -20.4,
         "changePct": -1.31,
         "changeFormatted": "-1.31%",
-        "positive": false
+        "positive": false,
+        "marketCapInr": 4231824812663,
+        "marketCapFormatted": "₹4.2 Lakh Cr ($46B)",
+        "volumeFormatted": "₹370 Cr"
       },
       {
         "symbol": "TITAN",
@@ -859,7 +907,10 @@
         "pointsChange": -1.9,
         "changePct": -0.04,
         "changeFormatted": "-0.04%",
-        "positive": false
+        "positive": false,
+        "marketCapInr": 4253561385359,
+        "marketCapFormatted": "₹4.3 Lakh Cr ($46B)",
+        "volumeFormatted": "₹596 Cr"
       },
       {
         "symbol": "NTPC",
@@ -875,7 +926,10 @@
         "pointsChange": 4.65,
         "changePct": 1.48,
         "changeFormatted": "+1.48%",
-        "positive": true
+        "positive": true,
+        "marketCapInr": 3073843126953,
+        "marketCapFormatted": "₹3.1 Lakh Cr ($33B)",
+        "volumeFormatted": "₹406 Cr"
       },
       {
         "symbol": "HINDUNILVR",
@@ -891,7 +945,10 @@
         "pointsChange": -21.2,
         "changePct": -0.95,
         "changeFormatted": "-0.95%",
-        "positive": false
+        "positive": false,
+        "marketCapInr": 5199293356674,
+        "marketCapFormatted": "₹5.2 Lakh Cr ($56B)",
+        "volumeFormatted": "₹231 Cr"
       },
       {
         "symbol": "ULTRACEMCO",
@@ -907,7 +964,10 @@
         "pointsChange": -15,
         "changePct": -0.12,
         "changeFormatted": "-0.12%",
-        "positive": false
+        "positive": false,
+        "marketCapInr": 3592918605103,
+        "marketCapFormatted": "₹3.6 Lakh Cr ($39B)",
+        "volumeFormatted": "₹414 Cr"
       },
       {
         "symbol": "TATASTEEL",
@@ -923,7 +983,10 @@
         "pointsChange": -0.86,
         "changePct": -0.53,
         "changeFormatted": "-0.53%",
-        "positive": false
+        "positive": false,
+        "marketCapInr": 2022956435411,
+        "marketCapFormatted": "₹2.0 Lakh Cr ($22B)",
+        "volumeFormatted": "₹336 Cr"
       },
       {
         "symbol": "POWERGRID",
@@ -939,7 +1002,10 @@
         "pointsChange": 1.55,
         "changePct": 0.59,
         "changeFormatted": "+0.59%",
-        "positive": true
+        "positive": true,
+        "marketCapInr": 2456754361886,
+        "marketCapFormatted": "₹2.5 Lakh Cr ($27B)",
+        "volumeFormatted": "₹180 Cr"
       },
       {
         "symbol": "ADANIPORTS",
@@ -955,7 +1021,10 @@
         "pointsChange": -10.2,
         "changePct": -0.54,
         "changeFormatted": "-0.54%",
-        "positive": false
+        "positive": false,
+        "marketCapInr": 4342962685547,
+        "marketCapFormatted": "₹4.3 Lakh Cr ($47B)",
+        "volumeFormatted": "₹340 Cr"
       },
       {
         "symbol": "BAJAJFINSV",
@@ -971,7 +1040,10 @@
         "pointsChange": 29.5,
         "changePct": 1.61,
         "changeFormatted": "+1.61%",
-        "positive": true
+        "positive": true,
+        "marketCapInr": 2950596585968,
+        "marketCapFormatted": "₹3.0 Lakh Cr ($32B)",
+        "volumeFormatted": "₹175 Cr"
       },
       {
         "symbol": "ASIANPAINT",
@@ -987,7 +1059,10 @@
         "pointsChange": 43.9,
         "changePct": 1.71,
         "changeFormatted": "+1.71%",
-        "positive": true
+        "positive": true,
+        "marketCapInr": 2459670847178,
+        "marketCapFormatted": "₹2.5 Lakh Cr ($27B)",
+        "volumeFormatted": "₹188 Cr"
       },
       {
         "symbol": "TECHM",
@@ -1003,7 +1078,10 @@
         "pointsChange": 7.7,
         "changePct": 0.81,
         "changeFormatted": "+0.81%",
-        "positive": true
+        "positive": true,
+        "marketCapInr": 1859224588285,
+        "marketCapFormatted": "₹1.9 Lakh Cr ($20B)",
+        "volumeFormatted": "₹478 Cr"
       },
       {
         "symbol": "NESTLEIND",
@@ -1019,7 +1097,10 @@
         "pointsChange": 4.9,
         "changePct": 0.38,
         "changeFormatted": "+0.38%",
-        "positive": true
+        "positive": true,
+        "marketCapInr": 2483668858398,
+        "marketCapFormatted": "₹2.5 Lakh Cr ($27B)",
+        "volumeFormatted": "₹79 Cr"
       },
       {
         "symbol": "JSWSTEEL",
@@ -1035,7 +1116,10 @@
         "pointsChange": -7.8,
         "changePct": -0.59,
         "changeFormatted": "-0.59%",
-        "positive": false
+        "positive": false,
+        "marketCapInr": 3219684810414,
+        "marketCapFormatted": "₹3.2 Lakh Cr ($35B)",
+        "volumeFormatted": "₹163 Cr"
       },
       {
         "symbol": "BEL",
@@ -1051,7 +1135,10 @@
         "pointsChange": 1.7,
         "changePct": 0.41,
         "changeFormatted": "+0.41%",
-        "positive": true
+        "positive": true,
+        "marketCapInr": 3062797320801,
+        "marketCapFormatted": "₹3.1 Lakh Cr ($33B)",
+        "volumeFormatted": "₹355 Cr"
       },
       {
         "symbol": "TRENT",
@@ -1067,7 +1154,10 @@
         "pointsChange": -20.7,
         "changePct": -0.64,
         "changeFormatted": "-0.64%",
-        "positive": false
+        "positive": false,
+        "marketCapInr": 1724872786926,
+        "marketCapFormatted": "₹1.7 Lakh Cr ($19B)",
+        "volumeFormatted": "₹111 Cr"
       }
     ]
   },
@@ -1147,7 +1237,7 @@
       "rawPrice": 687.34,
       "priceFormatted": "$687.34",
       "openFormatted": "$668.05",
-      "dayHighFormatted": "$687.93",
+      "dayHighFormatted": "$688.00",
       "dayLowFormatted": "$660.53",
       "high52wFormatted": "$779.82",
       "low52wFormatted": "$520.26",
@@ -1256,8 +1346,8 @@
     }
   ],
   "_meta": {
-    "btcPrice": 48399.52,
-    "btcChgPct": 1.97,
+    "btcPrice": 48393.29,
+    "btcChgPct": 1.79,
     "usdInr": 92.42,
     "sources": [
       "Alternative.me",

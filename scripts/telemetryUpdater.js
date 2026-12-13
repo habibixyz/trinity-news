@@ -126,6 +126,66 @@ const INDIA_BSE30_DEFS = [
   { symbol: 'TRENT', yahoo: 'TRENT.NS', name: 'Trent Limited', sector: 'Retail & Lifestyle' }
 ];
 
+function fmtInrMarketCap(inrVal, usdInrRate = 87) {
+  if (!Number.isFinite(inrVal) || inrVal <= 0) return null;
+  const croreVal = inrVal / 1e7;
+  const lakhCr = croreVal / 1e5;
+  const inrPart = lakhCr >= 1
+    ? `₹${lakhCr.toFixed(1)} Lakh Cr`
+    : `₹${Math.round(croreVal).toLocaleString('en-IN')} Cr`;
+  const usdVal = inrVal / (Number.isFinite(usdInrRate) && usdInrRate > 0 ? usdInrRate : 87);
+  const usdPart = usdVal >= 1e12
+    ? `$${(usdVal / 1e12).toFixed(2)}T`
+    : `$${Math.round(usdVal / 1e9)}B`;
+  return `${inrPart} (${usdPart})`;
+}
+
+function fmtInrTurnover(inrTraded) {
+  if (!Number.isFinite(inrTraded) || inrTraded <= 0) return null;
+  const croreVal = inrTraded / 1e7;
+  if (croreVal >= 10) return `₹${Math.round(croreVal).toLocaleString('en-IN')} Cr`;
+  if (croreVal >= 0.1) return `₹${croreVal.toFixed(1)} Cr`;
+  return null;
+}
+
+async function fetchIndiaScannerQuotes(defs) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 8000);
+  try {
+    const tickers = defs.map(d => `NSE:${d.symbol}`);
+    const res = await fetch('https://scanner.tradingview.com/india/scan', {
+      method: 'POST',
+      signal: controller.signal,
+      headers: {
+        'Content-Type': 'application/json',
+        'User-Agent': 'Mozilla/5.0 (compatible; TRINITY9/1.0)'
+      },
+      body: JSON.stringify({
+        symbols: { tickers, query: { types: [] } },
+        columns: ['name', 'close', 'change', 'volume', 'Value.Traded', 'market_cap_basic']
+      })
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const data = await res.json();
+    const map = new Map();
+    for (const row of data?.data || []) {
+      const [sym, close, chgPct, volume, valueTraded, marketCapBasic] = row.d || [];
+      if (sym) {
+        map.set(sym, {
+          close: Number(close),
+          chgPct: Number(chgPct),
+          volume: Number(volume),
+          valueTraded: Number(valueTraded),
+          marketCapInr: Number(marketCapBasic)
+        });
+      }
+    }
+    return map;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 async function fetchYahooQuote(symbol) {
   const data = await fetchJson(`https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(symbol)}?range=5d&interval=1d`);
   const result = data?.chart?.result?.[0];
@@ -372,7 +432,8 @@ export async function refreshTelemetry({ force = false, maxAgeMs = 120_000 } = {
       wbWorldCapRes,
       wbUsCapRes,
       wbIndiaCapRes,
-      wealthHistoryRes
+      wealthHistoryRes,
+      indiaScannerRes
     ] = await Promise.allSettled([
       fetchJson('https://api.alternative.me/fng/?limit=2'),
       fetchJson('https://production.dataviz.cnn.io/index/fearandgreed/graphdata', 8000, {
@@ -440,7 +501,8 @@ export async function refreshTelemetry({ force = false, maxAgeMs = 120_000 } = {
       fetchWorldBankLatest('WLD', 'CM.MKT.LCAP.CD'),
       fetchWorldBankLatest('USA', 'CM.MKT.LCAP.CD'),
       fetchWorldBankLatest('IND', 'CM.MKT.LCAP.CD'),
-      fetchWealthBenchmarkHistory(prev?.wealthBenchmarks)
+      fetchWealthBenchmarkHistory(prev?.wealthBenchmarks),
+      fetchIndiaScannerQuotes(INDIA_BSE30_DEFS)
     ]);
 
     // 1. Sentiment (Alternative.me Fear & Greed)
@@ -890,26 +952,48 @@ export async function refreshTelemetry({ force = false, maxAgeMs = 120_000 } = {
       })
       .filter(Boolean);
 
+    const scannerMap = indiaScannerRes.status === 'fulfilled' && indiaScannerRes.value instanceof Map
+      ? indiaScannerRes.value
+      : new Map();
+    const prevSensexBySym = new Map((prev?.indiaMarket?.sensexHeavyweights || []).map(x => [x.symbol, x]));
+
     const sensexHeavyweights = INDIA_BSE30_DEFS
       .map(def => {
         const q = wmBySymbol.get(def.yahoo);
-        if (!q) return null;
+        const tv = scannerMap.get(def.symbol);
+        const prevItem = prevSensexBySym.get(def.symbol);
+        if (!q && !tv) return null;
+        const price = Number.isFinite(q?.price) ? q.price : tv.close;
+        const dayChgPct = Number.isFinite(q?.dayChgPct) ? q.dayChgPct : (Number.isFinite(tv?.chgPct) ? tv.chgPct : 0);
+        const marketCapInr = (Number.isFinite(tv?.marketCapInr) && tv.marketCapInr > 0)
+          ? tv.marketCapInr
+          : (Number.isFinite(prevItem?.marketCapInr) && prevItem.marketCapInr > 0 ? prevItem.marketCapInr : null);
+        const marketCapFormatted = marketCapInr
+          ? fmtInrMarketCap(marketCapInr, usdInr)
+          : (prevItem?.marketCapFormatted || null);
+        const turnoverInr = (Number.isFinite(tv?.valueTraded) && tv.valueTraded > 0)
+          ? tv.valueTraded
+          : (Number.isFinite(q?.dollarVolume) && q.dollarVolume > 0 ? q.dollarVolume : null);
+        const volumeFormatted = fmtInrTurnover(turnoverInr) || prevItem?.volumeFormatted || null;
         const fmtInr = (v) => Number.isFinite(v) ? `₹${v.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}` : null;
         return {
           symbol: def.symbol,
           name: def.name,
           sector: def.sector,
-          rawPrice: Number(q.price.toFixed(2)),
-          priceFormatted: fmtInr(q.price),
-          openFormatted: fmtInr(q.open),
-          dayHighFormatted: fmtInr(q.dayHigh),
-          dayLowFormatted: fmtInr(q.dayLow),
-          high52wFormatted: fmtInr(q.fiftyTwoWeekHigh),
-          low52wFormatted: fmtInr(q.fiftyTwoWeekLow),
-          pointsChange: Number.isFinite(q.pointsChange) ? Number(q.pointsChange.toFixed(2)) : null,
-          changePct: Number(q.dayChgPct.toFixed(2)),
-          changeFormatted: `${q.dayChgPct >= 0 ? '+' : ''}${q.dayChgPct.toFixed(2)}%`,
-          positive: q.dayChgPct >= 0
+          rawPrice: Number(price.toFixed(2)),
+          priceFormatted: fmtInr(price),
+          openFormatted: fmtInr(q?.open),
+          dayHighFormatted: fmtInr(q?.dayHigh),
+          dayLowFormatted: fmtInr(q?.dayLow),
+          high52wFormatted: fmtInr(q?.fiftyTwoWeekHigh),
+          low52wFormatted: fmtInr(q?.fiftyTwoWeekLow),
+          pointsChange: Number.isFinite(q?.pointsChange) ? Number(q.pointsChange.toFixed(2)) : null,
+          changePct: Number(dayChgPct.toFixed(2)),
+          changeFormatted: `${dayChgPct >= 0 ? '+' : ''}${dayChgPct.toFixed(2)}%`,
+          positive: dayChgPct >= 0,
+          marketCapInr: marketCapInr ? Math.round(marketCapInr) : null,
+          marketCapFormatted,
+          volumeFormatted
         };
       })
       .filter(Boolean);

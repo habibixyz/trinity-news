@@ -1072,7 +1072,170 @@ class TrinityMarketsApp {
         </div>
       </a>
     `).join('');
+    this.renderLiveCricketScoreStrip('railCricketScoreBox', true);
   }
+
+  parseCricketScoreSide(rawSide) {
+    const isBatting = /\*/.test(rawSide || '');
+    const clean = String(rawSide || '').replace(/\*/g, '').replace(/\s+/g, ' ').trim();
+    const scoreMatch = clean.match(/^(.*?)(\s+\d[\d\/&d,\s]*)$/);
+    if (scoreMatch) {
+      return { team: scoreMatch[1].trim(), score: scoreMatch[2].trim(), isBatting };
+    }
+    return { team: clean, score: '', isBatting };
+  }
+
+  async fetchImportantCricketMatches() {
+    const now = Date.now();
+    if (this._cricketScoreCache && (now - this._cricketScoreCache.fetchedAt) < 80000) {
+      return this._cricketScoreCache.matches;
+    }
+    if (this._cricketScoreInFlight) return this._cricketScoreInFlight;
+
+    const excludeRe = /\b(under-?19s?|u19|u-19|province|region|academy|club|xi\b|emerg|a\s+team|invitational|challenger|strikers|ke veer|tiigers|singams|bauhinia|jade jets|warm-?up|tour match)\b/i;
+    const majorTeamsRe = /\b(india|australia|england|new zealand|south africa|pakistan|sri lanka|west indies|bangladesh|afghanistan|royal challengers|mumbai indians|chennai super kings|kolkata knight riders|gujarat titans|rajasthan royals|sunrisers hyderabad|delhi capitals|punjab kings|lucknow super giants|up warriorz)\b/i;
+
+    this._cricketScoreInFlight = (async () => {
+      try {
+        const res = await fetch('/api/wire?url=' + encodeURIComponent('https://static.cricinfo.com/rss/livescores.xml'), {
+          signal: AbortSignal.timeout(4500)
+        });
+        if (!res.ok) return [];
+        const xmlText = await res.text();
+        if (!xmlText || xmlText.includes('<error>')) return [];
+
+        const doc = new DOMParser().parseFromString(xmlText, 'text/xml');
+        const items = Array.from(doc.querySelectorAll('item'));
+        const matches = [];
+
+        for (const item of items) {
+          const title = (item.querySelector('title')?.textContent || '').replace(/\s+/g, ' ').trim();
+          const link = (item.querySelector('link')?.textContent || '').trim();
+          if (!title || !title.includes(' v ')) continue;
+          if (excludeRe.test(title) || !majorTeamsRe.test(title)) continue;
+
+          const parts = title.split(/\s+v\s+/);
+          if (parts.length !== 2) continue;
+          const sideA = this.parseCricketScoreSide(parts[0]);
+          const sideB = this.parseCricketScoreSide(parts[1]);
+          const isLive = Boolean(sideA.score || sideB.score || sideA.isBatting || sideB.isBatting);
+          const safeLink = /^https?:\/\//i.test(link) ? link : '';
+
+          matches.push({ title, link: safeLink, sideA, sideB, isLive });
+        }
+
+        matches.sort((a, b) => Number(b.isLive) - Number(a.isLive));
+        const top = matches.slice(0, 4);
+        this._cricketScoreCache = { fetchedAt: Date.now(), matches: top };
+        return top;
+      } catch {
+        return [];
+      } finally {
+        this._cricketScoreInFlight = null;
+      }
+    })();
+
+    return this._cricketScoreInFlight;
+  }
+
+  ensureCricketAutoRefresh() {
+    if (this._cricketAutoRefreshTimer) return;
+    const refreshIfVisible = () => {
+      if (document.visibilityState !== 'visible') return;
+      const route = (this.state.currentRoute || '').toLowerCase();
+      const onHome = !route || route === '/' || route === 'home';
+      const onSportsCat = route === 'category/cricket-and-sports';
+      if (!onHome && !onSportsCat) return;
+
+      if (onSportsCat && document.getElementById('categoryCricketScoreStrip')) {
+        this.renderLiveCricketScoreStrip('categoryCricketScoreStrip');
+        return;
+      }
+      if (onHome) {
+        if (document.getElementById('railCricketScoreBox')) {
+          this.renderLiveCricketScoreStrip('railCricketScoreBox', true);
+        }
+        if (this.state.homeCategoryFilter === 'cricket-and-sports' && document.getElementById('homeCricketScoreStrip')) {
+          this.renderLiveCricketScoreStrip('homeCricketScoreStrip');
+        }
+      }
+    };
+    this._cricketAutoRefreshTimer = setInterval(refreshIfVisible, 90000);
+    document.addEventListener('visibilitychange', refreshIfVisible);
+  }
+
+  async renderLiveCricketScoreStrip(containerId, compact = false) {
+    this.ensureCricketAutoRefresh();
+    const el = document.getElementById(containerId);
+    if (!el) return;
+    try {
+      const matches = await this.fetchImportantCricketMatches();
+      const target = document.getElementById(containerId);
+      if (!target) return;
+      if (!matches.length) {
+        target.style.display = 'none';
+        target.innerHTML = '';
+        return;
+      }
+
+      if (compact) {
+        target.innerHTML = `
+          <div class="rail-cricket-scores">
+            ${matches.slice(0, 2).map(m => `
+              <div class="rail-cricket-score-item">
+                <div class="rail-cricket-score-top">
+                  <span style="color:${m.isLive ? '#10b981' : 'var(--text-muted)'};">${m.isLive ? '● LIVE SCORE' : 'TODAY · FIXTURE'}</span>
+                </div>
+                <div class="rail-cricket-score-line">
+                  ${this.escapeHtml(m.sideA.team)}${m.sideA.score ? ` <span style="color:#10b981;">${this.escapeHtml(m.sideA.score)}${m.sideA.isBatting ? '*' : ''}</span>` : ''}
+                  <span style="color:var(--text-muted);font-weight:500;"> v </span>
+                  ${this.escapeHtml(m.sideB.team)}${m.sideB.score ? ` <span style="color:#10b981;">${this.escapeHtml(m.sideB.score)}${m.sideB.isBatting ? '*' : ''}</span>` : ''}
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        `;
+        target.style.display = 'block';
+        return;
+      }
+
+      target.innerHTML = `
+        <div class="cricket-scores-strip">
+          <div class="cricket-scores-head">
+            <span class="cricket-scores-head-left">
+              <span class="cricket-live-dot"></span>
+              <span>Live Cricket Scores</span>
+            </span>
+            <span class="cricket-scores-scope">ICC &amp; IPL</span>
+          </div>
+          <div class="cricket-scores-grid">
+            ${matches.map(m => `
+              <div class="cricket-score-card">
+                <div class="cricket-score-status">
+                  <span class="${m.isLive ? 'cricket-score-badge-live' : 'cricket-score-badge-matchday'}">${m.isLive ? '● LIVE / IN PROGRESS' : 'UPCOMING · TODAY'}</span>
+                </div>
+                <div class="cricket-score-teams">
+                  <div class="cricket-score-team-row ${m.sideA.isBatting ? 'is-batting' : ''}">
+                    <span class="cricket-team-name">${this.escapeHtml(m.sideA.team)}${m.sideA.isBatting ? ' *' : ''}</span>
+                    ${m.sideA.score ? `<span class="cricket-score-val">${this.escapeHtml(m.sideA.score)}</span>` : ''}
+                  </div>
+                  <div class="cricket-score-team-row ${m.sideB.isBatting ? 'is-batting' : ''}">
+                    <span class="cricket-team-name">${!m.isLive ? '<span style="color:var(--text-muted);font-weight:500;">vs </span>' : ''}${this.escapeHtml(m.sideB.team)}${m.sideB.isBatting ? ' *' : ''}</span>
+                    ${m.sideB.score ? `<span class="cricket-score-val">${this.escapeHtml(m.sideB.score)}</span>` : ''}
+                  </div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+      target.style.display = 'block';
+    } catch {
+      el.style.display = 'none';
+      el.innerHTML = '';
+    }
+  }
+
 
   renderHomeAds() {
     adService.renderInto('adSlotLeaderboard', 'leaderboard');
@@ -1771,6 +1934,15 @@ class TrinityMarketsApp {
     if (!container) return;
 
     const activeFilter = filterCategory || this.state.homeCategoryFilter || 'all';
+    const homeScoreStrip = document.getElementById('homeCricketScoreStrip');
+    if (homeScoreStrip) {
+      if (activeFilter === 'cricket-and-sports') {
+        this.renderLiveCricketScoreStrip('homeCricketScoreStrip');
+      } else {
+        homeScoreStrip.style.display = 'none';
+        homeScoreStrip.innerHTML = '';
+      }
+    }
     const all = this.getAllArticles();
     // Show all full-length dispatches (including lead story so every crawled story appears on home)
     const longForm = all.filter(a => !a.isLiveScraped);
@@ -2561,6 +2733,8 @@ class TrinityMarketsApp {
         </div>
       </div>
 
+      ${resolvedSlug === 'cricket-and-sports' ? '<div id="categoryCricketScoreStrip" style="display: none;"></div>' : ''}
+
       <div class="news-cards-grid">
         ${(() => {
         const usedGridImages = new Set();
@@ -2607,6 +2781,9 @@ class TrinityMarketsApp {
       })()}
       </div>
     `;
+    if (resolvedSlug === 'cricket-and-sports') {
+      this.renderLiveCricketScoreStrip('categoryCricketScoreStrip');
+    }
   }
 
   /* ==================== PAGE VIEW 4: Dedicated Pro Charts & Market Screener Workstation ==================== */

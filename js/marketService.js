@@ -27,57 +27,63 @@ export class MarketService {
 
     // Seed full 30 BSE SENSEX constituents so India & SENSEX desk + #/charts work immediately on load
     const bse30Seed = [
-      ['RELIANCE', 'Reliance Industries', 'Energy & Jio', 1278.8],
-      ['HDFCBANK', 'HDFC Bank Ltd', 'Private Banking', 854.0],
-      ['ICICIBANK', 'ICICI Bank Ltd', 'Private Banking', 1660.0],
-      ['INFY', 'Infosys Limited', 'IT Services', 1228.0],
-      ['TCS', 'Tata Consultancy Services', 'IT Services', 2670.1],
-      ['BHARTIARTL', 'Bharti Airtel Ltd', 'Telecom', 1620.0],
-      ['SBIN', 'State Bank of India', 'PSU Banking', 780.0],
-      ['LT', 'Larsen & Toubro Ltd', 'Infrastructure', 3520.0],
-      ['ITC', 'ITC Limited', 'FMCG', 435.0],
-      ['AXISBANK', 'Axis Bank Ltd', 'Private Banking', 1140.0],
-      ['KOTAKBANK', 'Kotak Mahindra Bank', 'Private Banking', 1780.0],
-      ['BAJFINANCE', 'Bajaj Finance Ltd', 'NBFC / Financials', 7100.0],
-      ['M&M', 'Mahindra & Mahindra', 'Automobiles', 2890.0],
-      ['SUNPHARMA', 'Sun Pharmaceutical', 'Pharmaceuticals', 1790.0],
-      ['MARUTI', 'Maruti Suzuki India', 'Automobiles', 11850.0],
-      ['HCLTECH', 'HCL Technologies Ltd', 'IT Services', 1740.0],
-      ['TITAN', 'Titan Company Ltd', 'Consumer / Retail', 3290.0],
-      ['NTPC', 'NTPC Limited', 'Power & Utilities', 365.0],
-      ['HINDUNILVR', 'Hindustan Unilever Ltd', 'FMCG', 2380.0],
-      ['ULTRACEMCO', 'UltraTech Cement Ltd', 'Cement & Materials', 11250.0],
-      ['TATASTEEL', 'Tata Steel Ltd', 'Metals & Mining', 148.0],
-      ['POWERGRID', 'Power Grid Corp India', 'Power Transmission', 315.0],
-      ['ADANIPORTS', 'Adani Ports & SEZ Ltd', 'Ports & Logistics', 1240.0],
-      ['BAJAJFINSV', 'Bajaj Finserv Ltd', 'Financial Services', 1720.0],
-      ['ASIANPAINT', 'Asian Paints Ltd', 'Paints & Coatings', 2480.0],
-      ['TECHM', 'Tech Mahindra Ltd', 'IT Services', 1640.0],
-      ['NESTLEIND', 'Nestle India Ltd', 'FMCG', 2260.0],
-      ['JSWSTEEL', 'JSW Steel Ltd', 'Metals & Mining', 960.0],
-      ['BEL', 'Bharat Electronics Ltd', 'Defence & Aerospace', 295.0],
-      ['TRENT', 'Trent Limited', 'Retail & Lifestyle', 5850.0]
+      ['RELIANCE', 'Reliance Industries', 'Energy & Jio', 1284.7, '₹17.3 Lakh Cr ($187B)', '₹1,744 Cr'],
+      ['HDFCBANK', 'HDFC Bank Ltd', 'Private Banking', 867.65, '₹13.2 Lakh Cr ($143B)', '₹2,279 Cr'],
+      ['ICICIBANK', 'ICICI Bank Ltd', 'Private Banking', 1674.0, '₹11.9 Lakh Cr ($129B)', '₹1,318 Cr'],
+      ['INFY', 'Infosys Limited', 'IT Services', 1204.0, '₹5.0 Lakh Cr ($54B)', '₹2,114 Cr'],
+      ['TCS', 'Tata Consultancy Services', 'IT Services', 2646.6, '₹9.7 Lakh Cr ($105B)', '₹712 Cr'],
+      ['BHARTIARTL', 'Bharti Airtel Ltd', 'Telecom', 2024.0, '₹12.5 Lakh Cr ($135B)', '₹826 Cr'],
+      ['SBIN', 'State Bank of India', 'PSU Banking', 1141.0, '₹10.4 Lakh Cr ($113B)', '₹755 Cr'],
+      ['LT', 'Larsen & Toubro Ltd', 'Infrastructure', 4163.5, '₹5.7 Lakh Cr ($61B)', '₹652 Cr'],
+      ['ITC', 'ITC Limited', 'FMCG', 305.5, '₹3.8 Lakh Cr ($41B)', '₹464 Cr'],
+      ['AXISBANK', 'Axis Bank Ltd', 'Private Banking', 1467.5, '₹4.4 Lakh Cr ($48B)', '₹1,314 Cr'],
+      ['KOTAKBANK', 'Kotak Mahindra Bank', 'Private Banking', 520.5, '₹5.1 Lakh Cr ($55B)', '₹696 Cr'],
+      ['BAJFINANCE', 'Bajaj Finance Ltd', 'NBFC / Financials', 1096.0, '₹6.8 Lakh Cr ($74B)', '₹655 Cr'],
+      ['M&M', 'Mahindra & Mahindra', 'Automobiles', 3480.0, '₹4.2 Lakh Cr ($46B)', '₹750 Cr'],
+      ['SUNPHARMA', 'Sun Pharmaceutical', 'Pharmaceuticals', 1927.0, '₹4.6 Lakh Cr ($50B)', '₹349 Cr'],
+      ['MARUTI', 'Maruti Suzuki India', 'Automobiles', 13750.0, '₹4.3 Lakh Cr ($46B)', '₹468 Cr'],
+      ['HCLTECH', 'HCL Technologies Ltd', 'IT Services', 1536.1, '₹4.2 Lakh Cr ($46B)', '₹370 Cr'],
+      ['TITAN', 'Titan Company Ltd', 'Consumer / Retail', 4811.8, '₹4.3 Lakh Cr ($46B)', '₹596 Cr'],
+      ['NTPC', 'NTPC Limited', 'Power & Utilities', 318.2, '₹3.1 Lakh Cr ($33B)', '₹406 Cr'],
+      ['HINDUNILVR', 'Hindustan Unilever Ltd', 'FMCG', 2198.8, '₹5.2 Lakh Cr ($56B)', '₹231 Cr'],
+      ['ULTRACEMCO', 'UltraTech Cement Ltd', 'Cement & Materials', 12200.0, '₹3.6 Lakh Cr ($39B)', '₹414 Cr'],
+      ['TATASTEEL', 'Tata Steel Ltd', 'Metals & Mining', 161.3, '₹2.0 Lakh Cr ($22B)', '₹336 Cr'],
+      ['POWERGRID', 'Power Grid Corp India', 'Power Transmission', 265.45, '₹2.5 Lakh Cr ($27B)', '₹180 Cr'],
+      ['ADANIPORTS', 'Adani Ports & SEZ Ltd', 'Ports & Logistics', 1872.6, '₹4.3 Lakh Cr ($47B)', '₹340 Cr'],
+      ['BAJAJFINSV', 'Bajaj Finserv Ltd', 'Financial Services', 1865.0, '₹3.0 Lakh Cr ($32B)', '₹175 Cr'],
+      ['ASIANPAINT', 'Asian Paints Ltd', 'Paints & Coatings', 2616.6, '₹2.5 Lakh Cr ($27B)', '₹188 Cr'],
+      ['TECHM', 'Tech Mahindra Ltd', 'IT Services', 955.5, '₹1.9 Lakh Cr ($20B)', '₹478 Cr'],
+      ['NESTLEIND', 'Nestle India Ltd', 'FMCG', 1287.7, '₹2.5 Lakh Cr ($27B)', '₹79 Cr'],
+      ['JSWSTEEL', 'JSW Steel Ltd', 'Metals & Mining', 1307.2, '₹3.2 Lakh Cr ($35B)', '₹163 Cr'],
+      ['BEL', 'Bharat Electronics Ltd', 'Defence & Aerospace', 421.0, '₹3.1 Lakh Cr ($33B)', '₹355 Cr'],
+      ['TRENT', 'Trent Limited', 'Retail & Lifestyle', 3225.0, '₹1.7 Lakh Cr ($19B)', '₹111 Cr']
     ];
-    bse30Seed.forEach(([sym, name, sector, price], idx) => {
-      if (!bySymbol.has(sym)) {
+    bse30Seed.forEach(([sym, name, sector, price, mcap, vol], idx) => {
+      const existing = bySymbol.get(sym);
+      if (!existing) {
         const entry = {
-          rank: 10 + idx,
+          rank: 9 + idx,
           symbol: sym,
           name,
           category: 'India',
+          sector,
           value: `₹${price.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`,
           rawPrice: price,
           change1h: '0.00%',
           change: '0.00%',
           change7d: '0.00%',
           positive: true,
-          volume: 'BSE / NSE',
-          marketCap: sector,
+          volume: vol || 'BSE / NSE',
+          marketCap: mcap || '--',
           exchange: 'BSE / NSE',
           description: `${name} — ${sector} constituent tracked in S&P BSE SENSEX 30.`
         };
         this.data.push(entry);
         bySymbol.set(sym, entry);
+      } else {
+        existing.sector = sector;
+        if (mcap) existing.marketCap = mcap;
+        if (vol) existing.volume = vol;
       }
     });
     try {
@@ -479,6 +485,9 @@ export class MarketService {
           if (extras.low52wFormatted) target.low52w = extras.low52wFormatted;
           if (extras.prevCloseFormatted) target.prevClose = extras.prevCloseFormatted;
           if (Number.isFinite(extras.pointsChange)) target.changeVal = extras.pointsChange;
+          if (extras.marketCapFormatted || extras.marketCap) target.marketCap = extras.marketCapFormatted || extras.marketCap;
+          if (extras.volumeFormatted) target.volume = extras.volumeFormatted;
+          if (extras.sector) target.sector = extras.sector;
         }
         target.lastTick = Date.now();
         target.dataSource = 'TRINITY9 Telemetry Live';
@@ -504,7 +513,7 @@ export class MarketService {
       heavyweights.forEach((hw, idx) => {
         if (!this.data.some(m => m.symbol === hw.symbol)) {
           this.data.push({
-            rank: 10 + idx,
+            rank: 9 + idx,
             symbol: hw.symbol,
             name: hw.name || hw.symbol,
             category: 'India',
@@ -514,8 +523,9 @@ export class MarketService {
             change: hw.changeFormatted || '0.00%',
             change7d: '0.00%',
             positive: hw.positive ?? true,
-            volume: 'BSE / NSE',
-            marketCap: hw.sector || 'BSE 30 Constituent',
+            volume: hw.volumeFormatted || 'BSE / NSE',
+            marketCap: hw.marketCapFormatted || hw.marketCap || '--',
+            sector: hw.sector || 'BSE 30 Constituent',
             exchange: 'BSE / NSE',
             description: `${hw.name || hw.symbol} — ${hw.sector || 'BSE 30'} constituent tracked in S&P BSE SENSEX 30.`
           });
