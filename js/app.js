@@ -3103,7 +3103,7 @@ class TrinityMarketsApp {
             <span class="asset-tool-fx">1 USD = ₹${fx.toFixed(2)}</span>
           </div>
           <div class="asset-converter-grid">
-            <label class="conv-field">
+            <label class="conv-field conv-field-qty">
               <span class="conv-label">${this.escapeHtml(shortSym)} Qty</span>
               <input id="${prefix}ConvQty" type="number" step="any" min="0" value="1" oninput="window.trinityApp.syncConverterInputs('${prefix}', 'qty', '${this.escapeHtml(asset.symbol)}')">
             </label>
@@ -3244,7 +3244,7 @@ class TrinityMarketsApp {
         : m.value;
       const pos = pct >= 0;
       return `
-        <button type="button" class="mover-pill-chip" onclick="window.trinityApp.selectAssetForProChart('${this.escapeHtml(m.symbol)}')">
+        <button type="button" class="mover-pill-chip" onclick="window.trinityApp.navigate('ticker/${this.escapeHtml(m.symbol)}')">
           <span class="mover-sym">${this.escapeHtml(shortSym)}</span>
           <span class="mover-price">${this.escapeHtml(dispVal || '--')}</span>
           <span class="mover-pct ${pos ? 'pos' : 'neg'}">${pos ? '+' : ''}${pct.toFixed(2)}%</span>
@@ -3535,14 +3535,14 @@ class TrinityMarketsApp {
 
     container.innerHTML = `
       <!-- Section Title -->
-      <div class="section-head" style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1.5rem;">
+      <div class="section-head charts-view-head" style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1.15rem;">
         <div>
-          <h1 class="section-title">Institutional Pro Charts &amp; Screener</h1>
-          <p class="section-subtitle">Real-Time Financial Telemetry: Candlestick Studio, 7-Day Sparklines &amp; Multi-Asset Screener</p>
+          <h1 class="section-title">Pro Charts &amp; Screener</h1>
+          <p class="section-subtitle">Real-Time Crypto, US Tech &amp; BSE SENSEX 30 Telemetry</p>
         </div>
-        <div style="font-family: var(--font-mono); font-size: 0.72rem; color: #10b981; display: inline-flex; align-items: center; gap: 0.35rem; border: 1px solid rgba(16, 185, 129, 0.3); padding: 0.25rem 0.6rem; border-radius: 4px; background: rgba(16, 185, 129, 0.05);">
-          <span style="width: 7px; height: 7px; border-radius: 50%; background: #10b981; display: inline-block;"></span>
-          <span>STREAMING QUOTES ACTIVE</span>
+        <div class="charts-live-pill">
+          <span class="data-live-dot"></span>
+          <span>LIVE QUOTES</span>
         </div>
       </div>
 
@@ -3550,15 +3550,15 @@ class TrinityMarketsApp {
       <div class="charts-primary-tabs-row">
         <div class="charts-primary-tabs" id="chartsPrimaryTabs">
           <button class="charts-primary-tab ${primaryTab === 'Crypto' ? 'active' : ''}" data-primary="Crypto">
-            <span>🪙 Top 100 Crypto</span>
+            <span>🪙 <span class="tab-label-long">Top 100 </span>Crypto</span>
             <span class="tab-count-pill">${cryptoItems.length}</span>
           </button>
           <button class="charts-primary-tab ${primaryTab === 'Stocks' ? 'active' : ''}" data-primary="Stocks">
-            <span>📈 Top 100 Stocks</span>
+            <span>📈 <span class="tab-label-long">Top 100 </span>Stocks</span>
             <span class="tab-count-pill">${stockItems.length}</span>
           </button>
           <button class="charts-primary-tab ${primaryTab === 'India' ? 'active' : ''}" data-primary="India">
-            <span>🇮🇳 India &amp; SENSEX</span>
+            <span>🇮🇳 <span class="tab-label-long">India &amp; </span>Sensex</span>
             <span class="tab-count-pill">${indiaItems.length}</span>
           </button>
         </div>
@@ -3628,22 +3628,19 @@ class TrinityMarketsApp {
           <div class="pro-chart-actions-group">
             <button class="btn-chart-action ${isStarred ? 'starred' : ''}" onclick="window.trinityApp.toggleWatchlist('${activeAsset?.symbol}', event)">
               <span>${isStarred ? '★' : '☆'}</span>
-              <span>${isStarred ? 'Saved to Watchlist' : 'Add to Watchlist'}</span>
+              <span>${isStarred ? 'Saved' : 'Watchlist'}</span>
             </button>
             <button class="btn-chart-action btn-explain-move" onclick="window.trinityApp.openExplainMove('${activeAsset?.symbol}')" style="background: rgba(16, 185, 129, 0.12); color: #10b981; border-color: rgba(16, 185, 129, 0.4);">
-              <span>Why is this moving?</span>
+              <span>Why Moving?</span>
             </button>
             <button class="btn-chart-action" onclick="window.trinityApp.copyPrice('${activeAsset?.symbol}', '${activeAsset?.value}', event)">
               <span>Copy Price</span>
             </button>
             <a href="#/ticker/${activeAsset?.symbol}" class="btn-chart-action">
-              <span>Quote Detail &rarr;</span>
+              <span>Full Detail &rarr;</span>
             </a>
           </div>
         </div>
-
-        ${this.renderPeakAndSupplyHtml(activeAsset)}
-        ${this.renderAssetConverterHtml(activeAsset, 'studio')}
       </div>
 
       <!-- Contextual TradingView Partner Card (Cleanly Disclosed, Below Chart) -->
@@ -3737,7 +3734,7 @@ class TrinityMarketsApp {
       const sparklineSvg = this.chartService ? this.chartService.generateSvgSparkline(m.value, m.symbol, m.positive, 120, 36, m.sparkline7d) : '';
 
       return `
-                  <tr class="screener-row ${isSelected ? 'active-chart-row' : ''}" onclick="window.trinityApp.selectAssetForProChart('${m.symbol}')" title="Click to view interactive chart for ${m.name || m.symbol}">
+                  <tr class="screener-row ${isSelected ? 'active-chart-row' : ''}" onclick="window.trinityApp.navigate('ticker/${m.symbol}')" title="Open ${m.name || m.symbol} quote &amp; converter">
                     <td class="screener-rank-cell">
                       <div class="screener-rank-wrap">
                         <button class="screener-star-btn ${starActive ? 'starred' : ''}" onclick="window.trinityApp.toggleWatchlist('${m.symbol}', event)" title="Toggle Watchlist">
@@ -3812,7 +3809,7 @@ class TrinityMarketsApp {
       const shortSym = m.symbol.replace(/-USD$|-INR$|\.NS$/i, '');
       const iconHtml = this.renderAssetIconHtml(m);
       return `
-              <div class="cmc-token-row ${isSelected ? 'active-chart-row' : ''}" onclick="window.trinityApp.selectAssetForProChart('${m.symbol}'); window.scrollTo({top: 0, behavior: 'smooth'});">
+              <div class="cmc-token-row ${isSelected ? 'active-chart-row' : ''}" onclick="window.trinityApp.navigate('ticker/${m.symbol}')">
                 <span class="cmc-rank">${m.rank || '--'}</span>
                 <div class="cmc-asset-col">
                   <div class="cmc-asset-circle">${iconHtml}</div>

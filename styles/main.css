@@ -9643,18 +9643,33 @@ body.sidebar-collapsed .topbar-brand {
   }
 
   .charts-primary-tabs-row {
-    align-items: stretch;
+    align-items: center;
+    gap: 0.45rem;
   }
 
   .charts-primary-tabs {
     width: 100%;
+    padding: 0.22rem;
+    gap: 0.22rem;
+    margin-bottom: 0.75rem;
   }
 
   .charts-primary-tab {
-    flex: 1;
+    flex: 1 1 0;
+    min-width: 0;
     justify-content: center;
-    padding: 0.5rem 0.6rem;
-    font-size: 0.76rem;
+    padding: 0.42rem 0.35rem;
+    font-size: 0.74rem;
+    gap: 0.24rem;
+  }
+
+  .tab-label-long {
+    display: none;
+  }
+
+  .charts-primary-tab .tab-count-pill {
+    font-size: 0.62rem;
+    padding: 0.08rem 0.34rem;
   }
 
   .cg-currency-toggle {
@@ -11445,9 +11460,18 @@ body.theme-dark .story-card:hover {
   text-transform: uppercase;
 }
 
-.mover-box-title.pos { color: #10b981; }
-.mover-box-title.neg { color: #ef4444; }
-.mover-box-scope { color: var(--text-muted); font-size: 0.64rem; }
+.mover-box-title.pos {
+  color: #10b981;
+}
+
+.mover-box-title.neg {
+  color: #ef4444;
+}
+
+.mover-box-scope {
+  color: var(--text-muted);
+  font-size: 0.64rem;
+}
 
 .mover-chips-row {
   display: flex;
@@ -11468,14 +11492,47 @@ body.theme-dark .story-card:hover {
   transition: border-color 0.14s ease, transform 0.08s ease;
 }
 
-.mover-pill-chip:hover { border-color: var(--text-primary); }
-.mover-pill-chip:active { transform: scale(0.97); }
-.mover-sym { font-family: var(--font-mono); font-weight: 800; color: var(--text-primary); }
-.mover-price { color: var(--text-secondary); font-variant-numeric: tabular-nums; font-size: 0.72rem; }
-.mover-pct { font-family: var(--font-mono); font-weight: 800; font-size: 0.72rem; font-variant-numeric: tabular-nums; }
-.mover-pct.pos, .pos { color: #10b981; }
-.mover-pct.neg, .neg { color: #ef4444; }
-.mover-none { font-size: 0.75rem; color: var(--text-muted); }
+.mover-pill-chip:hover {
+  border-color: var(--text-primary);
+}
+
+.mover-pill-chip:active {
+  transform: scale(0.97);
+}
+
+.mover-sym {
+  font-family: var(--font-mono);
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.mover-price {
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.72rem;
+}
+
+.mover-pct {
+  font-family: var(--font-mono);
+  font-weight: 800;
+  font-size: 0.72rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.mover-pct.pos,
+.pos {
+  color: #10b981;
+}
+
+.mover-pct.neg,
+.neg {
+  color: #ef4444;
+}
+
+.mover-none {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
 
 /* ATH / 52W Peak & Supply Cards */
 .peak-supply-grid {
@@ -11700,7 +11757,9 @@ body.theme-dark .story-card:hover {
   white-space: nowrap;
 }
 
-.holding-save-btn:hover { opacity: 0.92; }
+.holding-save-btn:hover {
+  opacity: 0.92;
+}
 
 /* Portfolio P&L Panel */
 .portfolio-panel {
@@ -11842,6 +11901,7 @@ body.theme-dark .story-card:hover {
 }
 
 @media (max-width: 900px) {
+
   .movers-banner-grid,
   .asset-tools-strip {
     grid-template-columns: 1fr;
@@ -11857,16 +11917,149 @@ body.theme-dark .story-card:hover {
 }
 
 @media (max-width: 640px) {
-  .asset-converter-grid {
-    grid-template-columns: 1fr;
+  .charts-view-head {
+    gap: 0.45rem !important;
+    margin-bottom: 0.85rem !important;
+    align-items: center !important;
+  }
+
+  .charts-view-head .section-title {
+    font-size: 1.28rem;
+    line-height: 1.2;
+    margin-bottom: 0.15rem;
+  }
+
+  .charts-view-head .section-subtitle {
+    font-size: 0.76rem;
+    line-height: 1.35;
+  }
+
+  .charts-live-pill {
+    font-size: 0.62rem;
+    padding: 0.22rem 0.52rem;
+  }
+
+  .movers-banner-grid {
+    gap: 0.45rem;
+    margin: 0.5rem 0 0.75rem;
+  }
+
+  .mover-box {
+    padding: 0.5rem 0.62rem;
+    border-radius: 10px;
+  }
+
+  .mover-box-head {
+    margin-bottom: 0.38rem;
+    font-size: 0.62rem;
+  }
+
+  .mover-box-scope {
+    font-size: 0.58rem;
+  }
+
+  .mover-chips-row {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
     gap: 0.35rem;
+    padding-bottom: 0.1rem;
+  }
+
+  .mover-chips-row::-webkit-scrollbar {
+    display: none;
+  }
+
+  .mover-pill-chip {
+    flex: 0 0 auto;
+    padding: 0.26rem 0.5rem;
+    font-size: 0.7rem;
+    gap: 0.3rem;
+    border-radius: 7px;
+  }
+
+  .mover-price,
+  .mover-pct {
+    font-size: 0.68rem;
+  }
+
+  .peak-supply-grid {
+    gap: 0.48rem;
+    margin-top: 0.65rem;
+  }
+
+  .peak-supply-card {
+    padding: 0.58rem 0.72rem;
+  }
+
+  .peak-supply-top {
+    font-size: 0.6rem;
+    margin-bottom: 0.2rem;
+  }
+
+  .peak-supply-val {
+    font-size: 0.85rem;
+    margin-bottom: 0.34rem;
+  }
+
+  .peak-supply-foot {
+    font-size: 0.68rem;
+  }
+
+  .asset-tools-strip {
+    gap: 0.5rem;
+    margin-top: 0.65rem;
+  }
+
+  .asset-converter-box,
+  .asset-holding-box {
+    padding: 0.62rem 0.72rem;
+  }
+
+  .asset-tool-head {
+    margin-bottom: 0.42rem;
+  }
+
+  .asset-tool-kicker,
+  .asset-tool-fx {
+    font-size: 0.61rem;
+  }
+
+  .asset-converter-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.4rem;
+  }
+
+  .conv-field-qty {
+    grid-column: 1 / -1;
+  }
+
+  .conv-field input,
+  .holding-inline-form input {
+    padding: 0.38rem 0.52rem;
+    font-size: 0.78rem;
   }
 
   .conv-eq {
     display: none;
   }
 
-  .holding-inline-form,
+  .conv-presets {
+    margin-top: 0.42rem;
+    gap: 0.28rem;
+  }
+
+  .holding-inline-form {
+    grid-template-columns: 1fr 1fr;
+    gap: 0.38rem;
+  }
+
+  .holding-save-btn {
+    grid-column: 1 / -1;
+    padding: 0.42rem 0.65rem;
+  }
+
   .pf-add-form {
     grid-template-columns: 1fr;
   }
@@ -11875,6 +12068,21 @@ body.theme-dark .story-card:hover {
     grid-template-columns: 1fr;
     gap: 0.45rem;
   }
+}
+
+.charts-live-pill {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: #10b981;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  border: 1px solid rgba(16, 185, 129, 0.32);
+  padding: 0.28rem 0.65rem;
+  border-radius: 9999px;
+  background: rgba(16, 185, 129, 0.08);
+  white-space: nowrap;
 }
 
 /* Global Header Edition Kicker & World Money Flow Status Row */
