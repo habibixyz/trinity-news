@@ -1,11 +1,11 @@
 {
-  "updatedAt": "2026-12-12T12:45:53.476Z",
+  "updatedAt": "2026-12-13T07:09:17.621Z",
   "kpis": [
     {
       "id": "sentiment",
       "label": "Market Sentiment",
       "value": "7 / 100",
-      "change": "+2 pts (24h)",
+      "change": "+0 pts (24h)",
       "subtext": "Extreme Fear · 24h Sentiment Gauge",
       "positive": false,
       "icon": "⚡"
@@ -31,8 +31,8 @@
     {
       "id": "derivatives-oi",
       "label": "Derivatives OI",
-      "value": "$94.43B",
-      "change": "Vol $233.69B",
+      "value": "$95.35B",
+      "change": "Vol $134.58B",
       "subtext": "Top 25 Exchanges · Live Perpetuals",
       "positive": true,
       "icon": "📈"
@@ -58,8 +58,8 @@
   "cryptoFearGreed": {
     "score": 7,
     "rating": "Extreme Fear",
-    "delta": 2,
-    "deltaFormatted": "+2 pts",
+    "delta": 0,
+    "deltaFormatted": "+0 pts",
     "positive": false
   },
   "worldEquities": {
@@ -284,17 +284,17 @@
     {
       "id": "crypto",
       "bucket": "Crypto & Digital Assets",
-      "proxy": "Total Cap $1.76T",
+      "proxy": "Total Cap $1.78T",
       "icon": "₿",
-      "changePct": -1.8,
-      "changeFormatted": "-1.80%",
-      "volumeFormatted": "$54.41B",
+      "changePct": -1.45,
+      "changeFormatted": "-1.45%",
+      "volumeFormatted": "$38.19B",
       "direction": "Outflow",
       "positive": false,
-      "note": "BTC Dominance: 54.3%"
+      "note": "BTC Dominance: 54.5%"
     }
   ],
-  "flowNarrative": "Global mood is cautious — Stocks show Extreme Fear (24/100) while Crypto sits in Extreme Fear (7/100). Today, money is flowing fastest into US Tech & AI Equities (+1.26%) and Gold & Safe Havens (+0.78%), while rotating out of Crypto & Digital Assets (-1.80%).",
+  "flowNarrative": "Global mood is cautious — Stocks show Extreme Fear (24/100) while Crypto sits in Extreme Fear (7/100). Today, money is flowing fastest into US Tech & AI Equities (+1.26%) and Gold & Safe Havens (+0.78%), while rotating out of Crypto & Digital Assets (-1.45%).",
   "etfs": [
     {
       "ticker": "IBIT",
@@ -434,11 +434,11 @@
     }
   },
   "cryptoGlobal": {
-    "totalMarketCap": "$1.76T",
-    "totalVolume24h": "$54.41B",
-    "marketCapChange24h": -1.8,
-    "btcDominance": "54.3%",
-    "ethDominance": "10.1%"
+    "totalMarketCap": "$1.78T",
+    "totalVolume24h": "$38.19B",
+    "marketCapChange24h": -1.45,
+    "btcDominance": "54.5%",
+    "ethDominance": "10.2%"
   },
   "centralBanks": [
     {
@@ -491,7 +491,7 @@
     }
   ],
   "wealthBenchmarks": {
-    "historyUpdatedAt": "2026-12-12T12:45:53.976Z",
+    "historyUpdatedAt": "2026-12-13T07:09:18.297Z",
     "history": {
       "2019": {
         "goldUsdOz": 1319.7,
@@ -573,8 +573,8 @@
       "sp500": 7066.17,
       "nasdaq": 23587.96,
       "nifty50": 25921.8,
-      "btcUsd": 47621.2,
-      "btcChgPct": 1.91,
+      "btcUsd": 48399.52,
+      "btcChgPct": 1.97,
       "usdInr": 92.42,
       "indiaCpiYoY": 2.95,
       "usPceYoY": 3.26
@@ -1256,8 +1256,8 @@
     }
   ],
   "_meta": {
-    "btcPrice": 47621.2,
-    "btcChgPct": 1.91,
+    "btcPrice": 48399.52,
+    "btcChgPct": 1.97,
     "usdInr": 92.42,
     "sources": [
       "Alternative.me",
