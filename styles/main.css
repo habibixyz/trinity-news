@@ -9487,13 +9487,58 @@ body.sidebar-collapsed .topbar-brand {
 }
 
 @media (max-width: 600px) {
+  .partner-tool-card {
+    margin: 0.9rem 0;
+    padding: 0.72rem 0.85rem;
+  }
+
+  .partner-tool-top {
+    margin-bottom: 0.42rem;
+    flex-wrap: nowrap;
+  }
+
+  .partner-badge,
+  .partner-disclosure-link {
+    font-size: 0.58rem;
+    white-space: nowrap;
+    letter-spacing: 0.04em;
+  }
+
   .partner-tool-body {
-    flex-direction: column;
-    align-items: stretch;
+    display: grid;
+    grid-template-columns: 40px minmax(0, 1fr);
+    align-items: center;
+    gap: 0.55rem 0.68rem;
+  }
+
+  .partner-tool-thumb {
+    width: 40px;
+    height: 40px;
+    border-radius: 9px;
+  }
+
+  .partner-tool-thumb svg {
+    width: 24px;
+    height: 24px;
   }
 
   .partner-tool-copy {
     min-width: 0;
+  }
+
+  .partner-tool-title {
+    font-size: 0.84rem;
+    line-height: 1.28;
+    margin-bottom: 0.14rem;
+  }
+
+  .partner-tool-desc {
+    font-size: 0.71rem;
+    line-height: 1.35;
+  }
+
+  .partner-banner-link {
+    grid-column: 1 / -1;
   }
 
   .partner-banner-img {
@@ -9502,7 +9547,11 @@ body.sidebar-collapsed .topbar-brand {
   }
 
   .partner-cta-btn {
+    grid-column: 1 / -1;
     width: 100%;
+    min-height: 34px;
+    padding: 0.44rem 0.75rem;
+    font-size: 0.72rem;
   }
 }
 

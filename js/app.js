@@ -2282,6 +2282,36 @@ class TrinityMarketsApp {
     `;
   }
 
+  renderBinancePartnerCardHtml(assetLabel = 'Crypto Markets') {
+    const label = this.escapeHtml(String(assetLabel || 'Crypto Markets').replace(/-USD$|-INR$/i, ''));
+    return `
+      <aside class="partner-tool-card" aria-label="Binance Exchange Partner" style="margin: 1rem 0 1.25rem;">
+        <div class="partner-tool-top">
+          <span class="partner-badge">EXCHANGE PARTNER &bull; SPONSORED</span>
+          <a href="/disclaimer.html" class="partner-disclosure-link">Affiliate Disclosure</a>
+        </div>
+        <div class="partner-tool-body">
+          <div class="partner-tool-thumb" aria-hidden="true" style="background: #181A20; border-color: rgba(240, 185, 11, 0.35);">
+            <svg width="34" height="34" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M32 10L46.5 24.5L41 30L32 21L23 30L17.5 24.5L32 10Z" fill="#F0B90B"/>
+              <path d="M12 27.2L16.8 32L12 36.8L7.2 32L12 27.2Z" fill="#F0B90B"/>
+              <path d="M32 26.8L37.2 32L32 37.2L26.8 32L32 26.8Z" fill="#F0B90B"/>
+              <path d="M52 27.2L56.8 32L52 36.8L47.2 32L52 27.2Z" fill="#F0B90B"/>
+              <path d="M32 54L46.5 39.5L41 34L32 43L23 34L17.5 39.5L32 54Z" fill="#F0B90B"/>
+            </svg>
+          </div>
+          <div class="partner-tool-copy">
+            <div class="partner-tool-title">Trade ${label} Spot &amp; Futures on Binance</div>
+            <p class="partner-tool-desc">Deep global liquidity &amp; live order books. Crypto involves risk; TRINITY9 may earn a commission.</p>
+          </div>
+          <a href="https://www.binance.com/en/join?ref=59466101" target="_blank" rel="sponsored noopener noreferrer" class="partner-cta-btn">
+            Open Binance &rarr;
+          </a>
+        </div>
+      </aside>
+    `;
+  }
+
   renderArticlePartnerOffer(article) {
     if (!article) return '';
     const isCryptoDesk = article.categorySlug === 'crypto-and-digital-assets';
@@ -2292,6 +2322,10 @@ class TrinityMarketsApp {
 
     if (isCryptoDesk || mentionsCrypto || (isTaxOrFinanceDesk && mentionsTax)) {
       const mentionsCustody = /\b(wallet|self-custody|cold storage|hack|breach|ledger|seed phrase|quantum)\b/i.test(text);
+      const mentionsExchangeTrade = /\b(binance|exchange|spot|futures|trading|rally|surge|dip|price|altcoin|solana|xrp|etf|liquidity|volume)\b/i.test(text);
+      if (!mentionsTax && !mentionsCustody && mentionsExchangeTrade) {
+        return this.renderBinancePartnerCardHtml('Crypto');
+      }
       let useCoinLedger = false;
       if (mentionsTax && !mentionsCustody) {
         useCoinLedger = true;
@@ -4436,6 +4470,8 @@ class TrinityMarketsApp {
 
         <!-- Interactive Institutional Chart Engine -->
         <div id="tickerChartContainer" style="margin-top: 1.5rem;"></div>
+
+        ${ticker.category === 'Crypto' ? this.renderBinancePartnerCardHtml(ticker.symbol) : ''}
 
         ${indiaPanelHtml}
         ${this.renderOilContextPanelHtml(ticker, liveMarkets)}
