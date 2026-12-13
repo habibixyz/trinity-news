@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-13T13:18:27.307Z",
+  "updatedAt": "2026-12-13T22:14:51.935Z",
   "kpis": [
     {
       "id": "sentiment",
@@ -31,8 +31,8 @@
     {
       "id": "derivatives-oi",
       "label": "Derivatives OI",
-      "value": "$94.83B",
-      "change": "Vol $150.36B",
+      "value": "$93.73B",
+      "change": "Vol $145.56B",
       "subtext": "Top 25 Exchanges · Live Perpetuals",
       "positive": true,
       "icon": "📈"
@@ -284,17 +284,17 @@
     {
       "id": "crypto",
       "bucket": "Crypto & Digital Assets",
-      "proxy": "Total Cap $1.77T",
+      "proxy": "Total Cap $1.74T",
       "icon": "₿",
-      "changePct": -2.72,
-      "changeFormatted": "-2.72%",
-      "volumeFormatted": "$39.05B",
+      "changePct": -4.51,
+      "changeFormatted": "-4.51%",
+      "volumeFormatted": "$39.74B",
       "direction": "Outflow",
       "positive": false,
-      "note": "BTC Dominance: 54.3%"
+      "note": "BTC Dominance: 55.2%"
     }
   ],
-  "flowNarrative": "Global mood is cautious — Stocks show Extreme Fear (24/100) while Crypto sits in Extreme Fear (7/100). Today, money is flowing fastest into US Tech & AI Equities (+1.26%) and Gold & Safe Havens (+0.78%), while rotating out of Crypto & Digital Assets (-2.72%).",
+  "flowNarrative": "Global mood is cautious — Stocks show Extreme Fear (24/100) while Crypto sits in Extreme Fear (7/100). Today, money is flowing fastest into US Tech & AI Equities (+1.26%) and Gold & Safe Havens (+0.78%), while rotating out of Crypto & Digital Assets (-4.51%).",
   "etfs": [
     {
       "ticker": "IBIT",
@@ -352,7 +352,7 @@
       "changePct": 0.65,
       "changeFormatted": "+0.65%",
       "turnoverFormatted": "$23.2M",
-      "dollarFlowProxyFormatted": "+$149.9K",
+      "dollarFlowProxyFormatted": "+$150.1K",
       "positive": true,
       "marketTime": "2026-12-11T10:00:03.000Z"
     },
@@ -410,7 +410,7 @@
     "india10y": 7.38,
     "india10yDate": "2026-10-01",
     "spreadBps": 250,
-    "usdInr": 92.42,
+    "usdInr": 92.32,
     "vix": {
       "price": 23.25,
       "chgPct": -11.36,
@@ -434,11 +434,11 @@
     }
   },
   "cryptoGlobal": {
-    "totalMarketCap": "$1.77T",
-    "totalVolume24h": "$39.05B",
-    "marketCapChange24h": -2.72,
-    "btcDominance": "54.3%",
-    "ethDominance": "10.2%"
+    "totalMarketCap": "$1.74T",
+    "totalVolume24h": "$39.74B",
+    "marketCapChange24h": -4.51,
+    "btcDominance": "55.2%",
+    "ethDominance": "10.3%"
   },
   "centralBanks": [
     {
@@ -491,7 +491,7 @@
     }
   ],
   "wealthBenchmarks": {
-    "historyUpdatedAt": "2026-12-13T08:07:33.936Z",
+    "historyUpdatedAt": "2026-12-13T21:27:52.026Z",
     "history": {
       "2019": {
         "goldUsdOz": 1319.7,
@@ -569,13 +569,13 @@
     "current": {
       "goldUsdOz": 3743.7,
       "goldUsdPerGram": 120.36,
-      "goldInrPer10g": 111239,
+      "goldInrPer10g": 111116,
       "sp500": 7066.17,
       "nasdaq": 23587.96,
       "nifty50": 25921.8,
-      "btcUsd": 47740.45,
-      "btcChgPct": -0.2,
-      "usdInr": 92.42,
+      "btcUsd": 47688.03,
+      "btcChgPct": -0.7,
+      "usdInr": 92.32,
       "indiaCpiYoY": 2.95,
       "usPceYoY": 3.26
     }
@@ -1346,9 +1346,9 @@
     }
   ],
   "_meta": {
-    "btcPrice": 47740.45,
-    "btcChgPct": -0.2,
-    "usdInr": 92.42,
+    "btcPrice": 47688.03,
+    "btcChgPct": -0.7,
+    "usdInr": 92.318,
     "sources": [
       "Alternative.me",
       "CoinGecko",

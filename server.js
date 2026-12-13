@@ -3,7 +3,8 @@ import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { spawn } from 'child_process';
-import { refreshTelemetry, readCachedTelemetry } from './scripts/telemetryUpdater.js';
+import { refreshTelemetry, readCachedTelemetry, fetchLiveChartSeries } from './scripts/telemetryUpdater.js';
+import { fetchAllowedRssFeed } from './api/wire.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -115,6 +116,46 @@ const server = http.createServer((req, res) => {
       } catch (err) {
         const fallback = readCachedTelemetry();
         res.end(JSON.stringify(fallback || { error: err.message }));
+      }
+    })();
+    return;
+  }
+
+  // API Route: Live Real Historical OHLC Candles for Charts
+  if (urlPath === '/api/chart') {
+    res.writeHead(200, {
+      'Content-Type': 'application/json; charset=utf-8',
+      'Cache-Control': 'public, max-age=60',
+      'Access-Control-Allow-Origin': req.headers.origin && req.headers.origin.includes('localhost') ? req.headers.origin : 'http://localhost:' + PORT
+    });
+    (async () => {
+      try {
+        const params = new URLSearchParams(urlParts[1] || '');
+        const symbol = params.get('symbol') || 'SENSEX';
+        const tf = params.get('tf') || '1M';
+        const series = await fetchLiveChartSeries(symbol, tf);
+        res.end(JSON.stringify(series));
+      } catch (err) {
+        res.end(JSON.stringify({ candles: [], error: err.message }));
+      }
+    })();
+    return;
+  }
+
+  // API Route: Live First-Party RSS Wire Proxy
+  if (urlPath === '/api/wire') {
+    (async () => {
+      try {
+        const params = new URLSearchParams(urlParts[1] || '');
+        const xml = await fetchAllowedRssFeed(params.get('url') || '');
+        res.writeHead(200, {
+          'Content-Type': 'application/xml; charset=utf-8',
+          'Cache-Control': 'public, max-age=90'
+        });
+        res.end(xml);
+      } catch (err) {
+        res.writeHead(400, { 'Content-Type': 'application/xml; charset=utf-8' });
+        res.end(`<?xml version="1.0"?><error>${err.message}</error>`);
       }
     })();
     return;

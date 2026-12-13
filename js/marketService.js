@@ -557,9 +557,10 @@ export class MarketService {
       }
 
       const m = data.macro || {};
-      if (m.gold?.price) patch('GOLD', m.gold.price, `$${Number(m.gold.price).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`, m.gold.chgPct);
-      if (m.oil?.price) patch('OIL', m.oil.price, `$${Number(m.oil.price).toFixed(2)}`, m.oil.chgPct);
-      if (m.dxy?.price) patch('DXY', m.dxy.price, Number(m.dxy.price).toFixed(2), m.dxy.chgPct);
+      if (m.gold?.price) patch('GOLD', m.gold.price, `$${Number(m.gold.price).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`, m.gold.chgPct, m.gold);
+      if (m.oil?.price) patch('OIL', m.oil.price, `$${Number(m.oil.price).toFixed(2)}`, m.oil.chgPct, m.oil);
+      if (m.brent?.price) patch('BRENT', m.brent.price, `$${Number(m.brent.price).toFixed(2)}`, m.brent.chgPct, m.brent);
+      if (m.dxy?.price) patch('DXY', m.dxy.price, Number(m.dxy.price).toFixed(2), m.dxy.chgPct, m.dxy);
       if (Number.isFinite(m.us10y)) patch('US10Y', m.us10y, `${m.us10y.toFixed(3)}%`);
       if (Number.isFinite(m.india10y)) patch('IN10Y', m.india10y, `${m.india10y.toFixed(3)}%`);
       if (Number.isFinite(m.usdInr)) patch('USD-INR', m.usdInr, m.usdInr.toFixed(2));

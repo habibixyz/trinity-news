@@ -594,9 +594,18 @@ function isLowQualityOrSpam(headline, snippet = '') {
     /\b(lottery\s+result|karunya|win-win|sthree\s+sakthi|akshaya|satta|matka|dream11|fantasy\s+tips|betting\s+odds)\b/i,
     /\b(horoscope\s+today|rashifal|astrology\s+prediction|zodiac\s+signs|tarot\s+reading)\b/i,
     /\b(how\s+to\s+check\s+result|direct\s+link\s+to\s+download|step-by-step\s+guide|click\s+here\s+to)\b/i,
-    /\b(bigg\s*boss|pokemon|pikachu|airport\s+look|pics\s+inside|see\s+photos|viral\s+photo|watch\s+viral\s+video|netizens\s+react\s+to)\b/i
+    /\b(bigg\s*boss|pokemon|pikachu|airport\s+look|pics\s+inside|see\s+photos|viral\s+photo|watch\s+viral\s+video|netizens\s+react\s+to)\b/i,
+    /\b(rape|raped|gang\s*rape|molest\w*|sexual\s+assault|minor\s+raped|porn\w*|nude|nudity|escort|prostitut\w*|suicide|self-harm|beheaded|stabbed\s+to\s+death|accused\s+shot|horrror)\b/i
   ];
   return blockedPatterns.some(rx => rx.test(text));
+}
+
+const EXCLUDED_ARCHIVE_SLUGS = new Set(['entertainment', 'bollywood', 'hollywood', 'paparazzi', 'viral']);
+
+function isAdSenseUnsafeOrExcluded(article) {
+  if (!article) return true;
+  if (EXCLUDED_ARCHIVE_SLUGS.has(String(article.categorySlug || '').toLowerCase())) return true;
+  return isLowQualityOrSpam(`${article.title || ''} ${article.slug || ''}`, article.subtitle || '');
 }
 
 const DEDUP_STOPWORDS = new Set([
@@ -1052,7 +1061,16 @@ async function main() {
   if (fs.existsSync(outputPath)) {
     try {
       const parsed = JSON.parse(fs.readFileSync(outputPath, 'utf8'));
-      if (Array.isArray(parsed)) existingArticles = parsed;
+      if (Array.isArray(parsed)) {
+        const cleaned = parsed.filter(a => !isAdSenseUnsafeOrExcluded(a));
+        if (cleaned.length !== parsed.length) {
+          console.log(`🧹 Pruned ${parsed.length - cleaned.length} off-topic/policy-sensitive articles from archive.`);
+          if (process.argv.includes('--seo-only')) {
+            fs.writeFileSync(outputPath, JSON.stringify(cleaned.map((a, idx) => ({ ...a, isLead: idx === 0 })), null, 2), 'utf8');
+          }
+        }
+        existingArticles = cleaned;
+      }
     } catch { }
   }
 
@@ -1595,7 +1613,7 @@ ${archiveDesks}
   fs.writeFileSync(path.join(ROOT_DIR, 'archive.html'), archiveHtml, 'utf8');
 
   // 3. RSS 2.0 Feed (rss.xml) for top 50 high-CTR stories
-  const rssXml = `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0">\n  <channel>\n    <title>TRINITY9 — Top Breaking Stories</title>\n    <link>${xmlEscape(baseUrl)}/</link>\n    <description>Automated daily top news across India, World, Politics, Finance, Crypto, Stocks, Bollywood, Hollywood, Sports &amp; Auto.</description>\n    <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>\n${articles.slice(0, 50).map(a => `    <item>\n      <title>${xmlEscape(a.title)}</title>\n      <link>${xmlEscape(`${baseUrl}/news/${a.slug || a.id}.html`)}</link>\n      <description>${xmlEscape(a.metaDescription || a.subtitle)}</description>\n      <category>${xmlEscape(a.category)}</category>\n      <pubDate>${new Date(a.publishedIso || nowIso).toUTCString()}</pubDate>\n      <guid isPermaLink="false">${xmlEscape(a.id)}</guid>\n    </item>`).join('\n')}\n  </channel>\n</rss>\n`;
+  const rssXml = `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0">\n  <channel>\n    <title>TRINITY9 — Top Breaking Stories</title>\n    <link>${xmlEscape(baseUrl)}/</link>\n    <description>Automated daily top news across Global Markets, Finance, India, World, Politics, Crypto, Stocks, Tech, Sports &amp; Auto.</description>\n    <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>\n${articles.slice(0, 50).map(a => `    <item>\n      <title>${xmlEscape(a.title)}</title>\n      <link>${xmlEscape(`${baseUrl}/news/${a.slug || a.id}.html`)}</link>\n      <description>${xmlEscape(a.metaDescription || a.subtitle)}</description>\n      <category>${xmlEscape(a.category)}</category>\n      <pubDate>${new Date(a.publishedIso || nowIso).toUTCString()}</pubDate>\n      <guid isPermaLink="false">${xmlEscape(a.id)}</guid>\n    </item>`).join('\n')}\n  </channel>\n</rss>\n`;
   fs.writeFileSync(path.join(ROOT_DIR, 'rss.xml'), rssXml, 'utf8');
 }
 

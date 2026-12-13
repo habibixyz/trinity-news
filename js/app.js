@@ -2205,7 +2205,7 @@ class TrinityMarketsApp {
       { re: /\b(hdfc)\b/, syms: ['HDFCBANK', 'HDFCBANK.NS'] },
       { re: /\b(infosys|infy)\b/, syms: ['INFY'] },
       { re: /\b(gold|bullion|mcx gold)\b/, syms: ['GOLD'] },
-      { re: /\b(crude|brent|opec|oil price)\b/, syms: ['BRENT'] },
+      { re: /\b(crude|brent|wti|opec|oil price|petroleum|hormuz)\b/, syms: ['BRENT', 'OIL'] },
       { re: /\b(nasdaq|ai stocks|tech stocks|semiconductor)\b/, syms: ['NASDAQ'] },
       { re: /\b(s&p 500|wall street|fed|federal reserve|treasury|yields)\b/, syms: ['SP500'] },
       { re: /\b(dollar|dxy|rupee|forex)\b/, syms: ['DXY'] }
@@ -2218,10 +2218,14 @@ class TrinityMarketsApp {
     for (const rule of rules) {
       if (matched.length >= 3) break;
       if (rule.re.test(text)) {
-        const asset = findAsset(rule.syms);
-        if (asset && !seenSym.has(asset.symbol)) {
-          seenSym.add(asset.symbol);
-          matched.push(asset);
+        for (const sym of rule.syms) {
+          if (matched.length >= 3) break;
+          const asset = rawData.find(m => m.symbol === sym);
+          if (asset && !seenSym.has(asset.symbol)) {
+            seenSym.add(asset.symbol);
+            matched.push(asset);
+            if (!rule.syms.includes('BRENT')) break;
+          }
         }
       }
     }
@@ -2259,7 +2263,7 @@ class TrinityMarketsApp {
           ${matched.map(m => {
       const spark = this.chartService ? this.chartService.generateSvgSparkline(m.value, m.symbol, m.positive, 110, 26, m.sparkline7d) : '';
       return `
-              <div class="amc-card" onclick="window.trinityApp.selectAssetAndGoToCharts('${m.symbol}')" title="Open ${this.escapeHtml(m.name || m.symbol)} chart">
+              <div class="amc-card" onclick="window.trinityApp.navigate('ticker/${m.symbol}')" title="Open ${this.escapeHtml(m.name || m.symbol)} quote">
                 <div class="amc-card-top">
                   <span class="amc-sym">${this.escapeHtml(m.symbol)}</span>
                   ${this.renderTrendBadge(m.change, m.positive)}
@@ -4024,6 +4028,92 @@ class TrinityMarketsApp {
     }
   }
 
+  renderOilContextPanelHtml(ticker, liveMarkets = []) {
+    const sym = ticker?.symbol;
+    if (sym !== 'BRENT' && sym !== 'OIL') return '';
+
+    const ltMacro = this.state.liveTelemetry?.macro || {};
+    const brentAsset = liveMarkets.find(m => m.symbol === 'BRENT');
+    const wtiAsset = liveMarkets.find(m => m.symbol === 'OIL');
+    const brentPx = ltMacro.brent?.price || brentAsset?.rawPrice || this.parseQuoteNum(brentAsset?.value);
+    const wtiPx = ltMacro.oil?.price || wtiAsset?.rawPrice || this.parseQuoteNum(wtiAsset?.value);
+    const brentChg = Number.isFinite(ltMacro.brent?.chgPct) ? ltMacro.brent.chgPct : this.parseQuoteNum(brentAsset?.change);
+    const wtiChg = Number.isFinite(ltMacro.oil?.chgPct) ? ltMacro.oil.chgPct : this.parseQuoteNum(wtiAsset?.change);
+    const fx = this.getUsdInrRate();
+    const activeUsd = sym === 'BRENT' ? brentPx : wtiPx;
+    const spread = (Number.isFinite(brentPx) && Number.isFinite(wtiPx)) ? (brentPx - wtiPx) : null;
+    const inrPerBbl = Number.isFinite(activeUsd) && fx ? Math.round(activeUsd * fx) : null;
+
+    const watchDefs = [
+      { syms: ['XOM'], role: 'US Integrated Oil' },
+      { syms: ['CVX'], role: 'Upstream / Refining' },
+      { syms: ['RELIANCE', 'RELIANCE.NS'], role: 'India Refining GRM' },
+      { syms: ['USD-INR'], role: 'India Import FX' },
+      { syms: ['GOLD'], role: 'Inflation Hedge' },
+      { syms: ['SENSEX'], role: 'India Macro Beta' }
+    ];
+    const exposureItems = [];
+    for (const def of watchDefs) {
+      const m = liveMarkets.find(x => def.syms.includes(x.symbol));
+      if (m) exposureItems.push({ m, role: def.role });
+    }
+
+    const fmtPct = (v) => Number.isFinite(v) ? `${v >= 0 ? '+' : ''}${v.toFixed(2)}%` : '';
+
+    return `
+      <div class="oil-intel-box">
+        <div class="oil-intel-head">
+          <div>
+            <span class="oil-intel-kicker">GLOBAL CRUDE OIL TELEMETRY</span>
+            <p class="oil-intel-sub">Global Benchmark Comparison, Spread &amp; India Import Cost</p>
+          </div>
+          <span class="oil-intel-pill">${sym === 'BRENT' ? 'ICE BRENT ACTIVE' : 'NYMEX WTI ACTIVE'}</span>
+        </div>
+
+        <div class="oil-macro-grid">
+          <button type="button" class="oil-stat-card ${sym === 'BRENT' ? 'is-active' : ''}" onclick="window.trinityApp.navigate('ticker/BRENT')">
+            <span class="oil-stat-lbl">Brent Crude (ICE)</span>
+            <strong class="oil-stat-val">${Number.isFinite(brentPx) ? `$${brentPx.toFixed(2)}` : '--'}</strong>
+            <span class="oil-stat-meta ${Number.isFinite(brentChg) ? (brentChg >= 0 ? 'pos' : 'neg') : ''}">${Number.isFinite(brentChg) ? fmtPct(brentChg) : 'Global Standard'}</span>
+          </button>
+          <button type="button" class="oil-stat-card ${sym === 'OIL' ? 'is-active' : ''}" onclick="window.trinityApp.navigate('ticker/OIL')">
+            <span class="oil-stat-lbl">WTI Crude (NYMEX)</span>
+            <strong class="oil-stat-val">${Number.isFinite(wtiPx) ? `$${wtiPx.toFixed(2)}` : '--'}</strong>
+            <span class="oil-stat-meta ${Number.isFinite(wtiChg) ? (wtiChg >= 0 ? 'pos' : 'neg') : ''}">${Number.isFinite(wtiChg) ? fmtPct(wtiChg) : 'US Benchmark'}</span>
+          </button>
+          <div class="oil-stat-card">
+            <span class="oil-stat-lbl">Brent &ndash; WTI Spread</span>
+            <strong class="oil-stat-val">${spread !== null ? `${spread >= 0 ? '+' : ''}$${spread.toFixed(2)}` : '--'}</strong>
+            <span class="oil-stat-meta">Export &amp; Freight Parity</span>
+          </div>
+          <div class="oil-stat-card">
+            <span class="oil-stat-lbl">1 Barrel Cost (India)</span>
+            <strong class="oil-stat-val">${inrPerBbl !== null ? `₹${inrPerBbl.toLocaleString('en-IN')}` : '--'}</strong>
+            <span class="oil-stat-meta">At 1 USD = ₹${fx.toFixed(2)}</span>
+          </div>
+        </div>
+
+        ${exposureItems.length ? `
+          <div class="oil-impact-section">
+            <div class="oil-impact-title">WHO MOVES WHEN OIL MOVES (LIVE)</div>
+            <div class="oil-impact-grid">
+              ${exposureItems.map(({ m, role }) => `
+                <button type="button" class="oil-impact-chip" onclick="window.trinityApp.navigate('ticker/${this.escapeHtml(m.symbol)}')">
+                  <div class="oil-chip-top">
+                    <span class="oil-chip-sym">${this.escapeHtml(m.symbol.replace(/\.NS$/i, ''))}</span>
+                    <span class="oil-chip-chg ${m.positive ? 'pos' : 'neg'}">${this.escapeHtml(m.change || '0.00%')}</span>
+                  </div>
+                  <div class="oil-chip-price">${this.escapeHtml(m.value)}</div>
+                  <div class="oil-chip-role">${this.escapeHtml(role)}</div>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        ` : ''}
+      </div>
+    `;
+  }
+
   /* ==================== PAGE VIEW 5: Dedicated Single Ticker Page ==================== */
   renderTickerView(symbol) {
     const container = document.getElementById('tickerPageContainer');
@@ -4348,6 +4438,7 @@ class TrinityMarketsApp {
         <div id="tickerChartContainer" style="margin-top: 1.5rem;"></div>
 
         ${indiaPanelHtml}
+        ${this.renderOilContextPanelHtml(ticker, liveMarkets)}
         ${faqHtml}
 
         <!-- Signature Intelligence: Explain This Move Inline Section (Section 5 of Brief) -->
@@ -5406,7 +5497,7 @@ ${headlinesList}
 **Live Official Policy & Yield Telemetry**:
 ${bankBullets}
 - **Sovereign Yields**: US 10Y **${macro.us10y != null ? macro.us10y.toFixed(2) + '%' : '--'}** &bull; US 3M **${macro.us3m != null ? macro.us3m.toFixed(2) + '%' : '--'}** &bull; India 10Y **${macro.india10y != null ? macro.india10y.toFixed(2) + '%' : '--'}** (Spread: **${macro.spreadBps != null ? '+' + macro.spreadBps + ' bps' : '--'}**)
-- **FX & Safe Havens**: USD/INR **₹${macro.usdInr ?? '--'}** &bull; Gold **$${macro.gold?.price?.toLocaleString() ?? '--'}** &bull; WTI Oil **$${macro.oil?.price?.toFixed(2) ?? '--'}**
+- **FX & Safe Havens**: USD/INR **₹${macro.usdInr ?? '--'}** &bull; Gold **$${macro.gold?.price?.toLocaleString() ?? '--'}** &bull; Brent **$${macro.brent?.price?.toFixed(2) ?? '--'}** &bull; WTI **$${macro.oil?.price?.toFixed(2) ?? '--'}**
 
 **Related TRINITY9 Dispatches**:
 ${headlinesList}
@@ -5442,7 +5533,7 @@ ${headlinesList}
 
 **Live Cross-Asset Snapshot**:
 - **Spot Gold (GC=F)**: **$${macro.gold?.price?.toLocaleString() ?? '--'}/oz** (${macro.gold ? `${macro.gold.chgPct >= 0 ? '+' : ''}${macro.gold.chgPct}%` : '--'}) &bull; **US Dollar Index (DXY)**: **${macro.dxy?.price ?? '--'}** (${macro.dxy ? `${macro.dxy.chgPct >= 0 ? '+' : ''}${macro.dxy.chgPct}%` : '--'})
-- **Crude Oil (CL=F)**: **$${macro.oil?.price?.toFixed(2) ?? '--'}/bbl** (${macro.oil ? `${macro.oil.chgPct >= 0 ? '+' : ''}${macro.oil.chgPct}%` : '--'}) &bull; **VIX**: **${macro.vix?.formatted || '--'}**
+- **Crude Oil**: Brent **$${macro.brent?.price?.toFixed(2) ?? '--'}/bbl** (${macro.brent ? `${macro.brent.chgPct >= 0 ? '+' : ''}${macro.brent.chgPct}%` : '--'}) &bull; WTI **$${macro.oil?.price?.toFixed(2) ?? '--'}/bbl** (${macro.oil ? `${macro.oil.chgPct >= 0 ? '+' : ''}${macro.oil.chgPct}%` : '--'}) &bull; **VIX**: **${macro.vix?.formatted || '--'}**
 - **Fear & Greed Gauges**: Stocks **${sfg ? `${sfg.score}/100 (${sfg.rating})` : '--'}** &bull; Crypto **${cfg ? `${cfg.score}/100 (${cfg.rating})` : '--'}**
 ${topFlow ? `- **Capital Flow Leaders**: Top Inflow **${topFlow.bucket} (${topFlow.changeFormatted})** | Biggest Outflow **${lagFlow?.bucket} (${lagFlow?.changeFormatted})**` : ''}
 
@@ -5826,14 +5917,39 @@ ${lt.flowNarrative ? `**Today's Global Market Context**: ${lt.flowNarrative}\n` 
             <p style="font-family: var(--font-sans); font-size: 0.78rem; color: var(--text-muted); margin: 0.2rem 0 0 0;">Sovereign Bonds, Gold, Oil &amp; Institutional Cash Flows</p>
           </div>
 
-          <div style="display: flex; flex-direction: column; gap: 0.8rem;">
-            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.45rem; padding: 0.7rem; background: var(--bg-tertiary); border-radius: var(--radius-sm);">
-              <div style="min-width: 0; flex: 1 1 150px;">
-                <div style="font-size: 0.8rem; font-weight: 700; color: var(--text-primary);">Gold &amp; Crude Oil</div>
-                <div style="font-size: 0.7rem; color: var(--text-muted);">WTI Crude: ${macro.oil ? `$${macro.oil.price.toFixed(2)} (${macro.oil.chgPct >= 0 ? '+' : ''}${macro.oil.chgPct}%)` : '--'}</div>
-              </div>
-              <div style="font-family: var(--font-mono); font-size: 0.92rem; font-weight: 800; color: ${macro.gold?.positive ? '#10b981' : '#ef4444'};">${macro.gold ? `$${macro.gold.price.toLocaleString()} (${macro.gold.chgPct >= 0 ? '+' : ''}${macro.gold.chgPct}%)` : '--'}</div>
-            </div>
+          <div style="display: flex; flex-direction: column; gap: 0.72rem;">
+            ${(() => {
+              const brentPx = macro.brent?.price;
+              const wtiPx = macro.oil?.price;
+              const usdInr = macro.usdInr;
+              const spread = (Number.isFinite(brentPx) && Number.isFinite(wtiPx)) ? (brentPx - wtiPx) : null;
+              const brentInr = (Number.isFinite(brentPx) && Number.isFinite(usdInr)) ? Math.round(brentPx * usdInr) : null;
+              return `
+                <div class="data-commodity-card" onclick="window.trinityApp.navigate('ticker/BRENT')" role="button" tabindex="0" title="Open live Brent &amp; WTI Crude telemetry">
+                  <div style="min-width: 0; flex: 1 1 165px;">
+                    <div style="font-size: 0.8rem; font-weight: 700; color: var(--text-primary); display: flex; align-items: center; gap: 0.4rem;">
+                      <span>Global Crude Oil</span>
+                      <span class="data-comm-tag">LIVE 24/7</span>
+                    </div>
+                    <div style="font-size: 0.7rem; color: var(--text-muted); margin-top: 0.15rem;">
+                      WTI: ${macro.oil ? `$${wtiPx.toFixed(2)} (${macro.oil.chgPct >= 0 ? '+' : ''}${macro.oil.chgPct}%)` : '--'}${spread !== null ? ` &bull; Spread: +$${spread.toFixed(2)}` : ''}${brentInr !== null ? ` &bull; ₹${brentInr.toLocaleString('en-IN')}/bbl` : ''}
+                    </div>
+                  </div>
+                  <div style="text-align: right; font-family: var(--font-mono);">
+                    <div style="font-size: 0.92rem; font-weight: 800; color: ${macro.brent?.positive ? '#10b981' : '#ef4444'};">
+                      ${macro.brent ? `Brent $${brentPx.toFixed(2)} (${macro.brent.chgPct >= 0 ? '+' : ''}${macro.brent.chgPct}%)` : (macro.oil ? `$${wtiPx.toFixed(2)}` : '--')}
+                    </div>
+                  </div>
+                </div>
+                <div class="data-commodity-card" onclick="window.trinityApp.navigate('ticker/GOLD')" role="button" tabindex="0" title="Open Gold live chart &amp; converter">
+                  <div style="min-width: 0; flex: 1 1 150px;">
+                    <div style="font-size: 0.8rem; font-weight: 700; color: var(--text-primary);">Gold Spot (COMEX)</div>
+                    <div style="font-size: 0.7rem; color: var(--text-muted);">Safe-Haven Bullion &amp; Central Bank Reserve</div>
+                  </div>
+                  <div style="font-family: var(--font-mono); font-size: 0.92rem; font-weight: 800; color: ${macro.gold?.positive ? '#10b981' : '#ef4444'};">${macro.gold ? `$${macro.gold.price.toLocaleString()} (${macro.gold.chgPct >= 0 ? '+' : ''}${macro.gold.chgPct}%)` : '--'}</div>
+                </div>
+              `;
+            })()}
 
             <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.45rem; padding: 0.7rem; background: var(--bg-tertiary); border-radius: var(--radius-sm);">
               <div style="min-width: 0; flex: 1 1 150px;">
@@ -5914,46 +6030,6 @@ ${lt.flowNarrative ? `**Today's Global Market Context**: ${lt.flowNarrative}\n` 
               </div>
             `;
     }).join('')}
-        </div>
-      </div>
-
-      ${this.renderDashboardPartnerTools()}
-    `;
-  }
-
-  renderDashboardPartnerTools() {
-    const offers = this.state.partnerOffers || [];
-    const pick = (re) => offers.find(o => re.test(o.brand || ''));
-    const featured = [
-      pick(/axis|hdfc/i),
-      pick(/nordvpn|surfshark/i),
-      pick(/coursera|edx/i)
-    ].filter(Boolean);
-
-    if (!featured.length) return '';
-
-    return `
-      <div style="background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 1.5rem; margin-bottom: 2.5rem;">
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; border-bottom: 1px solid var(--border-subtle); padding-bottom: 0.75rem; flex-wrap: wrap; gap: 0.5rem;">
-          <div>
-            <h3 style="font-family: var(--font-serif); font-size: 1.25rem; margin: 0; color: var(--text-primary);">Featured Financial &amp; Security Partners</h3>
-            <p style="font-family: var(--font-sans); font-size: 0.78rem; color: var(--text-muted); margin: 0.2rem 0 0 0;">Sponsored tools for banking, cybersecurity, and executive upskilling</p>
-          </div>
-          <a href="/disclaimer.html" style="font-family: var(--font-mono); font-size: 0.7rem; color: var(--text-muted);">SPONSORED · AFFILIATE DISCLOSURE</a>
-        </div>
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem;">
-          ${featured.map(o => `
-            <div style="padding: 1rem; border-radius: var(--radius-sm); background: var(--bg-tertiary); border: 1px solid var(--border-subtle); display: flex; flex-direction: column; justify-content: space-between; gap: 0.75rem;">
-              <div>
-                <div style="font-family: var(--font-mono); font-size: 0.65rem; color: #10b981; font-weight: 700; margin-bottom: 0.3rem;">${this.escapeHtml(o.badge)}</div>
-                <div style="font-weight: 700; font-size: 0.92rem; color: var(--text-primary); margin-bottom: 0.35rem;">${this.escapeHtml(o.title)}</div>
-                <p style="font-size: 0.78rem; color: var(--text-secondary); margin: 0; line-height: 1.45;">${this.escapeHtml(o.description)}</p>
-              </div>
-              <a href="${this.escapeHtml(o.trackingUrl)}" target="_blank" rel="sponsored noopener noreferrer" class="partner-cta-btn" style="align-self: flex-start;">
-                ${this.escapeHtml(o.cta || 'Explore →')}
-              </a>
-            </div>
-          `).join('')}
         </div>
       </div>
     `;

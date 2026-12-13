@@ -281,8 +281,10 @@ export class ExplainMoveService {
       crossAssetImpact: [
         k !== 'SP500' && sp ? { symbol: 'SP500', label: 'S&P 500', correlation: `${sp.change}`, impact: `Broad US equity benchmark at ${sp.value}.` } : { symbol: 'NASDAQ', label: 'Nasdaq Composite', correlation: `${nq?.change || '--'}`, impact: 'US technology liquidity barometer.' },
         k !== 'US10Y' ? { symbol: 'US10Y', label: '10Y US Yield', correlation: Number.isFinite(us10) ? `${us10}%` : 'Discount Rate', impact: 'Risk-free Treasury rate governing equity & commodity valuations.' } : { symbol: 'DXY', label: 'US Dollar Index', correlation: dxyVal ? `${dxyVal}` : 'FX Index', impact: 'Reserve dollar pricing sensitivity.' },
-        k !== 'GOLD' ? { symbol: 'GOLD', label: 'Gold Spot', correlation: goldVal ? `$${goldVal}` : 'Hard Asset', impact: 'Defensive macro & inflation hedge.' } : { symbol: 'BRENT', label: 'Brent Crude', correlation: oilVal ? `$${oilVal}` : 'Energy', impact: 'Global energy & inflation pulse.' }
-      ],
+        k !== 'GOLD' ? { symbol: 'GOLD', label: 'Gold Spot', correlation: goldVal ? `$${goldVal}` : 'Hard Asset', impact: 'Defensive macro & inflation hedge.' } : { symbol: 'BRENT', label: 'Brent Crude', correlation: oilVal ? `$${oilVal}` : 'Energy', impact: 'Global energy & inflation pulse.' },
+        k === 'BRENT' ? { symbol: 'OIL', label: 'WTI Crude', correlation: macro.oil ? `$${macro.oil.price} (${macro.oil.chgPct >= 0 ? '+' : ''}${macro.oil.chgPct}%)` : 'NYMEX', impact: 'US light sweet crude benchmark & Brent spread.' } : null,
+        k === 'OIL' && macro.brent ? { symbol: 'BRENT', label: 'Brent Crude', correlation: `$${macro.brent.price} (${macro.brent.chgPct >= 0 ? '+' : ''}${macro.brent.chgPct}%)`, impact: 'International crude & India import benchmark.' } : null
+      ].filter(Boolean),
       evidenceFact: leadHeadline
         ? `Matched TRINITY9 Dispatch: "${leadHeadline}"`
         : `Live exchange quote & macro telemetry across Yahoo Finance, FRED, and CoinGecko.`,
@@ -321,7 +323,8 @@ export class ExplainMoveService {
       'HINDUNILVR': ['unilever', 'hul'],
       'SP500': ['s&p 500', 'wall street'],
       'GOLD': ['gold', 'bullion'],
-      'BRENT': ['crude oil', 'brent', 'opec'],
+      'BRENT': ['crude oil', 'brent', 'opec', 'oil price', 'hormuz'],
+      'OIL': ['crude oil', 'wti', 'opec', 'petroleum', 'oil price'],
       'US10Y': ['treasury yield', 'federal reserve', 'fomc']
     }[sym.toUpperCase()] || [];
 

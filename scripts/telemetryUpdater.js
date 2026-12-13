@@ -90,7 +90,7 @@ function computeYoYFromIndex(rows) {
 }
 
 const US_BENCHMARK_SYMBOLS = [
-  'NVDA', 'AAPL', 'MSFT', 'GOOGL', 'AMZN', 'META', 'TSLA', 'AMD', 'AVGO', 'BRK-B', 'JPM', 'PLD', 'EQIX'
+  'NVDA', 'AAPL', 'MSFT', 'GOOGL', 'AMZN', 'META', 'TSLA', 'AMD', 'AVGO', 'BRK-B', 'JPM', 'PLD', 'EQIX', 'XOM', 'CVX'
 ];
 
 const INDIA_BSE30_DEFS = [
@@ -481,6 +481,7 @@ export async function refreshTelemetry({ force = false, maxAgeMs = 120_000 } = {
         fetchYahooQuote('TLT'),
         fetchYahooQuote('GC=F'),
         fetchYahooQuote('CL=F'),
+        fetchYahooQuote('BZ=F'),
         fetchYahooQuote('DX-Y.NYB')
       ]),
       fetchText('https://fred.stlouisfed.org/graph/fredgraph.csv?id=DFEDTARL'),
@@ -1040,6 +1041,8 @@ export async function refreshTelemetry({ force = false, maxAgeMs = 120_000 } = {
     const tltQ = wmBySymbol.get('TLT');
     const dxyQ = wmBySymbol.get('DX-Y.NYB');
     const oilQ = wmBySymbol.get('CL=F');
+    const brentQ = wmBySymbol.get('BZ=F');
+    const goldFutQ = wmBySymbol.get('GC=F');
     const cryptoChg = cryptoGlobal?.marketCapChange24h;
 
     const moneyFlows = [
@@ -1117,10 +1120,38 @@ export async function refreshTelemetry({ force = false, maxAgeMs = 120_000 } = {
       }
     ].filter(Boolean).sort((a, b) => b.changePct - a.changePct);
 
+    const formatMacroQuote = (q, decimals = 2) => {
+      if (!q || !Number.isFinite(q.price)) return null;
+      const fmtUsd = (val) => Number.isFinite(val)
+        ? `$${val.toLocaleString('en-US', { minimumFractionDigits: decimals, maximumFractionDigits: decimals })}`
+        : null;
+      return {
+        price: Number(q.price.toFixed(decimals)),
+        chgPct: Number((q.dayChgPct || 0).toFixed(2)),
+        positive: (q.dayChgPct || 0) >= 0,
+        pointsChange: Number.isFinite(q.pointsChange) ? Number(q.pointsChange.toFixed(decimals)) : null,
+        prevCloseFormatted: fmtUsd(q.prevClose),
+        dayHighFormatted: fmtUsd(q.dayHigh),
+        dayLowFormatted: fmtUsd(q.dayLow),
+        high52wFormatted: fmtUsd(q.fiftyTwoWeekHigh),
+        low52wFormatted: fmtUsd(q.fiftyTwoWeekLow),
+        volumeFormatted: q.dollarVolume ? fmtUsdCompact(q.dollarVolume) : (q.volume ? `${Math.round(q.volume).toLocaleString('en-US')} contracts` : null)
+      };
+    };
+
+    const oilMacro = formatMacroQuote(oilQ, 2) || prev?.macro?.oil || null;
+    const brentMacro = formatMacroQuote(brentQ, 2) || prev?.macro?.brent || null;
+    const goldMacro = formatMacroQuote(goldFutQ, 2) || prev?.macro?.gold || null;
+    const brentWtiSpread = (brentMacro?.price && oilMacro?.price)
+      ? Number((brentMacro.price - oilMacro.price).toFixed(2))
+      : (prev?.macro?.brentWtiSpread ?? null);
+
     const extraMacro = {
-      dxy: dxyQ ? { price: Number(dxyQ.price.toFixed(2)), chgPct: Number(dxyQ.dayChgPct.toFixed(2)), positive: dxyQ.dayChgPct >= 0 } : (prev?.macro?.dxy || null),
-      oil: oilQ ? { price: Number(oilQ.price.toFixed(2)), chgPct: Number(oilQ.dayChgPct.toFixed(2)), positive: oilQ.dayChgPct >= 0 } : (prev?.macro?.oil || null),
-      gold: wmBySymbol.get('GC=F') ? { price: Number(wmBySymbol.get('GC=F').price.toFixed(2)), chgPct: Number(wmBySymbol.get('GC=F').dayChgPct.toFixed(2)), positive: wmBySymbol.get('GC=F').dayChgPct >= 0 } : (prev?.macro?.gold || null)
+      dxy: formatMacroQuote(dxyQ, 2) || prev?.macro?.dxy || null,
+      oil: oilMacro,
+      brent: brentMacro,
+      brentWtiSpread,
+      gold: goldMacro
     };
     Object.assign(macro, extraMacro);
 
