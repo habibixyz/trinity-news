@@ -1403,9 +1403,9 @@ export const EDITORIAL_OPINIONS = [
   {
     id: "op-1",
     slug: "end-of-fiat-friction-digital-layer1",
-    author: "Arthur Pendelton",
-    role: "Senior Digital Asset Strategist",
-    avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150&auto=format&fit=crop&q=80",
+    author: "TRINITY9 Digital Assets Desk",
+    role: "Layer-1 & Sovereign Settlement Research",
+    avatar: "/assets/trinity9-mark.svg",
     title: "The End of Fiat Friction: Why Digital Layer-1s Are Sovereign Infrastructure",
     snippet: "Within a decade, central banks that fail to integrate decentralized bearer-instrument liquidity will find their monetary policy authority severely diminished.",
     thesis: `
@@ -1417,9 +1417,9 @@ export const EDITORIAL_OPINIONS = [
   {
     id: "op-2",
     slug: "urban-trophy-paradox-prime-real-estate",
-    author: "Claire Moreau",
-    role: "Real Estate & Asset Wealth Lead",
-    avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80",
+    author: "TRINITY9 Real Assets & Macro Desk",
+    role: "Global Property & Capital Flows",
+    avatar: "/assets/trinity9-mark.svg",
     title: "The Urban Trophy Paradox: Why Prime Assets Outperform General Real Estate",
     snippet: "In a world of remote work and automated commerce, top-tier trophy real estate in London, New York, and Dubai commands an ever-widening quality premium.",
     thesis: `
@@ -1431,9 +1431,9 @@ export const EDITORIAL_OPINIONS = [
   {
     id: "op-3",
     slug: "semiconductor-power-grids-geopolitical-currency",
-    author: "Victoria Stirling",
-    role: "Chief Equities Analyst",
-    avatar: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=150&auto=format&fit=crop&q=80",
+    author: "TRINITY9 Compute & Equities Desk",
+    role: "Semiconductors & Power Infrastructure",
+    avatar: "/assets/trinity9-mark.svg",
     title: "Semiconductor Power Grids: The New Geopolitical Currency",
     snippet: "The balance of technological power will no longer be measured in patent filings, but in gigawatts of baseload power securely dedicated to AI compute.",
     thesis: `
@@ -1597,7 +1597,7 @@ export const INSTITUTIONAL_RESEARCH_REPORTS = [
   {
     id: 'res-1',
     title: 'The 2026 Sovereign Compute Matrix: Valuation Frameworks for Gigawatt-Scale Nuclear Data Centers',
-    author: 'Marcus Vance & Victoria Stirling',
+    author: 'TRINITY9 Compute & Equities Desk',
     category: 'Institutional Infrastructure',
     pages: '38 Pages',
     date: 'September 2026',
@@ -1609,7 +1609,7 @@ export const INSTITUTIONAL_RESEARCH_REPORTS = [
   {
     id: 'res-2',
     title: 'Dalal Street & The RBI Easing Cycle: Sectoral Capital Allocations & Emerging Market Debt De-risking',
-    author: 'Aarav Singhania',
+    author: 'TRINITY9 India & Macro Desk',
     category: 'Emerging Markets Macro',
     pages: '44 Pages',
     date: 'September 2026',
@@ -1621,7 +1621,7 @@ export const INSTITUTIONAL_RESEARCH_REPORTS = [
   {
     id: 'res-3',
     title: 'Tokenized Sovereign Treasuries: Architectural Blueprint for $500B On-Chain Interbank Liquidity',
-    author: 'Arthur Pendelton',
+    author: 'TRINITY9 Digital Assets Desk',
     category: 'Digital Assets & Fixed Income',
     pages: '32 Pages',
     date: 'September 2026',
@@ -1637,12 +1637,12 @@ export function findArticleBySlugOrId(slugOrId, scrapedArticles = [], aiArticles
   let storedAi = [];
   try {
     storedAi = JSON.parse(localStorage.getItem('trinity_ai_articles_v2') || localStorage.getItem('trinity_ai_articles') || '[]');
-  } catch {}
+  } catch { }
   const all = [...aiArticles, ...storedAi, ...ARTICLES, ...scrapedArticles];
   const target = decodeURIComponent(slugOrId || '').toLowerCase().trim();
   const normTarget = target.replace(/[^a-z0-9]/g, '');
-  return all.find(a => 
-    (a.slug && a.slug.toLowerCase().trim() === target) || 
+  return all.find(a =>
+    (a.slug && a.slug.toLowerCase().trim() === target) ||
     (a.id && a.id.toLowerCase().trim() === target) ||
     (a.slug && a.slug.toLowerCase().replace(/[^a-z0-9]/g, '') === normTarget) ||
     (a.id && a.id.toLowerCase().replace(/[^a-z0-9]/g, '') === normTarget)
@@ -1653,7 +1653,7 @@ export function findArticlesByCategorySlug(catSlug, scrapedArticles = [], aiArti
   let storedAi = [];
   try {
     storedAi = JSON.parse(localStorage.getItem('trinity_ai_articles') || '[]');
-  } catch {}
+  } catch { }
   const all = [...aiArticles, ...storedAi, ...ARTICLES, ...scrapedArticles];
   const cleanCatSlug = (catSlug || '').toLowerCase().trim();
   const slugAliases = {

@@ -63,6 +63,8 @@ class TrinityMarketsApp {
       speechUtterance: null,
       aiArticles: [],
       aiArticlesLoading: true,
+      homeVisibleCount: 24,
+      categoryVisibleCount: 24,
       liveTelemetry: null,
       liveTelemetryLoading: false
     };
@@ -79,6 +81,10 @@ class TrinityMarketsApp {
     this.routeHistoryStack = [];
     this._returningViaBack = false;
     this._suppressScrollSave = false;
+    this._articlesCache = null;
+    this._articlesDirty = true;
+    this._fullEditionPromise = null;
+    this._lastCatSlug = '';
     if (typeof window !== 'undefined' && typeof document !== 'undefined') {
       this.init();
     }
@@ -183,39 +189,60 @@ class TrinityMarketsApp {
    * or triggers fresh 100-article generation pipeline with progress UI.
    */
   async loadGeminiArticles() {
-    // 1. First: load pre-generated static daily edition (zero AI API calls for visitors)
+    // 1. First: fetch tiny meta (1.5 KB) to get the live edition version tag, then load lightweight index (~740 KB / ~180 KB gz)
+    let versionTag = '';
     try {
-      const res = await fetch('./data/daily-edition.json?_t=' + Date.now());
+      const metaRes = await fetch('./data/daily-edition-meta.json?_t=' + Date.now(), { cache: 'no-store' });
+      if (metaRes.ok) {
+        const meta = await metaRes.json();
+        this.state.lastEditionTimestamp = meta.generatedAt || null;
+        versionTag = meta.generatedAt || '';
+        if (meta.trendingCount) {
+          console.log(`[TRINITY] 🔥 ${meta.trendingCount} trending high-velocity dispatches active`);
+        }
+      }
+    } catch { }
+
+    const cacheSuffix = versionTag ? `?v=${encodeURIComponent(versionTag)}` : `?_t=${Date.now()}`;
+    const applyLoadedEdition = (edition, fromFull = false) => {
+      this.state.aiArticles = edition;
+      this.state.aiArticlesLoading = false;
+      this.invalidateArticlesCache();
+      if (fromFull) this._fullEditionLoaded = true;
+      this.updateArticleCountBadge(edition.length);
+      try {
+        // Keep only a compact 30-story offline snapshot so we never freeze the phone main thread
+        localStorage.setItem('trinity_ai_articles_v3', JSON.stringify(edition.slice(0, 30)));
+      } catch { }
+      this.startAutonomousLiveWatcher();
+      this.reRenderCurrentRoute();
+    };
+
+    try {
+      const idxRes = await fetch(`./data/daily-edition-index.json${cacheSuffix}`);
+      if (idxRes.ok) {
+        const editionIdx = await idxRes.json();
+        if (Array.isArray(editionIdx) && editionIdx.length > 0) {
+          console.log(`[TRINITY] ⚡ Loaded ${editionIdx.length} dispatches via lightweight index`);
+          applyLoadedEdition(editionIdx, false);
+          return;
+        }
+      }
+    } catch { }
+
+    // Fallback: full daily-edition.json if lightweight index is unavailable
+    try {
+      const res = await fetch(`./data/daily-edition.json${cacheSuffix}`);
       if (res.ok) {
         const edition = await res.json();
         if (Array.isArray(edition) && edition.length > 0) {
-          this.state.aiArticles = edition;
-          this.state.aiArticlesLoading = false;
-          console.log(`[TRINITY] ✅ Loaded ${edition.length} published daily edition dispatches (0ms wait, 0 AI calls)`);
-          this.updateArticleCountBadge(edition.length);
-          try {
-            localStorage.setItem('trinity_ai_articles_v3', JSON.stringify(edition));
-          } catch { }
-
-          // Ingest metadata if available
-          try {
-            const metaRes = await fetch('./data/daily-edition-meta.json?_t=' + Date.now());
-            if (metaRes.ok) {
-              const meta = await metaRes.json();
-              this.state.lastEditionTimestamp = meta.generatedAt || null;
-              if (meta.trendingCount) {
-                console.log(`[TRINITY] 🔥 ${meta.trendingCount} trending high-velocity dispatches active`);
-              }
-            }
-          } catch { }
-
-          this.startAutonomousLiveWatcher();
-          this.reRenderCurrentRoute();
+          console.log(`[TRINITY] ✅ Loaded ${edition.length} published daily edition dispatches`);
+          applyLoadedEdition(edition, true);
           return;
         }
       }
     } catch (e) {
-      console.log('[TRINITY] Notice: daily-edition.json fetch note, falling back to cache/library:', e.message);
+      console.log('[TRINITY] Notice: daily-edition fetch note, falling back to cache/library:', e.message);
     }
 
     // 2. Second: check browser local cache if previously generated
@@ -223,6 +250,7 @@ class TrinityMarketsApp {
     if (cached && cached.length > 0) {
       this.state.aiArticles = cached;
       this.state.aiArticlesLoading = false;
+      this.invalidateArticlesCache();
       const cacheAge = this.geminiService.getCacheAge();
       console.log(`[TRINITY] ✅ Loaded ${cached.length} AI articles from today's cache (${cacheAge})`);
       this.updateArticleCountBadge(cached.length);
@@ -234,9 +262,36 @@ class TrinityMarketsApp {
     // 3. Fallback: serve institutional ARTICLES library instantly
     this.state.aiArticles = ARTICLES;
     this.state.aiArticlesLoading = false;
+    this.invalidateArticlesCache();
     this.updateArticleCountBadge(ARTICLES.length);
     this.startAutonomousLiveWatcher();
     this.reRenderCurrentRoute();
+  }
+
+  async ensureFullEditionLoaded() {
+    if (this._fullEditionLoaded) return this.state.aiArticles;
+    if (this._fullEditionPromise) return this._fullEditionPromise;
+
+    const versionTag = this.state.lastEditionTimestamp;
+    const cacheSuffix = versionTag ? `?v=${encodeURIComponent(versionTag)}` : `?_t=${Date.now()}`;
+    this._fullEditionPromise = (async () => {
+      try {
+        const res = await fetch(`./data/daily-edition.json${cacheSuffix}`);
+        if (!res.ok) return this.state.aiArticles;
+        const fullList = await res.json();
+        if (!Array.isArray(fullList) || fullList.length === 0) return this.state.aiArticles;
+        this.state.aiArticles = fullList;
+        this._fullEditionLoaded = true;
+        this.invalidateArticlesCache();
+        return fullList;
+      } catch {
+        return this.state.aiArticles;
+      } finally {
+        this._fullEditionPromise = null;
+      }
+    })();
+
+    return this._fullEditionPromise;
   }
 
   /**
@@ -254,12 +309,16 @@ class TrinityMarketsApp {
         const meta = await metaRes.json();
         if (meta.generatedAt && meta.generatedAt !== this.state.lastEditionTimestamp) {
           console.log('[TRINITY AUTONOMOUS] ⚡ Newer edition detected:', meta.generatedAt);
-          const dataRes = await fetch(`./data/daily-edition.json?_t=${Date.now()}`);
+          this._fullEditionLoaded = false;
+          const v = `?v=${encodeURIComponent(meta.generatedAt)}`;
+          let dataRes = await fetch(`./data/daily-edition-index.json${v}`);
+          if (!dataRes.ok) dataRes = await fetch(`./data/daily-edition.json${v}`);
           if (dataRes.ok) {
             const freshArticles = await dataRes.json();
             if (Array.isArray(freshArticles) && freshArticles.length > 0) {
               this.state.lastEditionTimestamp = meta.generatedAt;
               this.state.aiArticles = freshArticles;
+              this.invalidateArticlesCache();
               this.updateArticleCountBadge(freshArticles.length);
               if (!this.state.currentRoute || this.state.currentRoute === '/' || this.state.currentRoute === 'home') {
                 this.renderHomeView();
@@ -395,8 +454,8 @@ class TrinityMarketsApp {
   /* ==================== Dynamic SEO & Schema Engine ==================== */
   updateSEO(options = {}) {
     const {
-      title = 'TRINITY9 | Breaking News, India, World, Markets, Tech, Sports & Entertainment',
-      description = 'TRINITY9 delivers 24/7 breaking news and authoritative analysis across India, World, Politics, Finance, Stocks, Crypto, Bollywood, Hollywood, Paparazzi, Sports, Tech & Auto.',
+      title = 'TRINITY9 | Global Markets, Finance, India, Crypto, Tech & Sports',
+      description = 'TRINITY9 delivers 24/7 global finance, markets, India, world, politics, crypto, stocks, tech, auto & sports coverage.',
       image = 'https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?w=1200&auto=format&fit=crop&q=80',
       type = 'website',
       article = null,
@@ -569,8 +628,8 @@ class TrinityMarketsApp {
         this.showView('viewHome');
         this.renderHomeView();
         this.updateSEO({
-          title: "TRINITY9 | Breaking News, India, World, Markets, Tech, Sports & Entertainment",
-          description: "TRINITY9 delivers 24/7 breaking news and authoritative analysis across India, World, Politics, Finance, Stocks, Crypto, Bollywood, Hollywood, Paparazzi, Sports, Tech & Auto."
+          title: "TRINITY9 | Global Markets, Finance, India, Crypto, Tech & Sports",
+          description: "TRINITY9 delivers 24/7 global finance, markets, India, world, politics, crypto, stocks, tech, auto & sports coverage."
         });
       } else if (hash.startsWith('article/')) {
         const slug = hash.replace('article/', '').split('?')[0];
@@ -696,8 +755,8 @@ class TrinityMarketsApp {
         this.showView('viewHome');
         this.renderHomeView();
         this.updateSEO({
-          title: "TRINITY9 | Breaking News, India, World, Markets, Tech, Sports & Entertainment",
-          description: "TRINITY9 delivers 24/7 breaking news and authoritative analysis across India, World, Politics, Finance, Stocks, Crypto, Bollywood, Hollywood, Paparazzi, Sports, Tech & Auto."
+          title: "TRINITY9 | Global Markets, Finance, India, Crypto, Tech & Sports",
+          description: "TRINITY9 delivers 24/7 global finance, markets, India, world, politics, crypto, stocks, tech, auto & sports coverage."
         });
       }
 
@@ -772,7 +831,7 @@ class TrinityMarketsApp {
           <p><strong>TRINITY9</strong> (<code>trinity9.online</code>) is an independent global digital newsroom and market intelligence desk built to deliver fast, verified, and readable reporting without clickbait clutter.</p>
           <h3>Our Coverage &amp; Tools</h3>
           <ul>
-            <li><strong>Global News Desks:</strong> Breaking coverage across India, World &amp; Politics, Business &amp; Markets, Crypto &amp; Digital Assets, Tech &amp; AI, Cricket &amp; Sports, Entertainment, Auto, and Education.</li>
+            <li><strong>Global News Desks:</strong> Breaking coverage across India, World &amp; Politics, Business &amp; Markets, Crypto &amp; Digital Assets, Tech &amp; AI, Cricket &amp; Sports, Auto, and Education.</li>
             <li><strong>Markets &amp; Telemetry:</strong> Live multi-asset <em>Pro Screener &amp; Charts</em>, <em>World Money Flow &amp; Data</em>, rolling <em>Macro Calendar</em>, <em>Executive Briefing</em>, and the interactive <em>Real Wealth Check &amp; Morning Market Card</em>.</li>
           </ul>
           <h3>Editorial Standards &amp; Independence</h3>
@@ -892,7 +951,7 @@ class TrinityMarketsApp {
       'world',
       'ai-and-frontier-tech',
       'cricket-and-sports',
-      'entertainment'
+      'energy-and-commodities'
     ];
     const picked = [];
     const usedIds = new Set();
@@ -987,7 +1046,7 @@ class TrinityMarketsApp {
     const strip = document.getElementById('webStoriesStrip');
     if (!strip) return;
 
-    const visualSlugs = new Set(['entertainment', 'cricket-and-sports', 'auto', 'trending']);
+    const visualSlugs = new Set(['stocks-and-equities', 'crypto-and-digital-assets', 'ai-and-frontier-tech', 'cricket-and-sports', 'trending']);
     const all = this.getAllArticles();
     let stories = all.filter(a => visualSlugs.has(a.categorySlug) && a.image).slice(0, 10);
     if (stories.length < 6) stories = all.filter(a => a.image).slice(0, 10);
@@ -1235,7 +1294,6 @@ class TrinityMarketsApp {
       el.innerHTML = '';
     }
   }
-
 
   renderHomeAds() {
     adService.renderInto('adSlotLeaderboard', 'leaderboard');
@@ -1768,25 +1826,21 @@ class TrinityMarketsApp {
     const filterOptions = [
       { id: 'all', label: `All News (${all.length})` },
       { id: 'trending', label: `🔥 Breaking & Trending (${trendingCount})`, isTrending: true },
+      { id: 'stocks-and-equities', label: 'Finance & Stocks' },
+      { id: 'crypto-and-digital-assets', label: 'Crypto' },
       { id: 'india', label: 'India' },
       { id: 'world', label: 'World' },
       { id: 'politics', label: 'Politics' },
-      { id: 'stocks-and-equities', label: 'Finance & Stocks' },
-      { id: 'cricket-and-sports', label: 'Sports' },
-      { id: 'bollywood', label: 'Bollywood' },
-      { id: 'hollywood', label: 'Hollywood' },
-      { id: 'paparazzi', label: 'Paparazzi' },
       { id: 'ai-and-frontier-tech', label: 'Tech & AI' },
+      { id: 'cricket-and-sports', label: 'Sports' },
       { id: 'auto', label: 'Automobile' },
-      { id: 'education-and-careers', label: 'Education' },
-      { id: 'viral', label: 'Viral' },
-      { id: 'crypto-and-digital-assets', label: 'Crypto' }
+      { id: 'education-and-careers', label: 'Education' }
     ];
 
     const currentFilter = this.state.homeCategoryFilter || 'all';
 
     container.innerHTML = filterOptions.map(opt => `
-      <button class="trending-pill-btn ${opt.isTrending ? 'pill-trending' : ''} ${currentFilter === opt.id ? 'active' : ''}" onclick="window.trinityApp.filterHomeArticles('${opt.id}')">
+      <button class="trending-pill-btn ${opt.isTrending ? 'pill-trending' : ''} ${currentFilter === opt.id ? 'active' : ''}" data-filter="${opt.id}" onclick="window.trinityApp.filterHomeArticles('${opt.id}')">
         ${opt.label}
       </button>
     `).join('');
@@ -1794,8 +1848,89 @@ class TrinityMarketsApp {
 
   filterHomeArticles(filterId) {
     this.state.homeCategoryFilter = filterId;
-    this.renderTrendingFilterBar();
+    this.state.homeVisibleCount = 24;
+    const bar = document.getElementById('trendingFilterBar');
+    if (bar) {
+      bar.querySelectorAll('.trending-pill-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.filter === filterId);
+      });
+    } else {
+      this.renderTrendingFilterBar();
+    }
     this.renderDaily10Cards(filterId);
+  }
+
+  renderStoryCardHtml(story, cardImg, opts = {}) {
+    const isSaved = this.state.savedBookmarks.includes(story.id);
+    const slugLink = `#/article/${story.slug || story.id}`;
+    const auth = this.getSafeAuthor(story.author);
+    const isTrending = opts.showTrending && (story.isTrending || story.categorySlug === 'trending');
+    const sourceText = opts.showSource ? `<span class="story-source-name">${this.escapeHtml(story.source || story.region || 'TRINITY')}</span><span>•</span>` : '';
+    return `
+      <article class="story-card${opts.isLead ? ' story-card-lead' : ''}" data-article-id="${story.id}">
+        <a href="${slugLink}" class="story-media">
+          <img src="${cardImg}" alt="${this.escapeHtml(story.title)}" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=900&auto=format&fit=crop&q=85';">
+          <div class="story-tags-overlay">
+            ${isTrending ? `<span class="story-trending-tag">TRENDING</span>` : ''}
+            <span class="story-category-tag">${this.escapeHtml(story.category || opts.fallbackCategory || 'News')}</span>
+          </div>
+        </a>
+        <div class="story-content">
+          <div class="story-meta">
+            ${sourceText}<span>${this.escapeHtml(story.date || 'Today')}</span><span>•</span><span>${this.escapeHtml(story.readTime || '5 min read')}</span>
+          </div>
+          <h3 class="story-title">
+            <a href="${slugLink}">${story.title}</a>
+          </h3>
+          <p class="story-excerpt">${story.subtitle || ''}</p>
+          <div class="story-footer">
+            <div class="author-chip">
+              <img src="${auth.avatar}" alt="${auth.name}" loading="lazy" decoding="async">
+              <div class="author-info">
+                <div class="name">${auth.name}</div>
+                <div class="role">${auth.role}</div>
+              </div>
+            </div>
+            <div class="card-actions">
+              <button class="action-btn ${isSaved ? 'bookmarked' : ''}" onclick="window.trinityApp.toggleBookmark('${story.id}', event)" title="Save Dispatch">
+                ${isSaved ? 'Saved' : 'Save'}
+              </button>
+              <button class="action-btn" onclick="window.trinityApp.shareArticle('${story.id}', event)" title="Share">
+                Share
+              </button>
+            </div>
+          </div>
+        </div>
+      </article>
+    `;
+  }
+
+  renderSkeletonCards(count = 6) {
+    return Array.from({ length: count }, () => `
+      <div class="story-card skeleton-card" aria-hidden="true">
+        <div class="skeleton-media"></div>
+        <div class="story-content">
+          <div class="skeleton-line short"></div>
+          <div class="skeleton-line title"></div>
+          <div class="skeleton-line title mid"></div>
+          <div class="skeleton-line"></div>
+          <div class="skeleton-footer">
+            <div class="skeleton-avatar"></div>
+            <div class="skeleton-line short"></div>
+          </div>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  loadMoreHomeArticles() {
+    this.state.homeVisibleCount = (this.state.homeVisibleCount || 24) + 24;
+    this.renderDaily10Cards(this.state.homeCategoryFilter);
+  }
+
+  loadMoreCategoryArticles(catSlug) {
+    this.state.categoryVisibleCount = (this.state.categoryVisibleCount || 24) + 24;
+    this.renderCategoryView(catSlug);
   }
 
   getUniqueGridImage(story, usedGridImages) {
@@ -1931,6 +2066,7 @@ class TrinityMarketsApp {
 
   renderDaily10Cards(filterCategory = null) {
     const container = document.getElementById('newsCardsGrid');
+    const loadMoreWrap = document.getElementById('homeLoadMoreWrap');
     if (!container) return;
 
     const activeFilter = filterCategory || this.state.homeCategoryFilter || 'all';
@@ -1943,8 +2079,14 @@ class TrinityMarketsApp {
         homeScoreStrip.innerHTML = '';
       }
     }
+
+    if (this.state.aiArticlesLoading && (!this.state.aiArticles || this.state.aiArticles.length === 0)) {
+      container.innerHTML = this.renderSkeletonCards(6);
+      if (loadMoreWrap) loadMoreWrap.innerHTML = '';
+      return;
+    }
+
     const all = this.getAllArticles();
-    // Show all full-length dispatches (including lead story so every crawled story appears on home)
     const longForm = all.filter(a => !a.isLiveScraped);
     let items = longForm.length > 0 ? longForm : all;
 
@@ -1960,65 +2102,36 @@ class TrinityMarketsApp {
           No dispatches found in this category for today's edition.
         </div>
       `;
+      if (loadMoreWrap) loadMoreWrap.innerHTML = '';
       return;
     }
 
+    const limit = this.state.homeVisibleCount || 24;
+    const visibleItems = items.slice(0, limit);
+    const remaining = items.length - visibleItems.length;
     const usedGridImages = new Set();
-    container.innerHTML = items.map((story, idx) => {
-      const isSaved = this.state.savedBookmarks.includes(story.id);
-      const slugLink = `#/article/${story.slug || story.id}`;
-      const auth = this.getSafeAuthor(story.author);
-      const isTrending = story.isTrending || story.categorySlug === 'trending';
+
+    container.innerHTML = visibleItems.map((story, idx) => {
       const cardImg = this.getUniqueGridImage(story, usedGridImages);
-
-      const cardHtml = `
-        <article class="story-card${idx === 0 ? ' story-card-lead' : ''}" data-article-id="${story.id}">
-          <a href="${slugLink}" class="story-media">
-            <img src="${cardImg}" alt="${story.title}" loading="lazy" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=900&auto=format&fit=crop&q=85';">
-            <div class="story-tags-overlay">
-              ${isTrending ? `<span class="story-trending-tag">TRENDING</span>` : ''}
-              <span class="story-category-tag">${story.category}</span>
-            </div>
-          </a>
-          <div class="story-content">
-            <div class="story-meta">
-              <span class="story-source-name">${story.source || story.region || 'TRINITY'}</span>
-              <span>•</span>
-              <span>${story.date || 'Today'}</span>
-              <span>•</span>
-              <span>${story.readTime || '5 min read'}</span>
-              ${story.trendingVelocity ? `<span class="trending-velocity-tag">${story.trendingVelocity}</span>` : ''}
-            </div>
-            <h3 class="story-title">
-              <a href="${slugLink}">${story.title}</a>
-            </h3>
-            <p class="story-excerpt">${story.subtitle || ''}</p>
-            <div class="story-footer">
-              <div class="author-chip">
-                <img src="${auth.avatar}" alt="${auth.name}">
-                <div class="author-info">
-                  <div class="name">${auth.name}</div>
-                  <div class="role">${auth.role}</div>
-                </div>
-              </div>
-              <div class="card-actions">
-                <button class="action-btn ${isSaved ? 'bookmarked' : ''}" onclick="window.trinityApp.toggleBookmark('${story.id}', event)" title="Save Dispatch">
-                  ${isSaved ? 'Saved' : 'Save'}
-                </button>
-                <button class="action-btn" onclick="window.trinityApp.shareArticle('${story.id}', event)" title="Share">
-                  Share
-                </button>
-              </div>
-            </div>
-          </div>
-        </article>
-      `;
-
+      const cardHtml = this.renderStoryCardHtml(story, cardImg, {
+        isLead: idx === 0,
+        showTrending: true,
+        showSource: true
+      });
       const infeedHtml = (idx + 1) % 6 === 0 ? adService.getSlotHtml('infeed') : '';
       return infeedHtml
         ? `${cardHtml}<div class="ad-slot-wrap ad-slot-infeed">${infeedHtml}</div>`
         : cardHtml;
     }).join('');
+
+    if (loadMoreWrap) {
+      loadMoreWrap.innerHTML = remaining > 0 ? `
+        <button class="btn-load-more" onclick="window.trinityApp.loadMoreHomeArticles()">
+          <span>Load More Dispatches</span>
+          <span class="load-more-count">${Math.min(24, remaining)} of ${remaining} remaining</span>
+        </button>
+      ` : '';
+    }
     adService.pushAds();
   }
 
@@ -2140,7 +2253,6 @@ class TrinityMarketsApp {
       </div>
     `;
   }
-
 
   renderArticlePartnerOffer(article) {
     if (!article) return '';
@@ -2297,18 +2409,18 @@ class TrinityMarketsApp {
       } catch (e) { }
     }
 
-    // Safety fallback: direct fetch of daily-edition.json
-    if (!article) {
+    // Hydrate full article body from daily-edition.json if loaded via lightweight index
+    if (!article || !article.content) {
+      container.innerHTML = `
+        <div style="text-align: center; padding: 6rem 1rem;">
+          <div style="width: 32px; height: 32px; border: 2px solid var(--border-subtle); border-top-color: var(--text-primary); border-radius: 50%; margin: 0 auto 1.5rem auto; animation: spin 0.8s linear infinite;"></div>
+          <div style="font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.1em; color: var(--text-muted); text-transform: uppercase;">Loading Full Dispatch...</div>
+        </div>
+      `;
       try {
-        const res = await fetch('./data/daily-edition.json?_t=' + Date.now());
-        if (res.ok) {
-          const directList = await res.json();
-          article = findMatch(directList);
-          if (article && (!this.state.aiArticles || this.state.aiArticles.length === 0)) {
-            this.state.aiArticles = directList;
-            this.updateArticleCountBadge(directList.length);
-          }
-        }
+        await this.ensureFullEditionLoaded();
+        all = this.getAllArticles();
+        article = findMatch(all) || findArticleBySlugOrId(slug, this.scraperService ? this.scraperService.getArticles() : [], this.state.aiArticles || []) || article;
       } catch (e) { }
     }
 
@@ -2454,7 +2566,7 @@ class TrinityMarketsApp {
 
           <!-- Editorial Notice -->
           <div class="article-editorial-note" style="margin: 2rem 0; padding: 1rem 1.25rem; border-left: 3px solid var(--border-subtle); background: var(--bg-surface); font-size: 0.8rem; color: var(--text-secondary); line-height: 1.5; border-radius: var(--radius-sm);">
-            <strong>Editorial Notice:</strong> TRINITY9 delivers breaking dispatches and institutional intelligence across India, World, Politics, Markets, Sports, Tech &amp; Entertainment.
+            <strong>Editorial Notice:</strong> TRINITY9 delivers breaking dispatches and institutional intelligence across Markets, Finance, India, World, Politics, Crypto, Tech, Auto &amp; Sports.
           </div>
 
           <!-- Share Bar -->
@@ -2625,6 +2737,10 @@ class TrinityMarketsApp {
     if (!container) return;
 
     const cleanCatSlug = (catSlug || '').toLowerCase().trim();
+    const removedCats = new Set(['entertainment', 'bollywood', 'hollywood', 'paparazzi', 'viral']);
+    if (removedCats.has(cleanCatSlug)) {
+      return this.renderCategoryView('trending');
+    }
     const slugAliases = {
       'trending': 'trending',
       'trending-news': 'trending',
@@ -2737,49 +2853,27 @@ class TrinityMarketsApp {
 
       <div class="news-cards-grid">
         ${(() => {
+        if (this._lastCatSlug !== resolvedSlug) {
+          this._lastCatSlug = resolvedSlug;
+          this.state.categoryVisibleCount = 24;
+        }
+        const limit = this.state.categoryVisibleCount || 24;
+        const visibleArticles = articles.slice(0, limit);
         const usedGridImages = new Set();
-        return articles.map(story => {
-          const auth = this.getSafeAuthor(story.author);
+        return visibleArticles.map(story => {
           const cardImg = this.getUniqueGridImage(story, usedGridImages);
-          return `
-          <article class="story-card">
-            <a href="#/article/${story.slug || story.id}" class="story-media">
-              <img src="${cardImg}" alt="${story.title}" loading="lazy" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=900&auto=format&fit=crop&q=85';">
-              <div class="story-tags-overlay">
-                <span class="story-category-tag">${story.category || catData.name}</span>
-              </div>
-            </a>
-            <div class="story-content">
-              <div class="story-meta">
-                <span>${story.date || 'Today'}</span> • <span>${story.readTime || '5 min read'}</span>
-              </div>
-              <h3 class="story-title">
-                <a href="#/article/${story.slug || story.id}">${story.title}</a>
-              </h3>
-              <p class="story-excerpt">${story.subtitle || ''}</p>
-              <div class="story-footer">
-                <div class="author-chip">
-                  <img src="${auth.avatar}" alt="${auth.name}">
-                  <div class="author-info">
-                    <div class="name">${auth.name}</div>
-                    <div class="role">${auth.role}</div>
-                  </div>
-                </div>
-                <div class="card-actions">
-                  <button class="action-btn" onclick="window.trinityApp.toggleBookmark('${story.id}', event)" title="Save Dispatch">
-                    Save
-                  </button>
-                  <button class="action-btn" onclick="window.trinityApp.shareArticle('${story.id}', event)" title="Share Dispatch">
-                    Share
-                  </button>
-                </div>
-              </div>
-            </div>
-          </article>
-        `;
+          return this.renderStoryCardHtml(story, cardImg, { fallbackCategory: catData.name });
         }).join('');
       })()}
       </div>
+      ${articles.length > (this.state.categoryVisibleCount || 24) ? `
+        <div class="load-more-wrap">
+          <button class="btn-load-more" onclick="window.trinityApp.loadMoreCategoryArticles('${this.escapeHtml(catSlug)}')">
+            <span>Load More in ${this.escapeHtml(catData.name)}</span>
+            <span class="load-more-count">${Math.min(24, articles.length - (this.state.categoryVisibleCount || 24))} of ${articles.length - (this.state.categoryVisibleCount || 24)} remaining</span>
+          </button>
+        </div>
+      ` : ''}
     `;
     if (resolvedSlug === 'cricket-and-sports') {
       this.renderLiveCricketScoreStrip('categoryCricketScoreStrip');
@@ -3988,9 +4082,9 @@ class TrinityMarketsApp {
 
       <div class="briefing-list">
         ${allArticles.map((art, idx) => {
-          const slug = art.slug || art.id;
-          const takeaways = Array.isArray(art.takeaways) ? art.takeaways.slice(0, 2) : [];
-          return `
+      const slug = art.slug || art.id;
+      const takeaways = Array.isArray(art.takeaways) ? art.takeaways.slice(0, 2) : [];
+      return `
             <article class="briefing-item-card">
               <a href="#/article/${slug}" class="briefing-item-media">
                 <img src="${art.image || 'https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=900&auto=format&fit=crop&q=85'}" alt="${this.escapeHtml(art.title)}" loading="lazy" referrerpolicy="no-referrer">
@@ -4017,7 +4111,7 @@ class TrinityMarketsApp {
               </div>
             </article>
           `;
-        }).join('')}
+    }).join('')}
       </div>
     `;
   }
@@ -5075,9 +5169,9 @@ ${lt.flowNarrative ? `**Today's Global Market Context**: ${lt.flowNarrative}\n` 
         </div>
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 0.85rem;">
           ${worldIndices.map(idx => {
-            const symMap = { '^BSESN': 'SENSEX', '^NSEI': 'NIFTY50', '^GSPC': 'SP500', '^IXIC': 'NASDAQ' };
-            const targetSym = symMap[idx.symbol];
-            const cardInner = `
+      const symMap = { '^BSESN': 'SENSEX', '^NSEI': 'NIFTY50', '^GSPC': 'SP500', '^IXIC': 'NASDAQ' };
+      const targetSym = symMap[idx.symbol];
+      const cardInner = `
               <div style="display: flex; justify-content: space-between; align-items: center; font-family: var(--font-mono); font-size: 0.7rem; color: var(--text-muted); margin-bottom: 0.3rem;">
                 <span>${idx.region.toUpperCase()}</span>
                 <span style="font-weight: 800; color: ${idx.positive ? '#10b981' : '#ef4444'};">${idx.changeFormatted}</span>
@@ -5086,10 +5180,10 @@ ${lt.flowNarrative ? `**Today's Global Market Context**: ${lt.flowNarrative}\n` 
               <div style="font-family: var(--font-mono); font-size: 0.98rem; font-weight: 800; color: var(--text-primary);">${idx.priceFormatted}</div>
               ${idx.dayLowFormatted && idx.dayHighFormatted ? `<div style="font-family: var(--font-mono); font-size: 0.66rem; color: var(--text-muted); margin-top: 0.28rem;">Range: ${idx.dayLowFormatted} – ${idx.dayHighFormatted}</div>` : ''}
             `;
-            return targetSym
-              ? `<a href="#/ticker/${targetSym}" style="display: block; padding: 0.85rem; border-radius: var(--radius-sm); background: var(--bg-tertiary); border: 1px solid var(--border-subtle); text-decoration: none; color: inherit; transition: border-color 0.15s;" title="Open ${idx.name} telemetry">${cardInner}</a>`
-              : `<div style="padding: 0.85rem; border-radius: var(--radius-sm); background: var(--bg-tertiary); border: 1px solid var(--border-subtle);">${cardInner}</div>`;
-          }).join('')}
+      return targetSym
+        ? `<a href="#/ticker/${targetSym}" style="display: block; padding: 0.85rem; border-radius: var(--radius-sm); background: var(--bg-tertiary); border: 1px solid var(--border-subtle); text-decoration: none; color: inherit; transition: border-color 0.15s;" title="Open ${idx.name} telemetry">${cardInner}</a>`
+        : `<div style="padding: 0.85rem; border-radius: var(--radius-sm); background: var(--bg-tertiary); border: 1px solid var(--border-subtle);">${cardInner}</div>`;
+    }).join('')}
         </div>
       </div>
 
@@ -5919,6 +6013,7 @@ ${lt.flowNarrative ? `**Today's Global Market Context**: ${lt.flowNarrative}\n` 
   }
 
   onScraperUpdate(articles, meta = {}) {
+    this.invalidateArticlesCache();
     if (!this.state.currentRoute || this.state.currentRoute === 'home' || this.state.currentRoute === '/') {
       this.renderHomeView();
     }
@@ -5932,6 +6027,7 @@ ${lt.flowNarrative ? `**Today's Global Market Context**: ${lt.flowNarrative}\n` 
     if (!articles || articles.length === 0) return;
     this.state.aiArticles = articles;
     this.state.aiArticlesLoading = false;
+    this.invalidateArticlesCache();
 
     const source = meta.fromCache ? 'cache' : 'Gemini AI';
     console.log(`[TRINITY] ✅ ${articles.length} articles ready from ${source} (partial: ${meta.partial || false})`);
@@ -5968,27 +6064,46 @@ ${lt.flowNarrative ? `**Today's Global Market Context**: ${lt.flowNarrative}\n` 
     if (scrapeBtn) scrapeBtn.style.opacity = '1';
   }
 
+  invalidateArticlesCache() {
+    this._articlesDirty = true;
+    this._articlesCache = null;
+  }
+
   getAllArticles() {
+    if (!this._articlesDirty && Array.isArray(this._articlesCache)) {
+      return this._articlesCache;
+    }
+
     const aiArticles = this.state.aiArticles || [];
-    let storedAi = [];
-    try {
-      // Use new v3 cache key with 100% unique curated high-res images
-      storedAi = JSON.parse(localStorage.getItem('trinity_ai_articles_v3') || '[]');
-    } catch { }
+    if (!this._storedAiInitialized) {
+      this._storedAiInitialized = true;
+      try {
+        this._storedAiSnapshot = aiArticles.length === 0
+          ? JSON.parse(localStorage.getItem('trinity_ai_articles_v3') || '[]')
+          : [];
+      } catch {
+        this._storedAiSnapshot = [];
+      }
+    }
+    const storedAi = aiArticles.length === 0 ? (this._storedAiSnapshot || []) : [];
     const scraped = this.scraperService ? this.scraperService.getArticles() : [];
 
-    // Combine AI articles (100/day), curated ARTICLES fallback library, and live scraped wire items
+    // Combine loaded edition dispatches, curated ARTICLES fallback, and live scraped wire items
     const combined = [...aiArticles, ...storedAi, ...ARTICLES, ...scraped];
+    const excludedSlugs = new Set(['entertainment', 'bollywood', 'hollywood', 'paparazzi', 'viral']);
     const seen = new Set();
     const uniqueArticles = [];
     for (const a of combined) {
       if (!a) continue;
+      if (excludedSlugs.has((a.categorySlug || '').toLowerCase().trim())) continue;
       const key = (a.slug || a.id || '').toLowerCase().trim();
       if (key && !seen.has(key)) {
         seen.add(key);
         uniqueArticles.push(a);
       }
     }
+    this._articlesCache = uniqueArticles;
+    this._articlesDirty = false;
     return uniqueArticles;
   }
 

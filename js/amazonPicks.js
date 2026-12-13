@@ -128,38 +128,6 @@ export const AMAZON_PICKS = [
     url: 'https://link.amazon/B02aj9ngM',
     icon: 'monitor',
     group: 'monitor'
-  },
-
-  // Auto & Road Essentials
-  {
-    id: 'qubo-dashcam',
-    title: 'Qubo Car Dashcam Pro (4K)',
-    subtitle: 'Dual-channel wide-angle road recorder for Indian highways',
-    cta: 'View on Amazon',
-    badge: 'AUTO ESSENTIAL',
-    url: 'https://link.amazon/B03h59Oo5',
-    icon: 'dashcam',
-    group: 'auto-gear'
-  },
-  {
-    id: 'qubo-inflator',
-    title: 'Qubo Digital Tyre Inflator',
-    subtitle: 'Compact auto shut-off portable air compressor for cars',
-    cta: 'View on Amazon',
-    badge: 'AUTO ESSENTIAL',
-    url: 'https://link.amazon/B082SdED1',
-    icon: 'inflator',
-    group: 'auto-gear'
-  },
-  {
-    id: 'michelin-inflator',
-    title: 'Michelin Digital Tyre Inflator',
-    subtitle: 'Precision programmable tyre pump for SUVs & highway drives',
-    cta: 'View on Amazon',
-    badge: 'AUTO ESSENTIAL',
-    url: 'https://link.amazon/B09z8ZsjJ',
-    icon: 'inflator',
-    group: 'auto-gear'
   }
 ];
 
@@ -202,11 +170,8 @@ function getIconSvg(type) {
     case 'ssd':
       return `<svg width="36" height="36" viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="14" y="8" width="20" height="32" rx="5" fill="#111827" stroke="${stroke}" stroke-width="2"/><circle cx="24" cy="16" r="3" fill="#34d399"/><line x1="19" y1="30" x2="29" y2="30" stroke="#6ee7b7" stroke-width="2" stroke-linecap="round"/></svg>`;
     case 'mouse':
-      return `<svg width="36" height="36" viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="15" y="8" width="18" height="32" rx="9" fill="#111827" stroke="${stroke}" stroke-width="2"/><line x1="24" y1="14" x2="24" y2="21" stroke="#34d399" stroke-width="2.4" stroke-linecap="round"/></svg>`;
-    case 'dashcam':
-    case 'inflator':
     default:
-      return `<svg width="36" height="36" viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="7" y="15" width="34" height="19" rx="4" fill="#111827" stroke="${stroke}" stroke-width="2"/><circle cx="16" cy="34" r="4" fill="#050507" stroke="#34d399" stroke-width="2"/><circle cx="32" cy="34" r="4" fill="#050507" stroke="#34d399" stroke-width="2"/></svg>`;
+      return `<svg width="36" height="36" viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="15" y="8" width="18" height="32" rx="9" fill="#111827" stroke="${stroke}" stroke-width="2"/><line x1="24" y1="14" x2="24" y2="21" stroke="#34d399" stroke-width="2.4" stroke-linecap="round"/></svg>`;
   }
 }
 
@@ -224,17 +189,7 @@ export function matchAmazonPick(article) {
 
   if (SENSITIVE_BLOCK_RE.test(headlineText)) return null;
 
-  // 1. Auto & Mobility desk -> Dashcam & Digital Tyre Inflators
-  if (slug === 'auto' || /\b(suv|ev|electric vehicle|kia|mazda|mercedes|hyundai|maruti|tata motors|car insurance|highway|expressway|dashcam|tyre|tire)\b/i.test(headlineText)) {
-    if (/\b(tire|tyre|inflator|suv)\b/i.test(fullText)) {
-      const inflators = [getPickById('michelin-inflator'), getPickById('qubo-inflator')].filter(Boolean);
-      return inflators[stableIndex(key, inflators.length)];
-    }
-    const autoPool = [getPickById('qubo-dashcam'), getPickById('qubo-inflator'), getPickById('michelin-inflator')].filter(Boolean);
-    return autoPool[stableIndex(key, autoPool.length)];
-  }
-
-  // 2. Specific Apple Hardware, MacBook, iPad, Workstation Tech & GPU
+  // 1. Specific Apple Hardware, MacBook, iPad, Workstation Tech & GPU
   if (/\b(ipad|tablet)\b/i.test(headlineText)) {
     return getPickById('ipad-air-m4');
   }

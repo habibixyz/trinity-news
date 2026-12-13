@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-13T08:31:23.648Z",
+  "updatedAt": "2026-12-13T10:31:23.883Z",
   "kpis": [
     {
       "id": "sentiment",
@@ -31,8 +31,8 @@
     {
       "id": "derivatives-oi",
       "label": "Derivatives OI",
-      "value": "$95.60B",
-      "change": "Vol $135.76B",
+      "value": "$95.18B",
+      "change": "Vol $138.12B",
       "subtext": "Top 25 Exchanges · Live Perpetuals",
       "positive": true,
       "icon": "📈"
@@ -284,17 +284,17 @@
     {
       "id": "crypto",
       "bucket": "Crypto & Digital Assets",
-      "proxy": "Total Cap $1.79T",
+      "proxy": "Total Cap $1.77T",
       "icon": "₿",
-      "changePct": -1.25,
-      "changeFormatted": "-1.25%",
-      "volumeFormatted": "$38.01B",
+      "changePct": -2.24,
+      "changeFormatted": "-2.24%",
+      "volumeFormatted": "$37.74B",
       "direction": "Outflow",
       "positive": false,
-      "note": "BTC Dominance: 54.5%"
+      "note": "BTC Dominance: 54.3%"
     }
   ],
-  "flowNarrative": "Global mood is cautious — Stocks show Extreme Fear (24/100) while Crypto sits in Extreme Fear (7/100). Today, money is flowing fastest into US Tech & AI Equities (+1.26%) and Gold & Safe Havens (+0.78%), while rotating out of Crypto & Digital Assets (-1.25%).",
+  "flowNarrative": "Global mood is cautious — Stocks show Extreme Fear (24/100) while Crypto sits in Extreme Fear (7/100). Today, money is flowing fastest into US Tech & AI Equities (+1.26%) and Gold & Safe Havens (+0.78%), while rotating out of Crypto & Digital Assets (-2.24%).",
   "etfs": [
     {
       "ticker": "IBIT",
@@ -434,10 +434,10 @@
     }
   },
   "cryptoGlobal": {
-    "totalMarketCap": "$1.79T",
-    "totalVolume24h": "$38.01B",
-    "marketCapChange24h": -1.25,
-    "btcDominance": "54.5%",
+    "totalMarketCap": "$1.77T",
+    "totalVolume24h": "$37.74B",
+    "marketCapChange24h": -2.24,
+    "btcDominance": "54.3%",
     "ethDominance": "10.2%"
   },
   "centralBanks": [
@@ -573,8 +573,8 @@
       "sp500": 7066.17,
       "nasdaq": 23587.96,
       "nifty50": 25921.8,
-      "btcUsd": 48393.29,
-      "btcChgPct": 1.79,
+      "btcUsd": 47826.25,
+      "btcChgPct": 0.28,
       "usdInr": 92.42,
       "indiaCpiYoY": 2.95,
       "usPceYoY": 3.26
@@ -1346,8 +1346,8 @@
     }
   ],
   "_meta": {
-    "btcPrice": 48393.29,
-    "btcChgPct": 1.79,
+    "btcPrice": 47826.25,
+    "btcChgPct": 0.28,
     "usdInr": 92.42,
     "sources": [
       "Alternative.me",

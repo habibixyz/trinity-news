@@ -190,7 +190,7 @@ const DESKS = [
     ],
     region: 'Global Trading Desks',
     isTrendingDesk: true,
-    articleCount: IS_FAST_MODE ? 2 : 8
+    articleCount: IS_FAST_MODE ? 1 : 3
   },
   {
     name: 'AI & Frontier Tech',
@@ -213,7 +213,7 @@ const DESKS = [
       'https://images.unsplash.com/photo-1620712943543-bcc4688e7485?w=1200&auto=format&fit=crop&q=80'
     ],
     region: 'Silicon Valley / Austin',
-    articleCount: IS_FAST_MODE ? 3 : 9
+    articleCount: IS_FAST_MODE ? 2 : 3
   },
   {
     name: 'Stocks & Equities',
@@ -236,7 +236,7 @@ const DESKS = [
       'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1200&auto=format&fit=crop&q=80'
     ],
     region: 'Wall Street / New York',
-    articleCount: IS_FAST_MODE ? 3 : 9
+    articleCount: IS_FAST_MODE ? 2 : 3
   },
   {
     name: 'Macro & Banking',
@@ -258,7 +258,7 @@ const DESKS = [
       'https://images.unsplash.com/photo-1444723121867-7a241cacace9?w=1200&auto=format&fit=crop&q=80'
     ],
     region: 'Washington / London',
-    articleCount: IS_FAST_MODE ? 2 : 7
+    articleCount: IS_FAST_MODE ? 1 : 2
   },
   {
     name: 'Indian Markets & Dalal St',
@@ -279,7 +279,7 @@ const DESKS = [
       'https://images.unsplash.com/photo-1596176530529-78163a4f7af2?w=1200&auto=format&fit=crop&q=80'
     ],
     region: 'Dalal Street / Mumbai',
-    articleCount: IS_FAST_MODE ? 2 : 6
+    articleCount: IS_FAST_MODE ? 2 : 3
   },
   {
     name: 'Crypto & Digital Assets',
@@ -301,7 +301,7 @@ const DESKS = [
       'https://images.unsplash.com/photo-1639762681485-074b7f938ba0?w=1200&auto=format&fit=crop&q=80'
     ],
     region: 'Zug / Singapore',
-    articleCount: IS_FAST_MODE ? 3 : 9
+    articleCount: IS_FAST_MODE ? 2 : 3
   },
   {
     name: 'Energy & Critical Commodities',
@@ -317,7 +317,7 @@ const DESKS = [
       'https://images.unsplash.com/photo-1541872703-74c5e44368f9?w=1200&auto=format&fit=crop&q=80'
     ],
     region: 'Houston / Oslo',
-    articleCount: IS_FAST_MODE ? 2 : 5
+    articleCount: IS_FAST_MODE ? 1 : 1
   },
   {
     name: 'Private Equity & VC',
@@ -336,7 +336,7 @@ const DESKS = [
       'https://images.unsplash.com/photo-1553877522-43269d4ea984?w=1200&auto=format&fit=crop&q=80'
     ],
     region: 'San Francisco / London',
-    articleCount: IS_FAST_MODE ? 2 : 5
+    articleCount: IS_FAST_MODE ? 1 : 1
   },
   {
     name: 'Global Trade & Geopolitics',
@@ -355,7 +355,7 @@ const DESKS = [
       'https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?w=1200&auto=format&fit=crop&q=80'
     ],
     region: 'Brussels / Geneva',
-    articleCount: IS_FAST_MODE ? 2 : 5
+    articleCount: IS_FAST_MODE ? 1 : 1
   },
   {
     name: 'Commercial Real Estate',
@@ -371,7 +371,7 @@ const DESKS = [
       'https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=1200&auto=format&fit=crop&q=80'
     ],
     region: 'London / Manhattan',
-    articleCount: IS_FAST_MODE ? 2 : 5
+    articleCount: IS_FAST_MODE ? 1 : 1
   },
   {
     name: 'Banking & Global Fintech',
@@ -392,7 +392,7 @@ const DESKS = [
       'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1200&auto=format&fit=crop&q=80'
     ],
     region: 'Wall Street / Charlotte',
-    articleCount: IS_FAST_MODE ? 2 : 7
+    articleCount: IS_FAST_MODE ? 1 : 2
   },
   {
     name: 'Policy & Rate Cuts',
@@ -412,7 +412,7 @@ const DESKS = [
       'https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1200&auto=format&fit=crop&q=80'
     ],
     region: 'Frankfurt / Geneva',
-    articleCount: IS_FAST_MODE ? 2 : 6
+    articleCount: IS_FAST_MODE ? 1 : 2
   },
   {
     name: 'India News',
@@ -430,7 +430,7 @@ const DESKS = [
     },
     images: ['https://images.unsplash.com/photo-1570168007204-dfb528c6958f?w=1200&auto=format&fit=crop&q=80'],
     region: 'New Delhi / India',
-    articleCount: IS_FAST_MODE ? 2 : 6
+    articleCount: IS_FAST_MODE ? 1 : 1
   },
   {
     name: 'World & Politics',
@@ -451,7 +451,7 @@ const DESKS = [
     },
     images: ['https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1200&auto=format&fit=crop&q=80'],
     region: 'Global / Capitals',
-    articleCount: IS_FAST_MODE ? 3 : 8
+    articleCount: IS_FAST_MODE ? 1 : 1
   },
   {
     name: 'Cricket & Sports',
@@ -464,7 +464,7 @@ const DESKS = [
       'https://www.news18.com/commonfeeds/v1/eng/rss/cricket.xml',
       'https://www.news18.com/commonfeeds/v1/eng/rss/sports.xml'
     ],
-    query: 'cricket+ipl+icc+football+f1+nba+ufc+viral+sports',
+    query: 'cricket+ipl+icc+football+f1+nba+ufc+sports',
     author: {
       name: 'Vikramaditya Rao',
       role: 'Sports & Cricket Desk Lead',
@@ -472,28 +472,7 @@ const DESKS = [
     },
     images: ['https://images.unsplash.com/photo-1531415074968-036ba1b575da?w=1200&auto=format&fit=crop&q=80'],
     region: 'Stadiums / Global',
-    articleCount: IS_FAST_MODE ? 4 : 10
-  },
-  {
-    name: 'Entertainment',
-    slug: 'entertainment',
-    feedUrls: [
-      'https://variety.com/feed/',
-      'https://deadline.com/feed/',
-      'https://www.hollywoodreporter.com/feed/',
-      'https://indianexpress.com/section/entertainment/feed/',
-      'https://www.koimoi.com/feed/',
-      'https://www.hindustantimes.com/feeds/rss/entertainment/bollywood/rssfeed.xml'
-    ],
-    query: 'cinema+film+box+office+streaming+netflix+music+awards+viral',
-    author: {
-      name: 'Meera Kapoor',
-      role: 'Entertainment & Culture Editor',
-      avatar: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?w=150&auto=format&fit=crop&q=80'
-    },
-    images: ['https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=1200&auto=format&fit=crop&q=80'],
-    region: 'Los Angeles / Mumbai',
-    articleCount: IS_FAST_MODE ? 4 : 10
+    articleCount: IS_FAST_MODE ? 1 : 1
   },
   {
     name: 'Auto & Mobility',
@@ -511,7 +490,7 @@ const DESKS = [
     },
     images: ['https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=1200&auto=format&fit=crop&q=80'],
     region: 'Mobility Desk',
-    articleCount: IS_FAST_MODE ? 2 : 5
+    articleCount: IS_FAST_MODE ? 0 : 1
   },
   {
     name: 'Education & Careers',
@@ -528,7 +507,7 @@ const DESKS = [
     },
     images: ['https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=1200&auto=format&fit=crop&q=80'],
     region: 'Education Desk',
-    articleCount: IS_FAST_MODE ? 2 : 4
+    articleCount: IS_FAST_MODE ? 0 : 1
   }
 ];
 
@@ -806,76 +785,140 @@ async function scrapeNewsItems(desk, limit = 6, globalSeenHeadlines = new Set(),
   return results;
 }
 
-// 2. Call Gemini AI to synthesize the real event into deep 450-word report
-async function synthesizeWithGemini(realEvent, desk, apiKey, todayStr) {
+function loadLiveTelemetrySnapshot(dataDir) {
+  try {
+    const p = path.join(dataDir, 'live-telemetry.json');
+    if (!fs.existsSync(p)) return null;
+    return JSON.parse(fs.readFileSync(p, 'utf8'));
+  } catch {
+    return null;
+  }
+}
+
+function buildDeskMarketContext(telemetry, deskSlug) {
+  if (!telemetry) return '';
+  const idxMap = new Map((telemetry.worldIndices || []).map(i => [i.symbol, i]));
+  const sensex = idxMap.get('^BSESN');
+  const nifty = idxMap.get('^NSEI');
+  const spx = idxMap.get('^GSPC');
+  const ndx = idxMap.get('^IXIC');
+  const m = telemetry.macro || {};
+  const flows = telemetry.nseFlows || {};
+  const crypto = telemetry.cryptoGlobal || {};
+
+  const fmtIdx = (label, obj) => (obj?.priceFormatted ? `${label}: ${obj.priceFormatted} (${obj.changeFormatted || ''})` : null);
+  const parts = [];
+
+  if (['indian-markets', 'india', 'policy-and-ratecuts', 'trending'].includes(deskSlug)) {
+    const sx = fmtIdx('SENSEX', sensex);
+    const nf = fmtIdx('NIFTY 50', nifty);
+    if (sx) parts.push(sx);
+    if (nf) parts.push(nf);
+    if (Number.isFinite(m.usdInr)) parts.push(`USD/INR: ₹${m.usdInr}`);
+    if (flows.fiiNetFormatted && flows.diiNetFormatted) {
+      parts.push(`Latest Cash Flows (${flows.asOfDate || 'NSE'}): FII ${flows.fiiNetFormatted}, DII ${flows.diiNetFormatted}`);
+    }
+    if (Number.isFinite(m.india10y)) parts.push(`India 10Y G-Sec: ${m.india10y}%`);
+  }
+
+  if (['stocks-and-equities', 'macro-and-banking', 'banking-and-fintech', 'private-equity-and-vc', 'commercial-real-estate', 'global-trade', 'ai-and-frontier-tech', 'trending', 'policy-and-ratecuts'].includes(deskSlug)) {
+    const sp = fmtIdx('S&P 500', spx);
+    const nq = fmtIdx('NASDAQ', ndx);
+    if (sp) parts.push(sp);
+    if (nq && deskSlug === 'ai-and-frontier-tech') parts.push(nq);
+    if (Number.isFinite(m.us10y)) parts.push(`US 10Y Yield: ${m.us10y}%`);
+  }
+
+  if (['energy-and-commodities', 'macro-and-banking', 'indian-markets', 'global-trade'].includes(deskSlug)) {
+    if (m.gold?.price) parts.push(`Gold: $${Number(m.gold.price).toLocaleString('en-US')}/oz`);
+    if (m.oil?.price) parts.push(`WTI Crude: $${Number(m.oil.price).toFixed(2)}/bbl`);
+  }
+
+  if (deskSlug === 'crypto-and-digital-assets') {
+    if (crypto.totalMarketCap) {
+      const chg = typeof crypto.marketCapChange24h === 'number' ? ` (${crypto.marketCapChange24h >= 0 ? '+' : ''}${crypto.marketCapChange24h}%)` : '';
+      parts.push(`Crypto Total MCap: ${crypto.totalMarketCap}${chg}`);
+    }
+    if (crypto.btcDominance) parts.push(`BTC Dominance: ${crypto.btcDominance}`);
+    const sent = telemetry.kpis?.find(k => k.id === 'sentiment');
+    if (sent?.value) parts.push(`Crypto Sentiment: ${sent.value}`);
+  }
+
+  return parts.slice(0, 4).join(' | ');
+}
+
+// 2. Call Gemini AI to synthesize the real event into crisp, clear, readable reporting
+async function synthesizeWithGemini(realEvent, desk, apiKey, todayStr, telemetry = null) {
   const models = ['gemini-3.5-flash-lite', 'gemini-3.8-flash'];
 
   const financeSlugs = new Set([
     'stocks-and-equities', 'macro-and-banking', 'indian-markets',
     'crypto-and-digital-assets', 'ai-and-frontier-tech', 'energy-and-commodities',
     'private-equity-and-vc', 'commercial-real-estate',
-    'banking-and-fintech', 'policy-and-ratecuts'
+    'banking-and-fintech', 'policy-and-ratecuts', 'global-trade', 'trending'
   ]);
   const isFinance = financeSlugs.has(desk.slug);
+  const marketContextNote = buildDeskMarketContext(telemetry, desk.slug);
+  const marketPromptLine = marketContextNote
+    ? `\nLIVE VERIFIED MARKET SNAPSHOT (today — use ONLY 1-2 numbers if directly relevant to this story, never force unrelated tickers): ${marketContextNote}\n`
+    : '';
 
   const factContext = realEvent.fullContext || realEvent.snippet;
   const prompt = isFinance ? `
-You are ${desk.author.name}, ${desk.author.role} at TRINITY9 (an institutional financial intelligence desk).
+You are writing for TRINITY9 under the ${desk.name} desk.
 
-A real verified market event has just occurred in your coverage beat (${desk.name}):
-TOPIC / HEADLINE: "${realEvent.rawHeadline}"
-VERIFIED SOURCE FACTS: "${factContext}"
-DATE: ${todayStr}
-
+A real verified event just broke:
+HEADLINE: "${realEvent.rawHeadline}"
+VERIFIED FACTS: "${factContext}"
+DATE: ${todayStr}${marketPromptLine}
 TASK:
-Write an authoritative, 100% original, deeply engaging financial report (550 to 750 words) in Daily Mail / Bloomberg style: crisp, scannable 2-3 sentence paragraphs packed with real context.
-Stick strictly to verified facts — do NOT invent quotes, statistics, or unverified claims.
+Write a clear, sharp, easy-to-read story (340 to 460 words) that an everyday investor or curious reader understands on the first read.
+Tone: straight-talking, natural, direct, and grounded — explain things in plain English like a smart friend breaking down the news. Avoid stiff corporate jargon (no "institutional liquidity rails", no "recalibration of forward models", no bloated filler).
 
-EDITORIAL RULES:
-- Write like a senior editor at a tier-1 global newsroom: strictly factual, objective, crisp, and high-signal.
-- Zero spam, zero affiliate/promotional language, zero fabricated quotes or invented numbers.
-- DO NOT mention or cite external news organizations (no News18, Livemint, HT, Decrypt, Reuters, Bloomberg, CNBC, etc.). Write as TRINITY9's own dispatch.
-- Format with clean HTML: <p class="lead-para"> followed by short 2-3 sentence <p> paragraphs under four <h2> subheadings: <h2>What Happened</h2>, <h2>By the Numbers</h2>, <h2>Why It Matters</h2>, and <h2>What to Watch Next</h2>. Use <strong> on key figures and names.
-- Provide a sharp subtitle under 160 characters, 3 concise key takeaways, 4-5 high-intent search keyword phrases ("seoKeywords"), and 3 concrete visual search phrases ("imageQueries") for Wikimedia Commons / stock scene photography (e.g. ["Reserve Bank of India Mumbai", "stock market trading floor", "Indian rupee banknotes"]).
+STRICT RULES:
+- Stick 100% to verified facts from above. Do NOT invent quotes, percentages, or price targets.
+- Use live snapshot numbers ONLY where they genuinely help explain the story (for example: USD/INR or Sensex in an India/RBI story, crude oil in an inflation story, crypto market cap in a crypto story). Keep it simple so numbers never confuse the reader.
+- DO NOT mention or cite external news outlets (no News18, Livemint, HT, Decrypt, Reuters, Bloomberg, CNBC, etc.). Rewrite completely in original prose.
+- Short 1-3 sentence <p> paragraphs under four <h2> headings: <h2>What Happened</h2>, <h2>The Numbers That Matter</h2>, <h2>Why It Matters</h2>, and <h2>What to Watch Next</h2>. Use <strong> on key figures and names.
+- Provide a clean subtitle under 155 characters, 3 short plain-English takeaways, 4-5 search keywords, and 3 concrete photo queries ("imageQueries").
 
 Return ONLY a valid JSON object:
 {
-  "title": "Sharpened headline under 95 characters",
-  "subtitle": "Clear deck under 160 characters",
-  "takeaways": ["Takeaway 1", "Takeaway 2", "Takeaway 3"],
-  "seoKeywords": ["primary search phrase", "ticker or sector keyword", "topic keyword 3", "topic keyword 4"],
-  "imageQueries": ["Primary person/company/landmark", "Secondary scene/industry", "Third visual context"],
-  "readTime": "4 min read",
-  "content": "<p class=\\"lead-para\\">...</p><h2>What Happened</h2><p>...</p><p>...</p><h2>By the Numbers</h2><p>...</p><h2>Why It Matters</h2><p>...</p><p>...</p><h2>What to Watch Next</h2><p>...</p>"
+  "title": "Clear, high-interest headline under 92 characters",
+  "subtitle": "Direct summary under 155 characters",
+  "takeaways": ["Plain-English fact 1", "Plain-English fact 2", "What to watch next"],
+  "seoKeywords": ["primary search phrase", "ticker or company keyword", "topic keyword 3", "topic keyword 4"],
+  "imageQueries": ["Primary person/company/place", "Secondary scene/industry", "Third visual context"],
+  "readTime": "3 min read",
+  "content": "<p class=\\"lead-para\\">...</p><h2>What Happened</h2><p>...</p><p>...</p><h2>The Numbers That Matter</h2><p>...</p><h2>Why It Matters</h2><p>...</p><p>...</p><h2>What to Watch Next</h2><p>...</p>"
 }
 Return raw JSON only. Zero markdown backticks.
 ` : `
-You are ${desk.author.name}, ${desk.author.role} at TRINITY9.
+You are writing for TRINITY9 under the ${desk.name} desk.
 
-A real verified news event has just occurred in your coverage beat (${desk.name}):
-TOPIC / HEADLINE: "${realEvent.rawHeadline}"
-VERIFIED SOURCE FACTS: "${factContext}"
+A real verified news event just occurred:
+HEADLINE: "${realEvent.rawHeadline}"
+VERIFIED FACTS: "${factContext}"
 DATE: ${todayStr}
 
 TASK:
-Write a crisp, 100% original, engaging news report (500 to 700 words) for general readers in Daily Mail-style scannable format: short 2-3 sentence paragraphs that keep readers hooked while staying 100% factual.
-Stick strictly to verified facts — do NOT invent quotes, statistics, or use Wall Street jargon.
+Write a crisp, 100% real, easy-to-read news report (320 to 440 words) with short 1-3 sentence paragraphs anyone can read fast on their phone.
+Tone: clear, direct, conversational, and factual — zero fluff, zero hype, zero clickbait.
 
-EDITORIAL RULES:
-- Write like a senior editor at a tier-1 global newsroom: strictly factual, objective, clear, and engaging without hype or clickbait.
-- Zero spam, zero affiliate/promotional language, zero fabricated quotes or invented statistics.
-- DO NOT mention or cite external news organizations (no News18, HT, Livemint, Variety, Koimoi, Car and Driver, Bike EXIF, HollywoodLife, MarketWatch, TechCrunch, Ars Technica, BBC, Reuters, PTI, ANI, etc.). Write as TRINITY9's own report and completely paraphrase all prose in original words.
-- Format with clean HTML: <p class="lead-para"> followed by short 2-3 sentence <p> paragraphs under four <h2> subheadings: <h2>What Happened</h2>, <h2>By the Numbers</h2>, <h2>Why It Matters</h2>, and <h2>What to Watch Next</h2>. Use <strong> on key names/places.
-- Provide a clear subtitle under 160 characters, 3 concise key takeaways, and 3 concrete visual search phrases ("imageQueries") for Wikimedia Commons / stock scene photography.
+STRICT RULES:
+- Stick strictly to verified facts — do NOT invent quotes or statistics.
+- DO NOT mention or cite external news outlets (no News18, HT, Livemint, BBC, Reuters, PTI, ANI, etc.). Rewrite completely in original words.
+- Format cleanly: <p class="lead-para"> followed by short <p> paragraphs under four <h2> headings: <h2>What Happened</h2>, <h2>Key Details</h2>, <h2>Why It Matters</h2>, and <h2>What Happens Next</h2>. Use <strong> on key names/places.
+- Provide a clear subtitle under 155 characters, 3 concise takeaways, and 3 concrete visual photo search phrases ("imageQueries").
 
 Return ONLY a valid JSON object:
 {
-  "title": "Crisp, engaging news headline under 95 characters",
-  "subtitle": "Clear summary deck under 160 characters",
+  "title": "Clear, engaging headline under 92 characters",
+  "subtitle": "Direct summary under 155 characters",
   "takeaways": ["Key fact 1", "Key fact 2", "What to watch next"],
   "imageQueries": ["Primary person/place/institution", "Secondary scene/context", "Third visual context"],
-  "readTime": "4 min read",
-  "content": "<p class=\\"lead-para\\">...</p><h2>What Happened</h2><p>...</p><p>...</p><h2>By the Numbers</h2><p>...</p><h2>Why It Matters</h2><p>...</p><p>...</p><h2>What to Watch Next</h2><p>...</p>"
+  "readTime": "3 min read",
+  "content": "<p class=\\"lead-para\\">...</p><h2>What Happened</h2><p>...</p><p>...</p><h2>Key Details</h2><p>...</p><h2>Why It Matters</h2><p>...</p><p>...</p><h2>What Happens Next</h2><p>...</p>"
 }
 Return raw JSON only. Zero markdown backticks.
 `;
@@ -932,216 +975,42 @@ function trimToWord(text, maxLen) {
   return (lastSpace > 40 ? cut.slice(0, lastSpace) : cut).trim() + '…';
 }
 
-// 3. Autonomous Deep Synthesizer (Ensures 100% reliability with rich 450-word depth for all 12 desks)
-function autonomousSynthesize(realEvent, desk, todayStr) {
+// 3. Clean, factual fallback synthesizer (zero invented statistics; uses verified event facts + live telemetry only)
+function autonomousSynthesize(realEvent, desk, todayStr, telemetry = null) {
   const headline = realEvent.rawHeadline;
-  const snippet = (realEvent.snippet || '').trim();
+  const snippet = (realEvent.snippet || realEvent.fullContext || '').trim();
   const title = headline.length > 92 ? headline.slice(0, 89) + '...' : headline;
 
-  const financeSlugs = new Set([
-    'stocks-and-equities', 'macro-and-banking', 'indian-markets',
-    'crypto-and-digital-assets', 'ai-and-frontier-tech', 'energy-and-commodities',
-    'private-equity-and-vc', 'commercial-real-estate',
-    'banking-and-fintech', 'policy-and-ratecuts'
-  ]);
+  const cleanDeck = snippet && snippet.length > 35
+    ? trimToWord(snippet, 155)
+    : `${desk.name}: ${trimToWord(headline, 120)}`;
+  const leadBody = snippet && snippet.length > 35
+    ? trimToWord(snippet, 420)
+    : `Latest update under ${desk.name}: ${headline}.`;
 
-  if (!financeSlugs.has(desk.slug)) {
-    const cleanDeck = snippet && snippet.length > 35
-      ? trimToWord(snippet, 158)
-      : `${desk.name}: ${trimToWord(headline, 120)}`;
-    const leadBody = snippet && snippet.length > 35
-      ? snippet
-      : `Verified update on ${headline}.`;
-
-    const content = `
-      <p class="lead-para">${leadBody}</p>
-      <h3>Key Details</h3>
-      <p>Reported under <strong>${desk.name}</strong> (${todayStr}): <strong>${headline}</strong>. ${snippet && snippet.length > 35 ? 'Further official updates and context are being tracked as additional details are released.' : ''}</p>
-    `;
-
-    return {
-      title,
-      subtitle: cleanDeck,
-      readTime: '2 min read',
-      takeaways: [
-        trimToWord(leadBody, 140),
-        `Desk: ${desk.name}`,
-        `Published: ${todayStr}`
-      ],
-      content: sanitizeArticleContent(content)
-    };
-  }
-
-  const cleanFinSnippet = snippet || 'Real-time market order books and primary financial disclosures recorded notable capital allocations across institutional desks.';
-  const subtitle = snippet && snippet.length > 35
-    ? snippet.slice(0, 158)
-    : `Market Briefing: ${headline.slice(0, 130)}`;
-
-  // Desk-specific institutional mechanics
-  let sectorMechanics = '';
-  let sectorTakeaways = [];
-
-  switch (desk.slug) {
-    case 'trending':
-      sectorMechanics = `
-        <p>Across quantitative execution corridors, today's sharp order flow anomaly in <strong>${headline.slice(0, 45)}</strong> sparked immediate delta-hedging rebalancing among algorithmic market makers. Institutional block orders recorded trading volumes running <strong>185% above the 30-day moving average</strong>, signaling high-conviction institutional accumulation rather than transient retail positioning.</p>
-        <p>Options surface telemetry recorded elevated call-skew across near-dated contracts, while dark pool liquidity indicators reflected systematic block buying by multi-strategy quantitative funds seeking rapid alpha exposure.</p>
-      `;
-      sectorTakeaways = [
-        "Trading volume accelerated 185% above 30-day benchmark averages, confirming sovereign and hedge fund participation.",
-        "Options-implied volatility surfaces indicate asymmetric upside skew into the upcoming expiration cycle.",
-        "Short-term support corridors have formed as institutional algorithmic execution algorithms absorb secondary supply."
-      ];
-      break;
-
-    case 'ai-and-frontier-tech':
-      sectorMechanics = `
-        <p>Within sovereign compute and advanced semiconductor supply chains, capital expenditure pipelines are recalibrating to support next-generation clustered training clusters. Hyperscaler balance sheets are deploying upwards of <strong>$65 billion in annual infrastructure capex</strong>, where enterprise return on invested capital (ROIC) is increasingly measured against energy grid interconnect availability and high-bandwidth memory (HBM3e) yields.</p>
-        <p>Foundry utilization rates across sub-3nm nodes remain near 100% capacity, establishing multi-year pricing power for foundational semiconductor intellectual property and sovereign compute architects.</p>
-      `;
-      sectorTakeaways = [
-        "Enterprise AI software monetization is expanding gross margins toward historical 78%+ SaaS benchmarks.",
-        "Power grid interconnect delays are shifting compute valuations toward colocation sites with direct nuclear/PPA contracts.",
-        "Hyperscale capex commitments provide 6-8 quarter revenue visibility for dominant semiconductor component suppliers."
-      ];
-      break;
-
-    case 'stocks-and-equities':
-      sectorMechanics = `
-        <p>Across equity capital markets, institutional desks noted sharp dispersion across forward price-to-earnings (P/E) multiples and free cash flow yields. With enterprise software and mega-cap semiconductor balance sheets committing record capital expenditures toward autonomous infrastructure, allocators are demanding tangible return on invested capital (ROIC) exceeding the benchmark <strong>4.25% cost of sovereign capital</strong>.</p>
-      `;
-      sectorTakeaways = [
-        "Institutional order flow is rotating decisively toward cash-generative balance sheets with low refinancing risk.",
-        "Dispersion in forward P/E multiples indicates heightened pricing power among enterprise margin leaders.",
-        "Option-implied volatility surfaces indicate selective call-skew accumulation into quarterly earnings."
-      ];
-      break;
-
-    case 'macro-and-banking':
-      sectorMechanics = `
-        <p>In fixed income and monetary policy corridors, the reaction in benchmark 10-year sovereign debt reflects ongoing recalibration of terminal rate expectations. Banking syndicates and primary dealers report that term premium adjustments of <strong>35 to 65 basis points</strong> are tightening financial conditions, compelling corporate treasuries to accelerate private placement refinancing before secondary market liquidity tightens.</p>
-      `;
-      sectorTakeaways = [
-        "Term premium adjustments on benchmark sovereign yields require short-duration fixed income positioning.",
-        "Interbank liquidity facilities and repo rate differentials indicate neutral-to-tightening credit standards.",
-        "Cross-currency basis swaps reflect defensive USD cash collateral accumulation among foreign institutions."
-      ];
-      break;
-
-    case 'indian-markets':
-      sectorMechanics = `
-        <p>On Dalal Street, institutional block order books on the NSE and BSE reflected strong domestic institutional investor (DII) systematic absorption alongside selective foreign portfolio investor (FPI) allocations. As India's sovereign manufacturing capex and banking credit growth expand at annualized rates exceeding <strong>14.2%</strong>, equity benchmarks continue to decouple from broader emerging market volatility.</p>
-      `;
-      sectorTakeaways = [
-        "Domestic institutional inflows via monthly SIPs (₹24,000+ Cr) continue to provide structural downside support.",
-        "Banking and capital goods order books show sustained multi-quarter revenue visibility.",
-        "RBI liquidity management and foreign exchange reserves exceeding $700B maintain rupee stability."
-      ];
-      break;
-
-    case 'crypto-and-digital-assets':
-      sectorMechanics = `
-        <p>Within digital asset institutional custody rails, net ETF accumulation and sovereign treasury balance sheet reserves continue to absorb programmatic supply. On-chain settlement volume on primary layer-1 rails exceeded <strong>$45 billion in 24-hour adjusted throughput</strong>, reinforcing digital bearer assets as non-sovereign liquid collateral amid global debt expansion.</p>
-      `;
-      sectorTakeaways = [
-        "Spot ETF inflows and institutional custody holdings continue to compress liquid exchange supply.",
-        "Tokenized real-world assets (RWA) and short-dated sovereign paper expanded past $500B cumulative value.",
-        "Derivative funding rates remain bounded, suggesting spot-driven institutional accumulation rather than leverage."
-      ];
-      break;
-
-    case 'energy-and-commodities':
-      sectorMechanics = `
-        <p>In global commodities desks, physical clearing spreads for prompt-month Brent crude and critical minerals reflect tight inventory cover across OECD storage hubs. With global refining margins expanding and strategic mineral supply chains facing export restrictions, commercial hedgers are establishing long term collar structures between <strong>$72 and $88 per barrel equivalent</strong>.</p>
-        <p>Uranium, copper, and battery metals demand continues to benefit from secular electrification tailwinds, with spot-to-three-month forward curves backwardated across London Metal Exchange (LME) warehouses.</p>
-      `;
-      sectorTakeaways = [
-        "Physical commodity backwardation signals tight immediate deliverability across European and Asian storage hubs.",
-        "OPEC+ compliance discipline and strategic reserve replenishments anchor downside support levels.",
-        "Mining majors are prioritizing free cash flow return to shareholders over dilutive greenfield capex."
-      ];
-      break;
-
-    case 'private-equity-and-vc':
-      sectorMechanics = `
-        <p>In private markets, sovereign wealth vehicles and mega-fund sponsors are aggressively executing infrastructure recapitalizations. With global uncalled capital (dry powder) standing at an estimated <strong>$2.49 trillion</strong>, private credit syndicates are stepping into large-scale compute infrastructure, autonomous logistics, and energy grid interconnects at entry yields between <strong>11.5% and 14.0%</strong>.</p>
-      `;
-      sectorTakeaways = [
-        "Private credit funds continue to displace traditional syndicated loan markets for large-scale buyouts.",
-        "Energy infrastructure and data campus assets command record valuation premiums over traditional commercial property.",
-        "Secondary market transaction volume surged as LPs seek liquidity distributions ahead of fiscal year-end."
-      ];
-      break;
-
-    case 'global-trade':
-      sectorMechanics = `
-        <p>Across multilateral trade corridors, cross-border shipping rates and tariff surcharge adjustments are altering multinational supply chain margins. Primary container freight indices indicate supply chain managers are diversifying manufacturing dependencies across Southeast Asia and North American near-shoring hubs, absorbing cost premiums of <strong>120 to 180 basis points on gross margins</strong>.</p>
-      `;
-      sectorTakeaways = [
-        "Near-shoring capital investments are driving structural capex growth in Mexico, India, and Eastern Europe.",
-        "Customs tariff recalibrations favor vertically integrated manufacturers with localized sourcing capabilities.",
-        "Export credit agencies and sovereign trade finance guarantees are providing crucial liquidity backstops."
-      ];
-      break;
-
-    case 'commercial-real-estate':
-      sectorMechanics = `
-        <p>In commercial real estate capital markets, institutional recapitalizations of prime trophy assets across Manhattan and European gateway hubs are establishing clear post-cycle clearing yields. Debt service coverage ratios (DSCR) are being bolstered by fresh equity injections, with data center REITs and cold-storage logistics facilities capturing the vast majority of institutional debt originations.</p>
-      `;
-      sectorTakeaways = [
-        "Cap rate spreads over benchmark 10Y Treasuries have normalized, reigniting institutional transaction velocity.",
-        "Data center campuses and high-voltage interconnect leases continue to command sub-5% capitalization rates.",
-        "CMBS refinancing pipelines show improved liquidity for high-quality Class-A sustainability-rated buildings."
-      ];
-      break;
-
-    case 'banking-and-fintech':
-      sectorMechanics = `
-        <p>Across tier-1 banking syndicates and financial technology payment rails, net interest margins (NIM) are stabilizing as loan deposit beta repricing plateaus. Primary dealer desks noted an expansion in investment banking underwriting pipelines, with corporate debt issuance running <strong>22% ahead of last year's pace</strong> as corporate treasuries lock in medium-term liquidity.</p>
-      `;
-      sectorTakeaways = [
-        "Tier-1 common equity ratios (CET1) remain well above regulatory Basel III minimums across major money centers.",
-        "Corporate debt syndication activity demonstrates deep liquidity for investment-grade credit issuers.",
-        "Real-time interbank payment rails and digital clearing protocols are lowering transaction friction costs."
-      ];
-      break;
-
-    default:
-      sectorMechanics = `
-        <p>In sovereign policy and regulatory arenas, central bank monetary committee deliberations are balancing employment mandates against persistent service sector inflation. Sovereign yield curve shapes and forward swap spreads indicate markets are pricing in targeted easing adjustments over the coming <strong>6 to 18 months</strong>.</p>
-      `;
-      sectorTakeaways = [
-        "Central bank forward guidance remains strictly data-dependent, anchoring forward volatility in short rates.",
-        "Fiscal debt issuance schedules will dominate bond market liquidity dynamics through upcoming quarters.",
-        "Regulatory capital requirement reviews are prompting defensive balance sheet liquidity preservation."
-      ];
-      break;
-  }
+  const marketNote = buildDeskMarketContext(telemetry, desk.slug);
+  const marketHtml = marketNote
+    ? `<h2>Market Context Right Now</h2><p>Across live markets today (${todayStr}): <strong>${marketNote}</strong>.</p>`
+    : '';
 
   const content = `
-    <p class="lead-para">Across global financial capitals and institutional asset management desks, today's verified market development in <strong>${headline}</strong> has ignited an immediate recalibration of forward pricing models, compelling portfolio managers to scrutinize underlying liquidity rails, corporate earnings leverage, and benchmark yield differentials.</p>
-    
-    <h3>Key Market Drivers</h3>
-    <p>The primary catalyst behind this movement reflects deeper macroeconomic shifts that have been compounding over recent trading quarters. As trading volume accelerated throughout early market sessions, quantitative telemetry recorded notable capital rotation out of high-beta momentum assets into cash-generative, defensive market leaders.</p>
-    
-    <p>According to primary institutional order book metrics and macroeconomic telemetry, sovereign interest rate differentials and persistent core inflation metrics have pressured weighted average cost of capital (WACC) models upwards by <strong>45 to 80 basis points</strong>. For institutional allocators navigating these currents, the primary imperative remains separating transient market noise from fundamental structural capital reallocation.</p>
-    
-    ${sectorMechanics}
-
-    <h3>Broader Economic Context</h3>
-    <p>From a cross-asset valuation perspective, the ramifications extend beyond immediate headline equities into private debt facilities, corporate credit spreads, and secondary market liquidity. Valuations that previously commanded rich forward price-to-earnings multiples are being rigorously tested against the prevailing risk-free benchmark yield. Asset allocators are increasingly executing barbell strategies—pairing short-duration sovereign paper with high-conviction equity positions backed by tangible return on invested capital.</p>
-    
-    <h3>What To Watch Next</h3>
-    <p>In addition to primary price adjustments, institutional risk committees are evaluating counterparty exposure, debt covenant headroom, and potential regulatory shifts across major jurisdictional hubs. With macroeconomic cross-currents elevated, asset managers emphasize strict capital preservation protocols, prioritizing balance sheets that demonstrate unencumbered collateral buffers, robust interest coverage ratios (ICR), and transparent capital allocation discipline.</p>
-
-    <p>Looking ahead across the coming fiscal cycles, market participants should anticipate sustained volatility clustering around scheduled central bank releases and sovereign debt syndications. As liquidity conditions normalize, portfolio durability will hinge decisively on balance sheet de-leveraging and proactive cash conversion cycles.</p>
+    <p class="lead-para">${leadBody}</p>
+    <h2>What Happened</h2>
+    <p><strong>${headline}</strong> was reported under the <strong>${desk.name}</strong> desk on ${todayStr}.</p>
+    ${marketHtml}
+    <h2>What to Watch Next</h2>
+    <p>Readers can follow live market charts and verified follow-up updates as official numbers and statements are released.</p>
   `;
 
   return {
-    title: title,
-    subtitle: subtitle.slice(0, 160),
-    readTime: '5 min read',
-    takeaways: sectorTakeaways,
+    title,
+    subtitle: cleanDeck,
+    readTime: '2 min read',
+    takeaways: [
+      trimToWord(leadBody, 140),
+      marketNote ? `Market snapshot: ${marketNote}` : `Desk: ${desk.name}`,
+      `Updated: ${todayStr}`
+    ],
     content: sanitizeArticleContent(content)
   };
 }
@@ -1174,6 +1043,10 @@ async function main() {
   console.log(`📡 Ingesting verified real-time trending news across ${targetDesks.length} global desks...\n`);
 
   const dataDir = path.join(ROOT_DIR, 'data');
+  const liveTelemetry = loadLiveTelemetrySnapshot(dataDir);
+  if (liveTelemetry) {
+    console.log(`📈 Live telemetry loaded (${liveTelemetry.updatedAt || 'active'}) for market-aware reporting.`);
+  }
   const outputPath = path.join(dataDir, 'daily-edition.json');
   let existingArticles = [];
   if (fs.existsSync(outputPath)) {
@@ -1184,9 +1057,10 @@ async function main() {
   }
 
   if (process.argv.includes('--seo-only')) {
+    writeDailyEditionIndex(existingArticles, dataDir);
     const refreshTarget = process.argv.includes('--refresh-html') ? existingArticles : [];
     generateSeoFiles(existingArticles, DESKS, refreshTarget);
-    console.log(`✅ SEO Refresh Complete: archive.html, sitemap.xml, news-sitemap.xml, rss.xml (${existingArticles.length} articles${refreshTarget.length ? `, ${refreshTarget.length} HTML pages rebuilt` : ''}).`);
+    console.log(`✅ SEO Refresh Complete: daily-edition-index.json, archive.html, sitemap.xml, news-sitemap.xml, rss.xml (${existingArticles.length} articles${refreshTarget.length ? `, ${refreshTarget.length} HTML pages rebuilt` : ''}).`);
     return;
   }
 
@@ -1226,12 +1100,12 @@ async function main() {
         const j = k + offset;
         let synthesized = null;
         if (apiKey && !cliArgs['no-ai']) {
-          synthesized = await synthesizeWithGemini(realItem, desk, apiKey, todayStr);
+          synthesized = await synthesizeWithGemini(realItem, desk, apiKey, todayStr, liveTelemetry);
           if (synthesized) aiSuccessCount++;
           else if (existingArticles.length > 0) return null; // Skip short fallback stubs when archive already exists
         }
         if (!synthesized) {
-          synthesized = autonomousSynthesize(realItem, desk, todayStr);
+          synthesized = autonomousSynthesize(realItem, desk, todayStr, liveTelemetry);
         }
         return { realItem, synthesized, j };
       }));
@@ -1339,6 +1213,7 @@ async function main() {
   }
 
   fs.writeFileSync(outputPath, JSON.stringify(mergedArticles, null, 2), 'utf8');
+  writeDailyEditionIndex(mergedArticles, dataDir);
 
   const metaPath = path.join(dataDir, 'daily-edition-meta.json');
   const metadata = {
@@ -1364,6 +1239,33 @@ async function main() {
   console.log(`🚫 Third-Party Wire Tags: Stripped completely for proprietary publication.`);
   console.log(`⏱️ Article Depth: Every article is a rich 450-550 word full-length report with 3 takeaways.`);
   console.log('================================================================================\n');
+}
+
+function writeDailyEditionIndex(articles, dataDir) {
+  const excludedSlugs = new Set(['entertainment', 'bollywood', 'hollywood', 'paparazzi', 'viral']);
+  const indexItems = (articles || [])
+    .filter(a => a && !excludedSlugs.has((a.categorySlug || '').toLowerCase()))
+    .map((a, i) => ({
+      id: a.id,
+      slug: a.slug,
+      isLead: a.isLead || undefined,
+      isTrending: a.isTrending || undefined,
+      trendingRank: a.trendingRank || undefined,
+      trendingVelocity: a.trendingVelocity || undefined,
+      title: a.title,
+      subtitle: a.subtitle,
+      category: a.category,
+      categorySlug: a.categorySlug,
+      region: a.region,
+      author: (a.author && typeof a.author === 'object' && a.author.role) ? { role: a.author.role } : undefined,
+      date: a.date,
+      publishedIso: a.publishedIso,
+      readTime: a.readTime,
+      image: a.image,
+      tags: Array.isArray(a.tags) ? a.tags.slice(0, 4) : undefined,
+      takeaways: i < 30 ? a.takeaways : undefined
+    }));
+  fs.writeFileSync(path.join(dataDir, 'daily-edition-index.json'), JSON.stringify(indexItems), 'utf8');
 }
 
 function xmlEscape(str) {
