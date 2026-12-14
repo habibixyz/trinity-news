@@ -1,11 +1,11 @@
 {
-  "updatedAt": "2026-12-13T22:14:51.935Z",
+  "updatedAt": "2026-12-14T02:48:32.940Z",
   "kpis": [
     {
       "id": "sentiment",
       "label": "Market Sentiment",
-      "value": "7 / 100",
-      "change": "+0 pts (24h)",
+      "value": "6 / 100",
+      "change": "-1 pts (24h)",
       "subtext": "Extreme Fear · 24h Sentiment Gauge",
       "positive": false,
       "icon": "⚡"
@@ -31,8 +31,8 @@
     {
       "id": "derivatives-oi",
       "label": "Derivatives OI",
-      "value": "$93.73B",
-      "change": "Vol $145.56B",
+      "value": "$94.11B",
+      "change": "Vol $172.06B",
       "subtext": "Top 25 Exchanges · Live Perpetuals",
       "positive": true,
       "icon": "📈"
@@ -56,10 +56,10 @@
     "positive": false
   },
   "cryptoFearGreed": {
-    "score": 7,
+    "score": 6,
     "rating": "Extreme Fear",
-    "delta": 0,
-    "deltaFormatted": "+0 pts",
+    "delta": -1,
+    "deltaFormatted": "-1 pts",
     "positive": false
   },
   "worldEquities": {
@@ -191,33 +191,33 @@
       "symbol": "^N225",
       "name": "Nikkei 225",
       "region": "Japan",
-      "priceFormatted": "57,564.61",
-      "openFormatted": "58,816.42",
-      "prevCloseFormatted": "59,814.04",
-      "dayHighFormatted": "58,869.91",
-      "dayLowFormatted": "57,559.83",
+      "priceFormatted": "58,771.65",
+      "openFormatted": "58,118.9",
+      "prevCloseFormatted": "57,564.61",
+      "dayHighFormatted": "59,053.59",
+      "dayLowFormatted": "58,075.44",
       "high52wFormatted": "72,831.73",
       "low52wFormatted": "48,643.78",
-      "pointsChange": -2249.43,
-      "changePct": -3.76,
-      "changeFormatted": "-3.76%",
-      "positive": false
+      "pointsChange": 1207.04,
+      "changePct": 2.1,
+      "changeFormatted": "+2.10%",
+      "positive": true
     },
     {
       "symbol": "^HSI",
       "name": "Hang Seng",
       "region": "Hong Kong",
-      "priceFormatted": "22,227.41",
-      "openFormatted": "22,044.12",
-      "prevCloseFormatted": "22,424.43",
-      "dayHighFormatted": "22,278.24",
-      "dayLowFormatted": "21,892.99",
+      "priceFormatted": "22,340.23",
+      "openFormatted": "22,388.17",
+      "prevCloseFormatted": "22,227.41",
+      "dayHighFormatted": "22,391.32",
+      "dayLowFormatted": "22,231.65",
       "high52wFormatted": "28,056.1",
       "low52wFormatted": "21,892.99",
-      "pointsChange": -197.02,
-      "changePct": -0.88,
-      "changeFormatted": "-0.88%",
-      "positive": false
+      "pointsChange": 112.82,
+      "changePct": 0.51,
+      "changeFormatted": "+0.51%",
+      "positive": true
     }
   ],
   "moneyFlows": [
@@ -240,7 +240,7 @@
       "icon": "🪙",
       "changePct": 0.78,
       "changeFormatted": "+0.78%",
-      "volumeFormatted": "$2.48B",
+      "volumeFormatted": "$2.39B",
       "direction": "Inflow",
       "positive": true,
       "note": "Traditional Inflation & Crisis Hedge"
@@ -252,7 +252,7 @@
       "icon": "🌏",
       "changePct": 0.53,
       "changeFormatted": "+0.53%",
-      "volumeFormatted": "$1.82B",
+      "volumeFormatted": "$1.81B",
       "direction": "Inflow",
       "positive": true,
       "note": "DII +₹1,272.32 Cr · FII -₹444.45 Cr"
@@ -276,7 +276,7 @@
       "icon": "🏢",
       "changePct": 0.25,
       "changeFormatted": "+0.25%",
-      "volumeFormatted": "$43.16B",
+      "volumeFormatted": "$42.71B",
       "direction": "Inflow",
       "positive": true,
       "note": "World Equity Cap: $141.30T"
@@ -286,15 +286,15 @@
       "bucket": "Crypto & Digital Assets",
       "proxy": "Total Cap $1.74T",
       "icon": "₿",
-      "changePct": -4.51,
-      "changeFormatted": "-4.51%",
-      "volumeFormatted": "$39.74B",
+      "changePct": -4.22,
+      "changeFormatted": "-4.22%",
+      "volumeFormatted": "$0.00",
       "direction": "Outflow",
       "positive": false,
-      "note": "BTC Dominance: 55.2%"
+      "note": "BTC Dominance: 55.1%"
     }
   ],
-  "flowNarrative": "Global mood is cautious — Stocks show Extreme Fear (24/100) while Crypto sits in Extreme Fear (7/100). Today, money is flowing fastest into US Tech & AI Equities (+1.26%) and Gold & Safe Havens (+0.78%), while rotating out of Crypto & Digital Assets (-4.51%).",
+  "flowNarrative": "Global mood is cautious — Stocks show Extreme Fear (24/100) while Crypto sits in Extreme Fear (6/100). Today, money is flowing fastest into US Tech & AI Equities (+1.26%) and Gold & Safe Havens (+0.78%), while rotating out of Crypto & Digital Assets (-4.22%).",
   "etfs": [
     {
       "ticker": "IBIT",
@@ -315,7 +315,7 @@
       "priceFormatted": "$40.40",
       "changePct": -1.77,
       "changeFormatted": "-1.77%",
-      "turnoverFormatted": "$268.5M",
+      "turnoverFormatted": "$267.6M",
       "dollarFlowProxyFormatted": "-$4.8M",
       "positive": false,
       "marketTime": "2026-12-11T21:00:00.000Z"
@@ -339,8 +339,8 @@
       "priceFormatted": "$53.31",
       "changePct": 1.64,
       "changeFormatted": "+1.64%",
-      "turnoverFormatted": "$308.0M",
-      "dollarFlowProxyFormatted": "+$5.1M",
+      "turnoverFormatted": "$307.9M",
+      "dollarFlowProxyFormatted": "+$5.0M",
       "positive": true,
       "marketTime": "2026-12-11T21:00:00.000Z"
     },
@@ -375,8 +375,8 @@
       "priceFormatted": "$340.79",
       "changePct": 0.78,
       "changeFormatted": "+0.78%",
-      "turnoverFormatted": "$2.48B",
-      "dollarFlowProxyFormatted": "+$19.5M",
+      "turnoverFormatted": "$2.39B",
+      "dollarFlowProxyFormatted": "+$18.8M",
       "positive": true,
       "marketTime": "2026-12-11T21:00:00.000Z"
     },
@@ -387,8 +387,8 @@
       "priceFormatted": "$705.29",
       "changePct": 0.25,
       "changeFormatted": "+0.25%",
-      "turnoverFormatted": "$43.16B",
-      "dollarFlowProxyFormatted": "+$109.6M",
+      "turnoverFormatted": "$42.71B",
+      "dollarFlowProxyFormatted": "+$108.5M",
       "positive": true,
       "marketTime": "2026-12-11T21:00:00.000Z"
     }
@@ -418,27 +418,61 @@
       "positive": true
     },
     "dxy": {
-      "price": 105.49,
+      "price": 105.5,
       "chgPct": -0.01,
-      "positive": false
+      "positive": false,
+      "pointsChange": -0.01,
+      "prevCloseFormatted": "$105.51",
+      "dayHighFormatted": "$105.58",
+      "dayLowFormatted": "$105.45",
+      "high52wFormatted": "$105.76",
+      "low52wFormatted": "$95.55",
+      "volumeFormatted": null
     },
     "oil": {
-      "price": 77.2,
-      "chgPct": -5.75,
-      "positive": false
+      "price": 77.74,
+      "chgPct": 0.7,
+      "positive": true,
+      "pointsChange": 0.54,
+      "prevCloseFormatted": "$77.20",
+      "dayHighFormatted": "$78.10",
+      "dayLowFormatted": "$76.79",
+      "high52wFormatted": "$119.48",
+      "low52wFormatted": "$54.98",
+      "volumeFormatted": "$777.8K"
     },
+    "brent": {
+      "price": 83.68,
+      "chgPct": 0.77,
+      "positive": true,
+      "pointsChange": -1.09,
+      "prevCloseFormatted": "$84.77",
+      "dayHighFormatted": "$84.08",
+      "dayLowFormatted": "$82.59",
+      "high52wFormatted": "$126.10",
+      "low52wFormatted": "$58.72",
+      "volumeFormatted": "$97.2K"
+    },
+    "brentWtiSpread": 5.94,
     "gold": {
-      "price": 3743.7,
-      "chgPct": -0.06,
-      "positive": false
+      "price": 3742.8,
+      "chgPct": -0.02,
+      "positive": false,
+      "pointsChange": -0.9,
+      "prevCloseFormatted": "$3,743.70",
+      "dayHighFormatted": "$3,770.50",
+      "dayLowFormatted": "$3,725.70",
+      "high52wFormatted": "$5,586.20",
+      "low52wFormatted": "$3,425.20",
+      "volumeFormatted": "$54.2M"
     }
   },
   "cryptoGlobal": {
     "totalMarketCap": "$1.74T",
-    "totalVolume24h": "$39.74B",
-    "marketCapChange24h": -4.51,
-    "btcDominance": "55.2%",
-    "ethDominance": "10.3%"
+    "totalVolume24h": "$0.00",
+    "marketCapChange24h": -4.22,
+    "btcDominance": "55.1%",
+    "ethDominance": "10.4%"
   },
   "centralBanks": [
     {
@@ -446,12 +480,12 @@
       "centralBank": "US Federal Reserve (FOMC)",
       "currentRate": "4.00% – 4.25%",
       "policyStance": "Neutral Calibration",
-      "metricLabel": "Market-Implied Easing Signal (3M T-Bill)",
-      "metricValue": "26%",
-      "barPct": 26,
+      "metricLabel": "Target Midpoint",
+      "metricValue": "--",
+      "barPct": 50,
       "inflationRate": "3.26% Core PCE (2026-10)",
       "growthOutlook": "4.3% Real GDP (2026-07)",
-      "context": "Official FOMC target range (as of 2026-12-13); 3M Treasury yield at 4.25%."
+      "context": "Official FOMC target range (as of latest); 3M Treasury yield at 4.25%."
     },
     {
       "id": "rbi",
@@ -471,11 +505,11 @@
       "currentRate": "2.50%",
       "policyStance": "Deposit Facility Rate",
       "metricLabel": "Real Rate vs HICP Inflation",
-      "metricValue": "-1.51%",
-      "barPct": 42,
+      "metricValue": "--",
+      "barPct": 50,
       "inflationRate": "4.01% HICP (2026-10)",
       "growthOutlook": "1.41% Real GDP (2025)",
-      "context": "Official ECB Deposit Facility Rate (2026-12-11) & Eurozone HICP."
+      "context": "Official ECB Deposit Facility Rate (latest) & Eurozone HICP."
     },
     {
       "id": "boe",
@@ -483,7 +517,7 @@
       "currentRate": "4.00%",
       "policyStance": "Official Bank Rate",
       "metricLabel": "Real Rate vs UK CPI",
-      "metricValue": "+0.58%",
+      "metricValue": "--",
       "barPct": 50,
       "inflationRate": "3.42% CPI (2025-03)",
       "growthOutlook": "1.39% Real GDP (2025)",
@@ -567,14 +601,14 @@
       }
     },
     "current": {
-      "goldUsdOz": 3743.7,
-      "goldUsdPerGram": 120.36,
-      "goldInrPer10g": 111116,
+      "goldUsdOz": 3742.8,
+      "goldUsdPerGram": 120.33,
+      "goldInrPer10g": 111090,
       "sp500": 7066.17,
       "nasdaq": 23587.96,
       "nifty50": 25921.8,
-      "btcUsd": 47688.03,
-      "btcChgPct": -0.7,
+      "btcUsd": 47732.56,
+      "btcChgPct": -0.4,
       "usdInr": 92.32,
       "indiaCpiYoY": 2.95,
       "usPceYoY": 3.26
@@ -1343,11 +1377,39 @@
       "changePct": 0.76,
       "changeFormatted": "+0.76%",
       "positive": true
+    },
+    {
+      "symbol": "XOM",
+      "rawPrice": 152.54,
+      "priceFormatted": "$152.54",
+      "openFormatted": "$154.50",
+      "dayHighFormatted": "$154.75",
+      "dayLowFormatted": "$152.26",
+      "high52wFormatted": "$188.50",
+      "low52wFormatted": "$114.61",
+      "pointsChange": -8.47,
+      "changePct": -5.26,
+      "changeFormatted": "-5.26%",
+      "positive": false
+    },
+    {
+      "symbol": "CVX",
+      "rawPrice": 198.47,
+      "priceFormatted": "$198.47",
+      "openFormatted": "$201.30",
+      "dayHighFormatted": "$202.16",
+      "dayLowFormatted": "$198.10",
+      "high52wFormatted": "$236.48",
+      "low52wFormatted": "$146.49",
+      "pointsChange": -11.61,
+      "changePct": -5.53,
+      "changeFormatted": "-5.53%",
+      "positive": false
     }
   ],
   "_meta": {
-    "btcPrice": 47688.03,
-    "btcChgPct": -0.7,
+    "btcPrice": 47732.56,
+    "btcChgPct": -0.4,
     "usdInr": 92.318,
     "sources": [
       "Alternative.me",
