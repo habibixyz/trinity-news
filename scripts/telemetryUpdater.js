@@ -239,8 +239,8 @@ async function fetchWorldBankLatest(countryCode, indicator) {
   return valid ? { value: Number(valid.value.toFixed(2)), date: String(valid.date) } : null;
 }
 
-async function fetchYahooYearlySeries(symbol) {
-  const data = await fetchJson(`https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(symbol)}?range=10y&interval=1mo`);
+async function fetchYahooYearlySeries(symbol, decimals = 2) {
+  const data = await fetchJson(`https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(symbol)}?range=max&interval=1mo`);
   const r = data?.chart?.result?.[0];
   const ts = r?.timestamp || [];
   const closes = r?.indicators?.quote?.[0]?.close || [];
@@ -248,8 +248,23 @@ async function fetchYahooYearlySeries(symbol) {
   for (let i = 0; i < ts.length; i++) {
     if (!Number.isFinite(closes[i])) continue;
     const yr = new Date(ts[i] * 1000).getUTCFullYear();
-    if (yr >= 2019 && yr <= 2030 && !byYear[yr]) {
-      byYear[yr] = Number(closes[i].toFixed(2));
+    if (yr >= 2000 && yr <= 2030 && !byYear[yr]) {
+      byYear[yr] = Number(closes[i].toFixed(decimals));
+    }
+  }
+  return byYear;
+}
+
+async function fetchFredFxYearlySeries(seriesId, decimals = 4, inv = false) {
+  const csv = await fetchText(`https://fred.stlouisfed.org/graph/fredgraph.csv?id=${encodeURIComponent(seriesId)}`);
+  const byYear = {};
+  for (const line of csv.trim().split('\n').slice(1)) {
+    const [dateStr, valStr] = line.split(',');
+    const raw = parseFloat(valStr);
+    const yr = parseInt(dateStr?.slice(0, 4), 10);
+    if (yr >= 2000 && yr <= 2030 && Number.isFinite(raw) && raw > 0 && !byYear[yr]) {
+      const val = inv ? (1 / raw) : raw;
+      byYear[yr] = Number(val.toFixed(decimals));
     }
   }
   return byYear;
@@ -259,29 +274,83 @@ async function fetchWealthBenchmarkHistory(prevBenchmarks) {
   const prevAge = prevBenchmarks?.historyUpdatedAt
     ? (Date.now() - new Date(prevBenchmarks.historyUpdatedAt).getTime())
     : Infinity;
-  if (prevBenchmarks?.history && Object.keys(prevBenchmarks.history).length >= 5 && prevAge < 12 * 3600_000) {
+  const hasHistory2000 = Boolean(prevBenchmarks?.history?.['2000']?.goldUsdOz && prevBenchmarks?.history?.['2000']?.fxPerUsd?.EUR);
+  if (hasHistory2000 && prevBenchmarks?.history && Object.keys(prevBenchmarks.history).length >= 20 && prevAge < 12 * 3600_000) {
     return { history: prevBenchmarks.history, historyUpdatedAt: prevBenchmarks.historyUpdatedAt };
   }
 
-  const keys = [
-    ['goldUsdOz', 'GC=F'],
-    ['sp500', '^GSPC'],
-    ['nasdaq', '^IXIC'],
-    ['nifty50', '^NSEI'],
-    ['sensex', '^BSESN'],
-    ['btcUsd', 'BTC-USD'],
-    ['usdInr', 'USDINR=X']
+  const yahooKeys = [
+    ['goldUsdOz', 'GC=F', 2, 'direct'],
+    ['sp500', '^GSPC', 2, 'direct'],
+    ['nasdaq', '^IXIC', 2, 'direct'],
+    ['nifty50', '^NSEI', 2, 'direct'],
+    ['sensex', '^BSESN', 2, 'direct'],
+    ['btcUsd', 'BTC-USD', 2, 'direct'],
+    ['usdInr', 'USDINR=X', 2, 'direct'],
+    ['fx_EUR', 'EURUSD=X', 4, 'inv'],
+    ['fx_GBP', 'GBPUSD=X', 4, 'inv'],
+    ['fx_AUD', 'AUDUSD=X', 4, 'inv'],
+    ['fx_SGD', 'USDSGD=X', 4, 'direct'],
+    ['fx_JPY', 'USDJPY=X', 2, 'direct'],
+    ['fx_CAD', 'USDCAD=X', 4, 'direct'],
+    ['fx_AED', 'AED=X', 4, 'direct']
   ];
-  const settled = await Promise.allSettled(keys.map(([, sym]) => fetchYahooYearlySeries(sym)));
+  const fredFxKeys = [
+    ['INR', 'DEXINUS', 2, false],
+    ['EUR', 'DEXUSEU', 4, true],
+    ['GBP', 'DEXUSUK', 4, true],
+    ['AUD', 'DEXUSAL', 4, true],
+    ['SGD', 'DEXSIUS', 4, false],
+    ['JPY', 'DEXJPUS', 2, false],
+    ['CAD', 'DEXCAUS', 4, false]
+  ];
+
+  const [yahooSettled, fredSettled] = await Promise.all([
+    Promise.allSettled(yahooKeys.map(([, sym, dec]) => fetchYahooYearlySeries(sym, dec))),
+    Promise.allSettled(fredFxKeys.map(([, id, dec, inv]) => fetchFredFxYearlySeries(id, dec, inv)))
+  ]);
+
   const history = {};
-  for (let i = 0; i < keys.length; i++) {
-    const [field] = keys[i];
-    const res = settled[i];
+  for (let i = 0; i < yahooKeys.length; i++) {
+    const [field, , dec, mode] = yahooKeys[i];
+    const res = yahooSettled[i];
+    if (res.status !== 'fulfilled' || !res.value) continue;
+    for (const [yr, rawVal] of Object.entries(res.value)) {
+      if (!history[yr]) history[yr] = {};
+      if (field.startsWith('fx_')) {
+        const code = field.slice(3);
+        const converted = (mode === 'inv' && rawVal > 0) ? (1 / rawVal) : rawVal;
+        if (!history[yr].fxPerUsd) history[yr].fxPerUsd = { USD: 1 };
+        history[yr].fxPerUsd[code] = Number(converted.toFixed(dec));
+      } else {
+        history[yr][field] = rawVal;
+      }
+    }
+  }
+
+  // Backfill earlier years (e.g. 2000-2005 before Yahoo FX history) with official FRED Fed H.10 series
+  for (let i = 0; i < fredFxKeys.length; i++) {
+    const [code] = fredFxKeys[i];
+    const res = fredSettled[i];
     if (res.status !== 'fulfilled' || !res.value) continue;
     for (const [yr, val] of Object.entries(res.value)) {
-      if (!history[yr]) history[yr] = {};
-      history[yr][field] = val;
+      if (!history[yr]) continue;
+      if (!history[yr].fxPerUsd) history[yr].fxPerUsd = { USD: 1 };
+      if (!Number.isFinite(history[yr].fxPerUsd[code])) {
+        history[yr].fxPerUsd[code] = val;
+      }
+      if (code === 'INR' && !Number.isFinite(history[yr].usdInr)) {
+        history[yr].usdInr = val;
+      }
     }
+  }
+
+  for (const yr of Object.keys(history)) {
+    if (!history[yr].fxPerUsd) history[yr].fxPerUsd = { USD: 1 };
+    history[yr].fxPerUsd.USD = 1;
+    if (history[yr].usdInr) history[yr].fxPerUsd.INR = history[yr].usdInr;
+    // AED has been officially pegged to USD at 3.6725 since Nov 1997
+    if (!history[yr].fxPerUsd.AED) history[yr].fxPerUsd.AED = 3.6725;
   }
   if (Object.keys(history).length === 0 && prevBenchmarks?.history) {
     return { history: prevBenchmarks.history, historyUpdatedAt: prevBenchmarks.historyUpdatedAt };
@@ -482,7 +551,14 @@ export async function refreshTelemetry({ force = false, maxAgeMs = 120_000 } = {
         fetchYahooQuote('GC=F'),
         fetchYahooQuote('CL=F'),
         fetchYahooQuote('BZ=F'),
-        fetchYahooQuote('DX-Y.NYB')
+        fetchYahooQuote('DX-Y.NYB'),
+        fetchYahooQuote('EURUSD=X'),
+        fetchYahooQuote('GBPUSD=X'),
+        fetchYahooQuote('AUDUSD=X'),
+        fetchYahooQuote('USDSGD=X'),
+        fetchYahooQuote('USDJPY=X'),
+        fetchYahooQuote('USDCAD=X'),
+        fetchYahooQuote('AED=X')
       ]),
       fetchText('https://fred.stlouisfed.org/graph/fredgraph.csv?id=DFEDTARL'),
       fetchText('https://fred.stlouisfed.org/graph/fredgraph.csv?id=DFEDTARU'),
@@ -1178,6 +1254,7 @@ export async function refreshTelemetry({ force = false, maxAgeMs = 120_000 } = {
     const sp500Live = wmBySymbol.get('^GSPC')?.price ?? prev?.wealthBenchmarks?.current?.sp500 ?? null;
     const nasdaqLive = wmBySymbol.get('^IXIC')?.price ?? prev?.wealthBenchmarks?.current?.nasdaq ?? null;
     const niftyLive = wmBySymbol.get('^NSEI')?.price ?? prev?.wealthBenchmarks?.current?.nifty50 ?? null;
+    const sensexLive = wmBySymbol.get('^BSESN')?.price ?? prev?.wealthBenchmarks?.current?.sensex ?? null;
     const btcLivePrice = (btcYahooRes.status === 'fulfilled' && btcYahooRes.value?.price) ? Number(btcYahooRes.value.price.toFixed(2)) : btcPrice;
     const btcChgPct = (btcYahooRes.status === 'fulfilled' && Number.isFinite(btcYahooRes.value?.dayChgPct))
       ? Number(btcYahooRes.value.dayChgPct.toFixed(2))
@@ -1185,6 +1262,27 @@ export async function refreshTelemetry({ force = false, maxAgeMs = 120_000 } = {
     const histBundle = wealthHistoryRes.status === 'fulfilled' && wealthHistoryRes.value
       ? wealthHistoryRes.value
       : { history: prev?.wealthBenchmarks?.history || {}, historyUpdatedAt: prev?.wealthBenchmarks?.historyUpdatedAt || nowIso };
+
+    const prevFx = prev?.wealthBenchmarks?.current?.fxPerUsd || {};
+    const safeInvFx = (sym, fallback, dec = 4) => {
+      const p = wmBySymbol.get(sym)?.price;
+      return (p && p > 0) ? Number((1 / p).toFixed(dec)) : (fallback ?? null);
+    };
+    const safeDirFx = (sym, fallback, dec = 4) => {
+      const p = wmBySymbol.get(sym)?.price;
+      return (p && p > 0) ? Number(p.toFixed(dec)) : (fallback ?? null);
+    };
+    const fxPerUsd = {
+      USD: 1,
+      INR: usdInr ? Number(usdInr.toFixed(2)) : (prevFx.INR ?? null),
+      EUR: safeInvFx('EURUSD=X', prevFx.EUR, 4),
+      GBP: safeInvFx('GBPUSD=X', prevFx.GBP, 4),
+      AUD: safeInvFx('AUDUSD=X', prevFx.AUD, 4),
+      AED: safeDirFx('AED=X', prevFx.AED ?? 3.6725, 4),
+      SGD: safeDirFx('USDSGD=X', prevFx.SGD, 4),
+      JPY: safeDirFx('USDJPY=X', prevFx.JPY, 2),
+      CAD: safeDirFx('USDCAD=X', prevFx.CAD, 4)
+    };
 
     const wealthBenchmarks = {
       historyUpdatedAt: histBundle.historyUpdatedAt,
@@ -1196,9 +1294,11 @@ export async function refreshTelemetry({ force = false, maxAgeMs = 120_000 } = {
         sp500: sp500Live ? Number(sp500Live.toFixed(2)) : null,
         nasdaq: nasdaqLive ? Number(nasdaqLive.toFixed(2)) : null,
         nifty50: niftyLive ? Number(niftyLive.toFixed(2)) : null,
+        sensex: sensexLive ? Number(sensexLive.toFixed(2)) : null,
         btcUsd: btcLivePrice || null,
         btcChgPct,
         usdInr: usdInr ? Number(usdInr.toFixed(2)) : null,
+        fxPerUsd,
         indiaCpiYoY: indiaCpiYoY?.yoy ?? prev?.wealthBenchmarks?.current?.indiaCpiYoY ?? null,
         usPceYoY: pceYoY?.yoy ?? prev?.wealthBenchmarks?.current?.usPceYoY ?? null
       }
