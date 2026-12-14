@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14T22:47:56.633Z",
+  "updatedAt": "2026-12-14T23:44:29.822Z",
   "kpis": [
     {
       "id": "sentiment",
@@ -31,8 +31,8 @@
     {
       "id": "derivatives-oi",
       "label": "Derivatives OI",
-      "value": "$92.96B",
-      "change": "Vol $274.34B",
+      "value": "$94.23B",
+      "change": "Vol $296.52B",
       "subtext": "Top 25 Exchanges · Live Perpetuals",
       "positive": true,
       "icon": "📈"
@@ -131,7 +131,7 @@
       "openFormatted": "25,989.15",
       "prevCloseFormatted": "25,719.45",
       "dayHighFormatted": "26,046.4",
-      "dayLowFormatted": "25,798.1",
+      "dayLowFormatted": "25,798.35",
       "high52wFormatted": "26,373.2",
       "low52wFormatted": "22,179.9",
       "pointsChange": 212.05,
@@ -177,12 +177,12 @@
       "region": "Germany",
       "priceFormatted": "25,358.32",
       "openFormatted": "25,366.17",
-      "prevCloseFormatted": "25,315.6",
+      "prevCloseFormatted": "25,605.05",
       "dayHighFormatted": "25,470.7",
       "dayLowFormatted": "25,274.05",
       "high52wFormatted": "27,001.67",
       "low52wFormatted": "21,863.81",
-      "pointsChange": 42.72,
+      "pointsChange": -246.73,
       "changePct": 0.17,
       "changeFormatted": "+0.17%",
       "positive": true
@@ -286,15 +286,15 @@
       "bucket": "Crypto & Digital Assets",
       "proxy": "Total Cap $1.70T",
       "icon": "₿",
-      "changePct": -4.94,
-      "changeFormatted": "-4.94%",
-      "volumeFormatted": "$56.61B",
+      "changePct": -4.99,
+      "changeFormatted": "-4.99%",
+      "volumeFormatted": "$59.83B",
       "direction": "Outflow",
       "positive": false,
       "note": "BTC Dominance: 53.9%"
     }
   ],
-  "flowNarrative": "Global mood is cautious — Stocks show Extreme Fear (24/100) while Crypto sits in Extreme Fear (6/100). Today, money is flowing fastest into US Treasury Bonds (20Y+) (+0.69%) and Broad Global & US Stocks (-1.11%), while rotating out of Crypto & Digital Assets (-4.94%).",
+  "flowNarrative": "Global mood is cautious — Stocks show Extreme Fear (24/100) while Crypto sits in Extreme Fear (6/100). Today, money is flowing fastest into US Treasury Bonds (20Y+) (+0.69%) and Broad Global & US Stocks (-1.11%), while rotating out of Crypto & Digital Assets (-4.99%).",
   "etfs": [
     {
       "ticker": "IBIT",
@@ -418,10 +418,10 @@
       "positive": false
     },
     "dxy": {
-      "price": 105.91,
-      "chgPct": 0.38,
+      "price": 105.93,
+      "chgPct": 0.4,
       "positive": true,
-      "pointsChange": 0.39,
+      "pointsChange": 0.42,
       "prevCloseFormatted": "$105.51",
       "dayHighFormatted": "$105.96",
       "dayLowFormatted": "$105.45",
@@ -430,47 +430,47 @@
       "volumeFormatted": null
     },
     "oil": {
-      "price": 77.31,
-      "chgPct": 0.14,
-      "positive": true,
-      "pointsChange": 0.11,
+      "price": 77.26,
+      "chgPct": -0.34,
+      "positive": false,
+      "pointsChange": 0.06,
       "prevCloseFormatted": "$77.20",
-      "dayHighFormatted": "$78.47",
-      "dayLowFormatted": "$76.78",
+      "dayHighFormatted": "$77.47",
+      "dayLowFormatted": "$77.23",
       "high52wFormatted": "$119.48",
       "low52wFormatted": "$54.98",
-      "volumeFormatted": "$13.1M"
+      "volumeFormatted": "$34.1K"
     },
     "brent": {
-      "price": 84.52,
-      "chgPct": -0.29,
+      "price": 84.5,
+      "chgPct": -0.33,
       "positive": false,
-      "pointsChange": -0.25,
+      "pointsChange": -0.27,
       "prevCloseFormatted": "$84.77",
-      "dayHighFormatted": "$84.45",
-      "dayLowFormatted": "$82.59",
+      "dayHighFormatted": "$84.50",
+      "dayLowFormatted": "$84.44",
       "high52wFormatted": "$126.10",
       "low52wFormatted": "$58.72",
-      "volumeFormatted": "$1.3M"
+      "volumeFormatted": "$929.50"
     },
-    "brentWtiSpread": 7.21,
+    "brentWtiSpread": 7.24,
     "gold": {
-      "price": 3686.5,
-      "chgPct": -1.53,
+      "price": 3676.2,
+      "chgPct": -0.36,
       "positive": false,
-      "pointsChange": -57.2,
+      "pointsChange": -67.5,
       "prevCloseFormatted": "$3,743.70",
-      "dayHighFormatted": "$3,770.50",
-      "dayLowFormatted": "$3,675.80",
+      "dayHighFormatted": "$3,687.70",
+      "dayLowFormatted": "$3,673.50",
       "high52wFormatted": "$5,586.20",
       "low52wFormatted": "$3,425.20",
-      "volumeFormatted": "$346.0M"
+      "volumeFormatted": "$5.8M"
     }
   },
   "cryptoGlobal": {
     "totalMarketCap": "$1.70T",
-    "totalVolume24h": "$56.61B",
-    "marketCapChange24h": -4.94,
+    "totalVolume24h": "$59.83B",
+    "marketCapChange24h": -4.99,
     "btcDominance": "53.9%",
     "ethDominance": "9.9%"
   },
@@ -480,12 +480,12 @@
       "centralBank": "US Federal Reserve (FOMC)",
       "currentRate": "4.00% – 4.25%",
       "policyStance": "Neutral Calibration",
-      "metricLabel": "Market-Implied Easing Signal (3M T-Bill)",
-      "metricValue": "22%",
-      "barPct": 22,
+      "metricLabel": "Target Midpoint",
+      "metricValue": "--",
+      "barPct": 50,
       "inflationRate": "3.26% Core PCE (2026-10)",
       "growthOutlook": "4.3% Real GDP (2026-07)",
-      "context": "Official FOMC target range (as of 2026-12-14); 3M Treasury yield at 4.26%."
+      "context": "Official FOMC target range (as of latest); 3M Treasury yield at 4.26%."
     },
     {
       "id": "rbi",
@@ -505,11 +505,11 @@
       "currentRate": "2.50%",
       "policyStance": "Deposit Facility Rate",
       "metricLabel": "Real Rate vs HICP Inflation",
-      "metricValue": "-1.51%",
-      "barPct": 42,
+      "metricValue": "--",
+      "barPct": 50,
       "inflationRate": "4.01% HICP (2026-10)",
       "growthOutlook": "1.41% Real GDP (2025)",
-      "context": "Official ECB Deposit Facility Rate (2026-12-14) & Eurozone HICP."
+      "context": "Official ECB Deposit Facility Rate (latest) & Eurozone HICP."
     },
     {
       "id": "boe",
@@ -517,7 +517,7 @@
       "currentRate": "4.00%",
       "policyStance": "Official Bank Rate",
       "metricLabel": "Real Rate vs UK CPI",
-      "metricValue": "+0.58%",
+      "metricValue": "--",
       "barPct": 50,
       "inflationRate": "3.42% CPI (2025-03)",
       "growthOutlook": "1.39% Real GDP (2025)",
@@ -1048,15 +1048,27 @@
       }
     },
     "current": {
-      "goldUsdOz": 3686.5,
-      "goldUsdPerGram": 118.52,
-      "goldInrPer10g": 109243,
+      "goldUsdOz": 3676.2,
+      "goldUsdPerGram": 118.19,
+      "goldInrPer10g": 108938,
       "sp500": 6984.58,
       "nasdaq": 23308.75,
       "nifty50": 25931.5,
-      "btcUsd": 45226.92,
-      "btcChgPct": -5.41,
+      "sensex": 84350.42,
+      "btcUsd": 45689.36,
+      "btcChgPct": -3.95,
       "usdInr": 92.17,
+      "fxPerUsd": {
+        "USD": 1,
+        "INR": 92.17,
+        "EUR": 0.9307,
+        "GBP": 0.7783,
+        "AUD": 1.5494,
+        "AED": 3.673,
+        "SGD": 1.2992,
+        "JPY": 161.81,
+        "CAD": null
+      },
       "indiaCpiYoY": 2.95,
       "usPceYoY": 3.26
     }
@@ -1855,8 +1867,8 @@
     }
   ],
   "_meta": {
-    "btcPrice": 45226.92,
-    "btcChgPct": -5.41,
+    "btcPrice": 45689.36,
+    "btcChgPct": -3.95,
     "usdInr": 92.17,
     "sources": [
       "Alternative.me",

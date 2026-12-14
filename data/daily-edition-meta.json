@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-14T21:07:14.031Z",
-  "formattedDate": "Tuesday, December 15, 2026",
-  "articleCount": 986,
-  "newArticlesAdded": 28,
-  "trendingCount": 361,
+  "generatedAt": "2026-12-14T23:46:34.959Z",
+  "formattedDate": "Monday, December 14, 2026",
+  "articleCount": 971,
+  "newArticlesAdded": 26,
+  "trendingCount": 358,
   "desks": [
     {
       "desk": "Trending & Market Movers",
@@ -11,7 +11,7 @@
     },
     {
       "desk": "AI & Frontier Tech",
-      "count": 1
+      "count": 2
     },
     {
       "desk": "Stocks & Equities",
@@ -43,7 +43,7 @@
     },
     {
       "desk": "Commercial Real Estate",
-      "count": 2
+      "count": 1
     },
     {
       "desk": "Banking & Global Fintech",
@@ -51,7 +51,7 @@
     },
     {
       "desk": "Policy & Rate Cuts",
-      "count": 2
+      "count": 0
     },
     {
       "desk": "India News",
