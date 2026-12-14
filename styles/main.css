@@ -9562,14 +9562,30 @@ body.sidebar-collapsed .topbar-brand {
   border-radius: 10px;
   border: 1px solid var(--border-subtle);
   background: var(--bg-card);
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow: hidden;
 }
 
 .crypto-partner-strip-head {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.4rem;
   margin-bottom: 0.55rem;
+  min-width: 0;
+}
+
+.crypto-partner-strip-head .partner-badge {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.crypto-partner-strip-head .partner-disclosure-link {
+  flex-shrink: 0;
+  white-space: nowrap;
 }
 
 .crypto-partner-strip-grid {
@@ -9665,30 +9681,45 @@ body.sidebar-collapsed .topbar-brand {
 @media (max-width: 640px) {
   .crypto-partner-strip {
     margin: 0.75rem 0 1rem;
-    padding: 0.62rem 0.72rem;
+    padding: 0.58rem 0.65rem;
+  }
+
+  .crypto-partner-strip-head .partner-badge,
+  .crypto-partner-strip-head .partner-disclosure-link {
+    font-size: 0.56rem;
+    letter-spacing: 0.03em;
+  }
+
+  .partner-disc-long {
+    display: none;
   }
 
   .crypto-partner-strip-grid {
     grid-template-columns: 1fr;
-    gap: 0.42rem;
+    gap: 0.4rem;
   }
 
   .crypto-mini-partner {
-    padding: 0.48rem 0.58rem;
-    gap: 0.55rem;
+    padding: 0.45rem 0.52rem;
+    gap: 0.48rem;
   }
 
   .crypto-mini-icon {
-    width: 32px;
-    height: 32px;
+    width: 30px;
+    height: 30px;
   }
 
   .crypto-mini-title {
-    font-size: 0.78rem;
+    font-size: 0.75rem;
   }
 
   .crypto-mini-sub {
-    font-size: 0.65rem;
+    font-size: 0.64rem;
+  }
+
+  .crypto-mini-cta {
+    padding: 0.28rem 0.48rem;
+    font-size: 0.64rem;
   }
 }
 

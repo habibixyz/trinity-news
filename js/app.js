@@ -2306,20 +2306,20 @@ class TrinityMarketsApp {
     const cleanSym = this.escapeHtml(String(symbol || '').replace(/-USD$|-INR$/i, ''));
     const hasSym = !!cleanSym && this.isCoreBinanceAsset(symbol);
     const binanceTitle = hasSym ? `Trade ${cleanSym} on Binance` : 'Trade Crypto on Binance';
-    const ledgerTitle = cleanSym ? `Store ${cleanSym} Offline on Ledger` : 'Cold Storage With Ledger';
+    const ledgerTitle = cleanSym ? `Store ${cleanSym} on Ledger` : 'Cold Storage on Ledger';
 
     return `
       <aside class="crypto-partner-strip" aria-label="Crypto Execution and Self-Custody Partners">
         <div class="crypto-partner-strip-head">
-          <span class="partner-badge">CRYPTO INFRASTRUCTURE &bull; SPONSORED</span>
-          <a href="/disclaimer.html" class="partner-disclosure-link">Affiliate Disclosure</a>
+          <span class="partner-badge">PARTNER TOOLS &bull; SPONSORED</span>
+          <a href="/disclaimer.html" class="partner-disclosure-link"><span class="partner-disc-long">Affiliate </span>Disclosure</a>
         </div>
         <div class="crypto-partner-strip-grid">
           <a href="https://www.binance.com/en/join?ref=59466101" target="_blank" rel="sponsored noopener noreferrer" class="crypto-mini-partner">
             <div class="crypto-mini-icon is-binance" aria-hidden="true">${this.renderBinanceLogoSvg(22)}</div>
             <div class="crypto-mini-copy">
               <div class="crypto-mini-title">${binanceTitle}</div>
-              <div class="crypto-mini-sub">Global Spot &amp; Futures exchange liquidity</div>
+              <div class="crypto-mini-sub">Spot &amp; futures liquidity</div>
             </div>
             <span class="crypto-mini-cta">Open &rarr;</span>
           </a>
@@ -2327,7 +2327,7 @@ class TrinityMarketsApp {
             <div class="crypto-mini-icon is-ledger" aria-hidden="true">${this.renderLedgerLogoSvg(20)}</div>
             <div class="crypto-mini-copy">
               <div class="crypto-mini-title">${ledgerTitle}</div>
-              <div class="crypto-mini-sub">Hardware wallet self-custody security</div>
+              <div class="crypto-mini-sub">Hardware cold storage</div>
             </div>
             <span class="crypto-mini-cta is-subtle">Ledger &rarr;</span>
           </a>
