@@ -127,7 +127,7 @@ class TrinityMarketsApp {
       this.scraperService.start();
       setInterval(() => {
         if (typeof document !== 'undefined' && document.hidden) return;
-        this.loadGeminiArticles().catch(() => { });
+        this.loadGeminiArticles(true).catch(() => { });
       }, 5 * 60 * 1000);
     } catch (e) {
       console.warn('[TRINITY] Service start note:', e);
@@ -192,13 +192,16 @@ class TrinityMarketsApp {
    * Load Gemini-generated articles. Uses date-keyed cache (today's edition)
    * or triggers fresh 100-article generation pipeline with progress UI.
    */
-  async loadGeminiArticles() {
+  async loadGeminiArticles(isBackgroundSync = false) {
     // 1. First: fetch tiny meta (1.5 KB) to get the live edition version tag, then load lightweight index (~740 KB / ~180 KB gz)
     let versionTag = '';
     try {
       const metaRes = await fetch('./data/daily-edition-meta.json?_t=' + Date.now(), { cache: 'no-store' });
       if (metaRes.ok) {
         const meta = await metaRes.json();
+        if (isBackgroundSync && this._fullEditionLoaded && meta.generatedAt && meta.generatedAt === this.state.lastEditionTimestamp) {
+          return;
+        }
         this.state.lastEditionTimestamp = meta.generatedAt || null;
         versionTag = meta.generatedAt || '';
         if (meta.trendingCount) {
@@ -209,17 +212,25 @@ class TrinityMarketsApp {
 
     const cacheSuffix = versionTag ? `?v=${encodeURIComponent(versionTag)}` : `?_t=${Date.now()}`;
     const applyLoadedEdition = (edition, fromFull = false) => {
+      if (!fromFull && this._fullEditionLoaded && versionTag && versionTag === this._loadedFullVersion) {
+        return;
+      }
       this.state.aiArticles = edition;
       this.state.aiArticlesLoading = false;
       this.invalidateArticlesCache();
-      if (fromFull) this._fullEditionLoaded = true;
+      this._fullEditionLoaded = !!fromFull;
+      if (fromFull && versionTag) this._loadedFullVersion = versionTag;
       this.updateArticleCountBadge(edition.length);
       try {
         // Keep only a compact 30-story offline snapshot so we never freeze the phone main thread
         localStorage.setItem('trinity_ai_articles_v3', JSON.stringify(edition.slice(0, 30)));
       } catch { }
       this.startAutonomousLiveWatcher();
-      this.reRenderCurrentRoute();
+      // Do not interrupt an article view that is already hydrated unless full edition changed
+      const curRoute = this.state.currentRoute || '';
+      if (!curRoute.startsWith('article/') || !document.getElementById('readerProseContent')?.textContent?.trim()) {
+        this.reRenderCurrentRoute();
+      }
     };
 
     try {
@@ -273,7 +284,10 @@ class TrinityMarketsApp {
   }
 
   async ensureFullEditionLoaded() {
-    if (this._fullEditionLoaded) return this.state.aiArticles;
+    if (this._fullEditionLoaded && Array.isArray(this.state.aiArticles) && this.state.aiArticles.some(a => a && a.content)) {
+      return this.state.aiArticles;
+    }
+    this._fullEditionLoaded = false;
     if (this._fullEditionPromise) return this._fullEditionPromise;
 
     const versionTag = this.state.lastEditionTimestamp;
@@ -286,6 +300,7 @@ class TrinityMarketsApp {
         if (!Array.isArray(fullList) || fullList.length === 0) return this.state.aiArticles;
         this.state.aiArticles = fullList;
         this._fullEditionLoaded = true;
+        if (versionTag) this._loadedFullVersion = versionTag;
         this.invalidateArticlesCache();
         return fullList;
       } catch {
@@ -2590,9 +2605,28 @@ class TrinityMarketsApp {
     return '';
   }
 
+  async hydrateArticleBodyFromStaticHtml(slug) {
+    if (!slug) return '';
+    try {
+      const res = await fetch(`./news/${encodeURIComponent(slug)}.html`, { cache: 'no-store' });
+      if (!res.ok) return '';
+      const html = await res.text();
+      if (typeof DOMParser !== 'undefined') {
+        const doc = new DOMParser().parseFromString(html, 'text/html');
+        const bodyEl = doc.querySelector('.article-body');
+        if (bodyEl && bodyEl.innerHTML.trim()) return bodyEl.innerHTML;
+      }
+      const m = html.match(/<div class="article-body"[^>]*>([\s\S]*?)<\/div>\s*(?:<aside|<section|<footer|<\/article>)/i);
+      return m ? m[1] : '';
+    } catch {
+      return '';
+    }
+  }
+
   async renderArticleView(slug) {
     const container = document.getElementById('standaloneArticleContainer');
     if (!container) return;
+    const renderToken = (this._articleRenderSeq = (this._articleRenderSeq || 0) + 1);
 
     const rawTarget = decodeURIComponent(slug || '').toLowerCase().trim();
     const normTarget = rawTarget.replace(/[^a-z0-9]/g, '');
@@ -2629,12 +2663,13 @@ class TrinityMarketsApp {
       `;
       try {
         await this.articlesLoadPromise;
+        if (renderToken !== this._articleRenderSeq) return;
         all = this.getAllArticles();
         article = findMatch(all) || findArticleBySlugOrId(slug, this.scraperService ? this.scraperService.getArticles() : [], this.state.aiArticles || []);
       } catch (e) { }
     }
 
-    // Hydrate full article body from daily-edition.json if loaded via lightweight index
+    // Fast 14 KB static article hydration first, then fallback to full daily-edition.json
     if (!article || !article.content) {
       container.innerHTML = `
         <div style="text-align: center; padding: 6rem 1rem;">
@@ -2642,12 +2677,30 @@ class TrinityMarketsApp {
           <div style="font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.1em; color: var(--text-muted); text-transform: uppercase;">Loading Full Dispatch...</div>
         </div>
       `;
-      try {
-        await this.ensureFullEditionLoaded();
-        all = this.getAllArticles();
-        article = findMatch(all) || findArticleBySlugOrId(slug, this.scraperService ? this.scraperService.getArticles() : [], this.state.aiArticles || []) || article;
-      } catch (e) { }
+      if (article && !article.content) {
+        const staticBody = await this.hydrateArticleBodyFromStaticHtml(article.slug || slug);
+        if (renderToken !== this._articleRenderSeq) return;
+        if (staticBody) {
+          article.content = staticBody;
+          this.ensureFullEditionLoaded().catch(() => { });
+        }
+      }
+      if (!article || !article.content) {
+        try {
+          await this.ensureFullEditionLoaded();
+          if (renderToken !== this._articleRenderSeq) return;
+          all = this.getAllArticles();
+          article = findMatch(all) || findArticleBySlugOrId(slug, this.scraperService ? this.scraperService.getArticles() : [], this.state.aiArticles || []) || article;
+          if (article && !article.content) {
+            const fallbackBody = await this.hydrateArticleBodyFromStaticHtml(article.slug || slug);
+            if (renderToken !== this._articleRenderSeq) return;
+            if (fallbackBody) article.content = fallbackBody;
+          }
+        } catch (e) { }
+      }
     }
+
+    if (renderToken !== this._articleRenderSeq) return;
 
     if (!article) {
       container.innerHTML = `
@@ -2783,7 +2836,7 @@ class TrinityMarketsApp {
 
           <!-- Article Body -->
           <div class="reader-article-prose" id="readerProseContent">
-            ${this.cleanProseContent(article.content)}
+            ${this.cleanProseContent(article.content) || `<p class="lead-para">${this.escapeHtml(article.subtitle || '')}</p><p style="color:var(--text-muted);font-size:0.88rem;">Full dispatch body is syncing. <button type="button" class="action-btn" onclick="window.trinityApp.renderArticleView('${this.escapeHtml(article.slug || article.id)}')">Reload Dispatch</button></p>`}
           </div>
 
           <!-- Contextual Partner Resource (Sponsored) -->
@@ -6937,6 +6990,7 @@ ${lt.flowNarrative ? `**Today's Global Market Context**: ${lt.flowNarrative}\n` 
     if (!articles || articles.length === 0) return;
     this.state.aiArticles = articles;
     this.state.aiArticlesLoading = false;
+    this._fullEditionLoaded = Boolean(articles.some(a => a && a.content));
     this.invalidateArticlesCache();
 
     const source = meta.fromCache ? 'cache' : 'Gemini AI';
