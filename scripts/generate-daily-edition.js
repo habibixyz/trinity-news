@@ -1305,7 +1305,7 @@ function buildStaticPartnerHtml(a) {
   const mentionsTax = /\b(tax|irs|capital gains|filing|audit|compliance|accounting|report)\b/i.test(text);
 
   if (isCryptoDesk || mentionsCrypto || (isTaxOrFinanceDesk && mentionsTax)) {
-    const mentionsCustody = /\b(wallet|self-custody|cold storage|hack|breach|ledger|seed phrase|quantum)\b/i.test(text);
+    const mentionsCustody = /\b(wallet|self-custody|cold storage|hack|breach|ledger|trezor|seed phrase|quantum)\b/i.test(text);
     const useCoinLedger = (mentionsTax && !mentionsCustody) || (!mentionsCustody && ((a.slug || a.id || '').length % 2 === 1));
     if (useCoinLedger) {
       return `
@@ -1323,6 +1323,23 @@ function buildStaticPartnerHtml(a) {
           <p class="partner-tool-desc">Import trades automatically and generate tax reports fast. Use code <strong>CRYPTOTAX10</strong> for <strong>10% off</strong>. TRINITY9 may earn a commission at no extra cost to you.</p>
         </div>
         <a href="https://coinledger.io?fpr=trinity9" target="_blank" rel="sponsored noopener noreferrer" class="partner-cta-btn">Get 10% Off &rarr;</a>
+      </div>
+    </aside>`;
+    }
+    const useTrezor = !/\bledger\b/i.test(text) && (/\b(trezor|bitcoin|btc)\b/i.test(text) || ((a.slug || a.id || '').length % 2 === 0));
+    if (useTrezor) {
+      return `
+    <aside class="partner-tool-card" aria-label="Trezor Cold Storage Partner">
+      <div class="partner-tool-top">
+        <span class="partner-badge">PARTNER RESOURCE &bull; SPONSORED</span>
+        <a href="/disclaimer.html" class="partner-disclosure-link">Affiliate Disclosure</a>
+      </div>
+      <div class="partner-tool-body">
+        <div class="partner-tool-copy">
+          <div class="partner-tool-title">Secure Your Bitcoin &amp; Crypto Offline with Trezor</div>
+          <p class="partner-tool-desc">Open-source Trezor hardware wallets isolate your recovery seed offline away from exchange risk. TRINITY9 may earn a commission at no extra cost to you.</p>
+        </div>
+        <a href="https://affil.trezor.io/aff_c?offer_id=133&amp;aff_id=847256" target="_blank" rel="sponsored noopener noreferrer" class="partner-cta-btn">Explore Trezor &rarr;</a>
       </div>
     </aside>`;
     }

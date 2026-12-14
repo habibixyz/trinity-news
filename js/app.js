@@ -2285,13 +2285,18 @@ class TrinityMarketsApp {
   isCoreBinanceAsset(symbol = '') {
     const base = String(symbol || '').replace(/-USD$|-INR$/i, '').toUpperCase();
     const core = new Set([
-      'BTC', 'ETH', 'USDT', 'USDC', 'FDUSD', 'BNB', 'XRP', 'SOL', 'DOGE', 'ADA', 'TRX',
+      'BTC', 'ETH', 'BNB', 'XRP', 'SOL', 'DOGE', 'ADA', 'TRX',
       'AVAX', 'TON', 'SHIB', 'LINK', 'DOT', 'SUI', 'XLM', 'HBAR', 'LTC', 'BCH', 'UNI',
       'NEAR', 'APT', 'PEPE', 'AAVE', 'ARB', 'OP', 'ATOM', 'FIL', 'ICP', 'VET', 'INJ',
       'SEI', 'RENDER', 'FET', 'TAO', 'ENA', 'WLD', 'BONK', 'FLOKI', 'TIA', 'IMX', 'GRT',
       'ALGO', 'RUNE', 'MKR', 'LDO', 'CRV', 'CAKE', 'PENGU', 'TRUMP'
     ]);
     return core.has(base);
+  }
+
+  isStablecoinSymbol(symbol = '') {
+    const base = String(symbol || '').replace(/-USD$|-INR$/i, '').toUpperCase();
+    return new Set(['USDT', 'USDC', 'FDUSD', 'DAI', 'USDS', 'TUSD', 'PYUSD', 'USDE', 'BUSD']).has(base);
   }
 
   renderBinanceLogoSvg(size = 24) {
@@ -2302,35 +2307,119 @@ class TrinityMarketsApp {
     return `<svg width="${size}" height="${size}" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="10" y="7" width="19" height="34" rx="3.5" stroke="#10b981" stroke-width="2.4"/><rect x="14.5" y="13" width="10" height="10" rx="1.5" stroke="#34d399" stroke-width="1.8"/><circle cx="19.5" cy="32" r="2.2" fill="#10b981"/><path d="M29 22H35C36.6 22 38 23.4 38 25V36C38 37.6 36.6 39 35 39H26" stroke="#6ee7b7" stroke-width="2" stroke-linecap="round"/></svg>`;
   }
 
-  renderCryptoPartnersStripHtml(symbol = '') {
-    const cleanSym = this.escapeHtml(String(symbol || '').replace(/-USD$|-INR$/i, ''));
-    const hasSym = !!cleanSym && this.isCoreBinanceAsset(symbol);
-    const binanceTitle = hasSym ? `Trade ${cleanSym} on Binance` : 'Trade Crypto on Binance';
-    const ledgerTitle = cleanSym ? `Store ${cleanSym} on Ledger` : 'Cold Storage on Ledger';
+  renderTrezorLogoSvg(size = 22) {
+    return `<svg width="${size}" height="${size}" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M17 19V14C17 10.1 20.1 7 24 7C27.9 7 31 10.1 31 14V19" stroke="#10b981" stroke-width="2.8" stroke-linecap="round"/><path d="M12 19H36V32.5L24 41L12 32.5V19Z" stroke="#34d399" stroke-width="2.4" stroke-linejoin="round"/><rect x="21.5" y="24" width="5" height="7" rx="1.2" fill="#10b981"/></svg>`;
+  }
 
+  buildMiniPartnerCardHtml(kind, symbol = '') {
+    const rawClean = String(symbol || '').replace(/-USD$|-INR$|\.NS$/i, '');
+    const cleanSym = this.escapeHtml(rawClean);
+    const nonStable = !!cleanSym && !this.isStablecoinSymbol(symbol);
+    if (kind === 'binance') {
+      const title = nonStable && this.isCoreBinanceAsset(symbol) ? `Trade ${cleanSym} on Binance` : 'Trade Crypto on Binance';
+      return `
+        <a href="https://www.binance.com/en/join?ref=59466101" target="_blank" rel="sponsored noopener noreferrer" class="crypto-mini-partner">
+          <div class="crypto-mini-icon is-binance" aria-hidden="true">${this.renderBinanceLogoSvg(22)}</div>
+          <div class="crypto-mini-copy">
+            <div class="crypto-mini-title">${title}</div>
+            <div class="crypto-mini-sub">Spot &amp; futures liquidity</div>
+          </div>
+          <span class="crypto-mini-cta">Open &rarr;</span>
+        </a>
+      `;
+    }
+    if (kind === 'trezor') {
+      const trezorOfferId = rawClean.toUpperCase() === 'BTC' ? '235' : '133';
+      const title = nonStable ? `Store ${cleanSym} on Trezor` : 'Trezor Hardware Wallet';
+      return `
+        <a href="https://affil.trezor.io/aff_c?offer_id=${trezorOfferId}&aff_id=847256" target="_blank" rel="sponsored noopener noreferrer" class="crypto-mini-partner">
+          <div class="crypto-mini-icon is-trezor" aria-hidden="true">${this.renderTrezorLogoSvg(20)}</div>
+          <div class="crypto-mini-copy">
+            <div class="crypto-mini-title">${title}</div>
+            <div class="crypto-mini-sub">Open-source cold storage</div>
+          </div>
+          <span class="crypto-mini-cta is-subtle">Trezor &rarr;</span>
+        </a>
+      `;
+    }
+    if (kind === 'ledger') {
+      const title = nonStable ? `Store ${cleanSym} on Ledger` : 'Cold Storage on Ledger';
+      return `
+        <a href="https://shop.ledger.com/?r=60993ea1317a&tracker=trinity9" target="_blank" rel="sponsored noopener noreferrer" class="crypto-mini-partner">
+          <div class="crypto-mini-icon is-ledger" aria-hidden="true">${this.renderLedgerLogoSvg(20)}</div>
+          <div class="crypto-mini-copy">
+            <div class="crypto-mini-title">${title}</div>
+            <div class="crypto-mini-sub">Hardware cold storage</div>
+          </div>
+          <span class="crypto-mini-cta is-subtle">Ledger &rarr;</span>
+        </a>
+      `;
+    }
+    const tvTitle = cleanSym ? `Analyze ${cleanSym} on TradingView` : 'Pro Charts on TradingView';
     return `
-      <aside class="crypto-partner-strip" aria-label="Crypto Execution and Self-Custody Partners">
+      <a href="https://www.tradingview.com/?aff_id=1177343&aff_sub=ticker_footer&source=trinity9" target="_blank" rel="sponsored noopener noreferrer" class="crypto-mini-partner">
+        <div class="crypto-mini-icon is-tv" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="6" y="8" width="36" height="32" rx="4" fill="#111827" stroke="#10b981" stroke-width="2.4"/><path d="M13 30L20 22L26 26L35 16" stroke="#34d399" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="crypto-mini-copy">
+          <div class="crypto-mini-title">${tvTitle}</div>
+          <div class="crypto-mini-sub">Full indicators &amp; $15 plan credit</div>
+        </div>
+        <span class="crypto-mini-cta">Chart &rarr;</span>
+      </a>
+    `;
+  }
+
+  renderCryptoPartnersStripHtml(symbol = '', mode = 'charts') {
+    if (mode === 'ticker-binance') {
+      return `
+        <aside class="crypto-partner-strip is-single" aria-label="Binance Exchange Partner">
+          <div class="crypto-partner-strip-head">
+            <span class="partner-badge">EXCHANGE PARTNER &bull; SPONSORED</span>
+            <a href="/disclaimer.html" class="partner-disclosure-link"><span class="partner-disc-long">Affiliate </span>Disclosure</a>
+          </div>
+          <div class="crypto-partner-strip-grid is-one">
+            ${this.buildMiniPartnerCardHtml('binance', symbol)}
+          </div>
+        </aside>
+      `;
+    }
+    if (mode === 'ticker-custody') {
+      return `
+        <aside class="crypto-partner-strip" aria-label="Self-Custody Hardware Wallets" style="margin-top: 1.5rem;">
+          <div class="crypto-partner-strip-head">
+            <span class="partner-badge">SELF-CUSTODY WALLETS &bull; SPONSORED</span>
+            <a href="/disclaimer.html" class="partner-disclosure-link"><span class="partner-disc-long">Affiliate </span>Disclosure</a>
+          </div>
+          <div class="crypto-partner-strip-grid">
+            ${this.buildMiniPartnerCardHtml('trezor', symbol)}
+            ${this.buildMiniPartnerCardHtml('ledger', symbol)}
+          </div>
+        </aside>
+      `;
+    }
+    if (mode === 'ticker-tradingview') {
+      return `
+        <aside class="crypto-partner-strip is-single" aria-label="TradingView Pro Charting" style="margin-top: 1.5rem;">
+          <div class="crypto-partner-strip-head">
+            <span class="partner-badge">CHARTING PARTNER &bull; SPONSORED</span>
+            <a href="/disclaimer.html" class="partner-disclosure-link"><span class="partner-disc-long">Affiliate </span>Disclosure</a>
+          </div>
+          <div class="crypto-partner-strip-grid is-one">
+            ${this.buildMiniPartnerCardHtml('tradingview', symbol)}
+          </div>
+        </aside>
+      `;
+    }
+    return `
+      <aside class="crypto-partner-strip" aria-label="Crypto Exchange and Self-Custody Partners">
         <div class="crypto-partner-strip-head">
-          <span class="partner-badge">PARTNER TOOLS &bull; SPONSORED</span>
+          <span class="partner-badge">CRYPTO PARTNERS &bull; SPONSORED</span>
           <a href="/disclaimer.html" class="partner-disclosure-link"><span class="partner-disc-long">Affiliate </span>Disclosure</a>
         </div>
         <div class="crypto-partner-strip-grid">
-          <a href="https://www.binance.com/en/join?ref=59466101" target="_blank" rel="sponsored noopener noreferrer" class="crypto-mini-partner">
-            <div class="crypto-mini-icon is-binance" aria-hidden="true">${this.renderBinanceLogoSvg(22)}</div>
-            <div class="crypto-mini-copy">
-              <div class="crypto-mini-title">${binanceTitle}</div>
-              <div class="crypto-mini-sub">Spot &amp; futures liquidity</div>
-            </div>
-            <span class="crypto-mini-cta">Open &rarr;</span>
-          </a>
-          <a href="https://shop.ledger.com/?r=60993ea1317a&tracker=trinity9" target="_blank" rel="sponsored noopener noreferrer" class="crypto-mini-partner">
-            <div class="crypto-mini-icon is-ledger" aria-hidden="true">${this.renderLedgerLogoSvg(20)}</div>
-            <div class="crypto-mini-copy">
-              <div class="crypto-mini-title">${ledgerTitle}</div>
-              <div class="crypto-mini-sub">Hardware cold storage</div>
-            </div>
-            <span class="crypto-mini-cta is-subtle">Ledger &rarr;</span>
-          </a>
+          ${this.buildMiniPartnerCardHtml('binance', symbol)}
+          ${this.buildMiniPartnerCardHtml('trezor', symbol)}
         </div>
       </aside>
     `;
@@ -2371,7 +2460,7 @@ class TrinityMarketsApp {
     const mentionsTax = /\b(tax|irs|capital gains|filing|audit|compliance|accounting|report)\b/i.test(text);
 
     if (isCryptoDesk || mentionsCrypto || (isTaxOrFinanceDesk && mentionsTax)) {
-      const mentionsCustody = /\b(wallet|self-custody|cold storage|hack|breach|ledger|seed phrase|quantum)\b/i.test(text);
+      const mentionsCustody = /\b(wallet|self-custody|cold storage|hack|breach|ledger|trezor|seed phrase|quantum)\b/i.test(text);
       const mentionsExchangeTrade = /\b(binance|exchange|spot|futures|trading|rally|surge|dip|price|altcoin|solana|xrp|etf|liquidity|volume)\b/i.test(text);
       if (!mentionsTax && !mentionsCustody && mentionsExchangeTrade) {
         return this.renderBinancePartnerCardHtml('Crypto');
@@ -2401,6 +2490,30 @@ class TrinityMarketsApp {
               </div>
               <a href="https://coinledger.io?fpr=trinity9" target="_blank" rel="sponsored noopener noreferrer" class="partner-cta-btn">
                 Get 10% Off &rarr;
+              </a>
+            </div>
+          </aside>
+        `;
+      }
+
+      const useTrezor = !/\bledger\b/i.test(text) && (/\b(trezor|bitcoin|btc)\b/i.test(text) || ((article.slug || article.id || '').length % 2 === 0));
+      if (useTrezor) {
+        return `
+          <aside class="partner-tool-card" aria-label="Trezor Cold Storage Partner">
+            <div class="partner-tool-top">
+              <span class="partner-badge">PARTNER RESOURCE &bull; SPONSORED</span>
+              <a href="/disclaimer.html" class="partner-disclosure-link">Affiliate Disclosure</a>
+            </div>
+            <div class="partner-tool-body">
+              <div class="partner-tool-thumb" aria-hidden="true">
+                ${this.renderTrezorLogoSvg(32)}
+              </div>
+              <div class="partner-tool-copy">
+                <div class="partner-tool-title">Secure Your Bitcoin &amp; Crypto Offline with Trezor</div>
+                <p class="partner-tool-desc">Open-source Trezor hardware wallets isolate your recovery seed offline away from exchange risk. TRINITY9 may earn a commission at no extra cost.</p>
+              </div>
+              <a href="https://affil.trezor.io/aff_c?offer_id=133&aff_id=847256" target="_blank" rel="sponsored noopener noreferrer" class="partner-cta-btn">
+                Explore Trezor &rarr;
               </a>
             </div>
           </aside>
@@ -3547,17 +3660,7 @@ class TrinityMarketsApp {
     return fallback;
   }
 
-  /* ==================== PAGE VIEW 4: Dedicated Pro Charts & Market Screener Workstation ==================== */
-  renderMarketsView() {
-    const container = document.getElementById('marketsPageContainer') || document.getElementById('terminalPageContainer');
-    if (!container) return;
-
-    const rawData = this.marketService ? this.marketService.getMarkets() : MARKET_DATA;
-    const primaryTab = this.state.chartsPrimaryTab || 'Crypto';
-    const subFilter = this.state.terminalCategory || 'All';
-    const query = (this.state.terminalSearchQuery || '').toLowerCase().trim();
-    const watchlist = this.state.watchlist || [];
-
+  getChartsTabData(rawData = [], primaryTab = 'Crypto') {
     const cryptoItems = rawData
       .filter(i => i.category === 'Crypto')
       .sort((a, b) => (a.rank || 999) - (b.rank || 999))
@@ -3575,9 +3678,30 @@ class TrinityMarketsApp {
         const ob = ord[b.symbol] ?? (b.rank || 999);
         return oa - ob;
       });
-    this._lastRenderedCryptoCount = cryptoItems.length;
-
     const tabPool = primaryTab === 'Stocks' ? stockItems : (primaryTab === 'India' ? indiaItems : cryptoItems);
+    return { cryptoItems, stockItems, indiaItems, tabPool };
+  }
+
+  formatAssetDisplayPrice(m, primaryTab = '') {
+    const useInr = primaryTab === 'Crypto' && this.state.cryptoCurrency === 'INR' && m.rawPrice && this.marketService;
+    const rawDisp = useInr ? this.marketService.formatInrPrice(m.rawPrice) : (m.value || '--');
+    if (rawDisp.startsWith('$') || rawDisp.startsWith('₹') || m.symbol === 'SENSEX' || m.symbol === 'NIFTY50') return rawDisp;
+    return (m.category === 'India' || m.symbol.includes('INR')) ? `₹${rawDisp}` : `$${rawDisp}`;
+  }
+
+  /* ==================== PAGE VIEW 4: Dedicated Pro Charts & Market Screener Workstation ==================== */
+  renderMarketsView() {
+    const container = document.getElementById('marketsPageContainer') || document.getElementById('terminalPageContainer');
+    if (!container) return;
+
+    const rawData = this.marketService ? this.marketService.getMarkets() : MARKET_DATA;
+    const primaryTab = this.state.chartsPrimaryTab || 'Crypto';
+    const subFilter = this.state.terminalCategory || 'All';
+    const query = (this.state.terminalSearchQuery || '').toLowerCase().trim();
+    const watchlist = this.state.watchlist || [];
+
+    const { cryptoItems, stockItems, indiaItems, tabPool } = this.getChartsTabData(rawData, primaryTab);
+    this._lastRenderedCryptoCount = cryptoItems.length;
 
     // Filter assets strictly within the active tab (Crypto OR Stocks, never mixed)
     let filtered = tabPool.filter(item => {
@@ -3658,7 +3782,7 @@ class TrinityMarketsApp {
         ` : ''}
       </div>
       ${primaryTab === 'Crypto' ? `<div id="cgHeatmapStrip" class="cg-strip-wrap"></div>` : ''}
-      ${this.renderMoversBannerHtml(tabPool, primaryTab)}
+      <div id="moversBannerWrap">${this.renderMoversBannerHtml(tabPool, primaryTab)}</div>
 
       <!-- Pro Chart Workstation Studio -->
       <div class="pro-chart-workstation" id="proChartStudioBox">
@@ -3849,7 +3973,7 @@ class TrinityMarketsApp {
                     <td style="text-align: right;">
                       ${this.renderTrendBadge(m.change1h, isPos1h)}
                     </td>
-                    <td style="text-align: right;">
+                    <td style="text-align: right;" id="screener-24h-${m.symbol}">
                       ${this.renderTrendBadge(m.change, m.positive)}
                     </td>
                     <td style="text-align: right;">
@@ -3906,10 +4030,10 @@ class TrinityMarketsApp {
                     <span class="cmc-asset-cap">${this.formatMarketCapDisplay(m.marketCap)}</span>
                   </div>
                 </div>
-                <div class="cmc-price-col">${displayPrice}</div>
+                <div class="cmc-price-col" id="cmc-price-${m.symbol}">${displayPrice}</div>
                 <div class="cmc-change-col">
                   <div class="cmc-mini-spark">${miniSpark}</div>
-                  <span class="cmc-pct ${m.positive ? 'pos' : 'neg'}">${m.positive ? '▲' : '▼'} ${(m.change || '').replace(/^[+-]/, '')}</span>
+                  <span class="cmc-pct ${m.positive ? 'pos' : 'neg'}" id="cmc-pct-${m.symbol}">${m.positive ? '▲' : '▼'} ${(m.change || '').replace(/^[+-]/, '')}</span>
                 </div>
               </div>
             `;
@@ -4522,7 +4646,7 @@ class TrinityMarketsApp {
         <!-- Interactive Institutional Chart Engine -->
         <div id="tickerChartContainer" style="margin-top: 1.5rem;"></div>
 
-        ${ticker.category === 'Crypto' ? this.renderCryptoPartnersStripHtml(ticker.symbol) : ''}
+        ${ticker.category === 'Crypto' ? this.renderCryptoPartnersStripHtml(ticker.symbol, 'ticker-binance') : ''}
 
         ${indiaPanelHtml}
         ${this.renderOilContextPanelHtml(ticker, liveMarkets)}
@@ -4617,6 +4741,9 @@ class TrinityMarketsApp {
           </article>
         `).join('')}
       </div>
+      ${ticker.category === 'Crypto'
+        ? this.renderCryptoPartnersStripHtml(ticker.symbol, 'ticker-custody')
+        : this.renderCryptoPartnersStripHtml(ticker.symbol, 'ticker-tradingview')}
     `;
 
     // Mount interactive chart
@@ -6656,12 +6783,21 @@ ${lt.flowNarrative ? `**Today's Global Market Context**: ${lt.flowNarrative}\n` 
         this.renderMarketsView();
         return;
       }
+      const primaryTab = this.state.chartsPrimaryTab || 'Crypto';
+      if (!meta.isTick) {
+        const moversWrap = document.getElementById('moversBannerWrap');
+        if (moversWrap) {
+          const { tabPool } = this.getChartsTabData(data, primaryTab);
+          moversWrap.innerHTML = this.renderMoversBannerHtml(tabPool, primaryTab);
+        }
+      }
       const activeSym = this.state.terminalActiveSymbol || 'BTC-USD';
       const updatedAsset = data.find(m => m.symbol === activeSym);
       if (updatedAsset) {
+        const dispChartPx = this.formatAssetDisplayPrice(updatedAsset, primaryTab);
         const priceEl = document.getElementById('proChartPriceDisplay');
-        if (priceEl && priceEl.textContent !== updatedAsset.value) {
-          priceEl.textContent = updatedAsset.value;
+        if (priceEl && priceEl.textContent !== dispChartPx) {
+          priceEl.textContent = dispChartPx;
           priceEl.classList.remove('price-flash-up', 'price-flash-down');
           void priceEl.offsetWidth; // trigger reflow
           priceEl.classList.add(updatedAsset.positive ? 'price-flash-up' : 'price-flash-down');
@@ -6672,14 +6808,31 @@ ${lt.flowNarrative ? `**Today's Global Market Context**: ${lt.flowNarrative}\n` 
         }
       }
 
-      // Update individual row prices in the Screener table and Market Snapshot
+      // Update individual row prices & 24h changes (desktop + mobile) in place
       data.forEach(m => {
+        const nextPrice = this.formatAssetDisplayPrice(m, primaryTab);
         const cell = document.getElementById(`screener-price-${m.symbol}`);
-        if (cell && cell.textContent && cell.textContent.trim() !== m.value) {
-          cell.textContent = m.value;
+        if (cell && cell.textContent && cell.textContent.trim() !== nextPrice) {
+          cell.textContent = nextPrice;
           cell.classList.remove('price-flash-up', 'price-flash-down');
           void cell.offsetWidth;
           cell.classList.add(m.positive ? 'price-flash-up' : 'price-flash-down');
+        }
+        const desktop24h = !meta.isTick ? document.getElementById(`screener-24h-${m.symbol}`) : null;
+        if (desktop24h) {
+          desktop24h.innerHTML = this.renderTrendBadge(m.change, m.positive);
+        }
+        const mobPrice = document.getElementById(`cmc-price-${m.symbol}`);
+        if (mobPrice && mobPrice.textContent && mobPrice.textContent.trim() !== nextPrice) {
+          mobPrice.textContent = nextPrice;
+          mobPrice.classList.remove('price-flash-up', 'price-flash-down');
+          void mobPrice.offsetWidth;
+          mobPrice.classList.add(m.positive ? 'price-flash-up' : 'price-flash-down');
+        }
+        const mobPct = !meta.isTick ? document.getElementById(`cmc-pct-${m.symbol}`) : null;
+        if (mobPct) {
+          mobPct.className = `cmc-pct ${m.positive ? 'pos' : 'neg'}`;
+          mobPct.textContent = `${m.positive ? '▲' : '▼'} ${(m.change || '').replace(/^[+-]/, '')}`;
         }
         const snapCell = document.getElementById(`snapshot-price-${m.symbol}`);
         if (snapCell && snapCell.textContent && snapCell.textContent.trim() !== m.value) {

@@ -891,7 +891,7 @@ body.sidebar-collapsed .topbar-brand {
    Editorial Dateline Strip & Layout
    ========================================================================== */
 .main-wrapper {
-  padding: 1.25rem 1.75rem 3.5rem;
+  padding: 1.25rem 1.75rem 1.75rem;
   max-width: 100%;
   width: 100%;
   box-sizing: border-box;
@@ -2389,7 +2389,7 @@ body.sidebar-collapsed .topbar-brand {
    ========================================================================== */
 .terminal-page-container,
 .ticker-page-container {
-  padding: 1rem 0 4rem;
+  padding: 0.75rem 0 0.75rem;
 }
 
 .markets-modal-controls {
@@ -9557,7 +9557,7 @@ body.sidebar-collapsed .topbar-brand {
 
 /* Compact 2-Up Crypto Partners Strip (Binance + Ledger) */
 .crypto-partner-strip {
-  margin: 1rem 0 1.25rem;
+  margin: 0.9rem 0 0.4rem;
   padding: 0.75rem 0.9rem;
   border-radius: 10px;
   border: 1px solid var(--border-subtle);
@@ -9592,6 +9592,10 @@ body.sidebar-collapsed .topbar-brand {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.6rem;
+}
+
+.crypto-partner-strip-grid.is-one {
+  grid-template-columns: 1fr;
 }
 
 .crypto-mini-partner {
@@ -9631,7 +9635,9 @@ body.sidebar-collapsed .topbar-brand {
   border: 1px solid rgba(240, 185, 11, 0.38);
 }
 
-.crypto-mini-icon.is-ledger {
+.crypto-mini-icon.is-ledger,
+.crypto-mini-icon.is-trezor,
+.crypto-mini-icon.is-tv {
   background: rgba(16, 185, 129, 0.1);
   border: 1px solid rgba(16, 185, 129, 0.32);
 }
@@ -9680,7 +9686,7 @@ body.sidebar-collapsed .topbar-brand {
 
 @media (max-width: 640px) {
   .crypto-partner-strip {
-    margin: 0.75rem 0 1rem;
+    margin: 0.75rem 0 0.25rem;
     padding: 0.58rem 0.65rem;
   }
 
@@ -10596,7 +10602,7 @@ body.sidebar-collapsed .topbar-brand {
   }
 
   .main-wrapper {
-    padding-bottom: calc(5.1rem + env(safe-area-inset-bottom)) !important;
+    padding-bottom: 1rem !important;
   }
 
   /* Stop iPhone Safari auto-zoom on form inputs */
