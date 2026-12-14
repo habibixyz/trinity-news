@@ -4534,56 +4534,61 @@ class TrinityMarketsApp {
         if (!exp) return '';
         return `
             <div class="ticker-explain-box">
-              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; border-bottom: 1px solid var(--border-subtle); padding-bottom: 0.75rem; flex-wrap: wrap; gap: 0.5rem;">
-                <div style="font-family: var(--font-mono); font-size: 0.76rem; font-weight: 800; color: #10b981; letter-spacing: 0.05em; text-transform: uppercase; display: flex; align-items: center; gap: 0.4rem;">
-                  <span>WHY IS ${ticker.symbol} MOVING TODAY? &bull; MACRO &amp; MICRO</span>
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem; border-bottom: 1px solid var(--border-subtle); padding-bottom: 0.55rem; flex-wrap: wrap; gap: 0.45rem;">
+                <div style="font-family: var(--font-mono); font-size: 0.74rem; font-weight: 800; color: #10b981; letter-spacing: 0.05em; text-transform: uppercase;">
+                  <span>WHY IS ${ticker.symbol} MOVING TODAY?</span>
                 </div>
-                <button class="btn-explain-move" onclick="window.trinityApp.openExplainMove('${ticker.symbol}')">
-                  <span>Inspect Full Telemetry &rarr;</span>
-                </button>
               </div>
 
               <!-- Lead Thesis -->
-              <div class="explain-thesis-box" style="margin-bottom: 1.15rem;">
+              <div class="explain-thesis-box" style="margin-bottom: 0.85rem;">
                 <div class="explain-thesis-label">Primary Market Thesis</div>
                 <p class="explain-thesis-text">${exp.leadThesis}</p>
               </div>
 
-              <!-- Drivers Grid -->
-              <div class="ticker-drivers-grid">
-                ${exp.drivers.map(drv => `
-                  <div class="explain-driver-card" style="margin-bottom: 0;">
-                    <div class="driver-card-top">
-                      <span class="driver-title">${drv.title}</span>
-                      <div class="driver-badges-wrap">
-                        <span class="driver-weight-badge">${drv.weight}</span>
-                        <span class="driver-bias-badge ${drv.bias.toLowerCase()}">${drv.bias}</span>
+              <details class="ticker-explain-details">
+                <summary class="ticker-explain-toggle">
+                  <span>Show Full Drivers &amp; Evidence (${exp.drivers.length})</span>
+                  <svg class="ticker-explain-chevron" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                </summary>
+                <div class="ticker-explain-body">
+                  <!-- Drivers Grid -->
+                  <div class="ticker-drivers-grid">
+                    ${exp.drivers.map(drv => `
+                      <div class="explain-driver-card" style="margin-bottom: 0;">
+                        <div class="driver-card-top">
+                          <span class="driver-title">${drv.title}</span>
+                          <div class="driver-badges-wrap">
+                            <span class="driver-weight-badge">${drv.weight}</span>
+                            <span class="driver-bias-badge ${drv.bias.toLowerCase()}">${drv.bias}</span>
+                          </div>
+                        </div>
+                        <div class="driver-summary">${drv.summary}</div>
+                        <div class="driver-metric-row">
+                          <span>● Telemetry Metric:</span>
+                          <strong>${drv.metric}</strong>
+                        </div>
                       </div>
+                    `).join('')}
+                  </div>
+
+                  <!-- Evidence Layer (Section 8: FACT vs DATA vs AI INTERPRETATION) -->
+                  <div class="explain-evidence-card" style="margin-bottom: 0;">
+                    <div class="evidence-row">
+                      <span class="evidence-badge fact">FACT</span>
+                      <div class="evidence-content">${exp.evidenceLayer.fact}</div>
                     </div>
-                    <div class="driver-summary">${drv.summary}</div>
-                    <div class="driver-metric-row">
-                      <span>● Telemetry Metric:</span>
-                      <strong>${drv.metric}</strong>
+                    <div class="evidence-row">
+                      <span class="evidence-badge data">DATA</span>
+                      <div class="evidence-content">${exp.evidenceLayer.data}</div>
+                    </div>
+                    <div class="evidence-row">
+                      <span class="evidence-badge interpretation">INTERPRETATION</span>
+                      <div class="evidence-content">${exp.evidenceLayer.interpretation}</div>
                     </div>
                   </div>
-                `).join('')}
-              </div>
-
-              <!-- Evidence Layer (Section 8: FACT vs DATA vs AI INTERPRETATION) -->
-              <div class="explain-evidence-card" style="margin-bottom: 0;">
-                <div class="evidence-row">
-                  <span class="evidence-badge fact">FACT</span>
-                  <div class="evidence-content">${exp.evidenceLayer.fact}</div>
                 </div>
-                <div class="evidence-row">
-                  <span class="evidence-badge data">DATA</span>
-                  <div class="evidence-content">${exp.evidenceLayer.data}</div>
-                </div>
-                <div class="evidence-row">
-                  <span class="evidence-badge interpretation">INTERPRETATION</span>
-                  <div class="evidence-content">${exp.evidenceLayer.interpretation}</div>
-                </div>
-              </div>
+              </details>
             </div>
           `;
       })()}

@@ -11101,6 +11101,48 @@ body.sidebar-collapsed .topbar-brand {
   margin-bottom: 0;
 }
 
+.ticker-explain-details {
+  margin: 0;
+}
+
+.ticker-explain-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  cursor: pointer;
+  list-style: none;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #10b981;
+  padding: 0.42rem 0.85rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  background: rgba(16, 185, 129, 0.08);
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.ticker-explain-toggle::-webkit-details-marker {
+  display: none;
+}
+
+.ticker-explain-toggle:hover {
+  background: rgba(16, 185, 129, 0.14);
+  border-color: #10b981;
+}
+
+.ticker-explain-chevron {
+  transition: transform 0.18s ease;
+}
+
+.ticker-explain-details[open] .ticker-explain-chevron {
+  transform: rotate(180deg);
+}
+
+.ticker-explain-body {
+  margin-top: 0.9rem;
+}
+
 @media (max-width: 768px) {
   .ticker-hero-box {
     padding: 1.05rem 0.9rem;
