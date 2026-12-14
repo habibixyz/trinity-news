@@ -602,9 +602,18 @@ function isLowQualityOrSpam(headline, snippet = '') {
 
 const EXCLUDED_ARCHIVE_SLUGS = new Set(['entertainment', 'bollywood', 'hollywood', 'paparazzi', 'viral']);
 
+const SYNTHETIC_FILLER_RX = /\b(Capital Allocation & Institutional Flow|Cross-Asset Risk Premia & Liquidity Rails|Reprices? Ahead of (?:Key )?Fiscal|Shift Ahead of Fiscal|Sees High-Conviction Capital Rotation|High-Conviction Policy Realignment|High-Conviction Realignment in Markets|Tier-1 dealer order books|Syndicated liquidity metrics and corporate balance sheet reviews)\b/i;
+
+function countPlainWords(html) {
+  return String(html || '').replace(/<[^>]+>/g, ' ').trim().split(/\s+/).filter(Boolean).length;
+}
+
 function isAdSenseUnsafeOrExcluded(article) {
   if (!article) return true;
   if (EXCLUDED_ARCHIVE_SLUGS.has(String(article.categorySlug || '').toLowerCase())) return true;
+  const combined = `${article.title || ''} ${article.slug || ''} ${article.subtitle || ''} ${article.verifiedSourceEvent || ''} ${article.content || ''}`;
+  if (SYNTHETIC_FILLER_RX.test(combined)) return true;
+  if (typeof article.content === 'string' && countPlainWords(article.content) < 160) return true;
   return isLowQualityOrSpam(`${article.title || ''} ${article.slug || ''}`, article.subtitle || '');
 }
 
@@ -776,19 +785,7 @@ async function scrapeNewsItems(desk, limit = 6, globalSeenHeadlines = new Set(),
   }));
 
   if (results.length === 0) {
-    console.warn(`  [SCRAPER NOTE] Empty feed results for ${desk.name}. Injecting institutional reserve telemetry.`);
-    results.push(
-      {
-        rawHeadline: `${desk.name}: Capital Allocation & Institutional Flow Telemetry Signals High-Conviction Realignment`,
-        snippet: `Tier-1 dealer order books and quantitative positioning indices indicate substantial capital rotation across ${desk.name}. Multi-asset allocators cite sovereign yield curve shifts and benchmark multiple recalibration as key drivers.`,
-        date: new Date()
-      },
-      {
-        rawHeadline: `${desk.name}: Cross-Asset Risk Premia & Liquidity Rails Reprice Ahead of Fiscal Milestones`,
-        snippet: `Syndicated liquidity metrics and corporate balance sheet reviews reveal elevated institutional velocity within ${desk.name}. Forward swap spreads and credit spreads reflect selective exposure adjustments.`,
-        date: new Date()
-      }
-    );
+    console.warn(`  [SCRAPER NOTE] No fresh unique wire items for ${desk.name}. Skipping desk instead of generating synthetic filler.`);
   }
 
   return results;
@@ -984,18 +981,15 @@ function trimToWord(text, maxLen) {
   return (lastSpace > 40 ? cut.slice(0, lastSpace) : cut).trim() + '…';
 }
 
-// 3. Clean, factual fallback synthesizer (zero invented statistics; uses verified event facts + live telemetry only)
+// 3. Clean, factual fallback synthesizer (zero invented statistics; requires real source text)
 function autonomousSynthesize(realEvent, desk, todayStr, telemetry = null) {
   const headline = realEvent.rawHeadline;
-  const snippet = (realEvent.snippet || realEvent.fullContext || '').trim();
+  const snippet = (realEvent.fullContext || realEvent.snippet || '').trim();
+  if (!snippet || snippet.length < 40) return null;
   const title = headline.length > 92 ? headline.slice(0, 89) + '...' : headline;
 
-  const cleanDeck = snippet && snippet.length > 35
-    ? trimToWord(snippet, 155)
-    : `${desk.name}: ${trimToWord(headline, 120)}`;
-  const leadBody = snippet && snippet.length > 35
-    ? trimToWord(snippet, 420)
-    : `Latest update under ${desk.name}: ${headline}.`;
+  const cleanDeck = trimToWord(snippet, 155);
+  const leadBody = trimToWord(snippet, 420);
 
   const marketNote = buildDeskMarketContext(telemetry, desk.slug);
   const marketHtml = marketNote
@@ -1062,9 +1056,16 @@ async function main() {
     try {
       const parsed = JSON.parse(fs.readFileSync(outputPath, 'utf8'));
       if (Array.isArray(parsed)) {
-        const cleaned = parsed.filter(a => !isAdSenseUnsafeOrExcluded(a));
+        const seenTitleNorm = new Set();
+        const cleaned = parsed.filter(a => {
+          if (isAdSenseUnsafeOrExcluded(a)) return false;
+          const normKey = String(a.title || '').toLowerCase().replace(/^[^:]+:\s*/, '').replace(/[^a-z0-9]/g, '').slice(0, 48);
+          if (normKey && seenTitleNorm.has(normKey)) return false;
+          if (normKey) seenTitleNorm.add(normKey);
+          return true;
+        });
         if (cleaned.length !== parsed.length) {
-          console.log(`🧹 Pruned ${parsed.length - cleaned.length} off-topic/policy-sensitive articles from archive.`);
+          console.log(`🧹 Pruned ${parsed.length - cleaned.length} off-topic, duplicate, or thin/synthetic articles from archive.`);
           if (process.argv.includes('--seo-only')) {
             fs.writeFileSync(outputPath, JSON.stringify(cleaned.map((a, idx) => ({ ...a, isLead: idx === 0 })), null, 2), 'utf8');
           }
@@ -1125,6 +1126,7 @@ async function main() {
         if (!synthesized) {
           synthesized = autonomousSynthesize(realItem, desk, todayStr, liveTelemetry);
         }
+        if (!synthesized) return null;
         return { realItem, synthesized, j };
       }));
       synthesizedList.push(...batchResults.filter(Boolean));
@@ -1491,7 +1493,7 @@ function generateSeoFiles(articles, desks, newArticles = articles) {
   <meta name="twitter:image" content="${xmlEscape(heroImg)}">
   <script type="application/ld+json">${schemaJson}</script>
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3875311247701868" crossorigin="anonymous"></script>
-  <link rel="stylesheet" href="/styles/main.css?v=31.0">
+  <link rel="stylesheet" href="/styles/main.css?v=34.1">
   <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
   <script defer src="/_vercel/insights/script.js"></script>
 </head>
@@ -1502,13 +1504,18 @@ function generateSeoFiles(articles, desks, newArticles = articles) {
   </header>
   <nav aria-label="Breadcrumb" style="font-family:var(--font-mono);font-size:0.72rem;color:var(--text-muted,#94a3b8);margin-bottom:0.85rem;display:flex;gap:0.4rem;flex-wrap:wrap;">
     <a href="/" style="color:inherit;text-decoration:none;">Home</a><span>/</span>
-    <a href="${xmlEscape(categoryInteractiveUrl)}" style="color:#10b981;text-decoration:none;">${xmlEscape(a.category || 'News')}</a><span>/</span>
+    <a href="/archive.html#${xmlEscape(catSlug)}" style="color:#10b981;text-decoration:none;">${xmlEscape(a.category || 'News')}</a><span>/</span>
     <span>Dispatch</span>
   </nav>
   <article>
     <div style="font-family:var(--font-mono);font-size:0.72rem;color:#10b981;font-weight:700;text-transform:uppercase;margin-bottom:0.5rem;">${xmlEscape(a.category)} &bull; ${xmlEscape(a.date)} &bull; ${xmlEscape(a.readTime)}</div>
     <h1 style="font-family:var(--font-serif);font-size:2rem;line-height:1.2;margin:0 0 0.75rem;">${xmlEscape(a.title)}</h1>
-    <p style="font-size:1.05rem;color:var(--text-secondary);line-height:1.5;margin:0 0 1.25rem;">${xmlEscape(a.subtitle || '')}</p>
+    <p style="font-size:1.05rem;color:var(--text-secondary);line-height:1.5;margin:0 0 0.9rem;">${xmlEscape(a.subtitle || '')}</p>
+    <div style="font-family:var(--font-mono);font-size:0.72rem;color:var(--text-muted,#94a3b8);margin:0 0 1.25rem;display:flex;flex-wrap:wrap;gap:0.5rem;align-items:center;">
+      <span>By <strong style="color:var(--text-primary,#f8fafc);">${xmlEscape(a.author?.name || 'TRINITY Editorial Desk')}</strong> (${xmlEscape(a.author?.role || `${a.category || 'Markets'} Desk`)})</span>
+      <span>&middot;</span>
+      <a href="/about.html" style="color:#10b981;text-decoration:none;">Editorial Policy</a>
+    </div>
     <figure style="margin:0 0 1.5rem;border-radius:10px;overflow:hidden;border:1px solid var(--border-subtle,rgba(148,163,184,0.2));">
       <img src="${xmlEscape(heroImg)}" alt="${xmlEscape(a.title)}" width="1200" height="675" loading="eager" fetchpriority="high" referrerpolicy="no-referrer" style="width:100%;height:auto;max-height:460px;object-fit:cover;display:block;">
       <figcaption style="padding:0.55rem 0.85rem;font-family:var(--font-mono);font-size:0.72rem;color:var(--text-muted,#94a3b8);">${xmlEscape(a.caption || `${a.category} — TRINITY9 Editorial Desk`)}</figcaption>
@@ -1516,6 +1523,9 @@ function generateSeoFiles(articles, desks, newArticles = articles) {
     ${Array.isArray(a.takeaways) && a.takeaways.length ? `<div class="takeaways-box" style="margin:0 0 1.5rem;"><div class="takeaways-title">Key Takeaways</div><ul class="takeaways-list">${a.takeaways.map(t => `<li>${xmlEscape(t)}</li>`).join('')}</ul></div>` : ''}
     <div class="article-body" style="line-height:1.75;font-size:1.02rem;">${a.content || ''}</div>
     ${partnerHtml}
+    <aside aria-label="About This Briefing" style="margin-top:1.75rem;padding:0.9rem 1rem;border-radius:8px;border:1px solid var(--border-subtle,rgba(148,163,184,0.2));font-size:0.82rem;line-height:1.55;color:var(--text-muted,#94a3b8);">
+      <strong>Editorial Standards &amp; Live Tools:</strong> This dispatch was compiled by the TRINITY9 Editorial Desk using primary wire developments and live institutional telemetry. Explore our <a href="/wealth.html" style="color:#10b981;text-decoration:none;">Real Wealth Check (9 Currencies)</a>, <a href="/sensex.html" style="color:#10b981;text-decoration:none;">BSE SENSEX Live Tracker</a>, <a href="/about.html" style="color:inherit;">About TRINITY9</a>, or <a href="/contact.html" style="color:inherit;">report a correction</a>.
+    </aside>
     ${relatedHtml}
   </article>
   <footer style="margin-top:2.5rem;padding-top:1rem;border-top:1px solid var(--border-subtle);display:flex;justify-content:space-between;flex-wrap:wrap;gap:0.5rem;font-size:0.8rem;color:var(--text-muted);">
@@ -1632,6 +1642,69 @@ ${archiveDesks}
   // 3. RSS 2.0 Feed (rss.xml) for top 50 high-CTR stories
   const rssXml = `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0">\n  <channel>\n    <title>TRINITY9 — Top Breaking Stories</title>\n    <link>${xmlEscape(baseUrl)}/</link>\n    <description>Automated daily top news across Global Markets, Finance, India, World, Politics, Crypto, Stocks, Tech, Sports &amp; Auto.</description>\n    <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>\n${articles.slice(0, 50).map(a => `    <item>\n      <title>${xmlEscape(a.title)}</title>\n      <link>${xmlEscape(`${baseUrl}/news/${a.slug || a.id}.html`)}</link>\n      <description>${xmlEscape(a.metaDescription || a.subtitle)}</description>\n      <category>${xmlEscape(a.category)}</category>\n      <pubDate>${new Date(a.publishedIso || nowIso).toUTCString()}</pubDate>\n      <guid isPermaLink="false">${xmlEscape(a.id)}</guid>\n    </item>`).join('\n')}\n  </channel>\n</rss>\n`;
   fs.writeFileSync(path.join(ROOT_DIR, 'rss.xml'), rssXml, 'utf8');
+
+  // 4. Inject crawlable SSR lead cards & breaking wire into index.html (replaced cleanly by client hydration)
+  injectHomeSsrContent(articles);
+}
+
+function injectHomeSsrContent(articles) {
+  const indexPath = path.join(ROOT_DIR, 'index.html');
+  if (!fs.existsSync(indexPath)) return;
+  let html = fs.readFileSync(indexPath, 'utf8');
+  const topStories = (articles || []).slice(0, 12);
+  const wireItems = (articles || []).slice(0, 8);
+
+  const cardsHtml = topStories.map((a, idx) => {
+    const slug = xmlEscape(a.slug || a.id);
+    const href = `/news/${slug}.html`;
+    const img = xmlEscape(a.image || 'https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=900&auto=format&fit=crop&q=85');
+    const title = xmlEscape(a.title || '');
+    const excerpt = xmlEscape(a.subtitle || a.metaDescription || '');
+    const cat = xmlEscape(a.category || 'Top News');
+    const dateLabel = xmlEscape(a.date || 'Today');
+    const readTime = xmlEscape(a.readTime || '4 min read');
+    const authorName = xmlEscape(a.author?.name || 'TRINITY Editorial Desk');
+    const authorRole = xmlEscape(a.author?.role || `${a.category || 'Markets'} Bureau`);
+    return `
+      <article class="story-card${idx === 0 ? ' story-card-lead' : ''}">
+        <a href="${href}" class="story-media">
+          <img src="${img}" alt="${title}" loading="${idx < 2 ? 'eager' : 'lazy'}" decoding="async" referrerpolicy="no-referrer">
+          <div class="story-tags-overlay">
+            <span class="story-category-tag">${cat}</span>
+          </div>
+        </a>
+        <div class="story-content">
+          <div class="story-meta"><span>${dateLabel}</span><span>&bull;</span><span>${readTime}</span></div>
+          <h3 class="story-title"><a href="${href}">${title}</a></h3>
+          <p class="story-excerpt">${excerpt}</p>
+          <div class="story-footer">
+            <div class="author-info"><div class="name">${authorName}</div><div class="role">${authorRole}</div></div>
+          </div>
+        </div>
+      </article>`;
+  }).join('');
+
+  const railHtml = wireItems.map((a, idx) => {
+    const href = `/news/${xmlEscape(a.slug || a.id)}.html`;
+    return `
+      <a href="${href}" class="rail-wire-item">
+        <span class="rail-wire-rank">${String(idx + 1).padStart(2, '0')}</span>
+        <div>
+          <div class="rail-wire-cat">${xmlEscape(a.category || 'Top News')}</div>
+          <div class="rail-wire-title">${xmlEscape(a.title || '')}</div>
+        </div>
+      </a>`;
+  }).join('');
+
+  html = html.replace(
+    /<!-- SSR_TOP_STORIES_START -->[\s\S]*?<!-- SSR_TOP_STORIES_END -->/,
+    `<!-- SSR_TOP_STORIES_START -->\n${cardsHtml}\n                <!-- SSR_TOP_STORIES_END -->`
+  );
+  html = html.replace(
+    /<!-- SSR_RAIL_WIRE_START -->[\s\S]*?<!-- SSR_RAIL_WIRE_END -->/,
+    `<!-- SSR_RAIL_WIRE_START -->\n${railHtml}\n                <!-- SSR_RAIL_WIRE_END -->`
+  );
+  fs.writeFileSync(indexPath, html, 'utf8');
 }
 
 main().catch(err => {

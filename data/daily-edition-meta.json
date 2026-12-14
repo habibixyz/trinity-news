@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-14T02:52:54.478Z",
-  "formattedDate": "Monday, December 14, 2026",
-  "articleCount": 931,
-  "newArticlesAdded": 24,
-  "trendingCount": 319,
+  "generatedAt": "2026-12-14T21:07:14.031Z",
+  "formattedDate": "Tuesday, December 15, 2026",
+  "articleCount": 986,
+  "newArticlesAdded": 28,
+  "trendingCount": 361,
   "desks": [
     {
       "desk": "Trending & Market Movers",
@@ -15,11 +15,11 @@
     },
     {
       "desk": "Stocks & Equities",
-      "count": 2
+      "count": 3
     },
     {
       "desk": "Macro & Banking",
-      "count": 2
+      "count": 1
     },
     {
       "desk": "Indian Markets & Dalal St",
@@ -31,7 +31,7 @@
     },
     {
       "desk": "Energy & Critical Commodities",
-      "count": 0
+      "count": 1
     },
     {
       "desk": "Private Equity & VC",
@@ -43,11 +43,11 @@
     },
     {
       "desk": "Commercial Real Estate",
-      "count": 1
+      "count": 2
     },
     {
       "desk": "Banking & Global Fintech",
-      "count": 1
+      "count": 2
     },
     {
       "desk": "Policy & Rate Cuts",
@@ -71,7 +71,7 @@
     },
     {
       "desk": "Education & Careers",
-      "count": 0
+      "count": 1
     }
   ],
   "generator": "TRINITY Autonomous Real-World Ingestion & Synthesis Engine v3.0"
