@@ -2535,6 +2535,38 @@ class TrinityMarketsApp {
     `;
   }
 
+  renderArticleSourcesHtml(article) {
+    if (!article) return '';
+    const src = article.sourceAttribution || {};
+    const publisher = String(src.publisher || '').trim();
+    const rawUrl = String(src.url || '').trim();
+    const url = /^https?:\/\//i.test(rawUrl) ? rawUrl : '';
+    const eventNote = String(article.verifiedSourceEvent || '').trim();
+
+    let primaryHtml = 'Compiled from verified wire reporting and public disclosures.';
+    if (publisher && url) {
+      primaryHtml = `Primary reporting via <a href="${this.escapeHtml(url)}" target="_blank" rel="noopener noreferrer" style="color:var(--text-primary);text-decoration:underline;text-underline-offset:3px;font-weight:600;">${this.escapeHtml(publisher)} &#8599;</a>${eventNote ? ` &mdash; <em>"${this.escapeHtml(eventNote)}"</em>` : ''}`;
+    } else if (url) {
+      primaryHtml = `Primary reporting: <a href="${this.escapeHtml(url)}" target="_blank" rel="noopener noreferrer" style="color:var(--text-primary);text-decoration:underline;text-underline-offset:3px;font-weight:600;">View original source dispatch &#8599;</a>`;
+    } else if (publisher) {
+      primaryHtml = `Primary reporting attributed to <strong>${this.escapeHtml(publisher)}</strong>${eventNote ? ` &mdash; <em>"${this.escapeHtml(eventNote)}"</em>` : ''}`;
+    } else if (eventNote) {
+      primaryHtml = `Source wire basis: <em>"${this.escapeHtml(eventNote)}"</em>`;
+    }
+
+    return `
+      <div class="article-sources-card" style="margin: 1.75rem 0; padding: 1rem 1.2rem; border: 1px solid var(--border-subtle); border-radius: var(--radius-md); background: var(--bg-card); font-size: 0.82rem; color: var(--text-secondary); line-height: 1.58;">
+        <div style="font-family: var(--font-sans); font-size: 0.7rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-primary); margin-bottom: 0.45rem;">Sources &amp; How We Know</div>
+        <div style="margin-bottom: 0.4rem;">${primaryHtml}</div>
+        <div style="color: var(--text-muted); font-size: 0.78rem;">
+          Live quotes and telemetry reflect real-time feeds (Yahoo Finance, CoinGecko, NSE India, Alternative.me). Editorial context and takeaways are prepared separately by TRINITY9.
+          <a href="/editorial-policy.html" style="color: var(--text-primary); text-decoration: underline;">Editorial Policy</a> &middot;
+          <a href="#/contact" style="color: var(--text-primary); text-decoration: underline;">Report an error</a>
+        </div>
+      </div>
+    `;
+  }
+
   renderArticlePartnerOffer(article) {
     if (!article) return '';
     const isCryptoDesk = article.categorySlug === 'crypto-and-digital-assets';
@@ -2911,10 +2943,8 @@ class TrinityMarketsApp {
           <!-- Contextual Partner Resource (Sponsored) -->
           ${this.renderArticlePartnerOffer(article)}
 
-          <!-- Editorial Notice -->
-          <div class="article-editorial-note" style="margin: 2rem 0; padding: 1rem 1.25rem; border-left: 3px solid var(--border-subtle); background: var(--bg-surface); font-size: 0.8rem; color: var(--text-secondary); line-height: 1.5; border-radius: var(--radius-sm);">
-            <strong>Editorial Notice:</strong> TRINITY9 delivers breaking dispatches and institutional intelligence across Markets, Finance, India, World, Politics, Crypto, Tech, Auto &amp; Sports.
-          </div>
+          <!-- Transparent Sourcing & Verification Attribution -->
+          ${this.renderArticleSourcesHtml(article)}
 
           <!-- Share Bar -->
           <div class="article-share-bar">

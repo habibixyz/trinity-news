@@ -15,8 +15,8 @@ Every feature, sector category, trending dispatch, columnar essay, and market ti
 
 ## ✨ Autonomous Daily News & Trending Architecture
 
-### 1. Expanded 12 Global Coverage Desks (65–70+ Full-Length Articles Daily)
-TRINITY autonomously generates **65+ comprehensive, 450–550 word analytical reports** across 12 distinct global beats every day:
+### 1. Expanded 12 Global Coverage Desks (Scheduled 6-Hour Publishing Cycles)
+TRINITY autonomously curates and synthesizes concise, source-attributed reports (~320–460 words) across 12 distinct global beats every 6 hours:
 1. 🔥 **Trending & Market Movers** — Ingests live Google News Top Business & Global breaking feeds; tagged with live momentum velocity & rank.
 2. **AI & Frontier Tech** — Clustered GPU capex, semiconductor monopolies, sovereign LLM infrastructure.
 3. **Stocks & Equities** — Wall Street earnings, forward multiples, S&P 500 / NASDAQ capital flows.
@@ -30,13 +30,9 @@ TRINITY autonomously generates **65+ comprehensive, 450–550 word analytical re
 11. **Banking & Global Fintech** — Tier-1 bank syndicates, repo liquidity, Basel III reserves.
 12. **Policy & Rate Cuts** — Global easing cycles, central bank terminal rate expectations.
 
-### 2. Live Trending Detection & Velocity Scoring
-- Ingests real-time Google News Top Stories (`/rss`), Business Topics (`/topic/BUSINESS`), Technology Topics (`/topic/TECHNOLOGY`), and World News (`/topic/WORLD`).
-- Automatically ranks high-momentum stories and tags them with:
-  - `isTrending: true`
-  - `trendingScore` (e.g. 94–99)
-  - `trendingBadge: "🔥 TRENDING NOW"`
-  - `trendingVelocity: "+145% volume surge"`
+### 2. Breaking Wire Prioritization
+- Ingests real-time Google News Top Stories (`/rss`), Business Topics (`/topic/BUSINESS`), Technology Topics (`/topic/TECHNOLOGY`), and World News (`/topic/WORLD`) with original publisher attribution (`sourceAttribution`).
+- Prioritizes high-signal wire stories cleanly with editorial tags (`isTrending`, `trendingRank`, `trendingBadge`) and separates cited facts from TRINITY9 live market context.
 - Homepage includes an interactive **Trending Market Radar** pill filter bar and a dedicated `#/trending` hub.
 
 ### 3. Fully Autonomous Multi-Tier Refresh Pipeline
@@ -52,7 +48,7 @@ News updates run 100% autonomously without manual intervention across three laye
 
 ### Autonomous Generation Commands
 ```bash
-# Generate full daily edition (65+ articles across all 12 desks)
+# Generate daily edition dispatches across configured desks
 npm run generate
 
 # Ingest and update Trending desk dispatches only

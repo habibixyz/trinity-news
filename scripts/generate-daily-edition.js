@@ -22,6 +22,7 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import { resolveEditorialImage, resolveSmartEditorialImage, resolveArticleImageSet } from './editorialImages.js';
 import { matchAmazonPick, renderAmazonPartnerCard } from '../js/amazonPicks.js';
+import { lookupDirectNewsSource } from './resolveSourceUrl.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -97,6 +98,38 @@ function cleanHeadline(title) {
     .replace(/<[^>]*>/g, '')
     .trim();
   return clean;
+}
+
+function extractPublisherInfo(rawItem, rawTitle, itemLink) {
+  const sourceMatch = rawItem.match(/<source(?:\s+url=["']([^"']+)["'])?[^>]*>([\s\S]*?)<\/source>/i);
+  const tagUrl = sourceMatch && sourceMatch[1] ? sourceMatch[1].replace(/&amp;/g, '&').trim() : '';
+  const tagName = sourceMatch && sourceMatch[2]
+    ? sourceMatch[2].replace(/<!\[CDATA\[([\s\S]*?)\]\]>/gi, '$1').replace(/<[^>]*>/g, '').trim()
+    : '';
+
+  let trailingPub = '';
+  const stripped = String(rawTitle || '').replace(/<!\[CDATA\[([\s\S]*?)\]\]>/gi, '$1').replace(/<[^>]*>/g, '').trim();
+  const dashMatch = stripped.match(/\s+[-|—]\s+([A-Za-z0-9][A-Za-z0-9\s.&'/-]{1,40})$/);
+  if (dashMatch && dashMatch[1] && !/^\d+$/.test(dashMatch[1].trim())) {
+    trailingPub = dashMatch[1].trim();
+  }
+
+  let linkHost = '';
+  try {
+    if (itemLink) {
+      const u = new URL(itemLink);
+      if (!u.hostname.includes('news.google.com')) {
+        linkHost = u.hostname.replace(/^www\./i, '');
+      }
+    }
+  } catch { }
+
+  const publisher = tagName || trailingPub || linkHost || '';
+  const url = (itemLink && !itemLink.includes('news.google.com'))
+    ? itemLink
+    : (tagUrl || itemLink || '');
+
+  return { publisher, url };
 }
 
 function cleanHtml(str) {
@@ -729,7 +762,8 @@ async function scrapeNewsItems(desk, limit = 6, globalSeenHeadlines = new Set(),
         const rawTitle = titleMatch ? titleMatch[1] : '';
         const headline = cleanHeadline(rawTitle);
         const snippet = cleanHtml(descMatch ? descMatch[1] : '');
-        const itemLink = linkMatch ? linkMatch[1].replace(/<!\[CDATA\[([\s\S]*?)\]\]>/gi, '$1').trim() : '';
+        const itemLink = linkMatch ? linkMatch[1].replace(/<!\[CDATA\[([\s\S]*?)\]\]>/gi, '$1').replace(/&amp;/g, '&').trim() : '';
+        const pubInfo = extractPublisherInfo(rawItem, rawTitle, itemLink);
 
         if (!headline || headline.length < 24) continue;
         if (isLowQualityOrSpam(headline, snippet)) continue;
@@ -747,6 +781,8 @@ async function scrapeNewsItems(desk, limit = 6, globalSeenHeadlines = new Set(),
           normKey,
           snippet: snippet.slice(0, 450),
           link: itemLink,
+          sourceName: pubInfo.publisher,
+          sourceUrl: pubInfo.url,
           date: pubDate,
           image: null // Never use external news site RSS images (copyright safety)
         };
@@ -765,9 +801,23 @@ async function scrapeNewsItems(desk, limit = 6, globalSeenHeadlines = new Set(),
     if (r.normKey) globalSeenHeadlines.add(r.normKey);
   }
 
-  // Fetch extra verified <p> facts from source <link> for the selected top items (never copy-pasted, only used as factual context)
+  // Upgrade Google News redirects to direct publisher URLs, then fetch extra verified <p> facts
   await Promise.all(results.map(async (r) => {
-    if (!r.link || r.link.includes('news.google.com')) return;
+    if (!r.link || /news\.google\.com/i.test(r.link)) {
+      const direct = await lookupDirectNewsSource(r.rawHeadline, {
+        preferredPublisher: r.sourceName || '',
+        regionHint: desk.slug || ''
+      });
+      if (direct && direct.url && !/news\.google\.com/i.test(direct.url)) {
+        r.link = direct.url;
+        r.sourceUrl = direct.url;
+        r.sourceName = direct.publisher || r.sourceName;
+        if (direct.snippet && direct.snippet.length > (r.snippet || '').length) {
+          r.snippet = direct.snippet.slice(0, 450);
+        }
+      }
+    }
+    if (!r.link || /news\.google\.com/i.test(r.link)) return;
     try {
       const res = await fetch(r.link, {
         signal: AbortSignal.timeout(4500),
@@ -856,6 +906,144 @@ function buildDeskMarketContext(telemetry, deskSlug, eventText = '') {
 }
 
 // 2. Call Gemini AI to synthesize the real event into crisp, clear, readable reporting
+const CLAIM_STOP_WORDS = new Set([
+  'the', 'a', 'an', 'of', 'in', 'on', 'at', 'to', 'for', 'and', 'or', 'as', 'by', 'is', 'are',
+  'was', 'were', 'be', 'been', 'with', 'from', 'that', 'this', 'its', 'it', 'over', 'into',
+  'after', 'amid', 'new', 'how', 'why', 'what', 'who', 'can', 'will', 'more', 'most', 'says',
+  'said', 'rose', 'fell', 'drop', 'dropped', 'jump', 'jumped', 'slumped', 'surged', 'per', 'cent',
+  'percent', 'about', 'around', 'nearly', 'under', 'according', 'while', 'which', 'their', 'they',
+  'price', 'prices', 'market', 'markets', 'trading', 'traded', 'report', 'reported', 'company',
+  'global', 'today', 'year', 'years', 'month', 'months', 'week', 'day', 'higher', 'lower', 'level', 'levels'
+]);
+
+const ENTITY_ALIASES = {
+  oil: ['oil', 'crude', 'brent', 'wti'],
+  crude: ['oil', 'crude', 'brent', 'wti'],
+  brent: ['brent', 'crude', 'oil'],
+  wti: ['wti', 'crude', 'oil'],
+  btc: ['btc', 'bitcoin'],
+  bitcoin: ['bitcoin', 'btc'],
+  eth: ['eth', 'ethereum'],
+  ethereum: ['ethereum', 'eth'],
+  stock: ['stock', 'stocks', 'share', 'shares'],
+  stocks: ['stock', 'stocks', 'share', 'shares'],
+  share: ['stock', 'stocks', 'share', 'shares'],
+  shares: ['stock', 'stocks', 'share', 'shares']
+};
+
+function extractEntityTokens(text) {
+  return [...new Set(
+    String(text || '')
+      .toLowerCase()
+      .replace(/[^a-z0-9\s]/g, ' ')
+      .split(/\s+/)
+      .filter(w => w.length >= 3 && !/^\d+$/.test(w) && !CLAIM_STOP_WORDS.has(w))
+  )];
+}
+
+export function verifyArticleClaimsAndSource({ headlineText, cleanBody, takeaways = [], realItem, marketContextNote = '' }) {
+  if (!realItem?.sourceUrl || !/^https?:\/\//i.test(realItem.sourceUrl) || /news\.google\.com/i.test(realItem.sourceUrl) || !realItem?.sourceName) {
+    return { ok: false, reason: 'Missing usable direct publisher URL or source name' };
+  }
+  const plainBody = cleanHtml(cleanBody);
+  const bodyWords = countPlainWords(plainBody);
+  if (bodyWords < 160) {
+    return { ok: false, reason: `Thin body (${bodyWords} words < 160 minimum)` };
+  }
+  if (SYNTHETIC_FILLER_RX.test(`${headlineText} ${plainBody}`)) {
+    return { ok: false, reason: 'Matched disallowed synthetic/filler phrasing' };
+  }
+
+  // Evaluate each source/telemetry segment independently so a headline entity can never
+  // lend false support to an unrelated number in the body/snippet.
+  const segments = [
+    realItem.rawHeadline || '',
+    realItem.snippet || '',
+    realItem.fullContext || '',
+    marketContextNote || ''
+  ]
+    .map(s => String(s || '').replace(/,/g, '').trim())
+    .filter(Boolean);
+
+  const segmentHits = segments.map(seg => ({
+    textLower: seg.toLowerCase(),
+    nums: [...seg.matchAll(/\d+(?:\.\d+)?/g)]
+      .map(m => ({ val: Number(m[0]), index: m.index || 0 }))
+      .filter(m => Number.isFinite(m.val))
+  }));
+
+  const claimSentences = [
+    ...plainBody.split(/(?<=[.!?])\s+|\n+/),
+    ...(takeaways || []).map(cleanHtml)
+  ].map(s => s.trim()).filter(Boolean);
+
+  const supportedFigures = [];
+  const unsupported = [];
+  for (const sent of claimSentences) {
+    const cleanSent = sent.replace(/,/g, '');
+    const tokens = cleanSent.match(/(?:[$₹€£]\s?\d+(?:\.\d+)?|\b\d+(?:\.\d+)?%)/g);
+    if (!tokens || !tokens.length) continue;
+
+    const sentEntities = extractEntityTokens(cleanSent);
+    for (const token of tokens) {
+      const numMatch = token.match(/\d+(?:\.\d+)?/);
+      if (!numMatch) continue;
+      const val = Number(numMatch[0]);
+      if (!Number.isFinite(val)) continue;
+
+      let passageSupported = false;
+      if (sentEntities.length > 0) {
+        for (const seg of segmentHits) {
+          const hits = seg.nums.filter(g =>
+            Math.abs(g.val - val) <= 0.15
+            || Math.abs(g.val * 1000 - val) <= 5
+            || Math.abs(val * 1000 - g.val) <= 5
+          );
+          for (const hit of hits) {
+            const winStart = Math.max(0, hit.index - 160);
+            const winEnd = Math.min(seg.textLower.length, hit.index + 160);
+            const localWindow = seg.textLower.slice(winStart, winEnd);
+            const localMatches = sentEntities.some(tok => {
+              const variants = ENTITY_ALIASES[tok] || [tok];
+              return variants.some(v => new RegExp(`\\b${v}\\b`, 'i').test(localWindow));
+            });
+            if (localMatches) {
+              passageSupported = true;
+              break;
+            }
+          }
+          if (passageSupported) break;
+        }
+      }
+
+      if (passageSupported) {
+        if (!supportedFigures.includes(token)) supportedFigures.push(token);
+      } else if (!unsupported.includes(token)) {
+        unsupported.push(token);
+      }
+    }
+  }
+
+  if (unsupported.length > 0) {
+    return { ok: false, reason: `Claim figure(s) lack local entity-matched support in source/telemetry: ${unsupported.slice(0, 4).join(', ')}` };
+  }
+
+  return { ok: true, checkedFigures: supportedFigures.slice(0, 12), bodyWords };
+}
+
+const DESK_EDITORIAL_STANDARDS = {
+  'stocks-and-equities': 'Focus on earnings drivers, valuation multiples, broker notes, and sector rotation; cite exact tickers and brokerage/exchange sources.',
+  'indian-markets': 'Anchor to BSE/NSE moves, RBI/SEBI policy, FII/DII flows, or quarterly corporate earnings with concrete INR/index benchmarks.',
+  'crypto-and-digital-assets': 'Prioritize spot ETF flows, protocol/security updates, and named regulatory filings over price hype.',
+  'macro-and-banking': 'Explain rate, inflation, yield, and credit transmission plainly with named central bank or statistical agency context.',
+  'policy-and-ratecuts': 'Cite exact central bank, ministry, or regulator decisions, timelines, and rate/yield impact.',
+  'energy-and-commodities': 'Tie supply, OPEC+, shipping, or demand shifts directly to Brent/WTI crude, gas, metals, or agricultural benchmarks.',
+  'ai-and-frontier-tech': 'Focus on enterprise adoption, hardware capex, product launches, or disclosed deal figures rather than marketing slogans.',
+  'global-trade': 'Highlight tariffs, supply-chain rerouting, trade balances, and bilateral agreements using cited official/agency numbers.',
+  'cricket-and-sports': 'Lead with verified scorecards, match/tournament stakes, player milestones, and official board/league context.',
+  default: 'State clearly what happened, who confirmed it, which numbers matter, and what tangible milestone comes next.'
+};
+
 async function synthesizeWithGemini(realEvent, desk, apiKey, todayStr, telemetry = null) {
   const models = ['gemini-3.5-flash-lite', 'gemini-3.8-flash'];
 
@@ -866,6 +1054,7 @@ async function synthesizeWithGemini(realEvent, desk, apiKey, todayStr, telemetry
     'banking-and-fintech', 'policy-and-ratecuts', 'global-trade', 'trending'
   ]);
   const isFinance = financeSlugs.has(desk.slug);
+  const deskRule = DESK_EDITORIAL_STANDARDS[desk.slug] || DESK_EDITORIAL_STANDARDS.default;
   const marketContextNote = buildDeskMarketContext(telemetry, desk.slug, `${realEvent.rawHeadline || ''} ${realEvent.snippet || ''}`);
   const marketPromptLine = marketContextNote
     ? `\nLIVE VERIFIED MARKET SNAPSHOT (today — use ONLY 1-2 numbers if directly relevant to this story, never force unrelated tickers): ${marketContextNote}\n`
@@ -874,9 +1063,11 @@ async function synthesizeWithGemini(realEvent, desk, apiKey, todayStr, telemetry
   const factContext = realEvent.fullContext || realEvent.snippet;
   const prompt = isFinance ? `
 You are writing for TRINITY9 under the ${desk.name} desk.
+DESK STANDARD: ${deskRule}
 
 A real verified event just broke:
 HEADLINE: "${realEvent.rawHeadline}"
+SOURCE / PUBLISHER: "${realEvent.sourceName || 'Primary wire report'}"
 VERIFIED FACTS: "${factContext}"
 DATE: ${todayStr}${marketPromptLine}
 TASK:
@@ -886,7 +1077,7 @@ Tone: straight-talking, natural, direct, and grounded — explain things in plai
 STRICT RULES:
 - Stick 100% to verified facts from above. Do NOT invent quotes, percentages, or price targets.
 - Use live snapshot numbers ONLY where they genuinely help explain the story (for example: USD/INR or Sensex in an India/RBI story, crude oil in an inflation story, crypto market cap in a crypto story). Keep it simple so numbers never confuse the reader.
-- DO NOT mention or cite external news outlets (no News18, Livemint, HT, Decrypt, Reuters, Bloomberg, CNBC, etc.). Rewrite completely in original prose.
+- Attribute key claims, ratings, filings, or reporting sources transparently where relevant (e.g., citing the firm, official agency, or reporting outlet naturally in prose) while writing 100% original synthesis — never copy source sentences verbatim.
 - Short 1-3 sentence <p> paragraphs under four <h2> headings: <h2>What Happened</h2>, <h2>The Numbers That Matter</h2>, <h2>Why It Matters</h2>, and <h2>What to Watch Next</h2>. Use <strong> on key figures and names.
 - Provide a clean subtitle under 155 characters, 3 short plain-English takeaways, 4-5 search keywords, and 3 concrete photo queries ("imageQueries").
 
@@ -903,9 +1094,11 @@ Return ONLY a valid JSON object:
 Return raw JSON only. Zero markdown backticks.
 ` : `
 You are writing for TRINITY9 under the ${desk.name} desk.
+DESK STANDARD: ${deskRule}
 
 A real verified news event just occurred:
 HEADLINE: "${realEvent.rawHeadline}"
+SOURCE / PUBLISHER: "${realEvent.sourceName || 'Primary wire report'}"
 VERIFIED FACTS: "${factContext}"
 DATE: ${todayStr}
 
@@ -915,7 +1108,7 @@ Tone: clear, direct, conversational, and factual — zero fluff, zero hype, zero
 
 STRICT RULES:
 - Stick strictly to verified facts — do NOT invent quotes or statistics.
-- DO NOT mention or cite external news outlets (no News18, HT, Livemint, BBC, Reuters, PTI, ANI, etc.). Rewrite completely in original words.
+- Attribute key statements or reports accurately (citing the agency, institution, or reporting outlet naturally in prose) while rewriting completely in original words.
 - Format cleanly: <p class="lead-para"> followed by short <p> paragraphs under four <h2> headings: <h2>What Happened</h2>, <h2>Key Details</h2>, <h2>Why It Matters</h2>, and <h2>What Happens Next</h2>. Use <strong> on key names/places.
 - Provide a clear subtitle under 155 characters, 3 concise takeaways, and 3 concrete visual photo search phrases ("imageQueries").
 
@@ -1139,10 +1332,24 @@ async function main() {
     console.log(`    ↳ Synthesized ${synthesizedList.length} articles (${aiSuccessCount} Gemini AI, ${synthesizedList.length - aiSuccessCount} fallback).`);
 
     for (const { realItem, synthesized, j } of synthesizedList) {
+      const headlineText = cleanHeadline(synthesized.title || realItem.rawHeadline);
+      const marketContextNote = buildDeskMarketContext(liveTelemetry, desk.slug, `${realItem.rawHeadline || ''} ${realItem.snippet || ''}`);
+      const candidateBody = sanitizeArticleContent(synthesized.content);
+      const gateCheck = verifyArticleClaimsAndSource({
+        headlineText,
+        cleanBody: candidateBody,
+        takeaways: synthesized.takeaways || [],
+        realItem,
+        marketContextNote
+      });
+      if (!gateCheck.ok) {
+        console.log(`  [GATE HOLD] ${gateCheck.reason}: ${headlineText}`);
+        continue;
+      }
+
       totalCount++;
       deskArticlesCount++;
 
-      const headlineText = cleanHeadline(synthesized.title || realItem.rawHeadline);
       const imageSet = await resolveArticleImageSet(
         headlineText,
         desk.slug,
@@ -1150,7 +1357,8 @@ async function main() {
         synthesized.imageQueries || []
       );
       const img = imageSet.heroUrl;
-      const cleanBody = injectInlineFigures(sanitizeArticleContent(synthesized.content), imageSet.inline);
+      const cleanBody = injectInlineFigures(candidateBody, imageSet.inline);
+
       const isLead = (totalCount === 1);
       const isTrending = desk.isTrendingDesk || j === 0 || totalCount <= 8;
       if (isTrending) trendingCount++;
@@ -1167,10 +1375,10 @@ async function main() {
         isLead: isLead,
         isTrending: isTrending,
         clickScore: realItem.clickScore || 75,
-        trendingScore: isTrending ? Math.floor(92 + (8 - Math.min(totalCount, 8))) : null,
+        trendingScore: null,
         trendingRank: isTrending ? totalCount : null,
-        trendingBadge: isTrending ? '🔥 TRENDING NOW' : null,
-        trendingVelocity: isTrending ? `+${110 + (totalCount * 9)}% volume surge` : null,
+        trendingBadge: isTrending ? 'BREAKING WIRE' : null,
+        trendingVelocity: null,
         title: headlineText,
         seoTitle: `${headlineText.slice(0, 58)}${headlineText.length > 58 ? '…' : ''} | TRINITY9`,
         metaDescription: cleanSub.slice(0, 158),
@@ -1192,7 +1400,19 @@ async function main() {
         tags: seoKeywords,
         takeaways: (synthesized.takeaways || []).map(t => cleanHtml(t)),
         content: cleanBody,
-        verifiedSourceEvent: cleanHeadline(realItem.rawHeadline)
+        verifiedSourceEvent: cleanHeadline(realItem.rawHeadline),
+        sourceAttribution: {
+          publisher: realItem.sourceName || undefined,
+          url: realItem.sourceUrl || undefined
+        },
+        sourceRecord: {
+          publisher: realItem.sourceName,
+          url: realItem.sourceUrl,
+          publishedIso,
+          checkedFigures: gateCheck.checkedFigures || [],
+          addedContext: marketContextNote ? 'Primary reporting paired with live market telemetry and structured takeaways' : 'Structured synthesis with source attribution and key takeaways',
+          editorialWorkflow: 'ai-assisted-with-claim-gate'
+        }
       };
 
       allArticles.push(article);
@@ -1254,12 +1474,12 @@ async function main() {
 
   console.log('\n================================================================================');
   console.log(`✅ SUCCESS: Published ${allArticles.length} new articles (${mergedArticles.length} total in rolling archive)!`);
-  console.log(`🔥 Trending Dispatches: ${trendingCount} articles tagged with live velocity & rank.`);
+  console.log(`🔥 Breaking Wire Dispatches: ${trendingCount} top stories prioritized.`);
   console.log(`🔍 SEO Auto-Updated: sitemap.xml, news-sitemap.xml, and rss.xml`);
   console.log(`📁 File: ${outputPath}`);
-  console.log(`👥 Authors: 100% Re-attributed to TRINITY Institutional Masthead.`);
-  console.log(`🚫 Third-Party Wire Tags: Stripped completely for proprietary publication.`);
-  console.log(`⏱️ Article Depth: Every article is a rich 450-550 word full-length report with 3 takeaways.`);
+  console.log(`👥 Authors: Attributed to TRINITY Editorial Desk with transparent source links.`);
+  console.log(`🔗 Source Attribution: Primary publisher URLs & wire citations preserved.`);
+  console.log(`⏱️ Article Depth: Synthesized ~320-460 word sourced reports with 3 takeaways.`);
   console.log('================================================================================\n');
 }
 
@@ -1273,7 +1493,6 @@ function writeDailyEditionIndex(articles, dataDir) {
       isLead: a.isLead || undefined,
       isTrending: a.isTrending || undefined,
       trendingRank: a.trendingRank || undefined,
-      trendingVelocity: a.trendingVelocity || undefined,
       title: a.title,
       subtitle: a.subtitle,
       category: a.category,
@@ -1285,7 +1504,9 @@ function writeDailyEditionIndex(articles, dataDir) {
       readTime: a.readTime,
       image: a.image,
       tags: Array.isArray(a.tags) ? a.tags.slice(0, 4) : undefined,
-      takeaways: i < 30 ? a.takeaways : undefined
+      takeaways: i < 30 ? a.takeaways : undefined,
+      verifiedSourceEvent: a.verifiedSourceEvent || undefined,
+      sourceAttribution: (a.sourceAttribution && (a.sourceAttribution.publisher || a.sourceAttribution.url)) ? a.sourceAttribution : undefined
     }));
   fs.writeFileSync(path.join(dataDir, 'daily-edition-index.json'), JSON.stringify(indexItems), 'utf8');
 }
@@ -1297,6 +1518,38 @@ function xmlEscape(str) {
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;')
     .replace(/'/g, '&apos;');
+}
+
+function buildStaticSourcesHtml(a) {
+  if (!a) return '';
+  const src = a.sourceAttribution || {};
+  const publisher = String(src.publisher || '').trim();
+  const url = /^https?:\/\//i.test(String(src.url || '').trim()) ? String(src.url).trim() : '';
+  const eventNote = String(a.verifiedSourceEvent || '').trim();
+
+  let primaryHtml = 'Compiled from primary wire reporting and public announcements.';
+  if (publisher && url) {
+    primaryHtml = `Primary reporting via <a href="${xmlEscape(url)}" target="_blank" rel="noopener noreferrer" style="color:var(--text-primary,#f4f4f5);text-decoration:underline;text-underline-offset:3px;">${xmlEscape(publisher)} &#8599;</a>${eventNote ? ` &mdash; <em>"${xmlEscape(eventNote)}"</em>` : ''}`;
+  } else if (url) {
+    primaryHtml = `Primary reporting: <a href="${xmlEscape(url)}" target="_blank" rel="noopener noreferrer" style="color:var(--text-primary,#f4f4f5);text-decoration:underline;text-underline-offset:3px;">View original source dispatch &#8599;</a>`;
+  } else if (publisher) {
+    primaryHtml = `Primary reporting attributed to <strong>${xmlEscape(publisher)}</strong>${eventNote ? ` &mdash; <em>"${xmlEscape(eventNote)}"</em>` : ''}`;
+  } else if (eventNote) {
+    primaryHtml = `Source wire basis: <em>"${xmlEscape(eventNote)}"</em>`;
+  }
+
+  return `
+    <aside class="article-sources-card" aria-label="Sources and Verification" style="margin-top:1.75rem;padding:1rem 1.15rem;border-radius:8px;border:1px solid var(--border-subtle,rgba(255,255,255,0.1));background:var(--bg-card,#111114);font-size:0.82rem;line-height:1.58;color:var(--text-secondary,#d4d4d8);">
+      <div style="font-family:var(--font-sans);font-size:0.7rem;font-weight:800;letter-spacing:0.06em;text-transform:uppercase;color:var(--text-primary,#f4f4f5);margin-bottom:0.45rem;">Sources &amp; How We Know</div>
+      <div style="margin-bottom:0.4rem;">${primaryHtml}</div>
+      <div style="color:var(--text-muted,#a1a1aa);font-size:0.78rem;">
+        Live market figures reflect real-time feeds (Yahoo Finance, CoinGecko, NSE India, Alternative.me). Analysis and takeaways are prepared separately by TRINITY9.
+        <a href="/wealth.html" style="color:var(--text-primary,#f4f4f5);text-decoration:underline;">Real Wealth Check</a> &middot;
+        <a href="/sensex.html" style="color:var(--text-primary,#f4f4f5);text-decoration:underline;">SENSEX Live</a> &middot;
+        <a href="/editorial-policy.html" style="color:inherit;text-decoration:underline;">Editorial Policy</a> &middot;
+        <a href="/contact.html" style="color:inherit;text-decoration:underline;">Report correction</a>
+      </div>
+    </aside>`;
 }
 
 function buildStaticPartnerHtml(a) {
@@ -1419,14 +1672,15 @@ function generateSeoFiles(articles, desks, newArticles = articles) {
       .filter(other => (other.slug || other.id) !== slug && other.categorySlug === catSlug)
       .slice(0, 5);
     const partnerHtml = buildStaticPartnerHtml(a);
+    const sourcesHtml = buildStaticSourcesHtml(a);
     const relatedHtml = relatedPool.length ? `
     <section aria-label="Related Dispatches" style="margin-top:2.25rem;padding-top:1.25rem;border-top:1px solid var(--border-subtle,rgba(148,163,184,0.2));">
-      <h2 style="font-family:var(--font-mono);font-size:0.78rem;letter-spacing:0.06em;text-transform:uppercase;color:#10b981;margin:0 0 0.85rem;">More in ${xmlEscape(a.category || 'Markets')}</h2>
+      <h2 style="font-family:var(--font-mono);font-size:0.78rem;letter-spacing:0.06em;text-transform:uppercase;color:var(--text-secondary,#d4d4d8);margin:0 0 0.85rem;">More in ${xmlEscape(a.category || 'Markets')}</h2>
       <ul style="list-style:none;padding:0;margin:0;display:grid;gap:0.65rem;">
         ${relatedPool.map(r => `<li><a href="/news/${xmlEscape(r.slug || r.id)}.html" style="color:var(--text-primary,#f8fafc);text-decoration:none;font-weight:600;line-height:1.4;">${xmlEscape(r.title)}</a> <span style="font-family:var(--font-mono);font-size:0.72rem;color:var(--text-muted,#94a3b8);">&bull; ${xmlEscape(r.date || '')}</span></li>`).join('\n        ')}
       </ul>
       <div style="margin-top:1rem;font-family:var(--font-mono);font-size:0.74rem;display:flex;gap:1rem;flex-wrap:wrap;">
-        <a href="/archive.html#${xmlEscape(catSlug)}" style="color:#10b981;text-decoration:none;">Browse ${xmlEscape(a.category || 'All')} Archive &rarr;</a>
+        <a href="/archive.html#${xmlEscape(catSlug)}" style="color:var(--text-primary,#f4f4f5);text-decoration:none;">Browse ${xmlEscape(a.category || 'All')} Archive &rarr;</a>
         <a href="/wealth.html" style="color:var(--text-secondary,#cbd5e1);text-decoration:none;">Real Wealth Check</a>
         <a href="/#/data" style="color:var(--text-secondary,#cbd5e1);text-decoration:none;">World Money Flow</a>
       </div>
@@ -1495,28 +1749,28 @@ function generateSeoFiles(articles, desks, newArticles = articles) {
   <meta name="twitter:image" content="${xmlEscape(heroImg)}">
   <script type="application/ld+json">${schemaJson}</script>
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3875311247701868" crossorigin="anonymous"></script>
-  <link rel="stylesheet" href="/styles/main.css?v=34.1">
+  <link rel="stylesheet" href="/styles/main.css?v=35.1">
   <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
   <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body class="theme-dark" style="padding: 1.5rem; max-width: 900px; margin: 0 auto;">
   <header style="display:flex;justify-content:space-between;align-items:center;padding-bottom:1rem;border-bottom:1px solid var(--border-subtle);margin-bottom:1.25rem;">
     <a href="/" style="display:inline-flex;align-items:center;gap:0.45rem;font-weight:900;font-size:1.15rem;color:var(--text-primary);text-decoration:none;"><img src="/assets/trinity9-mark.svg" alt="TRINITY9" width="22" height="22" style="border-radius:6px;"><span>TRINITY<span style="color:#c8102e;">9</span></span></a>
-    <a href="${xmlEscape(interactiveUrl)}" style="font-family:var(--font-mono);font-size:0.75rem;color:#10b981;text-decoration:none;font-weight:700;">Open Interactive Edition &rarr;</a>
+    <a href="${xmlEscape(interactiveUrl)}" style="font-family:var(--font-mono);font-size:0.75rem;color:var(--text-primary,#f4f4f5);text-decoration:none;font-weight:700;">Open Interactive Edition &rarr;</a>
   </header>
   <nav aria-label="Breadcrumb" style="font-family:var(--font-mono);font-size:0.72rem;color:var(--text-muted,#94a3b8);margin-bottom:0.85rem;display:flex;gap:0.4rem;flex-wrap:wrap;">
     <a href="/" style="color:inherit;text-decoration:none;">Home</a><span>/</span>
-    <a href="/archive.html#${xmlEscape(catSlug)}" style="color:#10b981;text-decoration:none;">${xmlEscape(a.category || 'News')}</a><span>/</span>
+    <a href="/archive.html#${xmlEscape(catSlug)}" style="color:var(--text-secondary,#d4d4d8);text-decoration:none;">${xmlEscape(a.category || 'News')}</a><span>/</span>
     <span>Dispatch</span>
   </nav>
   <article>
-    <div style="font-family:var(--font-mono);font-size:0.72rem;color:#10b981;font-weight:700;text-transform:uppercase;margin-bottom:0.5rem;">${xmlEscape(a.category)} &bull; ${xmlEscape(a.date)} &bull; ${xmlEscape(a.readTime)}</div>
+    <div style="font-family:var(--font-mono);font-size:0.72rem;color:var(--brand-accent,#c8102e);font-weight:700;text-transform:uppercase;margin-bottom:0.5rem;">${xmlEscape(a.category)} &bull; ${xmlEscape(a.date)} &bull; ${xmlEscape(a.readTime)}</div>
     <h1 style="font-family:var(--font-serif);font-size:2rem;line-height:1.2;margin:0 0 0.75rem;">${xmlEscape(a.title)}</h1>
     <p style="font-size:1.05rem;color:var(--text-secondary);line-height:1.5;margin:0 0 0.9rem;">${xmlEscape(a.subtitle || '')}</p>
     <div style="font-family:var(--font-mono);font-size:0.72rem;color:var(--text-muted,#94a3b8);margin:0 0 1.25rem;display:flex;flex-wrap:wrap;gap:0.5rem;align-items:center;">
       <span>By <strong style="color:var(--text-primary,#f8fafc);">${xmlEscape(a.author?.name || 'TRINITY Editorial Desk')}</strong> (${xmlEscape(a.author?.role || `${a.category || 'Markets'} Desk`)})</span>
       <span>&middot;</span>
-      <a href="/about.html" style="color:#10b981;text-decoration:none;">Editorial Policy</a>
+      <a href="/editorial-policy.html" style="color:var(--text-secondary,#d4d4d8);text-decoration:none;">Editorial Policy</a>
     </div>
     <figure style="margin:0 0 1.5rem;border-radius:10px;overflow:hidden;border:1px solid var(--border-subtle,rgba(148,163,184,0.2));">
       <img src="${xmlEscape(heroImg)}" alt="${xmlEscape(a.title)}" width="1200" height="675" loading="eager" fetchpriority="high" referrerpolicy="no-referrer" style="width:100%;height:auto;max-height:460px;object-fit:cover;display:block;">
@@ -1525,14 +1779,12 @@ function generateSeoFiles(articles, desks, newArticles = articles) {
     ${Array.isArray(a.takeaways) && a.takeaways.length ? `<div class="takeaways-box" style="margin:0 0 1.5rem;"><div class="takeaways-title">Key Takeaways</div><ul class="takeaways-list">${a.takeaways.map(t => `<li>${xmlEscape(t)}</li>`).join('')}</ul></div>` : ''}
     <div class="article-body" style="line-height:1.75;font-size:1.02rem;">${a.content || ''}</div>
     ${partnerHtml}
-    <aside aria-label="About This Briefing" style="margin-top:1.75rem;padding:0.9rem 1rem;border-radius:8px;border:1px solid var(--border-subtle,rgba(148,163,184,0.2));font-size:0.82rem;line-height:1.55;color:var(--text-muted,#94a3b8);">
-      <strong>Editorial Standards &amp; Live Tools:</strong> This dispatch was compiled by the TRINITY9 Editorial Desk using primary wire developments and live institutional telemetry. Explore our <a href="/wealth.html" style="color:#10b981;text-decoration:none;">Real Wealth Check (9 Currencies)</a>, <a href="/sensex.html" style="color:#10b981;text-decoration:none;">BSE SENSEX Live Tracker</a>, <a href="/about.html" style="color:inherit;">About TRINITY9</a>, or <a href="/contact.html" style="color:inherit;">report a correction</a>.
-    </aside>
+    ${sourcesHtml}
     ${relatedHtml}
   </article>
   <footer style="margin-top:2.5rem;padding-top:1rem;border-top:1px solid var(--border-subtle);display:flex;justify-content:space-between;flex-wrap:wrap;gap:0.5rem;font-size:0.8rem;color:var(--text-muted);">
-    <span>&copy; 2026 TRINITY9 &middot; Made with <span aria-label="love" style="color:#ef4444;">&#10084;&#65039;</span> in India</span>
-    <span><a href="https://x.com/Trinity9labs" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:none;">@Trinity9labs on X</a> &middot; <a href="/archive.html" style="color:inherit;text-decoration:none;">Archive</a> &middot; <a href="/disclaimer.html" style="color:inherit;text-decoration:none;">Disclaimer</a> &middot; <a href="/" style="color:#10b981;text-decoration:none;">Back to Top News &rarr;</a></span>
+    <span>&copy; 2026 TRINITY9 &middot; Made with <span aria-label="love" style="color:#c8102e;">&#10084;&#65039;</span> in India</span>
+    <span><a href="https://x.com/Trinity9labs" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:none;">@Trinity9labs on X</a> &middot; <a href="/archive.html" style="color:inherit;text-decoration:none;">Archive</a> &middot; <a href="/disclaimer.html" style="color:inherit;text-decoration:none;">Disclaimer</a> &middot; <a href="/" style="color:var(--text-primary,#f4f4f5);text-decoration:none;">Back to Top News &rarr;</a></span>
   </footer>
 </body>
 </html>`;
@@ -1546,6 +1798,7 @@ function generateSeoFiles(articles, desks, newArticles = articles) {
     { loc: `${baseUrl}/wealth.html`, changefreq: 'daily', priority: '0.9' },
     { loc: `${baseUrl}/archive.html`, changefreq: 'hourly', priority: '0.8' },
     { loc: `${baseUrl}/about.html`, changefreq: 'monthly', priority: '0.6' },
+    { loc: `${baseUrl}/editorial-policy.html`, changefreq: 'monthly', priority: '0.7' },
     { loc: `${baseUrl}/labs.html`, changefreq: 'weekly', priority: '0.7' },
     { loc: `${baseUrl}/privacy.html`, changefreq: 'monthly', priority: '0.6' },
     { loc: `${baseUrl}/terms.html`, changefreq: 'monthly', priority: '0.5' },
@@ -1578,7 +1831,7 @@ function generateSeoFiles(articles, desks, newArticles = articles) {
     const items = articles.filter(a => a.categorySlug === d.slug);
     if (!items.length) return '';
     return `    <section id="${xmlEscape(d.slug)}" style="margin-bottom:2rem;">
-      <h2 style="font-family:var(--font-mono);font-size:0.85rem;text-transform:uppercase;letter-spacing:0.06em;color:#10b981;border-bottom:1px solid var(--border-subtle,rgba(148,163,184,0.2));padding-bottom:0.4rem;margin:0 0 0.65rem;">${xmlEscape(d.name)} (${items.length})</h2>
+      <h2 style="font-family:var(--font-mono);font-size:0.85rem;text-transform:uppercase;letter-spacing:0.06em;color:var(--text-primary,#f4f4f5);border-bottom:1px solid var(--border-subtle,rgba(148,163,184,0.2));padding-bottom:0.4rem;margin:0 0 0.65rem;">${xmlEscape(d.name)} (${items.length})</h2>
       <ul style="list-style:none;padding:0;margin:0;">
 ${items.map(a => {
       const slug = a.slug || a.id;
@@ -1611,13 +1864,13 @@ ${items.map(a => {
   <link rel="icon" type="image/svg+xml" href="/assets/trinity9-mark.svg">
   <link rel="apple-touch-icon" href="/assets/trinity9-mark.svg">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3875311247701868" crossorigin="anonymous"></script>
-  <link rel="stylesheet" href="/styles/main.css?v=31.0">
+  <link rel="stylesheet" href="/styles/main.css?v=35.1">
 </head>
 <body class="theme-dark" style="padding: 1.5rem; max-width: 980px; margin: 0 auto;">
   <header style="display:flex;justify-content:space-between;align-items:center;padding-bottom:1rem;border-bottom:1px solid var(--border-subtle);margin-bottom:1.5rem;flex-wrap:wrap;gap:0.75rem;">
     <a href="/" style="display:inline-flex;align-items:center;gap:0.45rem;font-weight:900;font-size:1.25rem;color:var(--text-primary);text-decoration:none;"><img src="/assets/trinity9-mark.svg" alt="TRINITY9" width="24" height="24" style="border-radius:6px;"><span>TRINITY<span style="color:#c8102e;">9</span></span></a>
     <nav style="display:flex;gap:1rem;font-size:0.82rem;font-weight:700;flex-wrap:wrap;">
-      <a href="/" style="color:#10b981;text-decoration:none;">Home</a>
+      <a href="/" style="color:var(--text-primary);text-decoration:none;">Home</a>
       <a href="/sensex.html" style="color:var(--text-primary);text-decoration:none;">BSE SENSEX</a>
       <a href="/wealth.html" style="color:var(--text-primary);text-decoration:none;">Real Wealth</a>
       <a href="/#/data" style="color:var(--text-primary);text-decoration:none;">World Money Flow</a>
@@ -1635,7 +1888,7 @@ ${archiveDesks}
   <footer style="margin-top:2.5rem;padding-top:1.25rem;border-top:1px solid var(--border-subtle);font-size:0.78rem;color:var(--text-muted);">
     <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:0.5rem;">
       <span>&copy; 2026 TRINITY9 (${xmlEscape(baseUrl.replace(/^https?:\/\//, ''))}) &middot; Made with <span aria-label="love" style="color:#ef4444;">&#10084;&#65039;</span> in India</span>
-      <span><a href="/" style="color:#10b981;text-decoration:none;">Top News</a> &middot; <a href="/sensex.html" style="color:inherit;text-decoration:none;">BSE SENSEX</a> &middot; <a href="/wealth.html" style="color:inherit;text-decoration:none;">Real Wealth</a> &middot; <a href="/disclaimer.html" style="color:inherit;text-decoration:none;">Disclaimer</a> &middot; <a href="/sitemap.xml" style="color:inherit;text-decoration:none;">Sitemap</a></span>
+      <span><a href="/" style="color:var(--text-primary);text-decoration:none;">Top News</a> &middot; <a href="/sensex.html" style="color:inherit;text-decoration:none;">BSE SENSEX</a> &middot; <a href="/wealth.html" style="color:inherit;text-decoration:none;">Real Wealth</a> &middot; <a href="/disclaimer.html" style="color:inherit;text-decoration:none;">Disclaimer</a> &middot; <a href="/sitemap.xml" style="color:inherit;text-decoration:none;">Sitemap</a></span>
     </div>
   </footer>
 </body>
@@ -1710,7 +1963,9 @@ function injectHomeSsrContent(articles) {
   fs.writeFileSync(indexPath, html, 'utf8');
 }
 
-main().catch(err => {
-  console.error('\nFatal engine error:', err);
-  process.exit(1);
-});
+if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(__filename)) {
+  main().catch(err => {
+    console.error('\nFatal engine error:', err);
+    process.exit(1);
+  });
+}

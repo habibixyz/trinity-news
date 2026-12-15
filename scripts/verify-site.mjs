@@ -3,6 +3,7 @@ import path from 'path';
 import vm from 'vm';
 import { execFileSync } from 'child_process';
 import { fileURLToPath } from 'url';
+import { verifyArticleClaimsAndSource } from './generate-daily-edition.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -65,6 +66,7 @@ assert(appJs.includes('hydrateArticleBodyFromStaticHtml('), 'Static 14KB article
 assert(appJs.includes('renderToken !== this._articleRenderSeq'), 'Concurrent renderArticleView race guard missing');
 assert(appJs.includes('id="moversBannerWrap"') && appJs.includes('getChartsTabData('), '45s live movers refresh hook missing');
 assert(appJs.includes('renderOilContextPanelHtml('), 'Live Crude Oil ticker context panel missing');
+assert(appJs.includes('${this.renderArticleSourcesHtml(article)}') && appJs.includes('renderArticleSourcesHtml(article)') && appJs.includes('target="_blank" rel="noopener noreferrer"'), 'Interactive SPA article view must render clickable external source attribution');
 assert(!appJs.includes('cuelinks') && !appJs.includes('partnerOffers'), 'Removed Cuelinks references resurfaced in app.js');
 assert(mainCss.includes('.crypto-partner-strip') && mainCss.includes('.ticker-explain-toggle'), 'Required mobile CSS classes missing from styles/main.css');
 console.log('✓ app.js & main.css core invariants verified');
@@ -77,17 +79,38 @@ assert(Array.isArray(dailyFull) && dailyFull.length > 50, 'daily-edition.json is
 assert(Array.isArray(dailyIdx) && dailyIdx.length > 50, 'daily-edition-index.json is unexpectedly small or invalid');
 const emptyBodies = dailyFull.filter(a => !a || typeof a.content !== 'string' || !a.content.trim());
 assert(emptyBodies.length === 0, `${emptyBodies.length} articles in daily-edition.json have empty content`);
+const syntheticVel = dailyFull.filter(a => a && (a.trendingVelocity || a.trendingScore != null));
+assert(syntheticVel.length === 0, `${syntheticVel.length} articles still carry synthetic trendingVelocity/trendingScore metrics`);
+const hasSource = (a) => Boolean(a?.sourceAttribution?.publisher && /^https?:\/\//i.test(a?.sourceAttribution?.url || ''));
+const isDirectSource = (a) => hasSource(a) && !/news\.google\.com/i.test(a.sourceAttribution.url);
+const sourcedAll = dailyFull.filter(hasSource).length;
+const directAll = dailyFull.filter(isDirectSource).length;
+const sourcedRecent = dailyFull.slice(0, 100).filter(hasSource).length;
+const directRecent = dailyFull.slice(0, 100).filter(isDirectSource).length;
+assert(sourcedAll / dailyFull.length >= 0.85, `Source attribution coverage too low: ${sourcedAll}/${dailyFull.length}`);
+assert(directAll / dailyFull.length >= 0.80, `Direct publisher URL coverage too low: ${directAll}/${dailyFull.length}`);
+assert(sourcedRecent >= 85 && directRecent >= 80, `Recent 100 direct coverage too low: sourced=${sourcedRecent}, direct=${directRecent}`);
 assert(telemetry?.macro?.oil?.price && telemetry?.macro?.usdInr, 'live-telemetry.json missing core macro fields');
 
-const sampleSlugs = dailyIdx.slice(0, 5).map(a => a.slug).filter(Boolean);
-for (const slug of sampleSlugs) {
+let checkedStatic = 0;
+let linkedStatic = 0;
+for (const a of dailyFull) {
+  const slug = a.slug || a.id;
+  if (!slug) continue;
   const fp = path.join(ROOT, 'news', `${slug}.html`);
   assert(fs.existsSync(fp), `Missing static SEO HTML page for ${slug}`);
   const rawHtml = fs.readFileSync(fp, 'utf8');
   const m = rawHtml.match(/<div class="article-body"[^>]*>([\s\S]*?)<\/div>\s*(?:<aside|<section|<footer|<\/article>)/i);
   assert(m && m[1].trim().length > 100, `Empty .article-body in news/${slug}.html`);
+  const srcCardMatch = rawHtml.match(/<aside class="article-sources-card"[\s\S]*?<\/aside>/i);
+  assert(srcCardMatch, `Missing Sources & How We Know card in news/${slug}.html`);
+  if (hasSource(a)) {
+    assert(/href="https?:\/\//i.test(srcCardMatch[0]), `Missing clickable external source URL in news/${slug}.html`);
+    linkedStatic++;
+  }
+  checkedStatic++;
 }
-console.log(`✓ Data & SEO pages verified (${dailyFull.length} articles, 0 empty bodies, 5/5 sampled static HTML bodies OK)`);
+console.log(`✓ Data & SEO pages verified (${dailyFull.length} articles, 0 empty bodies, ${directAll}/${dailyFull.length} direct URLs, ${sourcedAll}/${dailyFull.length} sourced, ${checkedStatic}/${checkedStatic} HTML bodies & ${linkedStatic} clickable source cards OK)`);
 
 // 5. Secret leak check (.env values never committed to public assets)
 const envPath = path.join(ROOT, '.env');
@@ -102,4 +125,55 @@ if (fs.existsSync(envPath)) {
   }
 }
 console.log('✓ Secret hygiene check passed');
+
+// 6. Verify publication claim-grounding gate rules cleanly
+const fillerFillerWords = Array.from({ length: 165 }, () => 'energy').join(' ');
+const makeGateItem = (overrides = {}) => ({
+  sourceUrl: 'https://www.reuters.com/markets/commodities/sample-oil-report/',
+  sourceName: 'Reuters',
+  rawHeadline: 'Oil futures trade steady ahead of OPEC meeting',
+  snippet: 'OPEC ministers meet this week while 8 semiconductor executives spoke separately in Taipei.',
+  fullContext: '',
+  ...overrides
+});
+
+// Must HOLD: "Oil rose 8%" when 8 is tied to unrelated semiconductor executives and headline only mentions Oil
+const oilFake8 = verifyArticleClaimsAndSource({
+  headlineText: 'Oil futures outlook',
+  cleanBody: `<p>Oil rose 8%. ${fillerFillerWords}</p>`,
+  realItem: makeGateItem()
+});
+assert(!oilFake8.ok, 'Gate must reject "Oil rose 8%" when 8 belongs to an unrelated clause and "oil" only appears in headline');
+
+// Must HOLD: Single-entity sentence without "< 2 entity" bypass & no headline fallback
+const singleEntityNoBypass = verifyArticleClaimsAndSource({
+  headlineText: 'Crude market alert',
+  cleanBody: `<p>Oil surged 8% today. ${fillerFillerWords}</p>`,
+  realItem: makeGateItem({ snippet: 'Separate report notes 8 airlines adjusted summer schedules.' })
+});
+assert(!singleEntityNoBypass.ok, 'Gate must reject short single-entity numerical claim lacking local source support');
+
+// Must HOLD: Google News redirect URL instead of direct publisher link
+const redirectHold = verifyArticleClaimsAndSource({
+  headlineText: 'Valid text body',
+  cleanBody: `<p>Brent crude held near $85.12 per barrel. ${fillerFillerWords}</p>`,
+  realItem: makeGateItem({
+    sourceUrl: 'https://news.google.com/rss/articles/CBMiTestRedirect',
+    snippet: 'Brent crude settled at $85.12 per barrel.'
+  })
+});
+assert(!redirectHold.ok, 'Gate must hold articles whose sourceUrl is still a news.google.com redirect');
+
+// Must PASS: Valid oil price claim grounded locally in telemetry / source
+const validOilTelemetry = verifyArticleClaimsAndSource({
+  headlineText: 'Crude holds firm ahead of supply talks',
+  cleanBody: `<p>Oil traded near $85.12 per barrel on global desks. ${fillerFillerWords}</p>`,
+  realItem: makeGateItem({ snippet: 'OPEC ministers meet this week to review production quotas.' }),
+  marketContextNote: 'WTI Crude: $85.12/bbl'
+});
+assert(validOilTelemetry.ok, `Valid oil telemetry claim unexpectedly rejected: ${validOilTelemetry.reason}`);
+assert(Array.isArray(validOilTelemetry.checkedFigures) && validOilTelemetry.checkedFigures.includes('$85.12'), 'Gate should return checkedFigures record for grounded article claims');
+assert(fs.existsSync(path.join(ROOT, 'editorial-policy.html')), 'editorial-policy.html must exist for AI transparency & desk standards');
+
+console.log('✓ Claim-grounding gate unit checks passed (unrelated numbers held, valid oil claim accepted)');
 console.log('\n🎉 ALL TRINITY9 CHECKS PASSED CLEANLY!');

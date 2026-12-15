@@ -28,7 +28,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '22'
 
       - name: Generate Fresh News Edition & Ingest Trending Telemetry
         env:
@@ -40,6 +40,9 @@ jobs:
           else
             node scripts/generate-daily-edition.js
           fi
+
+      - name: Verify Integrity, Sources & Static HTML
+        run: npm test
 
       - name: Commit & Push Daily Edition & SEO Sitemaps
         run: |
