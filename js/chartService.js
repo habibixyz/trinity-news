@@ -45,33 +45,16 @@ export class ChartService {
       values = realSeries.map(Number).filter(n => !isNaN(n) && n > 0);
     }
 
-    if (!values || values.length < 4) {
-      const numericBase = parseFloat(String(basePrice).replace(/[^0-9.-]+/g, '')) || 100;
-      let seed = 0;
-      for (let i = 0; i < symbol.length; i++) {
-        seed += symbol.charCodeAt(i) * (i + 13);
-      }
-      const pseudoRandom = () => {
-        seed = (seed * 9301 + 49297) % 233280;
-        return seed / 233280;
-      };
-
-      const pointsCount = 22;
-      values = [numericBase];
-      const targetTrend = isPositive ? 1.05 : 0.95;
-
-      for (let i = 1; i < pointsCount; i++) {
-        const progress = i / (pointsCount - 1);
-        const noise = (pseudoRandom() - 0.5) * 0.04;
-        const trend = 1 + (targetTrend - 1) * progress;
-        values.push(numericBase * trend * (1 + noise));
-      }
-
-      if (isPositive && values[values.length - 1] <= values[0]) {
-        values[values.length - 1] = values[0] * 1.03;
-      } else if (!isPositive && values[values.length - 1] >= values[0]) {
-        values[values.length - 1] = values[0] * 0.97;
-      }
+    if (!values || values.length < 3) {
+      // Honest flat reference hairline when a symbol lacks a live multi-day array (never fabricate noise)
+      const strokeColor = isPositive ? '#10b981' : '#ef4444';
+      const midY = (height / 2).toFixed(1);
+      return `
+        <svg class="sparkline-svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" aria-label="Live price trend baseline">
+          <line x1="4" y1="${midY}" x2="${width - 4}" y2="${midY}" stroke="${strokeColor}" stroke-width="1.5" stroke-dasharray="3 3" stroke-opacity="0.55" />
+          <circle cx="${width - 4}" cy="${midY}" r="2.2" fill="${strokeColor}" />
+        </svg>
+      `;
     }
 
     const min = Math.min(...values);
@@ -460,23 +443,44 @@ export class ChartService {
     return true;
   }
 
+  _drawCanvasStatus(message) {
+    if (!this.canvas || !this.ctx) return;
+    const parent = this.canvas.parentElement;
+    const width = parent?.clientWidth || 600;
+    const height = parent?.clientHeight || 320;
+    const dpr = (typeof window !== 'undefined' && window.devicePixelRatio) || 1;
+    this.canvas.width = width * dpr;
+    this.canvas.height = height * dpr;
+    this.canvas.style.width = `${width}px`;
+    this.canvas.style.height = `${height}px`;
+    this.ctx.setTransform(1, 0, 0, 1, 0, 0);
+    this.ctx.scale(dpr, dpr);
+
+    const isDark = (this.theme === 'dark');
+    this.ctx.fillStyle = isDark ? '#09090d' : '#ffffff';
+    this.ctx.fillRect(0, 0, width, height);
+
+    this.ctx.fillStyle = isDark ? '#94a3b8' : '#64748b';
+    this.ctx.font = '600 13px "JetBrains Mono", monospace';
+    this.ctx.textAlign = 'center';
+    this.ctx.fillText(message, width / 2, height / 2);
+    this.ctx.textAlign = 'left';
+  }
+
   updateChart() {
     if (!this.currentAsset) return;
     const targetSymbol = this.currentAsset.symbol || 'ASSET';
     const targetTf = this.activeTimeframe;
     const cacheKey = `${targetSymbol}:${targetTf}`;
+    const reqId = (this._chartReqSeq = (this._chartReqSeq || 0) + 1);
     const cached = this._liveCandleCache.get(cacheKey);
     if (cached && (Date.now() - cached.ts) < 60_000) {
       if (this._applyLiveCandles(cached.candles, targetSymbol, targetTf)) return;
     }
 
-    // Fast baseline render while live OHLC request resolves
-    this.currentData = this.generateTimeSeries(
-      this.currentAsset.rawPrice || this.currentAsset.value || this.currentAsset.price || 100,
-      targetSymbol,
-      targetTf
-    );
-    this.drawChart();
+    // Honest loading screen while fetching live exchange OHLC candles (never render synthetic candles)
+    this.currentData = [];
+    this._drawCanvasStatus(`Loading real market candles for ${targetSymbol} (${targetTf})...`);
 
     const cgId = this.currentAsset.coingeckoId;
     const ms = typeof window !== 'undefined' ? window.trinityApp?.marketService : null;
@@ -484,6 +488,7 @@ export class ChartService {
     fetch(`/api/chart?symbol=${encodeURIComponent(targetSymbol)}&tf=${encodeURIComponent(targetTf)}`)
       .then(r => (r.ok ? r.json() : null))
       .then((res) => {
+        if (reqId !== this._chartReqSeq) return true;
         if (res && Array.isArray(res.candles) && res.candles.length >= 5) {
           this._liveCandleCache.set(cacheKey, { ts: Date.now(), candles: res.candles });
           this._applyLiveCandles(res.candles, targetSymbol, targetTf);
@@ -492,22 +497,37 @@ export class ChartService {
         return false;
       })
       .then((applied) => {
-        if (!applied && cgId && ms && typeof ms.fetchCoinMarketChart === 'function') {
+        if (reqId !== this._chartReqSeq || applied) return;
+        if (cgId && ms && typeof ms.fetchCoinMarketChart === 'function') {
           return ms.fetchCoinMarketChart(cgId, targetTf).then((liveSeries) => {
-            if (liveSeries && liveSeries.length >= 10) {
+            if (reqId !== this._chartReqSeq) return;
+            if (liveSeries && liveSeries.length >= 5) {
               this._liveCandleCache.set(cacheKey, { ts: Date.now(), candles: liveSeries });
               this._applyLiveCandles(liveSeries, targetSymbol, targetTf);
+            } else {
+              this._drawCanvasStatus(`Live OHLC data temporarily unavailable for ${targetSymbol} (${targetTf})`);
             }
           });
         }
+        this._drawCanvasStatus(`Live OHLC data temporarily unavailable for ${targetSymbol} (${targetTf})`);
       })
       .catch(() => {
+        if (reqId !== this._chartReqSeq) return;
         if (cgId && ms && typeof ms.fetchCoinMarketChart === 'function') {
           ms.fetchCoinMarketChart(cgId, targetTf).then((liveSeries) => {
-            if (liveSeries && liveSeries.length >= 10) {
+            if (reqId !== this._chartReqSeq) return;
+            if (liveSeries && liveSeries.length >= 5) {
               this._applyLiveCandles(liveSeries, targetSymbol, targetTf);
+            } else {
+              this._drawCanvasStatus(`Live OHLC data temporarily unavailable for ${targetSymbol} (${targetTf})`);
             }
-          }).catch(() => {});
+          }).catch(() => {
+            if (reqId === this._chartReqSeq) {
+              this._drawCanvasStatus(`Live OHLC data temporarily unavailable for ${targetSymbol} (${targetTf})`);
+            }
+          });
+        } else {
+          this._drawCanvasStatus(`Live OHLC data temporarily unavailable for ${targetSymbol} (${targetTf})`);
         }
       });
   }

@@ -497,15 +497,21 @@ export class MarketService {
         }
         if (extras) {
           if (extras.openFormatted) target.open = extras.openFormatted;
-          if (extras.dayHighFormatted) target.high24h = extras.dayHighFormatted;
-          if (extras.dayLowFormatted) target.low24h = extras.dayLowFormatted;
-          if (extras.high52wFormatted) target.high52w = extras.high52wFormatted;
-          if (extras.low52wFormatted) target.low52w = extras.low52wFormatted;
+          if (extras.dayHighFormatted || extras.high24h) target.high24h = extras.dayHighFormatted || extras.high24h;
+          if (extras.dayLowFormatted || extras.low24h) target.low24h = extras.dayLowFormatted || extras.low24h;
+          if (extras.high52wFormatted || extras.high52w) target.high52w = extras.high52wFormatted || extras.high52w;
+          if (extras.low52wFormatted || extras.low52w) target.low52w = extras.low52wFormatted || extras.low52w;
+          if (extras.athFormatted || extras.ath) target.ath = extras.athFormatted || extras.ath;
+          if (extras.change1h) target.change1h = extras.change1h;
+          if (extras.change7d) target.change7d = extras.change7d;
           if (extras.prevCloseFormatted) target.prevClose = extras.prevCloseFormatted;
           if (Number.isFinite(extras.pointsChange)) target.changeVal = extras.pointsChange;
           if (extras.marketCapFormatted || extras.marketCap) target.marketCap = extras.marketCapFormatted || extras.marketCap;
-          if (extras.volumeFormatted) target.volume = extras.volumeFormatted;
+          if (extras.volumeFormatted || extras.volume) target.volume = extras.volumeFormatted || extras.volume;
           if (extras.sector) target.sector = extras.sector;
+          if (Array.isArray(extras.sparkline7d) && extras.sparkline7d.length >= 3) {
+            target.sparkline7d = extras.sparkline7d;
+          }
         }
         target.lastTick = Date.now();
         target.dataSource = 'TRINITY9 Telemetry Live';
@@ -553,7 +559,13 @@ export class MarketService {
 
       const usStocks = data.usEquities || [];
       for (const us of usStocks) {
-        patch(us.symbol, us.rawPrice, us.priceFormatted, us.changePct, us);
+        const targetSym = us.symbol === 'BRK-B' ? 'BRK.B' : us.symbol;
+        patch(targetSym, us.rawPrice, us.priceFormatted, us.changePct, us);
+      }
+
+      const top100Stocks = data.top100Equities || [];
+      for (const eq of top100Stocks) {
+        patch(eq.symbol, eq.rawPrice, eq.priceFormatted, eq.changePct, eq);
       }
 
       const m = data.macro || {};
@@ -569,42 +581,8 @@ export class MarketService {
     }
   }
 
-  /* ==================== Micro-Tick Simulation (Between API Refreshes) ==================== */
-  simulateMicroTick() {
-    // Only tick 2 random assets per interval for performance
-    for (let i = 0; i < 2; i++) {
-      const idx = Math.floor(Math.random() * this.data.length);
-      const item = this.data[idx];
-      if (!item) continue;
-
-      const deltaFactor = (Math.random() * 0.0006) - 0.0003;
-      const oldPrice = item.rawPrice;
-      const newPrice = Math.max(0.01, oldPrice * (1 + deltaFactor));
-
-      item.rawPrice = newPrice;
-      item.direction = newPrice >= oldPrice ? 'up' : 'down';
-      item.lastTick = Date.now();
-
-      // Format price based on category
-      if (['Crypto'].includes(item.category)) {
-        item.value = this.formatPrice(newPrice, true);
-      } else if (item.category === 'Forex') {
-        item.value = newPrice.toFixed(newPrice > 20 ? 2 : 4);
-      } else if (['SP500', 'NASDAQ', 'DOW', 'NIFTY50', 'SENSEX'].includes(item.symbol)) {
-        item.value = newPrice.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-      } else if (item.category === 'India') {
-        item.value = `₹${newPrice.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
-      } else if (item.category === 'Policy' || item.symbol === 'IN10Y' || item.symbol === 'US10Y') {
-        item.value = `${newPrice.toFixed(3)}%`;
-      } else {
-        item.value = `$${newPrice.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
-      }
-    }
-
-    if (this.onUpdate) {
-      this.onUpdate(this.data, { isSyncing: false, isTick: true, lastUpdated: this.lastUpdated });
-    }
-  }
+  /* ==================== Disabled: Real live feeds only (zero fake jitter) ==================== */
+  simulateMicroTick() {}
 
   /* ==================== Utility Helpers ==================== */
   formatPrice(price, isCrypto = false) {

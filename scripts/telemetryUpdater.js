@@ -18,6 +18,7 @@ import fs from 'fs';
 import os from 'os';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import { TOP_100_STOCKS } from '../js/top100Stocks.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -148,12 +149,11 @@ function fmtInrTurnover(inrTraded) {
   return null;
 }
 
-async function fetchIndiaScannerQuotes(defs) {
+async function fetchTradingViewScan(scannerUrl, tickers, columns) {
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 8000);
+  const timer = setTimeout(() => controller.abort(), 9000);
   try {
-    const tickers = defs.map(d => `NSE:${d.symbol}`);
-    const res = await fetch('https://scanner.tradingview.com/india/scan', {
+    const res = await fetch(scannerUrl, {
       method: 'POST',
       signal: controller.signal,
       headers: {
@@ -162,32 +162,96 @@ async function fetchIndiaScannerQuotes(defs) {
       },
       body: JSON.stringify({
         symbols: { tickers, query: { types: [] } },
-        columns: ['name', 'close', 'change', 'volume', 'Value.Traded', 'market_cap_basic']
+        columns
       })
     });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const data = await res.json();
-    const map = new Map();
-    for (const row of data?.data || []) {
-      const [sym, close, chgPct, volume, valueTraded, marketCapBasic] = row.d || [];
-      if (sym) {
-        map.set(sym, {
-          close: Number(close),
-          chgPct: Number(chgPct),
-          volume: Number(volume),
-          valueTraded: Number(valueTraded),
-          marketCapInr: Number(marketCapBasic)
-        });
-      }
-    }
-    return map;
+    return data?.data || [];
   } finally {
     clearTimeout(timer);
   }
 }
 
+async function fetchIndiaScannerQuotes(defs) {
+  const cols = ['name', 'close', 'change', 'volume', 'Value.Traded', 'market_cap_basic', 'change|60', 'Perf.W', 'High.All'];
+  const rows = await fetchTradingViewScan(
+    'https://scanner.tradingview.com/india/scan',
+    defs.map(d => `NSE:${d.symbol}`),
+    cols
+  );
+  const map = new Map();
+  for (const row of rows) {
+    const [sym, close, chgPct, volume, valueTraded, marketCapBasic, chg1h, chg7d, ath] = row.d || [];
+    if (sym) {
+      map.set(sym, {
+        close: Number(close),
+        chgPct: Number(chgPct),
+        volume: Number(volume),
+        valueTraded: Number(valueTraded),
+        marketCapInr: Number(marketCapBasic),
+        chg1h: Number.isFinite(chg1h) ? Number(chg1h) : null,
+        chg7d: Number.isFinite(chg7d) ? Number(chg7d) : null,
+        ath: Number.isFinite(ath) ? Number(ath) : null
+      });
+    }
+  }
+  return map;
+}
+
+async function fetchTop100EquitiesScanner() {
+  const cols = [
+    'name', 'close', 'change', 'change|60', 'Perf.W',
+    'High.All', 'price_52_week_high', 'price_52_week_low',
+    'Value.Traded', 'market_cap_basic', 'open', 'high', 'low'
+  ];
+  const usList = TOP_100_STOCKS.filter(s => s.exchange !== 'NSE');
+  const inList = TOP_100_STOCKS.filter(s => s.exchange === 'NSE');
+  const usTickers = usList.map(s => `${s.exchange === 'NASDAQ' ? 'NASDAQ' : 'NYSE'}:${s.symbol}`);
+  const inTickers = inList.map(s => `NSE:${s.symbol.replace(/\.NS$/, '')}`);
+
+  const [usRows, inRows] = await Promise.allSettled([
+    fetchTradingViewScan('https://scanner.tradingview.com/america/scan', usTickers, cols),
+    fetchTradingViewScan('https://scanner.tradingview.com/india/scan', inTickers, cols)
+  ]);
+
+  const byKey = new Map();
+  for (const settled of [usRows, inRows]) {
+    if (settled.status !== 'fulfilled') continue;
+    for (const row of settled.value) {
+      const [nameSym, close, chgPct, chg1h, chg7d, ath, high52, low52, valueTraded, mcap, open, high24, low24] = row.d || [];
+      if (!row.s || !Number.isFinite(close)) continue;
+      byKey.set(row.s, { nameSym, close, chgPct, chg1h, chg7d, ath, high52, low52, valueTraded, mcap, open, high24, low24 });
+    }
+  }
+  return byKey;
+}
+
+async function fetchTop100Sparklines(prevEquities = [], prevUpdatedAt = null) {
+  const prevBySym = new Map((prevEquities || []).filter(e => Array.isArray(e?.sparkline7d) && e.sparkline7d.length >= 3).map(e => [e.symbol, e.sparkline7d]));
+  const prevAge = prevUpdatedAt ? (Date.now() - new Date(prevUpdatedAt).getTime()) : Infinity;
+  if (prevBySym.size >= 90 && prevAge < 2 * 3600_000) {
+    return prevBySym;
+  }
+
+  const out = new Map();
+  const targets = TOP_100_STOCKS;
+  for (let i = 0; i < targets.length; i += 20) {
+    const chunk = targets.slice(i, i + 20);
+    await Promise.allSettled(chunk.map(async s => {
+      const yahSym = s.symbol === 'BRK.B' ? 'BRK-B' : s.symbol;
+      const data = await fetchJson(`https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(yahSym)}?range=10d&interval=1d`, 5000);
+      const closes = (data?.chart?.result?.[0]?.indicators?.quote?.[0]?.close || []).filter(v => Number.isFinite(v));
+      if (closes.length >= 3) {
+        out.set(s.symbol, closes.slice(-7).map(v => Number(v.toFixed(v >= 100 ? 2 : 4))));
+      }
+    }));
+  }
+  return out;
+}
+
 async function fetchYahooQuote(symbol) {
-  const data = await fetchJson(`https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(symbol)}?range=5d&interval=1d`);
+  const data = await fetchJson(`https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(symbol)}?range=10d&interval=1d`);
   const result = data?.chart?.result?.[0];
   const meta = result?.meta;
   if (!meta || !Number.isFinite(meta.regularMarketPrice)) return null;
@@ -199,9 +263,10 @@ async function fetchYahooQuote(symbol) {
     : (prevClose ? ((price - prevClose) / prevClose) * 100 : 0);
   const volume = Number(meta.regularMarketVolume || 0);
 
-  // Also grab prior day close and latest session open
+  // Also grab prior day close and latest session open + 7d closes
   const quoteObj = result?.indicators?.quote?.[0] || {};
   const closes = quoteObj.close?.filter(v => Number.isFinite(v)) || [];
+  const sparkline7d = closes.slice(-7).map(v => Number(v.toFixed(v >= 100 ? 2 : 4)));
   const opens = quoteObj.open?.filter(v => Number.isFinite(v)) || [];
   const prev1dClose = closes.length >= 2 ? closes[closes.length - 2] : prevClose;
   const latestOpen = Number.isFinite(meta.regularMarketOpen)
@@ -225,6 +290,7 @@ async function fetchYahooQuote(symbol) {
     dayLow: Number.isFinite(meta.regularMarketDayLow) ? meta.regularMarketDayLow : null,
     fiftyTwoWeekHigh: Number.isFinite(meta.fiftyTwoWeekHigh) ? meta.fiftyTwoWeekHigh : null,
     fiftyTwoWeekLow: Number.isFinite(meta.fiftyTwoWeekLow) ? meta.fiftyTwoWeekLow : null,
+    sparkline7d: sparkline7d.length >= 3 ? sparkline7d : null,
     dayChgPct,
     volume,
     dollarVolume: price * volume,
@@ -382,7 +448,8 @@ const SYMBOL_CHART_MAP = {
   US10Y: '^TNX',
   IN10Y: '^NSEI',
   'USD-INR': 'USDINR=X',
-  'EUR-USD': 'EURUSD=X'
+  'EUR-USD': 'EURUSD=X',
+  'BRK.B': 'BRK-B'
 };
 
 export function resolveYahooChartSymbol(symbol = '') {
@@ -502,7 +569,9 @@ export async function refreshTelemetry({ force = false, maxAgeMs = 120_000 } = {
       wbUsCapRes,
       wbIndiaCapRes,
       wealthHistoryRes,
-      indiaScannerRes
+      indiaScannerRes,
+      top100ScannerRes,
+      top100SparkRes
     ] = await Promise.allSettled([
       fetchJson('https://api.alternative.me/fng/?limit=2'),
       fetchJson('https://production.dataviz.cnn.io/index/fearandgreed/graphdata', 8000, {
@@ -579,7 +648,9 @@ export async function refreshTelemetry({ force = false, maxAgeMs = 120_000 } = {
       fetchWorldBankLatest('USA', 'CM.MKT.LCAP.CD'),
       fetchWorldBankLatest('IND', 'CM.MKT.LCAP.CD'),
       fetchWealthBenchmarkHistory(prev?.wealthBenchmarks),
-      fetchIndiaScannerQuotes(INDIA_BSE30_DEFS)
+      fetchIndiaScannerQuotes(INDIA_BSE30_DEFS),
+      fetchTop100EquitiesScanner(),
+      fetchTop100Sparklines(prev?.top100Equities, prev?.updatedAt)
     ]);
 
     // 1. Sentiment (Alternative.me Fear & Greed)
@@ -1024,7 +1095,8 @@ export async function refreshTelemetry({ force = false, maxAgeMs = 120_000 } = {
           pointsChange: Number.isFinite(q.pointsChange) ? Number(q.pointsChange.toFixed(2)) : null,
           changePct: Number(q.dayChgPct.toFixed(2)),
           changeFormatted: `${q.dayChgPct >= 0 ? '+' : ''}${q.dayChgPct.toFixed(2)}%`,
-          positive: q.dayChgPct >= 0
+          positive: q.dayChgPct >= 0,
+          sparkline7d: q.sparkline7d || null
         };
       })
       .filter(Boolean);
@@ -1053,6 +1125,7 @@ export async function refreshTelemetry({ force = false, maxAgeMs = 120_000 } = {
           : (Number.isFinite(q?.dollarVolume) && q.dollarVolume > 0 ? q.dollarVolume : null);
         const volumeFormatted = fmtInrTurnover(turnoverInr) || prevItem?.volumeFormatted || null;
         const fmtInr = (v) => Number.isFinite(v) ? `₹${v.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}` : null;
+        const fmtPctSigned = (v) => Number.isFinite(v) ? `${v >= 0 ? '+' : ''}${v.toFixed(2)}%` : null;
         return {
           symbol: def.symbol,
           name: def.name,
@@ -1064,6 +1137,10 @@ export async function refreshTelemetry({ force = false, maxAgeMs = 120_000 } = {
           dayLowFormatted: fmtInr(q?.dayLow),
           high52wFormatted: fmtInr(q?.fiftyTwoWeekHigh),
           low52wFormatted: fmtInr(q?.fiftyTwoWeekLow),
+          athFormatted: fmtInr(tv?.ath) || prevItem?.athFormatted || null,
+          change1h: fmtPctSigned(tv?.chg1h) || prevItem?.change1h || null,
+          change7d: fmtPctSigned(tv?.chg7d) || prevItem?.change7d || null,
+          sparkline7d: q?.sparkline7d || prevItem?.sparkline7d || null,
           pointsChange: Number.isFinite(q?.pointsChange) ? Number(q.pointsChange.toFixed(2)) : null,
           changePct: Number(dayChgPct.toFixed(2)),
           changeFormatted: `${dayChgPct >= 0 ? '+' : ''}${dayChgPct.toFixed(2)}%`,
@@ -1104,10 +1181,54 @@ export async function refreshTelemetry({ force = false, maxAgeMs = 120_000 } = {
           pointsChange: Number.isFinite(q.pointsChange) ? Number(q.pointsChange.toFixed(2)) : null,
           changePct: Number(q.dayChgPct.toFixed(2)),
           changeFormatted: `${q.dayChgPct >= 0 ? '+' : ''}${q.dayChgPct.toFixed(2)}%`,
-          positive: q.dayChgPct >= 0
+          positive: q.dayChgPct >= 0,
+          sparkline7d: q.sparkline7d || null
         };
       })
       .filter(Boolean);
+
+    const top100Map = top100ScannerRes.status === 'fulfilled' && top100ScannerRes.value instanceof Map
+      ? top100ScannerRes.value
+      : new Map();
+    const top100SparkMap = top100SparkRes.status === 'fulfilled' && top100SparkRes.value instanceof Map
+      ? top100SparkRes.value
+      : new Map();
+    const safeFxInr = usdInr || 92.2;
+    const top100Equities = TOP_100_STOCKS.map(seed => {
+      const isInr = seed.exchange === 'NSE';
+      const tvKey = isInr
+        ? `NSE:${seed.symbol.replace(/\.NS$/, '')}`
+        : `${seed.exchange === 'NASDAQ' ? 'NASDAQ' : 'NYSE'}:${seed.symbol}`;
+      const row = top100Map.get(tvKey);
+      if (!row || !Number.isFinite(row.close)) return null;
+      const fmtCur = (v) => Number.isFinite(v)
+        ? (isInr ? `₹${v.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}` : `$${v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`)
+        : null;
+      const fmtPctSigned = (v) => Number.isFinite(v) ? `${v >= 0 ? '+' : ''}${v.toFixed(2)}%` : null;
+      const mcapUsd = Number.isFinite(row.mcap) && row.mcap > 0 ? (isInr ? row.mcap / safeFxInr : row.mcap) : null;
+      const volUsd = Number.isFinite(row.valueTraded) && row.valueTraded > 0 ? (isInr ? row.valueTraded / safeFxInr : row.valueTraded) : null;
+      const yahSym = isInr ? seed.symbol : (seed.symbol === 'BRK.B' ? 'BRK-B' : seed.symbol);
+      const yahQ = wmBySymbol.get(yahSym);
+      return {
+        symbol: seed.symbol,
+        rawPrice: Number(row.close.toFixed(2)),
+        priceFormatted: fmtCur(row.close),
+        changePct: Number((row.chgPct || 0).toFixed(2)),
+        changeFormatted: fmtPctSigned(row.chgPct) || '0.00%',
+        positive: (row.chgPct || 0) >= 0,
+        change1h: fmtPctSigned(row.chg1h),
+        change7d: fmtPctSigned(row.chg7d),
+        openFormatted: fmtCur(row.open),
+        dayHighFormatted: fmtCur(row.high24),
+        dayLowFormatted: fmtCur(row.low24),
+        high52wFormatted: fmtCur(row.high52),
+        low52wFormatted: fmtCur(row.low52),
+        athFormatted: fmtCur(row.ath),
+        marketCapFormatted: mcapUsd ? fmtUsdCompact(mcapUsd) : null,
+        volumeFormatted: volUsd ? fmtUsdCompact(volUsd) : null,
+        sparkline7d: yahQ?.sparkline7d || top100SparkMap.get(seed.symbol) || null
+      };
+    }).filter(Boolean);
 
     // Build Global Money Flow Buckets (Where is world capital moving today?)
     const qqqQ = wmBySymbol.get('QQQ');
@@ -1211,7 +1332,8 @@ export async function refreshTelemetry({ force = false, maxAgeMs = 120_000 } = {
         dayLowFormatted: fmtUsd(q.dayLow),
         high52wFormatted: fmtUsd(q.fiftyTwoWeekHigh),
         low52wFormatted: fmtUsd(q.fiftyTwoWeekLow),
-        volumeFormatted: q.dollarVolume ? fmtUsdCompact(q.dollarVolume) : (q.volume ? `${Math.round(q.volume).toLocaleString('en-US')} contracts` : null)
+        volumeFormatted: q.dollarVolume ? fmtUsdCompact(q.dollarVolume) : (q.volume ? `${Math.round(q.volume).toLocaleString('en-US')} contracts` : null),
+        sparkline7d: q.sparkline7d || null
       };
     };
 
@@ -1321,6 +1443,7 @@ export async function refreshTelemetry({ force = false, maxAgeMs = 120_000 } = {
       wealthBenchmarks,
       indiaMarket,
       usEquities: usEquities.length ? usEquities : (prev?.usEquities || []),
+      top100Equities: top100Equities.length ? top100Equities : (prev?.top100Equities || []),
       _meta: {
         btcPrice: btcLivePrice,
         btcChgPct,

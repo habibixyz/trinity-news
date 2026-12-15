@@ -801,7 +801,7 @@ function loadLiveTelemetrySnapshot(dataDir) {
   }
 }
 
-function buildDeskMarketContext(telemetry, deskSlug) {
+function buildDeskMarketContext(telemetry, deskSlug, eventText = '') {
   if (!telemetry) return '';
   const idxMap = new Map((telemetry.worldIndices || []).map(i => [i.symbol, i]));
   const sensex = idxMap.get('^BSESN');
@@ -814,8 +814,10 @@ function buildDeskMarketContext(telemetry, deskSlug) {
 
   const fmtIdx = (label, obj) => (obj?.priceFormatted ? `${label}: ${obj.priceFormatted} (${obj.changeFormatted || ''})` : null);
   const parts = [];
+  const isIndiaTopic = ['indian-markets', 'india'].includes(deskSlug)
+    || /\b(india|indian|nse|bse|sebi|rbi|rupee|inr|dalal|nifty|sensex|mumbai|delhi|modi)\b/i.test(eventText);
 
-  if (['indian-markets', 'india', 'policy-and-ratecuts', 'trending'].includes(deskSlug)) {
+  if (isIndiaTopic) {
     const sx = fmtIdx('SENSEX', sensex);
     const nf = fmtIdx('NIFTY 50', nifty);
     if (sx) parts.push(sx);
@@ -827,7 +829,7 @@ function buildDeskMarketContext(telemetry, deskSlug) {
     if (Number.isFinite(m.india10y)) parts.push(`India 10Y G-Sec: ${m.india10y}%`);
   }
 
-  if (['stocks-and-equities', 'macro-and-banking', 'banking-and-fintech', 'private-equity-and-vc', 'commercial-real-estate', 'global-trade', 'ai-and-frontier-tech', 'trending', 'policy-and-ratecuts'].includes(deskSlug)) {
+  if (!isIndiaTopic && ['stocks-and-equities', 'macro-and-banking', 'banking-and-fintech', 'private-equity-and-vc', 'commercial-real-estate', 'global-trade', 'ai-and-frontier-tech', 'trending', 'policy-and-ratecuts'].includes(deskSlug)) {
     const sp = fmtIdx('S&P 500', spx);
     const nq = fmtIdx('NASDAQ', ndx);
     if (sp) parts.push(sp);
@@ -864,7 +866,7 @@ async function synthesizeWithGemini(realEvent, desk, apiKey, todayStr, telemetry
     'banking-and-fintech', 'policy-and-ratecuts', 'global-trade', 'trending'
   ]);
   const isFinance = financeSlugs.has(desk.slug);
-  const marketContextNote = buildDeskMarketContext(telemetry, desk.slug);
+  const marketContextNote = buildDeskMarketContext(telemetry, desk.slug, `${realEvent.rawHeadline || ''} ${realEvent.snippet || ''}`);
   const marketPromptLine = marketContextNote
     ? `\nLIVE VERIFIED MARKET SNAPSHOT (today — use ONLY 1-2 numbers if directly relevant to this story, never force unrelated tickers): ${marketContextNote}\n`
     : '';

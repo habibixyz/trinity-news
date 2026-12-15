@@ -15,7 +15,7 @@ const STOCK_SEEDS = [
   ['TSLA', 'Tesla Inc.', 356.20, '-1.38%', '$1.14T', '$41.2B', 'NASDAQ'],
   ['BRK.B', 'Berkshire Hathaway', 468.10, '+0.42%', '$1.01T', '$4.8B', 'NYSE'],
   ['LLY', 'Eli Lilly & Co.', 812.40, '+1.08%', '$771.2B', '$3.9B', 'NYSE'],
-  ['WMT', 'Walmart Inc.', 92.80, '+0.65%', '$746.1B', '$2.4B', 'NYSE'],
+  ['WMT', 'Walmart Inc.', 92.80, '+0.65%', '$746.1B', '$2.4B', 'NASDAQ'],
   ['JPM', 'JPMorgan Chase & Co.', 244.60, '+0.91%', '$688.4B', '$5.1B', 'NYSE'],
   ['V', 'Visa Inc.', 312.40, '+0.54%', '$614.8B', '$3.2B', 'NYSE'],
   ['ORCL', 'Oracle Corp.', 186.75, '+1.42%', '$518.2B', '$4.6B', 'NYSE'],
@@ -72,7 +72,7 @@ const STOCK_SEEDS = [
   ['INTC', 'Intel Corp.', 24.85, '+1.85%', '$106.4B', '$3.2B', 'NASDAQ'],
   ['PLTR', 'Palantir Technologies', 74.20, '+3.45%', '$168.4B', '$6.8B', 'NASDAQ'],
   ['UBER', 'Uber Technologies', 68.40, '+1.28%', '$143.6B', '$2.4B', 'NYSE'],
-  ['SHOP', 'Shopify Inc.', 112.80, '+2.14%', '$145.8B', '$1.9B', 'NYSE'],
+  ['SHOP', 'Shopify Inc.', 112.80, '+2.14%', '$145.8B', '$1.9B', 'NASDAQ'],
   ['ARM', 'Arm Holdings plc', 148.60, '+2.35%', '$156.2B', '$2.2B', 'NASDAQ'],
   ['PANW', 'Palo Alto Networks', 392.40, '+1.64%', '$128.4B', '$1.5B', 'NASDAQ'],
   ['CRWD', 'CrowdStrike Holdings', 358.20, '+2.08%', '$87.6B', '$1.7B', 'NASDAQ'],
@@ -80,7 +80,7 @@ const STOCK_SEEDS = [
   ['COIN', 'Coinbase Global Inc.', 312.40, '+3.85%', '$78.2B', '$4.1B', 'NASDAQ'],
   ['MSTR', 'Strategy (MicroStrategy)', 386.50, '+4.12%', '$86.4B', '$7.4B', 'NASDAQ'],
   ['PYPL', 'PayPal Holdings Inc.', 88.40, '+1.15%', '$89.2B', '$1.6B', 'NASDAQ'],
-  ['SQ', 'Block Inc.', 94.20, '+1.48%', '$58.1B', '$1.3B', 'NYSE'],
+  ['XYZ', 'Block Inc.', 73.38, '-1.67%', '$44.4B', '$1.3B', 'NYSE'],
   ['SPOT', 'Spotify Technology', 478.60, '+1.76%', '$96.4B', '$1.1B', 'NYSE'],
   ['SONY', 'Sony Group Corp.', 22.40, '+0.64%', '$136.2B', '$920M', 'NYSE'],
   ['SAP', 'SAP SE', 248.60, '+0.82%', '$291.4B', '$1.1B', 'NYSE'],
@@ -100,10 +100,10 @@ const STOCK_SEEDS = [
   ['BAJFINANCE.NS', 'Bajaj Finance Ltd.', 6942.00, '+0.88%', '$51.6B', '$390M', 'NSE'],
   ['SUNPHARMA.NS', 'Sun Pharmaceutical', 1814.60, '+0.54%', '$52.4B', '$350M', 'NSE'],
   ['MARUTI.NS', 'Maruti Suzuki India', 11240.00, '+0.68%', '$42.6B', '$310M', 'NSE'],
-  ['TATAMOTORS.NS', 'Tata Motors Ltd.', 812.40, '-0.74%', '$35.8B', '$520M', 'NSE'],
+  ['TMPV.NS', 'Tata Motors PV Ltd.', 261.30, '-0.57%', '$10.3B', '$520M', 'NSE'],
   ['WIPRO.NS', 'Wipro Ltd.', 298.40, '+1.02%', '$37.4B', '$340M', 'NSE'],
   ['ADANIENT.NS', 'Adani Enterprises', 2486.00, '+1.65%', '$34.2B', '$460M', 'NSE'],
-  ['ZOMATO.NS', 'Eternal (Zomato) Ltd.', 284.60, '+2.34%', '$30.4B', '$610M', 'NSE']
+  ['ETERNAL.NS', 'Eternal (Zomato) Ltd.', 406.50, '+0.30%', '$42.5B', '$610M', 'NSE']
 ];
 
 export const TOP_100_STOCKS = STOCK_SEEDS.map(([symbol, name, rawPrice, change, marketCap, volume, exchange], idx) => {
@@ -112,7 +112,6 @@ export const TOP_100_STOCKS = STOCK_SEEDS.map(([symbol, name, rawPrice, change, 
   const fmt = (n) => isInr
     ? `₹${n.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
     : `$${n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
-  const changeNum = parseFloat(String(change).replace(/[^0-9.-]/g, '')) || 0;
   return {
     symbol,
     name,
@@ -122,15 +121,15 @@ export const TOP_100_STOCKS = STOCK_SEEDS.map(([symbol, name, rawPrice, change, 
     rawPrice,
     value: fmt(rawPrice),
     change,
-    change1h: `${positive ? '+' : '-'}${(Math.abs(changeNum) * 0.25).toFixed(2)}%`,
-    change7d: `${positive ? '+' : '-'}${(Math.abs(changeNum) * 2.1).toFixed(2)}%`,
+    change1h: '--',
+    change7d: '--',
     positive,
-    high24h: fmt(rawPrice * 1.022),
-    low24h: fmt(rawPrice * 0.978),
-    ath: fmt(rawPrice * 1.18),
+    high24h: '--',
+    low24h: '--',
+    ath: '--',
     marketCap,
     volume,
     circulating: 'Public Float',
-    dataSource: 'Exchange Feed'
+    dataSource: 'Pending Live Sync'
   };
 });

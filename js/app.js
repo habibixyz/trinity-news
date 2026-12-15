@@ -2200,52 +2200,102 @@ class TrinityMarketsApp {
     const rawData = this.marketService ? this.marketService.getMarkets() : MARKET_DATA;
     if (!Array.isArray(rawData) || !rawData.length) return '';
 
-    const text = `${article.title || ''} ${article.subtitle || ''} ${(article.content || '').replace(/<[^>]+>/g, ' ')}`.toLowerCase();
+    const headText = `${article.title || ''} ${article.subtitle || ''}`.toLowerCase();
+    const bodyText = `${(article.content || '').replace(/<[^>]+>/g, ' ')}`.toLowerCase();
 
     const rules = [
-      { re: /\b(bitcoin|btc)\b/, syms: ['BTC-USD', 'BTC'] },
-      { re: /\b(ethereum|eth)\b/, syms: ['ETH-USD', 'ETH'] },
-      { re: /\b(solana|sol)\b/, syms: ['SOL-USD', 'SOL'] },
-      { re: /\b(nvidia|nvda)\b/, syms: ['NVDA'] },
-      { re: /\b(apple|aapl)\b/, syms: ['AAPL'] },
-      { re: /\b(tesla|tsla)\b/, syms: ['TSLA'] },
-      { re: /\b(microsoft|msft)\b/, syms: ['MSFT'] },
-      { re: /\b(google|alphabet|googl)\b/, syms: ['GOOGL'] },
-      { re: /\b(amazon|amzn)\b/, syms: ['AMZN'] },
-      { re: /\b(meta|facebook)\b/, syms: ['META'] },
-      { re: /\b(nifty|dalal street|nse)\b/, syms: ['NIFTY50', 'NIFTY'] },
-      { re: /\b(sensex|bse)\b/, syms: ['SENSEX'] },
-      { re: /\b(reliance)\b/, syms: ['RELIANCE', 'RELIANCE.NS'] },
-      { re: /\b(tcs)\b/, syms: ['TCS', 'TCS.NS'] },
-      { re: /\b(hdfc)\b/, syms: ['HDFCBANK', 'HDFCBANK.NS'] },
+      // Prominent companies, people & stocks
+      { re: /\b(berkshire|buffett|warren buffett|charlie munger|greg abel|brk[.\-]?b)\b/, syms: ['BRK.B', 'BRK-B'] },
+      { re: /\b(nvidia|jensen huang|nvda)\b/, syms: ['NVDA'] },
+      { re: /\b(apple|tim cook|iphone|macbook|aapl)\b/, syms: ['AAPL'] },
+      { re: /\b(tesla|elon musk|cybertruck|tsla)\b/, syms: ['TSLA'] },
+      { re: /\b(microsoft|satya nadella|msft)\b/, syms: ['MSFT'] },
+      { re: /\b(google|alphabet|sundar pichai|deepmind|gemini|googl)\b/, syms: ['GOOGL'] },
+      { re: /\b(amazon|aws|jeff bezos|andy jassy|amzn)\b/, syms: ['AMZN'] },
+      { re: /\b(meta platforms|facebook|instagram|zuckerberg|meta)\b/, syms: ['META'] },
+      { re: /\b(amd|lisa su)\b/, syms: ['AMD'] },
+      { re: /\b(broadcom|avgo)\b/, syms: ['AVGO'] },
+      { re: /\b(intel|intc)\b/, syms: ['INTC'] },
+      { re: /\b(tsmc|taiwan semiconductor|asml)\b/, syms: ['TSM', 'ASML'] },
+      { re: /\b(openai|anthropic|chatgpt|claude|perplexity|ai chip|data cent(?:er|re))\b/, syms: ['NVDA', 'MSFT', 'GOOGL'] },
+      { re: /\b(jpmorgan|jp morgan|jamie dimon|jpm)\b/, syms: ['JPM'] },
+      { re: /\b(goldman sachs|goldman)\b/, syms: ['GS', 'JPM'] },
+      { re: /\b(bank of america|morgan stanley|citigroup)\b/, syms: ['BAC', 'MS', 'C'] },
+      { re: /\b(coinbase|microstrategy|strategy buys|saylor)\b/, syms: ['COIN', 'MSTR', 'BTC-USD'] },
+      { re: /\b(netflix|nflx)\b/, syms: ['NFLX'] },
+      { re: /\b(oracle|orcl)\b/, syms: ['ORCL'] },
+      { re: /\b(palantir|pltr)\b/, syms: ['PLTR'] },
+      { re: /\b(salesforce|adobe|crm|adbe)\b/, syms: ['CRM', 'ADBE'] },
+      { re: /\b(exxon|chevron|bp\b|shell\b|north sea)\b/, syms: ['XOM', 'CVX', 'BRENT'] },
+      { re: /\b(eli lilly|novo nordisk|pfizer|merck)\b/, syms: ['LLY', 'NVO', 'PFE'] },
+      { re: /\b(walmart|costco|target)\b/, syms: ['WMT', 'COST'] },
+      { re: /\b(nike|disney|uber|airbnb|spotify|paypal|visa|mastercard)\b/, syms: ['NKE', 'DIS', 'UBER', 'ABNB', 'SPOT', 'PYPL', 'V', 'MA'] },
+      // Crypto
+      { re: /\b(bitcoin|btc|satoshi|spot bitcoin etf)\b/, syms: ['BTC-USD', 'BTC'] },
+      { re: /\b(ethereum|eth\b|vitalik)\b/, syms: ['ETH-USD', 'ETH'] },
+      { re: /\b(solana|sol\b)\b/, syms: ['SOL-USD', 'SOL'] },
+      { re: /\b(xrp|ripple)\b/, syms: ['XRP-USD', 'XRP'] },
+      { re: /\b(binance|bnb)\b/, syms: ['BNB-USD', 'BNB'] },
+      { re: /\b(dogecoin|doge)\b/, syms: ['DOGE-USD', 'DOGE'] },
+      { re: /\b(cardano|ada)\b/, syms: ['ADA-USD', 'ADA'] },
+      // India bluechips & indices
+      { re: /\b(reliance|mukesh ambani|jio)\b/, syms: ['RELIANCE'] },
+      { re: /\b(tcs|tata consultancy)\b/, syms: ['TCS'] },
+      { re: /\b(tata steel|tata group)\b/, syms: ['TATASTEEL', 'TCS'] },
+      { re: /\b(hdfc bank|hdfc)\b/, syms: ['HDFCBANK'] },
+      { re: /\b(icici bank|icici)\b/, syms: ['ICICIBANK'] },
       { re: /\b(infosys|infy)\b/, syms: ['INFY'] },
+      { re: /\b(state bank|sbi)\b/, syms: ['SBIN'] },
+      { re: /\b(bharti airtel|airtel)\b/, syms: ['BHARTIARTL'] },
+      { re: /\b(adani)\b/, syms: ['ADANIPORTS'] },
+      { re: /\b(bajaj finance|bajaj)\b/, syms: ['BAJFINANCE'] },
+      { re: /\b(larsen|l&t)\b/, syms: ['LT'] },
+      { re: /\b(maruti|mahindra)\b/, syms: ['MARUTI', 'M&M'] },
+      { re: /\b(itc\b|hindustan unilever|hul|titan|sun pharma|ultratech|jsw|hcl tech)\b/, syms: ['ITC', 'HINDUNILVR', 'TITAN', 'SUNPHARMA'] },
+      { re: /\b(nifty|dalal street|nse)\b/, syms: ['NIFTY50', 'NIFTY'], isIndiaIndex: true },
+      { re: /\b(sensex|bse)\b/, syms: ['SENSEX'], isIndiaIndex: true },
+      // Macro & Commodities
       { re: /\b(gold|bullion|mcx gold)\b/, syms: ['GOLD'] },
       { re: /\b(crude|brent|wti|opec|oil price|petroleum|hormuz)\b/, syms: ['BRENT', 'OIL'] },
       { re: /\b(nasdaq|ai stocks|tech stocks|semiconductor)\b/, syms: ['NASDAQ'] },
       { re: /\b(s&p 500|wall street|fed|federal reserve|treasury|yields)\b/, syms: ['SP500'] },
-      { re: /\b(dollar|dxy|rupee|forex)\b/, syms: ['DXY'] }
+      { re: /\b(rupee|usd\/inr|inr)\b/, syms: ['USD-INR'] },
+      { re: /\b(dollar|dxy|forex)\b/, syms: ['DXY'] }
     ];
 
     const matched = [];
     const seenSym = new Set();
-    const findAsset = (symlist) => rawData.find(m => symlist.includes(m.symbol));
+    const isIndiaStory = article.categorySlug === 'indian-markets'
+      || article.categorySlug === 'india'
+      || /\b(india|indian|nse|bse|sebi|rbi|dalal|nifty|sensex|rupee)\b/.test(headText);
 
-    for (const rule of rules) {
-      if (matched.length >= 3) break;
-      if (rule.re.test(text)) {
-        for (const sym of rule.syms) {
-          if (matched.length >= 3) break;
-          const asset = rawData.find(m => m.symbol === sym);
-          if (asset && !seenSym.has(asset.symbol)) {
-            seenSym.add(asset.symbol);
-            matched.push(asset);
-            if (!rule.syms.includes('BRENT')) break;
+    const addMatchesFrom = (targetText, skipBroadIndiaUnlessIndiaStory = false) => {
+      for (const rule of rules) {
+        if (matched.length >= 3) break;
+        if (skipBroadIndiaUnlessIndiaStory && rule.isIndiaIndex && !isIndiaStory) continue;
+        if (rule.re.test(targetText)) {
+          for (const sym of rule.syms) {
+            if (matched.length >= 3) break;
+            const asset = rawData.find(m => m.symbol === sym);
+            if (asset && !seenSym.has(asset.symbol)) {
+              seenSym.add(asset.symbol);
+              matched.push(asset);
+              if (!rule.syms.includes('BRENT')) break;
+            }
           }
         }
       }
+    };
+
+    // Priority 1: Always match headline + subtitle first so passing body mentions never hijack the hero stock
+    addMatchesFrom(headText, false);
+
+    // Priority 2: Only scan article body when headline/subtitle had no clear ticker match
+    if (matched.length === 0) {
+      addMatchesFrom(bodyText, true);
     }
 
-    // Category-level fallback only for financial/markets/macro desks
+    // Category-level fallback only for pure financial/markets/macro desks
     if (matched.length === 0) {
       const catFallbacks = {
         'crypto-and-digital-assets': ['BTC-USD', 'ETH-USD'],
