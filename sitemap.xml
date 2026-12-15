@@ -26,6 +26,11 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://www.trinity9.online/labs.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://www.trinity9.online/privacy.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -44,6 +49,162 @@
     <loc>https://www.trinity9.online/contact.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/us-signs-major-trade-deals-with-india-and-vietnam-at-g20.html</loc>
+    <lastmod>2026-12-15T04:05:57.000Z</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/gail-shares-crash-7-as-jpmorgan-downgrades-utility-stock.html</loc>
+    <lastmod>2026-12-15T05:49:33.249Z</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/warren-buffett-leaves-millions-to-longtime-employees-in-final-will.html</loc>
+    <lastmod>2026-12-14T23:27:58.000Z</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/wall-street-made-a-mistake-on-nvidia-micron-broadcom-and-amd.html</loc>
+    <lastmod>2026-11-12T08:00:00.000Z</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/apa-group-shares-drop-following-major-equity-raising-announcement.html</loc>
+    <lastmod>2026-12-14T23:49:57.000Z</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/sp-500-sinks-as-oracle-results-cast-a-shadow-over-the-ai-trade.html</loc>
+    <lastmod>2026-12-14T21:54:23.000Z</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/jefferies-names-top-european-catering-and-hotels-stocks.html</loc>
+    <lastmod>2026-12-15T00:06:38.000Z</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/should-you-make-family-chip-in-for-christmas-dinner.html</loc>
+    <lastmod>2026-12-14T00:01:45.000Z</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/kevin-warsh-faces-us-debt-cost-crisis-as-interest-rates-threaten-gdp.html</loc>
+    <lastmod>2026-11-01T07:00:00.000Z</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/quick-heal-shares-surge-10-is-the-cybersecurity-rally-still-worth-buying.html</loc>
+    <lastmod>2026-12-15T05:50:34.776Z</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/nvidia-buys-stake-in-lt-subsidiary-ltn-compute-for-2186-cr.html</loc>
+    <lastmod>2026-12-15T05:50:36.844Z</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/warren-buffetts-will-millions-for-staff-family-and-foundations.html</loc>
+    <lastmod>2026-12-15T05:50:39.005Z</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/vitalik-buterin-pitches-160-bit-ethereum-security-against-ai-risks.html</loc>
+    <lastmod>2026-12-15T05:38:11.000Z</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/joe-lubin-users-will-soon-be-talking-to-their-metamask-via-ai.html</loc>
+    <lastmod>2026-12-14T17:21:18.000Z</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/september-rate-hike-talk-returns-as-copper-and-uranium-hold-firm.html</loc>
+    <lastmod>2026-07-28T07:00:00.000Z</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/antares-nuclear-raises-935m-as-ai-power-demand-surges.html</loc>
+    <lastmod>2026-12-14T19:13:47.000Z</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/israel-launches-oct-7-inquiry-after-years-of-netanyahu-resistance.html</loc>
+    <lastmod>2026-12-14T23:45:28.000Z</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/india-commercial-real-estate-outlook-out-to-2035-released.html</loc>
+    <lastmod>2026-12-01T08:00:00.000Z</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/aid-group-criticizes-g20-for-ignoring-conflict-proliferation.html</loc>
+    <lastmod>2026-12-14T23:42:22.000Z</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/chinas-home-prices-slide-again-despite-big-city-gains.html</loc>
+    <lastmod>2026-12-14T22:24:34.000Z</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/indias-trade-gap-widens-to-4963-billion-in-november.html</loc>
+    <lastmod>2026-12-14T04:54:40.000Z</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/pm-modi-proposes-3-fs-and-new-gdp-definition-at-g20-summit-in-miami.html</loc>
+    <lastmod>2026-12-15T00:00:59.000Z</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/japan-to-delay-replacing-aegis-destroyers-as-budget-pressures-bite.html</loc>
+    <lastmod>2026-12-15T03:24:48.000Z</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/explainer-how-psl-found-a-way-to-draw-players-away-from-ipl.html</loc>
+    <lastmod>2026-12-15T05:12:26.000Z</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/tesla-model-y-price-climbs-to-64000-as-spring-wait-times-begin.html</loc>
+    <lastmod>2026-12-14T16:20:00.000Z</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/gate-2027-branch-wise-exam-schedule-announced.html</loc>
+    <lastmod>2026-12-15T05:05:43.000Z</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
   </url>
   <url>
     <loc>https://www.trinity9.online/news/warren-buffett-left-99-of-his-estate-to-charity-but-thats-not-the-surprise.html</loc>
@@ -84,12 +245,6 @@
   <url>
     <loc>https://www.trinity9.online/news/inghams-withdraws-fy27-guidance-after-woolworths-cyber-attack.html</loc>
     <lastmod>2026-12-14T23:20:17.000Z</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/stock-futures-rise-as-wall-street-looks-to-rebound.html</loc>
-    <lastmod>2026-12-14T09:13:25.000Z</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>

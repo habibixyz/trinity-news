@@ -87,8 +87,8 @@
     crossorigin="anonymous"></script>
 
   <!-- Main Stylesheet (root-absolute + automatic retry fallback) -->
-  <link id="trinityMainStylesheet" rel="stylesheet" href="/styles/main.css?v=34.1"
-    onerror="if(!this.dataset.retried){this.dataset.retried='1';this.href='/styles/main.css?v=34.1&amp;t='+Date.now();}">
+  <link id="trinityMainStylesheet" rel="stylesheet" href="/styles/main.css?v=35.1"
+    onerror="if(!this.dataset.retried){this.dataset.retried='1';this.href='/styles/main.css?v=35.1&amp;t='+Date.now();}">
   <link rel="icon" type="image/svg+xml" href="/assets/trinity9-mark.svg">
 
   <!-- Vercel Web Analytics -->
@@ -354,6 +354,15 @@
           <span>About TRINITY9</span>
         </a>
 
+        <a href="#/labs" class="sidebar-link" data-route="labs">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="16 18 22 12 16 6" />
+            <polyline points="8 6 2 12 8 18" />
+          </svg>
+          <span>Trinity9Labs Studio</span>
+          <span class="nav-pill" style="background: var(--ui-accent-soft); color: var(--text-secondary);">STUDIO</span>
+        </a>
+
         <a href="https://x.com/Trinity9labs" target="_blank" rel="noopener noreferrer" class="sidebar-link">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path
@@ -465,9 +474,9 @@
                     Crypto, Tech, Sports &amp; Auto</p>
                 </div>
                 <div id="autonomousSyncStatusBadge"
-                  style="font-family: var(--font-mono); font-size: 0.72rem; color: #10b981; display: inline-flex; align-items: center; gap: 0.35rem; border: 1px solid rgba(16, 185, 129, 0.3); padding: 0.25rem 0.6rem; border-radius: 4px; background: rgba(16, 185, 129, 0.05);">
+                  style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-secondary); display: inline-flex; align-items: center; gap: 0.35rem; border: 1px solid var(--border-subtle); padding: 0.25rem 0.6rem; border-radius: 4px; background: var(--bg-elevated);">
                   <span
-                    style="width: 7px; height: 7px; border-radius: 50%; background: #10b981; display: inline-block;"></span>
+                    style="width: 7px; height: 7px; border-radius: 50%; background: var(--brand-accent); display: inline-block;"></span>
                   <span>LIVE EDITION</span>
                 </div>
               </div>
@@ -479,198 +488,319 @@
               <div class="news-cards-grid" id="newsCardsGrid">
                 <!-- SSR_TOP_STORIES_START -->
 
-      <article class="story-card story-card-lead">
-        <a href="/news/warren-buffett-left-99-of-his-estate-to-charity-but-thats-not-the-surprise.html" class="story-media">
-          <img src="https://images.unsplash.com/photo-1535320903710-d993d3d77d29?w=1200&amp;auto=format&amp;fit=crop&amp;q=80" alt="Warren Buffett left 99% of his estate to charity, but that’s not the surprise" loading="eager" decoding="async" referrerpolicy="no-referrer">
-          <div class="story-tags-overlay">
-            <span class="story-category-tag">Trending &amp; Market Movers</span>
-          </div>
-        </a>
-        <div class="story-content">
-          <div class="story-meta"><span>Monday, December 14, 2026</span><span>&bull;</span><span>3 min read</span></div>
-          <h3 class="story-title"><a href="/news/warren-buffett-left-99-of-his-estate-to-charity-but-thats-not-the-surprise.html">Warren Buffett left 99% of his estate to charity, but that’s not the surprise</a></h3>
-          <p class="story-excerpt">The Oracle of Omaha&apos;s final estate tally mirrors his legendary investment philosophy.</p>
-          <div class="story-footer">
-            <div class="author-info"><div class="name">TRINITY Editorial Desk</div><div class="role">Trending &amp; Market Movers Bureau</div></div>
-          </div>
-        </div>
-      </article>
-      <article class="story-card">
-        <a href="/news/stock-market-selloff-nears-critical-breaking-point.html" class="story-media">
-          <img src="https://images.rawpixel.com/editor_1024/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvbG9jMjAyMDczNjQ1OC1pbWFnZS5qcGc.jpg" alt="Stock Market Selloff Nears Critical Breaking Point" loading="eager" decoding="async" referrerpolicy="no-referrer">
-          <div class="story-tags-overlay">
-            <span class="story-category-tag">Trending &amp; Market Movers</span>
-          </div>
-        </a>
-        <div class="story-content">
-          <div class="story-meta"><span>Monday, December 14, 2026</span><span>&bull;</span><span>3 min read</span></div>
-          <h3 class="story-title"><a href="/news/stock-market-selloff-nears-critical-breaking-point.html">Stock Market Selloff Nears Critical Breaking Point</a></h3>
-          <p class="story-excerpt">US stock indexes cross a make-or-break threshold as analysts see few signs of an imminent rebound.</p>
-          <div class="story-footer">
-            <div class="author-info"><div class="name">TRINITY Editorial Desk</div><div class="role">Trending &amp; Market Movers Bureau</div></div>
-          </div>
-        </div>
-      </article>
-      <article class="story-card">
-        <a href="/news/looksmaxxing-influencer-clavicular-backs-down-from-satoshi-reveal.html" class="story-media">
-          <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1200&amp;auto=format&amp;fit=crop&amp;q=80" alt="Looksmaxxing Influencer Clavicular Backs Down From Satoshi Reveal" loading="lazy" decoding="async" referrerpolicy="no-referrer">
-          <div class="story-tags-overlay">
-            <span class="story-category-tag">Trending &amp; Market Movers</span>
-          </div>
-        </a>
-        <div class="story-content">
-          <div class="story-meta"><span>Monday, December 14, 2026</span><span>&bull;</span><span>3 min read</span></div>
-          <h3 class="story-title"><a href="/news/looksmaxxing-influencer-clavicular-backs-down-from-satoshi-reveal.html">Looksmaxxing Influencer Clavicular Backs Down From Satoshi Reveal</a></h3>
-          <p class="story-excerpt">Streamer Braden Peters drops plans to unmask Bitcoin&apos;s creator, citing family harassment concerns.</p>
-          <div class="story-footer">
-            <div class="author-info"><div class="name">TRINITY Editorial Desk</div><div class="role">Trending &amp; Market Movers Bureau</div></div>
-          </div>
-        </div>
-      </article>
-      <article class="story-card">
-        <a href="/news/nvidia-ceo-jensen-huang-admits-security-lapses-amid-spy-probe.html" class="story-media">
-          <img src="https://live.staticflickr.com/3113/3087836602_be3261b85b_b.jpg" alt="Nvidia CEO Jensen Huang Admits Security Lapses Amid Spy Probe" loading="lazy" decoding="async" referrerpolicy="no-referrer">
-          <div class="story-tags-overlay">
-            <span class="story-category-tag">AI &amp; Frontier Tech</span>
-          </div>
-        </a>
-        <div class="story-content">
-          <div class="story-meta"><span>Monday, December 14, 2026</span><span>&bull;</span><span>3 min read</span></div>
-          <h3 class="story-title"><a href="/news/nvidia-ceo-jensen-huang-admits-security-lapses-amid-spy-probe.html">Nvidia CEO Jensen Huang Admits Security Lapses Amid Spy Probe</a></h3>
-          <p class="story-excerpt">Nvidia CEO Jensen Huang apologizes for poor security judgment after an extramarital affair with a suspected spy.</p>
-          <div class="story-footer">
-            <div class="author-info"><div class="name">TRINITY Editorial Desk</div><div class="role">AI &amp; Frontier Tech Bureau</div></div>
-          </div>
-        </div>
-      </article>
-      <article class="story-card">
-        <a href="/news/guy-adami-bets-jensen-huang-exits-nvidia-as-ai-spending-doubts-grow.html" class="story-media">
-          <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Jensen_Huang_-_Nvidia_Keynote_-_CES_2025_Las_Vegas_%281%29.jpg/1280px-Jensen_Huang_-_Nvidia_Keynote_-_CES_2025_Las_Vegas_%281%29.jpg?utm_source=commons.wikimedia.org&amp;utm_campaign=imageinfo&amp;utm_content=thumbnail" alt="Guy Adami Bets Jensen Huang Exits Nvidia as AI Spending Doubts Grow" loading="lazy" decoding="async" referrerpolicy="no-referrer">
-          <div class="story-tags-overlay">
-            <span class="story-category-tag">AI &amp; Frontier Tech</span>
-          </div>
-        </a>
-        <div class="story-content">
-          <div class="story-meta"><span>Monday, December 14, 2026</span><span>&bull;</span><span>3 min read</span></div>
-          <h3 class="story-title"><a href="/news/guy-adami-bets-jensen-huang-exits-nvidia-as-ai-spending-doubts-grow.html">Guy Adami Bets Jensen Huang Exits Nvidia as AI Spending Doubts Grow</a></h3>
-          <p class="story-excerpt">Market veteran Guy Adami wagers that Nvidia CEO Jensen Huang could step down within six months amid rising questions over AI capital spending.</p>
-          <div class="story-footer">
-            <div class="author-info"><div class="name">TRINITY Editorial Desk</div><div class="role">AI &amp; Frontier Tech Bureau</div></div>
-          </div>
-        </div>
-      </article>
-      <article class="story-card">
-        <a href="/news/markets-are-pricing-in-an-earnings-collapse-that-might-never-arrive.html" class="story-media">
-          <img src="https://images.rawpixel.com/editor_1024/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvbG9jMjAyMDczNjQ1OS1pbWFnZS5qcGc.jpg" alt="Markets Are Pricing In An Earnings Collapse That Might Never Arrive" loading="lazy" decoding="async" referrerpolicy="no-referrer">
-          <div class="story-tags-overlay">
-            <span class="story-category-tag">Stocks &amp; Equities</span>
-          </div>
-        </a>
-        <div class="story-content">
-          <div class="story-meta"><span>Monday, December 14, 2026</span><span>&bull;</span><span>3 min read</span></div>
-          <h3 class="story-title"><a href="/news/markets-are-pricing-in-an-earnings-collapse-that-might-never-arrive.html">Markets Are Pricing In An Earnings Collapse That Might Never Arrive</a></h3>
-          <p class="story-excerpt">Wall Street is bracing for a steep corporate profit drop, but the reality on the ground looks very different.</p>
-          <div class="story-footer">
-            <div class="author-info"><div class="name">TRINITY Editorial Desk</div><div class="role">Stocks &amp; Equities Bureau</div></div>
-          </div>
-        </div>
-      </article>
-      <article class="story-card">
-        <a href="/news/inghams-withdraws-fy27-guidance-after-woolworths-cyber-attack.html" class="story-media">
-          <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=1200&amp;auto=format&amp;fit=crop&amp;q=80" alt="Inghams Withdraws FY27 Guidance After Woolworths Cyber Attack" loading="lazy" decoding="async" referrerpolicy="no-referrer">
-          <div class="story-tags-overlay">
-            <span class="story-category-tag">Stocks &amp; Equities</span>
-          </div>
-        </a>
-        <div class="story-content">
-          <div class="story-meta"><span>Monday, December 14, 2026</span><span>&bull;</span><span>3 min read</span></div>
-          <h3 class="story-title"><a href="/news/inghams-withdraws-fy27-guidance-after-woolworths-cyber-attack.html">Inghams Withdraws FY27 Guidance After Woolworths Cyber Attack</a></h3>
-          <p class="story-excerpt">Poultry supplier pulls its long-term outlook as a major cyber incident disrupts operations.</p>
-          <div class="story-footer">
-            <div class="author-info"><div class="name">TRINITY Editorial Desk</div><div class="role">Stocks &amp; Equities Bureau</div></div>
-          </div>
-        </div>
-      </article>
-      <article class="story-card">
-        <a href="/news/stock-futures-rise-as-wall-street-looks-to-rebound.html" class="story-media">
-          <img src="https://images.unsplash.com/photo-1612010167108-3e6b327405f0?w=1200&amp;auto=format&amp;fit=crop&amp;q=80" alt="Stock Futures Rise as Wall Street Looks to Rebound" loading="lazy" decoding="async" referrerpolicy="no-referrer">
-          <div class="story-tags-overlay">
-            <span class="story-category-tag">Stocks &amp; Equities</span>
-          </div>
-        </a>
-        <div class="story-content">
-          <div class="story-meta"><span>Monday, December 14, 2026</span><span>&bull;</span><span>3 min read</span></div>
-          <h3 class="story-title"><a href="/news/stock-futures-rise-as-wall-street-looks-to-rebound.html">Stock Futures Rise as Wall Street Looks to Rebound</a></h3>
-          <p class="story-excerpt">US stock futures are ticking higher as Wall Street attempts to bounce back following recent market pressure.</p>
-          <div class="story-footer">
-            <div class="author-info"><div class="name">TRINITY Editorial Desk</div><div class="role">Stocks &amp; Equities Bureau</div></div>
-          </div>
-        </div>
-      </article>
-      <article class="story-card">
-        <a href="/news/oracle-shares-jump-on-strong-earnings-and-major-cloud-deals.html" class="story-media">
-          <img src="https://live.staticflickr.com/5218/5526839767_8447099faa_b.jpg" alt="Oracle Shares Jump on Strong Earnings and Major Cloud Deals" loading="lazy" decoding="async" referrerpolicy="no-referrer">
-          <div class="story-tags-overlay">
-            <span class="story-category-tag">Macro &amp; Banking</span>
-          </div>
-        </a>
-        <div class="story-content">
-          <div class="story-meta"><span>Monday, December 14, 2026</span><span>&bull;</span><span>3 min read</span></div>
-          <h3 class="story-title"><a href="/news/oracle-shares-jump-on-strong-earnings-and-major-cloud-deals.html">Oracle Shares Jump on Strong Earnings and Major Cloud Deals</a></h3>
-          <p class="story-excerpt">Oracle shares surge following a strong earnings beat and new cloud infrastructure contracts with Google and Meta.</p>
-          <div class="story-footer">
-            <div class="author-info"><div class="name">TRINITY Editorial Desk</div><div class="role">Macro &amp; Banking Bureau</div></div>
-          </div>
-        </div>
-      </article>
-      <article class="story-card">
-        <a href="/news/pan-misuse-nightmare-senior-citizen-hit-with-300-cr-it-notice.html" class="story-media">
-          <img src="https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f?w=1200&amp;auto=format&amp;fit=crop&amp;q=80" alt="PAN Misuse Nightmare: Senior Citizen Hit With ₹300 Cr IT Notice" loading="lazy" decoding="async" referrerpolicy="no-referrer">
-          <div class="story-tags-overlay">
-            <span class="story-category-tag">Indian Markets &amp; Dalal St</span>
-          </div>
-        </a>
-        <div class="story-content">
-          <div class="story-meta"><span>Monday, December 14, 2026</span><span>&bull;</span><span>3 min read</span></div>
-          <h3 class="story-title"><a href="/news/pan-misuse-nightmare-senior-citizen-hit-with-300-cr-it-notice.html">PAN Misuse Nightmare: Senior Citizen Hit With ₹300 Cr IT Notice</a></h3>
-          <p class="story-excerpt">A retired Faridabad resident faces frozen pension accounts and cancer treatment struggles after identity theft.</p>
-          <div class="story-footer">
-            <div class="author-info"><div class="name">TRINITY Editorial Desk</div><div class="role">Indian Markets &amp; Dalal St Bureau</div></div>
-          </div>
-        </div>
-      </article>
-      <article class="story-card">
-        <a href="/news/trump-media-shareholders-approve-high-stakes-fusion-merger.html" class="story-media">
-          <img src="https://live.staticflickr.com/44/132198746_a2f53e2ee1_b.jpg" alt="Trump Media Shareholders Approve High-Stakes Fusion Merger" loading="lazy" decoding="async" referrerpolicy="no-referrer">
-          <div class="story-tags-overlay">
-            <span class="story-category-tag">Indian Markets &amp; Dalal St</span>
-          </div>
-        </a>
-        <div class="story-content">
-          <div class="story-meta"><span>Monday, December 14, 2026</span><span>&bull;</span><span>3 min read</span></div>
-          <h3 class="story-title"><a href="/news/trump-media-shareholders-approve-high-stakes-fusion-merger.html">Trump Media Shareholders Approve High-Stakes Fusion Merger</a></h3>
-          <p class="story-excerpt">Truth Social owner pivots to clean energy via TAE Technologies merger after steep stock declines.</p>
-          <div class="story-footer">
-            <div class="author-info"><div class="name">TRINITY Editorial Desk</div><div class="role">Indian Markets &amp; Dalal St Bureau</div></div>
-          </div>
-        </div>
-      </article>
-      <article class="story-card">
-        <a href="/news/dalal-street-surges-2000-points-in-a-massive-market-rally.html" class="story-media">
-          <img src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=1200&amp;auto=format&amp;fit=crop&amp;q=80" alt="Dalal Street Surges 2,000 Points in a Massive Market Rally" loading="lazy" decoding="async" referrerpolicy="no-referrer">
-          <div class="story-tags-overlay">
-            <span class="story-category-tag">Indian Markets &amp; Dalal St</span>
-          </div>
-        </a>
-        <div class="story-content">
-          <div class="story-meta"><span>Monday, December 14, 2026</span><span>&bull;</span><span>3 min read</span></div>
-          <h3 class="story-title"><a href="/news/dalal-street-surges-2000-points-in-a-massive-market-rally.html">Dalal Street Surges 2,000 Points in a Massive Market Rally</a></h3>
-          <p class="story-excerpt">Indian equities score a massive win as Sensex jumps 2,000 points, adding ₹8 lakh crore to investor wealth in a single session.</p>
-          <div class="story-footer">
-            <div class="author-info"><div class="name">TRINITY Editorial Desk</div><div class="role">Indian Markets &amp; Dalal St Bureau</div></div>
-          </div>
-        </div>
-      </article>
+                <article class="story-card story-card-lead">
+                  <a href="/news/us-signs-major-trade-deals-with-india-and-vietnam-at-g20.html" class="story-media">
+                    <img
+                      src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=1200&amp;auto=format&amp;fit=crop&amp;q=80"
+                      alt="US Signs Major Trade Deals With India and Vietnam at G20" loading="eager" decoding="async"
+                      referrerpolicy="no-referrer">
+                    <div class="story-tags-overlay">
+                      <span class="story-category-tag">Trending &amp; Market Movers</span>
+                    </div>
+                  </a>
+                  <div class="story-content">
+                    <div class="story-meta"><span>Tuesday, December 15, 2026</span><span>&bull;</span><span>3 min
+                        read</span></div>
+                    <h3 class="story-title"><a
+                        href="/news/us-signs-major-trade-deals-with-india-and-vietnam-at-g20.html">US Signs Major Trade
+                        Deals With India and Vietnam at G20</a></h3>
+                    <p class="story-excerpt">US President Donald Trump announces interim trade deals with India and
+                      Vietnam at the G20 summit, boosting Boeing and agriculture.</p>
+                    <div class="story-footer">
+                      <div class="author-info">
+                        <div class="name">TRINITY Editorial Desk</div>
+                        <div class="role">Trending &amp; Market Movers Bureau</div>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+                <article class="story-card">
+                  <a href="/news/gail-shares-crash-7-as-jpmorgan-downgrades-utility-stock.html" class="story-media">
+                    <img
+                      src="https://images.rawpixel.com/editor_1024/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvbG9jMjAyMDczNjQ1OS1pbWFnZS5qcGc.jpg"
+                      alt="GAIL Shares Crash 7% As JPMorgan Downgrades Utility Stock" loading="eager" decoding="async"
+                      referrerpolicy="no-referrer">
+                    <div class="story-tags-overlay">
+                      <span class="story-category-tag">Trending &amp; Market Movers</span>
+                    </div>
+                  </a>
+                  <div class="story-content">
+                    <div class="story-meta"><span>Tuesday, December 15, 2026</span><span>&bull;</span><span>3 min
+                        read</span></div>
+                    <h3 class="story-title"><a
+                        href="/news/gail-shares-crash-7-as-jpmorgan-downgrades-utility-stock.html">GAIL Shares Crash 7%
+                        As JPMorgan Downgrades Utility Stock</a></h3>
+                    <p class="story-excerpt">GAIL (India) shares slumped 7% after JPMorgan downgraded the state-run gas
+                      utility to neutral, citing valuation limits and crude pressure.</p>
+                    <div class="story-footer">
+                      <div class="author-info">
+                        <div class="name">TRINITY Editorial Desk</div>
+                        <div class="role">Trending &amp; Market Movers Bureau</div>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+                <article class="story-card">
+                  <a href="/news/warren-buffett-leaves-millions-to-longtime-employees-in-final-will.html"
+                    class="story-media">
+                    <img
+                      src="https://images.unsplash.com/photo-1612010167108-3e6b327405f0?w=1200&amp;auto=format&amp;fit=crop&amp;q=80"
+                      alt="Warren Buffett Leaves Millions to Longtime Employees in Final Will" loading="lazy"
+                      decoding="async" referrerpolicy="no-referrer">
+                    <div class="story-tags-overlay">
+                      <span class="story-category-tag">Trending &amp; Market Movers</span>
+                    </div>
+                  </a>
+                  <div class="story-content">
+                    <div class="story-meta"><span>Tuesday, December 15, 2026</span><span>&bull;</span><span>3 min
+                        read</span></div>
+                    <h3 class="story-title"><a
+                        href="/news/warren-buffett-leaves-millions-to-longtime-employees-in-final-will.html">Warren
+                        Buffett Leaves Millions to Longtime Employees in Final Will</a></h3>
+                    <p class="story-excerpt">The legendary investor&apos;s newly filed will reveals multimillion-dollar
+                      gifts for loyal staff and modest shares for family.</p>
+                    <div class="story-footer">
+                      <div class="author-info">
+                        <div class="name">TRINITY Editorial Desk</div>
+                        <div class="role">Trending &amp; Market Movers Bureau</div>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+                <article class="story-card">
+                  <a href="/news/wall-street-made-a-mistake-on-nvidia-micron-broadcom-and-amd.html" class="story-media">
+                    <img
+                      src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?w=1200&amp;auto=format&amp;fit=crop&amp;q=80"
+                      alt="Wall Street Made a Mistake on Nvidia, Micron, Broadcom, and AMD" loading="lazy"
+                      decoding="async" referrerpolicy="no-referrer">
+                    <div class="story-tags-overlay">
+                      <span class="story-category-tag">AI &amp; Frontier Tech</span>
+                    </div>
+                  </a>
+                  <div class="story-content">
+                    <div class="story-meta"><span>Tuesday, December 15, 2026</span><span>&bull;</span><span>3 min
+                        read</span></div>
+                    <h3 class="story-title"><a
+                        href="/news/wall-street-made-a-mistake-on-nvidia-micron-broadcom-and-amd.html">Wall Street Made
+                        a Mistake on Nvidia, Micron, Broadcom, and AMD</a></h3>
+                    <p class="story-excerpt">A major market miscalculation offers unexpected relief and clarity for chip
+                      stock investors.</p>
+                    <div class="story-footer">
+                      <div class="author-info">
+                        <div class="name">TRINITY Editorial Desk</div>
+                        <div class="role">AI &amp; Frontier Tech Bureau</div>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+                <article class="story-card">
+                  <a href="/news/apa-group-shares-drop-following-major-equity-raising-announcement.html"
+                    class="story-media">
+                    <img src="https://cdn.stocksnap.io/img-thumbs/960w/PWNRDMPYG1.jpg"
+                      alt="APA Group Shares Drop Following Major Equity Raising Announcement" loading="lazy"
+                      decoding="async" referrerpolicy="no-referrer">
+                    <div class="story-tags-overlay">
+                      <span class="story-category-tag">Stocks &amp; Equities</span>
+                    </div>
+                  </a>
+                  <div class="story-content">
+                    <div class="story-meta"><span>Tuesday, December 15, 2026</span><span>&bull;</span><span>3 min
+                        read</span></div>
+                    <h3 class="story-title"><a
+                        href="/news/apa-group-shares-drop-following-major-equity-raising-announcement.html">APA Group
+                        Shares Drop Following Major Equity Raising Announcement</a></h3>
+                    <p class="story-excerpt">Australia&apos;s APA Group sees its shares decline after announcing a
+                      substantial equity raising effort.</p>
+                    <div class="story-footer">
+                      <div class="author-info">
+                        <div class="name">TRINITY Editorial Desk</div>
+                        <div class="role">Stocks &amp; Equities Bureau</div>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+                <article class="story-card">
+                  <a href="/news/sp-500-sinks-as-oracle-results-cast-a-shadow-over-the-ai-trade.html"
+                    class="story-media">
+                    <img
+                      src="https://images.unsplash.com/photo-1569025690938-a00729c9e1f9?w=1200&amp;auto=format&amp;fit=crop&amp;q=80"
+                      alt="S&amp;P 500 Sinks as Oracle Results Cast a Shadow Over the AI Trade" loading="lazy"
+                      decoding="async" referrerpolicy="no-referrer">
+                    <div class="story-tags-overlay">
+                      <span class="story-category-tag">Stocks &amp; Equities</span>
+                    </div>
+                  </a>
+                  <div class="story-content">
+                    <div class="story-meta"><span>Tuesday, December 15, 2026</span><span>&bull;</span><span>3 min
+                        read</span></div>
+                    <h3 class="story-title"><a
+                        href="/news/sp-500-sinks-as-oracle-results-cast-a-shadow-over-the-ai-trade.html">S&amp;P 500
+                        Sinks as Oracle Results Cast a Shadow Over the AI Trade</a></h3>
+                    <p class="story-excerpt">Wall Street pulls back as fresh tech earnings put high-flying artificial
+                      intelligence stocks under the microscope.</p>
+                    <div class="story-footer">
+                      <div class="author-info">
+                        <div class="name">TRINITY Editorial Desk</div>
+                        <div class="role">Stocks &amp; Equities Bureau</div>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+                <article class="story-card">
+                  <a href="/news/jefferies-names-top-european-catering-and-hotels-stocks.html" class="story-media">
+                    <img
+                      src="https://images.rawpixel.com/editor_1024/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvbG9jMjAyMDczNDI2MC1pbWFnZS5qcGc.jpg"
+                      alt="Jefferies Names Top European Catering and Hotels Stocks" loading="lazy" decoding="async"
+                      referrerpolicy="no-referrer">
+                    <div class="story-tags-overlay">
+                      <span class="story-category-tag">Stocks &amp; Equities</span>
+                    </div>
+                  </a>
+                  <div class="story-content">
+                    <div class="story-meta"><span>Tuesday, December 15, 2026</span><span>&bull;</span><span>3 min
+                        read</span></div>
+                    <h3 class="story-title"><a
+                        href="/news/jefferies-names-top-european-catering-and-hotels-stocks.html">Jefferies Names Top
+                        European Catering and Hotels Stocks</a></h3>
+                    <p class="story-excerpt">Global investment bank Jefferies highlights its top picks across the
+                      European hospitality and catering sector.</p>
+                    <div class="story-footer">
+                      <div class="author-info">
+                        <div class="name">TRINITY Editorial Desk</div>
+                        <div class="role">Stocks &amp; Equities Bureau</div>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+                <article class="story-card">
+                  <a href="/news/should-you-make-family-chip-in-for-christmas-dinner.html" class="story-media">
+                    <img src="https://cdn.stocksnap.io/img-thumbs/960w/OHPHM6IETL.jpg"
+                      alt="Should You Make Family Chip In For Christmas Dinner?" loading="lazy" decoding="async"
+                      referrerpolicy="no-referrer">
+                    <div class="story-tags-overlay">
+                      <span class="story-category-tag">Macro &amp; Banking</span>
+                    </div>
+                  </a>
+                  <div class="story-content">
+                    <div class="story-meta"><span>Tuesday, December 15, 2026</span><span>&bull;</span><span>3 min
+                        read</span></div>
+                    <h3 class="story-title"><a
+                        href="/news/should-you-make-family-chip-in-for-christmas-dinner.html">Should You Make Family
+                        Chip In For Christmas Dinner?</a></h3>
+                    <p class="story-excerpt">As hosting costs rise, experts share tips on asking family to split
+                      Christmas dinner expenses.</p>
+                    <div class="story-footer">
+                      <div class="author-info">
+                        <div class="name">TRINITY Editorial Desk</div>
+                        <div class="role">Macro &amp; Banking Bureau</div>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+                <article class="story-card">
+                  <a href="/news/kevin-warsh-faces-us-debt-cost-crisis-as-interest-rates-threaten-gdp.html"
+                    class="story-media">
+                    <img src="https://live.staticflickr.com/65535/49179572796_49dec043dc_b.jpg"
+                      alt="Kevin Warsh Faces US Debt Cost Crisis As Interest Rates Threaten GDP" loading="lazy"
+                      decoding="async" referrerpolicy="no-referrer">
+                    <div class="story-tags-overlay">
+                      <span class="story-category-tag">Macro &amp; Banking</span>
+                    </div>
+                  </a>
+                  <div class="story-content">
+                    <div class="story-meta"><span>Tuesday, December 15, 2026</span><span>&bull;</span><span>3 min
+                        read</span></div>
+                    <h3 class="story-title"><a
+                        href="/news/kevin-warsh-faces-us-debt-cost-crisis-as-interest-rates-threaten-gdp.html">Kevin
+                        Warsh Faces US Debt Cost Crisis As Interest Rates Threaten GDP</a></h3>
+                    <p class="story-excerpt">US borrowing costs take center stage as interest rates risk climbing past
+                      GDP growth.</p>
+                    <div class="story-footer">
+                      <div class="author-info">
+                        <div class="name">TRINITY Editorial Desk</div>
+                        <div class="role">Macro &amp; Banking Bureau</div>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+                <article class="story-card">
+                  <a href="/news/quick-heal-shares-surge-10-is-the-cybersecurity-rally-still-worth-buying.html"
+                    class="story-media">
+                    <img src="https://cdn.stocksnap.io/img-thumbs/960w/I6XJM4PDE1.jpg"
+                      alt="Quick Heal Shares Surge 10%: Is the Cybersecurity Rally Still Worth Buying?" loading="lazy"
+                      decoding="async" referrerpolicy="no-referrer">
+                    <div class="story-tags-overlay">
+                      <span class="story-category-tag">Indian Markets &amp; Dalal St</span>
+                    </div>
+                  </a>
+                  <div class="story-content">
+                    <div class="story-meta"><span>Tuesday, December 15, 2026</span><span>&bull;</span><span>3 min
+                        read</span></div>
+                    <h3 class="story-title"><a
+                        href="/news/quick-heal-shares-surge-10-is-the-cybersecurity-rally-still-worth-buying.html">Quick
+                        Heal Shares Surge 10%: Is the Cybersecurity Rally Still Worth Buying?</a></h3>
+                    <p class="story-excerpt">Quick Heal shares jumped 10% on a massive rally, climbing 81% in a month.
+                      Here is what everyday investors should know.</p>
+                    <div class="story-footer">
+                      <div class="author-info">
+                        <div class="name">TRINITY Editorial Desk</div>
+                        <div class="role">Indian Markets &amp; Dalal St Bureau</div>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+                <article class="story-card">
+                  <a href="/news/nvidia-buys-stake-in-lt-subsidiary-ltn-compute-for-2186-cr.html" class="story-media">
+                    <img src="https://cdn.stocksnap.io/img-thumbs/960w/PUWNNLCU1C.jpg"
+                      alt="Nvidia Buys Stake in L&amp;T Subsidiary LTN Compute for ₹218.6 Cr" loading="lazy"
+                      decoding="async" referrerpolicy="no-referrer">
+                    <div class="story-tags-overlay">
+                      <span class="story-category-tag">Indian Markets &amp; Dalal St</span>
+                    </div>
+                  </a>
+                  <div class="story-content">
+                    <div class="story-meta"><span>Tuesday, December 15, 2026</span><span>&bull;</span><span>3 min
+                        read</span></div>
+                    <h3 class="story-title"><a
+                        href="/news/nvidia-buys-stake-in-lt-subsidiary-ltn-compute-for-2186-cr.html">Nvidia Buys Stake
+                        in L&amp;T Subsidiary LTN Compute for ₹218.6 Cr</a></h3>
+                    <p class="story-excerpt">US chip giant Nvidia acquires a 14.04% stake in L&amp;T&apos;s LTN Compute
+                      to supercharge India&apos;s AI infrastructure.</p>
+                    <div class="story-footer">
+                      <div class="author-info">
+                        <div class="name">TRINITY Editorial Desk</div>
+                        <div class="role">Indian Markets &amp; Dalal St Bureau</div>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+                <article class="story-card">
+                  <a href="/news/warren-buffetts-will-millions-for-staff-family-and-foundations.html"
+                    class="story-media">
+                    <img
+                      src="https://images.unsplash.com/photo-1570168007204-dfb528c6958f?w=1200&amp;auto=format&amp;fit=crop&amp;q=80"
+                      alt="Warren Buffett&apos;s Will: Millions for Staff, Family, and Foundations" loading="lazy"
+                      decoding="async" referrerpolicy="no-referrer">
+                    <div class="story-tags-overlay">
+                      <span class="story-category-tag">Indian Markets &amp; Dalal St</span>
+                    </div>
+                  </a>
+                  <div class="story-content">
+                    <div class="story-meta"><span>Tuesday, December 15, 2026</span><span>&bull;</span><span>3 min
+                        read</span></div>
+                    <h3 class="story-title"><a
+                        href="/news/warren-buffetts-will-millions-for-staff-family-and-foundations.html">Warren
+                        Buffett&apos;s Will: Millions for Staff, Family, and Foundations</a></h3>
+                    <p class="story-excerpt">Legendary investor Warren Buffett&apos;s will distributes his massive
+                      fortune to loyal assistants, family, and charitable foundations.</p>
+                    <div class="story-footer">
+                      <div class="author-info">
+                        <div class="name">TRINITY Editorial Desk</div>
+                        <div class="role">Indian Markets &amp; Dalal St Bureau</div>
+                      </div>
+                    </div>
+                  </div>
+                </article>
                 <!-- SSR_TOP_STORIES_END -->
               </div>
               <div id="homeLoadMoreWrap" class="load-more-wrap"></div>
@@ -723,68 +853,74 @@
               <div class="rail-widget-head">
                 <span class="rail-widget-title"><span class="rail-live-dot"></span> LIVE BREAKING WIRE</span>
                 <a href="#/trending"
-                  style="font-family: var(--font-mono); font-size: 0.66rem; color: #10b981; text-decoration: none; font-weight: 700;">ALL
+                  style="font-family: var(--font-mono); font-size: 0.66rem; color: var(--text-secondary); text-decoration: none; font-weight: 700;">ALL
                   &rarr;</a>
               </div>
               <div class="rail-wire-list" id="railBreakingWire">
                 <!-- SSR_RAIL_WIRE_START -->
 
-      <a href="/news/warren-buffett-left-99-of-his-estate-to-charity-but-thats-not-the-surprise.html" class="rail-wire-item">
-        <span class="rail-wire-rank">01</span>
-        <div>
-          <div class="rail-wire-cat">Trending &amp; Market Movers</div>
-          <div class="rail-wire-title">Warren Buffett left 99% of his estate to charity, but that’s not the surprise</div>
-        </div>
-      </a>
-      <a href="/news/stock-market-selloff-nears-critical-breaking-point.html" class="rail-wire-item">
-        <span class="rail-wire-rank">02</span>
-        <div>
-          <div class="rail-wire-cat">Trending &amp; Market Movers</div>
-          <div class="rail-wire-title">Stock Market Selloff Nears Critical Breaking Point</div>
-        </div>
-      </a>
-      <a href="/news/looksmaxxing-influencer-clavicular-backs-down-from-satoshi-reveal.html" class="rail-wire-item">
-        <span class="rail-wire-rank">03</span>
-        <div>
-          <div class="rail-wire-cat">Trending &amp; Market Movers</div>
-          <div class="rail-wire-title">Looksmaxxing Influencer Clavicular Backs Down From Satoshi Reveal</div>
-        </div>
-      </a>
-      <a href="/news/nvidia-ceo-jensen-huang-admits-security-lapses-amid-spy-probe.html" class="rail-wire-item">
-        <span class="rail-wire-rank">04</span>
-        <div>
-          <div class="rail-wire-cat">AI &amp; Frontier Tech</div>
-          <div class="rail-wire-title">Nvidia CEO Jensen Huang Admits Security Lapses Amid Spy Probe</div>
-        </div>
-      </a>
-      <a href="/news/guy-adami-bets-jensen-huang-exits-nvidia-as-ai-spending-doubts-grow.html" class="rail-wire-item">
-        <span class="rail-wire-rank">05</span>
-        <div>
-          <div class="rail-wire-cat">AI &amp; Frontier Tech</div>
-          <div class="rail-wire-title">Guy Adami Bets Jensen Huang Exits Nvidia as AI Spending Doubts Grow</div>
-        </div>
-      </a>
-      <a href="/news/markets-are-pricing-in-an-earnings-collapse-that-might-never-arrive.html" class="rail-wire-item">
-        <span class="rail-wire-rank">06</span>
-        <div>
-          <div class="rail-wire-cat">Stocks &amp; Equities</div>
-          <div class="rail-wire-title">Markets Are Pricing In An Earnings Collapse That Might Never Arrive</div>
-        </div>
-      </a>
-      <a href="/news/inghams-withdraws-fy27-guidance-after-woolworths-cyber-attack.html" class="rail-wire-item">
-        <span class="rail-wire-rank">07</span>
-        <div>
-          <div class="rail-wire-cat">Stocks &amp; Equities</div>
-          <div class="rail-wire-title">Inghams Withdraws FY27 Guidance After Woolworths Cyber Attack</div>
-        </div>
-      </a>
-      <a href="/news/stock-futures-rise-as-wall-street-looks-to-rebound.html" class="rail-wire-item">
-        <span class="rail-wire-rank">08</span>
-        <div>
-          <div class="rail-wire-cat">Stocks &amp; Equities</div>
-          <div class="rail-wire-title">Stock Futures Rise as Wall Street Looks to Rebound</div>
-        </div>
-      </a>
+                <a href="/news/us-signs-major-trade-deals-with-india-and-vietnam-at-g20.html" class="rail-wire-item">
+                  <span class="rail-wire-rank">01</span>
+                  <div>
+                    <div class="rail-wire-cat">Trending &amp; Market Movers</div>
+                    <div class="rail-wire-title">US Signs Major Trade Deals With India and Vietnam at G20</div>
+                  </div>
+                </a>
+                <a href="/news/gail-shares-crash-7-as-jpmorgan-downgrades-utility-stock.html" class="rail-wire-item">
+                  <span class="rail-wire-rank">02</span>
+                  <div>
+                    <div class="rail-wire-cat">Trending &amp; Market Movers</div>
+                    <div class="rail-wire-title">GAIL Shares Crash 7% As JPMorgan Downgrades Utility Stock</div>
+                  </div>
+                </a>
+                <a href="/news/warren-buffett-leaves-millions-to-longtime-employees-in-final-will.html"
+                  class="rail-wire-item">
+                  <span class="rail-wire-rank">03</span>
+                  <div>
+                    <div class="rail-wire-cat">Trending &amp; Market Movers</div>
+                    <div class="rail-wire-title">Warren Buffett Leaves Millions to Longtime Employees in Final Will
+                    </div>
+                  </div>
+                </a>
+                <a href="/news/wall-street-made-a-mistake-on-nvidia-micron-broadcom-and-amd.html"
+                  class="rail-wire-item">
+                  <span class="rail-wire-rank">04</span>
+                  <div>
+                    <div class="rail-wire-cat">AI &amp; Frontier Tech</div>
+                    <div class="rail-wire-title">Wall Street Made a Mistake on Nvidia, Micron, Broadcom, and AMD</div>
+                  </div>
+                </a>
+                <a href="/news/apa-group-shares-drop-following-major-equity-raising-announcement.html"
+                  class="rail-wire-item">
+                  <span class="rail-wire-rank">05</span>
+                  <div>
+                    <div class="rail-wire-cat">Stocks &amp; Equities</div>
+                    <div class="rail-wire-title">APA Group Shares Drop Following Major Equity Raising Announcement</div>
+                  </div>
+                </a>
+                <a href="/news/sp-500-sinks-as-oracle-results-cast-a-shadow-over-the-ai-trade.html"
+                  class="rail-wire-item">
+                  <span class="rail-wire-rank">06</span>
+                  <div>
+                    <div class="rail-wire-cat">Stocks &amp; Equities</div>
+                    <div class="rail-wire-title">S&amp;P 500 Sinks as Oracle Results Cast a Shadow Over the AI Trade
+                    </div>
+                  </div>
+                </a>
+                <a href="/news/jefferies-names-top-european-catering-and-hotels-stocks.html" class="rail-wire-item">
+                  <span class="rail-wire-rank">07</span>
+                  <div>
+                    <div class="rail-wire-cat">Stocks &amp; Equities</div>
+                    <div class="rail-wire-title">Jefferies Names Top European Catering and Hotels Stocks</div>
+                  </div>
+                </a>
+                <a href="/news/should-you-make-family-chip-in-for-christmas-dinner.html" class="rail-wire-item">
+                  <span class="rail-wire-rank">08</span>
+                  <div>
+                    <div class="rail-wire-cat">Macro &amp; Banking</div>
+                    <div class="rail-wire-title">Should You Make Family Chip In For Christmas Dinner?</div>
+                  </div>
+                </a>
                 <!-- SSR_RAIL_WIRE_END -->
               </div>
             </div>
@@ -793,7 +929,7 @@
               <div class="rail-widget-head">
                 <span class="rail-widget-title">CRICKET &amp; SPORTS PULSE</span>
                 <a href="#/category/cricket-and-sports"
-                  style="font-family: var(--font-mono); font-size: 0.66rem; color: #10b981; text-decoration: none; font-weight: 700;">ALL
+                  style="font-family: var(--font-mono); font-size: 0.66rem; color: var(--text-secondary); text-decoration: none; font-weight: 700;">ALL
                   &rarr;</a>
               </div>
               <div id="railCricketScoreBox" style="display: none;"></div>
@@ -1014,13 +1150,14 @@
         <div>
           <div class="footer-heading">Company &amp; Legal</div>
           <ul class="footer-links-list">
-            <li><a href="/about.html">About TRINITY9</a></li>
+            <li><a href="#/about">About TRINITY9</a></li>
+            <li><a href="#/labs">Trinity9Labs Studio</a></li>
             <li><a href="/sensex.html">BSE SENSEX Live</a></li>
-            <li><a href="/wealth.html">Real Wealth Check</a></li>
-            <li><a href="/contact.html">Contact &amp; Corrections</a></li>
-            <li><a href="/privacy.html">Privacy Policy</a></li>
-            <li><a href="/terms.html">Terms of Service</a></li>
-            <li><a href="/disclaimer.html">Disclaimer</a></li>
+            <li><a href="#/wealth">Real Wealth Check</a></li>
+            <li><a href="#/contact">Contact &amp; Corrections</a></li>
+            <li><a href="#/privacy">Privacy Policy</a></li>
+            <li><a href="#/terms">Terms of Service</a></li>
+            <li><a href="#/disclaimer">Disclaimer</a></li>
             <li><a href="/archive.html">All News Archive</a> &middot; <a href="/sitemap.xml" target="_blank"
                 rel="noopener">Sitemap</a> &middot; <a href="/rss.xml" target="_blank" rel="noopener">RSS</a></li>
           </ul>
@@ -1050,7 +1187,7 @@
   <!-- Cookie & Privacy Notice -->
   <div class="cookie-consent-bar hidden" id="cookieConsentBar" role="region" aria-label="Cookie Notice">
     <span>TRINITY9 uses cookies and Google AdSense to personalize content and ads. By continuing, you agree to our <a
-        href="/privacy.html" style="color:#10b981;text-decoration:underline;">Privacy Policy</a>.</span>
+        href="/privacy.html" style="color:var(--text-primary);text-decoration:underline;">Privacy Policy</a>.</span>
     <button class="cookie-accept-btn" id="cookieAcceptBtn"
       onclick="try{localStorage.setItem('trinity9_cookie_consent','1');}catch{} document.getElementById('cookieConsentBar').classList.add('hidden');">Got
       it</button>
@@ -1206,7 +1343,7 @@
   </nav>
 
   <!-- Scripts -->
-  <script type="module" src="/js/app.js?v=34.3"></script>
+  <script type="module" src="/js/app.js?v=35.0"></script>
 
   <!-- Sidebar toggle script (inline, no module dependency) -->
   <script>

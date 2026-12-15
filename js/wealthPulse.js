@@ -347,7 +347,7 @@ export function computeRealWealth({ amount, year, growthPct, currency, telemetry
   const assets = [
     { id: 'user', label: `Your Trajectory (${fmtPct(safeGrowth)})`, value: baseNominal * userMult, pct: (userMult - 1) * 100, isUser: true, accent: '#3b82f6' },
     { id: 'gold', label: '24K Physical Gold', value: baseNominal * goldMult, pct: (goldMult - 1) * 100, accent: '#f59e0b' },
-    indMult !== null ? { id: 'nifty', label: indLabel, value: baseNominal * indMult, pct: (indMult - 1) * 100, accent: '#10b981' } : null,
+    indMult !== null ? { id: 'nifty', label: indLabel, value: baseNominal * indMult, pct: (indMult - 1) * 100, accent: '#2ebd85' } : null,
     { id: 'sp500', label: `S&P 500${adjLabel}`, value: baseNominal * spMult, pct: (spMult - 1) * 100, accent: '#06b6d4' },
     { id: 'nasdaq', label: `Nasdaq Composite${adjLabel}`, value: baseNominal * qqqMult, pct: (qqqMult - 1) * 100, accent: '#8b5cf6' },
     btcMult !== null ? { id: 'btc', label: `Bitcoin (BTC)${adjLabel}`, value: baseNominal * btcMult, pct: (btcMult - 1) * 100, accent: '#f97316' } : null,
@@ -421,7 +421,7 @@ export function drawRealWealthCanvas(canvas, result, hideExactAmounts = true) {
   ctx.fillText('REAL WEALTH & PURCHASING POWER CHECK', 228, 60);
 
   // Right status pill
-  const pillColor = result.verdictTone === 'positive' ? '#10b981' : (result.verdictTone === 'negative' ? '#ef4444' : '#f59e0b');
+  const pillColor = result.verdictTone === 'positive' ? '#2ebd85' : (result.verdictTone === 'negative' ? '#f6465d' : '#d97706');
   roundRect(ctx, W - 365, 34, 310, 36, 18);
   ctx.fillStyle = 'rgba(255,255,255,0.06)';
   ctx.fill();
@@ -442,7 +442,7 @@ export function drawRealWealthCanvas(canvas, result, hideExactAmounts = true) {
 
   // Gold Power Headline
   const deltaSigned = fmtPct(result.goldPowerDeltaPct);
-  ctx.fillStyle = result.goldPowerDeltaPct >= 0 ? '#34d399' : '#f87171';
+  ctx.fillStyle = result.goldPowerDeltaPct >= 0 ? '#2ebd85' : '#f6465d';
   ctx.font = '800 56px Inter, sans-serif';
   ctx.fillText(`${deltaSigned} vs Gold`, 56, 182);
 
@@ -555,26 +555,26 @@ export function drawMorningCardCanvas(canvas, telemetry, format = 'square', curr
 
   // Deep terminal obsidian gradient
   const bg = ctx.createLinearGradient(0, 0, W, H);
-  bg.addColorStop(0, '#07090e');
-  bg.addColorStop(0.5, '#0d131f');
-  bg.addColorStop(1, '#111827');
+  bg.addColorStop(0, '#09090b');
+  bg.addColorStop(0.5, '#0f1014');
+  bg.addColorStop(1, '#14151a');
   ctx.fillStyle = bg;
   ctx.fillRect(0, 0, W, H);
 
-  // Top emerald stripe
-  ctx.fillStyle = '#10b981';
-  ctx.fillRect(0, 0, W, 7);
+  // Top editorial crimson hairline
+  ctx.fillStyle = '#c8102e';
+  ctx.fillRect(0, 0, W, 6);
 
   const dateLabel = telemetry.updatedAt
     ? new Date(telemetry.updatedAt).toLocaleString('en-US', { month: 'short', day: 'numeric', year: 'numeric', hour: '2-digit', minute: '2-digit' })
     : 'LIVE EDITION';
 
   // Masthead
-  ctx.fillStyle = '#ffffff';
+  ctx.fillStyle = '#f4f4f5';
   ctx.font = '900 34px Georgia, serif';
   ctx.fillText('TRINITY9', 54, 66);
 
-  ctx.fillStyle = '#10b981';
+  ctx.fillStyle = '#a1a1aa';
   ctx.font = '700 13px "JetBrains Mono", monospace';
   ctx.fillText('MORNING MARKET PULSE', 240, 62);
 
@@ -664,7 +664,7 @@ export function drawMorningCardCanvas(canvas, telemetry, format = 'square', curr
     ctx.font = `800 ${isWide ? 28 : 34}px Inter, sans-serif`;
     ctx.fillText(t.val, x + 22, y + (isWide ? 74 : 88));
 
-    ctx.fillStyle = t.pos ? '#34d399' : '#f87171';
+    ctx.fillStyle = t.pos ? '#2ebd85' : '#f6465d';
     ctx.font = '700 15px "JetBrains Mono", monospace';
     ctx.fillText(t.chg, x + 22, y + (isWide ? 100 : 124));
   });
@@ -679,12 +679,12 @@ export function drawMorningCardCanvas(canvas, telemetry, format = 'square', curr
   if (isWide) {
     // Wide layout: Left = Mood & NSE, Right = Capital Rotation Narrative
     roundRect(ctx, 54, afterGridY, 470, 232, 14);
-    ctx.fillStyle = 'rgba(16, 185, 129, 0.08)';
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.04)';
     ctx.fill();
-    ctx.strokeStyle = 'rgba(16, 185, 129, 0.25)';
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.14)';
     ctx.stroke();
 
-    ctx.fillStyle = '#34d399';
+    ctx.fillStyle = '#e4e4e7';
     ctx.font = '700 13px "JetBrains Mono", monospace';
     ctx.fillText('MARKET MOOD & INDIA FLOWS', 76, afterGridY + 34);
 
@@ -723,7 +723,7 @@ export function drawMorningCardCanvas(canvas, telemetry, format = 'square', curr
     ctx.fillStyle = '#94a3b8';
     ctx.font = '700 13px "JetBrains Mono", monospace';
     ctx.fillText('STOCKS FEAR & GREED', 78, afterGridY + 36);
-    ctx.fillStyle = (stockFg?.score || 50) <= 45 ? '#f87171' : '#34d399';
+    ctx.fillStyle = (stockFg?.score || 50) <= 45 ? '#f6465d' : '#2ebd85';
     ctx.font = '800 38px Inter, sans-serif';
     ctx.fillText(`${stockFg?.score ?? '--'} / 100`, 78, afterGridY + 86);
     ctx.fillStyle = '#cbd5e1';
@@ -738,7 +738,7 @@ export function drawMorningCardCanvas(canvas, telemetry, format = 'square', curr
     ctx.fillStyle = '#94a3b8';
     ctx.font = '700 13px "JetBrains Mono", monospace';
     ctx.fillText('CRYPTO FEAR & GREED', 78 + moodW + 18, afterGridY + 36);
-    ctx.fillStyle = (cryptoFg?.score || 50) <= 45 ? '#f87171' : '#34d399';
+    ctx.fillStyle = (cryptoFg?.score || 50) <= 45 ? '#f6465d' : '#2ebd85';
     ctx.font = '800 38px Inter, sans-serif';
     ctx.fillText(`${cryptoFg?.score ?? '--'} / 100`, 78 + moodW + 18, afterGridY + 86);
     ctx.fillStyle = '#cbd5e1';
@@ -765,7 +765,7 @@ export function drawMorningCardCanvas(canvas, telemetry, format = 'square', curr
       ctx.fillText(`${f.bucket}`, 80, fy);
 
       ctx.textAlign = 'right';
-      ctx.fillStyle = f.positive ? '#34d399' : '#f87171';
+      ctx.fillStyle = f.positive ? '#2ebd85' : '#f6465d';
       ctx.font = '700 19px "JetBrains Mono", monospace';
       ctx.fillText(`${f.changeFormatted}  (${f.direction})`, W - 80, fy);
       ctx.textAlign = 'left';
@@ -775,12 +775,12 @@ export function drawMorningCardCanvas(canvas, telemetry, format = 'square', curr
     // Bottom takeaway box
     const takeY = flowY + 312;
     roundRect(ctx, 54, takeY, W - 108, 175, 14);
-    ctx.fillStyle = 'rgba(16, 185, 129, 0.08)';
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.04)';
     ctx.fill();
-    ctx.strokeStyle = 'rgba(16, 185, 129, 0.28)';
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.14)';
     ctx.stroke();
 
-    ctx.fillStyle = '#34d399';
+    ctx.fillStyle = '#e4e4e7';
     ctx.font = '700 13px "JetBrains Mono", monospace';
     ctx.fillText("TODAY'S TAKEAWAY", 80, takeY + 34);
     ctx.fillStyle = '#e2e8f0';
@@ -789,11 +789,11 @@ export function drawMorningCardCanvas(canvas, telemetry, format = 'square', curr
   }
 
   // Footer
-  ctx.fillStyle = '#64748b';
+  ctx.fillStyle = '#71717a';
   ctx.font = '600 14px "JetBrains Mono", monospace';
   ctx.fillText('trinity9.online/wealth.html  •  24/7 Live Global Markets & Real Wealth Check', 54, H - 28);
   ctx.textAlign = 'right';
-  ctx.fillStyle = '#10b981';
+  ctx.fillStyle = '#d4d4d8';
   ctx.fillText('FREE TO SHARE · @trinity9news', W - 54, H - 28);
   ctx.textAlign = 'left';
 }

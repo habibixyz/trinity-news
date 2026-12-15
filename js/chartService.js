@@ -47,7 +47,7 @@ export class ChartService {
 
     if (!values || values.length < 3) {
       // Honest flat reference hairline when a symbol lacks a live multi-day array (never fabricate noise)
-      const strokeColor = isPositive ? '#10b981' : '#ef4444';
+      const strokeColor = isPositive ? '#2ebd85' : '#f6465d';
       const midY = (height / 2).toFixed(1);
       return `
         <svg class="sparkline-svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" aria-label="Live price trend baseline">
@@ -73,7 +73,7 @@ export class ChartService {
     const pathD = coords.reduce((acc, pt, i) => `${acc} ${i === 0 ? 'M' : 'L'} ${pt[0].toFixed(1)},${pt[1].toFixed(1)}`, '');
     const areaD = `${pathD} L ${coords[coords.length - 1][0].toFixed(1)},${height - 1} L ${coords[0][0].toFixed(1)},${height - 1} Z`;
 
-    const strokeColor = isPositive ? '#10b981' : '#ef4444';
+    const strokeColor = isPositive ? '#2ebd85' : '#f6465d';
     const gradId = `spark_${symbol.replace(/[^a-zA-Z0-9]/g, '')}_${isPositive ? 'pos' : 'neg'}`;
 
     return `
@@ -378,7 +378,7 @@ export class ChartService {
     const isBullish = point.close >= point.open;
     const changePct = ((point.close - point.open) / point.open) * 100;
     const changeSign = changePct >= 0 ? '+' : '';
-    const color = isBullish ? '#10b981' : '#ef4444';
+    const color = isBullish ? '#2ebd85' : '#f6465d';
 
     const dObj = point.time instanceof Date ? point.time : new Date(point.time);
     let dateStr = point.label || dObj.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
@@ -552,8 +552,8 @@ export class ChartService {
     const bgColor = isDark ? '#09090d' : '#ffffff';
     const gridColor = isDark ? 'rgba(255, 255, 255, 0.06)' : 'rgba(0, 0, 0, 0.06)';
     const textColor = isDark ? '#71717a' : '#71717a';
-    const greenColor = '#10b981';
-    const redColor = '#ef4444';
+    const greenColor = '#2ebd85';
+    const redColor = '#f6465d';
     const accentColor = isDark ? '#ffffff' : '#000000';
 
     this.ctx.fillStyle = bgColor;

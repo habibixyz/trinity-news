@@ -1546,6 +1546,7 @@ function generateSeoFiles(articles, desks, newArticles = articles) {
     { loc: `${baseUrl}/wealth.html`, changefreq: 'daily', priority: '0.9' },
     { loc: `${baseUrl}/archive.html`, changefreq: 'hourly', priority: '0.8' },
     { loc: `${baseUrl}/about.html`, changefreq: 'monthly', priority: '0.6' },
+    { loc: `${baseUrl}/labs.html`, changefreq: 'weekly', priority: '0.7' },
     { loc: `${baseUrl}/privacy.html`, changefreq: 'monthly', priority: '0.6' },
     { loc: `${baseUrl}/terms.html`, changefreq: 'monthly', priority: '0.5' },
     { loc: `${baseUrl}/disclaimer.html`, changefreq: 'monthly', priority: '0.5' },

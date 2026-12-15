@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-14T23:46:34.959Z",
-  "formattedDate": "Monday, December 14, 2026",
-  "articleCount": 971,
+  "generatedAt": "2026-12-15T05:52:16.323Z",
+  "formattedDate": "Tuesday, December 15, 2026",
+  "articleCount": 996,
   "newArticlesAdded": 26,
-  "trendingCount": 358,
+  "trendingCount": 378,
   "desks": [
     {
       "desk": "Trending & Market Movers",
@@ -11,7 +11,7 @@
     },
     {
       "desk": "AI & Frontier Tech",
-      "count": 2
+      "count": 1
     },
     {
       "desk": "Stocks & Equities",
@@ -19,7 +19,7 @@
     },
     {
       "desk": "Macro & Banking",
-      "count": 1
+      "count": 2
     },
     {
       "desk": "Indian Markets & Dalal St",
@@ -27,7 +27,7 @@
     },
     {
       "desk": "Crypto & Digital Assets",
-      "count": 3
+      "count": 2
     },
     {
       "desk": "Energy & Critical Commodities",
@@ -51,7 +51,7 @@
     },
     {
       "desk": "Policy & Rate Cuts",
-      "count": 0
+      "count": 1
     },
     {
       "desk": "India News",

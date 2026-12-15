@@ -34,6 +34,7 @@ import { matchAmazonPick, renderAmazonPartnerCard } from './amazonPicks.js';
 import { calendarService } from './calendarService.js';
 import { ExplainMoveService } from './explainMoveService.js';
 import { adService } from './partnerSlots.js';
+import { renderLabsViewHtml, wireLabsInteractions } from './labsView.js';
 
 class TrinityMarketsApp {
   constructor() {
@@ -767,6 +768,9 @@ class TrinityMarketsApp {
           title: "Journal Settings | TRINITY9",
           description: "Customize reader telemetry, theme preferences, and data feed settings."
         });
+      } else if (hash === 'labs' || hash.startsWith('labs')) {
+        this.showView('viewLegal');
+        this.renderLabsView();
       } else if (['about', 'contact', 'privacy', 'terms', 'disclaimer'].includes(hash)) {
         this.showView('viewLegal');
         this.renderLegalView(hash);
@@ -838,9 +842,23 @@ class TrinityMarketsApp {
     } catch { }
   }
 
+  renderLabsView() {
+    const container = document.getElementById('legalPageContainer');
+    if (!container) return;
+    container.classList.add('labs-wide');
+    this.updateSEO({
+      title: 'Trinity9Labs — AI-Native Software & Product Studio | TRINITY9',
+      description: 'Trinity9Labs builds fast 0-to-1 web apps, AI automation pipelines, and real-time financial & consumer terminals — founded by Tanvir Khan.',
+      canonicalUrl: 'https://www.trinity9.online/labs.html'
+    });
+    container.innerHTML = renderLabsViewHtml({ standalone: false });
+    wireLabsInteractions(container, (msg) => this.showToast?.(msg));
+  }
+
   renderLegalView(page) {
     const container = document.getElementById('legalPageContainer');
     if (!container) return;
+    container.classList.remove('labs-wide');
 
     const pages = {
       about: {
@@ -924,6 +942,7 @@ class TrinityMarketsApp {
         <div class="legal-body">${doc.body}</div>
         <div class="legal-nav-links">
           <a href="#/about">About</a>
+          <a href="#/labs">Trinity9Labs</a>
           <a href="#/privacy">Privacy Policy</a>
           <a href="#/terms">Terms of Service</a>
           <a href="#/disclaimer">Disclaimer</a>
@@ -1136,7 +1155,7 @@ class TrinityMarketsApp {
         <div>
           <div class="web-story-progress-row">${segs}</div>
           <div class="web-story-top-bar">
-            <span style="font-family:var(--font-mono);font-size:0.68rem;font-weight:800;color:#10b981;text-transform:uppercase;">${story.category || 'TRINITY'}</span>
+            <span style="font-family:var(--font-mono);font-size:0.68rem;font-weight:800;color:#f4f4f5;letter-spacing:0.06em;text-transform:uppercase;">${story.category || 'TRINITY'}</span>
             <button class="web-story-close-btn" onclick="window.trinityApp.closeWebStory()" aria-label="Close">&times;</button>
           </div>
         </div>
@@ -1282,12 +1301,12 @@ class TrinityMarketsApp {
             ${matches.slice(0, 2).map(m => `
               <div class="rail-cricket-score-item">
                 <div class="rail-cricket-score-top">
-                  <span style="color:${m.isLive ? '#10b981' : 'var(--text-muted)'};">${m.isLive ? '● LIVE SCORE' : 'TODAY · FIXTURE'}</span>
+                  <span style="color:${m.isLive ? 'var(--brand-accent)' : 'var(--text-muted)'};">${m.isLive ? '● LIVE SCORE' : 'TODAY · FIXTURE'}</span>
                 </div>
                 <div class="rail-cricket-score-line">
-                  ${this.escapeHtml(m.sideA.team)}${m.sideA.score ? ` <span style="color:#10b981;">${this.escapeHtml(m.sideA.score)}${m.sideA.isBatting ? '*' : ''}</span>` : ''}
+                  ${this.escapeHtml(m.sideA.team)}${m.sideA.score ? ` <span style="color:var(--text-primary);font-weight:700;">${this.escapeHtml(m.sideA.score)}${m.sideA.isBatting ? '*' : ''}</span>` : ''}
                   <span style="color:var(--text-muted);font-weight:500;"> v </span>
-                  ${this.escapeHtml(m.sideB.team)}${m.sideB.score ? ` <span style="color:#10b981;">${this.escapeHtml(m.sideB.score)}${m.sideB.isBatting ? '*' : ''}</span>` : ''}
+                  ${this.escapeHtml(m.sideB.team)}${m.sideB.score ? ` <span style="color:var(--text-primary);font-weight:700;">${this.escapeHtml(m.sideB.score)}${m.sideB.isBatting ? '*' : ''}</span>` : ''}
                 </div>
               </div>
             `).join('')}
@@ -1381,7 +1400,7 @@ class TrinityMarketsApp {
           <span style="color: #ef4444; font-size: 0.8rem;">●</span>
           <span>MARKET SNAPSHOT &bull; 8 CORE BENCHMARKS</span>
         </div>
-        <a href="#/charts" style="color: #10b981; text-decoration: none; display: inline-flex; align-items: center; gap: 0.25rem;">
+        <a href="#/charts" style="color: var(--text-secondary); text-decoration: none; display: inline-flex; align-items: center; gap: 0.25rem;">
           Open Pro Screener &rarr;
         </a>
       </div>
@@ -1430,7 +1449,7 @@ class TrinityMarketsApp {
       <div class="briefing-narrative-card">
         <div class="narrative-tag-row">
           <span class="narrative-badge">
-            <span style="width: 6px; height: 6px; border-radius: 50%; background: #10b981;"></span>
+            <span style="width: 6px; height: 6px; border-radius: 50%; background: var(--brand-accent);"></span>
             <span>WHY IT MATTERS &bull; MACRO NARRATIVE SYNTHESIS</span>
           </span>
           <span style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-muted);">${leadArticle.readTime || '5 min read'}</span>
@@ -1588,7 +1607,7 @@ class TrinityMarketsApp {
       </div>
 
       <div style="margin-top: 1rem; display: flex; justify-content: flex-end;">
-        <a href="#/calendar" style="font-family: var(--font-mono); font-size: 0.72rem; color: #10b981; text-decoration: none; font-weight: 700;">
+        <a href="#/calendar" style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-secondary); text-decoration: none; font-weight: 700;">
           Open Complete Macro &amp; Rate Calendar &rarr;
         </a>
       </div>
@@ -1660,7 +1679,7 @@ class TrinityMarketsApp {
         <div style="display: flex; align-items: center; gap: 0.5rem; font-family: var(--font-mono); font-size: 0.72rem; font-weight: 800; color: var(--text-muted); letter-spacing: 0.05em; text-transform: uppercase;">
           <span style="color: #ef4444; font-size: 0.8rem;">🔥</span> LIVE MARKETS &amp; 7-DAY SPARKLINES
         </div>
-        <a href="#/charts" style="font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; color: #10b981; display: inline-flex; align-items: center; gap: 0.25rem; text-decoration: none;">
+        <a href="#/charts" style="font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; color: var(--text-secondary); display: inline-flex; align-items: center; gap: 0.25rem; text-decoration: none;">
           Open Pro Charts &amp; Screener &rarr;
         </a>
       </div>
@@ -2369,11 +2388,11 @@ class TrinityMarketsApp {
   }
 
   renderLedgerLogoSvg(size = 22) {
-    return `<svg width="${size}" height="${size}" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="10" y="7" width="19" height="34" rx="3.5" stroke="#10b981" stroke-width="2.4"/><rect x="14.5" y="13" width="10" height="10" rx="1.5" stroke="#34d399" stroke-width="1.8"/><circle cx="19.5" cy="32" r="2.2" fill="#10b981"/><path d="M29 22H35C36.6 22 38 23.4 38 25V36C38 37.6 36.6 39 35 39H26" stroke="#6ee7b7" stroke-width="2" stroke-linecap="round"/></svg>`;
+    return `<svg width="${size}" height="${size}" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="10" y="7" width="19" height="34" rx="3.5" stroke="#e4e4e7" stroke-width="2.4"/><rect x="14.5" y="13" width="10" height="10" rx="1.5" stroke="#a1a1aa" stroke-width="1.8"/><circle cx="19.5" cy="32" r="2.2" fill="#f4f4f5"/><path d="M29 22H35C36.6 22 38 23.4 38 25V36C38 37.6 36.6 39 35 39H26" stroke="#a1a1aa" stroke-width="2" stroke-linecap="round"/></svg>`;
   }
 
   renderTrezorLogoSvg(size = 22) {
-    return `<svg width="${size}" height="${size}" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M17 19V14C17 10.1 20.1 7 24 7C27.9 7 31 10.1 31 14V19" stroke="#10b981" stroke-width="2.8" stroke-linecap="round"/><path d="M12 19H36V32.5L24 41L12 32.5V19Z" stroke="#34d399" stroke-width="2.4" stroke-linejoin="round"/><rect x="21.5" y="24" width="5" height="7" rx="1.2" fill="#10b981"/></svg>`;
+    return `<svg width="${size}" height="${size}" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M17 19V14C17 10.1 20.1 7 24 7C27.9 7 31 10.1 31 14V19" stroke="#e4e4e7" stroke-width="2.8" stroke-linecap="round"/><path d="M12 19H36V32.5L24 41L12 32.5V19Z" stroke="#a1a1aa" stroke-width="2.4" stroke-linejoin="round"/><rect x="21.5" y="24" width="5" height="7" rx="1.2" fill="#f4f4f5"/></svg>`;
   }
 
   buildMiniPartnerCardHtml(kind, symbol = '') {
@@ -2424,7 +2443,7 @@ class TrinityMarketsApp {
     return `
       <a href="https://www.tradingview.com/?aff_id=1177343&aff_sub=ticker_footer&source=trinity9" target="_blank" rel="sponsored noopener noreferrer" class="crypto-mini-partner">
         <div class="crypto-mini-icon is-tv" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="6" y="8" width="36" height="32" rx="4" fill="#111827" stroke="#10b981" stroke-width="2.4"/><path d="M13 30L20 22L26 26L35 16" stroke="#34d399" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <svg width="20" height="20" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="6" y="8" width="36" height="32" rx="4" fill="#111827" stroke="#3f3f46" stroke-width="2.4"/><path d="M13 30L20 22L26 26L35 16" stroke="#2ebd85" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </div>
         <div class="crypto-mini-copy">
           <div class="crypto-mini-title">${tvTitle}</div>
@@ -2594,11 +2613,11 @@ class TrinityMarketsApp {
           <div class="partner-tool-body">
             <div class="partner-tool-thumb" aria-hidden="true">
               <svg width="40" height="40" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <rect x="8" y="6" width="22" height="36" rx="4" fill="#111827" stroke="#10b981" stroke-width="2"/>
-                <rect x="13" y="12" width="12" height="12" rx="2" fill="#050507" stroke="#34d399" stroke-width="1.5"/>
-                <circle cx="19" cy="33" r="3" fill="#10b981"/>
-                <path d="M27 22H36C38.2 22 40 23.8 40 26V36C40 38.2 38.2 40 36 40H24" stroke="#6ee7b7" stroke-width="2" stroke-linecap="round"/>
-                <path d="M16 18L18 20L22 16" stroke="#10b981" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                <rect x="8" y="6" width="22" height="36" rx="4" fill="#111827" stroke="#e4e4e7" stroke-width="2"/>
+                <rect x="13" y="12" width="12" height="12" rx="2" fill="#050507" stroke="#a1a1aa" stroke-width="1.5"/>
+                <circle cx="19" cy="33" r="3" fill="#f4f4f5"/>
+                <path d="M27 22H36C38.2 22 40 23.8 40 26V36C40 38.2 38.2 40 36 40H24" stroke="#a1a1aa" stroke-width="2" stroke-linecap="round"/>
+                <path d="M16 18L18 20L22 16" stroke="#f4f4f5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
             </div>
             <div class="partner-tool-copy">
@@ -2631,13 +2650,13 @@ class TrinityMarketsApp {
           <div class="partner-tool-body">
             <div class="partner-tool-thumb" aria-hidden="true">
               <svg width="40" height="40" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <rect x="6" y="8" width="36" height="32" rx="4" fill="#111827" stroke="#10b981" stroke-width="2"/>
-                <line x1="15" y1="16" x2="15" y2="32" stroke="#34d399" stroke-width="2" stroke-linecap="round"/>
-                <rect x="12.5" y="20" width="5" height="8" rx="1" fill="#10b981"/>
-                <line x1="24" y1="14" x2="24" y2="30" stroke="#f87171" stroke-width="2" stroke-linecap="round"/>
-                <rect x="21.5" y="18" width="5" height="7" rx="1" fill="#ef4444"/>
-                <line x1="33" y1="12" x2="33" y2="29" stroke="#34d399" stroke-width="2" stroke-linecap="round"/>
-                <rect x="30.5" y="15" width="5" height="10" rx="1" fill="#10b981"/>
+                <rect x="6" y="8" width="36" height="32" rx="4" fill="#111827" stroke="#3f3f46" stroke-width="2"/>
+                <line x1="15" y1="16" x2="15" y2="32" stroke="#2ebd85" stroke-width="2" stroke-linecap="round"/>
+                <rect x="12.5" y="20" width="5" height="8" rx="1" fill="#2ebd85"/>
+                <line x1="24" y1="14" x2="24" y2="30" stroke="#f6465d" stroke-width="2" stroke-linecap="round"/>
+                <rect x="21.5" y="18" width="5" height="7" rx="1" fill="#f6465d"/>
+                <line x1="33" y1="12" x2="33" y2="29" stroke="#2ebd85" stroke-width="2" stroke-linecap="round"/>
+                <rect x="30.5" y="15" width="5" height="10" rx="1" fill="#2ebd85"/>
               </svg>
             </div>
             <div class="partner-tool-copy">
@@ -3160,7 +3179,7 @@ class TrinityMarketsApp {
           <p class="sector-tagline">${catData.tagline}</p>
         </div>
         <div class="sector-ticker-pill">
-          <span style="color: #10b981;">●</span>
+          <span style="color: var(--brand-accent);">●</span>
           <span>LIVE BENCHMARK:</span>
           <strong style="color: var(--text-primary);">${liveBenchmarkText}</strong>
         </div>
@@ -3945,7 +3964,7 @@ class TrinityMarketsApp {
               <span>${isStarred ? '★' : '☆'}</span>
               <span>${isStarred ? 'Saved' : 'Watchlist'}</span>
             </button>
-            <button class="btn-chart-action btn-explain-move" onclick="window.trinityApp.openExplainMove('${activeAsset?.symbol}')" style="background: rgba(16, 185, 129, 0.12); color: #10b981; border-color: rgba(16, 185, 129, 0.4);">
+            <button class="btn-chart-action btn-explain-move" onclick="window.trinityApp.openExplainMove('${activeAsset?.symbol}')" style="background: var(--ui-accent-soft); color: var(--text-primary); border-color: var(--border-strong);">
               <span>Why Moving?</span>
             </button>
             <button class="btn-chart-action" onclick="window.trinityApp.copyPrice('${activeAsset?.symbol}', '${activeAsset?.value}', event)">
@@ -3967,9 +3986,9 @@ class TrinityMarketsApp {
         <div class="partner-tool-body">
           <div class="partner-tool-thumb" aria-hidden="true">
             <svg width="38" height="38" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <rect x="6" y="8" width="36" height="32" rx="4" fill="#111827" stroke="#10b981" stroke-width="2"/>
-              <path d="M13 30L20 22L26 26L35 16" stroke="#34d399" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-              <circle cx="35" cy="16" r="2.5" fill="#10b981"/>
+              <rect x="6" y="8" width="36" height="32" rx="4" fill="#111827" stroke="#3f3f46" stroke-width="2"/>
+              <path d="M13 30L20 22L26 26L35 16" stroke="#2ebd85" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="35" cy="16" r="2.5" fill="#2ebd85"/>
             </svg>
           </div>
           <div class="partner-tool-copy">
@@ -4550,7 +4569,7 @@ class TrinityMarketsApp {
           <a href="#/ticker/${h.symbol}" class="india-mover-card">
             <div class="india-mover-top">
               <strong style="color:var(--text-primary);">${this.escapeHtml(h.symbol)}</strong>
-              <span style="font-weight:800;color:${pos ? '#10b981' : '#ef4444'};">${this.escapeHtml(chg)}</span>
+              <span style="font-weight:800;color:${pos ? 'var(--mkt-up)' : 'var(--mkt-down)'};">${this.escapeHtml(chg)}</span>
             </div>
             <div class="india-mover-sub">${this.escapeHtml(h.name || h.symbol)} &bull; ${this.escapeHtml(h.sector || 'BSE 30')}</div>
             <div class="india-mover-price-row">
@@ -4566,12 +4585,12 @@ class TrinityMarketsApp {
         <div class="india-pulse-panel">
           <div class="india-pulse-head">
             <div>
-              <div style="font-family: var(--font-mono); font-size: 0.72rem; font-weight: 800; color: #10b981; letter-spacing: 0.06em; text-transform: uppercase;">DALAL STREET &amp; BSE 30 SNAPSHOT</div>
+              <div style="font-family: var(--font-mono); font-size: 0.72rem; font-weight: 800; color: var(--text-muted); letter-spacing: 0.06em; text-transform: uppercase;">DALAL STREET &amp; BSE 30 SNAPSHOT</div>
               <h3 style="font-family: var(--font-serif); font-size: 1.22rem; margin: 0.15rem 0 0; color: var(--text-primary);">${ticker.symbol === 'SENSEX' ? 'BSE SENSEX Session Pulse &amp; Index Movers' : 'NIFTY 50 Session Pulse &amp; Index Movers'}</h3>
             </div>
             <div style="display:flex;gap:0.75rem;flex-wrap:wrap;align-items:center;">
               <a href="/sensex.html" style="font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; color: var(--text-secondary); text-decoration: none;">Dedicated SENSEX Desk &rarr;</a>
-              <a href="#/data" style="font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; color: #10b981; text-decoration: none;">Full Macro &amp; FII Flows &rarr;</a>
+              <a href="#/data" style="font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; color: var(--text-secondary); text-decoration: none;">Full Macro &amp; FII Flows &rarr;</a>
             </div>
           </div>
 
@@ -4579,7 +4598,7 @@ class TrinityMarketsApp {
             <a href="#/ticker/${pairSym}" class="india-macro-card">
               <div style="font-family:var(--font-mono);font-size:0.68rem;color:var(--text-muted);text-transform:uppercase;">${pairSym === 'NIFTY50' ? 'NSE Companion Benchmark' : 'BSE Companion Benchmark'}</div>
               <div style="font-weight:800;font-size:1.02rem;color:var(--text-primary);margin:0.2rem 0;font-variant-numeric:tabular-nums;">${pairAsset?.name || pairSym}: ${pairAsset?.value || '--'}</div>
-              <div style="font-family:var(--font-mono);font-size:0.75rem;font-weight:700;color:${pairAsset?.positive ? '#10b981' : '#ef4444'};">${pairAsset?.change || '--'}${Number.isFinite(pairAsset?.changeVal) ? ` (${pairAsset.changeVal > 0 ? `+${pairAsset.changeVal}` : pairAsset.changeVal} pts)` : ''}</div>
+              <div style="font-family:var(--font-mono);font-size:0.75rem;font-weight:700;color:${pairAsset?.positive ? 'var(--mkt-up)' : 'var(--mkt-down)'};">${pairAsset?.change || '--'}${Number.isFinite(pairAsset?.changeVal) ? ` (${pairAsset.changeVal > 0 ? `+${pairAsset.changeVal}` : pairAsset.changeVal} pts)` : ''}</div>
             </a>
             <div class="india-macro-card">
               <div style="font-family:var(--font-mono);font-size:0.68rem;color:var(--text-muted);text-transform:uppercase;">Institutional FII / DII Cash${fiiDii?.asOfDate ? ` (${this.escapeHtml(fiiDii.asOfDate)})` : ''}</div>
@@ -4612,7 +4631,7 @@ class TrinityMarketsApp {
 
     const faqHtml = ticker.symbol === 'SENSEX' ? `
       <div class="india-pulse-panel" style="margin-top: 1.5rem;">
-        <div style="font-family: var(--font-mono); font-size: 0.72rem; font-weight: 800; color: #10b981; letter-spacing: 0.06em; text-transform: uppercase;">BSE SENSEX REFERENCE</div>
+        <div style="font-family: var(--font-mono); font-size: 0.72rem; font-weight: 800; color: var(--text-muted); letter-spacing: 0.06em; text-transform: uppercase;">BSE SENSEX REFERENCE</div>
         <h3 style="font-family: var(--font-serif); font-size: 1.18rem; margin: 0.15rem 0 0; color: var(--text-primary);">Frequently Asked Questions</h3>
         <div class="sensex-faq-list">
           <details class="sensex-faq-item" open>
@@ -4663,7 +4682,7 @@ class TrinityMarketsApp {
               <span class="india-status-dot"></span>
               <span>${this.escapeHtml(indiaStatus.label)}</span>
             </span>
-            ${indiaVix ? `<span class="india-vix-pill">India VIX: <strong>${this.escapeHtml(indiaVix.priceFormatted)}</strong> <span style="color:${indiaVix.positive ? '#ef4444' : '#10b981'};">(${this.escapeHtml(indiaVix.changeFormatted)})</span></span>` : ''}
+            ${indiaVix ? `<span class="india-vix-pill">India VIX: <strong>${this.escapeHtml(indiaVix.priceFormatted)}</strong> <span style="color:${indiaVix.positive ? 'var(--mkt-down)' : 'var(--mkt-up)'};">(${this.escapeHtml(indiaVix.changeFormatted)})</span></span>` : ''}
           </div>
         ` : ''}
 
@@ -4762,7 +4781,7 @@ class TrinityMarketsApp {
         return `
             <div class="ticker-explain-box">
               <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem; border-bottom: 1px solid var(--border-subtle); padding-bottom: 0.55rem; flex-wrap: wrap; gap: 0.45rem;">
-                <div style="font-family: var(--font-mono); font-size: 0.74rem; font-weight: 800; color: #10b981; letter-spacing: 0.05em; text-transform: uppercase;">
+                <div style="font-family: var(--font-mono); font-size: 0.74rem; font-weight: 800; color: var(--text-primary); letter-spacing: 0.05em; text-transform: uppercase;">
                   <span>WHY IS ${ticker.symbol} MOVING TODAY?</span>
                 </div>
               </div>
@@ -4890,8 +4909,8 @@ class TrinityMarketsApp {
           <h1 class="section-title">Live Financial Wire</h1>
           <p class="section-subtitle">Real-Time Macro, Wall Street & Cryptographic Dispatches 24/7</p>
         </div>
-        <div style="font-family: var(--font-mono); font-size: 0.72rem; color: #10b981; display: inline-flex; align-items: center; gap: 0.35rem; border: 1px solid rgba(16, 185, 129, 0.3); padding: 0.25rem 0.6rem; border-radius: 4px; background: rgba(16, 185, 129, 0.05);">
-          <span style="width: 7px; height: 7px; border-radius: 50%; background: #10b981; display: inline-block;"></span>
+        <div style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-secondary); display: inline-flex; align-items: center; gap: 0.35rem; border: 1px solid var(--border-subtle); padding: 0.25rem 0.6rem; border-radius: 4px; background: var(--bg-elevated);">
+          <span style="width: 7px; height: 7px; border-radius: 50%; background: var(--brand-accent); display: inline-block;"></span>
           <span>STREAMING 24/7</span>
         </div>
       </div>
@@ -5058,7 +5077,7 @@ class TrinityMarketsApp {
           <p class="sector-tagline">Today's 10 essential stories across India, global markets, policy &amp; technology — scannable in 90 seconds.</p>
         </div>
         <div class="briefing-hero-actions">
-          <button type="button" class="btn-scrape-now" onclick="window.trinityApp.play60SecondBrief()" style="background:#10b981;color:#042f2e;border-color:#10b981;font-weight:800;">Listen Audio Brief</button>
+          <button type="button" class="btn-scrape-now" onclick="window.trinityApp.play60SecondBrief()" style="background:var(--btn-primary-bg);color:var(--btn-primary-fg);border-color:var(--btn-primary-bg);font-weight:700;">Listen Audio Brief</button>
           <a href="#/wealth" class="btn-scrape-now">Morning Card PNG &rarr;</a>
           <a href="#/data" class="btn-scrape-now">World Money Flow</a>
         </div>
@@ -5578,13 +5597,13 @@ class TrinityMarketsApp {
             <span>TRINITY9 MARKET DESK ANALYSIS</span>
           </div>
           <div class="ai-synthesis-status-badge">
-            <span style="width: 6px; height: 6px; border-radius: 50%; background: #10b981; display: inline-block;"></span>
+            <span style="width: 6px; height: 6px; border-radius: 50%; background: var(--brand-accent); display: inline-block;"></span>
             <span>LIVE DATA &bull; INFORMATIONAL</span>
           </div>
         </div>
         <div class="ai-synthesis-body" id="aiSynthesisContent">
           <div style="color: var(--text-muted); font-size: 0.88rem; display: flex; align-items: center; gap: 0.5rem; padding: 1rem 0;">
-            <span style="display: inline-block; width: 14px; height: 14px; border: 2px solid #10b981; border-top-color: transparent; border-radius: 50%; animation: spin 0.8s linear infinite;"></span>
+            <span style="display: inline-block; width: 14px; height: 14px; border: 2px solid var(--text-primary); border-top-color: transparent; border-radius: 50%; animation: spin 0.8s linear infinite;"></span>
             <span>Synthesizing real-time telemetry, institutional order flow, and verified journal dispatches...</span>
           </div>
         </div>
@@ -5645,7 +5664,7 @@ class TrinityMarketsApp {
                 </a>
                 <div class="story-content" style="padding: 1rem 1.15rem;">
                   <div class="story-meta" style="font-size: 0.72rem; color: var(--text-muted); margin-bottom: 0.4rem;">
-                    <span style="color: #10b981; font-weight: 700;">${story.category}</span> &bull; <span>${story.readTime || '4 min'}</span>
+                    <span style="color: var(--brand-accent); font-weight: 700;">${story.category}</span> &bull; <span>${story.readTime || '4 min'}</span>
                   </div>
                   <h3 class="story-title" style="font-size: 1rem; line-height: 1.35; margin: 0 0 0.45rem;">
                     <a href="#/article/${story.slug || story.id}" style="color: var(--text-primary); text-decoration: none;">${story.title}</a>
@@ -5709,7 +5728,7 @@ class TrinityMarketsApp {
               type="button" 
               onclick="window.trinityApp.setAITerminalQuery('${m.symbol}')"
               style="background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 6px; padding: 0.65rem 0.95rem; display: flex; align-items: center; gap: 0.65rem; cursor: pointer; transition: all var(--transition-fast);"
-              onmouseover="this.style.borderColor='#10b981'"
+              onmouseover="this.style.borderColor='var(--border-strong)'"
               onmouseout="this.style.borderColor='var(--border-subtle)'"
             >
               <span style="font-family: var(--font-mono); font-weight: 800; font-size: 0.85rem; color: var(--text-primary);">${m.symbol}</span>
@@ -5734,7 +5753,7 @@ class TrinityMarketsApp {
               </a>
               <div class="story-content" style="padding: 1rem 1.15rem;">
                 <div class="story-meta" style="font-size: 0.72rem; color: var(--text-muted); margin-bottom: 0.4rem;">
-                  <span style="color: #10b981; font-weight: 700;">${story.category}</span> &bull; <span>${story.readTime || '4 min'}</span>
+                  <span style="color: var(--brand-accent); font-weight: 700;">${story.category}</span> &bull; <span>${story.readTime || '4 min'}</span>
                 </div>
                 <h3 class="story-title" style="font-size: 1rem; line-height: 1.35; margin: 0 0 0.45rem;">
                   <a href="#/article/${story.slug || story.id}" style="color: var(--text-primary); text-decoration: none;">${story.title}</a>
@@ -5917,7 +5936,7 @@ ${lt.flowNarrative ? `**Today's Global Market Context**: ${lt.flowNarrative}\n` 
     if (!md) return '';
     return md
       .replace(/^### (.*$)/gim, '<h3 style="font-family: var(--font-serif); font-size: 1.25rem; font-weight: 700; color: var(--text-primary); margin: 0 0 1rem;">$1</h3>')
-      .replace(/^#### (.*$)/gim, '<h4 style="font-family: var(--font-mono); font-size: 0.85rem; font-weight: 800; color: #10b981; margin: 1rem 0 0.5rem; text-transform: uppercase;">$1</h4>')
+      .replace(/^#### (.*$)/gim, '<h4 style="font-family: var(--font-mono); font-size: 0.85rem; font-weight: 800; color: var(--text-primary); letter-spacing: 0.04em; margin: 1rem 0 0.5rem; text-transform: uppercase;">$1</h4>')
       .replace(/\*\*(.*?)\*\*/gim, '<strong style="color: var(--text-primary); font-weight: 700;">$1</strong>')
       .replace(/\*(.*?)\*/gim, '<em>$1</em>')
       .replace(/^- (.*$)/gim, '<li style="margin-bottom: 0.35rem; line-height: 1.5;">$1</li>')
@@ -6032,10 +6051,10 @@ ${lt.flowNarrative ? `**Today's Global Market Context**: ${lt.flowNarrative}\n` 
 
     const fgColor = (score) => {
       if (score == null) return '#64748b';
-      if (score <= 25) return '#ef4444';
-      if (score <= 45) return '#f97316';
-      if (score <= 55) return '#eab308';
-      return '#10b981';
+      if (score <= 25) return 'var(--mkt-down)';
+      if (score <= 45) return '#d97706';
+      if (score <= 55) return '#ca8a04';
+      return 'var(--mkt-up)';
     };
 
     const maxAbsFlow = moneyFlows.length ? Math.max(...moneyFlows.map(f => Math.abs(f.changePct || 0)), 1) : 1;
@@ -6137,12 +6156,12 @@ ${lt.flowNarrative ? `**Today's Global Market Context**: ${lt.flowNarrative}\n` 
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem;">
           ${moneyFlows.map(flow => {
       const barWidth = Math.max(8, Math.round((Math.abs(flow.changePct || 0) / maxAbsFlow) * 100));
-      const color = flow.positive ? '#10b981' : '#ef4444';
+      const color = flow.positive ? 'var(--mkt-up)' : 'var(--mkt-down)';
       return `
               <div style="padding: 1rem; border-radius: var(--radius-sm); background: var(--bg-tertiary); border: 1px solid var(--border-subtle); display: flex; flex-direction: column; gap: 0.5rem;">
                 <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem;">
                   <span style="font-weight: 700; font-size: 0.88rem; color: var(--text-primary);">${flow.icon} ${flow.bucket}</span>
-                  <span style="font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; padding: 0.15rem 0.45rem; border-radius: 4px; color: ${color}; background: ${flow.positive ? 'rgba(16,185,129,0.12)' : 'rgba(239,68,68,0.12)'};">
+                  <span style="font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; padding: 0.15rem 0.45rem; border-radius: 4px; color: ${color}; background: ${flow.positive ? 'var(--mkt-up-soft)' : 'var(--mkt-down-soft)'};">
                     ${flow.direction} · ${flow.changeFormatted}
                   </span>
                 </div>
@@ -6176,7 +6195,7 @@ ${lt.flowNarrative ? `**Today's Global Market Context**: ${lt.flowNarrative}\n` 
       const cardInner = `
               <div style="display: flex; justify-content: space-between; align-items: center; font-family: var(--font-mono); font-size: 0.7rem; color: var(--text-muted); margin-bottom: 0.3rem;">
                 <span>${idx.region.toUpperCase()}</span>
-                <span style="font-weight: 800; color: ${idx.positive ? '#10b981' : '#ef4444'};">${idx.changeFormatted}</span>
+                <span style="font-weight: 800; color: ${idx.positive ? 'var(--mkt-up)' : 'var(--mkt-down)'};">${idx.changeFormatted}</span>
               </div>
               <div style="font-weight: 700; font-size: 0.85rem; color: var(--text-primary); margin-bottom: 0.2rem;">${idx.name}</div>
               <div style="font-family: var(--font-mono); font-size: 0.98rem; font-weight: 800; color: var(--text-primary);">${idx.priceFormatted}</div>
@@ -6220,9 +6239,9 @@ ${lt.flowNarrative ? `**Today's Global Market Context**: ${lt.flowNarrative}\n` 
                     </td>
                     <td style="padding: 0.8rem 0.5rem; color: var(--text-secondary); font-weight: 500;">${etf.name}</td>
                     <td style="padding: 0.8rem 0.5rem; text-align: right; font-family: var(--font-mono); font-weight: 700;">${etf.priceFormatted}</td>
-                    <td style="padding: 0.8rem 0.5rem; text-align: right; font-family: var(--font-mono); font-weight: 700; color: ${etf.positive ? '#10b981' : '#ef4444'};">${etf.changeFormatted}</td>
+                    <td style="padding: 0.8rem 0.5rem; text-align: right; font-family: var(--font-mono); font-weight: 700; color: ${etf.positive ? 'var(--mkt-up)' : 'var(--mkt-down)'};">${etf.changeFormatted}</td>
                     <td style="padding: 0.8rem 0.5rem; text-align: right; font-family: var(--font-mono); font-weight: 700;">${etf.turnoverFormatted}</td>
-                    <td style="padding: 0.8rem 0.5rem; text-align: right; font-family: var(--font-mono); font-weight: 800; color: ${etf.positive ? '#10b981' : '#ef4444'};">
+                    <td style="padding: 0.8rem 0.5rem; text-align: right; font-family: var(--font-mono); font-weight: 800; color: ${etf.positive ? 'var(--mkt-up)' : 'var(--mkt-down)'};">
                       ${etf.dollarFlowProxyFormatted}
                     </td>
                   </tr>
@@ -6258,7 +6277,7 @@ ${lt.flowNarrative ? `**Today's Global Market Context**: ${lt.flowNarrative}\n` 
                     </div>
                   </div>
                   <div style="text-align: right; font-family: var(--font-mono);">
-                    <div style="font-size: 0.92rem; font-weight: 800; color: ${macro.brent?.positive ? '#10b981' : '#ef4444'};">
+                    <div style="font-size: 0.92rem; font-weight: 800; color: ${macro.brent?.positive ? 'var(--mkt-up)' : 'var(--mkt-down)'};">
                       ${macro.brent ? `Brent $${brentPx.toFixed(2)} (${macro.brent.chgPct >= 0 ? '+' : ''}${macro.brent.chgPct}%)` : (macro.oil ? `$${wtiPx.toFixed(2)}` : '--')}
                     </div>
                   </div>
@@ -6268,7 +6287,7 @@ ${lt.flowNarrative ? `**Today's Global Market Context**: ${lt.flowNarrative}\n` 
                     <div style="font-size: 0.8rem; font-weight: 700; color: var(--text-primary);">Gold Spot (COMEX)</div>
                     <div style="font-size: 0.7rem; color: var(--text-muted);">Safe-Haven Bullion &amp; Central Bank Reserve</div>
                   </div>
-                  <div style="font-family: var(--font-mono); font-size: 0.92rem; font-weight: 800; color: ${macro.gold?.positive ? '#10b981' : '#ef4444'};">${macro.gold ? `$${macro.gold.price.toLocaleString()} (${macro.gold.chgPct >= 0 ? '+' : ''}${macro.gold.chgPct}%)` : '--'}</div>
+                  <div style="font-family: var(--font-mono); font-size: 0.92rem; font-weight: 800; color: ${macro.gold?.positive ? 'var(--mkt-up)' : 'var(--mkt-down)'};">${macro.gold ? `$${macro.gold.price.toLocaleString()} (${macro.gold.chgPct >= 0 ? '+' : ''}${macro.gold.chgPct}%)` : '--'}</div>
                 </div>
               `;
             })()}
@@ -6286,7 +6305,7 @@ ${lt.flowNarrative ? `**Today's Global Market Context**: ${lt.flowNarrative}\n` 
                 <div style="font-size: 0.8rem; font-weight: 700; color: var(--text-primary);">FII/FPI Cash Net Flow</div>
                 <div style="font-size: 0.7rem; color: var(--text-muted);">Session: ${nse.asOfDate || '--'} · Foreign Institutional</div>
               </div>
-              <div style="font-family: var(--font-mono); font-size: 0.92rem; font-weight: 800; color: ${(nse.fiiNetCr || 0) >= 0 ? '#10b981' : '#ef4444'};">${nse.fiiNetFormatted || '--'}</div>
+              <div style="font-family: var(--font-mono); font-size: 0.92rem; font-weight: 800; color: ${(nse.fiiNetCr || 0) >= 0 ? 'var(--mkt-up)' : 'var(--mkt-down)'};">${nse.fiiNetFormatted || '--'}</div>
             </div>
 
             <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.45rem; padding: 0.7rem; background: var(--bg-tertiary); border-radius: var(--radius-sm);">
@@ -6294,7 +6313,7 @@ ${lt.flowNarrative ? `**Today's Global Market Context**: ${lt.flowNarrative}\n` 
                 <div style="font-size: 0.8rem; font-weight: 700; color: var(--text-primary);">DII Cash Net &amp; USD/INR</div>
                 <div style="font-size: 0.7rem; color: var(--text-muted);">FX Spot: ₹${macro.usdInr != null ? macro.usdInr.toFixed(2) : '--'}/USD · ${nse.asOfDate || '--'}</div>
               </div>
-              <div style="font-family: var(--font-mono); font-size: 0.92rem; font-weight: 800; color: ${(nse.diiNetCr || 0) >= 0 ? '#10b981' : '#ef4444'};">${nse.diiNetFormatted || '--'}</div>
+              <div style="font-family: var(--font-mono); font-size: 0.92rem; font-weight: 800; color: ${(nse.diiNetCr || 0) >= 0 ? 'var(--mkt-up)' : 'var(--mkt-down)'};">${nse.diiNetFormatted || '--'}</div>
             </div>
 
             <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.45rem; padding: 0.7rem; background: var(--bg-tertiary); border-radius: var(--radius-sm);">
@@ -6302,7 +6321,7 @@ ${lt.flowNarrative ? `**Today's Global Market Context**: ${lt.flowNarrative}\n` 
                 <div style="font-size: 0.8rem; font-weight: 700; color: var(--text-primary);">CBOE Volatility Index (VIX)</div>
                 <div style="font-size: 0.7rem; color: var(--text-muted);">Stock Market Fear Gauge (30-Day Implied)</div>
               </div>
-              <div style="font-family: var(--font-mono); font-size: 0.92rem; font-weight: 800; color: ${macro.vix?.positive ? '#10b981' : '#ef4444'};">${macro.vix?.formatted || '--'}</div>
+              <div style="font-family: var(--font-mono); font-size: 0.92rem; font-weight: 800; color: ${macro.vix?.positive ? 'var(--mkt-up)' : 'var(--mkt-down)'};">${macro.vix?.formatted || '--'}</div>
             </div>
           </div>
 
@@ -6450,7 +6469,7 @@ ${lt.flowNarrative ? `**Today's Global Market Context**: ${lt.flowNarrative}\n` 
             <div style="font-size: 0.8rem; color: var(--text-secondary);">Real-time financial quote frequency</div>
           </div>
           <span style="font-family: var(--font-mono); font-size: 0.85rem; color: var(--text-primary); display: inline-flex; align-items: center; gap: 0.4rem;">
-            <span style="width: 7px; height: 7px; border-radius: 50%; background: #10b981; display: inline-block;"></span> Continuous Live Stream
+            <span style="width: 7px; height: 7px; border-radius: 50%; background: var(--brand-accent); display: inline-block;"></span> Continuous Live Stream
           </span>
         </div>
 
@@ -6701,7 +6720,7 @@ ${lt.flowNarrative ? `**Today's Global Market Context**: ${lt.flowNarrative}\n` 
                 <td style="font-family: var(--font-mono);">${em.date}</td>
                 <td style="font-family: var(--font-mono); font-weight: 700;">${em.epsForecast}</td>
                 <td style="font-family: var(--font-mono); color: var(--text-muted);">${em.epsPrev}</td>
-                <td><span style="color: #10b981; font-weight: 800; font-family: var(--font-mono); font-size: 0.75rem;">${em.trackRecord}</span></td>
+                <td><span style="color: var(--mkt-up); font-weight: 800; font-family: var(--font-mono); font-size: 0.75rem;">${em.trackRecord}</span></td>
               </tr>
             `).join('')}
           </tbody>
