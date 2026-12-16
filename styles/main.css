@@ -5340,11 +5340,32 @@ body.sidebar-collapsed .topbar-brand {
   border-color: var(--text-primary);
 }
 
+.ui-svg-icon {
+  display: inline-block;
+  vertical-align: -0.16em;
+  flex-shrink: 0;
+}
+
+.screener-search-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.screener-search-wrap .screener-search-ico {
+  position: absolute;
+  left: 0.85rem;
+  color: var(--text-muted);
+  pointer-events: none;
+  display: inline-flex;
+  align-items: center;
+}
+
 .screener-search-input {
   background: var(--bg-card);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-sm);
-  padding: 0.45rem 0.95rem;
+  padding: 0.45rem 0.95rem 0.45rem 2.25rem;
   font-family: var(--font-sans);
   font-size: 0.82rem;
   color: var(--text-primary);
@@ -8524,6 +8545,10 @@ body.sidebar-collapsed .topbar-brand {
     border-radius: 9999px;
     font-size: 0.72rem;
     padding: 0.35rem 0.7rem;
+  }
+
+  .screener-search-wrap {
+    width: 100%;
   }
 
   .screener-search-input {

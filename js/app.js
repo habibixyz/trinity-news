@@ -23,7 +23,7 @@ import {
   findTickerBySymbol,
   findPerspectiveBySlugOrId
 } from './newsData.js';
-import { MarketService } from './marketService.js';
+import { MarketService } from './marketService.js?v=35.2';
 import { NewsScraperService } from './newsScraperService.js';
 import { GeminiArticleService } from './geminiArticleService.js';
 import { ChartService } from './chartService.js';
@@ -42,12 +42,17 @@ class TrinityMarketsApp {
     let savedBookmarks = [];
     let savedWatchlist = ["BTC-USD", "NVDA", "NIFTY50", "GOLD"];
     let savedPortfolio = {};
+    let savedChartsPrimaryTab = 'Crypto';
     try {
       if (typeof localStorage !== 'undefined') {
         savedTheme = localStorage.getItem('trinity_theme') || 'light';
         savedBookmarks = JSON.parse(localStorage.getItem('trinity_bookmarks') || '[]');
         savedWatchlist = JSON.parse(localStorage.getItem('trinity_watchlist') || '["BTC-USD", "NVDA", "NIFTY50", "GOLD"]');
         savedPortfolio = JSON.parse(localStorage.getItem('trinity_portfolio_v1') || '{}') || {};
+        const storedTab = localStorage.getItem('trinity_charts_primary_tab');
+        if (storedTab === 'Crypto' || storedTab === 'Stocks' || storedTab === 'India') {
+          savedChartsPrimaryTab = storedTab;
+        }
       }
     } catch { }
 
@@ -55,13 +60,13 @@ class TrinityMarketsApp {
       theme: savedTheme,
       currentRoute: '',
       terminalCategory: 'All',
-      chartsPrimaryTab: 'Crypto',
+      chartsPrimaryTab: savedChartsPrimaryTab,
       terminalSearchQuery: '',
       savedBookmarks: savedBookmarks,
       watchlist: savedWatchlist,
       portfolioHoldings: savedPortfolio,
       portfolioCurrency: 'INR',
-      terminalActiveSymbol: 'BTC-USD',
+      terminalActiveSymbol: savedChartsPrimaryTab === 'Stocks' ? 'NVDA' : (savedChartsPrimaryTab === 'India' ? 'SENSEX' : 'BTC-USD'),
       activeArticle: null,
       fontSizeLevel: 1,
       isSpeaking: false,
@@ -166,6 +171,70 @@ class TrinityMarketsApp {
         window.open(href, '_blank', 'noopener,noreferrer');
       }
     });
+  }
+
+  isChartsRoute(route = '') {
+    const r = String(route || '').toLowerCase();
+    return r === 'charts' || r.startsWith('charts/') || r === 'markets' || r.startsWith('markets/');
+  }
+
+  /**
+   * Render a crisp monochrome SVG icon for UI chrome (replacing generic emoji).
+   */
+  uiIcon(name, size = 14) {
+    const alias = {
+      '🪙': 'crypto',
+      '₿': 'crypto',
+      '📈': 'stocks',
+      '🇮🇳': 'india',
+      '💼': 'portfolio',
+      '🔥': 'gainers',
+      '⚡': 'pulse',
+      '📅': 'calendar',
+      '📍': 'pin',
+      '⏱️': 'clock',
+      '🔍': 'search',
+      '🔖': 'bookmark',
+      '📄': 'doc',
+      '🌐': 'globe',
+      '🌏': 'globe',
+      '⚙️': 'settings',
+      '🎙️': 'mic',
+      '📊': 'bars',
+      '💻': 'cpu',
+      '🏢': 'stocks',
+      '🏛️': 'bank',
+      '🔒': 'lock',
+      '☀️': 'sun',
+      '🌙': 'moon'
+    };
+    const key = alias[name] || String(name || '').toLowerCase();
+    const paths = {
+      crypto: '<polygon points="12 2 21 7 21 17 12 22 3 17 3 7 12 2"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/>',
+      stocks: '<polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/>',
+      india: '<path d="M3 21h18"/><path d="M5 21V9l7-4 7 4v12"/><path d="M9 21v-6h6v6"/>',
+      portfolio: '<rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>',
+      gainers: '<polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/>',
+      pulse: '<path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>',
+      calendar: '<rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>',
+      pin: '<path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>',
+      clock: '<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>',
+      search: '<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
+      bookmark: '<path d="m19 21-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>',
+      doc: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>',
+      globe: '<circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>',
+      settings: '<line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/>',
+      mic: '<path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/>',
+      bars: '<line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/>',
+      cpu: '<rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/>',
+      bank: '<line x1="3" y1="22" x2="21" y2="22"/><line x1="6" y1="18" x2="6" y2="11"/><line x1="10" y1="18" x2="10" y2="11"/><line x1="14" y1="18" x2="14" y2="11"/><line x1="18" y1="18" x2="18" y2="11"/><polygon points="12 2 20 7 4 7"/>',
+      lock: '<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
+      sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>',
+      moon: '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>'
+    };
+    const body = paths[key];
+    if (!body) return '';
+    return `<svg class="ui-svg-icon" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${body}</svg>`;
   }
 
   /**
@@ -387,7 +456,7 @@ class TrinityMarketsApp {
       overlay.innerHTML = `
         <div class="gen-progress-box">
           <div class="gen-progress-header">
-            <span class="gen-progress-icon">⚡</span>
+            <span class="gen-progress-icon">${this.uiIcon('pulse', 16)}</span>
             <div>
               <div class="gen-progress-title">Syncing Editorial Pipeline</div>
               <div class="gen-progress-label">${label}</div>
@@ -592,8 +661,10 @@ class TrinityMarketsApp {
       window.location.hash = '#/ticker/SENSEX';
       return;
     }
-    this.state.chartsPrimaryTab = category === 'Crypto' ? 'Crypto' : (category === 'India' ? 'India' : 'Stocks');
-    window.location.hash = '#/charts';
+    const nextTab = category === 'Crypto' ? 'Crypto' : (category === 'India' ? 'India' : 'Stocks');
+    this.state.chartsPrimaryTab = nextTab;
+    try { localStorage.setItem('trinity_charts_primary_tab', nextTab); } catch { }
+    window.location.hash = `#/charts/${nextTab.toLowerCase()}`;
   }
 
   /* ==================== Unified Multi-Page Routing Engine ==================== */
@@ -703,6 +774,11 @@ class TrinityMarketsApp {
           description: "Central bank rate decisions, inflation prints, jobs reports, and major earnings events."
         });
       } else if (hash === 'charts' || hash.startsWith('charts') || hash === 'markets' || hash.startsWith('markets')) {
+        const subTab = (hash.split('/')[1] || '').split('?')[0].toLowerCase();
+        if (subTab === 'stocks') this.state.chartsPrimaryTab = 'Stocks';
+        else if (subTab === 'india') this.state.chartsPrimaryTab = 'India';
+        else if (subTab === 'crypto') this.state.chartsPrimaryTab = 'Crypto';
+        try { localStorage.setItem('trinity_charts_primary_tab', this.state.chartsPrimaryTab || 'Crypto'); } catch { }
         this.showView('viewMarkets');
         this.renderMarketsView();
         this.updateSEO({
@@ -1420,7 +1496,7 @@ class TrinityMarketsApp {
               </div>
               <div style="margin-top: 0.4rem; padding-top: 0.35rem; border-top: 1px solid var(--border-subtle); display: flex; justify-content: flex-end;">
                 <button class="btn-explain-move compact" onclick="event.stopPropagation(); window.trinityApp.openExplainMove('${m.symbol}')" title="Explain why ${m.symbol} is moving today">
-                  <span>⚡</span>
+                  <span>${this.uiIcon('pulse', 12)}</span>
                   <span>Why Move?</span>
                 </button>
               </div>
@@ -1568,7 +1644,7 @@ class TrinityMarketsApp {
     container.innerHTML = `
       <div class="briefing-calendar-head">
         <div class="briefing-calendar-title">
-          <span>📅</span>
+          <span>${this.uiIcon('calendar', 14)}</span>
           <span>TODAY'S MACRO &amp; ECONOMIC CALENDAR</span>
         </div>
         <div class="calendar-filters-group">
@@ -1589,7 +1665,7 @@ class TrinityMarketsApp {
               <div class="calendar-col-time">${evt.time || '14:00 EST'}</div>
               <div class="calendar-col-event">
                 <span class="calendar-event-name">${evt.event}</span>
-                <span class="calendar-event-region">📍 ${evt.region || 'Global'} &bull; ${evt.category || 'Macro'}</span>
+                <span class="calendar-event-region">${this.uiIcon('pin', 12)} ${evt.region || 'Global'} &bull; ${evt.category || 'Macro'}</span>
               </div>
               <div class="calendar-col-importance">
                 <span class="importance-badge ${impactLevel}">${impactLabel}</span>
@@ -1677,7 +1753,7 @@ class TrinityMarketsApp {
     container.innerHTML = `
       <div style="grid-column: 1/-1; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.25rem;">
         <div style="display: flex; align-items: center; gap: 0.5rem; font-family: var(--font-mono); font-size: 0.72rem; font-weight: 800; color: var(--text-muted); letter-spacing: 0.05em; text-transform: uppercase;">
-          <span style="color: #ef4444; font-size: 0.8rem;">🔥</span> LIVE MARKETS &amp; 7-DAY SPARKLINES
+          <span style="color: var(--brand-accent); display: inline-flex; align-items: center;">${this.uiIcon('pulse', 13)}</span> LIVE MARKETS &amp; 7-DAY SPARKLINES
         </div>
         <a href="#/charts" style="font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; color: var(--text-secondary); display: inline-flex; align-items: center; gap: 0.25rem; text-decoration: none;">
           Open Pro Charts &amp; Screener &rarr;
@@ -1711,7 +1787,7 @@ class TrinityMarketsApp {
         ${MARKET_PULSE_KPIS.map(kpi => `
           <div class="pulse-kpi-card" onclick="window.trinityApp.navigate('data')">
             <div class="pulse-kpi-top">
-              <span class="pulse-kpi-label">${kpi.icon || ''} ${kpi.label}</span>
+              <span class="pulse-kpi-label">${kpi.icon ? this.uiIcon(kpi.icon, 13) + ' ' : ''}${kpi.label}</span>
               ${kpi.change ? this.renderTrendBadge(kpi.change, kpi.positive) : ''}
             </div>
             <div class="pulse-kpi-value">${kpi.value}</div>
@@ -1810,9 +1886,9 @@ class TrinityMarketsApp {
         </a>
         <div class="lead-body">
           <div class="lead-meta">
-            <span>📅 ${leadArticle.date}</span>
+            <span>${this.uiIcon('calendar', 12)} ${leadArticle.date}</span>
             <span>•</span>
-            <span>⏱️ ${leadArticle.readTime}</span>
+            <span>${this.uiIcon('clock', 12)} ${leadArticle.readTime}</span>
           </div>
           <h2 class="lead-headline">
             <a href="${slugLink}">${leadArticle.title}</a>
@@ -1883,7 +1959,7 @@ class TrinityMarketsApp {
 
     const filterOptions = [
       { id: 'all', label: `All News (${all.length})` },
-      { id: 'trending', label: `🔥 Breaking & Trending (${trendingCount})`, isTrending: true },
+      { id: 'trending', label: `Breaking & Trending (${trendingCount})`, isTrending: true },
       { id: 'stocks-and-equities', label: 'Finance & Stocks' },
       { id: 'crypto-and-digital-assets', label: 'Crypto' },
       { id: 'india', label: 'India' },
@@ -2236,7 +2312,10 @@ class TrinityMarketsApp {
       { re: /\b(broadcom|avgo)\b/, syms: ['AVGO'] },
       { re: /\b(intel|intc)\b/, syms: ['INTC'] },
       { re: /\b(tsmc|taiwan semiconductor|asml)\b/, syms: ['TSM', 'ASML'] },
-      { re: /\b(openai|anthropic|chatgpt|claude|perplexity|ai chip|data cent(?:er|re))\b/, syms: ['NVDA', 'MSFT', 'GOOGL'] },
+      { re: /\b(anthropic|claude)\b/, syms: ['ANT', 'NVDA'] },
+      { re: /\b(spacex|starlink)\b/, syms: ['SPCX', 'TSLA'] },
+      { re: /\b(micron)\b/, syms: ['MU', 'NVDA'] },
+      { re: /\b(openai|chatgpt|perplexity|ai chip|data cent(?:er|re))\b/, syms: ['NVDA', 'MSFT', 'GOOGL'] },
       { re: /\b(jpmorgan|jp morgan|jamie dimon|jpm)\b/, syms: ['JPM'] },
       { re: /\b(goldman sachs|goldman)\b/, syms: ['GS', 'JPM'] },
       { re: /\b(bank of america|morgan stanley|citigroup)\b/, syms: ['BAC', 'MS', 'C'] },
@@ -2356,7 +2435,7 @@ class TrinityMarketsApp {
                 <div class="amc-spark">${spark}</div>
                 <div class="amc-foot">
                   <span class="amc-name">${this.escapeHtml(m.name || m.symbol)}</span>
-                  <button class="btn-explain-move compact" onclick="event.stopPropagation(); window.trinityApp.openExplainMove('${m.symbol}')" title="Explain why ${this.escapeHtml(m.symbol)} moved">⚡ Why?</button>
+                  <button class="btn-explain-move compact" onclick="event.stopPropagation(); window.trinityApp.openExplainMove('${m.symbol}')" title="Explain why ${this.escapeHtml(m.symbol)} moved">${this.uiIcon('pulse', 11)} Why?</button>
                 </div>
               </div>
             `;
@@ -3146,7 +3225,7 @@ class TrinityMarketsApp {
     const catData = CATEGORY_MAP[resolvedSlug] || CATEGORY_MAP[cleanCatSlug] || {
       name: "Financial Sector",
       tagline: "Institutional market intelligence and capital allocation analysis.",
-      icon: "📊",
+      icon: "bars",
       leadTicker: "Active Markets Terminal"
     };
 
@@ -3204,7 +3283,7 @@ class TrinityMarketsApp {
     container.innerHTML = `
       <div class="sector-hero-banner">
         <div class="sector-hero-content">
-          <div class="sector-meta-badge">${catData.icon ? catData.icon + ' ' : ''}SECTOR INTELLIGENCE HUB</div>
+          <div class="sector-meta-badge">${catData.icon ? this.uiIcon(catData.icon, 12) + ' ' : ''}SECTOR INTELLIGENCE HUB</div>
           <h1 class="sector-title">${catData.name}</h1>
           <p class="sector-tagline">${catData.tagline}</p>
         </div>
@@ -3318,7 +3397,7 @@ class TrinityMarketsApp {
     };
     this.state.portfolioHoldings = holdings;
     this.persistPortfolio();
-    this.showToast(`💼 Saved ${cleanQty} ${symbol} to Portfolio`);
+    this.showToast(`Saved ${cleanQty} ${symbol} to Portfolio`);
     this.reRenderAssetOrCharts();
   }
 
@@ -3336,7 +3415,7 @@ class TrinityMarketsApp {
 
   reRenderAssetOrCharts() {
     const route = this.state.currentRoute || '';
-    if (route === 'charts' || route === 'markets' || route === 'terminal') {
+    if (this.isChartsRoute(route) || route === 'terminal') {
       this.renderMarketsView();
     } else if (route.startsWith('ticker/')) {
       this.renderTickerView(route.replace('ticker/', '').split('?')[0]);
@@ -3482,7 +3561,7 @@ class TrinityMarketsApp {
 
         <div class="asset-holding-box">
           <div class="asset-tool-head">
-            <span class="asset-tool-kicker">💼 MY ${this.escapeHtml(shortSym)} HOLDING</span>
+            <span class="asset-tool-kicker">${this.uiIcon('portfolio', 12)} MY ${this.escapeHtml(shortSym)} HOLDING</span>
             ${holding ? `<button type="button" class="holding-remove-link" onclick="window.trinityApp.removePortfolioHolding('${this.escapeHtml(asset.symbol)}')">Remove</button>` : ''}
           </div>
           ${holding ? `
@@ -3854,6 +3933,7 @@ class TrinityMarketsApp {
 
     const { cryptoItems, stockItems, indiaItems, tabPool } = this.getChartsTabData(rawData, primaryTab);
     this._lastRenderedCryptoCount = cryptoItems.length;
+    this._lastRenderedStocksCount = stockItems.length;
 
     // Filter assets strictly within the active tab (Crypto OR Stocks, never mixed)
     let filtered = tabPool.filter(item => {
@@ -3914,15 +3994,15 @@ class TrinityMarketsApp {
       <div class="charts-primary-tabs-row">
         <div class="charts-primary-tabs" id="chartsPrimaryTabs">
           <button class="charts-primary-tab ${primaryTab === 'Crypto' ? 'active' : ''}" data-primary="Crypto">
-            <span>🪙 <span class="tab-label-long">Top 100 </span>Crypto</span>
+            <span>${this.uiIcon('crypto', 14)} <span class="tab-label-long">Top 100 </span>Crypto</span>
             <span class="tab-count-pill">${cryptoItems.length}</span>
           </button>
           <button class="charts-primary-tab ${primaryTab === 'Stocks' ? 'active' : ''}" data-primary="Stocks">
-            <span>📈 <span class="tab-label-long">Top 100 </span>Stocks</span>
+            <span>${this.uiIcon('stocks', 14)} <span class="tab-label-long">Top 100 </span>Stocks</span>
             <span class="tab-count-pill">${stockItems.length}</span>
           </button>
           <button class="charts-primary-tab ${primaryTab === 'India' ? 'active' : ''}" data-primary="India">
-            <span>🇮🇳 <span class="tab-label-long">India &amp; </span>Sensex</span>
+            <span>${this.uiIcon('india', 14)} <span class="tab-label-long">India &amp; </span>Sensex</span>
             <span class="tab-count-pill">${indiaItems.length}</span>
           </button>
         </div>
@@ -4040,12 +4120,15 @@ class TrinityMarketsApp {
               <span style="color: #f59e0b;">★</span> Watchlist (${tabPool.filter(i => watchlist.includes(i.symbol)).length})
             </button>
             <button class="screener-tab-btn ${subFilter === 'Portfolio' ? 'active' : ''}" data-cat="Portfolio">
-              💼 Portfolio P&amp;L (${Object.keys(this.state.portfolioHoldings || {}).length})
+              ${this.uiIcon('portfolio', 13)} Portfolio P&amp;L (${Object.keys(this.state.portfolioHoldings || {}).length})
             </button>
-            <button class="screener-tab-btn ${subFilter === 'Gainers' ? 'active' : ''}" data-cat="Gainers">🔥 Top Gainers</button>
+            <button class="screener-tab-btn ${subFilter === 'Gainers' ? 'active' : ''}" data-cat="Gainers">${this.uiIcon('gainers', 13)} Top Gainers</button>
           </div>
 
-          <input type="text" class="screener-search-input" id="screenerSearchInput" style="${subFilter === 'Portfolio' ? 'display:none;' : ''}" placeholder="🔍 Search ${primaryTab === 'Stocks' ? 'US stocks, ticker...' : (primaryTab === 'India' ? 'Sensex 30, symbol...' : 'tokens, symbol...')}" value="${this.state.terminalSearchQuery || ''}">
+          <div class="screener-search-wrap" style="${subFilter === 'Portfolio' ? 'display:none;' : ''}">
+            <span class="screener-search-ico">${this.uiIcon('search', 14)}</span>
+            <input type="text" class="screener-search-input" id="screenerSearchInput" placeholder="Search ${primaryTab === 'Stocks' ? 'US stocks, ticker...' : (primaryTab === 'India' ? 'Sensex 30, symbol...' : 'tokens, symbol...')}" value="${this.state.terminalSearchQuery || ''}">
+          </div>
         </div>
 
         ${subFilter === 'Portfolio' ? this.renderPortfolioSectionHtml(rawData) : `
@@ -4115,7 +4198,7 @@ class TrinityMarketsApp {
                           <span class="screener-asset-name" title="${m.name || m.symbol}">${m.name || m.symbol}</span>
                         </div>
                         <button class="btn-explain-move compact" onclick="event.stopPropagation(); window.trinityApp.openExplainMove('${m.symbol}')" title="Explain why ${m.symbol} is moving" style="margin-left: 0.35rem;">
-                          <span>⚡</span>
+                          <span>${this.uiIcon('pulse', 12)}</span>
                         </button>
                       </div>
                     </td>
@@ -4212,6 +4295,14 @@ class TrinityMarketsApp {
         this.state.terminalCategory = 'All';
         this.state.terminalSearchQuery = '';
         this.state.terminalActiveSymbol = nextTab === 'Stocks' ? 'NVDA' : (nextTab === 'India' ? 'SENSEX' : 'BTC-USD');
+        try { localStorage.setItem('trinity_charts_primary_tab', nextTab); } catch { }
+        const targetSubRoute = `charts/${nextTab.toLowerCase()}`;
+        this.state.currentRoute = targetSubRoute;
+        try {
+          if (window.location.hash !== `#/${targetSubRoute}`) {
+            window.history.replaceState(null, '', `#/${targetSubRoute}`);
+          }
+        } catch { }
         this.renderMarketsView();
       });
     });
@@ -4344,11 +4435,12 @@ class TrinityMarketsApp {
     const found = Array.isArray(rawData) ? rawData.find(m => m.symbol === symbol) : null;
     if (found) {
       this.state.chartsPrimaryTab = found.category === 'Crypto' ? 'Crypto' : (found.category === 'India' ? 'India' : 'Stocks');
+      try { localStorage.setItem('trinity_charts_primary_tab', this.state.chartsPrimaryTab); } catch { }
     }
     this.closeExplainMove();
     document.getElementById('aiCopilotDrawer')?.classList.add('hidden');
     document.getElementById('copilotBackdrop')?.classList.add('hidden');
-    this.navigate('charts');
+    this.navigate(`charts/${(this.state.chartsPrimaryTab || 'Crypto').toLowerCase()}`);
   }
 
   toggleWatchlist(symbol, event) {
@@ -4366,7 +4458,7 @@ class TrinityMarketsApp {
       localStorage.setItem('trinity_watchlist', JSON.stringify(list));
     } catch { }
 
-    if (this.state.currentRoute === 'charts' || this.state.currentRoute === 'markets') {
+    if (this.isChartsRoute(this.state.currentRoute)) {
       this.renderMarketsView();
     }
   }
@@ -4380,7 +4472,7 @@ class TrinityMarketsApp {
     const text = `${symbol}: ${price} via TRINITY9 (https://www.trinity9.online/#/ticker/${symbol})`;
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(() => {
-        this.showToast(`✓ Copied ${symbol} quote: ${price}`);
+        this.showToast(`Copied ${symbol} quote: ${price}`);
       }).catch(() => {
         this.showToast(`Quote: ${price}`);
       });
@@ -5254,7 +5346,7 @@ class TrinityMarketsApp {
       <div class="pm-section-block" style="margin-top: 2.5rem;">
         <div class="pm-block-header">
           <div class="pm-block-title">
-            <span>📄</span>
+            <span>${this.uiIcon('doc', 14)}</span>
             <span>PRIVATE CAPITAL DISPATCHES &amp; SECTOR RESEARCH</span>
           </div>
           <span style="font-family: var(--font-mono); font-size: 0.7rem; color: var(--text-muted);">Institutional Reports</span>
@@ -5313,9 +5405,9 @@ class TrinityMarketsApp {
     if (saved.length === 0) {
       grid.innerHTML = `
         <div style="grid-column: 1/-1; text-align: center; padding: 4rem 1rem; color: var(--text-muted);">
-          <div style="font-size: 2.5rem; margin-bottom: 1rem;">🔖</div>
+          <div style="margin-bottom: 1rem; color: var(--text-secondary);">${this.uiIcon('bookmark', 34)}</div>
           <h3 style="font-family: var(--font-display); font-size: 1.5rem; color: var(--text-primary); margin-bottom: 0.5rem;">Your Portfolio is Empty</h3>
-          <p>Bookmark any article using the 🔖 button across the journal to save it for offline review.</p>
+          <p>Bookmark any article using the Save button across the journal to save it for offline review.</p>
           <a href="#/" class="btn-scrape-now" style="display: inline-flex; margin-top: 1.5rem;">Explore Today's Cover →</a>
         </div>
       `;
@@ -5337,7 +5429,7 @@ class TrinityMarketsApp {
           <p class="story-excerpt">${story.subtitle}</p>
           <div class="story-footer">
             <button class="action-btn bookmarked" onclick="window.trinityApp.toggleBookmark('${story.id}', event)" title="Remove from saved">
-              🔖
+              ${this.uiIcon('bookmark', 14)} Saved
             </button>
           </div>
         </div>
@@ -5537,7 +5629,7 @@ class TrinityMarketsApp {
 
         <!-- Omni Input Command Box -->
         <form id="aiTerminalForm" class="ai-terminal-input-wrap" onsubmit="event.preventDefault(); window.trinityApp.submitAITerminalQuery();">
-          <span class="ai-terminal-input-icon">⚡</span>
+          <span class="ai-terminal-input-icon">${this.uiIcon('pulse', 15)}</span>
           <input 
             type="text" 
             id="aiTerminalInput" 
@@ -5609,11 +5701,11 @@ class TrinityMarketsApp {
           </div>
           <div class="ai-asset-actions">
             <button class="btn-ai-asset-action explain" onclick="window.trinityApp.openExplainMove('${matchedAsset.symbol}')">
-              <span>⚡</span>
+              <span>${this.uiIcon('pulse', 13)}</span>
               <span>Explain This Move</span>
             </button>
             <a href="#/charts" class="btn-ai-asset-action chart" onclick="event.preventDefault(); window.trinityApp.selectAssetAndGoToCharts('${matchedAsset.symbol}');">
-              <span>📈</span>
+              <span>${this.uiIcon('stocks', 13)}</span>
               <span>Open Pro Candlestick &rarr;</span>
             </a>
           </div>
@@ -5717,7 +5809,7 @@ class TrinityMarketsApp {
       <!-- Curated Intelligence Starters -->
       <div style="margin-bottom: 1.25rem;">
         <div class="ai-section-title">
-          <span>⚡</span>
+          <span>${this.uiIcon('pulse', 14)}</span>
           <span>CURATED INSTITUTIONAL INTELLIGENCE TOPICS</span>
         </div>
         <div class="ai-starter-grid">
@@ -5772,7 +5864,7 @@ class TrinityMarketsApp {
       <!-- Latest Journal Archive Dispatches -->
       <div class="ai-archive-section">
         <div class="ai-section-title">
-          <span>📄</span>
+          <span>${this.uiIcon('doc', 14)}</span>
           <span>RECENT EXECUTIVE DISPATCHES FROM TODAY'S EDITION</span>
         </div>
         <div class="ai-archive-grid">
@@ -6141,7 +6233,7 @@ ${lt.flowNarrative ? `**Today's Global Market Context**: ${lt.flowNarrative}\n` 
 
           <div class="pulse-kpi-card">
             <div class="pulse-kpi-top">
-              <span class="pulse-kpi-label">₿ Crypto Full Cap</span>
+              <span class="pulse-kpi-label">${this.uiIcon('crypto', 13)} Crypto Full Cap</span>
               ${cryptoGlob.marketCapChange24h != null ? this.renderTrendBadge(`${cryptoGlob.marketCapChange24h >= 0 ? '+' : ''}${cryptoGlob.marketCapChange24h}%`, cryptoGlob.marketCapChange24h >= 0) : ''}
             </div>
             <div class="pulse-kpi-value">${cryptoGlob.totalMarketCap || '--'}</div>
@@ -6162,7 +6254,7 @@ ${lt.flowNarrative ? `**Today's Global Market Context**: ${lt.flowNarrative}\n` 
 
           <div class="pulse-kpi-card">
             <div class="pulse-kpi-top">
-              <span class="pulse-kpi-label">🌐 US M2 &amp; Dollar</span>
+              <span class="pulse-kpi-label">${this.uiIcon('globe', 13)} US M2 &amp; Dollar</span>
               ${m2Kpi?.change ? this.renderTrendBadge(m2Kpi.change, m2Kpi.positive) : ''}
             </div>
             <div class="pulse-kpi-value">${m2Kpi?.value || '--'}</div>
@@ -6190,7 +6282,7 @@ ${lt.flowNarrative ? `**Today's Global Market Context**: ${lt.flowNarrative}\n` 
       return `
               <div style="padding: 1rem; border-radius: var(--radius-sm); background: var(--bg-tertiary); border: 1px solid var(--border-subtle); display: flex; flex-direction: column; gap: 0.5rem;">
                 <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem;">
-                  <span style="font-weight: 700; font-size: 0.88rem; color: var(--text-primary);">${flow.icon} ${flow.bucket}</span>
+                  <span style="font-weight: 700; font-size: 0.88rem; color: var(--text-primary);">${flow.icon ? this.uiIcon(flow.icon, 14) + ' ' : ''}${flow.bucket}</span>
                   <span style="font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; padding: 0.15rem 0.45rem; border-radius: 4px; color: ${color}; background: ${flow.positive ? 'var(--mkt-up-soft)' : 'var(--mkt-down-soft)'};">
                     ${flow.direction} · ${flow.changeFormatted}
                   </span>
@@ -6516,7 +6608,7 @@ ${lt.flowNarrative ? `**Today's Global Market Context**: ${lt.flowNarrative}\n` 
         <!-- Advanced Developer & API Integration (Collapsible) -->
         <details style="margin-top: 1rem; border-top: 1px solid var(--border-subtle); padding-top: 1.25rem;">
           <summary style="font-size: 0.82rem; font-weight: 600; color: var(--text-muted); cursor: pointer; user-select: none; display: flex; align-items: center; gap: 0.4rem;">
-            ⚙️ Advanced Developer & API Integration
+            ${this.uiIcon('settings', 13)} Advanced Developer & API Integration
           </summary>
           <div style="margin-top: 1.25rem; display: flex; flex-direction: column; gap: 1.25rem;">
             <div class="settings-row" style="flex-direction: column; align-items: flex-start; gap: 0.75rem; border-bottom: none; padding-bottom: 0;">
@@ -6604,7 +6696,7 @@ ${lt.flowNarrative ? `**Today's Global Market Context**: ${lt.flowNarrative}\n` 
           AUDIO STREAM • REAL-TIME TELEMETRY • AUTONOMOUS AI ANCHOR
         </div>
         <button class="btn-scrape-now" id="studioStartBroadcastBtn" style="border-color: #ef4444; color: #ef4444; font-weight: 800; cursor: pointer;">
-          🎙️ Start AI Voice Anchor
+          ${this.uiIcon('mic', 14)} Start AI Voice Anchor
         </button>
       </div>
 
@@ -6889,7 +6981,7 @@ ${lt.flowNarrative ? `**Today's Global Market Context**: ${lt.flowNarrative}\n` 
       themeLabel.textContent = theme === 'dark' ? 'Light Mode' : 'Dark Mode';
     }
     if (themeIcon) {
-      themeIcon.textContent = theme === 'dark' ? '☀️' : '🌙';
+      themeIcon.innerHTML = theme === 'dark' ? this.uiIcon('sun', 14) : this.uiIcon('moon', 14);
     }
   }
 
@@ -6929,9 +7021,12 @@ ${lt.flowNarrative ? `**Today's Global Market Context**: ${lt.flowNarrative}\n` 
         return;
       }
     }
-    if (route === 'terminal' || route === 'charts' || route === 'markets') {
-      const currentCryptoCount = data.filter(m => m.category === 'Crypto').length;
-      if (this._lastRenderedCryptoCount !== undefined && currentCryptoCount > this._lastRenderedCryptoCount) {
+    if (route === 'terminal' || this.isChartsRoute(route)) {
+      const { cryptoItems, stockItems } = this.getChartsTabData(data, this.state.chartsPrimaryTab || 'Crypto');
+      const currentCryptoCount = cryptoItems.length;
+      const currentStocksCount = stockItems.length;
+      if ((this._lastRenderedCryptoCount !== undefined && currentCryptoCount > this._lastRenderedCryptoCount) ||
+          (this._lastRenderedStocksCount !== undefined && currentStocksCount > this._lastRenderedStocksCount)) {
         this.renderMarketsView();
         return;
       }
@@ -7200,7 +7295,7 @@ ${lt.flowNarrative ? `**Today's Global Market Context**: ${lt.flowNarrative}\n` 
     if (btn) btn.style.color = 'var(--text-inverse)';
     const text = document.getElementById('standaloneAudioText');
     if (text) text.textContent = 'Pause';
-    this.showToast('Audio Narration Active 🔊');
+    this.showToast('Audio Narration Active');
   }
 
   stopAudioNarration() {
@@ -7245,7 +7340,7 @@ ${lt.flowNarrative ? `**Today's Global Market Context**: ${lt.flowNarrative}\n` 
       this.showToast('Dispatch removed from saved list');
     } else {
       this.state.savedBookmarks.push(articleId);
-      this.showToast('Dispatch saved to portfolio 🔖');
+      this.showToast('Dispatch saved to portfolio');
     }
 
     localStorage.setItem('trinity_bookmarks', JSON.stringify(this.state.savedBookmarks));
@@ -7299,7 +7394,7 @@ ${lt.flowNarrative ? `**Today's Global Market Context**: ${lt.flowNarrative}\n` 
 
     if (navigator.clipboard) {
       navigator.clipboard.writeText(citation).then(() => {
-        this.showToast('📋 Bibliographic citation copied to clipboard');
+        this.showToast('Bibliographic citation copied to clipboard');
       }).catch(() => {
         this.showToast('Citation ready');
       });
@@ -7590,7 +7685,7 @@ ${lt.flowNarrative ? `**Today's Global Market Context**: ${lt.flowNarrative}\n` 
       <div class="explain-modal-header">
         <div class="explain-modal-header-top">
           <div class="explain-drawer-badge">
-            <span>⚡</span>
+            <span>${this.uiIcon('pulse', 13)}</span>
             <span>TRINITY SIGNATURE INTELLIGENCE &bull; MARKET DYNAMICS</span>
           </div>
           <button class="explain-close-btn" onclick="window.trinityApp.closeExplainMove()" title="Close (Esc)">&times;</button>
@@ -7716,7 +7811,7 @@ ${lt.flowNarrative ? `**Today's Global Market Context**: ${lt.flowNarrative}\n` 
               <div class="citations-grid">
                 ${d.evidenceLayer.citations.map(art => `
                   <a href="#/article/${art.slug || art.id}" class="citation-article-pill" onclick="window.trinityApp.closeExplainMove()">
-                    <span class="citation-icon">📄</span>
+                    <span class="citation-icon">${this.uiIcon('doc', 13)}</span>
                     <span class="citation-title">${art.title}</span>
                     <span class="citation-arrow">&rarr;</span>
                   </a>

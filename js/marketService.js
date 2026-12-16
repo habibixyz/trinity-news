@@ -5,7 +5,7 @@
  */
 
 import { MARKET_DATA } from './newsData.js';
-import { TOP_100_STOCKS } from './top100Stocks.js';
+import { TOP_100_STOCKS } from './top100Stocks.js?v=35.2';
 import { CONFIG } from './config.js';
 
 export class MarketService {
@@ -564,7 +564,41 @@ export class MarketService {
       }
 
       const top100Stocks = data.top100Equities || [];
+      const hasRankedTop100 = top100Stocks.length >= 90 && top100Stocks.every(e => Number.isFinite(e.rank));
+      if (hasRankedTop100) {
+        const liveTopSet = new Set(top100Stocks.map(e => e.symbol));
+        for (const m of this.data) {
+          if (m.category === 'Stocks' && !liveTopSet.has(m.symbol)) {
+            m.rank = 999;
+          }
+        }
+      }
       for (const eq of top100Stocks) {
+        let existing = this.data.find(m => m.symbol === eq.symbol);
+        if (!existing) {
+          existing = {
+            symbol: eq.symbol,
+            name: eq.name || eq.symbol,
+            category: 'Stocks',
+            exchange: eq.exchange || 'NASDAQ',
+            rank: eq.rank || 999,
+            rawPrice: eq.rawPrice || 0,
+            value: eq.priceFormatted || '--',
+            change1h: eq.change1h || '--',
+            change: eq.changeFormatted || '0.00%',
+            change7d: eq.change7d || '--',
+            positive: eq.positive ?? true,
+            marketCap: eq.marketCapFormatted || '--',
+            volume: eq.volumeFormatted || '--',
+            circulating: 'Public Float',
+            dataSource: 'TRINITY9 Telemetry Live'
+          };
+          this.data.push(existing);
+        } else {
+          if (Number.isFinite(eq.rank)) existing.rank = eq.rank;
+          if (eq.name) existing.name = eq.name;
+          if (eq.exchange) existing.exchange = eq.exchange;
+        }
         patch(eq.symbol, eq.rawPrice, eq.priceFormatted, eq.changePct, eq);
       }
 

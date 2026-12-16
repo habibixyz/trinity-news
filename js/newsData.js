@@ -49,159 +49,159 @@ export const CATEGORY_MAP = {
   "trending": {
     name: "Trending & Market Movers",
     tagline: "High-Velocity Capital Inflows, Breaking Catalysts & Real-Time Momentum",
-    icon: "🔥",
+    icon: "",
     leadTicker: "Live Momentum: High-Beta Outliers Active"
   },
   "ai-and-frontier-tech": {
     name: "AI & Frontier Tech",
     tagline: "Sovereign AI Compute Fabric, Semiconductor Monopolies & Enterprise Automation",
-    icon: "🤖",
+    icon: "",
     leadTicker: "NVDA: $212.17 (+0.57%)"
   },
   "energy-and-commodities": {
     name: "Energy & Commodities",
     tagline: "Brent Crude, Uranium, Copper Supply Deficits & Critical Minerals",
-    icon: "⚡",
+    icon: "",
     leadTicker: "Brent Crude: $84.60 (+1.1%)"
   },
   "global-trade": {
     name: "Global Trade & Geopolitics",
     tagline: "Tariff Architectures, Cross-Border Supply Chains & Sovereign Sanctions",
-    icon: "🌐",
+    icon: "",
     leadTicker: "Global Supply Chain Index: 104.2"
   },
   "banking-and-fintech": {
     name: "Banking & Global Fintech",
     tagline: "Tier-1 Syndicates, Interbank Liquidity, Basel III & Tokenized Rails",
-    icon: "🏦",
+    icon: "",
     leadTicker: "JPMorgan: $228.40 (+0.4%)"
   },
   // News18-Style General & All-News Desks
   "india": {
     name: "India News",
     tagline: "National Affairs, Governance, States, Infrastructure & Breaking India Dispatches",
-    icon: "🇮🇳",
+    icon: "",
     leadTicker: "NIFTY 50: 25,380.45 (+0.62%)"
   },
   "world": {
     name: "World & Politics",
     tagline: "International Affairs, Geopolitics, Diplomacy, Parliament & Policy",
-    icon: "🌍",
+    icon: "",
     leadTicker: "World & Politics Desk: Live"
   },
   "politics": {
     name: "World & Politics",
     tagline: "International Affairs, Geopolitics, Diplomacy, Parliament & Policy",
-    icon: "🏛️",
+    icon: "",
     leadTicker: "World & Politics Desk: Live"
   },
   "cricket-and-sports": {
     name: "Cricket & Sports",
     tagline: "Live Cricket Scores, IPL, ICC Tournaments, Football, Olympics & Athletics",
-    icon: "🏏",
+    icon: "",
     leadTicker: "Match Center: Live"
   },
   "entertainment": {
     name: "Entertainment & Movies",
     tagline: "Bollywood, Hollywood, OTT Releases, Box Office & Celebrity News",
-    icon: "🎬",
+    icon: "",
     leadTicker: "Showbiz Desk: Live"
   },
   "bollywood": {
     name: "Bollywood",
     tagline: "Hindi Cinema, Box Office Collections, OTT Premieres & Mumbai Studios",
-    icon: "🎥",
+    icon: "",
     leadTicker: "Bollywood Desk: Live"
   },
   "hollywood": {
     name: "Hollywood",
     tagline: "Global Cinema, Oscars, Streaming Giants, Box Office & Studio Releases",
-    icon: "🌟",
+    icon: "",
     leadTicker: "Hollywood Desk: Live"
   },
   "paparazzi": {
     name: "Paparazzi & Celebrity",
     tagline: "Red Carpet Spottings, Celebrity Fashion, Viral Sightings & Showbiz Buzz",
-    icon: "📸",
+    icon: "",
     leadTicker: "Paparazzi Wire: Live"
   },
   "auto": {
     name: "Auto & Mobility",
     tagline: "Car & Bike Launches, EVs, Reviews & Mobility Infrastructure",
-    icon: "🚗",
+    icon: "",
     leadTicker: "Auto Desk: Live"
   },
   "education-and-careers": {
     name: "Education & Careers",
     tagline: "Board Results, Competitive Exams, Admissions & Campus Updates",
-    icon: "🎓",
+    icon: "",
     leadTicker: "Education Desk: Live"
   },
   "viral": {
     name: "Viral & Buzz",
     tagline: "Trending Social Stories, Internet Culture & Offbeat Dispatches",
-    icon: "⚡",
+    icon: "",
     leadTicker: "Viral Radar: Live"
   },
   // URL Aliases & Fallbacks
   "sports": {
     name: "Cricket & Sports",
     tagline: "Live Cricket Scores, IPL, ICC Tournaments, Football, Olympics & Athletics",
-    icon: "🏏",
+    icon: "",
     leadTicker: "Match Center: Live"
   },
   "movies": {
     name: "Entertainment & Movies",
     tagline: "Bollywood, Hollywood, OTT Releases, Box Office & Celebrity News",
-    icon: "🎬",
+    icon: "",
     leadTicker: "Showbiz Desk: Live"
   },
   "business": {
     name: "Stocks & Equities",
     tagline: "Wall Street, Dalal Street, Corporate Earnings & Market Capital Flows",
-    icon: "📈",
+    icon: "",
     leadTicker: "S&P 500: 7,585.73 (-0.45%)"
   },
   "tech": {
     name: "AI & Frontier Tech",
     tagline: "AI, Consumer Tech, Startups & Semiconductor Infrastructure",
-    icon: "🤖",
+    icon: "",
     leadTicker: "NVDA: $212.17 (+0.57%)"
   },
   "policy": {
     name: "Policy & Rate Cuts",
     tagline: "RBI MPC Easing, Federal Reserve FOMC, Sovereign Yield Curves & Macro Calendars",
-    icon: "🏛️",
+    icon: "",
     leadTicker: "RBI Repo: 6.50% (Cut Prob: 68%)"
   },
   "ratecuts": {
     name: "Policy & Rate Cuts",
     tagline: "RBI MPC Easing, Federal Reserve FOMC, Sovereign Yield Curves & Macro Calendars",
-    icon: "🏛️",
+    icon: "",
     leadTicker: "RBI Repo: 6.50% (Cut Prob: 68%)"
   },
   "stocks": {
     name: "Stocks & Equities",
     tagline: "Wall Street, Semiconductor Monopolies, Tech Megacaps & Quantitative Volatility",
-    icon: "📈",
+    icon: "",
     leadTicker: "S&P 500: 7,585.73 (-0.45%)"
   },
   "real-estate": {
     name: "Commercial Real Estate",
     tagline: "Manhattan, Mumbai & London Trophy Buyouts, 14%+ Private Debt & Data Center Campuses",
-    icon: "🏢",
+    icon: "",
     leadTicker: "VNQ REIT: $94.20 (+0.85%)"
   },
   "crypto": {
     name: "Crypto & Digital Assets",
     tagline: "Sovereign Bitcoin Reserves, $500B Tokenized Treasuries & Layer-1 Settlement",
-    icon: "⚡",
+    icon: "",
     leadTicker: "BTC: $76,010.00 (-1.97%)"
   },
   "macro": {
     name: "Macro & Banking",
     tagline: "Repo Facilities, 10-Year Treasury Yields & Nuclear Energy Renaissance",
-    icon: "🌐",
+    icon: "",
     leadTicker: "US 10Y: 4.182% (+0.034)"
   }
 };
@@ -1539,7 +1539,7 @@ export const MARKET_PULSE_KPIS = [
     subtext: 'Greed • Risk-On Flow',
     sublabel: 'Greed • Risk-On Flow',
     positive: true,
-    icon: '⚡'
+    icon: 'pulse'
   },
   {
     id: 'etf-flow',
@@ -1549,7 +1549,7 @@ export const MARKET_PULSE_KPIS = [
     subtext: 'BlackRock (IBIT) Lead',
     sublabel: 'BlackRock (IBIT) Lead',
     positive: true,
-    icon: '📊'
+    icon: 'bars'
   },
   {
     id: 'india-sip',
@@ -1559,7 +1559,7 @@ export const MARKET_PULSE_KPIS = [
     subtext: '$2.95B Domestic Flow',
     sublabel: '$2.95B Domestic Flow',
     positive: true,
-    icon: '🇮🇳'
+    icon: 'india'
   },
   {
     id: 'derivatives-oi',
@@ -1569,7 +1569,7 @@ export const MARKET_PULSE_KPIS = [
     subtext: '+4.2% Intraday Delta',
     sublabel: '+4.2% Intraday Delta',
     positive: true,
-    icon: '📈'
+    icon: 'stocks'
   },
   {
     id: 'liquidity-index',
@@ -1579,7 +1579,7 @@ export const MARKET_PULSE_KPIS = [
     subtext: 'Synchronized Easing',
     sublabel: 'Synchronized Easing',
     positive: true,
-    icon: '🌐'
+    icon: 'globe'
   }
 ];
 

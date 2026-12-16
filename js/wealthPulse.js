@@ -890,7 +890,7 @@ export function renderWealthAndMorningView(container, telemetry, { showToast }) 
             <div class="wealth-share-head">
               <label class="wealth-privacy-toggle">
                 <input type="checkbox" id="wealthPrivacyToggle" checked>
-                <span id="wealthPrivacyText">🔒 Hide exact ${esc(initCfg.symbol.trim())} amount on Share Card (Show % &amp; Gold ratio only)</span>
+                <span id="wealthPrivacyText"><svg class="ui-svg-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Hide exact ${esc(initCfg.symbol.trim())} amount on Share Card (Show % &amp; Gold ratio only)</span>
               </label>
             </div>
             <canvas id="wealthShareCanvas" class="wealth-canvas-preview"></canvas>
@@ -1017,7 +1017,7 @@ export function renderWealthAndMorningView(container, telemetry, { showToast }) 
     if (subYearLabel) subYearLabel.textContent = state.year;
     currLabel.textContent = cfg.symbol.trim();
     if (privacyTextEl) {
-      privacyTextEl.textContent = `🔒 Hide exact ${cfg.symbol.trim()} amount on Share Card (Show % & Gold ratio only)`;
+      privacyTextEl.innerHTML = `<svg class="ui-svg-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Hide exact ${cfg.symbol.trim()} amount on Share Card (Show % &amp; Gold ratio only)`;
     }
 
     latestResult = computeRealWealth({

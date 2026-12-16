@@ -91,7 +91,7 @@ function computeYoYFromIndex(rows) {
 }
 
 const US_BENCHMARK_SYMBOLS = [
-  'NVDA', 'AAPL', 'MSFT', 'GOOGL', 'AMZN', 'META', 'TSLA', 'AMD', 'AVGO', 'BRK-B', 'JPM', 'PLD', 'EQIX', 'XOM', 'CVX'
+  'AAPL', 'GOOGL', 'MSFT', 'NVDA', 'AMZN', 'SPCX', 'ANT', 'META', 'AVGO', 'TSM', 'TSLA', 'LLY', 'BRK-B', 'MU', 'AMD', 'JPM', 'XOM', 'CVX'
 ];
 
 const INDIA_BSE30_DEFS = [
@@ -149,7 +149,7 @@ function fmtInrTurnover(inrTraded) {
   return null;
 }
 
-async function fetchTradingViewScan(scannerUrl, tickers, columns) {
+async function fetchTradingViewQuery(scannerUrl, bodyPayload) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 9000);
   try {
@@ -160,10 +160,7 @@ async function fetchTradingViewScan(scannerUrl, tickers, columns) {
         'Content-Type': 'application/json',
         'User-Agent': 'Mozilla/5.0 (compatible; TRINITY9/1.0)'
       },
-      body: JSON.stringify({
-        symbols: { tickers, query: { types: [] } },
-        columns
-      })
+      body: JSON.stringify(bodyPayload)
     });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const data = await res.json();
@@ -171,6 +168,13 @@ async function fetchTradingViewScan(scannerUrl, tickers, columns) {
   } finally {
     clearTimeout(timer);
   }
+}
+
+async function fetchTradingViewScan(scannerUrl, tickers, columns) {
+  return fetchTradingViewQuery(scannerUrl, {
+    symbols: { tickers, query: { types: [] } },
+    columns
+  });
 }
 
 async function fetchIndiaScannerQuotes(defs) {
@@ -201,43 +205,106 @@ async function fetchIndiaScannerQuotes(defs) {
 
 async function fetchTop100EquitiesScanner() {
   const cols = [
-    'name', 'close', 'change', 'change|60', 'Perf.W',
+    'name', 'description', 'close', 'change', 'change|60', 'Perf.W',
     'High.All', 'price_52_week_high', 'price_52_week_low',
-    'Value.Traded', 'market_cap_basic', 'open', 'high', 'low'
+    'Value.Traded', 'market_cap_basic', 'open', 'high', 'low', 'exchange'
   ];
-  const usList = TOP_100_STOCKS.filter(s => s.exchange !== 'NSE');
-  const inList = TOP_100_STOCKS.filter(s => s.exchange === 'NSE');
-  const usTickers = usList.map(s => `${s.exchange === 'NASDAQ' ? 'NASDAQ' : 'NYSE'}:${s.symbol}`);
-  const inTickers = inList.map(s => `NSE:${s.symbol.replace(/\.NS$/, '')}`);
-
-  const [usRows, inRows] = await Promise.allSettled([
-    fetchTradingViewScan('https://scanner.tradingview.com/america/scan', usTickers, cols),
-    fetchTradingViewScan('https://scanner.tradingview.com/india/scan', inTickers, cols)
+  const [usRes, inRes] = await Promise.allSettled([
+    fetchTradingViewQuery('https://scanner.tradingview.com/america/scan', {
+      filter: [
+        { left: 'exchange', operation: 'in_range', right: ['NASDAQ', 'NYSE'] },
+        { left: 'type', operation: 'in_range', right: ['stock', 'dr'] },
+        { left: 'typespecs', operation: 'has_none_of', right: ['preferred'] }
+      ],
+      options: { lang: 'en' },
+      symbols: { query: { types: [] } },
+      columns: cols,
+      sort: { sortBy: 'market_cap_basic', sortOrder: 'desc' },
+      range: [0, 155]
+    }),
+    fetchTradingViewQuery('https://scanner.tradingview.com/india/scan', {
+      filter: [
+        { left: 'exchange', operation: 'equal', right: 'NSE' },
+        { left: 'type', operation: 'in_range', right: ['stock', 'dr'] },
+        { left: 'typespecs', operation: 'has_none_of', right: ['preferred'] }
+      ],
+      options: { lang: 'en' },
+      symbols: { query: { types: [] } },
+      columns: cols,
+      sort: { sortBy: 'market_cap_basic', sortOrder: 'desc' },
+      range: [0, 25]
+    })
   ]);
 
-  const byKey = new Map();
-  for (const settled of [usRows, inRows]) {
-    if (settled.status !== 'fulfilled') continue;
+  const rows = [];
+  const collect = (settled, isInr) => {
+    if (settled.status !== 'fulfilled' || !Array.isArray(settled.value)) return;
     for (const row of settled.value) {
-      const [nameSym, close, chgPct, chg1h, chg7d, ath, high52, low52, valueTraded, mcap, open, high24, low24] = row.d || [];
-      if (!row.s || !Number.isFinite(close)) continue;
-      byKey.set(row.s, { nameSym, close, chgPct, chg1h, chg7d, ath, high52, low52, valueTraded, mcap, open, high24, low24 });
+      const [sym, desc, close, chgPct, chg1h, chg7d, ath, high52, low52, valueTraded, mcap, open, high24, low24, exch] = row.d || [];
+      if (!sym || !Number.isFinite(close) || !Number.isFinite(mcap) || mcap <= 0) continue;
+      rows.push({
+        sym, desc: desc || sym, close, chgPct, chg1h, chg7d, ath, high52, low52,
+        valueTraded, mcap, open, high24, low24,
+        exchange: isInr ? 'NSE' : (exch || 'NASDAQ'),
+        isInr
+      });
     }
-  }
-  return byKey;
+  };
+  collect(usRes, false);
+  collect(inRes, true);
+  return rows;
 }
 
-async function fetchTop100Sparklines(prevEquities = [], prevUpdatedAt = null) {
-  const prevBySym = new Map((prevEquities || []).filter(e => Array.isArray(e?.sparkline7d) && e.sparkline7d.length >= 3).map(e => [e.symbol, e.sparkline7d]));
-  const prevAge = prevUpdatedAt ? (Date.now() - new Date(prevUpdatedAt).getTime()) : Infinity;
-  if (prevBySym.size >= 90 && prevAge < 2 * 3600_000) {
-    return prevBySym;
+function buildRankedTop100Candidates(scannerRows = [], safeFxInr = 92.2) {
+  if (!Array.isArray(scannerRows) || scannerRows.length < 40) return [];
+  const skipUsSyms = new Set(['BRK.A', 'GOOG', 'FOXA', 'NWS', 'HDB', 'IBN', 'INFY', 'WIT', 'RDY', 'MMYT']);
+  const byRoot = new Map();
+
+  for (const r of scannerRows) {
+    if (!r.isInr && skipUsSyms.has(r.sym)) continue;
+    if (String(r.sym).includes('/')) continue;
+    const symbol = r.isInr ? `${r.sym}.NS` : r.sym;
+    const mcapUsd = r.isInr ? (r.mcap / safeFxInr) : r.mcap;
+    const cleanName = String(r.desc || r.sym)
+      .replace(/\s*-\s*New York Registry Shares/i, '')
+      .replace(/\s+Sponsored ADR.*$/i, '')
+      .replace(/\s+Class [AB]\b/i, '')
+      .replace(/\s+New$/i, '')
+      .trim();
+    const normRoot = cleanName
+      .toLowerCase()
+      .replace(/\b(plc|inc\.?|corp\.?|corporation|ltd\.?|limited|company|group|holdings?|co\.?|the)\b/g, '')
+      .replace(/[^a-z0-9]/g, '')
+      .slice(0, 15);
+    if (!normRoot) continue;
+    const existing = byRoot.get(normRoot);
+    if (!existing || mcapUsd > existing.mcapUsd) {
+      byRoot.set(normRoot, {
+        ...r,
+        symbol,
+        name: cleanName,
+        mcapUsd,
+        volUsd: Number.isFinite(r.valueTraded) && r.valueTraded > 0 ? (r.isInr ? r.valueTraded / safeFxInr : r.valueTraded) : null
+      });
+    }
   }
 
+  return [...byRoot.values()]
+    .sort((a, b) => b.mcapUsd - a.mcapUsd)
+    .slice(0, 100);
+}
+
+async function fetchTop100Sparklines(targets = [], prevEquities = [], prevUpdatedAt = null) {
+  const prevBySym = new Map((prevEquities || []).filter(e => Array.isArray(e?.sparkline7d) && e.sparkline7d.length >= 3).map(e => [e.symbol, e.sparkline7d]));
+  const prevAge = prevUpdatedAt ? (Date.now() - new Date(prevUpdatedAt).getTime()) : Infinity;
   const out = new Map();
-  const targets = TOP_100_STOCKS;
-  for (let i = 0; i < targets.length; i += 20) {
-    const chunk = targets.slice(i, i + 20);
+  if (prevAge < 2 * 3600_000) {
+    for (const [k, v] of prevBySym.entries()) out.set(k, v);
+  }
+
+  const list = (targets && targets.length ? targets : TOP_100_STOCKS).filter(s => !out.has(s.symbol));
+  for (let i = 0; i < list.length; i += 20) {
+    const chunk = list.slice(i, i + 20);
     await Promise.allSettled(chunk.map(async s => {
       const yahSym = s.symbol === 'BRK.B' ? 'BRK-B' : s.symbol;
       const data = await fetchJson(`https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(yahSym)}?range=10d&interval=1d`, 5000);
@@ -570,8 +637,7 @@ export async function refreshTelemetry({ force = false, maxAgeMs = 120_000 } = {
       wbIndiaCapRes,
       wealthHistoryRes,
       indiaScannerRes,
-      top100ScannerRes,
-      top100SparkRes
+      top100ScannerRes
     ] = await Promise.allSettled([
       fetchJson('https://api.alternative.me/fng/?limit=2'),
       fetchJson('https://production.dataviz.cnn.io/index/fearandgreed/graphdata', 8000, {
@@ -649,8 +715,7 @@ export async function refreshTelemetry({ force = false, maxAgeMs = 120_000 } = {
       fetchWorldBankLatest('IND', 'CM.MKT.LCAP.CD'),
       fetchWealthBenchmarkHistory(prev?.wealthBenchmarks),
       fetchIndiaScannerQuotes(INDIA_BSE30_DEFS),
-      fetchTop100EquitiesScanner(),
-      fetchTop100Sparklines(prev?.top100Equities, prev?.updatedAt)
+      fetchTop100EquitiesScanner()
     ]);
 
     // 1. Sentiment (Alternative.me Fear & Greed)
@@ -667,7 +732,7 @@ export async function refreshTelemetry({ force = false, maxAgeMs = 120_000 } = {
         change: `${delta >= 0 ? '+' : ''}${delta} pts (24h)`,
         subtext: `${latest.value_classification} · 24h Sentiment Gauge`,
         positive: val >= 50,
-        icon: '⚡'
+        icon: 'pulse'
       };
     }
 
@@ -692,7 +757,7 @@ export async function refreshTelemetry({ force = false, maxAgeMs = 120_000 } = {
           change: `Vol ${fmtUsdCompact(totalVolUsd)}`,
           subtext: `Top ${cgDerivRes.value.length} Exchanges · Live Perpetuals`,
           positive: true,
-          icon: '📈'
+          icon: 'stocks'
         };
       }
     }
@@ -747,7 +812,7 @@ export async function refreshTelemetry({ force = false, maxAgeMs = 120_000 } = {
           change: `FII ${fiiCompact}`,
           subtext: `Net ${fmtInrCrore(netTotalCr)} · ${asOfDate}`,
           positive: diiNet >= 0,
-          icon: '🏛️'
+          icon: 'bank'
         };
       }
     }
@@ -769,7 +834,7 @@ export async function refreshTelemetry({ force = false, maxAgeMs = 120_000 } = {
           change: Number.isFinite(yoyDelta) ? `${yoyDelta >= 0 ? '+' : ''}${yoyDelta.toFixed(2)}% YoY` : 'Official Release',
           subtext: `As of ${latest.date} · Monetary Supply`,
           positive: !Number.isFinite(yoyDelta) || yoyDelta >= 0,
-          icon: '🌐'
+          icon: 'globe'
         };
       }
     }
@@ -837,7 +902,7 @@ export async function refreshTelemetry({ force = false, maxAgeMs = 120_000 } = {
             change: `${avgChg >= 0 ? '+' : ''}${avgChg.toFixed(2)}% Avg`,
             subtext: 'IBIT + FBTC + ETHA · 24h Turnover',
             positive: avgChg >= 0,
-            icon: '📊'
+            icon: 'bars'
           };
         }
       }
@@ -1187,30 +1252,27 @@ export async function refreshTelemetry({ force = false, maxAgeMs = 120_000 } = {
       })
       .filter(Boolean);
 
-    const top100Map = top100ScannerRes.status === 'fulfilled' && top100ScannerRes.value instanceof Map
+    const scannerRows = top100ScannerRes.status === 'fulfilled' && Array.isArray(top100ScannerRes.value)
       ? top100ScannerRes.value
-      : new Map();
-    const top100SparkMap = top100SparkRes.status === 'fulfilled' && top100SparkRes.value instanceof Map
-      ? top100SparkRes.value
-      : new Map();
+      : [];
     const safeFxInr = usdInr || 92.2;
-    const top100Equities = TOP_100_STOCKS.map(seed => {
-      const isInr = seed.exchange === 'NSE';
-      const tvKey = isInr
-        ? `NSE:${seed.symbol.replace(/\.NS$/, '')}`
-        : `${seed.exchange === 'NASDAQ' ? 'NASDAQ' : 'NYSE'}:${seed.symbol}`;
-      const row = top100Map.get(tvKey);
-      if (!row || !Number.isFinite(row.close)) return null;
+    const rankedTop100 = buildRankedTop100Candidates(scannerRows, safeFxInr);
+    const top100SparkMap = rankedTop100.length > 0
+      ? await fetchTop100Sparklines(rankedTop100, prev?.top100Equities, prev?.updatedAt)
+      : new Map();
+    const top100Equities = rankedTop100.map((row, idx) => {
+      const isInr = row.isInr;
       const fmtCur = (v) => Number.isFinite(v)
         ? (isInr ? `₹${v.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}` : `$${v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`)
         : null;
       const fmtPctSigned = (v) => Number.isFinite(v) ? `${v >= 0 ? '+' : ''}${v.toFixed(2)}%` : null;
-      const mcapUsd = Number.isFinite(row.mcap) && row.mcap > 0 ? (isInr ? row.mcap / safeFxInr : row.mcap) : null;
-      const volUsd = Number.isFinite(row.valueTraded) && row.valueTraded > 0 ? (isInr ? row.valueTraded / safeFxInr : row.valueTraded) : null;
-      const yahSym = isInr ? seed.symbol : (seed.symbol === 'BRK.B' ? 'BRK-B' : seed.symbol);
+      const yahSym = isInr ? row.symbol : (row.symbol === 'BRK.B' ? 'BRK-B' : row.symbol);
       const yahQ = wmBySymbol.get(yahSym);
       return {
-        symbol: seed.symbol,
+        rank: idx + 1,
+        symbol: row.symbol,
+        name: row.name,
+        exchange: row.exchange,
         rawPrice: Number(row.close.toFixed(2)),
         priceFormatted: fmtCur(row.close),
         changePct: Number((row.chgPct || 0).toFixed(2)),
@@ -1224,11 +1286,12 @@ export async function refreshTelemetry({ force = false, maxAgeMs = 120_000 } = {
         high52wFormatted: fmtCur(row.high52),
         low52wFormatted: fmtCur(row.low52),
         athFormatted: fmtCur(row.ath),
-        marketCapFormatted: mcapUsd ? fmtUsdCompact(mcapUsd) : null,
-        volumeFormatted: volUsd ? fmtUsdCompact(volUsd) : null,
-        sparkline7d: yahQ?.sparkline7d || top100SparkMap.get(seed.symbol) || null
+        marketCapUsd: Math.round(row.mcapUsd),
+        marketCapFormatted: fmtUsdCompact(row.mcapUsd),
+        volumeFormatted: row.volUsd ? fmtUsdCompact(row.volUsd) : null,
+        sparkline7d: yahQ?.sparkline7d || top100SparkMap.get(row.symbol) || null
       };
-    }).filter(Boolean);
+    });
 
     // Build Global Money Flow Buckets (Where is world capital moving today?)
     const qqqQ = wmBySymbol.get('QQQ');
@@ -1247,7 +1310,7 @@ export async function refreshTelemetry({ force = false, maxAgeMs = 120_000 } = {
         id: 'us-tech',
         bucket: 'US Tech & AI Equities',
         proxy: 'Nasdaq 100 (QQQ)',
-        icon: '💻',
+        icon: 'cpu',
         changePct: Number(qqqQ.dayChgPct.toFixed(2)),
         changeFormatted: `${qqqQ.dayChgPct >= 0 ? '+' : ''}${qqqQ.dayChgPct.toFixed(2)}%`,
         volumeFormatted: fmtUsdCompact(qqqQ.dollarVolume),
@@ -1259,7 +1322,7 @@ export async function refreshTelemetry({ force = false, maxAgeMs = 120_000 } = {
         id: 'emerging',
         bucket: 'Emerging Markets & India',
         proxy: 'MSCI EM (EEM) / NIFTY',
-        icon: '🌏',
+        icon: 'globe',
         changePct: Number(eemQ.dayChgPct.toFixed(2)),
         changeFormatted: `${eemQ.dayChgPct >= 0 ? '+' : ''}${eemQ.dayChgPct.toFixed(2)}%`,
         volumeFormatted: fmtUsdCompact(eemQ.dollarVolume),
@@ -1271,7 +1334,7 @@ export async function refreshTelemetry({ force = false, maxAgeMs = 120_000 } = {
         id: 'broad-stocks',
         bucket: 'Broad Global & US Stocks',
         proxy: 'S&P 500 (SPY)',
-        icon: '🏢',
+        icon: 'stocks',
         changePct: Number(spyQ.dayChgPct.toFixed(2)),
         changeFormatted: `${spyQ.dayChgPct >= 0 ? '+' : ''}${spyQ.dayChgPct.toFixed(2)}%`,
         volumeFormatted: spyQ.dollarVolume ? fmtUsdCompact(spyQ.dollarVolume) : '--',
@@ -1283,7 +1346,7 @@ export async function refreshTelemetry({ force = false, maxAgeMs = 120_000 } = {
         id: 'gold',
         bucket: 'Gold & Safe Havens',
         proxy: 'Gold Trust (GLD)',
-        icon: '🪙',
+        icon: 'bars',
         changePct: Number(gldQ.dayChgPct.toFixed(2)),
         changeFormatted: `${gldQ.dayChgPct >= 0 ? '+' : ''}${gldQ.dayChgPct.toFixed(2)}%`,
         volumeFormatted: gldQ.dollarVolume ? fmtUsdCompact(gldQ.dollarVolume) : '--',
@@ -1295,7 +1358,7 @@ export async function refreshTelemetry({ force = false, maxAgeMs = 120_000 } = {
         id: 'bonds',
         bucket: 'US Treasury Bonds (20Y+)',
         proxy: 'Long Bonds (TLT)',
-        icon: '🏛️',
+        icon: 'bank',
         changePct: Number(tltQ.dayChgPct.toFixed(2)),
         changeFormatted: `${tltQ.dayChgPct >= 0 ? '+' : ''}${tltQ.dayChgPct.toFixed(2)}%`,
         volumeFormatted: fmtUsdCompact(tltQ.dollarVolume),
@@ -1307,7 +1370,7 @@ export async function refreshTelemetry({ force = false, maxAgeMs = 120_000 } = {
         id: 'crypto',
         bucket: 'Crypto & Digital Assets',
         proxy: `Total Cap ${cryptoGlobal.totalMarketCap}`,
-        icon: '₿',
+        icon: 'crypto',
         changePct: Number((cryptoChg || 0).toFixed(2)),
         changeFormatted: `${(cryptoChg || 0) >= 0 ? '+' : ''}${Number(cryptoChg || 0).toFixed(2)}%`,
         volumeFormatted: cryptoGlobal.totalVolume24h,

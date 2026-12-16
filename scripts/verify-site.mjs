@@ -4,6 +4,7 @@ import vm from 'vm';
 import { execFileSync } from 'child_process';
 import { fileURLToPath } from 'url';
 import { verifyArticleClaimsAndSource } from './generate-daily-edition.js';
+import { TOP_100_STOCKS } from '../js/top100Stocks.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -91,6 +92,8 @@ assert(sourcedAll / dailyFull.length >= 0.85, `Source attribution coverage too l
 assert(directAll / dailyFull.length >= 0.80, `Direct publisher URL coverage too low: ${directAll}/${dailyFull.length}`);
 assert(sourcedRecent >= 85 && directRecent >= 80, `Recent 100 direct coverage too low: sourced=${sourcedRecent}, direct=${directRecent}`);
 assert(telemetry?.macro?.oil?.price && telemetry?.macro?.usdInr, 'live-telemetry.json missing core macro fields');
+assert(Array.isArray(TOP_100_STOCKS) && TOP_100_STOCKS.length === 100 && TOP_100_STOCKS.every(s => s && s.symbol && s.name && Number.isFinite(s.rawPrice) && s.rawPrice > 0), 'TOP_100_STOCKS seed list invalid or incomplete');
+assert(Array.isArray(telemetry?.top100Equities) && telemetry.top100Equities.length === 100 && telemetry.top100Equities.some(s => s.symbol === 'ANT'), 'live-telemetry.json top100Equities must contain 100 real ranked stocks');
 
 let checkedStatic = 0;
 let linkedStatic = 0;
