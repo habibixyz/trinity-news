@@ -1,29 +1,29 @@
 {
-  "generatedAt": "2026-12-16T09:52:45.965Z",
-  "formattedDate": "Wednesday, December 16, 2026",
+  "generatedAt": "2026-12-16T23:26:46.570Z",
+  "formattedDate": "Thursday, December 17, 2026",
   "articleCount": 1000,
-  "newArticlesAdded": 19,
-  "trendingCount": 415,
+  "newArticlesAdded": 27,
+  "trendingCount": 426,
   "desks": [
     {
       "desk": "Trending & Market Movers",
-      "count": 3
+      "count": 2
     },
     {
       "desk": "AI & Frontier Tech",
-      "count": 2
+      "count": 3
     },
     {
       "desk": "Stocks & Equities",
-      "count": 0
+      "count": 2
     },
     {
       "desk": "Macro & Banking",
-      "count": 0
+      "count": 2
     },
     {
       "desk": "Indian Markets & Dalal St",
-      "count": 2
+      "count": 3
     },
     {
       "desk": "Crypto & Digital Assets",
@@ -39,7 +39,7 @@
     },
     {
       "desk": "Global Trade & Geopolitics",
-      "count": 0
+      "count": 1
     },
     {
       "desk": "Commercial Real Estate",
@@ -51,7 +51,7 @@
     },
     {
       "desk": "Policy & Rate Cuts",
-      "count": 0
+      "count": 1
     },
     {
       "desk": "India News",
@@ -59,7 +59,7 @@
     },
     {
       "desk": "World & Politics",
-      "count": 0
+      "count": 1
     },
     {
       "desk": "Cricket & Sports",

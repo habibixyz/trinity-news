@@ -9459,6 +9459,9 @@ body.sidebar-collapsed .topbar-brand {
   border: 1px solid var(--border-subtle);
   border-left: 3px solid var(--text-primary);
   background: var(--bg-card);
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow: hidden;
 }
 
 .partner-tool-top {
@@ -9467,6 +9470,7 @@ body.sidebar-collapsed .topbar-brand {
   align-items: center;
   gap: 0.5rem;
   margin-bottom: 0.55rem;
+  flex-wrap: wrap;
 }
 
 .partner-badge {
@@ -9493,8 +9497,8 @@ body.sidebar-collapsed .topbar-brand {
 }
 
 .partner-tool-copy {
-  flex: 1;
-  min-width: 220px;
+  flex: 1 1 220px;
+  min-width: 0;
 }
 
 .partner-tool-title {
@@ -9593,7 +9597,13 @@ body.sidebar-collapsed .topbar-brand {
   }
 
   .partner-tool-copy {
+    grid-column: 1 / -1;
     min-width: 0;
+    width: 100%;
+  }
+
+  .partner-tool-thumb + .partner-tool-copy {
+    grid-column: 2;
   }
 
   .partner-tool-title {
@@ -9609,11 +9619,15 @@ body.sidebar-collapsed .topbar-brand {
 
   .partner-banner-link {
     grid-column: 1 / -1;
+    width: 100%;
   }
 
   .partner-banner-img {
     width: 100%;
     max-width: 100%;
+    height: auto;
+    aspect-ratio: 1024 / 535;
+    object-fit: cover;
   }
 
   .partner-cta-btn {
@@ -13276,4 +13290,12 @@ button.oil-stat-card:hover {
 .article-body a:hover,
 .legal-body a:hover {
   text-decoration-color: var(--text-primary);
+}
+
+@media (max-width: 600px) {
+  .partner-tool-card .partner-badge,
+  .partner-tool-card .partner-disclosure-link {
+    font-size: 0.62rem;
+    letter-spacing: 0.04em;
+  }
 }
