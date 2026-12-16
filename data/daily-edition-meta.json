@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-12-15T17:31:44.010Z",
-  "formattedDate": "Tuesday, December 15, 2026",
+  "generatedAt": "2026-12-16T08:17:28.963Z",
+  "formattedDate": "Wednesday, December 16, 2026",
   "articleCount": 1000,
-  "newArticlesAdded": 14,
-  "trendingCount": 389,
+  "newArticlesAdded": 21,
+  "trendingCount": 405,
   "desks": [
     {
       "desk": "Trending & Market Movers",
-      "count": 1
+      "count": 2
     },
     {
       "desk": "AI & Frontier Tech",
@@ -35,11 +35,11 @@
     },
     {
       "desk": "Private Equity & VC",
-      "count": 0
+      "count": 1
     },
     {
       "desk": "Global Trade & Geopolitics",
-      "count": 0
+      "count": 1
     },
     {
       "desk": "Commercial Real Estate",
@@ -47,7 +47,7 @@
     },
     {
       "desk": "Banking & Global Fintech",
-      "count": 0
+      "count": 2
     },
     {
       "desk": "Policy & Rate Cuts",
@@ -55,7 +55,7 @@
     },
     {
       "desk": "India News",
-      "count": 0
+      "count": 1
     },
     {
       "desk": "World & Politics",
@@ -67,7 +67,7 @@
     },
     {
       "desk": "Auto & Mobility",
-      "count": 0
+      "count": 1
     },
     {
       "desk": "Education & Careers",
