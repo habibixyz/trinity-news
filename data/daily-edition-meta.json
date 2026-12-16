@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-16T09:52:45.965Z",
+  "generatedAt": "2026-12-16T20:35:41.903Z",
   "formattedDate": "Wednesday, December 16, 2026",
   "articleCount": 1000,
-  "newArticlesAdded": 19,
-  "trendingCount": 415,
+  "newArticlesAdded": 25,
+  "trendingCount": 423,
   "desks": [
     {
       "desk": "Trending & Market Movers",
@@ -15,15 +15,15 @@
     },
     {
       "desk": "Stocks & Equities",
-      "count": 0
+      "count": 2
     },
     {
       "desk": "Macro & Banking",
-      "count": 0
+      "count": 2
     },
     {
       "desk": "Indian Markets & Dalal St",
-      "count": 2
+      "count": 3
     },
     {
       "desk": "Crypto & Digital Assets",
@@ -59,7 +59,7 @@
     },
     {
       "desk": "World & Politics",
-      "count": 0
+      "count": 1
     },
     {
       "desk": "Cricket & Sports",
