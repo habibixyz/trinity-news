@@ -68,6 +68,12 @@ assert(sidebarScriptMatch && sidebarScriptMatch[1].trim().endsWith('})();'), 'Ha
 const mainSheetTags = html.match(/id="trinityMainStylesheet"/g) || [];
 assert(mainSheetTags.length === 1, `Expected exactly 1 #trinityMainStylesheet link in index.html, found ${mainSheetTags.length}`);
 assert(!html.includes('By continuing, you agree') && html.includes('openPrivacyChoices'), 'Non-compliant implied consent bar must stay removed and AdSense CMP revocation link must remain present');
+assert(!html.includes('Sept 16, 2026'), 'index.html SSR #currentDynamicDate must reflect current edition date, not stale Sept 16, 2026');
+const privacyHtml = fs.readFileSync(path.join(ROOT, 'privacy.html'), 'utf8');
+assert(
+  /web beacons/i.test(privacyHtml) && /IP addresses/i.test(privacyHtml) && privacyHtml.includes('policies.google.com/technologies/partner-sites'),
+  'privacy.html must disclose web beacons, IP addresses, and link to Google partner-sites data usage'
+);
 assert(/href="\/styles\/main\.css\?v=\d+\.\d+"/.test(html), 'Main stylesheet cache query missing in index.html');
 assert(/src="\/js\/app\.js\?v=\d+\.\d+"/.test(html), 'Main app.js cache query missing in index.html');
 console.log(`✓ index.html validated (${inlineCount} inline scripts, JSON-LD, hamburger IIFE active)`);
@@ -84,6 +90,10 @@ assert(appJs.includes('id="moversBannerWrap"') && appJs.includes('getChartsTabDa
 assert(appJs.includes('renderOilContextPanelHtml('), 'Live Crude Oil ticker context panel missing');
 assert(appJs.includes('${this.renderArticleSourcesHtml(article)}') && appJs.includes('renderArticleSourcesHtml(article)') && appJs.includes('target="_blank" rel="noopener noreferrer"'), 'Interactive SPA article view must render clickable external source attribution');
 assert(!appJs.includes('cuelinks') && !appJs.includes('partnerOffers'), 'Removed Cuelinks references resurfaced in app.js');
+assert(
+  /web beacons/i.test(appJs) && /IP addresses/i.test(appJs) && appJs.includes('policies.google.com/technologies/partner-sites'),
+  'app.js privacy route must disclose web beacons, IP addresses, and Google partner-sites policy link'
+);
 assert(mainCss.includes('.crypto-partner-strip') && mainCss.includes('.ticker-explain-toggle'), 'Required mobile CSS classes missing from styles/main.css');
 console.log('✓ app.js & main.css core invariants verified');
 

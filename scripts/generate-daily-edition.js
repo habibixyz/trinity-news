@@ -250,7 +250,7 @@ const DESKS = [
     ],
     region: 'Global Trading Desks',
     isTrendingDesk: true,
-    articleCount: IS_FAST_MODE ? 1 : 3
+    articleCount: IS_FAST_MODE ? 1 : 2
   },
   {
     name: 'AI & Frontier Tech',
@@ -273,7 +273,7 @@ const DESKS = [
       'https://images.unsplash.com/photo-1620712943543-bcc4688e7485?w=1200&auto=format&fit=crop&q=80'
     ],
     region: 'Silicon Valley / Austin',
-    articleCount: IS_FAST_MODE ? 2 : 3
+    articleCount: IS_FAST_MODE ? 1 : 2
   },
   {
     name: 'Stocks & Equities',
@@ -296,7 +296,7 @@ const DESKS = [
       'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1200&auto=format&fit=crop&q=80'
     ],
     region: 'Wall Street / New York',
-    articleCount: IS_FAST_MODE ? 2 : 3
+    articleCount: IS_FAST_MODE ? 1 : 2
   },
   {
     name: 'Macro & Banking',
@@ -319,7 +319,7 @@ const DESKS = [
       'https://images.unsplash.com/photo-1444723121867-7a241cacace9?w=1200&auto=format&fit=crop&q=80'
     ],
     region: 'Washington / London',
-    articleCount: IS_FAST_MODE ? 1 : 2
+    articleCount: IS_FAST_MODE ? 1 : 1
   },
   {
     name: 'Indian Markets & Dalal St',
@@ -341,7 +341,7 @@ const DESKS = [
       'https://images.unsplash.com/photo-1596176530529-78163a4f7af2?w=1200&auto=format&fit=crop&q=80'
     ],
     region: 'Dalal Street / Mumbai',
-    articleCount: IS_FAST_MODE ? 2 : 3
+    articleCount: IS_FAST_MODE ? 1 : 2
   },
   {
     name: 'Crypto & Digital Assets',
@@ -363,7 +363,7 @@ const DESKS = [
       'https://images.unsplash.com/photo-1639762681485-074b7f938ba0?w=1200&auto=format&fit=crop&q=80'
     ],
     region: 'Zug / Singapore',
-    articleCount: IS_FAST_MODE ? 2 : 3
+    articleCount: IS_FAST_MODE ? 1 : 2
   },
   {
     name: 'Energy & Critical Commodities',
@@ -454,7 +454,7 @@ const DESKS = [
       'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1200&auto=format&fit=crop&q=80'
     ],
     region: 'Wall Street / Charlotte',
-    articleCount: IS_FAST_MODE ? 1 : 2
+    articleCount: IS_FAST_MODE ? 1 : 1
   },
   {
     name: 'Policy & Rate Cuts',
@@ -476,7 +476,7 @@ const DESKS = [
       'https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1200&auto=format&fit=crop&q=80'
     ],
     region: 'Frankfurt / Geneva',
-    articleCount: IS_FAST_MODE ? 1 : 2
+    articleCount: IS_FAST_MODE ? 1 : 1
   },
   {
     name: 'India News',
@@ -1453,6 +1453,7 @@ STRICT RULES:
 - Rewrite completely in original prose — never lift full paragraphs verbatim from the source.
 - Use live snapshot numbers ONLY where they genuinely help explain the story (for example: USD/INR or Sensex in an India/RBI story, crude oil in an inflation story, crypto market cap in a crypto story). Keep it simple so numbers never confuse the reader.
 - Attribute key claims, ratings, filings, or reporting sources transparently where relevant (e.g., citing the firm, official agency, or reporting outlet naturally in prose) while writing 100% original synthesis — never copy source sentences verbatim.
+- Explicitly add original value beyond summarizing the headline: clarify what is independently verified from filings or primary reporting versus TRINITY9's cross-market significance, historical contrast, and second-order impact on consumers, sectors, or India/global flows.
 - Short 1-3 sentence <p> paragraphs under four <h2> headings: <h2>What Happened</h2>, <h2>The Numbers That Matter</h2>, <h2>Why It Matters</h2>, and <h2>What to Watch Next</h2>. Use <strong> on key figures and names.
 - Provide a clean subtitle under 155 characters, 3 short plain-English takeaways, 4-5 search keywords, and 3 concrete photo queries ("imageQueries").
 
@@ -1484,6 +1485,7 @@ Tone: clear, direct, conversational, and factual — zero fluff, zero hype, zero
 STRICT RULES:
 - Stick strictly to verified facts — do NOT invent quotes or statistics.
 - Attribute key statements or reports accurately (citing the agency, institution, or reporting outlet naturally in prose) while rewriting completely in original words.
+- Add genuine reporting context beyond a wire rewrite: explain clearly what is confirmed by named sources/official bodies, why this development matters in the broader trend, and what concrete impact readers should watch next.
 - Format cleanly: <p class="lead-para"> followed by short <p> paragraphs under four <h2> headings: <h2>What Happened</h2>, <h2>Key Details</h2>, <h2>Why It Matters</h2>, and <h2>What Happens Next</h2>. Use <strong> on key names/places.
 - Provide a clear subtitle under 155 characters, 3 concise takeaways, and 3 concrete visual photo search phrases ("imageQueries").
 
@@ -2230,7 +2232,7 @@ function generateSeoFiles(articles, desks, newArticles = articles) {
   <meta name="twitter:image" content="${xmlEscape(heroImg)}">
   <script type="application/ld+json">${schemaJson}</script>
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3875311247701868" crossorigin="anonymous"></script>
-  <link rel="stylesheet" href="/styles/main.css?v=35.4">
+  <link rel="stylesheet" href="/styles/main.css?v=35.7">
   <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
   <script defer src="/_vercel/insights/script.js"></script>
 </head>
@@ -2345,7 +2347,7 @@ ${items.map(a => {
   <link rel="icon" type="image/svg+xml" href="/assets/trinity9-mark.svg">
   <link rel="apple-touch-icon" href="/assets/trinity9-mark.svg">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3875311247701868" crossorigin="anonymous"></script>
-  <link rel="stylesheet" href="/styles/main.css?v=35.4">
+  <link rel="stylesheet" href="/styles/main.css?v=35.7">
 </head>
 <body class="theme-dark" style="padding: 1.5rem; max-width: 980px; margin: 0 auto;">
   <header style="display:flex;justify-content:space-between;align-items:center;padding-bottom:1rem;border-bottom:1px solid var(--border-subtle);margin-bottom:1.5rem;flex-wrap:wrap;gap:0.75rem;">
@@ -2434,6 +2436,17 @@ function injectHomeSsrContent(articles) {
       </a>`;
   }).join('');
 
+  const ssrDateLabel = xmlEscape(new Date().toLocaleDateString('en-US', {
+    weekday: 'long',
+    year: 'numeric',
+    month: 'short',
+    day: 'numeric',
+    timeZone: 'UTC'
+  }));
+  html = html.replace(
+    /(<span[^>]*id="currentDynamicDate"[^>]*>)[\s\S]*?(<\/span>)/,
+    `$1${ssrDateLabel}$2`
+  );
   html = html.replace(
     /<!-- SSR_TOP_STORIES_START -->[\s\S]*?<!-- SSR_TOP_STORIES_END -->/,
     `<!-- SSR_TOP_STORIES_START -->\n${cardsHtml}\n                <!-- SSR_TOP_STORIES_END -->`
