@@ -1,5 +1,82 @@
 [
   {
+    "title": "Bond Market Underprices Deficit and AI Risks, $21B Hedge Fund Founder Warns",
+    "desk": "trending",
+    "reason": "Thin body (239 words < 250 minimum)",
+    "sourceUrl": "https://www.marketwatch.com/story/bond-investors-arent-getting-paid-enough-for-deficit-risks-and-the-ai-debt-market-is-shaky-warns-the-founder-of-a-21-billion-hedge-fund-4b7120b9?mod=mw_rss_topstories",
+    "heldAt": "2026-12-17T12:00:25.297Z"
+  },
+  {
+    "title": "Amazon CEO Andy Jassy Sets Trillion-Dollar Sights on AWS",
+    "desk": "trending",
+    "reason": "Thin body (192 words < 250 minimum)",
+    "sourceUrl": "https://www.marketwatch.com/story/amazons-ceo-says-aws-can-become-a-1-trillion-business-if-it-can-stomach-a-220-billion-bill-first-5507d5e1?mod=mw_rss_topstories",
+    "heldAt": "2026-12-17T12:00:31.570Z"
+  },
+  {
+    "title": "OpenAI Unveils 'Skydive' Voice and Screen Control Feature for macOS",
+    "desk": "ai-and-frontier-tech",
+    "reason": "Thin body (226 words < 250 minimum)",
+    "sourceUrl": "https://www.theverge.com/ai-artificial-intelligence/1056919/chatgpt-skydive-voice-control-hands-on",
+    "heldAt": "2026-12-17T12:00:50.415Z"
+  },
+  {
+    "title": "360 ONE Capital Initiates Coverage on Indian Brokerage Stocks With 23% Upside",
+    "desk": "stocks-and-equities",
+    "reason": "Thin body (239 words < 250 minimum)",
+    "sourceUrl": "https://www.livemint.com/market/stock-market-news/groww-motilal-oswal-and-angel-one-shares-360-one-capital-sees-up-to-23-returns-in-broking-stocks-right-time-to-buy-11797503829195.html",
+    "heldAt": "2026-12-17T12:01:33.181Z"
+  },
+  {
+    "title": "Federal Reserve Releases December FOMC Economic Projections",
+    "desk": "macro-and-banking",
+    "reason": "Chief Editor AI pass held story (The draft relies on thin source material and uses slightly vague forward-looking language in the final section, which violates newsroom rules against generic filler.)",
+    "sourceUrl": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209b.htm",
+    "heldAt": "2026-12-17T12:02:02.729Z"
+  },
+  {
+    "title": "Sahara Refund: SC Approves ₹5,000 Cr & Extends Deadline to 2027",
+    "desk": "indian-markets",
+    "reason": "Claim figure(s) lack local entity-matched support in source/telemetry: ₹9718",
+    "sourceUrl": "https://www.livemint.com/money/sahara-refund-status-waiting-for-your-money-good-news-rs-5-000-cr-more-approved-deadline-extended-to-december-2027-11797506048204.html",
+    "heldAt": "2026-12-17T12:02:21.363Z"
+  },
+  {
+    "title": "Woman Wins Insurance Claim Using ChatGPT After Rejection",
+    "desk": "indian-markets",
+    "reason": "Chief Editor AI pass held story (Desk standard requires anchoring to BSE/NSE moves, RBI/SEBI policy, FII/DII flows, or corporate earnings with concrete benchmarks; this foreign human-interest litigation story fails to meet the mandated financial desk scope.)",
+    "sourceUrl": "https://www.livemint.com/money/womans-breast-reduction-surgery-claim-rejected-by-insurance-firm-she-uses-chatgpt-to-win-rs-3-34-lakh-11797503939546.html",
+    "heldAt": "2026-12-17T12:02:29.559Z"
+  },
+  {
+    "title": "Iran Uses Billions in Gold to Bypass US Stranglehold",
+    "desk": "global-trade",
+    "reason": "Thin body (236 words < 250 minimum)",
+    "sourceUrl": "https://www.nytimes.com/2026/12/17/world/middleeast/iran-gold-economy-trade-war-us-sanctions.html",
+    "heldAt": "2026-12-17T12:03:40.760Z"
+  },
+  {
+    "title": "ECB Selects 'Rivers and Birds' Design for Next Euro Banknote Series",
+    "desk": "policy-and-ratecuts",
+    "reason": "Thin body (248 words < 250 minimum)",
+    "sourceUrl": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261214~b573aaf2f2.en.html",
+    "heldAt": "2026-12-17T12:04:01.819Z"
+  },
+  {
+    "title": "JPMorgan Estimates $140 Billion in Stock Buying for Year-End Rebalancing",
+    "desk": "world",
+    "reason": "Thin body (235 words < 250 minimum)",
+    "sourceUrl": "https://www.hindustantimes.com/world-news/us-news/jpmorgan-sees-140-billion-in-stock-buying-as-global-funds-prepare-for-a-year-end-market-rally-101797505542627.html",
+    "heldAt": "2026-12-17T12:04:20.842Z"
+  },
+  {
+    "title": "Nissan Gravite 7-Seater Gets Rs 85,999 December 2026 Discounts",
+    "desk": "auto",
+    "reason": "Thin body (194 words < 250 minimum)",
+    "sourceUrl": "https://www.news18.com/photogallery/auto/nissan-gravite-this-7-seater-family-car-gets-big-discounts-in-december-2026-shil-ws-l-10469486.html",
+    "heldAt": "2026-12-17T12:04:36.808Z"
+  },
+  {
     "title": "Wall Street Issues Wildly Mixed Forecasts for 2027",
     "desk": "stocks-and-equities",
     "reason": "Chief Editor AI pass held story (The draft violates our strict stocks desk standard by lacking specific broker names, ticker contexts, and concrete upcoming catalysts, leaning too heavily on generic AI framing.)",

@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-17T11:16:23.357Z",
-  "count": 21,
+  "updatedAt": "2026-12-17T11:59:53.775Z",
+  "count": 22,
   "anomalies": [
     {
       "symbol": "AMD",
@@ -13,7 +13,7 @@
       "priceFormatted": "$454.45",
       "severity": "HIGH",
       "note": "Advanced Micro Devices, Inc. (NASDAQ) moved +9.30%",
-      "detectedAt": "2026-12-17T11:16:23.357Z"
+      "detectedAt": "2026-12-17T11:59:53.775Z"
     },
     {
       "symbol": "SKHY",
@@ -26,7 +26,7 @@
       "priceFormatted": "$128.35",
       "severity": "HIGH",
       "note": "SK hynix Inc. (NASDAQ) moved +9.27%",
-      "detectedAt": "2026-12-17T11:16:23.357Z"
+      "detectedAt": "2026-12-17T11:59:53.775Z"
     },
     {
       "symbol": "ARM",
@@ -39,7 +39,7 @@
       "priceFormatted": "$170.79",
       "severity": "HIGH",
       "note": "Arm Holdings plc (NASDAQ) moved +9.17%",
-      "detectedAt": "2026-12-17T11:16:23.357Z"
+      "detectedAt": "2026-12-17T11:59:53.775Z"
     },
     {
       "symbol": "GEV",
@@ -52,7 +52,7 @@
       "priceFormatted": "$767.07",
       "severity": "HIGH",
       "note": "GE Vernova Inc. (NYSE) moved +8.63%",
-      "detectedAt": "2026-12-17T11:16:23.357Z"
+      "detectedAt": "2026-12-17T11:59:53.775Z"
     },
     {
       "symbol": "DELL",
@@ -65,7 +65,7 @@
       "priceFormatted": "$322.7",
       "severity": "HIGH",
       "note": "Dell Technologies Inc. (NYSE) moved +8.18%",
-      "detectedAt": "2026-12-17T11:16:23.357Z"
+      "detectedAt": "2026-12-17T11:59:53.775Z"
     },
     {
       "symbol": "LRCX",
@@ -78,7 +78,7 @@
       "priceFormatted": "$184.87",
       "severity": "MODERATE",
       "note": "Lam Research Corporation (NASDAQ) moved +7.94%",
-      "detectedAt": "2026-12-17T11:16:23.357Z"
+      "detectedAt": "2026-12-17T11:59:53.775Z"
     },
     {
       "symbol": "MU",
@@ -91,7 +91,7 @@
       "priceFormatted": "$801.79",
       "severity": "MODERATE",
       "note": "Micron Technology, Inc. (NASDAQ) moved +7.87%",
-      "detectedAt": "2026-12-17T11:16:23.357Z"
+      "detectedAt": "2026-12-17T11:59:53.775Z"
     },
     {
       "symbol": "QCOM",
@@ -104,7 +104,7 @@
       "priceFormatted": "$157.21",
       "severity": "MODERATE",
       "note": "QUALCOMM Incorporated (NASDAQ) moved +7.69%",
-      "detectedAt": "2026-12-17T11:16:23.357Z"
+      "detectedAt": "2026-12-17T11:59:53.775Z"
     },
     {
       "symbol": "ANET",
@@ -117,7 +117,7 @@
       "priceFormatted": "$204.11",
       "severity": "MODERATE",
       "note": "Arista Networks, Inc. (NYSE) moved +7.16%",
-      "detectedAt": "2026-12-17T11:16:23.357Z"
+      "detectedAt": "2026-12-17T11:59:53.775Z"
     },
     {
       "symbol": "KLAC",
@@ -130,7 +130,7 @@
       "priceFormatted": "$140.91",
       "severity": "MODERATE",
       "note": "KLA Corporation (NASDAQ) moved +6.18%",
-      "detectedAt": "2026-12-17T11:16:23.357Z"
+      "detectedAt": "2026-12-17T11:59:53.775Z"
     },
     {
       "symbol": "TXN",
@@ -143,7 +143,7 @@
       "priceFormatted": "$273.26",
       "severity": "MODERATE",
       "note": "Texas Instruments Incorporated (NASDAQ) moved +5.49%",
-      "detectedAt": "2026-12-17T11:16:23.357Z"
+      "detectedAt": "2026-12-17T11:59:53.775Z"
     },
     {
       "symbol": "TMO",
@@ -156,7 +156,7 @@
       "priceFormatted": "$698.45",
       "severity": "MODERATE",
       "note": "Thermo Fisher Scientific Inc (NYSE) moved +5.40%",
-      "detectedAt": "2026-12-17T11:16:23.357Z"
+      "detectedAt": "2026-12-17T11:59:53.775Z"
     },
     {
       "symbol": "AMAT",
@@ -169,7 +169,7 @@
       "priceFormatted": "$304.9",
       "severity": "MODERATE",
       "note": "Applied Materials, Inc. (NASDAQ) moved +5.09%",
-      "detectedAt": "2026-12-17T11:16:23.357Z"
+      "detectedAt": "2026-12-17T11:59:53.775Z"
     },
     {
       "symbol": "TSM",
@@ -182,7 +182,7 @@
       "priceFormatted": "$333.4",
       "severity": "MODERATE",
       "note": "Taiwan Semiconductor Manufacturing Company Ltd. (NYSE) moved +5.04%",
-      "detectedAt": "2026-12-17T11:16:23.357Z"
+      "detectedAt": "2026-12-17T11:59:53.775Z"
     },
     {
       "symbol": "ADI",
@@ -195,7 +195,7 @@
       "priceFormatted": "$339.24",
       "severity": "MODERATE",
       "note": "Analog Devices, Inc. (NASDAQ) moved +4.97%",
-      "detectedAt": "2026-12-17T11:16:23.357Z"
+      "detectedAt": "2026-12-17T11:59:53.775Z"
     },
     {
       "symbol": "APH",
@@ -208,7 +208,7 @@
       "priceFormatted": "$73.61",
       "severity": "MODERATE",
       "note": "Amphenol Corporation (NYSE) moved +4.57%",
-      "detectedAt": "2026-12-17T11:16:23.357Z"
+      "detectedAt": "2026-12-17T11:59:53.775Z"
     },
     {
       "symbol": "INTC",
@@ -221,7 +221,7 @@
       "priceFormatted": "$53.65",
       "severity": "MODERATE",
       "note": "Intel Corporation (NASDAQ) moved +4.54%",
-      "detectedAt": "2026-12-17T11:16:23.357Z"
+      "detectedAt": "2026-12-17T11:59:53.775Z"
     },
     {
       "symbol": "ASML",
@@ -234,7 +234,7 @@
       "priceFormatted": "$1329.46",
       "severity": "MODERATE",
       "note": "ASML Holding N.V. (NASDAQ) moved +4.52%",
-      "detectedAt": "2026-12-17T11:16:23.357Z"
+      "detectedAt": "2026-12-17T11:59:53.775Z"
     },
     {
       "symbol": "DHR",
@@ -247,7 +247,7 @@
       "priceFormatted": "$231.24",
       "severity": "MODERATE",
       "note": "Danaher Corporation (NYSE) moved +4.20%",
-      "detectedAt": "2026-12-17T11:16:23.357Z"
+      "detectedAt": "2026-12-17T11:59:53.775Z"
     },
     {
       "symbol": "^N225",
@@ -260,7 +260,20 @@
       "priceFormatted": "59,765.96",
       "severity": "MODERATE",
       "note": "Nikkei 225 benchmark swung +2.99%",
-      "detectedAt": "2026-12-17T11:16:23.357Z"
+      "detectedAt": "2026-12-17T11:59:53.775Z"
+    },
+    {
+      "symbol": "WTI",
+      "name": "WTI Crude Oil",
+      "assetClass": "Commodity",
+      "deskSlug": "energy-and-commodities",
+      "direction": "SURGE",
+      "changePct": 2.67,
+      "changeFormatted": "+2.67%",
+      "priceFormatted": "$80.02",
+      "severity": "MODERATE",
+      "note": "WTI Crude Oil moved +2.67%",
+      "detectedAt": "2026-12-17T11:59:53.775Z"
     },
     {
       "symbol": "GOLD",
@@ -268,12 +281,12 @@
       "assetClass": "Commodity",
       "deskSlug": "energy-and-commodities",
       "direction": "SURGE",
-      "changePct": 1.62,
-      "changeFormatted": "+1.62%",
-      "priceFormatted": "$3,697.9",
+      "changePct": 1.65,
+      "changeFormatted": "+1.65%",
+      "priceFormatted": "$3,699",
       "severity": "MODERATE",
-      "note": "Spot / COMEX Gold moved +1.62%",
-      "detectedAt": "2026-12-17T11:16:23.357Z"
+      "note": "Spot / COMEX Gold moved +1.65%",
+      "detectedAt": "2026-12-17T11:59:53.775Z"
     }
   ]
 }

@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17T11:16:23.357Z",
+  "updatedAt": "2026-12-17T11:59:53.775Z",
   "kpis": [
     {
       "id": "sentiment",
@@ -31,8 +31,8 @@
     {
       "id": "derivatives-oi",
       "label": "Derivatives OI",
-      "value": "$98.79B",
-      "change": "Vol $367.89B",
+      "value": "$99.10B",
+      "change": "Vol $372.78B",
       "subtext": "Top 25 Exchanges · Live Perpetuals",
       "positive": true,
       "icon": "stocks"
@@ -204,16 +204,16 @@
       "symbol": "^FTSE",
       "name": "FTSE 100",
       "region": "UK",
-      "priceFormatted": "10,530.57",
+      "priceFormatted": "10,531.18",
       "openFormatted": "10,496.1",
       "prevCloseFormatted": "10,496.6",
       "dayHighFormatted": "10,544.82",
       "dayLowFormatted": "10,494.16",
       "high52wFormatted": "11,025.6",
       "low52wFormatted": "9,670.5",
-      "pointsChange": 33.97,
-      "changePct": 0.32,
-      "changeFormatted": "+0.32%",
+      "pointsChange": 34.58,
+      "changePct": 0.33,
+      "changeFormatted": "+0.33%",
       "positive": true,
       "sparkline7d": [
         10978.2,
@@ -222,23 +222,23 @@
         10757.7,
         10604.9,
         10496.6,
-        10530.57
+        10531.18
       ]
     },
     {
       "symbol": "^GDAXI",
       "name": "DAX 40",
       "region": "Germany",
-      "priceFormatted": "25,115.01",
+      "priceFormatted": "25,032.61",
       "openFormatted": "25,056.84",
       "prevCloseFormatted": "24,823.37",
       "dayHighFormatted": "25,171.35",
-      "dayLowFormatted": "25,049.08",
+      "dayLowFormatted": "25,032.05",
       "high52wFormatted": "27,001.67",
       "low52wFormatted": "21,863.81",
-      "pointsChange": 291.64,
-      "changePct": 1.18,
-      "changeFormatted": "+1.18%",
+      "pointsChange": 209.24,
+      "changePct": 0.84,
+      "changeFormatted": "+0.84%",
       "positive": true,
       "sparkline7d": [
         25975.26,
@@ -247,7 +247,7 @@
         25358.32,
         25141.77,
         24823.37,
-        25115.01
+        25032.61
       ]
     },
     {
@@ -285,7 +285,7 @@
       "dayHighFormatted": "21,928.18",
       "dayLowFormatted": "21,757.25",
       "high52wFormatted": "28,056.1",
-      "low52wFormatted": "21,757.25",
+      "low52wFormatted": "21,714.37",
       "pointsChange": -84.14,
       "changePct": -0.38,
       "changeFormatted": "-0.38%",
@@ -343,9 +343,9 @@
       "bucket": "Crypto & Digital Assets",
       "proxy": "Total Cap $1.72T",
       "icon": "crypto",
-      "changePct": 0.36,
-      "changeFormatted": "+0.36%",
-      "volumeFormatted": "$73.72B",
+      "changePct": 0.52,
+      "changeFormatted": "+0.52%",
+      "volumeFormatted": "$74.91B",
       "direction": "Inflow",
       "positive": true,
       "note": "BTC Dominance: 53.5%"
@@ -493,20 +493,20 @@
     "spreadBps": 239,
     "usdInr": 92.09,
     "vix": {
-      "price": 21.94,
-      "chgPct": -7.7,
-      "formatted": "21.94 (-7.70%)",
+      "price": 22.18,
+      "chgPct": -6.69,
+      "formatted": "22.18 (-6.69%)",
       "positive": true
     },
     "dxy": {
       "price": 106.28,
-      "chgPct": -0.31,
+      "chgPct": -0.32,
       "positive": false,
       "pointsChange": -0.34,
       "prevCloseFormatted": "$106.62",
       "dayHighFormatted": "$106.57",
       "dayLowFormatted": "$106.18",
-      "high52wFormatted": "$106.57",
+      "high52wFormatted": "$106.65",
       "low52wFormatted": "$95.55",
       "volumeFormatted": null,
       "sparkline7d": [
@@ -520,16 +520,16 @@
       ]
     },
     "oil": {
-      "price": 79.41,
-      "chgPct": 1.89,
+      "price": 80.02,
+      "chgPct": 2.67,
       "positive": true,
-      "pointsChange": 1.07,
+      "pointsChange": 1.68,
       "prevCloseFormatted": "$78.34",
-      "dayHighFormatted": "$80.06",
-      "dayLowFormatted": "$78.59",
+      "dayHighFormatted": "$80.04",
+      "dayLowFormatted": "$78.14",
       "high52wFormatted": "$119.48",
-      "low52wFormatted": "$55.20",
-      "volumeFormatted": "$3.3M",
+      "low52wFormatted": "$55.76",
+      "volumeFormatted": "$3.9M",
       "sparkline7d": [
         82.01,
         81.91,
@@ -537,20 +537,20 @@
         77.52,
         76.08,
         78.34,
-        79.41
+        80.02
       ]
     },
     "brent": {
-      "price": 86.05,
-      "chgPct": 1.71,
+      "price": 86.67,
+      "chgPct": 2.45,
       "positive": true,
-      "pointsChange": -0.13,
+      "pointsChange": 0.49,
       "prevCloseFormatted": "$86.18",
-      "dayHighFormatted": "$86.53",
+      "dayHighFormatted": "$86.68",
       "dayLowFormatted": "$84.79",
       "high52wFormatted": "$126.10",
-      "low52wFormatted": "$58.91",
-      "volumeFormatted": "$709.6K",
+      "low52wFormatted": "$59.41",
+      "volumeFormatted": "$816.4K",
       "sparkline7d": [
         89.7,
         90.18,
@@ -558,21 +558,21 @@
         84.78,
         83.17,
         86.18,
-        86.05
+        86.67
       ]
     },
-    "brentWtiSpread": 6.64,
+    "brentWtiSpread": 6.65,
     "gold": {
-      "price": 3697.9,
-      "chgPct": 1.62,
+      "price": 3699,
+      "chgPct": 1.65,
       "positive": true,
-      "pointsChange": 59.1,
+      "pointsChange": 60.2,
       "prevCloseFormatted": "$3,638.80",
-      "dayHighFormatted": "$3,706.40",
+      "dayHighFormatted": "$3,706.10",
       "dayLowFormatted": "$3,671.00",
       "high52wFormatted": "$5,586.20",
       "low52wFormatted": "$3,425.20",
-      "volumeFormatted": "$147.3M",
+      "volumeFormatted": "$153.6M",
       "sparkline7d": [
         3801.8,
         3745.8,
@@ -580,14 +580,14 @@
         3689.6,
         3738.1,
         3638.8,
-        3697.9
+        3699
       ]
     }
   },
   "cryptoGlobal": {
     "totalMarketCap": "$1.72T",
-    "totalVolume24h": "$73.72B",
-    "marketCapChange24h": 0.36,
+    "totalVolume24h": "$74.91B",
+    "marketCapChange24h": 0.52,
     "btcDominance": "53.5%",
     "ethDominance": "10.2%"
   },
@@ -597,12 +597,12 @@
       "centralBank": "US Federal Reserve (FOMC)",
       "currentRate": "4.00% – 4.25%",
       "policyStance": "Neutral Calibration",
-      "metricLabel": "Market-Implied Easing Signal (3M T-Bill)",
-      "metricValue": "20%",
-      "barPct": 20,
+      "metricLabel": "Target Midpoint",
+      "metricValue": "--",
+      "barPct": 50,
       "inflationRate": "3.26% Core PCE (2026-10)",
       "growthOutlook": "4.3% Real GDP (2026-07)",
-      "context": "Official FOMC target range (as of 2026-12-16); 3M Treasury yield at 4.28%."
+      "context": "Official FOMC target range (as of latest); 3M Treasury yield at 4.28%."
     },
     {
       "id": "rbi",
@@ -613,7 +613,7 @@
       "metricValue": "+128 bps",
       "barPct": 60,
       "inflationRate": "2.95% CPI (2025-03)",
-      "growthOutlook": "7.57% Real GDP (2025)",
+      "growthOutlook": "7.82% Real GDP (2025)",
       "context": "Official RBI Policy Repo Rate paired with latest CPI & Real GDP data."
     },
     {
@@ -622,11 +622,11 @@
       "currentRate": "2.50%",
       "policyStance": "Deposit Facility Rate",
       "metricLabel": "Real Rate vs HICP Inflation",
-      "metricValue": "-1.51%",
-      "barPct": 42,
+      "metricValue": "--",
+      "barPct": 50,
       "inflationRate": "4.01% HICP (2026-10)",
       "growthOutlook": "1.23% Real GDP (2025)",
-      "context": "Official ECB Deposit Facility Rate (2026-12-16) & Eurozone HICP."
+      "context": "Official ECB Deposit Facility Rate (latest) & Eurozone HICP."
     },
     {
       "id": "boe",
@@ -634,15 +634,15 @@
       "currentRate": "4.00%",
       "policyStance": "Official Bank Rate",
       "metricLabel": "Real Rate vs UK CPI",
-      "metricValue": "+0.58%",
+      "metricValue": "--",
       "barPct": 50,
       "inflationRate": "3.42% CPI (2025-03)",
-      "growthOutlook": "1.31% Real GDP (2025)",
+      "growthOutlook": "1.39% Real GDP (2025)",
       "context": "Official BoE Bank Rate (05 Nov 26) with UK CPI & Real GDP."
     }
   ],
   "wealthBenchmarks": {
-    "historyUpdatedAt": "2026-12-16T23:22:16.315Z",
+    "historyUpdatedAt": "2026-12-17T12:00:01.868Z",
     "history": {
       "2000": {
         "goldUsdOz": 273.6,
@@ -652,15 +652,8 @@
         "fxPerUsd": {
           "USD": 1,
           "JPY": 107.2,
-          "INR": 43.55,
-          "EUR": 0.9847,
-          "GBP": 0.6146,
-          "AUD": 1.5172,
-          "SGD": 1.6563,
-          "CAD": 1.4465,
           "AED": 3.6725
-        },
-        "usdInr": 43.55
+        }
       },
       "2001": {
         "goldUsdOz": 265.6,
@@ -670,15 +663,8 @@
         "fxPerUsd": {
           "USD": 1,
           "JPY": 116.68,
-          "INR": 46.74,
-          "EUR": 1.0565,
-          "GBP": 0.6677,
-          "AUD": 1.7883,
-          "SGD": 1.737,
-          "CAD": 1.4963,
           "AED": 3.6725
-        },
-        "usdInr": 46.74
+        }
       },
       "2002": {
         "goldUsdOz": 282.1,
@@ -688,15 +674,8 @@
         "fxPerUsd": {
           "USD": 1,
           "JPY": 134.87,
-          "INR": 48.27,
-          "EUR": 1.1073,
-          "GBP": 0.692,
-          "AUD": 1.9436,
-          "SGD": 1.8525,
-          "CAD": 1.5974,
           "AED": 3.6725
-        },
-        "usdInr": 48.27
+        }
       },
       "2003": {
         "goldUsdOz": 368.3,
@@ -712,8 +691,7 @@
           "JPY": 119.91,
           "CAD": 1.3169,
           "AED": 3.6715,
-          "INR": 45.53,
-          "AUD": 1.7765
+          "INR": 45.53
         }
       },
       "2004": {
@@ -730,8 +708,7 @@
           "JPY": 105.71,
           "CAD": 1.325,
           "AED": 3.6715,
-          "INR": 45.02,
-          "AUD": 1.32
+          "INR": 45.02
         }
       },
       "2005": {
@@ -748,8 +725,7 @@
           "JPY": 103.6,
           "CAD": 1.2402,
           "AED": 3.671,
-          "INR": 43.66,
-          "AUD": 1.2837
+          "INR": 43.66
         }
       },
       "2006": {
@@ -1165,26 +1141,26 @@
       }
     },
     "current": {
-      "goldUsdOz": 3697.9,
-      "goldUsdPerGram": 118.89,
-      "goldInrPer10g": 109486,
+      "goldUsdOz": 3699,
+      "goldUsdPerGram": 118.93,
+      "goldInrPer10g": 109519,
       "sp500": 6974.08,
       "nasdaq": 23448.5,
       "nifty50": 25660.25,
       "sensex": 83527.41,
-      "btcUsd": 45654.23,
-      "btcChgPct": 3.96,
+      "btcUsd": 45688.65,
+      "btcChgPct": 4.04,
       "usdInr": 92.09,
       "fxPerUsd": {
         "USD": 1,
         "INR": 92.09,
         "EUR": 0.9341,
         "GBP": 0.7822,
-        "AUD": 1.5581,
-        "AED": 3.6727,
-        "SGD": 1.3027,
-        "JPY": 161.91,
-        "CAD": 1.4449
+        "AUD": 1.5579,
+        "AED": 3.6728,
+        "SGD": 1.3028,
+        "JPY": 161.93,
+        "CAD": 1.4447
       },
       "indiaCpiYoY": 2.95,
       "usPceYoY": 3.26
@@ -2229,7 +2205,7 @@
       "rawPrice": 250.29,
       "priceFormatted": "$250.29",
       "openFormatted": "$249.81",
-      "dayHighFormatted": "$251.02",
+      "dayHighFormatted": "$250.88",
       "dayLowFormatted": "$245.56",
       "high52wFormatted": "$287.20",
       "low52wFormatted": "$196.00",
@@ -2347,7 +2323,7 @@
       "dayHighFormatted": "$335.94",
       "dayLowFormatted": "$326.09",
       "high52wFormatted": "$487.47",
-      "low52wFormatted": "$275.08",
+      "low52wFormatted": "$281.75",
       "pointsChange": 15.99,
       "changePct": 5.04,
       "changeFormatted": "+5.04%",
@@ -2390,7 +2366,7 @@
       "rawPrice": 1331.11,
       "priceFormatted": "$1,331.11",
       "openFormatted": "$1,332.13",
-      "dayHighFormatted": "$1,341.06",
+      "dayHighFormatted": "$1,340.99",
       "dayLowFormatted": "$1,320.00",
       "high52wFormatted": "$1,475.25",
       "low52wFormatted": "$850.51",
@@ -2436,10 +2412,10 @@
       "rawPrice": 801.79,
       "priceFormatted": "$801.79",
       "openFormatted": "$788.44",
-      "dayHighFormatted": "$811.11",
+      "dayHighFormatted": "$811.06",
       "dayLowFormatted": "$777.70",
       "high52wFormatted": "$1,255.00",
-      "low52wFormatted": "$221.69",
+      "low52wFormatted": "$245.00",
       "pointsChange": 58.53,
       "changePct": 7.88,
       "changeFormatted": "+7.88%",
@@ -2508,7 +2484,7 @@
       "dayHighFormatted": "$147.57",
       "dayLowFormatted": "$145.68",
       "high52wFormatted": "$188.50",
-      "low52wFormatted": "$115.17",
+      "low52wFormatted": "$115.63",
       "pointsChange": 0.27,
       "changePct": 0.18,
       "changeFormatted": "+0.18%",
@@ -5650,8 +5626,8 @@
     }
   ],
   "_meta": {
-    "btcPrice": 45654.23,
-    "btcChgPct": 3.96,
+    "btcPrice": 45688.65,
+    "btcChgPct": 4.04,
     "usdInr": 92.09,
     "sources": [
       "Alternative.me",
