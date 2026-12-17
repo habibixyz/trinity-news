@@ -1,116 +1,111 @@
-# TRINITY MARKETS | The Financial Intelligence Journal
+# TRINITY9 | Global News & Live Market Intelligence
 
-> **Authoritative Macro Analysis, Capital Allocations, and Private Market Architecture**  
-> An institutional-grade financial markets magazine powered by real-time market data, trending web telemetry, and autonomous Gemini AI analysis.
-
----
-
-## 🏛️ Executive Overview
-
-**TRINITY MARKETS** is an institutional financial publication built to *Forbes* / *Financial Times* editorial standards. Designed with a strict high-contrast monochrome aesthetic, TRINITY combines real-time multi-asset market telemetry with an **autonomous trending news ingestion & synthesis engine** to deliver institutional intelligence with **zero placeholders, zero fake tickers, and zero modal popups**.
-
-Every feature, sector category, trending dispatch, columnar essay, and market ticker quote resides on its own dedicated, bookmarkable URL slug.
+> **Independent global news, live multi-asset telemetry, and source-attributed reporting**  
+> Powered by real-time market feeds, primary wire sourcing, and an AI-assisted editorial workflow with automated claim-grounding verification.
 
 ---
 
-## ✨ Autonomous Daily News & Trending Architecture
+## Overview
 
-### 1. Expanded 12 Global Coverage Desks (Scheduled 6-Hour Publishing Cycles)
-TRINITY autonomously curates and synthesizes concise, source-attributed reports (~320–460 words) across 12 distinct global beats every 6 hours:
-1. 🔥 **Trending & Market Movers** — Ingests live Google News Top Business & Global breaking feeds; tagged with live momentum velocity & rank.
-2. **AI & Frontier Tech** — Clustered GPU capex, semiconductor monopolies, sovereign LLM infrastructure.
-3. **Stocks & Equities** — Wall Street earnings, forward multiples, S&P 500 / NASDAQ capital flows.
-4. **Macro & Central Banking** — Federal Reserve, ECB, Treasury yield curve inversion, and term premiums.
-5. **Indian Markets & Dalal St** — Nifty 50, Sensex, FII/DII systematic inflows, sovereign capex.
-6. **Crypto & Digital Assets** — Bitcoin reserves, spot ETF liquidity, tokenized RWAs, Layer-1 rails.
-7. **Energy & Critical Commodities** — Brent crude, uranium, copper electrification deficits, OPEC+ policy.
-8. **Private Equity & VC** — Dry powder deployment, mega-buyouts, venture deal terms.
-9. **Global Trade & Geopolitics** — Tariff architectures, nearshoring, supply chain margins.
-10. **Commercial Real Estate** — Data center campuses, logistics REITs, trophy asset recapitalizations.
-11. **Banking & Global Fintech** — Tier-1 bank syndicates, repo liquidity, Basel III reserves.
-12. **Policy & Rate Cuts** — Global easing cycles, central bank terminal rate expectations.
-
-### 2. Breaking Wire Prioritization
-- Ingests real-time Google News Top Stories (`/rss`), Business Topics (`/topic/BUSINESS`), Technology Topics (`/topic/TECHNOLOGY`), and World News (`/topic/WORLD`) with original publisher attribution (`sourceAttribution`).
-- Prioritizes high-signal wire stories cleanly with editorial tags (`isTrending`, `trendingRank`, `trendingBadge`) and separates cited facts from TRINITY9 live market context.
-- Homepage includes an interactive **Trending Market Radar** pill filter bar and a dedicated `#/trending` hub.
-
-### 3. Fully Autonomous Multi-Tier Refresh Pipeline
-News updates run 100% autonomously without manual intervention across three layers:
-- **GitHub Actions Scheduled Workflow**: Runs 4 times a day (`0 0,6,12,18 * * *`) every 6 hours on GitHub's infrastructure, commits, and pushes fresh dispatches automatically.
-- **Background Daemon Worker (`scripts/autonomous-daemon.js`)**: Can run locally or on a server 24/7 (`npm run daemon`). It monitors the edition age and triggers synthesis automatically every 6 hours.
-- **Embedded Server Watcher (`server.js`)**: Automatically checks the edition age upon server start and executes autonomous regeneration in the background if the edition is stale.
-- **Client Hot-Reload Watcher (`js/app.js`)**: Polling listener checks `data/daily-edition-meta.json` every 3 minutes. When a newer edition is published, it hot-reloads the dispatches in memory and updates the UI without a jarring full-page reload!
+**TRINITY9** (`https://www.trinity9.online`) delivers breaking dispatches, sector briefings, and real-time market tools across equities, crypto, macro policy, India, and world affairs. Built by [Trinity9Labs](/labs.html), every dispatch, static SEO story page (`/news/<slug>.html`), desk hub, and asset quote page lives on a clean, crawlable route.
 
 ---
 
-## 🚀 Commands & Usage
+## Newsroom Workflow & Editorial Transparency
 
-### Autonomous Generation Commands
+### 1. 17 Active Coverage Desks (Scheduled 6-Hour Cycles)
+`scripts/generate-daily-edition.js` monitors primary RSS wires across 17 configured desks (roughly 20–35 new verified stories per run depending on feed freshness and publication gate holds):
+1. **Trending & Market Movers** (`trending`)
+2. **AI & Frontier Tech** (`ai-and-frontier-tech`)
+3. **Stocks & Equities** (`stocks-and-equities`)
+4. **Macro & Banking** (`macro-and-banking`)
+5. **Indian Markets & Dalal St** (`indian-markets`)
+6. **Crypto & Digital Assets** (`crypto-and-digital-assets`)
+7. **Energy & Critical Commodities** (`energy-and-commodities`)
+8. **Private Equity & VC** (`private-equity-and-vc`)
+9. **Global Trade & Geopolitics** (`global-trade`)
+10. **Commercial Real Estate** (`commercial-real-estate`)
+11. **Banking & Global Fintech** (`banking-and-fintech`)
+12. **Policy & Rate Cuts** (`policy-and-ratecuts`)
+13. **India News** (`india`)
+14. **World & Politics** (`world`)
+15. **Cricket & Sports** (`cricket-and-sports`)
+16. **Auto & Mobility** (`auto`)
+17. **Education & Careers** (`education-and-careers`)
+
+### 2. Sourcing, Claim-Grounding Gate & AI Attribution
+- **Direct Source Attribution:** Stories preserve `sourceAttribution.publisher` and canonical URLs (`verifiedSourceEvent`, `sourceRecord`), linking readers back to the primary reporting inside every article's *Sources & How We Know* panel.
+- **Two-Pass Editorial Review (`evaluateChiefEditorDraft` + `verifyArticleClaimsAndSource`):** Every draft goes through a Chief Managing Editor review pass (`.agents/skills/trinity9-editor-in-chief/SKILL.md` rubric) inspecting non-numerical claims, clickbait restraint, desk-standard compliance, and reader value-add (`APPROVE` / `REVISE` / `HOLD`), followed by deterministic checks for direct publisher URLs, minimum depth, topic-entity grounding, anti-verbatim copying, and local numerical-claim alignment. Held drafts are written cleanly to `data/held-drafts.json`.
+- **Self-Evolving Newsroom Memory (`scripts/editorialMemory.js` $\rightarrow$ `data/editorial-memory.json`):** Every 6-hour cycle updates bounded source-domain trust adjustments, per-desk quality scores (`factualIntegrity`, `valueAdd`, `clarity`), and distilled permanent lessons from `HOLD`/`REVISE` feedback so future Pass-1 drafts and source selection continuously sharpen without touching code or relaxing verification gates.
+- **Honest Authorship (`humanReviewed`):** Automated dispatches are credited to **TRINITY Editorial Desk**, explicitly marked `humanReviewed: false` unless manually reviewed and approved (`node scripts/generate-daily-edition.js --approve=<slug>`), and documented under [`/editorial-policy.html`](/editorial-policy.html).
+- **Chronological & Editorial Labels:** Trending and wire badges reflect feed timing and editorial desk selection rather than invented popularity or velocity metrics.
+
+### 3. Scheduling & Telemetry Stack
+- **GitHub Actions (`.github/workflows/generate-daily-edition.yml`):** Runs on a 6-hour schedule (`0 0,6,12,18 * * *`).
+- **Telemetry Updater (`scripts/telemetryUpdater.js`):** Pulls live quotes, global/India benchmarks, Fear & Greed gauges, macro yields, ETF turnover, and Top 100 equities into `data/live-telemetry.json`.
+- **Pre-Deploy Verification (`npm test`):** Runs `scripts/verify-site.mjs` to validate JS syntax, `index.html` integrity, SPA hydration/source-link invariants, `100%` sourced archive integrity, secret hygiene, and claim-gate unit tests.
+- **Client Sync (`js/app.js`):** Polls `data/daily-edition-meta.json` and hot-swaps new dispatches seamlessly in memory.
+
+---
+
+## Commands & Usage
+
 ```bash
-# Generate daily edition dispatches across configured desks
+# Start local development server (port 5500)
+npm start
+
+# Run pre-push integrity & regression checks
+npm test
+
+# Generate a full scheduled edition across desks
 npm run generate
 
-# Ingest and update Trending desk dispatches only
-npm run generate:trending
-
-# Run the 24/7 background autonomous daemon scheduler
-npm run daemon
-
-# Start the local server (with built-in autonomous news monitor)
-npm start
-```
-
-### Manual CLI Overrides
-```bash
-# Fast mode for rapid testing (24 articles)
+# Generate fast smoke test batch
 node scripts/generate-daily-edition.js --fast
 
-# Specify your Gemini API key directly
-node scripts/generate-daily-edition.js --key=YOUR_GEMINI_KEY
+# Rebuild SEO static HTML pages, archive, RSS, and sitemaps without calling LLM
+node scripts/generate-daily-edition.js --seo-only
 
-# Customize refresh cadence (e.g. 4 hours) via environment variable
-ARTICLE_REFRESH_HOURS=4 npm run daemon
+# Refresh live market & macro telemetry snapshot
+node scripts/telemetryUpdater.js
 ```
 
 ---
 
-## 📂 Project Structure
+## Project Structure
 
-```
+```text
 trinity-news/
-├── index.html                           # Semantic Layout & Modular View Containers
-├── .github/
-│   └── workflows/
-│       └── generate-daily-edition.yml   # 6-Hour Scheduled Autonomous GitHub Action
+├── index.html                           # Primary SPA shell & pre-paint hash route resolver
+├── editorial-policy.html                # AI transparency & per-desk editorial standards
+├── privacy.html                         # Privacy & AdSense CMP consent management page
+├── archive.html                         # Crawl-friendly archive grouped by desk
+├── news/<slug>.html                     # Pre-rendered static article pages with Sources panels
 ├── data/
-│   ├── daily-edition.json               # Full published edition (65+ verified dispatches)
-│   └── daily-edition-meta.json          # Edition metadata, article & trending count
+│   ├── daily-edition.json               # Full verified rolling edition
+│   ├── daily-edition-index.json         # Lightweight index payload for fast startup
+│   ├── daily-edition-meta.json          # Edition timestamp & desk summary
+│   └── live-telemetry.json              # Live markets, ETF, macro & Top 100 equity feed
 ├── js/
-│   ├── app.js                           # App coordinator, client routing, autonomous live watcher
-│   ├── config.js                        # API credentials & editorial configuration
-│   ├── geminiArticleService.js          # In-browser client generation fallback
-│   ├── marketService.js                 # Multi-asset live price feeds & micro-ticks
-│   ├── newsData.js                      # Category map, benchmark indices & editorial essays
-│   └── newsScraperService.js            # Live telemetry wire scraper
+│   ├── app.js                           # Router, views, charts, search & source panels
+│   ├── marketService.js                 # Live Top 100 crypto/stocks/India feed hydration
+│   ├── top100Stocks.js                  # Synced Global Top 100 equity registry
+│   ├── wealthPulse.js                   # Multi-currency Real Wealth purchasing-power tool
+│   └── labsView.js                      # Trinity9Labs studio view
 ├── scripts/
-│   ├── generate-daily-edition.js        # Core ingestion & synthesis engine (12 desks)
-│   └── autonomous-daemon.js             # 24/7 autonomous scheduler & background daemon
-├── server.js                            # HTTP server with autonomous boot checker & API routes
-└── styles/
-    └── main.css                         # Luxury monochrome design system & trending styles
+│   ├── generate-daily-edition.js        # RSS ingestion, AI synthesis, Chief-Editor review, claim gate & SEO builder
+│   ├── editorialMemory.js               # Bounded source scoring & post-run lesson distillation engine
+│   ├── telemetryUpdater.js              # Live market/ETF/macro JSON updater
+│   ├── verify-site.mjs                  # Integrity, SEO, secret & claim-gate test suite
+│   └── autonomous-daemon.js             # Local background scheduler
+├── server.js                            # Local Node server & /api/telemetry endpoint
+└── styles/main.css                      # Monochrome editorial & responsive mobile styles
 ```
 
 ---
 
-## 🔒 Security & Privacy
+## Privacy, Consent & Security
+- `.gitignore` excludes local `.env` secrets and caches.
+- Personalized advertising in EEA/UK/Switzerland relies on **Google AdSense Privacy & Messaging** (IAB TCF CMP) alongside explicit consent revocation controls on [privacy.html](/privacy.html) and in the site footer.
 
-- `.gitignore` prevents secrets, `.env`, and cache from being committed.
-- Strips 100% of third-party external journalist bylines and wire links.
-- All reports re-attributed to TRINITY MARKETS' proprietary institutional masthead.
-
----
-
-## 📄 License
-
-MIT License © 2026 TRINITY MARKETS JOURNAL. All institutional rights reserved.
+MIT License © 2026 TRINITY9 / Trinity9Labs.

@@ -911,11 +911,33 @@ class TrinityMarketsApp {
   }
 
   initCookieNotice() {
+    // Personalized ad consent in EEA/UK/CH is handled via Google AdSense Privacy & Messaging (IAB TCF CMP).
+    // Clean up legacy implied-consent bar if cached DOM contains it.
     try {
-      if (localStorage.getItem('trinity9_cookie_consent') === '1') return;
-      const bar = document.getElementById('cookieConsentBar');
-      if (bar) bar.classList.remove('hidden');
+      const legacyBar = document.getElementById('cookieConsentBar');
+      if (legacyBar) legacyBar.classList.add('hidden');
     } catch { }
+  }
+
+  openPrivacyChoices() {
+    try {
+      if (window.googlefc && typeof window.googlefc.showRevocationMessage === 'function') {
+        window.googlefc.showRevocationMessage();
+        return;
+      }
+      if (window.googlefc && Array.isArray(window.googlefc.callbackQueue)) {
+        window.googlefc.callbackQueue.push(() => {
+          if (window.googlefc && typeof window.googlefc.showRevocationMessage === 'function') {
+            window.googlefc.showRevocationMessage();
+          } else {
+            this.navigate('privacy');
+          }
+        });
+        return;
+      }
+    } catch { }
+    this.navigate('privacy');
+    this.showToast('Manage privacy & ad personalization settings below');
   }
 
   renderLabsView() {
@@ -958,14 +980,17 @@ class TrinityMarketsApp {
         title: 'Privacy Policy',
         subtitle: 'Effective Date: December 2026 · TRINITY9 (trinity9.online)',
         body: `
-          <p>Your privacy is important to <strong>TRINITY9</strong>. This Privacy Policy explains how information is collected and used when you visit <code>https://www.trinity9.online</code>.</p>
-          <h3>1. Cookies &amp; Local Storage</h3>
-          <p>We use browser local storage to remember your theme preference, saved bookmarks, and cookie consent status. We do not sell personal data.</p>
-          <h3>2. Google AdSense &amp; Third-Party Advertising</h3>
-          <p>We use <strong>Google AdSense</strong> to serve advertisements. Third-party vendors, including Google, use cookies (such as the DoubleClick DART cookie) to serve ads based on a user's prior visits to this website or other websites.</p>
-          <p>Users may opt out of personalized advertising by visiting <a href="https://adssettings.google.com" target="_blank" rel="noopener">Google Ads Settings</a> or <a href="https://www.aboutads.info" target="_blank" rel="noopener">www.aboutads.info</a>.</p>
-          <h3>3. GDPR / CCPA &amp; Contact</h3>
-          <p>You may request information, deletion, or opt-out assistance at any time by contacting <a href="mailto:tanizcoldz@gmail.com">tanizcoldz@gmail.com</a>.</p>
+          <p>Your privacy is important to <strong>TRINITY9</strong> (<code>https://www.trinity9.online</code>). This policy describes what browser data is stored, how advertising and analytics work, and how visitors manage consent.</p>
+          <h3>1. Local Browser Storage</h3>
+          <p>TRINITY9 uses browser <code>localStorage</code> solely on your device to store your Light/Dark theme preference, saved dispatches, watchlist symbols, portfolio tracker entries, and active chart tab. This data stays in your browser and is not sold.</p>
+          <h3>2. Google AdSense, Certified CMP &amp; Advertising Cookies</h3>
+          <p>We use <strong>Google AdSense</strong> (publisher ID <code>ca-pub-3875311247701868</code>) to serve advertisements and <strong>Vercel Web Analytics</strong> for aggregate traffic measurement. Third-party vendors, including Google, may use cookies or device identifiers to serve personalized or non-personalized ads.</p>
+          <p>For visitors in the <strong>European Economic Area (EEA), the UK, and Switzerland</strong>, ad-personalization consent is collected and managed through Google's <strong>AdSense Privacy &amp; Messaging</strong> IAB TCF-certified Consent Management Platform before personalized ads are served.</p>
+          <h3>3. Manage or Change Your Privacy Choices</h3>
+          <p>You can review or withdraw consent using the control below (when active in your region), or manage ad personalization at <a href="https://adssettings.google.com" target="_blank" rel="noopener">Google Ads Settings</a> and <a href="https://www.aboutads.info" target="_blank" rel="noopener">www.aboutads.info</a>.</p>
+          <p><button type="button" class="btn-scrape-now" onclick="window.trinityApp?.openPrivacyChoices()">Manage Privacy &amp; Ad Consent</button></p>
+          <h3>4. Requests &amp; Contact</h3>
+          <p>You may request information, deletion, or opt-out assistance at any time by contacting <a href="mailto:tanizcoldz@gmail.com">tanizcoldz@gmail.com</a>. Read also our <a href="/editorial-policy.html">Editorial Policy</a>.</p>
         `
       },
       terms: {

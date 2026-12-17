@@ -1,19 +1,18 @@
 /**
- * TRINITY MARKETS — Autonomous Daily Edition Generator & Real-World News Synthesizer v3.0
- * 
+ * TRINITY9 — Autonomous Daily Edition Generator & Real-World News Synthesizer
+ *
  * Pipeline:
- * 1. Scrapes the live internet for verified trending breaking news events across 12 global finance desks.
- * 2. Ingests top trending RSS feeds (Google News Business, Tech, World & Targeted Desks).
- * 3. Strips all external publisher names, journalist bylines, and wire tags (Reuters, CNBC, Bloomberg, etc.).
- * 4. Synthesizes each real-world event into a full-length, deep, 450-550 word institutional report with full context.
- * 5. Tags and scores trending articles with high momentum velocity and badges.
- * 6. Re-attributes all articles to TRINITY's institutional masthead and correspondents.
- * 7. Saves the publication-ready edition (60-70+ articles) to `data/daily-edition.json` & metadata to `data/daily-edition-meta.json`.
- * 
+ * 1. Fetches RSS/wire feeds across 17 configured news & market desks.
+ * 2. Preserves primary publisher attribution (`sourceAttribution.publisher` + canonical URL).
+ * 3. Pairs verified news events with live market telemetry snapshots where relevant.
+ * 4. Runs `verifyArticleClaimsAndSource` before publishing: enforces direct publisher links,
+ *    minimum depth, topic-entity grounding, anti-copy-paste checks, and local number matching.
+ * 5. Writes sourced rolling archive (`data/daily-edition.json`), index, metadata, static HTML, and sitemaps.
+ *
  * Usage:
  *   npm run generate
  *   npm run generate:trending
- *   node scripts/generate-daily-edition.js --key=YOUR_GEMINI_KEY
+ *   node scripts/generate-daily-edition.js --seo-only
  *   node scripts/generate-daily-edition.js --fast
  */
 
@@ -23,6 +22,14 @@ import { fileURLToPath } from 'url';
 import { resolveEditorialImage, resolveSmartEditorialImage, resolveArticleImageSet } from './editorialImages.js';
 import { matchAmazonPick, renderAmazonPartnerCard } from '../js/amazonPicks.js';
 import { lookupDirectNewsSource } from './resolveSourceUrl.mjs';
+import {
+  loadEditorialMemory,
+  saveEditorialMemory,
+  getSourceScoreAdjustment,
+  buildAdaptiveLessonPrompt,
+  recordEditorialOutcomes,
+  distillKnowledgeFromRun
+} from './editorialMemory.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -198,7 +205,14 @@ function slugify(text) {
     .slice(0, 75);
 }
 
-// 12 Institutional Desks Covering Global Financial Markets & Trending Pulse
+function hasValidSourceAttribution(article) {
+  return Boolean(
+    article?.sourceAttribution?.publisher
+    && /^https?:\/\//i.test(String(article?.sourceAttribution?.url || '').trim())
+  );
+}
+
+// 17 Configured News & Market Intelligence Desks
 const DESKS = [
   {
     name: 'Trending & Market Movers',
@@ -545,7 +559,7 @@ const DESKS = [
 ];
 
 // Score story editorial importance & reader engagement (prioritizes breaking, numbers, high-impact events, and real photos)
-function scoreClickPotential(item, desk = {}) {
+function scoreClickPotential(item, desk = {}, editorialMemory = null) {
   let score = 50;
   const text = `${item.rawHeadline} ${item.snippet || ''}`.toLowerCase();
 
@@ -586,6 +600,8 @@ function scoreClickPotential(item, desk = {}) {
   if (seriousDesks.has(desk.slug) && /\b(shocking|you won't believe|netizens react|goes viral|spotted|oops)\b/i.test(text)) {
     score -= 20;
   }
+
+  score += getSourceScoreAdjustment(editorialMemory, item);
 
   return score;
 }
@@ -723,7 +739,7 @@ function isDeskMismatch(desk, headline, snippet) {
 }
 
 // Scrape helper for any RSS feed or query (fetches candidate pool & picks highest-importance stories without cross-desk or semantic duplicates)
-async function scrapeNewsItems(desk, limit = 6, globalSeenHeadlines = new Set(), globalSeenTokenSets = []) {
+async function scrapeNewsItems(desk, limit = 6, globalSeenHeadlines = new Set(), globalSeenTokenSets = [], editorialMemory = null) {
   const seenHeadlines = new Set();
   const candidates = [];
   const poolLimit = Math.max(limit * 4, 28);
@@ -786,7 +802,7 @@ async function scrapeNewsItems(desk, limit = 6, globalSeenHeadlines = new Set(),
           date: pubDate,
           image: null // Never use external news site RSS images (copyright safety)
         };
-        candidate.clickScore = scoreClickPotential(candidate, desk);
+        candidate.clickScore = scoreClickPotential(candidate, desk, editorialMemory);
         candidates.push(candidate);
       }
     } catch (err) {
@@ -941,6 +957,10 @@ function extractEntityTokens(text) {
   )];
 }
 
+const FINANCIAL_ADVICE_RX = /\b(?:you\s+should|we\s+(?:advise|recommend|urge)\s+(?:you\s+)?to|investors\s+(?:should|must))\s+(?:buy|sell|short|invest\s+in)\b|\b(?:guaranteed\s+(?:returns?|profits?|gains?)|risk[-\s]?free\s+(?:returns?|profits?|gains?))\b/i;
+const DEFAMATION_ACCUSATION_RX = /\b(?:fraudster|scammer|embezzled|money\s+laundering|insider\s+trading|ponzi|bribery|con\s+artist|fraud|defrauded|corrupt(?:ion)?)\b/i;
+const DEFAMATION_ATTRIBUTION_RX = /\b(?:alleged(?:ly)?|accused|charges?|charged|lawsuit|complaint|prosecutors?|regulators?|court|police|cbi|sebi|sec|doj|ftc|indicted|filing|according\s+to|reportedly|investigation|probe|sued|settlement)\b/i;
+
 export function verifyArticleClaimsAndSource({ headlineText, cleanBody, takeaways = [], realItem, marketContextNote = '' }) {
   if (!realItem?.sourceUrl || !/^https?:\/\//i.test(realItem.sourceUrl) || /news\.google\.com/i.test(realItem.sourceUrl) || !realItem?.sourceName) {
     return { ok: false, reason: 'Missing usable direct publisher URL or source name' };
@@ -952,6 +972,18 @@ export function verifyArticleClaimsAndSource({ headlineText, cleanBody, takeaway
   }
   if (SYNTHETIC_FILLER_RX.test(`${headlineText} ${plainBody}`)) {
     return { ok: false, reason: 'Matched disallowed synthetic/filler phrasing' };
+  }
+  if (FINANCIAL_ADVICE_RX.test(`${headlineText} ${plainBody}`)) {
+    return { ok: false, reason: 'Disallowed personalized financial advice or guaranteed-return claim' };
+  }
+
+  // Libel/defamation safety check: high-risk fraud/crime terms require explicit official or source attribution
+  const fullStoryText = `${headlineText}. ${plainBody}`;
+  const fullHasAttribution = DEFAMATION_ATTRIBUTION_RX.test(`${headlineText} ${realItem.rawHeadline || ''} ${plainBody.slice(0, 400)}`);
+  for (const sent of fullStoryText.split(/(?<=[.!?])\s+|\n+/)) {
+    if (DEFAMATION_ACCUSATION_RX.test(sent) && !DEFAMATION_ATTRIBUTION_RX.test(sent) && !fullHasAttribution) {
+      return { ok: false, reason: 'Unattributed high-risk accusation held for defamation safety' };
+    }
   }
 
   // Evaluate each source/telemetry segment independently so a headline entity can never
@@ -1028,10 +1060,47 @@ export function verifyArticleClaimsAndSource({ headlineText, cleanBody, takeaway
     return { ok: false, reason: `Claim figure(s) lack local entity-matched support in source/telemetry: ${unsupported.slice(0, 4).join(', ')}` };
   }
 
+  // Non-numerical topic grounding: ensure draft stays anchored to the source entities/topic
+  const sourceEntityPool = extractEntityTokens(`${realItem.rawHeadline || ''} ${realItem.snippet || ''} ${realItem.fullContext || ''}`);
+  if (sourceEntityPool.length > 0) {
+    const bodyLower = `${headlineText || ''} ${plainBody}`.toLowerCase();
+    const matchedTopic = sourceEntityPool.some(tok => {
+      const variants = ENTITY_ALIASES[tok] || [tok];
+      return variants.some(v => new RegExp(`\\b${v}\\b`, 'i').test(bodyLower));
+    });
+    if (!matchedTopic) {
+      return { ok: false, reason: 'Topic drift: body lacks grounded source entity overlap' };
+    }
+  }
+
+  // Strict anti-copying copyright protection: block >= 50% copied long sentences OR any >= 25-word verbatim chunk
+  const srcClean = cleanHtml(`${realItem.snippet || ''} ${realItem.fullContext || ''}`);
+  const bodyLower = plainBody.toLowerCase().replace(/\s+/g, ' ');
+  const srcLongSents = srcClean
+    .split(/(?<=[.!?])\s+/)
+    .map(s => s.trim().toLowerCase())
+    .filter(s => countPlainWords(s) >= 10);
+  if (srcLongSents.length >= 2) {
+    const copiedCount = srcLongSents.filter(s => bodyLower.includes(s)).length;
+    if (copiedCount / srcLongSents.length >= 0.5) {
+      return { ok: false, reason: 'Excessive verbatim snippet overlap without original synthesis' };
+    }
+  }
+  const srcWords = srcClean.toLowerCase().split(/\s+/).filter(Boolean);
+  if (srcWords.length >= 20) {
+    for (let i = 0; i <= srcWords.length - 20; i += 3) {
+      const chunk = srcWords.slice(i, i + 20).join(' ');
+      if (chunk.length >= 85 && bodyLower.includes(chunk)) {
+        return { ok: false, reason: 'Held for 20+ word verbatim source copy (copyright safety)' };
+      }
+    }
+  }
+
   return { ok: true, checkedFigures: supportedFigures.slice(0, 12), bodyWords };
 }
 
 const DESK_EDITORIAL_STANDARDS = {
+  'trending': 'Cross-asset & breaking news desk: require named wire/publisher confirmation, clear why-it-matters impact, and exact event scope without hype.',
   'stocks-and-equities': 'Focus on earnings drivers, valuation multiples, broker notes, and sector rotation; cite exact tickers and brokerage/exchange sources.',
   'indian-markets': 'Anchor to BSE/NSE moves, RBI/SEBI policy, FII/DII flows, or quarterly corporate earnings with concrete INR/index benchmarks.',
   'crypto-and-digital-assets': 'Prioritize spot ETF flows, protocol/security updates, and named regulatory filings over price hype.',
@@ -1039,14 +1108,226 @@ const DESK_EDITORIAL_STANDARDS = {
   'policy-and-ratecuts': 'Cite exact central bank, ministry, or regulator decisions, timelines, and rate/yield impact.',
   'energy-and-commodities': 'Tie supply, OPEC+, shipping, or demand shifts directly to Brent/WTI crude, gas, metals, or agricultural benchmarks.',
   'ai-and-frontier-tech': 'Focus on enterprise adoption, hardware capex, product launches, or disclosed deal figures rather than marketing slogans.',
+  'private-equity-and-vc': 'Require named fund/founder/acquirer announcements, disclosed deal size or stage, and strategic thesis context.',
+  'commercial-real-estate': 'Verify property type, market/city, transaction or leasing metrics, and REIT/debt impact.',
+  'banking-and-fintech': 'Cite bank filings, regulator notices (RBI/SEC/FDIC), or verified payment/credit product announcements.',
   'global-trade': 'Highlight tariffs, supply-chain rerouting, trade balances, and bilateral agreements using cited official/agency numbers.',
+  'india': 'Ground national policy, courts, infrastructure, and civic stories in official ministry/court notices or established national wires.',
+  'world': 'Attribute diplomatic, legislative, and geopolitical developments to named governments, international bodies, or direct wire dispatches.',
   'cricket-and-sports': 'Lead with verified scorecards, match/tournament stakes, player milestones, and official board/league context.',
+  'auto': 'Cite automaker specifications, pricing, safety/regulatory approvals, and launch timelines directly from official/industry releases.',
+  'education-and-careers': 'Ground exam schedules, cutoffs, admissions, and hiring trends in official university, board, or institutional notices.',
   default: 'State clearly what happened, who confirmed it, which numbers matter, and what tangible milestone comes next.'
 };
 
-async function synthesizeWithGemini(realEvent, desk, apiKey, todayStr, telemetry = null) {
+async function callGeminiJson({ apiKey, prompt, temperature = 0.45, validate }) {
   const models = ['gemini-3.5-flash-lite', 'gemini-3.8-flash'];
+  for (const model of models) {
+    for (let attempt = 0; attempt < 3; attempt++) {
+      try {
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`;
+        const res = await fetch(url, {
+          method: 'POST',
+          signal: AbortSignal.timeout(25000),
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            contents: [{ parts: [{ text: prompt }] }],
+            generationConfig: {
+              temperature,
+              maxOutputTokens: 8192,
+              topP: 0.95
+            }
+          })
+        });
 
+        if (res.status === 429 || res.status === 503) {
+          const errText = await res.text().catch(() => '');
+          if (/exceeded your current quota/i.test(errText)) break;
+          await new Promise(r => setTimeout(r, 2000 * (attempt + 1)));
+          continue;
+        }
+        if (!res.ok) break;
+
+        const data = await res.json();
+        const rawText = data.candidates?.[0]?.content?.parts?.[0]?.text;
+        if (rawText) {
+          const cleaned = rawText.trim().replace(/^```json\s*/i, '').replace(/^```\s*/i, '').replace(/\s*```$/i, '').trim();
+          const parsed = JSON.parse(cleaned);
+          if (!validate || validate(parsed)) {
+            return parsed;
+          }
+        }
+        break;
+      } catch {
+        if (attempt < 2) await new Promise(r => setTimeout(r, 1500));
+      }
+    }
+  }
+  return null;
+}
+
+const SENSATIONAL_HEADLINE_RX = /(?:\b(?:shocking|bombshell|unbelievable|guaranteed|miracle|skyrocket(?:s|ing)?|get rich|you won'?t believe|insane|massive crash warning)\b|!!+)/i;
+
+/**
+ * Second-pass Managing Editor / Chief-Editor review.
+ * Checks tone, clickbait restraint, non-numerical claim fidelity, and value-add beyond source paraphrase.
+ * Note: An AI editor pass NEVER flips `humanReviewed` to true; `humanReviewed` stays false unless explicitly signed off by a human.
+ */
+export async function evaluateChiefEditorDraft({ synthesized, realItem, desk, marketContextNote = '', apiKey = null, editorialMemory = null }) {
+  const title = cleanHeadline(synthesized?.title || realItem?.rawHeadline || '');
+  const reviewedAt = new Date().toISOString();
+
+  if (!title || SENSATIONAL_HEADLINE_RX.test(title)) {
+    return {
+      ok: false,
+      verdict: 'HOLD',
+      reason: 'Chief Editor pre-screen held sensational/clickbait headline phrasing',
+      reviewRecord: {
+        engine: 'deterministic-chief-editor-prescreen',
+        verdict: 'HOLD',
+        reviewedAt
+      }
+    };
+  }
+
+  const pCount = (String(synthesized?.content || '').match(/<p\b/gi) || []).length;
+  const h2Count = (String(synthesized?.content || '').match(/<h2\b/gi) || []).length;
+  if (pCount < 2 && (!Array.isArray(synthesized?.takeaways) || synthesized.takeaways.length < 2)) {
+    return {
+      ok: false,
+      verdict: 'HOLD',
+      reason: `Chief Editor pre-screen held under-structured draft (paragraphs=${pCount}, headings=${h2Count})`,
+      reviewRecord: {
+        engine: 'deterministic-chief-editor-prescreen',
+        verdict: 'HOLD',
+        reviewedAt
+      }
+    };
+  }
+
+  if (!apiKey || cliArgs['no-ai'] || cliArgs['skip-editor-review']) {
+    return {
+      ok: true,
+      verdict: 'APPROVE',
+      draft: synthesized,
+      reviewRecord: {
+        engine: 'deterministic-gate-only',
+        verdict: 'APPROVE',
+        notes: 'Passed deterministic Chief Editor pre-screen and claim-grounding checks (no LLM second pass requested)',
+        reviewedAt
+      }
+    };
+  }
+
+  const deskRule = DESK_EDITORIAL_STANDARDS[desk?.slug] || DESK_EDITORIAL_STANDARDS.default;
+  const lessonPrompt = buildAdaptiveLessonPrompt(editorialMemory, desk?.slug);
+  const factContext = realItem?.fullContext || realItem?.snippet || '';
+  const editorPrompt = `
+You are the Editor-in-Chief / Managing Editor of TRINITY9 (Financial Times & Bloomberg standards).
+Review this AI-drafted article strictly as a skeptical senior human editor before it reaches readers.
+
+DESK: ${desk?.name || 'General'} (${desk?.slug || 'news'})
+DESK STANDARD: ${deskRule}${lessonPrompt}
+SOURCE PUBLISHER: ${realItem?.sourceName || 'Wire'}
+RAW HEADLINE: "${realItem?.rawHeadline || ''}"
+VERIFIED SOURCE FACTS: "${factContext}"
+${marketContextNote ? `VERIFIED MARKET SNAPSHOT: "${marketContextNote}"` : ''}
+
+DRAFT TO REVIEW:
+- TITLE: "${synthesized.title}"
+- SUBTITLE: "${synthesized.subtitle || ''}"
+- TAKEAWAYS: ${JSON.stringify(synthesized.takeaways || [])}
+- HTML CONTENT: ${synthesized.content}
+
+YOUR EDITORIAL CHECKLIST:
+1. Non-numerical factual accuracy: Does the draft invent ANY quote, executive reaction, analyst opinion, timeline, cause-effect leap, or policy claim not supported by the verified source facts?
+2. Desk standard & value-add: Does it give the reader clear context ("What Happened" + "Why It Matters" + "What Happens Next") beyond shallow headline rewording?
+3. Tone & headline discipline: Clean, sharp, trustworthy human journalism. Reject clickbait or robotic AI clichés.
+4. Preserve accuracy: If minor edits improve clarity, precision, or tone, choose "REVISE" and return cleaned fields (NEVER invent new numbers!). If the core source is thin, ambiguous, speculative, or unreliable, choose "HOLD".
+
+Return ONLY raw JSON:
+{
+  "verdict": "APPROVE" | "REVISE" | "HOLD",
+  "factualIntegrity": 1-10,
+  "valueAdd": 1-10,
+  "clarity": 1-10,
+  "reason": "Brief 1-sentence editorial note",
+  "revisedTitle": "Optional only if REVISE",
+  "revisedSubtitle": "Optional only if REVISE (<155 chars)",
+  "revisedTakeaways": ["Optional 3 items if REVISE"],
+  "revisedContent": "Optional full sanitized HTML if REVISE"
+}
+`;
+
+  const critique = await callGeminiJson({
+    apiKey,
+    prompt: editorPrompt,
+    temperature: 0.2,
+    validate: p => p && ['APPROVE', 'REVISE', 'HOLD'].includes(String(p.verdict || '').toUpperCase())
+  });
+
+  if (!critique) {
+    return {
+      ok: true,
+      verdict: 'APPROVE',
+      draft: synthesized,
+      reviewRecord: {
+        engine: 'deterministic-fallback-after-timeout',
+        verdict: 'APPROVE',
+        notes: 'Chief Editor AI pass unavailable/timed out; verified via deterministic claim gate',
+        reviewedAt
+      }
+    };
+  }
+
+  const verdict = String(critique.verdict || 'HOLD').toUpperCase();
+  const factualScore = Number(critique.factualIntegrity) || 0;
+  const valueScore = Number(critique.valueAdd) || 0;
+  const clarityScore = Number(critique.clarity) || 0;
+
+  if (verdict === 'HOLD' || (factualScore > 0 && factualScore < 7) || (valueScore > 0 && valueScore < 6)) {
+    return {
+      ok: false,
+      verdict: 'HOLD',
+      reason: `Chief Editor AI pass held story (${critique.reason || `factual=${factualScore}, value=${valueScore}`})`,
+      reviewRecord: {
+        engine: 'gemini-chief-editor-v1',
+        verdict: 'HOLD',
+        scores: { factualIntegrity: factualScore, valueAdd: valueScore, clarity: clarityScore },
+        notes: critique.reason || 'Held during editorial critique',
+        reviewedAt
+      }
+    };
+  }
+
+  let finalDraft = synthesized;
+  if (verdict === 'REVISE' && typeof critique.revisedContent === 'string' && critique.revisedContent.length > 300) {
+    finalDraft = {
+      ...synthesized,
+      title: critique.revisedTitle || synthesized.title,
+      subtitle: critique.revisedSubtitle || synthesized.subtitle,
+      takeaways: Array.isArray(critique.revisedTakeaways) && critique.revisedTakeaways.length >= 2
+        ? critique.revisedTakeaways
+        : synthesized.takeaways,
+      content: sanitizeArticleContent(critique.revisedContent)
+    };
+  }
+
+  return {
+    ok: true,
+    verdict,
+    draft: finalDraft,
+    reviewRecord: {
+      engine: 'gemini-chief-editor-v1',
+      verdict,
+      scores: { factualIntegrity: factualScore, valueAdd: valueScore, clarity: clarityScore },
+      notes: critique.reason || 'Approved by Managing Editor pass',
+      reviewedAt
+    }
+  };
+}
+
+async function synthesizeWithGemini(realEvent, desk, apiKey, todayStr, telemetry = null, editorialMemory = null) {
   const financeSlugs = new Set([
     'stocks-and-equities', 'macro-and-banking', 'indian-markets',
     'crypto-and-digital-assets', 'ai-and-frontier-tech', 'energy-and-commodities',
@@ -1055,6 +1336,7 @@ async function synthesizeWithGemini(realEvent, desk, apiKey, todayStr, telemetry
   ]);
   const isFinance = financeSlugs.has(desk.slug);
   const deskRule = DESK_EDITORIAL_STANDARDS[desk.slug] || DESK_EDITORIAL_STANDARDS.default;
+  const lessonPrompt = buildAdaptiveLessonPrompt(editorialMemory, desk.slug);
   const marketContextNote = buildDeskMarketContext(telemetry, desk.slug, `${realEvent.rawHeadline || ''} ${realEvent.snippet || ''}`);
   const marketPromptLine = marketContextNote
     ? `\nLIVE VERIFIED MARKET SNAPSHOT (today — use ONLY 1-2 numbers if directly relevant to this story, never force unrelated tickers): ${marketContextNote}\n`
@@ -1063,7 +1345,7 @@ async function synthesizeWithGemini(realEvent, desk, apiKey, todayStr, telemetry
   const factContext = realEvent.fullContext || realEvent.snippet;
   const prompt = isFinance ? `
 You are writing for TRINITY9 under the ${desk.name} desk.
-DESK STANDARD: ${deskRule}
+DESK STANDARD: ${deskRule}${lessonPrompt}
 
 A real verified event just broke:
 HEADLINE: "${realEvent.rawHeadline}"
@@ -1076,6 +1358,8 @@ Tone: straight-talking, natural, direct, and grounded — explain things in plai
 
 STRICT RULES:
 - Stick 100% to verified facts from above. Do NOT invent quotes, percentages, or price targets.
+- Never give personalized buy/sell investment advice or promise guaranteed returns. For accusations, lawsuits, or fraud investigations, ALWAYS attribute explicitly (e.g., "regulators alleged", "according to the court filing") and never state unverified guilt as fact.
+- Rewrite completely in original prose — never lift full paragraphs verbatim from the source.
 - Use live snapshot numbers ONLY where they genuinely help explain the story (for example: USD/INR or Sensex in an India/RBI story, crude oil in an inflation story, crypto market cap in a crypto story). Keep it simple so numbers never confuse the reader.
 - Attribute key claims, ratings, filings, or reporting sources transparently where relevant (e.g., citing the firm, official agency, or reporting outlet naturally in prose) while writing 100% original synthesis — never copy source sentences verbatim.
 - Short 1-3 sentence <p> paragraphs under four <h2> headings: <h2>What Happened</h2>, <h2>The Numbers That Matter</h2>, <h2>Why It Matters</h2>, and <h2>What to Watch Next</h2>. Use <strong> on key figures and names.
@@ -1094,7 +1378,7 @@ Return ONLY a valid JSON object:
 Return raw JSON only. Zero markdown backticks.
 ` : `
 You are writing for TRINITY9 under the ${desk.name} desk.
-DESK STANDARD: ${deskRule}
+DESK STANDARD: ${deskRule}${lessonPrompt}
 
 A real verified news event just occurred:
 HEADLINE: "${realEvent.rawHeadline}"
@@ -1124,49 +1408,12 @@ Return ONLY a valid JSON object:
 Return raw JSON only. Zero markdown backticks.
 `;
 
-  for (const model of models) {
-    for (let attempt = 0; attempt < 3; attempt++) {
-      try {
-        const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`;
-        const res = await fetch(url, {
-          method: 'POST',
-          signal: AbortSignal.timeout(25000),
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            contents: [{ parts: [{ text: prompt }] }],
-            generationConfig: {
-              temperature: 0.65,
-              maxOutputTokens: 8192,
-              topP: 0.95
-            }
-          })
-        });
-
-        if (res.status === 429 || res.status === 503) {
-          const errText = await res.text().catch(() => '');
-          if (/exceeded your current quota/i.test(errText)) break;
-          await new Promise(r => setTimeout(r, 2000 * (attempt + 1)));
-          continue;
-        }
-        if (!res.ok) break;
-
-        const data = await res.json();
-        const rawText = data.candidates?.[0]?.content?.parts?.[0]?.text;
-        if (rawText) {
-          let cleaned = rawText.trim().replace(/^```json\s*/i, '').replace(/^```\s*/i, '').replace(/\s*```$/i, '').trim();
-          const parsed = JSON.parse(cleaned);
-          if (parsed.title && parsed.content && parsed.content.length > 300) {
-            return parsed;
-          }
-        }
-        break;
-      } catch {
-        if (attempt < 2) await new Promise(r => setTimeout(r, 1500));
-      }
-    }
-  }
-
-  return null;
+  return callGeminiJson({
+    apiKey,
+    prompt,
+    temperature: 0.65,
+    validate: parsed => Boolean(parsed && parsed.title && parsed.content && parsed.content.length > 300)
+  });
 }
 
 function trimToWord(text, maxLen) {
@@ -1242,9 +1489,11 @@ async function main() {
 
   const dataDir = path.join(ROOT_DIR, 'data');
   const liveTelemetry = loadLiveTelemetrySnapshot(dataDir);
+  const editorialMemory = loadEditorialMemory(dataDir);
   if (liveTelemetry) {
     console.log(`📈 Live telemetry loaded (${liveTelemetry.updatedAt || 'active'}) for market-aware reporting.`);
   }
+  console.log(`🧠 Editorial memory loaded (cycles=${editorialMemory.totalCycles || 0}, globalLessons=${(editorialMemory.globalLessons || []).length}).`);
   const outputPath = path.join(dataDir, 'daily-edition.json');
   let existingArticles = [];
   if (fs.existsSync(outputPath)) {
@@ -1254,15 +1503,28 @@ async function main() {
         const seenTitleNorm = new Set();
         const cleaned = parsed.filter(a => {
           if (isAdSenseUnsafeOrExcluded(a)) return false;
+          if (!hasValidSourceAttribution(a)) return false;
           const normKey = String(a.title || '').toLowerCase().replace(/^[^:]+:\s*/, '').replace(/[^a-z0-9]/g, '').slice(0, 48);
           if (normKey && seenTitleNorm.has(normKey)) return false;
           if (normKey) seenTitleNorm.add(normKey);
           return true;
         });
         if (cleaned.length !== parsed.length) {
-          console.log(`🧹 Pruned ${parsed.length - cleaned.length} off-topic, duplicate, or thin/synthetic articles from archive.`);
+          console.log(`🧹 Pruned ${parsed.length - cleaned.length} off-topic, duplicate, unsourced, or thin/synthetic articles from archive.`);
           if (process.argv.includes('--seo-only')) {
-            fs.writeFileSync(outputPath, JSON.stringify(cleaned.map((a, idx) => ({ ...a, isLead: idx === 0 })), null, 2), 'utf8');
+            const updatedArchive = cleaned.map((a, idx) => ({ ...a, isLead: idx === 0 }));
+            fs.writeFileSync(outputPath, JSON.stringify(updatedArchive, null, 2), 'utf8');
+            const metaPath = path.join(dataDir, 'daily-edition-meta.json');
+            if (fs.existsSync(metaPath)) {
+              try {
+                const prevMeta = JSON.parse(fs.readFileSync(metaPath, 'utf8'));
+                fs.writeFileSync(metaPath, JSON.stringify({
+                  ...prevMeta,
+                  articleCount: updatedArchive.length,
+                  trendingCount: updatedArchive.filter(a => a.isTrending).length
+                }, null, 2), 'utf8');
+              } catch { }
+            }
           }
         }
         existingArticles = cleaned;
@@ -1278,7 +1540,30 @@ async function main() {
     return;
   }
 
+  if (cliArgs.approve) {
+    const slugArg = String(cliArgs.approve).trim();
+    const reviewer = String(cliArgs.reviewer || 'Tanvir Khan').trim();
+    const targetIdx = existingArticles.findIndex(a => (a.slug || a.id) === slugArg);
+    if (targetIdx === -1) {
+      console.error(`❌ Article not found for approval: ${slugArg}`);
+      process.exit(1);
+    }
+    const target = existingArticles[targetIdx];
+    target.sourceRecord = {
+      ...(target.sourceRecord || {}),
+      humanReviewed: true,
+      humanReviewer: reviewer,
+      humanReviewedAt: new Date().toISOString()
+    };
+    fs.writeFileSync(outputPath, JSON.stringify(existingArticles, null, 2), 'utf8');
+    console.log(`✅ Recorded human editorial approval by ${reviewer} for: ${target.slug || target.id}`);
+    return;
+  }
+
   const allArticles = [];
+  const heldDrafts = [];
+  const editorialOutcomes = [];
+  const revisedOutcomes = [];
   const usedImagesInEdition = new Set(existingArticles.map(a => a.image).filter(Boolean));
   const globalSeenHeadlines = new Set();
   const globalSeenTokenSets = [];
@@ -1300,7 +1585,7 @@ async function main() {
     const desk = targetDesks[i];
     console.log(`[${i + 1}/${targetDesks.length}] Scanning live wire for: ${desk.name}...`);
 
-    const realNewsItems = await scrapeNewsItems(desk, desk.articleCount, globalSeenHeadlines, globalSeenTokenSets);
+    const realNewsItems = await scrapeNewsItems(desk, desk.articleCount, globalSeenHeadlines, globalSeenTokenSets, editorialMemory);
     console.log(`    ↳ Found ${realNewsItems.length} verified real breaking events.`);
 
     let deskArticlesCount = 0;
@@ -1314,7 +1599,7 @@ async function main() {
         const j = k + offset;
         let synthesized = null;
         if (apiKey && !cliArgs['no-ai']) {
-          synthesized = await synthesizeWithGemini(realItem, desk, apiKey, todayStr, liveTelemetry);
+          synthesized = await synthesizeWithGemini(realItem, desk, apiKey, todayStr, liveTelemetry, editorialMemory);
           if (synthesized) aiSuccessCount++;
           else if (existingArticles.length > 0) return null; // Skip short fallback stubs when archive already exists
         }
@@ -1332,19 +1617,78 @@ async function main() {
     console.log(`    ↳ Synthesized ${synthesizedList.length} articles (${aiSuccessCount} Gemini AI, ${synthesizedList.length - aiSuccessCount} fallback).`);
 
     for (const { realItem, synthesized, j } of synthesizedList) {
-      const headlineText = cleanHeadline(synthesized.title || realItem.rawHeadline);
       const marketContextNote = buildDeskMarketContext(liveTelemetry, desk.slug, `${realItem.rawHeadline || ''} ${realItem.snippet || ''}`);
-      const candidateBody = sanitizeArticleContent(synthesized.content);
+      const editorPass = await evaluateChiefEditorDraft({
+        synthesized,
+        realItem,
+        desk,
+        marketContextNote,
+        apiKey,
+        editorialMemory
+      });
+      if (!editorPass.ok) {
+        const heldTitle = cleanHeadline(synthesized.title || realItem.rawHeadline);
+        console.log(`  [CHIEF EDITOR HOLD] ${editorPass.reason}: ${heldTitle}`);
+        heldDrafts.push({
+          title: heldTitle,
+          desk: desk.slug,
+          reason: editorPass.reason,
+          sourceUrl: realItem.sourceUrl,
+          heldAt: new Date().toISOString()
+        });
+        editorialOutcomes.push({
+          deskSlug: desk.slug,
+          verdict: 'HOLD',
+          reason: editorPass.reason,
+          scores: editorPass.reviewRecord?.scores,
+          sourceUrl: realItem.sourceUrl,
+          sourceName: realItem.sourceName
+        });
+        continue;
+      }
+
+      const reviewedDraft = editorPass.draft || synthesized;
+      const headlineText = cleanHeadline(reviewedDraft.title || realItem.rawHeadline);
+      const candidateBody = sanitizeArticleContent(reviewedDraft.content);
       const gateCheck = verifyArticleClaimsAndSource({
         headlineText,
         cleanBody: candidateBody,
-        takeaways: synthesized.takeaways || [],
+        takeaways: reviewedDraft.takeaways || [],
         realItem,
         marketContextNote
       });
       if (!gateCheck.ok) {
         console.log(`  [GATE HOLD] ${gateCheck.reason}: ${headlineText}`);
+        heldDrafts.push({
+          title: headlineText,
+          desk: desk.slug,
+          reason: gateCheck.reason,
+          sourceUrl: realItem.sourceUrl,
+          heldAt: new Date().toISOString()
+        });
+        editorialOutcomes.push({
+          deskSlug: desk.slug,
+          verdict: 'HOLD',
+          reason: gateCheck.reason,
+          scores: editorPass.reviewRecord?.scores,
+          sourceUrl: realItem.sourceUrl,
+          sourceName: realItem.sourceName
+        });
         continue;
+      }
+
+      const outcomeRecord = {
+        deskSlug: desk.slug,
+        title: headlineText,
+        verdict: editorPass.verdict || 'APPROVE',
+        reason: editorPass.reviewRecord?.notes || '',
+        scores: editorPass.reviewRecord?.scores,
+        sourceUrl: realItem.sourceUrl,
+        sourceName: realItem.sourceName
+      };
+      editorialOutcomes.push(outcomeRecord);
+      if (outcomeRecord.verdict === 'REVISE') {
+        revisedOutcomes.push(outcomeRecord);
       }
 
       totalCount++;
@@ -1354,7 +1698,7 @@ async function main() {
         headlineText,
         desk.slug,
         usedImagesInEdition,
-        synthesized.imageQueries || []
+        reviewedDraft.imageQueries || synthesized.imageQueries || []
       );
       const img = imageSet.heroUrl;
       const cleanBody = injectInlineFigures(candidateBody, imageSet.inline);
@@ -1363,15 +1707,15 @@ async function main() {
       const isTrending = desk.isTrendingDesk || j === 0 || totalCount <= 8;
       if (isTrending) trendingCount++;
 
-      const seoKeywords = extractSeoKeywords(headlineText, desk.name, synthesized.seoKeywords || []);
+      const seoKeywords = extractSeoKeywords(headlineText, desk.name, reviewedDraft.seoKeywords || synthesized.seoKeywords || []);
       const publishedIso = (realItem.date instanceof Date && !isNaN(realItem.date))
         ? realItem.date.toISOString()
         : new Date().toISOString();
-      const cleanSub = cleanHtml(synthesized.subtitle);
+      const cleanSub = cleanHtml(reviewedDraft.subtitle);
 
       const article = {
         id: `art-live-${Date.now()}-${totalCount}`,
-        slug: slugify(synthesized.title || realItem.rawHeadline),
+        slug: slugify(reviewedDraft.title || realItem.rawHeadline),
         isLead: isLead,
         isTrending: isTrending,
         clickScore: realItem.clickScore || 75,
@@ -1393,12 +1737,12 @@ async function main() {
         },
         date: todayStr,
         publishedIso: publishedIso,
-        readTime: synthesized.readTime || '5 min read',
+        readTime: reviewedDraft.readTime || synthesized.readTime || '5 min read',
         image: img,
         inlineImages: imageSet.inline,
         caption: `TRINITY9 · ${desk.name} Desk`,
         tags: seoKeywords,
-        takeaways: (synthesized.takeaways || []).map(t => cleanHtml(t)),
+        takeaways: (reviewedDraft.takeaways || []).map(t => cleanHtml(t)),
         content: cleanBody,
         verifiedSourceEvent: cleanHeadline(realItem.rawHeadline),
         sourceAttribution: {
@@ -1410,8 +1754,11 @@ async function main() {
           url: realItem.sourceUrl,
           publishedIso,
           checkedFigures: gateCheck.checkedFigures || [],
+          deskStandard: DESK_EDITORIAL_STANDARDS[desk.slug] || DESK_EDITORIAL_STANDARDS.default,
           addedContext: marketContextNote ? 'Primary reporting paired with live market telemetry and structured takeaways' : 'Structured synthesis with source attribution and key takeaways',
-          editorialWorkflow: 'ai-assisted-with-claim-gate'
+          editorialWorkflow: 'ai-two-pass-chief-editor-plus-claim-gate',
+          chiefEditorReview: editorPass.reviewRecord || undefined,
+          humanReviewed: false
         }
       };
 
@@ -1429,10 +1776,30 @@ async function main() {
     fs.mkdirSync(dataDir, { recursive: true });
   }
 
+  recordEditorialOutcomes(editorialMemory, editorialOutcomes);
+  await distillKnowledgeFromRun({
+    memory: editorialMemory,
+    heldDrafts,
+    revisedOutcomes,
+    publishedCount: allArticles.length,
+    apiKey: (!cliArgs['no-ai'] ? apiKey : null),
+    callGeminiJson
+  });
+  saveEditorialMemory(dataDir, editorialMemory);
+
+  if (heldDrafts.length > 0) {
+    const heldPath = path.join(dataDir, 'held-drafts.json');
+    let prevHeld = [];
+    try {
+      if (fs.existsSync(heldPath)) prevHeld = JSON.parse(fs.readFileSync(heldPath, 'utf8')) || [];
+    } catch { }
+    fs.writeFileSync(heldPath, JSON.stringify([...heldDrafts, ...prevHeld].slice(0, 50), null, 2), 'utf8');
+  }
+
   if (allArticles.length === 0) {
     const existingFile = path.join(dataDir, 'daily-edition.json');
     if (fs.existsSync(existingFile)) {
-      console.warn('\n⚠️ Generation produced 0 new articles. Preserving existing daily edition.');
+      console.warn('\n⚠️ Generation produced 0 new articles. Preserving existing daily edition (editorial memory updated).');
       process.exit(0);
     } else {
       console.error('\n❌ No articles could be generated.');
@@ -1444,6 +1811,7 @@ async function main() {
   const seenSlugs = new Set();
   const mergedArticles = [];
   for (const article of [...allArticles, ...existingArticles]) {
+    if (!hasValidSourceAttribution(article)) continue;
     const key = article.slug || article.id;
     if (!key || seenSlugs.has(key)) continue;
     seenSlugs.add(key);
@@ -1784,7 +2152,7 @@ function generateSeoFiles(articles, desks, newArticles = articles) {
   </article>
   <footer style="margin-top:2.5rem;padding-top:1rem;border-top:1px solid var(--border-subtle);display:flex;justify-content:space-between;flex-wrap:wrap;gap:0.5rem;font-size:0.8rem;color:var(--text-muted);">
     <span>&copy; 2026 TRINITY9 &middot; Made with <span aria-label="love" style="color:#c8102e;">&#10084;&#65039;</span> in India</span>
-    <span><a href="https://x.com/Trinity9labs" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:none;">@Trinity9labs on X</a> &middot; <a href="/archive.html" style="color:inherit;text-decoration:none;">Archive</a> &middot; <a href="/disclaimer.html" style="color:inherit;text-decoration:none;">Disclaimer</a> &middot; <a href="/" style="color:var(--text-primary,#f4f4f5);text-decoration:none;">Back to Top News &rarr;</a></span>
+    <span><a href="https://x.com/Trinity9labs" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:none;">@Trinity9labs on X</a> &middot; <a href="/archive.html" style="color:inherit;text-decoration:none;">Archive</a> &middot; <a href="/privacy.html#consent" style="color:inherit;text-decoration:none;">Privacy</a> &middot; <a href="/disclaimer.html" style="color:inherit;text-decoration:none;">Disclaimer</a> &middot; <a href="/" style="color:var(--text-primary,#f4f4f5);text-decoration:none;">Back to Top News &rarr;</a></span>
   </footer>
 </body>
 </html>`;
@@ -1874,6 +2242,7 @@ ${items.map(a => {
       <a href="/sensex.html" style="color:var(--text-primary);text-decoration:none;">BSE SENSEX</a>
       <a href="/wealth.html" style="color:var(--text-primary);text-decoration:none;">Real Wealth</a>
       <a href="/#/data" style="color:var(--text-primary);text-decoration:none;">World Money Flow</a>
+      <a href="/privacy.html#consent" style="color:var(--text-muted);text-decoration:none;">Privacy</a>
       <a href="/about.html" style="color:var(--text-muted);text-decoration:none;">About</a>
     </nav>
   </header>

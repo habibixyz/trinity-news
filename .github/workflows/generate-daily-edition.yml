@@ -48,7 +48,7 @@ jobs:
         run: |
           git config --local user.name "github-actions[bot]"
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/daily-edition.json data/daily-edition-index.json data/daily-edition-meta.json data/live-telemetry.json sitemap.xml news-sitemap.xml rss.xml archive.html index.html news/
+          git add data/daily-edition.json data/daily-edition-index.json data/daily-edition-meta.json data/live-telemetry.json data/editorial-memory.json data/held-drafts.json sitemap.xml news-sitemap.xml rss.xml archive.html index.html news/
           if ! git diff --staged --quiet; then
             echo "Changes detected in daily edition. Committing and pushing..."
             git commit -m "chore(daily): publish fresh high-CTR edition & SEO sitemaps [skip ci]"

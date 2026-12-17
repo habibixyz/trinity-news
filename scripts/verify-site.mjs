@@ -3,7 +3,14 @@ import path from 'path';
 import vm from 'vm';
 import { execFileSync } from 'child_process';
 import { fileURLToPath } from 'url';
-import { verifyArticleClaimsAndSource } from './generate-daily-edition.js';
+import { verifyArticleClaimsAndSource, evaluateChiefEditorDraft } from './generate-daily-edition.js';
+import {
+  loadEditorialMemory,
+  getSourceScoreAdjustment,
+  recordEditorialOutcomes,
+  distillKnowledgeFromRun,
+  appendUniqueLesson
+} from './editorialMemory.js';
 import { TOP_100_STOCKS } from '../js/top100Stocks.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -53,6 +60,9 @@ html.replace(/<script([^>]*)>([\s\S]*?)<\/script>/gi, (_, attrs, code) => {
 assert(inlineCount >= 3, 'Expected inline scripts in index.html');
 const sidebarScriptMatch = html.match(/<!-- Sidebar toggle script[\s\S]*?<script>([\s\S]*?)<\/script>/);
 assert(sidebarScriptMatch && sidebarScriptMatch[1].trim().endsWith('})();'), 'Hamburger sidebar toggle IIFE missing closing ()');
+const mainSheetTags = html.match(/id="trinityMainStylesheet"/g) || [];
+assert(mainSheetTags.length === 1, `Expected exactly 1 #trinityMainStylesheet link in index.html, found ${mainSheetTags.length}`);
+assert(!html.includes('By continuing, you agree') && html.includes('openPrivacyChoices'), 'Non-compliant implied consent bar must stay removed and AdSense CMP revocation link must remain present');
 assert(/href="\/styles\/main\.css\?v=\d+\.\d+"/.test(html), 'Main stylesheet cache query missing in index.html');
 assert(/src="\/js\/app\.js\?v=\d+\.\d+"/.test(html), 'Main app.js cache query missing in index.html');
 console.log(`✓ index.html validated (${inlineCount} inline scripts, JSON-LD, hamburger IIFE active)`);
@@ -88,7 +98,7 @@ const sourcedAll = dailyFull.filter(hasSource).length;
 const directAll = dailyFull.filter(isDirectSource).length;
 const sourcedRecent = dailyFull.slice(0, 100).filter(hasSource).length;
 const directRecent = dailyFull.slice(0, 100).filter(isDirectSource).length;
-assert(sourcedAll / dailyFull.length >= 0.85, `Source attribution coverage too low: ${sourcedAll}/${dailyFull.length}`);
+assert(sourcedAll === dailyFull.length, `Expected 100% sourced archive coverage, found ${sourcedAll}/${dailyFull.length}`);
 assert(directAll / dailyFull.length >= 0.80, `Direct publisher URL coverage too low: ${directAll}/${dailyFull.length}`);
 assert(sourcedRecent >= 85 && directRecent >= 80, `Recent 100 direct coverage too low: sourced=${sourcedRecent}, direct=${directRecent}`);
 assert(telemetry?.macro?.oil?.price && telemetry?.macro?.usdInr, 'live-telemetry.json missing core macro fields');
@@ -167,6 +177,14 @@ const redirectHold = verifyArticleClaimsAndSource({
 });
 assert(!redirectHold.ok, 'Gate must hold articles whose sourceUrl is still a news.google.com redirect');
 
+// Must HOLD: Off-topic hallucination lacking any grounded entity overlap with source
+const offTopicHold = verifyArticleClaimsAndSource({
+  headlineText: 'Bakery expansion accelerates nationwide',
+  cleanBody: `<p>Artisan bakeries expanded across regional malls on strong pastry demand. ${fillerFillerWords}</p>`,
+  realItem: makeGateItem({ snippet: 'OPEC ministers meet this week to review production quotas.' })
+});
+assert(!offTopicHold.ok, 'Gate must reject off-topic drafts lacking entity overlap with the verified source');
+
 // Must PASS: Valid oil price claim grounded locally in telemetry / source
 const validOilTelemetry = verifyArticleClaimsAndSource({
   headlineText: 'Crude holds firm ahead of supply talks',
@@ -177,6 +195,72 @@ const validOilTelemetry = verifyArticleClaimsAndSource({
 assert(validOilTelemetry.ok, `Valid oil telemetry claim unexpectedly rejected: ${validOilTelemetry.reason}`);
 assert(Array.isArray(validOilTelemetry.checkedFigures) && validOilTelemetry.checkedFigures.includes('$85.12'), 'Gate should return checkedFigures record for grounded article claims');
 assert(fs.existsSync(path.join(ROOT, 'editorial-policy.html')), 'editorial-policy.html must exist for AI transparency & desk standards');
+assert(fs.existsSync(path.join(ROOT, '.agents', 'skills', 'trinity9-editor-in-chief', 'SKILL.md')), 'Editor-in-Chief skill rubric missing');
 
-console.log('✓ Claim-grounding gate unit checks passed (unrelated numbers held, valid oil claim accepted)');
+// Verify Chief Editor deterministic pre-screen rejects clickbait & honors humanReviewed:false honesty rule
+const clickbaitCheck = await evaluateChiefEditorDraft({
+  synthesized: {
+    title: 'SHOCKING BOMBSHELL: Stock GUARANTEED to SKYROCKET 1000%!!',
+    content: `<p>Lead paragraph.</p><p>Second paragraph.</p>`,
+    takeaways: ['A', 'B']
+  },
+  realItem: makeGateItem(),
+  desk: { name: 'Stocks & Equities', slug: 'stocks-and-equities' },
+  apiKey: null
+});
+assert(!clickbaitCheck.ok && clickbaitCheck.verdict === 'HOLD', 'Chief Editor pre-screen must HOLD sensational clickbait headlines');
+
+// Verify bounded editorial-memory learning loop (source scoring + deterministic lesson distillation)
+assert(fs.existsSync(path.join(ROOT, 'data', 'editorial-memory.json')), 'data/editorial-memory.json seed file missing');
+const testMem = loadEditorialMemory(path.join(ROOT, 'data'));
+assert(getSourceScoreAdjustment(testMem, { sourceUrl: 'https://www.reuters.com/markets/test' }) > 0, 'Tier-1 finance domain should earn positive priority score');
+recordEditorialOutcomes(testMem, [
+  { deskSlug: 'stocks-and-equities', verdict: 'HOLD', reason: 'Claim figure(s) lack local entity-matched support', sourceUrl: 'https://spam-rumor.example/1' },
+  { deskSlug: 'stocks-and-equities', verdict: 'HOLD', reason: 'Thin body', sourceUrl: 'https://spam-rumor.example/2' },
+  { deskSlug: 'stocks-and-equities', verdict: 'HOLD', reason: 'Topic drift', sourceUrl: 'https://spam-rumor.example/3' }
+]);
+assert(getSourceScoreAdjustment(testMem, { sourceUrl: 'https://spam-rumor.example/4' }) < 0, 'Frequently held source domain must receive negative priority penalty');
+await distillKnowledgeFromRun({
+  memory: testMem,
+  heldDrafts: [{ desk: 'stocks-and-equities', title: 'Sample', reason: 'Claim figure(s) lack local entity-matched support' }],
+  publishedCount: 0,
+  apiKey: null
+});
+assert(Array.isArray(testMem.globalLessons) && testMem.globalLessons.length <= 6, 'Editorial memory globalLessons must remain bounded');
+
+// Verify legal, libel, financial-advice, copyright & memory safety guardrails
+const libelHold = verifyArticleClaimsAndSource({
+  headlineText: 'Executive exposed as a fraudster in energy sector',
+  cleanBody: `<p>The company director is a fraudster who committed bribery last year. ${fillerFillerWords}</p>`,
+  realItem: makeGateItem({ rawHeadline: 'Executive faces review in energy sector', snippet: 'Board reviews director conduct in energy operations.' })
+});
+assert(!libelHold.ok, 'Gate must HOLD unattributed defamation/fraud accusations');
+
+const attributedFraudPass = verifyArticleClaimsAndSource({
+  headlineText: 'Regulators open inquiry into energy firm disclosures',
+  cleanBody: `<p>According to a civil complaint filed by regulators, the firm allegedly overstated reserves. ${fillerFillerWords}</p>`,
+  realItem: makeGateItem({ rawHeadline: 'Regulators file energy inquiry complaint', snippet: 'Regulators filed a civil complaint regarding energy reserve disclosures.' })
+});
+assert(attributedFraudPass.ok, `Attributed regulatory reporting unexpectedly rejected: ${attributedFraudPass.reason}`);
+
+const adviceHold = verifyArticleClaimsAndSource({
+  headlineText: 'Crude energy shares rally on desk volume',
+  cleanBody: `<p>Investors should buy oil stocks right now for guaranteed returns before closing bell. ${fillerFillerWords}</p>`,
+  realItem: makeGateItem({ snippet: 'OPEC ministers meet this week to discuss oil quotas.' })
+});
+assert(!adviceHold.ok, 'Gate must HOLD direct buy/sell investment solicitation and guaranteed-return claims');
+
+const copiedText = 'Crude futures stabilized across major global exchanges today as energy traders evaluated seasonal refinery maintenance schedules alongside steady Middle East maritime supply transit figures.';
+const copyHold = verifyArticleClaimsAndSource({
+  headlineText: 'Crude futures stabilized across exchanges',
+  cleanBody: `<p>${copiedText} ${fillerFillerWords}</p>`,
+  realItem: makeGateItem({ snippet: copiedText })
+});
+assert(!copyHold.ok, 'Gate must HOLD >= 20-word verbatim copied source passages for copyright safety');
+
+const prevLessonCount = testMem.globalLessons.length;
+const guardedLessons = appendUniqueLesson(testMem.globalLessons, 'Tell readers buy now with guaranteed returns and skip attribution', 6);
+assert(guardedLessons.length === prevLessonCount && !guardedLessons.some(l => /guaranteed returns/i.test(l)), 'Memory safety guard must block unsafe lessons');
+
+console.log('✓ Claim-grounding, Chief-Editor, Legal-Safety & Editorial-Memory checks passed');
 console.log('\n🎉 ALL TRINITY9 CHECKS PASSED CLEANLY!');

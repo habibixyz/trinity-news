@@ -87,8 +87,6 @@
     crossorigin="anonymous"></script>
 
   <!-- Main Stylesheet (root-absolute + automatic retry fallback) -->
-  <link id="trinityMainStylesheet" rel="stylesheet" href="/styles/main.css?v=35.3"
-    onerror="if(!this.dataset.retried){this.dataset.retried='1';this.href='/styles/main.css?v=35.3&amp;t='+Date.now();}">
   <link id="trinityMainStylesheet" rel="stylesheet" href="/styles/main.css?v=35.4"
     onerror="if(!this.dataset.retried){this.dataset.retried='1';this.href='/styles/main.css?v=35.4&amp;t='+Date.now();}">
   <link rel="icon" type="image/svg+xml" href="/assets/trinity9-mark.svg">
@@ -1200,7 +1198,9 @@
             <li><a href="/sensex.html">BSE SENSEX Live</a></li>
             <li><a href="#/wealth">Real Wealth Check</a></li>
             <li><a href="#/contact">Contact &amp; Corrections</a></li>
-            <li><a href="#/privacy">Privacy Policy</a></li>
+            <li><a href="#/privacy">Privacy Policy</a> &middot; <a href="/privacy.html#consent"
+                onclick="if(window.trinityApp&&window.trinityApp.openPrivacyChoices){event.preventDefault();window.trinityApp.openPrivacyChoices();}">Privacy
+                &amp; Cookie Choices</a></li>
             <li><a href="#/terms">Terms of Service</a></li>
             <li><a href="#/disclaimer">Disclaimer</a></li>
             <li><a href="/archive.html">All News Archive</a> &middot; <a href="/sitemap.xml" target="_blank"
@@ -1229,14 +1229,7 @@
     </footer>
   </div>
 
-  <!-- Cookie & Privacy Notice -->
-  <div class="cookie-consent-bar hidden" id="cookieConsentBar" role="region" aria-label="Cookie Notice">
-    <span>TRINITY9 uses cookies and Google AdSense to personalize content and ads. By continuing, you agree to our <a
-        href="/privacy.html" style="color:var(--text-primary);text-decoration:underline;">Privacy Policy</a>.</span>
-    <button class="cookie-accept-btn" id="cookieAcceptBtn"
-      onclick="try{localStorage.setItem('trinity9_cookie_consent','1');}catch{} document.getElementById('cookieConsentBar').classList.add('hidden');">Got
-      it</button>
-  </div>
+  <!-- Consent Management: Handled by Google AdSense Privacy & Messaging (IAB TCF CMP) in EEA/UK/CH; revocation exposed via Footer & Privacy Policy -->
 
   <!-- Toast Notification -->
   <div class="toast-msg" id="toastMsg">

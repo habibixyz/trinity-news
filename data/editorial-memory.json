@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-17T00:43:39.273Z",
+  "totalCycles": 0,
+  "globalLessons": [
+    "Always separate reported facts from analytical implication (\"Why It Matters\") and avoid repeating the headline across three paragraphs.",
+    "Name the specific filing, central bank statement, exchange notice, or brokerage firm behind every numerical or forecast claim.",
+    "Reject vague filler conclusions (\"remains to be seen\", \"as investors navigate\") in favor of concrete upcoming catalysts or dates."
+  ],
+  "deskLessons": {
+    "stocks-and-equities": [
+      "Anchor equity movers to specific EPS/revenue surprises, guidance changes, or named brokerage notes with ticker context."
+    ],
+    "indian-markets": [
+      "Connect Dalal Street index or sector moves directly to NIFTY 50 / SENSEX, INR, RBI liquidity, or FII/DII flows only when relevant."
+    ],
+    "macro-and-banking": [
+      "Explain the transmission mechanism between inflation prints, central bank guidance, bond yields, and credit markets."
+    ]
+  },
+  "deskStats": {},
+  "sourceStats": {},
+  "recentRuns": []
+}
