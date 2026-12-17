@@ -5,6 +5,9 @@ import { fileURLToPath } from 'url';
 import { spawn } from 'child_process';
 import { refreshTelemetry, readCachedTelemetry, fetchLiveChartSeries } from './scripts/telemetryUpdater.js';
 import { fetchAllowedRssFeed } from './api/wire.js';
+import mcpHandler from './api/mcp.js';
+import wealthHandler from './api/wealth.js';
+import { readMarketAnomalies, detectMarketAnomalies } from './scripts/anomalyWatcher.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -91,6 +94,42 @@ function checkAutonomousRefresh() {
 const server = http.createServer((req, res) => {
   const urlParts = req.url.split('?');
   const urlPath = urlParts[0];
+
+  const adaptServerlessRes = (rawRes) => {
+    rawRes.status = (code) => {
+      rawRes.statusCode = code;
+      return rawRes;
+    };
+    rawRes.json = (data) => {
+      if (!rawRes.headersSent) rawRes.setHeader('Content-Type', 'application/json; charset=utf-8');
+      rawRes.end(JSON.stringify(data));
+      return rawRes;
+    };
+    rawRes.send = (data) => {
+      rawRes.end(data);
+      return rawRes;
+    };
+    return rawRes;
+  };
+
+  if (urlPath === '/api/mcp') {
+    mcpHandler(req, adaptServerlessRes(res));
+    return;
+  }
+
+  if (urlPath === '/api/wealth') {
+    req.query = Object.fromEntries(new URLSearchParams(urlParts[1] || ''));
+    wealthHandler(req, adaptServerlessRes(res));
+    return;
+  }
+
+  if (urlPath === '/api/anomalies') {
+    res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' });
+    const tel = readCachedTelemetry();
+    const snap = tel ? detectMarketAnomalies(tel) : readMarketAnomalies();
+    res.end(JSON.stringify(snap));
+    return;
+  }
 
   // API Route: Live Institutional Telemetry (24/7 auto-updated)
   if (urlPath === '/api/telemetry') {

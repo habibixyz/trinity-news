@@ -30,6 +30,7 @@ import {
   recordEditorialOutcomes,
   distillKnowledgeFromRun
 } from './editorialMemory.js';
+import { detectMarketAnomalies, writeMarketAnomalies } from './anomalyWatcher.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -280,7 +281,7 @@ const DESKS = [
     feedUrls: [
       'https://search.cnbc.com/rs/search/combinedlist/view.xml?partnerId=wrss01&id=10000664',
       'https://feeds.content.dowjones.io/public/rss/mw_topstories',
-      'https://www.investing.com/rss/news_25.rss',
+      'https://www.sec.gov/cgi-bin/browse-edgar?action=getcurrent&type=8-K&company=&dateb=&owner=include&count=20&output=atom',
       'https://www.livemint.com/rss/markets'
     ],
     query: 'wall+street+sp500+nasdaq+stocks+earnings+nyse+equities',
@@ -301,6 +302,7 @@ const DESKS = [
     name: 'Macro & Banking',
     slug: 'macro-and-banking',
     feedUrls: [
+      'https://www.federalreserve.gov/feeds/press_all.xml',
       'https://search.cnbc.com/rs/search/combinedlist/view.xml?partnerId=wrss01&id=20910258',
       'https://feeds.bbci.co.uk/news/business/rss.xml',
       'https://feeds.content.dowjones.io/public/rss/mw_topstories'
@@ -324,6 +326,7 @@ const DESKS = [
     slug: 'indian-markets',
     feedUrls: [
       'https://www.livemint.com/rss/markets',
+      'https://www.rbi.org.in/pressreleases_rss.xml',
       'https://www.livemint.com/rss/companies',
       'https://www.livemint.com/rss/money'
     ],
@@ -457,8 +460,10 @@ const DESKS = [
     name: 'Policy & Rate Cuts',
     slug: 'policy-and-ratecuts',
     feedUrls: [
+      'https://www.federalreserve.gov/feeds/press_all.xml',
+      'https://www.rbi.org.in/pressreleases_rss.xml',
       'https://search.cnbc.com/rs/search/combinedlist/view.xml?partnerId=wrss01&id=20910258',
-      'https://www.investing.com/rss/news_95.rss'
+      'https://www.ecb.europa.eu/rss/press.html'
     ],
     query: 'central+bank+interest+rates+monetary+policy+fomc+rbi+ecb',
     author: {
@@ -750,13 +755,49 @@ function isDeskMismatch(desk, headline, snippet) {
   return false;
 }
 
-// Scrape helper for any RSS feed or query (fetches candidate pool & picks highest-importance stories without cross-desk or semantic duplicates)
-async function scrapeNewsItems(desk, limit = 6, globalSeenHeadlines = new Set(), globalSeenTokenSets = [], editorialMemory = null) {
+/**
+ * Parse both standard RSS <item> and Atom <entry> (SEC EDGAR, Federal Reserve, etc.) into normalized items.
+ */
+export function parseFeedXmlEntries(xml = '') {
+  const rssItems = String(xml).match(/<item\b[^>]*>[\s\S]*?<\/item>/gi) || [];
+  const atomEntries = String(xml).match(/<entry\b[^>]*>[\s\S]*?<\/entry>/gi) || [];
+  const blocks = [...rssItems, ...atomEntries];
+
+  return blocks.map(raw => {
+    const titleMatch = raw.match(/<title[^>]*>([\s\S]*?)<\/title>/i);
+    const rssLinkMatch = raw.match(/<link>([\s\S]*?)<\/link>/i);
+    const atomLinkMatch = raw.match(/<link[^>]+href=["']([^"']+)["'][^>]*>/i);
+    const descMatch = raw.match(/<(?:description|summary|content)[^>]*>([\s\S]*?)<\/(?:description|summary|content)>/i);
+    const pubMatch = raw.match(/<(?:pubDate|updated|published)[^>]*>([\s\S]*?)<\/(?:pubDate|updated|published)>/i);
+
+    const rawTitle = titleMatch ? titleMatch[1] : '';
+    const linkRaw = (rssLinkMatch ? rssLinkMatch[1] : (atomLinkMatch ? atomLinkMatch[1] : ''))
+      .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/gi, '$1')
+      .replace(/&amp;/g, '&')
+      .trim();
+
+    return {
+      raw,
+      rawTitle,
+      desc: descMatch ? descMatch[1] : '',
+      itemLink: linkRaw,
+      pubDateStr: pubMatch ? pubMatch[1].replace(/<[^>]*>/g, '').trim() : ''
+    };
+  });
+}
+
+// Scrape helper for any RSS/Atom feed or query (fetches candidate pool & picks highest-importance stories without cross-desk or semantic duplicates)
+async function scrapeNewsItems(desk, limit = 6, globalSeenHeadlines = new Set(), globalSeenTokenSets = [], editorialMemory = null, anomalyQueries = []) {
   const seenHeadlines = new Set();
   const candidates = [];
   const poolLimit = Math.max(limit * 4, 28);
 
   const urlsToTry = [];
+  if (Array.isArray(anomalyQueries) && anomalyQueries.length > 0) {
+    for (const aq of anomalyQueries.slice(0, 2)) {
+      urlsToTry.push(`https://news.google.com/rss/search?q=${encodeURIComponent(aq)}&hl=en-US&gl=US&ceid=US:en`);
+    }
+  }
   if (desk.feedUrls && desk.feedUrls.length > 0) {
     urlsToTry.push(...desk.feedUrls);
   }
@@ -768,30 +809,26 @@ async function scrapeNewsItems(desk, limit = 6, globalSeenHeadlines = new Set(),
   for (const url of urlsToTry) {
     if (candidates.length >= poolLimit) break;
     try {
+      const headers = /sec\.gov/i.test(url)
+        ? { 'User-Agent': 'TRINITY9 EditorialBot/3.0 (tanizcoldz@gmail.com)', 'Accept': 'application/atom+xml, application/xml, text/xml' }
+        : { 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) TRINITY/3.0' };
       const res = await fetch(url, {
         signal: AbortSignal.timeout(8000),
-        headers: { 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) TRINITY/3.0' }
+        headers
       });
       if (!res.ok) continue;
 
       const xml = await res.text();
-      const itemMatches = xml.match(/<item>[\s\S]*?<\/item>/g) || [];
+      const entries = parseFeedXmlEntries(xml);
 
       let feedCount = 0;
-      for (const rawItem of itemMatches) {
+      for (const entry of entries) {
         if (candidates.length >= poolLimit || feedCount >= perFeedLimit) break;
         feedCount++;
 
-        const titleMatch = rawItem.match(/<title>([\s\S]*?)<\/title>/);
-        const linkMatch = rawItem.match(/<link>([\s\S]*?)<\/link>/);
-        const descMatch = rawItem.match(/<description>([\s\S]*?)<\/description>/);
-        const pubMatch = rawItem.match(/<pubDate>([\s\S]*?)<\/pubDate>/);
-
-        const rawTitle = titleMatch ? titleMatch[1] : '';
-        const headline = cleanHeadline(rawTitle);
-        const snippet = cleanHtml(descMatch ? descMatch[1] : '');
-        const itemLink = linkMatch ? linkMatch[1].replace(/<!\[CDATA\[([\s\S]*?)\]\]>/gi, '$1').replace(/&amp;/g, '&').trim() : '';
-        const pubInfo = extractPublisherInfo(rawItem, rawTitle, itemLink);
+        const headline = cleanHeadline(entry.rawTitle);
+        const snippet = cleanHtml(entry.desc);
+        const pubInfo = extractPublisherInfo(entry.raw, entry.rawTitle, entry.itemLink);
 
         if (!headline || headline.length < 24) continue;
         if (isLowQualityOrSpam(headline, snippet)) continue;
@@ -802,13 +839,13 @@ async function scrapeNewsItems(desk, limit = 6, globalSeenHeadlines = new Set(),
         seenHeadlines.add(normKey);
         globalSeenTokenSets.push(extractHeadlineTokens(headline));
 
-        const pubDate = pubMatch ? new Date(pubMatch[1]) : new Date();
+        const pubDate = entry.pubDateStr ? new Date(entry.pubDateStr) : new Date();
 
         const candidate = {
           rawHeadline: headline,
           normKey,
           snippet: snippet.slice(0, 450),
-          link: itemLink,
+          link: entry.itemLink,
           sourceName: pubInfo.publisher,
           sourceUrl: pubInfo.url,
           date: pubDate,
@@ -1140,10 +1177,38 @@ const DESK_EDITORIAL_STANDARDS = {
   default: 'State clearly what happened, who confirmed it, which numbers matter, and what tangible milestone comes next.'
 };
 
-async function callGeminiJson({ apiKey, prompt, temperature = 0.45, validate }) {
+export const geminiRunTracker = {
+  maxCalls: Math.max(5, parseInt(process.env.GEMINI_RUN_CALL_CAP, 10) || 65),
+  calls: 0,
+  successes: 0,
+  quotaHits: 0,
+  skippedByCap: 0,
+  hardQuotaStop: false,
+  reset(cap = Math.max(5, parseInt(process.env.GEMINI_RUN_CALL_CAP, 10) || 65)) {
+    this.maxCalls = cap;
+    this.calls = 0;
+    this.successes = 0;
+    this.quotaHits = 0;
+    this.skippedByCap = 0;
+    this.hardQuotaStop = false;
+  }
+};
+
+export async function callGeminiJson({ apiKey, prompt, temperature = 0.45, validate, maxRetries = 2 }) {
+  if (!apiKey) return null;
+  if (geminiRunTracker.hardQuotaStop || geminiRunTracker.calls >= geminiRunTracker.maxCalls) {
+    geminiRunTracker.skippedByCap++;
+    return null;
+  }
+
   const models = ['gemini-3.5-flash-lite', 'gemini-3.8-flash'];
   for (const model of models) {
-    for (let attempt = 0; attempt < 3; attempt++) {
+    for (let attempt = 0; attempt < maxRetries; attempt++) {
+      if (geminiRunTracker.hardQuotaStop || geminiRunTracker.calls >= geminiRunTracker.maxCalls) {
+        geminiRunTracker.skippedByCap++;
+        return null;
+      }
+      geminiRunTracker.calls++;
       try {
         const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`;
         const res = await fetch(url, {
@@ -1161,8 +1226,13 @@ async function callGeminiJson({ apiKey, prompt, temperature = 0.45, validate }) 
         });
 
         if (res.status === 429 || res.status === 503) {
+          geminiRunTracker.quotaHits++;
           const errText = await res.text().catch(() => '');
-          if (/exceeded your current quota/i.test(errText)) break;
+          if (/exceeded your current quota|quota.*exhausted/i.test(errText) || geminiRunTracker.quotaHits >= 4) {
+            geminiRunTracker.hardQuotaStop = true;
+            console.warn('🛑 Gemini quota threshold reached for this run — halting further API retries safely.');
+            return null;
+          }
           await new Promise(r => setTimeout(r, 2000 * (attempt + 1)));
           continue;
         }
@@ -1174,12 +1244,13 @@ async function callGeminiJson({ apiKey, prompt, temperature = 0.45, validate }) 
           const cleaned = rawText.trim().replace(/^```json\s*/i, '').replace(/^```\s*/i, '').replace(/\s*```$/i, '').trim();
           const parsed = JSON.parse(cleaned);
           if (!validate || validate(parsed)) {
+            geminiRunTracker.successes++;
             return parsed;
           }
         }
         break;
       } catch {
-        if (attempt < 2) await new Promise(r => setTimeout(r, 1500));
+        if (attempt + 1 < maxRetries) await new Promise(r => setTimeout(r, 1200));
       }
     }
   }
@@ -1510,8 +1581,9 @@ async function main() {
   const dataDir = path.join(ROOT_DIR, 'data');
   const liveTelemetry = loadLiveTelemetrySnapshot(dataDir);
   const editorialMemory = loadEditorialMemory(dataDir);
+  const anomaliesSnap = liveTelemetry ? writeMarketAnomalies(detectMarketAnomalies(liveTelemetry), path.join(dataDir, 'market-anomalies.json')) : { anomalies: [] };
   if (liveTelemetry) {
-    console.log(`📈 Live telemetry loaded (${liveTelemetry.updatedAt || 'active'}) for market-aware reporting.`);
+    console.log(`📈 Live telemetry loaded (${liveTelemetry.updatedAt || 'active'}) · ${anomaliesSnap.anomalies.length} market anomaly trigger(s).`);
   }
   console.log(`🧠 Editorial memory loaded (cycles=${editorialMemory.totalCycles || 0}, globalLessons=${(editorialMemory.globalLessons || []).length}).`);
   const outputPath = path.join(dataDir, 'daily-edition.json');
@@ -1585,6 +1657,7 @@ async function main() {
   const heldDrafts = [];
   const editorialOutcomes = [];
   const revisedOutcomes = [];
+  geminiRunTracker.reset();
   const usedImagesInEdition = new Set(existingArticles.map(a => a.image).filter(Boolean));
   const globalSeenHeadlines = new Set();
   const globalSeenTokenSets = [];
@@ -1602,11 +1675,21 @@ async function main() {
   let trendingCount = 0;
   const deskSummary = [];
 
+  if (cliArgs.movers) {
+    const moverDesks = new Set(['trending', 'stocks-and-equities', 'indian-markets', 'energy-and-commodities', 'crypto-and-digital-assets']);
+    targetDesks = DESKS.filter(d => moverDesks.has(d.slug));
+  }
+
   for (let i = 0; i < targetDesks.length; i++) {
     const desk = targetDesks[i];
     console.log(`[${i + 1}/${targetDesks.length}] Scanning live wire for: ${desk.name}...`);
 
-    const realNewsItems = await scrapeNewsItems(desk, desk.articleCount, globalSeenHeadlines, globalSeenTokenSets, editorialMemory);
+    const deskAnomalyQueries = (anomaliesSnap.anomalies || [])
+      .filter(a => a.deskSlug === desk.slug || (desk.slug === 'trending' && a.severity === 'HIGH'))
+      .slice(0, 2)
+      .map(a => `${a.name} ${a.symbol.replace(/\.NS$/i, '')} stock news`);
+
+    const realNewsItems = await scrapeNewsItems(desk, desk.articleCount, globalSeenHeadlines, globalSeenTokenSets, editorialMemory, deskAnomalyQueries);
     console.log(`    ↳ Found ${realNewsItems.length} verified real breaking events.`);
 
     let deskArticlesCount = 0;
@@ -1854,6 +1937,14 @@ async function main() {
     newArticlesAdded: allArticles.length,
     trendingCount: mergedArticles.filter(a => a.isTrending).length,
     desks: deskSummary,
+    geminiTrace: {
+      callsUsed: geminiRunTracker.calls,
+      maxCallsCap: geminiRunTracker.maxCalls,
+      successes: geminiRunTracker.successes,
+      quotaHits: geminiRunTracker.quotaHits,
+      skippedByCap: geminiRunTracker.skippedByCap,
+      hardQuotaStop: geminiRunTracker.hardQuotaStop
+    },
     generator: 'TRINITY Autonomous Real-World Ingestion & Synthesis Engine v3.0'
   };
   fs.writeFileSync(metaPath, JSON.stringify(metadata, null, 2), 'utf8');
@@ -1863,6 +1954,7 @@ async function main() {
 
   console.log('\n================================================================================');
   console.log(`✅ SUCCESS: Published ${allArticles.length} new articles (${mergedArticles.length} total in rolling archive)!`);
+  console.log(`📊 Gemini Quota Trace: calls=${geminiRunTracker.calls}/${geminiRunTracker.maxCalls}, ok=${geminiRunTracker.successes}, quotaHits=${geminiRunTracker.quotaHits}, skippedByCap=${geminiRunTracker.skippedByCap}`);
   console.log(`🔥 Breaking Wire Dispatches: ${trendingCount} top stories prioritized.`);
   console.log(`🔍 SEO Auto-Updated: sitemap.xml, news-sitemap.xml, and rss.xml`);
   console.log(`📁 File: ${outputPath}`);

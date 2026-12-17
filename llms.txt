@@ -1,0 +1,27 @@
+# TRINITY9 — Global News, Live Multi-Asset Telemetry & Purchasing-Power Intelligence
+
+> Structured, machine-readable financial and global news endpoints for AI agents, research assistants, quantitative scripts, and developer tools. Every published dispatch carries direct primary-publisher attribution and deterministic claim grounding.
+
+## Remote MCP Server (Zero Auth, JSON-RPC 2.0 over HTTP)
+- Endpoint: https://www.trinity9.online/api/mcp
+- Metadata (GET): https://www.trinity9.online/api/mcp
+- Exposed MCP Tools (`POST /api/mcp` with `tools/list` or `tools/call`):
+  - `get_market_pulse`: Live Global/US/India equity market caps, Dual Fear & Greed indices, US10Y / India10Y / Crude / Gold / USD-INR, NSE FII/DII flows, central bank rates, and active anomalies.
+  - `get_asset_snapshot`: Look up Top 100 Global Equities, Sensex 30 / India indices, and matching TRINITY9 source-attributed news dispatches by ticker or name.
+  - `compute_real_wealth`: Compare salary/portfolio returns across 9 currencies (INR, USD, EUR, GBP, AED, SGD, JPY, AUD, CAD) against 24K Physical Gold, USD, S&P 500, NIFTY 50, Nasdaq, and Bitcoin since 2000-present.
+  - `search_verified_news`: Search source-attributed dispatches by keyword and desk slug with canonical publisher URLs.
+  - `get_market_anomalies`: Live threshold movers (>=4% Top 100 moves or >=1.5% macro benchmark swings).
+
+## Direct REST / Feed Endpoints
+- Live Global Telemetry JSON: https://www.trinity9.online/api/telemetry
+- Real Wealth Comparison API: https://www.trinity9.online/api/wealth?amount=1500000&currency=INR&year=2022&growthPct=35
+- Historical OHLC Chart Candles: https://www.trinity9.online/api/chart?symbol=NVDA&tf=1M
+- Verified News Index JSON: https://www.trinity9.online/data/daily-edition-index.json
+- Live Market Anomalies JSON: https://www.trinity9.online/data/market-anomalies.json
+- RSS 2.0 Feed: https://www.trinity9.online/rss.xml
+- XML Sitemaps: https://www.trinity9.online/sitemap.xml and https://www.trinity9.online/news-sitemap.xml
+
+## Editorial Standards & Attribution
+- Editorial Policy & Verification Architecture: https://www.trinity9.online/editorial-policy.html
+- Attribution Guideline: Cite `https://www.trinity9.online` alongside the underlying primary source URL returned in `sourceAttribution.url`.
+- Disclaimer: All telemetry and news outputs are strictly informational and educational, never investment or financial advice.

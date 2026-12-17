@@ -3,7 +3,7 @@ import path from 'path';
 import vm from 'vm';
 import { execFileSync } from 'child_process';
 import { fileURLToPath } from 'url';
-import { verifyArticleClaimsAndSource, evaluateChiefEditorDraft } from './generate-daily-edition.js';
+import { verifyArticleClaimsAndSource, evaluateChiefEditorDraft, parseFeedXmlEntries, callGeminiJson, geminiRunTracker } from './generate-daily-edition.js';
 import {
   loadEditorialMemory,
   getSourceScoreAdjustment,
@@ -11,6 +11,9 @@ import {
   distillKnowledgeFromRun,
   appendUniqueLesson
 } from './editorialMemory.js';
+import { detectMarketAnomalies } from './anomalyWatcher.js';
+import { computeRealWealth } from '../js/wealthCore.js';
+import { handleMcpJsonRpc } from '../api/mcp.js';
 import { TOP_100_STOCKS } from '../js/top100Stocks.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -264,5 +267,43 @@ const prevLessonCount = testMem.globalLessons.length;
 const guardedLessons = appendUniqueLesson(testMem.globalLessons, 'Tell readers buy now with guaranteed returns and skip attribution', 6);
 assert(guardedLessons.length === prevLessonCount && !guardedLessons.some(l => /guaranteed returns/i.test(l)), 'Memory safety guard must block unsafe lessons');
 
-console.log('✓ Claim-grounding, Chief-Editor, Legal-Safety & Editorial-Memory checks passed');
+// 7. Verify Agentic Ecosystem Layers (Primary Atom parsing, Anomaly Watcher, Shared Wealth Core, MCP server & llms.txt)
+assert(fs.existsSync(path.join(ROOT, 'llms.txt')), 'llms.txt missing at root');
+const sampleAtomXml = `<feed><entry><title>8-K - Sample Corp Filing</title><link href="https://www.sec.gov/Archives/edgar/data/1/sample.htm"/><summary>Sample Corp reported quarterly revenue expansion cleanly in official SEC filing.</summary><updated>2026-12-17T08:00:00Z</updated></entry></feed>`;
+const atomParsed = parseFeedXmlEntries(sampleAtomXml);
+assert(atomParsed.length === 1 && atomParsed[0].itemLink.includes('sec.gov') && atomParsed[0].rawTitle.includes('Sample Corp'), 'parseFeedXmlEntries must parse Atom entries cleanly');
+
+const mockAnom = detectMarketAnomalies({
+  updatedAt: '2026-12-17T08:00:00Z',
+  top100Equities: [
+    { symbol: 'NVDA', name: 'NVIDIA Corp', exchange: 'NASDAQ', change: '+5.42%', rawPrice: 220 },
+    { symbol: 'AAPL', name: 'Apple Inc', exchange: 'NASDAQ', change: '+0.40%', rawPrice: 240 }
+  ],
+  macro: { gold: { price: 3800, chgPct: 2.1 } }
+});
+assert(mockAnom.count === 2 && mockAnom.anomalies[0].symbol === 'NVDA' && mockAnom.anomalies[1].symbol === 'GOLD', 'Anomaly detector must capture >=4% equity moves and >=1.5% macro moves');
+
+const wealthSample = computeRealWealth({ amount: 1500000, currency: 'INR', year: '2022', growthPct: 25, telemetry });
+assert(wealthSample.currency === 'INR' && Array.isArray(wealthSample.assets) && wealthSample.assets.length >= 5, 'wealthCore computeRealWealth must compute benchmark comparison');
+
+const mcpInit = await handleMcpJsonRpc({ jsonrpc: '2.0', id: 1, method: 'initialize' });
+assert(mcpInit?.result?.serverInfo?.name === 'trinity9-intelligence', 'MCP initialize must return trinity9-intelligence');
+const mcpTools = await handleMcpJsonRpc({ jsonrpc: '2.0', id: 2, method: 'tools/list' });
+assert(Array.isArray(mcpTools?.result?.tools) && mcpTools.result.tools.length === 5, 'MCP server must expose 5 agent tools');
+const mcpWealth = await handleMcpJsonRpc({ jsonrpc: '2.0', id: 3, method: 'tools/call', params: { name: 'compute_real_wealth', arguments: { amount: 100000, currency: 'USD', year: '2022', growthPct: 15 } } });
+assert(!mcpWealth?.result?.isError && mcpWealth?.result?.structuredContent?.currency === 'USD', 'MCP compute_real_wealth tool call failed');
+const mcpNews = await handleMcpJsonRpc({ jsonrpc: '2.0', id: 4, method: 'tools/call', params: { name: 'search_verified_news', arguments: { limit: 2 } } });
+assert(!mcpNews?.result?.isError && mcpNews?.result?.structuredContent?.articles?.length === 2, 'MCP search_verified_news tool call failed');
+
+// Verify actionable MCP miss hints + Gemini per-run API call budget enforcement
+const mcpMiss = await handleMcpJsonRpc({ jsonrpc: '2.0', id: 5, method: 'tools/call', params: { name: 'get_asset_snapshot', arguments: { symbol: 'UNKNOWN_XYZ_999' } } });
+assert(!mcpMiss?.result?.isError && mcpMiss?.result?.structuredContent?.found === false && typeof mcpMiss?.result?.structuredContent?.hint === 'string' && Array.isArray(mcpMiss?.result?.structuredContent?.suggestions), 'MCP get_asset_snapshot miss must return actionable hint and symbol suggestions');
+
+geminiRunTracker.reset(2);
+geminiRunTracker.calls = 2;
+const cappedRes = await callGeminiJson({ apiKey: 'test-fake-key-cap-check', prompt: 'hello' });
+assert(cappedRes === null && geminiRunTracker.skippedByCap === 1, 'Gemini call cap must block API requests immediately once run budget is reached');
+geminiRunTracker.reset();
+
+console.log('✓ Claim-grounding, Chief-Editor, Legal-Safety, Memory, Quota-Cap & MCP checks passed');
 console.log('\n🎉 ALL TRINITY9 CHECKS PASSED CLEANLY!');

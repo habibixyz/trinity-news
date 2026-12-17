@@ -18,6 +18,7 @@ import fs from 'fs';
 import os from 'os';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import { detectMarketAnomalies, writeMarketAnomalies } from './anomalyWatcher.js';
 import { TOP_100_STOCKS } from '../js/top100Stocks.js';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -1529,6 +1530,7 @@ export async function refreshTelemetry({ force = false, maxAgeMs = 120_000 } = {
         fs.mkdirSync(DATA_DIR, { recursive: true });
       }
       fs.writeFileSync(TELEMETRY_FILE, JSON.stringify(payload, null, 2), 'utf8');
+      writeMarketAnomalies(detectMarketAnomalies(payload));
     } catch {
       try { fs.writeFileSync(TMP_TELEMETRY_FILE, JSON.stringify(payload, null, 2), 'utf8'); } catch { }
     }

@@ -1,5 +1,8 @@
 User-agent: *
 Allow: /
 
+# Machine-readable AI agent & MCP guide:
+# https://www.trinity9.online/llms.txt
+
 Sitemap: https://www.trinity9.online/sitemap.xml
 Sitemap: https://www.trinity9.online/news-sitemap.xml

@@ -40,10 +40,14 @@
 - **Honest Authorship (`humanReviewed`):** Automated dispatches are credited to **TRINITY Editorial Desk**, explicitly marked `humanReviewed: false` unless manually reviewed and approved (`node scripts/generate-daily-edition.js --approve=<slug>`), and documented under [`/editorial-policy.html`](/editorial-policy.html).
 - **Chronological & Editorial Labels:** Trending and wire badges reflect feed timing and editorial desk selection rather than invented popularity or velocity metrics.
 
-### 3. Scheduling & Telemetry Stack
+### 3. Primary Sources, Anomaly Triggers, MCP Ecosystem & Scheduling
+- **Primary Filings + Wire Ingestion (`scripts/generate-daily-edition.js`):** Parses both RSS `<item>` and Atom `<entry>` feeds across primary sources (SEC EDGAR 8-K, Federal Reserve, RBI Press Releases, ECB) alongside verified news wires.
+- **Market Anomaly Trigger (`scripts/anomalyWatcher.js`):** Automatically detects `>= 4%` Top 100 moves and `>= 1.5%` index/commodity swings into `data/market-anomalies.json` (exposed at `/api/anomalies` and triggered via `npm run generate:movers`).
+- **Agent Ecosystem (`/api/mcp`, `/api/wealth`, `/llms.txt`):** Read-only remote Model Context Protocol (MCP) JSON-RPC server allowing external AI agents (Claude, ChatGPT, Cursor, quant bots) to query live telemetry, Top 100 asset snapshots, Real Wealth purchasing power, anomalies, and `100%` direct-sourced news.
+- **Founder 2-Minute Daily Digest (`npm run digest`):** Highlights flagship dispatches for optional human sign-off (`--approve=<slug>`), active anomalies, recent held drafts, and distilled lessons.
 - **GitHub Actions (`.github/workflows/generate-daily-edition.yml`):** Runs on a 6-hour schedule (`0 0,6,12,18 * * *`).
 - **Telemetry Updater (`scripts/telemetryUpdater.js`):** Pulls live quotes, global/India benchmarks, Fear & Greed gauges, macro yields, ETF turnover, and Top 100 equities into `data/live-telemetry.json`.
-- **Pre-Deploy Verification (`npm test`):** Runs `scripts/verify-site.mjs` to validate JS syntax, `index.html` integrity, SPA hydration/source-link invariants, `100%` sourced archive integrity, secret hygiene, and claim-gate unit tests.
+- **Pre-Deploy Verification (`npm test`):** Runs `scripts/verify-site.mjs` to validate JS syntax, `index.html` integrity, SPA hydration/source-link invariants, `100%` direct-sourced archive integrity, secret hygiene, claim/legal/editor gates, and MCP tool calls.
 - **Client Sync (`js/app.js`):** Polls `data/daily-edition-meta.json` and hot-swaps new dispatches seamlessly in memory.
 
 ---
@@ -56,6 +60,12 @@ npm start
 
 # Run pre-push integrity & regression checks
 npm test
+
+# Inspect 2-minute daily founder digest (anomalies + sign-off queue + memory)
+npm run digest
+
+# Scan live market anomalies (>=4% equity / >=1.5% macro movers)
+npm run anomalies
 
 # Generate a full scheduled edition across desks
 npm run generate
