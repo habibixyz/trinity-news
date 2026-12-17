@@ -14,6 +14,7 @@ import {
 import { detectMarketAnomalies } from './anomalyWatcher.js';
 import { computeRealWealth } from '../js/wealthCore.js';
 import { handleMcpJsonRpc } from '../api/mcp.js';
+import anomaliesHandler from '../api/anomalies.js';
 import { TOP_100_STOCKS } from '../js/top100Stocks.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -304,6 +305,17 @@ geminiRunTracker.calls = 2;
 const cappedRes = await callGeminiJson({ apiKey: 'test-fake-key-cap-check', prompt: 'hello' });
 assert(cappedRes === null && geminiRunTracker.skippedByCap === 1, 'Gemini call cap must block API requests immediately once run budget is reached');
 geminiRunTracker.reset();
+
+let anomStatus = 0;
+let anomPayload = null;
+const mockRes = {
+  setHeader() {},
+  status(code) { anomStatus = code; return this; },
+  json(data) { anomPayload = data; return this; },
+  end() { return this; }
+};
+await anomaliesHandler({ method: 'GET', query: { limit: '2' } }, mockRes);
+assert(anomStatus === 200 && anomPayload && Array.isArray(anomPayload.anomalies) && anomPayload.anomalies.length <= 2, 'api/anomalies handler must return 200 JSON with bounded anomalies array');
 
 console.log('✓ Claim-grounding, Chief-Editor, Legal-Safety, Memory, Quota-Cap & MCP checks passed');
 console.log('\n🎉 ALL TRINITY9 CHECKS PASSED CLEANLY!');

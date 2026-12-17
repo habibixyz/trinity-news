@@ -7,7 +7,7 @@ import { refreshTelemetry, readCachedTelemetry, fetchLiveChartSeries } from './s
 import { fetchAllowedRssFeed } from './api/wire.js';
 import mcpHandler from './api/mcp.js';
 import wealthHandler from './api/wealth.js';
-import { readMarketAnomalies, detectMarketAnomalies } from './scripts/anomalyWatcher.js';
+import anomaliesHandler from './api/anomalies.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -124,10 +124,8 @@ const server = http.createServer((req, res) => {
   }
 
   if (urlPath === '/api/anomalies') {
-    res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' });
-    const tel = readCachedTelemetry();
-    const snap = tel ? detectMarketAnomalies(tel) : readMarketAnomalies();
-    res.end(JSON.stringify(snap));
+    req.query = Object.fromEntries(new URLSearchParams(urlParts[1] || ''));
+    anomaliesHandler(req, adaptServerlessRes(res));
     return;
   }
 
