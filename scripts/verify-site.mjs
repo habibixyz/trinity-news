@@ -99,7 +99,9 @@ const directAll = dailyFull.filter(isDirectSource).length;
 const sourcedRecent = dailyFull.slice(0, 100).filter(hasSource).length;
 const directRecent = dailyFull.slice(0, 100).filter(isDirectSource).length;
 assert(sourcedAll === dailyFull.length, `Expected 100% sourced archive coverage, found ${sourcedAll}/${dailyFull.length}`);
-assert(directAll / dailyFull.length >= 0.80, `Direct publisher URL coverage too low: ${directAll}/${dailyFull.length}`);
+assert(directAll === dailyFull.length, `Expected 100% direct publisher URLs (no Google News redirects), found ${directAll}/${dailyFull.length}`);
+const thinArchive = dailyFull.filter(a => String(a?.content || '').replace(/<[^>]*>/g, ' ').trim().split(/\s+/).filter(Boolean).length < 240);
+assert(thinArchive.length === 0, `${thinArchive.length} archive articles are still under 240 words`);
 assert(sourcedRecent >= 85 && directRecent >= 80, `Recent 100 direct coverage too low: sourced=${sourcedRecent}, direct=${directRecent}`);
 assert(telemetry?.macro?.oil?.price && telemetry?.macro?.usdInr, 'live-telemetry.json missing core macro fields');
 assert(Array.isArray(TOP_100_STOCKS) && TOP_100_STOCKS.length === 100 && TOP_100_STOCKS.every(s => s && s.symbol && s.name && Number.isFinite(s.rawPrice) && s.rawPrice > 0), 'TOP_100_STOCKS seed list invalid or incomplete');
@@ -140,7 +142,7 @@ if (fs.existsSync(envPath)) {
 console.log('✓ Secret hygiene check passed');
 
 // 6. Verify publication claim-grounding gate rules cleanly
-const fillerFillerWords = Array.from({ length: 165 }, () => 'energy').join(' ');
+const fillerFillerWords = Array.from({ length: 265 }, () => 'energy').join(' ');
 const makeGateItem = (overrides = {}) => ({
   sourceUrl: 'https://www.reuters.com/markets/commodities/sample-oil-report/',
   sourceName: 'Reuters',

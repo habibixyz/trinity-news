@@ -1,0 +1,58 @@
+[
+  {
+    "title": "Wall Street Issues Wildly Mixed Forecasts for 2027",
+    "desk": "stocks-and-equities",
+    "reason": "Chief Editor AI pass held story (The draft violates our strict stocks desk standard by lacking specific broker names, ticker contexts, and concrete upcoming catalysts, leaning too heavily on generic AI framing.)",
+    "sourceUrl": "https://www.msn.com/en-us/money/top-stocks/wall-street-is-sending-mixed-messages-of-alarming-doom-and-massive-gains/ar-AA2jFvdE",
+    "heldAt": "2026-12-17T08:19:27.505Z"
+  },
+  {
+    "title": "Micron Reports Earnings As Wall Street Focuses On Future Demand",
+    "desk": "macro-and-banking",
+    "reason": "Claim figure(s) lack local entity-matched support in source/telemetry: 1.30%, 4.895%",
+    "sourceUrl": "https://www.marketwatch.com/story/microns-earnings-report-is-expected-to-show-major-growth-but-wall-street-is-jittery-beea1707?mod=mw_rss_topstories",
+    "heldAt": "2026-12-17T08:19:33.336Z"
+  },
+  {
+    "title": "Sensex and Nifty Slide as RBI Rate Hike and FII Outflows Hit Dalal Street",
+    "desk": "indian-markets",
+    "reason": "Chief Editor AI pass held story (The draft contains severe chronological contradictions between the draft's older index numbers (Nifty 22,359) and the verified live market snapshot (Nifty 25,666), and improperly mixes historical source dates with current desk constraints.)",
+    "sourceUrl": "https://www.livemint.com/market/stock-market-news/stock-market-crash-terrible-thursday-for-sensex-nifty-as-over-rs-7-lakh-cr-investors-wealth-eroded-what-went-wrong-11791442321941.html",
+    "heldAt": "2026-12-17T08:19:58.580Z"
+  },
+  {
+    "title": "Venezuela's Oil and Mining Sectors Face Infrastructure Hurdles",
+    "desk": "energy-and-commodities",
+    "reason": "Chief Editor AI pass held story (The source text provided is corrupted with HTML boilerplate and CSS code, leaving virtually no substantive reporting on Venezuela's oil and mining sectors to anchor a legitimate FT/Bloomberg-style article.)",
+    "sourceUrl": "https://www.thehindubusinessline.com/news/world/venezuelas-oil-and-mining-sectors-large-potential-weak-infrastructure/article70472758.ece",
+    "heldAt": "2026-12-17T08:20:38.570Z"
+  },
+  {
+    "title": "Finland’s Debt Projected to Approach 100% of GDP by 2031",
+    "desk": "banking-and-fintech",
+    "reason": "Chief Editor AI pass held story (The raw source facts are completely empty, yet the draft fabricates specific details like a publication date of December 17, 2026, violating our desk standards and factual integrity requirements.)",
+    "sourceUrl": "https://www.investing.com/news/economic-indicators/finlands-debt-seen-nearing-100-of-gdp-by-2031-93CH-5091833",
+    "heldAt": "2026-12-17T08:22:40.073Z"
+  },
+  {
+    "title": "Bangko Sentral ng Pilipinas Raises Benchmark Rate to 5.75%",
+    "desk": "banking-and-fintech",
+    "reason": "Chief Editor AI pass held story (The verified source facts are entirely empty, yet the draft invents specific monetary policy details and dates attributed to a secondary aggregator without a direct primary bank filing or regulator notice.)",
+    "sourceUrl": "https://www.investing.com/news/economic-indicators/philippine-central-bank-raises-rate-to-575-in-fifth-hike-93CH-5091742",
+    "heldAt": "2026-12-17T08:22:41.156Z"
+  },
+  {
+    "title": "Crude Oil Inventories Drop Sharply Defying Forecasts",
+    "desk": "policy-and-ratecuts",
+    "reason": "Chief Editor AI pass held story (The source facts provided are empty, yet the draft fabricates specific claims about a sharp crude inventory drop reported by investing.com on a specific future date.)",
+    "sourceUrl": "https://www.investing.com/news/economic-indicators/crude-oil-inventories-drop-sharply-defying-forecasts-93CH-5090510",
+    "heldAt": "2026-12-17T08:22:48.395Z"
+  },
+  {
+    "title": "U.S. Business Inventories Hold Steady in Latest Census Bureau Release",
+    "desk": "policy-and-ratecuts",
+    "reason": "Claim figure(s) lack local entity-matched support in source/telemetry: 1.30%",
+    "sourceUrl": "https://www.investing.com/news/economic-indicators/business-inventories-steady-matching-forecasts-and-previous-levels-93CH-5090440",
+    "heldAt": "2026-12-17T08:22:50.741Z"
+  }
+]

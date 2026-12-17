@@ -206,10 +206,22 @@ function slugify(text) {
 }
 
 function hasValidSourceAttribution(article) {
+  const url = String(article?.sourceAttribution?.url || '').trim();
   return Boolean(
     article?.sourceAttribution?.publisher
-    && /^https?:\/\//i.test(String(article?.sourceAttribution?.url || '').trim())
+    && /^https?:\/\//i.test(url)
+    && !/news\.google\.com/i.test(url)
   );
+}
+
+const CSS_OR_HTML_GARBAGE_RX = /(?:\{[^}]*:[^}]*\}|@media\s*\(|font-family\s*:|background-color\s*:|var\(--|<script\b|<style\b)/i;
+
+function hasUsableSourceContext(item) {
+  const url = String(item?.sourceUrl || item?.link || '').trim();
+  if (!url || !/^https?:\/\//i.test(url) || /news\.google\.com/i.test(url)) return false;
+  const ctx = cleanHtml(item?.fullContext || item?.snippet || '');
+  if (!ctx || ctx.length < 80 || CSS_OR_HTML_GARBAGE_RX.test(ctx)) return false;
+  return countPlainWords(ctx) >= 12;
 }
 
 // 17 Configured News & Market Intelligence Desks
@@ -843,18 +855,26 @@ async function scrapeNewsItems(desk, limit = 6, globalSeenHeadlines = new Set(),
       const html = await res.text();
       const paras = [...html.matchAll(/<p[^>]*>([\s\S]*?)<\/p>/gi)]
         .map(m => cleanHtml(m[1]))
-        .filter(t => t.length > 60 && !/cookie|subscribe|sign up|newsletter|copyright|all rights reserved|advertisement/i.test(t));
+        .filter(t => t.length > 60 && !CSS_OR_HTML_GARBAGE_RX.test(t) && !/cookie|subscribe|sign up|newsletter|copyright|all rights reserved|advertisement/i.test(t));
       if (paras.length > 0) {
         r.fullContext = paras.slice(0, 8).join(' ').slice(0, 2200);
       }
     } catch { }
   }));
 
-  if (results.length === 0) {
-    console.warn(`  [SCRAPER NOTE] No fresh unique wire items for ${desk.name}. Skipping desk instead of generating synthetic filler.`);
+  const usable = results.filter(r => {
+    const ok = hasUsableSourceContext(r);
+    if (!ok) {
+      console.log(`  [PRE-FILTER SKIP] Empty/CSS-garbled/redirect source before synthesis: ${r.rawHeadline}`);
+    }
+    return ok;
+  });
+
+  if (usable.length === 0) {
+    console.warn(`  [SCRAPER NOTE] No usable direct-source wire items for ${desk.name}. Skipping desk cleanly.`);
   }
 
-  return results;
+  return usable;
 }
 
 function loadLiveTelemetrySnapshot(dataDir) {
@@ -967,8 +987,8 @@ export function verifyArticleClaimsAndSource({ headlineText, cleanBody, takeaway
   }
   const plainBody = cleanHtml(cleanBody);
   const bodyWords = countPlainWords(plainBody);
-  if (bodyWords < 160) {
-    return { ok: false, reason: `Thin body (${bodyWords} words < 160 minimum)` };
+  if (bodyWords < 250) {
+    return { ok: false, reason: `Thin body (${bodyWords} words < 250 minimum)` };
   }
   if (SYNTHETIC_FILLER_RX.test(`${headlineText} ${plainBody}`)) {
     return { ok: false, reason: 'Matched disallowed synthetic/filler phrasing' };
@@ -1504,6 +1524,7 @@ async function main() {
         const cleaned = parsed.filter(a => {
           if (isAdSenseUnsafeOrExcluded(a)) return false;
           if (!hasValidSourceAttribution(a)) return false;
+          if (countPlainWords(cleanHtml(a.content)) < 240) return false;
           const normKey = String(a.title || '').toLowerCase().replace(/^[^:]+:\s*/, '').replace(/[^a-z0-9]/g, '').slice(0, 48);
           if (normKey && seenTitleNorm.has(normKey)) return false;
           if (normKey) seenTitleNorm.add(normKey);

@@ -1,15 +1,17 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-17T00:43:39.273Z",
-  "totalCycles": 0,
+  "updatedAt": "2026-12-17T08:24:54.622Z",
+  "totalCycles": 1,
   "globalLessons": [
     "Always separate reported facts from analytical implication (\"Why It Matters\") and avoid repeating the headline across three paragraphs.",
     "Name the specific filing, central bank statement, exchange notice, or brokerage firm behind every numerical or forecast claim.",
-    "Reject vague filler conclusions (\"remains to be seen\", \"as investors navigate\") in favor of concrete upcoming catalysts or dates."
+    "Reject vague filler conclusions (\"remains to be seen\", \"as investors navigate\") in favor of concrete upcoming catalysts or dates.",
+    "Zero-source hallucinations and empty source feeds must trigger immediate automated desk rejection before text generation begins."
   ],
   "deskLessons": {
     "stocks-and-equities": [
-      "Anchor equity movers to specific EPS/revenue surprises, guidance changes, or named brokerage notes with ticker context."
+      "Anchor equity movers to specific EPS/revenue surprises, guidance changes, or named brokerage notes with ticker context.",
+      "Mandate explicit broker names, ticker contexts, and upcoming catalysts for every equity forecast to prevent generic AI phrasing."
     ],
     "indian-markets": [
       "Connect Dalal Street index or sector moves directly to NIFTY 50 / SENSEX, INR, RBI liquidity, or FII/DII flows only when relevant."
@@ -18,7 +20,290 @@
       "Explain the transmission mechanism between inflation prints, central bank guidance, bond yields, and credit markets."
     ]
   },
-  "deskStats": {},
-  "sourceStats": {},
-  "recentRuns": []
+  "deskStats": {
+    "trending": {
+      "approved": 1,
+      "revised": 2,
+      "held": 0,
+      "scoreSamples": 3,
+      "avgFactual": 9,
+      "avgValueAdd": 8,
+      "avgClarity": 9,
+      "recentHoldReasons": []
+    },
+    "ai-and-frontier-tech": {
+      "approved": 1,
+      "revised": 2,
+      "held": 0,
+      "scoreSamples": 3,
+      "avgFactual": 9.33,
+      "avgValueAdd": 8.33,
+      "avgClarity": 9.33,
+      "recentHoldReasons": []
+    },
+    "stocks-and-equities": {
+      "approved": 0,
+      "revised": 0,
+      "held": 1,
+      "scoreSamples": 1,
+      "avgFactual": 8,
+      "avgValueAdd": 4,
+      "avgClarity": 7,
+      "recentHoldReasons": [
+        "Chief Editor AI pass held story (The draft violates our strict stocks desk standard by lacking specific broker names, ticker contexts, and c"
+      ]
+    },
+    "macro-and-banking": {
+      "approved": 0,
+      "revised": 0,
+      "held": 1,
+      "scoreSamples": 1,
+      "avgFactual": 10,
+      "avgValueAdd": 9,
+      "avgClarity": 10,
+      "recentHoldReasons": [
+        "Claim figure(s) lack local entity-matched support in source/telemetry: 1.30%, 4.895%"
+      ]
+    },
+    "indian-markets": {
+      "approved": 1,
+      "revised": 1,
+      "held": 1,
+      "scoreSamples": 3,
+      "avgFactual": 8.33,
+      "avgValueAdd": 8,
+      "avgClarity": 9,
+      "recentHoldReasons": [
+        "Chief Editor AI pass held story (The draft contains severe chronological contradictions between the draft's older index numbers (Nifty 22,35"
+      ]
+    },
+    "crypto-and-digital-assets": {
+      "approved": 3,
+      "revised": 0,
+      "held": 0,
+      "scoreSamples": 3,
+      "avgFactual": 10,
+      "avgValueAdd": 9,
+      "avgClarity": 10,
+      "recentHoldReasons": []
+    },
+    "energy-and-commodities": {
+      "approved": 0,
+      "revised": 0,
+      "held": 1,
+      "scoreSamples": 1,
+      "avgFactual": 3,
+      "avgValueAdd": 4,
+      "avgClarity": 4,
+      "recentHoldReasons": [
+        "Chief Editor AI pass held story (The source text provided is corrupted with HTML boilerplate and CSS code, leaving virtually no substantive "
+      ]
+    },
+    "private-equity-and-vc": {
+      "approved": 0,
+      "revised": 1,
+      "held": 0,
+      "scoreSamples": 1,
+      "avgFactual": 8,
+      "avgValueAdd": 7,
+      "avgClarity": 8,
+      "recentHoldReasons": []
+    },
+    "global-trade": {
+      "approved": 0,
+      "revised": 1,
+      "held": 0,
+      "scoreSamples": 1,
+      "avgFactual": 8,
+      "avgValueAdd": 7,
+      "avgClarity": 8,
+      "recentHoldReasons": []
+    },
+    "commercial-real-estate": {
+      "approved": 1,
+      "revised": 0,
+      "held": 0,
+      "scoreSamples": 0,
+      "avgFactual": null,
+      "avgValueAdd": null,
+      "avgClarity": null,
+      "recentHoldReasons": []
+    },
+    "banking-and-fintech": {
+      "approved": 0,
+      "revised": 0,
+      "held": 2,
+      "scoreSamples": 2,
+      "avgFactual": 3,
+      "avgValueAdd": 4,
+      "avgClarity": 4.5,
+      "recentHoldReasons": [
+        "Chief Editor AI pass held story (The verified source facts are entirely empty, yet the draft invents specific monetary policy details and da",
+        "Chief Editor AI pass held story (The raw source facts are completely empty, yet the draft fabricates specific details like a publication dat"
+      ]
+    },
+    "policy-and-ratecuts": {
+      "approved": 0,
+      "revised": 0,
+      "held": 2,
+      "scoreSamples": 2,
+      "avgFactual": 5.5,
+      "avgValueAdd": 5.5,
+      "avgClarity": 6,
+      "recentHoldReasons": [
+        "Claim figure(s) lack local entity-matched support in source/telemetry: 1.30%",
+        "Chief Editor AI pass held story (The source facts provided are empty, yet the draft fabricates specific claims about a sharp crude inventory"
+      ]
+    },
+    "india": {
+      "approved": 0,
+      "revised": 1,
+      "held": 0,
+      "scoreSamples": 1,
+      "avgFactual": 9,
+      "avgValueAdd": 8,
+      "avgClarity": 9,
+      "recentHoldReasons": []
+    },
+    "world": {
+      "approved": 0,
+      "revised": 1,
+      "held": 0,
+      "scoreSamples": 1,
+      "avgFactual": 9,
+      "avgValueAdd": 8,
+      "avgClarity": 9,
+      "recentHoldReasons": []
+    },
+    "cricket-and-sports": {
+      "approved": 1,
+      "revised": 0,
+      "held": 0,
+      "scoreSamples": 0,
+      "avgFactual": null,
+      "avgValueAdd": null,
+      "avgClarity": null,
+      "recentHoldReasons": []
+    },
+    "auto": {
+      "approved": 0,
+      "revised": 1,
+      "held": 0,
+      "scoreSamples": 1,
+      "avgFactual": 9,
+      "avgValueAdd": 8,
+      "avgClarity": 8,
+      "recentHoldReasons": []
+    },
+    "education-and-careers": {
+      "approved": 1,
+      "revised": 0,
+      "held": 0,
+      "scoreSamples": 1,
+      "avgFactual": 10,
+      "avgValueAdd": 9,
+      "avgClarity": 10,
+      "recentHoldReasons": []
+    }
+  },
+  "sourceStats": {
+    "techcrunch.com": {
+      "approved": 2,
+      "revised": 2,
+      "held": 0,
+      "lastSeenAt": "2026-12-17T08:24:53.469Z"
+    },
+    "investing.com": {
+      "approved": 0,
+      "revised": 0,
+      "held": 4,
+      "lastSeenAt": "2026-12-17T08:24:53.470Z"
+    },
+    "bbc.co.uk": {
+      "approved": 0,
+      "revised": 3,
+      "held": 0,
+      "lastSeenAt": "2026-12-17T08:24:53.470Z"
+    },
+    "livemint.com": {
+      "approved": 1,
+      "revised": 1,
+      "held": 1,
+      "lastSeenAt": "2026-12-17T08:24:53.469Z"
+    },
+    "marketwatch.com": {
+      "approved": 0,
+      "revised": 1,
+      "held": 1,
+      "lastSeenAt": "2026-12-17T08:24:53.469Z"
+    },
+    "cointelegraph.com": {
+      "approved": 2,
+      "revised": 0,
+      "held": 0,
+      "lastSeenAt": "2026-12-17T08:24:53.469Z"
+    },
+    "msn.com": {
+      "approved": 0,
+      "revised": 0,
+      "held": 1,
+      "lastSeenAt": "2026-12-17T08:24:53.469Z"
+    },
+    "coinfomania.com": {
+      "approved": 1,
+      "revised": 0,
+      "held": 0,
+      "lastSeenAt": "2026-12-17T08:24:53.469Z"
+    },
+    "thehindubusinessline.com": {
+      "approved": 0,
+      "revised": 0,
+      "held": 1,
+      "lastSeenAt": "2026-12-17T08:24:53.469Z"
+    },
+    "cnbc.com": {
+      "approved": 0,
+      "revised": 1,
+      "held": 0,
+      "lastSeenAt": "2026-12-17T08:24:53.470Z"
+    },
+    "jll.com": {
+      "approved": 1,
+      "revised": 0,
+      "held": 0,
+      "lastSeenAt": "2026-12-17T08:24:53.470Z"
+    },
+    "indianexpress.com": {
+      "approved": 0,
+      "revised": 1,
+      "held": 0,
+      "lastSeenAt": "2026-12-17T08:24:53.470Z"
+    },
+    "cricinfo.com": {
+      "approved": 1,
+      "revised": 0,
+      "held": 0,
+      "lastSeenAt": "2026-12-17T08:24:53.470Z"
+    },
+    "caranddriver.com": {
+      "approved": 0,
+      "revised": 1,
+      "held": 0,
+      "lastSeenAt": "2026-12-17T08:24:53.470Z"
+    },
+    "hindustantimes.com": {
+      "approved": 1,
+      "revised": 0,
+      "held": 0,
+      "lastSeenAt": "2026-12-17T08:24:53.470Z"
+    }
+  },
+  "recentRuns": [
+    {
+      "at": "2026-12-17T08:24:53.471Z",
+      "published": 19,
+      "revised": 10,
+      "held": 8
+    }
+  ]
 }
