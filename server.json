@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.habibixyz/trinity9-intelligence",
+  "title": "TRINITY9 Intelligence",
+  "description": "Live global equities, India markets, sourced news, anomalies & purchasing-power MCP server.",
+  "websiteUrl": "https://www.trinity9.online",
+  "repository": {
+    "url": "https://github.com/habibixyz/trinity-news",
+    "source": "github"
+  },
+  "version": "1.0.0",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://www.trinity9.online/api/mcp"
+    }
+  ]
+}
