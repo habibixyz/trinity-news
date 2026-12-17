@@ -1,0 +1,9 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "rewrites": [
+    {
+      "source": "/api/mcp/.well-known/glama.json",
+      "destination": "/api/mcp?glama_claim=1"
+    }
+  ]
+}

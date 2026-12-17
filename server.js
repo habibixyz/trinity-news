@@ -112,7 +112,7 @@ const server = http.createServer((req, res) => {
     return rawRes;
   };
 
-  if (urlPath === '/api/mcp') {
+  if (urlPath === '/api/mcp' || urlPath === '/api/mcp/.well-known/glama.json') {
     mcpHandler(req, adaptServerlessRes(res));
     return;
   }

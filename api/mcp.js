@@ -351,6 +351,18 @@ export default async function handler(req, res) {
   }
 
   if (req.method === 'GET') {
+    const reqUrl = String(req.url || '');
+    if (
+      reqUrl.includes('.well-known/glama.json') ||
+      reqUrl.includes('glama_claim=1') ||
+      req.query?.glama_claim === '1'
+    ) {
+      return res.status(200).json({
+        $schema: 'https://glama.ai/mcp/schemas/connector.json',
+        claim: 'glama_claim_buzM67fwhiTq07-9mrgxk-gXwfonfiSe'
+      });
+    }
+
     return res.status(200).json({
       protocol: 'Model Context Protocol (JSON-RPC 2.0 over HTTP)',
       protocolVersion: MCP_PROTOCOL_VERSION,
