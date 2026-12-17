@@ -36,6 +36,7 @@ scratch/
 *.png
 !logo.png
 *.jpg
+!assets/trinity9-og-share.jpg
 *.jpeg
 *.webp
 *.gif

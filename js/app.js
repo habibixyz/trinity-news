@@ -545,7 +545,7 @@ class TrinityMarketsApp {
     const {
       title = 'TRINITY9 | Global Markets, Finance, India, Crypto, Tech & Sports',
       description = 'TRINITY9 delivers 24/7 global finance, markets, India, world, politics, crypto, stocks, tech, auto & sports coverage.',
-      image = 'https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?w=1200&auto=format&fit=crop&q=80',
+      image = 'https://www.trinity9.online/assets/trinity9-og-share.jpg',
       type = 'website',
       article = null,
       canonicalUrl = null

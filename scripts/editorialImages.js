@@ -74,21 +74,47 @@ export const TOPIC_RULES = [
     ]
   },
 
-  // 5. Artificial Intelligence, ChatGPT, OpenAI, Robotics & Automation
+  // 5. Artificial Intelligence Policy, Regulation & Lawsuits (courtroom / policy photography, never toy robots)
+  {
+    id: 'ai-regulation',
+    keywords: ['ftc', 'antitrust', 'lawsuit', 'sues', 'attorney general', 'attorneys general', 'state ags', 'settlement', 'coppa', 'senate hearing', 'congress', 'safety testing', 'pact', 'white house', 'legislation', 'inquiry', 'regulation', 'ban', 'privacy'],
+    images: [
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Courtroom_One_Gavel_-_Flickr_-_Joe_Gratz.jpg/1280px-Courtroom_One_Gavel_-_Flickr_-_Joe_Gratz.jpg',
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/Boone_County_Courthouse_Courtroom.jpg/1280px-Boone_County_Courthouse_Courtroom.jpg',
+      'https://images.unsplash.com/photo-1589829545856-d10d557cf95f?w=1200&auto=format&fit=crop&q=80',
+      'https://images.unsplash.com/photo-1541872703-74c5e44368f9?w=1200&auto=format&fit=crop&q=80',
+      'https://images.unsplash.com/photo-1555848962-6e79363ec58f?w=1200&auto=format&fit=crop&q=80',
+      'https://images.unsplash.com/photo-1521791136064-7986c2920216?w=1200&auto=format&fit=crop&q=80'
+    ]
+  },
+
+  // 5b. Humanoid Robotics & Physical Automation (strictly robotics hardware)
   {
     id: 'ai-robotics',
-    keywords: ['ai', 'artificial intelligence', 'chatgpt', 'openai', 'llm', 'anthropic', 'claude', 'gemini', 'grok', 'deepseek', 'copilot', 'algorithm', 'robot', 'robots', 'robotics', 'automation', 'agent', 'agents', 'model', 'models', 'generative ai', 'machine learning', 'neural'],
+    keywords: ['robot', 'robots', 'robotics', 'humanoid', 'optimus robot', 'boston dynamics', 'robotic arm'],
+    images: [
+      'https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=1200&auto=format&fit=crop&q=80',
+      'https://images.unsplash.com/photo-1581092160607-ee22621dd758?w=1200&auto=format&fit=crop&q=80',
+      'https://images.unsplash.com/photo-1620712943543-bcc4688e7485?w=1200&auto=format&fit=crop&q=80'
+    ]
+  },
+
+  // 5c. Frontier AI Software, LLMs, Agents & Enterprise Platforms (never matches bare "model" in cars)
+  {
+    id: 'ai-software',
+    keywords: ['ai', 'artificial intelligence', 'chatgpt', 'openai', 'llm', 'llms', 'anthropic', 'claude', 'gemini', 'grok', 'deepseek', 'copilot', 'ai model', 'ai models', 'language model', 'frontier model', 'foundation model', 'agent', 'agents', 'generative ai', 'machine learning', 'neural', 'ai search', 'smart glasses'],
     images: [
       'https://images.unsplash.com/photo-1620712943543-bcc4688e7485?w=1200&auto=format&fit=crop&q=80',
       'https://images.unsplash.com/photo-1677442136019-21780ecad995?w=1200&auto=format&fit=crop&q=80',
       'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=1200&auto=format&fit=crop&q=80',
-      'https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=1200&auto=format&fit=crop&q=80',
       'https://cdn.stocksnap.io/img-thumbs/960w/WUBMLJRYEK.jpg',
       'https://live.staticflickr.com/65535/55501059601_6bdc65e99d_b.jpg',
       'https://live.staticflickr.com/65535/55501146373_053b565cb9_b.jpg',
       'https://live.staticflickr.com/65535/55501058776_7516f290d7_b.jpg',
       'https://images.rawpixel.com/editor_1024/cHJpdmF0ZS9zdGF0aWMvaW1hZ2Uvd2Vic2l0ZS8yMDIyLTA0L2xyL3B4NzE4NTktaW1hZ2Uta3d2djc0czIuanBn.jpg',
-      'https://cdn.stocksnap.io/img-thumbs/960w/PUWNNLCU1C.jpg'
+      'https://cdn.stocksnap.io/img-thumbs/960w/PUWNNLCU1C.jpg',
+      'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=1200&auto=format&fit=crop&q=80',
+      'https://images.unsplash.com/photo-1544197150-b99a580bb7a8?w=1200&auto=format&fit=crop&q=80'
     ]
   },
 
@@ -104,16 +130,66 @@ export const TOPIC_RULES = [
     ]
   },
 
-  // 7. Tesla, Electric Vehicles, Automotive & Mobility
+  // 7a. EVs, Batteries, High-Voltage Charging & Tesla
+  {
+    id: 'auto-ev-charging',
+    keywords: ['ev', 'evs', 'electric vehicle', 'electric vehicles', 'electric car', 'battery', 'batteries', 'high-voltage', 'charging', 'charger', 'supercharger', 'tesla', 'model y', 'model 3', 'nissan leaf', 'rivian', 'byd', 'range-extended', 'hybrid', 'plug-in'],
+    images: [
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Zurich_Tesla_Supercharger_%28Ank_Kumar_Infosys_Limited%29_13.jpg/1280px-Zurich_Tesla_Supercharger_%28Ank_Kumar_Infosys_Limited%29_13.jpg',
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Electric_car_charging_station.jpg/1280px-Electric_car_charging_station.jpg',
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/2022.07.19_Fully_electric_car_Tesla_Model_3_Dual_motor_in_Tomasz%C3%B3w_Mazowiecki%2C_Poland_%281%29.jpg/1280px-2022.07.19_Fully_electric_car_Tesla_Model_3_Dual_motor_in_Tomasz%C3%B3w_Mazowiecki%2C_Poland_%281%29.jpg',
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Amsterdam_car_charging_station%2C_for_two_cars%2C_Oudezijds_Voorburgwal%2C_2_July_2014.jpg/1280px-Amsterdam_car_charging_station%2C_for_two_cars%2C_Oudezijds_Voorburgwal%2C_2_July_2014.jpg',
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Zurich_Tesla_Supercharger_%28Ank_Kumar_Infosys_Limited%29_23.jpg/1280px-Zurich_Tesla_Supercharger_%28Ank_Kumar_Infosys_Limited%29_23.jpg',
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/170329_electric_car_charger_on_saint-denis.jpg/1280px-170329_electric_car_charger_on_saint-denis.jpg',
+      'https://images.unsplash.com/photo-1536700503339-1e4b06520771?w=1200&auto=format&fit=crop&q=80',
+      'https://images.unsplash.com/photo-1560958089-b8a1929cea89?w=1200&auto=format&fit=crop&q=80'
+    ]
+  },
+
+  // 7b. SUVs, Off-Road, Pickups & Crossovers
+  {
+    id: 'auto-suv-offroad',
+    keywords: ['suv', 'suvs', 'crossover', 'off-road', 'offroad', 'trail', 'trailsport', 'pickup', 'truck', 'cybertruck', '4x4', 'awd', 'scout', 'pilot', 'bronco', 'defender', 'wrangler', 'glc', 'glc53'],
+    images: [
+      'https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?w=1200&auto=format&fit=crop&q=80',
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Driving_off-road_along_the_cold_coast_%28Unsplash%29.jpg/1280px-Driving_off-road_along_the_cold_coast_%28Unsplash%29.jpg',
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Off_Road_SUV_on_snowy_mountain_%28Unsplash%29.jpg/1280px-Off_Road_SUV_on_snowy_mountain_%28Unsplash%29.jpg',
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Moscow%2C_Toyota_Frontlander%2C_Aug_2025_01.jpg/1280px-Moscow%2C_Toyota_Frontlander%2C_Aug_2025_01.jpg',
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Nissan_Terrano_II_3-door_black.JPG/1280px-Nissan_Terrano_II_3-door_black.JPG',
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Icelandic_offroad_vehicle_in_Reykjavik.JPG/1280px-Icelandic_offroad_vehicle_in_Reykjavik.JPG',
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/2024_Tesla_Cybertruck%2C_Moab_02.jpg/1280px-2024_Tesla_Cybertruck%2C_Moab_02.jpg'
+    ]
+  },
+
+  // 7c. Classic, Retro & Collector Cars
+  {
+    id: 'auto-classic-retro',
+    keywords: ['retro', 'classic', 'vintage', 'roadster', '1960s', '1970s', '1980s', 'datsun', 'proto-miata', 'miata', 'bring a trailer', 'collector', 'restomod', 'mustang'],
+    images: [
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Ford_Mustang_1980_Fastback.jpg/1280px-Ford_Mustang_1980_Fastback.jpg',
+      'https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=1200&auto=format&fit=crop&q=80',
+      'https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=1200&auto=format&fit=crop&q=80',
+      'https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=1200&auto=format&fit=crop&q=80'
+    ]
+  },
+
+  // 7d. Broad Automotive, Sedans, Automakers & Future Mobility
   {
     id: 'automotive',
-    keywords: ['tesla', 'flying car', 'electric vehicle', 'ev', 'bev', 'suv', 'sedan', 'robotaxi', 'autonomous', 'automotive', 'supercharger', 'rivian', 'byd', 'car', 'cars', 'nissan', 'audi', 'bmw', 'ford', 'mercedes', 'voyah', 'motorcycle', 'mottu', 'uber'],
+    keywords: ['flying car', 'sedan', 'coupe', 'hatchback', 'robotaxi', 'autonomous', 'automotive', 'car', 'cars', 'vehicle', 'vehicles', 'nissan', 'audi', 'bmw', 'ford', 'mercedes', 'amg', 'honda', 'toyota', 'porsche', 'skyline', 'voyah', 'motorcycle', 'mottu', 'uber', 'motor1', 'dealership', 'automaker'],
     images: [
-      'https://images.unsplash.com/photo-1560958089-b8a1929cea89?w=1200&auto=format&fit=crop&q=80',
-      'https://images.unsplash.com/photo-1536700503339-1e4b06520771?w=1200&auto=format&fit=crop&q=80',
+      'https://upload.wikimedia.org/wikipedia/commons/9/97/Renault_Megane_Sedan_2007.jpg',
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Highway_40_ND.jpg/1280px-Highway_40_ND.jpg',
       'https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=1200&auto=format&fit=crop&q=80',
       'https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=1200&auto=format&fit=crop&q=80',
-      'https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=1200&auto=format&fit=crop&q=80'
+      'https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=1200&auto=format&fit=crop&q=80',
+      'https://images.unsplash.com/photo-1560958089-b8a1929cea89?w=1200&auto=format&fit=crop&q=80',
+      'https://images.unsplash.com/photo-1536700503339-1e4b06520771?w=1200&auto=format&fit=crop&q=80',
+      'https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?w=1200&auto=format&fit=crop&q=80',
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/2024_Lada_Granta_sedan_blue_rear.jpg/1280px-2024_Lada_Granta_sedan_blue_rear.jpg',
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Driving_off-road_along_the_cold_coast_%28Unsplash%29.jpg/1280px-Driving_off-road_along_the_cold_coast_%28Unsplash%29.jpg',
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Zurich_Tesla_Supercharger_%28Ank_Kumar_Infosys_Limited%29_13.jpg/1280px-Zurich_Tesla_Supercharger_%28Ank_Kumar_Infosys_Limited%29_13.jpg',
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Electric_car_charging_station.jpg/1280px-Electric_car_charging_station.jpg'
     ]
   },
 
@@ -621,6 +697,22 @@ export const DESK_FALLBACK_POOLS = {
     'https://images.unsplash.com/photo-1501281668745-f7f57925c3b4?w=1200&auto=format&fit=crop&q=80'
   ],
   'auto': [
+    'https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?w=1200&auto=format&fit=crop&q=80',
+    'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Zurich_Tesla_Supercharger_%28Ank_Kumar_Infosys_Limited%29_13.jpg/1280px-Zurich_Tesla_Supercharger_%28Ank_Kumar_Infosys_Limited%29_13.jpg',
+    'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Electric_car_charging_station.jpg/1280px-Electric_car_charging_station.jpg',
+    'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/2022.07.19_Fully_electric_car_Tesla_Model_3_Dual_motor_in_Tomasz%C3%B3w_Mazowiecki%2C_Poland_%281%29.jpg/1280px-2022.07.19_Fully_electric_car_Tesla_Model_3_Dual_motor_in_Tomasz%C3%B3w_Mazowiecki%2C_Poland_%281%29.jpg',
+    'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Driving_off-road_along_the_cold_coast_%28Unsplash%29.jpg/1280px-Driving_off-road_along_the_cold_coast_%28Unsplash%29.jpg',
+    'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Off_Road_SUV_on_snowy_mountain_%28Unsplash%29.jpg/1280px-Off_Road_SUV_on_snowy_mountain_%28Unsplash%29.jpg',
+    'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Moscow%2C_Toyota_Frontlander%2C_Aug_2025_01.jpg/1280px-Moscow%2C_Toyota_Frontlander%2C_Aug_2025_01.jpg',
+    'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Nissan_Terrano_II_3-door_black.JPG/1280px-Nissan_Terrano_II_3-door_black.JPG',
+    'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Icelandic_offroad_vehicle_in_Reykjavik.JPG/1280px-Icelandic_offroad_vehicle_in_Reykjavik.JPG',
+    'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/2024_Tesla_Cybertruck%2C_Moab_02.jpg/1280px-2024_Tesla_Cybertruck%2C_Moab_02.jpg',
+    'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Amsterdam_car_charging_station%2C_for_two_cars%2C_Oudezijds_Voorburgwal%2C_2_July_2014.jpg/1280px-Amsterdam_car_charging_station%2C_for_two_cars%2C_Oudezijds_Voorburgwal%2C_2_July_2014.jpg',
+    'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Zurich_Tesla_Supercharger_%28Ank_Kumar_Infosys_Limited%29_23.jpg/1280px-Zurich_Tesla_Supercharger_%28Ank_Kumar_Infosys_Limited%29_23.jpg',
+    'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/170329_electric_car_charger_on_saint-denis.jpg/1280px-170329_electric_car_charger_on_saint-denis.jpg',
+    'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Ford_Mustang_1980_Fastback.jpg/1280px-Ford_Mustang_1980_Fastback.jpg',
+    'https://upload.wikimedia.org/wikipedia/commons/9/97/Renault_Megane_Sedan_2007.jpg',
+    'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Highway_40_ND.jpg/1280px-Highway_40_ND.jpg',
     'https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=1200&auto=format&fit=crop&q=80',
     'https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=1200&auto=format&fit=crop&q=80',
     'https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=1200&auto=format&fit=crop&q=80',
@@ -712,9 +804,10 @@ export function resolveEditorialImage(headline, categorySlug = 'trending', usedI
   const deskPool = DESK_FALLBACK_POOLS[categorySlug] || DESK_FALLBACK_POOLS['trending'];
   const sportsRuleIds = new Set(['cricket', 'football', 'motorsport', 'sports']);
   const deskRuleWhitelist = {
+    'auto': new Set(['auto-ev-charging', 'auto-suv-offroad', 'auto-classic-retro', 'automotive', 'motorsport', 'energy', 'trade-logistics']),
     'cricket-and-sports': sportsRuleIds,
     'crypto-and-digital-assets': new Set(['crypto', 'cybersecurity', 'datacenters']),
-    'ai-and-frontier-tech': new Set(['ai-robotics', 'semiconductors', 'datacenters', 'cybersecurity', 'consumer-tech'])
+    'ai-and-frontier-tech': new Set(['ai-regulation', 'ai-robotics', 'ai-software', 'semiconductors', 'datacenters', 'cybersecurity', 'consumer-tech'])
   };
 
   // Keep domain-specific desks strictly within domain-aligned visual rules even when generic words appear
@@ -748,8 +841,27 @@ export function resolveEditorialImage(headline, categorySlug = 'trending', usedI
     }
   }
 
-  // 3. If desk is specialized (not generic 'trending'/'world') and no topic rule matched, deskPool was already checked.
-  //    Rotate least-used STRICTLY within strictPool (guarantees Bitcoin gets Bitcoin, AI gets AI, etc.).
+  // 2.5 For specialized desks (e.g., auto, ai-and-frontier-tech), widen to unused photos in that desk's own pool
+  //     before recycling any already-used photo.
+  const combinedFallbackPool = [...strictPool];
+  if (effectiveRules.length > 1) {
+    for (const rule of effectiveRules.slice(1)) {
+      for (const img of rule.images) {
+        if (!combinedFallbackPool.includes(img)) combinedFallbackPool.push(img);
+      }
+    }
+  }
+  if (categorySlug !== 'trending' && categorySlug !== 'world') {
+    for (const img of deskPool) {
+      if (!usedImages.has(img)) {
+        usedImages.add(img);
+        return img;
+      }
+      if (!combinedFallbackPool.includes(img)) combinedFallbackPool.push(img);
+    }
+  }
+
+  // 3. Rotate least-used STRICTLY within the aligned topic/desk pool so visual relevance is always preserved.
   if (!resolveEditorialImage._runCounts) {
     resolveEditorialImage._runCounts = new Map();
   }
@@ -759,11 +871,11 @@ export function resolveEditorialImage(headline, categorySlug = 'trending', usedI
   for (let i = 0; i < normTitle.length; i++) {
     hash = ((hash << 5) - hash + normTitle.charCodeAt(i)) | 0;
   }
-  const start = Math.abs(hash) % strictPool.length;
-  let bestImg = strictPool[start];
+  const start = Math.abs(hash) % combinedFallbackPool.length;
+  let bestImg = combinedFallbackPool[start];
   let bestCount = counts.get(bestImg) || 0;
-  for (let offset = 1; offset < strictPool.length; offset++) {
-    const candidate = strictPool[(start + offset) % strictPool.length];
+  for (let offset = 1; offset < combinedFallbackPool.length; offset++) {
+    const candidate = combinedFallbackPool[(start + offset) % combinedFallbackPool.length];
     const c = counts.get(candidate) || 0;
     if (c < bestCount) {
       bestImg = candidate;

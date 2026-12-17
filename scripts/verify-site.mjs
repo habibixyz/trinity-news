@@ -12,6 +12,7 @@ import {
   appendUniqueLesson
 } from './editorialMemory.js';
 import { detectMarketAnomalies } from './anomalyWatcher.js';
+import { resolveEditorialImage } from './editorialImages.js';
 import { computeRealWealth } from '../js/wealthCore.js';
 import { handleMcpJsonRpc } from '../api/mcp.js';
 import anomaliesHandler from '../api/anomalies.js';
@@ -316,6 +317,12 @@ const mockRes = {
 };
 await anomaliesHandler({ method: 'GET', query: { limit: '2' } }, mockRes);
 assert(anomStatus === 200 && anomPayload && Array.isArray(anomPayload.anomalies) && anomPayload.anomalies.length <= 2, 'api/anomalies handler must return 200 JSON with bounded anomalies array');
+
+// Verify editorial image routing never leaks toy robots onto Auto "Model" or AI lawsuit stories
+const leafImg = resolveEditorialImage('2027 Nissan Leaf Loses Base Model, Bringing a $5,200 Price Hike', 'auto', new Set());
+assert(!leafImg.includes('1485827404703'), `Auto "Model" story must not receive robotics image: ${leafImg}`);
+const agImg = resolveEditorialImage('State AGs Target Frontier AI Giants With Century-Old Laws', 'ai-and-frontier-tech', new Set());
+assert(!agImg.includes('1485827404703'), `AI regulation/lawsuit story must not receive toy robot image: ${agImg}`);
 
 console.log('✓ Claim-grounding, Chief-Editor, Legal-Safety, Memory, Quota-Cap & MCP checks passed');
 console.log('\n🎉 ALL TRINITY9 CHECKS PASSED CLEANLY!');
