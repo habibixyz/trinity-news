@@ -1,5 +1,47 @@
 [
   {
+    "title": "S&P 500 and Nasdaq Jump 2% as Chip Stocks Extend Strong Rally",
+    "desk": "stocks-and-equities",
+    "reason": "Chief Editor AI pass held story (The draft misses desk requirements regarding explicit broker notes, ticker contexts, and specific EPS/revenue earnings drivers, relying on a generic market roundup.)",
+    "sourceUrl": "https://www.msn.com/en-ca/news/other/s-p-500-nasdaq-jump-2-as-chips-extend-rally-lutnick-testimony-in-focus/ar-AA2jNF6n",
+    "heldAt": "2026-12-17T17:46:54.566Z"
+  },
+  {
+    "title": "Nvidia Shares Rally as Senators Question Asia Sales",
+    "desk": "stocks-and-equities",
+    "reason": "Claim figure(s) lack local entity-matched support in source/telemetry: 2.82%",
+    "sourceUrl": "https://www.wsj.com/livecoverage/howard-lutnick-senate-hearing-nvidia-testimony/card/nvidia-shares-rally-as-senators-question-asia-sales-GzzY9Ep8WegvUA7Xg9L0",
+    "heldAt": "2026-12-17T17:47:03.155Z"
+  },
+  {
+    "title": "Nvidia’s $211 Billion AI Bet Tests Cash-Strapped Neoclouds",
+    "desk": "indian-markets",
+    "reason": "Chief Editor AI pass held story (Desk standard violation: The draft lacks any structural anchoring to BSE/NSE moves, SEBI/RBI policy, INR benchmarks, or domestic Indian market flows as mandated by TRINITY9 desk guidelines.)",
+    "sourceUrl": "https://www.livemint.com/companies/news/up-to-211bn-of-nvidia-s-sales-next-year-rides-on-cash-strapped-neoclouds-how-far-will-it-go-to-save-them-11797509998021.html",
+    "heldAt": "2026-12-17T17:47:58.594Z"
+  },
+  {
+    "title": "Crypto Theft Surges to Record $10 Billion in 2026 as AI-Driven Exploits Rise",
+    "desk": "crypto-and-digital-assets",
+    "reason": "Claim figure(s) lack local entity-matched support in source/telemetry: $1.74",
+    "sourceUrl": "https://cointelegraph.com/news/crypto-theft-hits-record-10b-2026-ai-security-threats-chainalysis?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+    "heldAt": "2026-12-17T17:48:19.820Z"
+  },
+  {
+    "title": "Family Loans and Holiday Stress: A $2,000 Dilemma",
+    "desk": "banking-and-fintech",
+    "reason": "Chief Editor AI pass held story (The source material is an advice-column interpersonal dilemma, which violates our Banking & Global Fintech desk standard requiring bank filings, regulator notices, or verified payment/credit product announcements.)",
+    "sourceUrl": "https://www.marketwatch.com/story/i-can-afford-it-my-brother-asked-me-for-2-000-to-buy-his-children-christmas-gifts-do-i-say-yes-1b8d78e5?mod=mw_rss_topstories",
+    "heldAt": "2026-12-17T17:49:41.468Z"
+  },
+  {
+    "title": "ECB Raises Key Interest Rates by 25 Basis Points on Persistent Energy Shock",
+    "desk": "policy-and-ratecuts",
+    "reason": "Claim figure(s) lack local entity-matched support in source/telemetry: 1.1%, 1.4%",
+    "sourceUrl": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.mp261217~97b834c192.en.html",
+    "heldAt": "2026-12-17T17:50:30.826Z"
+  },
+  {
     "title": "Bond Market Underprices Deficit and AI Risks, $21B Hedge Fund Founder Warns",
     "desk": "trending",
     "reason": "Thin body (239 words < 250 minimum)",

@@ -2,6 +2,182 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://www.trinity9.online/news/hardware-startup-pocket-reports-600k-device-sales-as-work-agent-nears.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-17T17:00:00.000Z</news:publication_date>
+      <news:title>Hardware Startup Pocket Reports 600K Device Sales as Work Agent Nears</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/california-police-recover-200m-in-stolen-nvidia-chips-after-high-speed-chas.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-17T16:51:38.000Z</news:publication_date>
+      <news:title>California Police Recover $200M in Stolen Nvidia Chips After High-Speed Chase</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/frontier-labs-block-independent-safety-testing-for-ai-chatbots.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-17T15:21:16.000Z</news:publication_date>
+      <news:title>Frontier Labs Block Independent Safety Testing for AI Chatbots</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/commerce-secretary-lutnick-grilled-by-senate-over-nvidia-chip-controls.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-17T14:30:22.000Z</news:publication_date>
+      <news:title>Commerce Secretary Lutnick Grilled by Senate Over Nvidia Chip Controls</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/pvr-inox-shares-surge-81-on-blockbuster-movie-lineup-and-q2-recovery.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-17T17:46:36.276Z</news:publication_date>
+      <news:title>PVR Inox Shares Surge 81% on Blockbuster Movie Lineup and Q2 Recovery</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/federal-reserve-terminates-enforcement-action-on-kentucky-bank.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-17T17:47:03.611Z</news:publication_date>
+      <news:title>Federal Reserve Terminates Enforcement Action on Kentucky Bank</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/federal-reserve-releases-december-fomc-economic-projections.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-17T17:47:03.612Z</news:publication_date>
+      <news:title>Federal Reserve Releases December FOMC Economic Projections</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/rbi-penalizes-sai-sanjivani-co-operative-bank-over-kyc-lapses.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-17T17:35:00.000Z</news:publication_date>
+      <news:title>RBI Penalizes Sai Sanjivani Co-operative Bank Over KYC Lapses</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/zostel-oyo-legal-fight-returns-to-court-ahead-of-prism-ipo-listing.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-17T17:47:18.415Z</news:publication_date>
+      <news:title>Zostel-OYO Legal Fight Returns to Court Ahead of PRISM IPO Listing</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/ethereum-foundation-warns-of-new-cryptographic-attack-threatening-bitcoin.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-17T16:26:58.000Z</news:publication_date>
+      <news:title>Ethereum Foundation Warns of New Cryptographic Attack Threatening Bitcoin</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/crypto-lobby-resets-dc-strategy-as-democrats-take-congress.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-17T17:12:06.000Z</news:publication_date>
+      <news:title>Crypto Lobby Resets D.C. Strategy as Democrats Take Congress</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/envoys-demand-israeli-withdrawal-from-southern-syria-and-un-buffer-zone.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-17T17:00:21.000Z</news:publication_date>
+      <news:title>Envoys Demand Israeli Withdrawal From Southern Syria and UN Buffer Zone</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/harvard-and-oxford-to-set-up-offshore-campuses-in-hyderabad-cm-reddy.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-17T17:50:31.284Z</news:publication_date>
+      <news:title>Harvard and Oxford to set up offshore campuses in Hyderabad: CM Reddy</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/trump-livestreams-g20-summit-meetings-at-doral-golf-resort.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-17T17:50:39.034Z</news:publication_date>
+      <news:title>Trump Livestreams G20 Summit Meetings at Doral Golf Resort</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/stephen-bunting-wins-scrappy-pdc-world-championship-opener.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-17T16:58:12.000Z</news:publication_date>
+      <news:title>Stephen Bunting Wins Scrappy PDC World Championship Opener</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/2027-nissan-leaf-loses-base-model-bringing-a-5200-price-hike.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-17T16:05:52.000Z</news:publication_date>
+      <news:title>2027 Nissan Leaf Loses Base Model, Bringing a $5,200 Price Hike</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://www.trinity9.online/news/motilal-oswal-tips-private-banks-over-psbs-amid-drought-risks.html</loc>
     <news:news>
       <news:publication>
@@ -695,17 +871,6 @@
     </news:news>
   </url>
   <url>
-    <loc>https://www.trinity9.online/news/tesla-wins-eu-approval-to-sell-assisted-driving-software.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-15T17:25:56.000Z</news:publication_date>
-      <news:title>Tesla Wins EU Approval to Sell Assisted Driving Software</news:title>
-    </news:news>
-  </url>
-  <url>
     <loc>https://www.trinity9.online/news/are-you-wealthy-for-your-age-new-data-breaks-down-the-top-10.html</loc>
     <news:news>
       <news:publication>
@@ -717,17 +882,6 @@
     </news:news>
   </url>
   <url>
-    <loc>https://www.trinity9.online/news/car-finance-compensation-scheme-axed-delaying-millions-of-driver-payouts.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-15T16:46:39.000Z</news:publication_date>
-      <news:title>Car Finance Compensation Scheme Axed, Delaying Millions of Driver Payouts</news:title>
-    </news:news>
-  </url>
-  <url>
     <loc>https://www.trinity9.online/news/anthropic-co-founder-says-the-ai-singularity-has-begun.html</loc>
     <news:news>
       <news:publication>
@@ -736,17 +890,6 @@
       </news:publication>
       <news:publication_date>2026-12-15T18:02:43.000Z</news:publication_date>
       <news:title>Anthropic Co-Founder Says The AI Singularity Has Begun</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/ofwat-orders-uk-water-firms-to-cut-bills-by-209m-over-failures.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-15T13:46:54.000Z</news:publication_date>
-      <news:title>Ofwat Orders UK Water Firms to Cut Bills by £209m Over Failures</news:title>
     </news:news>
   </url>
   <url>
@@ -805,28 +948,6 @@
     </news:news>
   </url>
   <url>
-    <loc>https://www.trinity9.online/news/metlife-confirms-us-portal-data-breach-following-november-cyberattack.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-15T14:28:43.000Z</news:publication_date>
-      <news:title>MetLife Confirms U.S. Portal Data Breach Following November Cyberattack</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/3-ed-officials-arrested-in-rs-90-lakh-extortion-plot-linked-to-virat-kohli-.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-15T15:59:24.000Z</news:publication_date>
-      <news:title>3 ED Officials Arrested in Rs 90 Lakh Extortion Plot Linked to &apos;Virat Kohli&apos; Code</news:title>
-    </news:news>
-  </url>
-  <url>
     <loc>https://www.trinity9.online/news/kushner-and-witkoff-decline-to-call-russias-invasion-illegal.html</loc>
     <news:news>
       <news:publication>
@@ -835,61 +956,6 @@
       </news:publication>
       <news:publication_date>2026-12-15T17:53:34.000Z</news:publication_date>
       <news:title>Kushner and Witkoff Decline to Call Russia’s Invasion Illegal</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/pfizers-80-billion-bet-faces-a-tough-reality-check-for-2027.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-15T12:34:00.000Z</news:publication_date>
-      <news:title>Pfizer&apos;s $80 Billion Bet Faces a Tough Reality Check for 2027</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/why-bill-ackmans-fund-skipped-nvidia-to-bet-on-microsoft-and-netflix.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-15T13:26:21.863Z</news:publication_date>
-      <news:title>Why Bill Ackman’s Fund Skipped Nvidia to Bet on Microsoft and Netflix</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/infosys-sets-q3-fy27-results-date-board-to-meet-on-january-12-13.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-15T13:26:24.274Z</news:publication_date>
-      <news:title>Infosys Sets Q3 FY27 Results Date: Board to Meet on January 12-13</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/2028-mercedes-amg-glc53-ev-unveiled-with-671-hp-and-fake-six-cylinder-noise.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-15T13:00:00.000Z</news:publication_date>
-      <news:title>2028 Mercedes-AMG GLC53 EV Unveiled With 671 HP and Fake Six-Cylinder Noises</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/clat-2027-results-expected-soon-check-expected-cutoffs-and-ranks.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-15T13:32:32.536Z</news:publication_date>
-      <news:title>CLAT 2027 Results Expected Soon: Check Expected Cutoffs and Ranks</news:title>
     </news:news>
   </url>
 </urlset>

@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-17T12:04:45.365Z",
-  "totalCycles": 2,
+  "updatedAt": "2026-12-17T17:51:41.542Z",
+  "totalCycles": 3,
   "globalLessons": [
     "Always separate reported facts from analytical implication (\"Why It Matters\") and avoid repeating the headline across three paragraphs.",
     "Name the specific filing, central bank statement, exchange notice, or brokerage firm behind every numerical or forecast claim.",
@@ -24,79 +24,84 @@
   },
   "deskStats": {
     "trending": {
-      "approved": 2,
+      "approved": 3,
       "revised": 2,
       "held": 2,
-      "scoreSamples": 6,
-      "avgFactual": 9.17,
-      "avgValueAdd": 8.33,
-      "avgClarity": 9.17,
+      "scoreSamples": 7,
+      "avgFactual": 9.29,
+      "avgValueAdd": 8.43,
+      "avgClarity": 9.29,
       "recentHoldReasons": [
         "Thin body (192 words < 250 minimum)",
         "Thin body (239 words < 250 minimum)"
       ]
     },
     "ai-and-frontier-tech": {
-      "approved": 3,
-      "revised": 2,
+      "approved": 5,
+      "revised": 3,
       "held": 1,
-      "scoreSamples": 6,
+      "scoreSamples": 9,
       "avgFactual": 9.67,
-      "avgValueAdd": 8.67,
-      "avgClarity": 9.67,
+      "avgValueAdd": 8.56,
+      "avgClarity": 9.56,
       "recentHoldReasons": [
         "Thin body (226 words < 250 minimum)"
       ]
     },
     "stocks-and-equities": {
       "approved": 2,
-      "revised": 0,
-      "held": 2,
-      "scoreSamples": 4,
-      "avgFactual": 9.5,
-      "avgValueAdd": 7.75,
-      "avgClarity": 9.25,
+      "revised": 1,
+      "held": 4,
+      "scoreSamples": 7,
+      "avgFactual": 9.29,
+      "avgValueAdd": 7.57,
+      "avgClarity": 9,
       "recentHoldReasons": [
+        "Claim figure(s) lack local entity-matched support in source/telemetry: 2.82%",
+        "Chief Editor AI pass held story (The draft misses desk requirements regarding explicit broker notes, ticker contexts, and specific EPS/reven",
         "Thin body (239 words < 250 minimum)",
         "Chief Editor AI pass held story (The draft violates our strict stocks desk standard by lacking specific broker names, ticker contexts, and c"
       ]
     },
     "macro-and-banking": {
-      "approved": 0,
+      "approved": 2,
       "revised": 1,
       "held": 2,
-      "scoreSamples": 3,
-      "avgFactual": 8.67,
-      "avgValueAdd": 7,
-      "avgClarity": 8.33,
+      "scoreSamples": 5,
+      "avgFactual": 9.2,
+      "avgValueAdd": 7.8,
+      "avgClarity": 9,
       "recentHoldReasons": [
         "Chief Editor AI pass held story (The draft relies on thin source material and uses slightly vague forward-looking language in the final sect",
         "Claim figure(s) lack local entity-matched support in source/telemetry: 1.30%, 4.895%"
       ]
     },
     "indian-markets": {
-      "approved": 2,
+      "approved": 4,
       "revised": 1,
-      "held": 3,
-      "scoreSamples": 6,
-      "avgFactual": 8.83,
+      "held": 4,
+      "scoreSamples": 9,
+      "avgFactual": 9,
       "avgValueAdd": 7.67,
       "avgClarity": 9,
       "recentHoldReasons": [
+        "Chief Editor AI pass held story (Desk standard violation: The draft lacks any structural anchoring to BSE/NSE moves, SEBI/RBI policy, INR be",
         "Chief Editor AI pass held story (Desk standard requires anchoring to BSE/NSE moves, RBI/SEBI policy, FII/DII flows, or corporate earnings wi",
         "Claim figure(s) lack local entity-matched support in source/telemetry: ₹9718",
         "Chief Editor AI pass held story (The draft contains severe chronological contradictions between the draft's older index numbers (Nifty 22,35"
       ]
     },
     "crypto-and-digital-assets": {
-      "approved": 6,
+      "approved": 8,
       "revised": 0,
-      "held": 0,
-      "scoreSamples": 6,
+      "held": 1,
+      "scoreSamples": 9,
       "avgFactual": 10,
-      "avgValueAdd": 9,
+      "avgValueAdd": 9.11,
       "avgClarity": 10,
-      "recentHoldReasons": []
+      "recentHoldReasons": [
+        "Claim figure(s) lack local entity-matched support in source/telemetry: $1.74"
+      ]
     },
     "energy-and-commodities": {
       "approved": 1,
@@ -121,13 +126,13 @@
       "recentHoldReasons": []
     },
     "global-trade": {
-      "approved": 0,
+      "approved": 1,
       "revised": 1,
       "held": 1,
-      "scoreSamples": 2,
-      "avgFactual": 9,
-      "avgValueAdd": 8,
-      "avgClarity": 9,
+      "scoreSamples": 3,
+      "avgFactual": 9.33,
+      "avgValueAdd": 8.33,
+      "avgClarity": 9.33,
       "recentHoldReasons": [
         "Thin body (236 words < 250 minimum)"
       ]
@@ -145,12 +150,13 @@
     "banking-and-fintech": {
       "approved": 0,
       "revised": 0,
-      "held": 2,
-      "scoreSamples": 2,
+      "held": 3,
+      "scoreSamples": 3,
       "avgFactual": 3,
-      "avgValueAdd": 4,
-      "avgClarity": 4.5,
+      "avgValueAdd": 3.33,
+      "avgClarity": 4.33,
       "recentHoldReasons": [
+        "Chief Editor AI pass held story (The source material is an advice-column interpersonal dilemma, which violates our Banking & Global Fintech ",
         "Chief Editor AI pass held story (The verified source facts are entirely empty, yet the draft invents specific monetary policy details and da",
         "Chief Editor AI pass held story (The raw source facts are completely empty, yet the draft fabricates specific details like a publication dat"
       ]
@@ -158,44 +164,45 @@
     "policy-and-ratecuts": {
       "approved": 0,
       "revised": 0,
-      "held": 3,
-      "scoreSamples": 3,
-      "avgFactual": 6.67,
-      "avgValueAdd": 6.33,
-      "avgClarity": 7,
+      "held": 4,
+      "scoreSamples": 4,
+      "avgFactual": 7.5,
+      "avgValueAdd": 7.25,
+      "avgClarity": 7.75,
       "recentHoldReasons": [
+        "Claim figure(s) lack local entity-matched support in source/telemetry: 1.1%, 1.4%",
         "Thin body (248 words < 250 minimum)",
         "Claim figure(s) lack local entity-matched support in source/telemetry: 1.30%",
         "Chief Editor AI pass held story (The source facts provided are empty, yet the draft fabricates specific claims about a sharp crude inventory"
       ]
     },
     "india": {
-      "approved": 1,
+      "approved": 2,
       "revised": 1,
       "held": 0,
-      "scoreSamples": 2,
-      "avgFactual": 9.5,
+      "scoreSamples": 3,
+      "avgFactual": 9.67,
       "avgValueAdd": 9,
-      "avgClarity": 9.5,
+      "avgClarity": 9.67,
       "recentHoldReasons": []
     },
     "world": {
-      "approved": 0,
+      "approved": 1,
       "revised": 1,
       "held": 1,
-      "scoreSamples": 2,
-      "avgFactual": 8.5,
-      "avgValueAdd": 8.5,
-      "avgClarity": 9,
+      "scoreSamples": 3,
+      "avgFactual": 9,
+      "avgValueAdd": 8.67,
+      "avgClarity": 9.33,
       "recentHoldReasons": [
         "Thin body (235 words < 250 minimum)"
       ]
     },
     "cricket-and-sports": {
-      "approved": 2,
+      "approved": 3,
       "revised": 0,
       "held": 0,
-      "scoreSamples": 1,
+      "scoreSamples": 2,
       "avgFactual": 10,
       "avgValueAdd": 9,
       "avgClarity": 10,
@@ -203,11 +210,11 @@
     },
     "auto": {
       "approved": 0,
-      "revised": 1,
+      "revised": 2,
       "held": 1,
-      "scoreSamples": 2,
-      "avgFactual": 9.5,
-      "avgValueAdd": 8.5,
+      "scoreSamples": 3,
+      "avgFactual": 9.33,
+      "avgValueAdd": 8.33,
       "avgClarity": 9,
       "recentHoldReasons": [
         "Thin body (194 words < 250 minimum)"
@@ -226,16 +233,34 @@
   },
   "sourceStats": {
     "livemint.com": {
-      "approved": 4,
-      "revised": 1,
-      "held": 4,
-      "lastSeenAt": "2026-12-17T12:04:44.059Z"
+      "approved": 6,
+      "revised": 2,
+      "held": 5,
+      "lastSeenAt": "2026-12-17T17:51:41.542Z"
     },
     "techcrunch.com": {
-      "approved": 4,
-      "revised": 2,
+      "approved": 6,
+      "revised": 3,
       "held": 0,
-      "lastSeenAt": "2026-12-17T12:04:44.059Z"
+      "lastSeenAt": "2026-12-17T17:51:41.541Z"
+    },
+    "marketwatch.com": {
+      "approved": 0,
+      "revised": 1,
+      "held": 4,
+      "lastSeenAt": "2026-12-17T17:51:41.542Z"
+    },
+    "hindustantimes.com": {
+      "approved": 4,
+      "revised": 0,
+      "held": 1,
+      "lastSeenAt": "2026-12-17T17:51:41.542Z"
+    },
+    "cointelegraph.com": {
+      "approved": 4,
+      "revised": 0,
+      "held": 1,
+      "lastSeenAt": "2026-12-17T17:51:41.542Z"
     },
     "investing.com": {
       "approved": 0,
@@ -243,53 +268,59 @@
       "held": 4,
       "lastSeenAt": "2026-12-17T08:24:53.470Z"
     },
-    "marketwatch.com": {
-      "approved": 0,
-      "revised": 1,
-      "held": 3,
-      "lastSeenAt": "2026-12-17T12:04:44.059Z"
-    },
-    "hindustantimes.com": {
-      "approved": 3,
-      "revised": 0,
-      "held": 1,
-      "lastSeenAt": "2026-12-17T12:04:44.059Z"
-    },
     "bbc.co.uk": {
-      "approved": 0,
+      "approved": 1,
       "revised": 3,
       "held": 0,
-      "lastSeenAt": "2026-12-17T08:24:53.470Z"
+      "lastSeenAt": "2026-12-17T17:51:41.542Z"
     },
-    "cointelegraph.com": {
-      "approved": 3,
-      "revised": 0,
-      "held": 0,
-      "lastSeenAt": "2026-12-17T12:04:44.059Z"
+    "federalreserve.gov": {
+      "approved": 2,
+      "revised": 1,
+      "held": 1,
+      "lastSeenAt": "2026-12-17T17:51:41.541Z"
     },
     "msn.com": {
       "approved": 1,
       "revised": 0,
-      "held": 1,
-      "lastSeenAt": "2026-12-17T12:04:44.059Z"
-    },
-    "federalreserve.gov": {
-      "approved": 0,
-      "revised": 1,
-      "held": 1,
-      "lastSeenAt": "2026-12-17T12:04:44.059Z"
+      "held": 2,
+      "lastSeenAt": "2026-12-17T17:51:41.541Z"
     },
     "decrypt.co": {
-      "approved": 2,
+      "approved": 3,
       "revised": 0,
       "held": 0,
-      "lastSeenAt": "2026-12-17T12:04:44.059Z"
+      "lastSeenAt": "2026-12-17T17:51:41.542Z"
     },
     "news18.com": {
       "approved": 1,
       "revised": 0,
       "held": 1,
       "lastSeenAt": "2026-12-17T12:04:44.059Z"
+    },
+    "caranddriver.com": {
+      "approved": 0,
+      "revised": 2,
+      "held": 0,
+      "lastSeenAt": "2026-12-17T17:51:41.542Z"
+    },
+    "arstechnica.com": {
+      "approved": 2,
+      "revised": 0,
+      "held": 0,
+      "lastSeenAt": "2026-12-17T17:51:41.541Z"
+    },
+    "rbi.org.in": {
+      "approved": 2,
+      "revised": 0,
+      "held": 0,
+      "lastSeenAt": "2026-12-17T17:51:41.541Z"
+    },
+    "ecb.europa.eu": {
+      "approved": 0,
+      "revised": 0,
+      "held": 2,
+      "lastSeenAt": "2026-12-17T17:51:41.542Z"
     },
     "coinfomania.com": {
       "approved": 1,
@@ -327,28 +358,10 @@
       "held": 0,
       "lastSeenAt": "2026-12-17T08:24:53.470Z"
     },
-    "caranddriver.com": {
-      "approved": 0,
-      "revised": 1,
-      "held": 0,
-      "lastSeenAt": "2026-12-17T08:24:53.470Z"
-    },
     "theverge.com": {
       "approved": 0,
       "revised": 0,
       "held": 1,
-      "lastSeenAt": "2026-12-17T12:04:44.059Z"
-    },
-    "arstechnica.com": {
-      "approved": 1,
-      "revised": 0,
-      "held": 0,
-      "lastSeenAt": "2026-12-17T12:04:44.059Z"
-    },
-    "rbi.org.in": {
-      "approved": 1,
-      "revised": 0,
-      "held": 0,
       "lastSeenAt": "2026-12-17T12:04:44.059Z"
     },
     "nytimes.com": {
@@ -357,14 +370,26 @@
       "held": 1,
       "lastSeenAt": "2026-12-17T12:04:44.059Z"
     },
-    "ecb.europa.eu": {
+    "wsj.com": {
       "approved": 0,
       "revised": 0,
       "held": 1,
-      "lastSeenAt": "2026-12-17T12:04:44.059Z"
+      "lastSeenAt": "2026-12-17T17:51:41.541Z"
+    },
+    "today.lorientlejour.com": {
+      "approved": 1,
+      "revised": 0,
+      "held": 0,
+      "lastSeenAt": "2026-12-17T17:51:41.542Z"
     }
   },
   "recentRuns": [
+    {
+      "at": "2026-12-17T17:51:41.542Z",
+      "published": 16,
+      "revised": 3,
+      "held": 6
+    },
     {
       "at": "2026-12-17T12:04:44.059Z",
       "published": 15,

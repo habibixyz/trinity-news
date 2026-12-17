@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-17T12:04:45.398Z",
+  "generatedAt": "2026-12-17T17:51:41.582Z",
   "formattedDate": "Thursday, December 17, 2026",
-  "articleCount": 816,
-  "newArticlesAdded": 15,
-  "trendingCount": 349,
+  "articleCount": 832,
+  "newArticlesAdded": 16,
+  "trendingCount": 362,
   "desks": [
     {
       "desk": "Trending & Market Movers",
@@ -11,35 +11,35 @@
     },
     {
       "desk": "AI & Frontier Tech",
-      "count": 2
-    },
-    {
-      "desk": "Stocks & Equities",
-      "count": 2
-    },
-    {
-      "desk": "Macro & Banking",
-      "count": 1
-    },
-    {
-      "desk": "Indian Markets & Dalal St",
-      "count": 1
-    },
-    {
-      "desk": "Crypto & Digital Assets",
       "count": 3
     },
     {
-      "desk": "Energy & Critical Commodities",
+      "desk": "Stocks & Equities",
       "count": 1
+    },
+    {
+      "desk": "Macro & Banking",
+      "count": 2
+    },
+    {
+      "desk": "Indian Markets & Dalal St",
+      "count": 2
+    },
+    {
+      "desk": "Crypto & Digital Assets",
+      "count": 2
+    },
+    {
+      "desk": "Energy & Critical Commodities",
+      "count": 0
     },
     {
       "desk": "Private Equity & VC",
-      "count": 1
+      "count": 0
     },
     {
       "desk": "Global Trade & Geopolitics",
-      "count": 0
+      "count": 1
     },
     {
       "desk": "Commercial Real Estate",
@@ -59,7 +59,7 @@
     },
     {
       "desk": "World & Politics",
-      "count": 0
+      "count": 1
     },
     {
       "desk": "Cricket & Sports",
@@ -67,20 +67,20 @@
     },
     {
       "desk": "Auto & Mobility",
-      "count": 0
+      "count": 1
     },
     {
       "desk": "Education & Careers",
-      "count": 1
+      "count": 0
     }
   ],
   "geminiTrace": {
-    "callsUsed": 58,
+    "callsUsed": 64,
     "maxCallsCap": 65,
-    "successes": 53,
-    "quotaHits": 0,
-    "skippedByCap": 0,
-    "hardQuotaStop": false
+    "successes": 44,
+    "quotaHits": 4,
+    "skippedByCap": 1,
+    "hardQuotaStop": true
   },
   "generator": "TRINITY Autonomous Real-World Ingestion & Synthesis Engine v3.0"
 }
