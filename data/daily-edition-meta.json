@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-12-16T23:26:46.570Z",
+  "generatedAt": "2026-12-17T03:49:03.323Z",
   "formattedDate": "Thursday, December 17, 2026",
-  "articleCount": 976,
-  "newArticlesAdded": 27,
-  "trendingCount": 416,
+  "articleCount": 994,
+  "newArticlesAdded": 18,
+  "trendingCount": 431,
   "desks": [
     {
       "desk": "Trending & Market Movers",
-      "count": 2
+      "count": 3
     },
     {
       "desk": "AI & Frontier Tech",
@@ -15,11 +15,11 @@
     },
     {
       "desk": "Stocks & Equities",
-      "count": 2
+      "count": 0
     },
     {
       "desk": "Macro & Banking",
-      "count": 2
+      "count": 0
     },
     {
       "desk": "Indian Markets & Dalal St",
@@ -35,19 +35,19 @@
     },
     {
       "desk": "Private Equity & VC",
-      "count": 1
+      "count": 0
     },
     {
       "desk": "Global Trade & Geopolitics",
-      "count": 1
+      "count": 0
     },
     {
       "desk": "Commercial Real Estate",
-      "count": 1
+      "count": 0
     },
     {
       "desk": "Banking & Global Fintech",
-      "count": 2
+      "count": 0
     },
     {
       "desk": "Policy & Rate Cuts",
@@ -67,7 +67,7 @@
     },
     {
       "desk": "Auto & Mobility",
-      "count": 1
+      "count": 0
     },
     {
       "desk": "Education & Careers",

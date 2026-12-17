@@ -1,0 +1,30 @@
+[
+  {
+    "title": "Wall Street Issues Wildly Conflicting 2027 Market Forecasts",
+    "desk": "stocks-and-equities",
+    "reason": "Chief Editor AI pass held story (The raw source material is far too thin (just a single anecdotal sentence and two market data points) to construct a credible, standards-compliant financial news article without relying on heavy speculation and generic filler.)",
+    "sourceUrl": "https://www.msn.com/en-us/money/top-stocks/wall-street-is-sending-mixed-messages-of-alarming-doom-and-massive-gains/ar-AA2jFvdE",
+    "heldAt": "2026-12-17T03:47:18.209Z"
+  },
+  {
+    "title": "Micron Earnings Loom As Wall Street Evaluates High Yield Pressure On Tech Valuations",
+    "desk": "macro-and-banking",
+    "reason": "Claim figure(s) lack local entity-matched support in source/telemetry: 4.895%",
+    "sourceUrl": "https://www.marketwatch.com/story/microns-earnings-report-is-expected-to-show-major-growth-but-wall-street-is-jittery-beea1707?mod=mw_rss_topstories",
+    "heldAt": "2026-12-17T03:47:24.896Z"
+  },
+  {
+    "title": "StrictlyVC Sets Silicon Valley Kickoff at Google X",
+    "desk": "private-equity-and-vc",
+    "reason": "Chief Editor AI pass held story (The source text is merely a promotional event announcement for a media property's upcoming live gathering rather than a substantial venture capital funding, acquisition, or market-moving transaction meeting Trinity9 desk standards.)",
+    "sourceUrl": "https://techcrunch.com/2026/12/16/moonshots-money-and-the-minds-behind-silicon-valleys-biggest-bets-strictlyvc-at-google-x/",
+    "heldAt": "2026-12-17T03:48:04.518Z"
+  },
+  {
+    "title": "InsideEVs Names Rivian R2 to Editors' Choice Lineup Ahead of Launch",
+    "desk": "auto",
+    "reason": "Thin body (152 words < 160 minimum)",
+    "sourceUrl": "https://insideevs.com",
+    "heldAt": "2026-12-17T03:48:55.145Z"
+  }
+]
