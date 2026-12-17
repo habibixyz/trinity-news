@@ -1,5 +1,26 @@
 [
   {
+    "title": "Viral Clips Show OpenAI's GPT-6.3 Astra Used for Surveillance",
+    "desk": "ai-and-frontier-tech",
+    "reason": "Thin body (229 words < 250 minimum)",
+    "sourceUrl": "https://www.theverge.com/ai-artificial-intelligence/1058449/openai-gpt-astra-surveillance-machine",
+    "heldAt": "2026-12-17T21:36:23.226Z"
+  },
+  {
+    "title": "Flyte Aviation Files Form 8-K Highlighting Medical Device Operations",
+    "desk": "stocks-and-equities",
+    "reason": "Chief Editor AI pass held story (The source filing lacks any financial data, earnings metrics, valuation multiples, broker notes, or specific equity catalysts, violating core newsroom desks standards for equity reporting.)",
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1716621/000143774926040178/0001437749-26-040178-index.htm",
+    "heldAt": "2026-12-17T21:36:42.510Z"
+  },
+  {
+    "title": "ECB Raises Key Interest Rates by 25 Basis Points Amid Persistent Energy Shock",
+    "desk": "policy-and-ratecuts",
+    "reason": "Claim figure(s) lack local entity-matched support in source/telemetry: 1.1%, 1.4%",
+    "sourceUrl": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.mp261217~97b834c192.en.html",
+    "heldAt": "2026-12-17T21:39:42.643Z"
+  },
+  {
     "title": "S&P 500 and Nasdaq Jump 2% as Chip Stocks Extend Strong Rally",
     "desk": "stocks-and-equities",
     "reason": "Chief Editor AI pass held story (The draft misses desk requirements regarding explicit broker notes, ticker contexts, and specific EPS/revenue earnings drivers, relying on a generic market roundup.)",
