@@ -291,6 +291,7 @@ class TrinityMarketsApp {
       this._fullEditionLoaded = !!fromFull;
       if (fromFull && versionTag) this._loadedFullVersion = versionTag;
       this.updateArticleCountBadge(edition.length);
+      this.updateLiveEditionLabels();
       try {
         // Keep only a compact 30-story offline snapshot so we never freeze the phone main thread
         localStorage.setItem('trinity_ai_articles_v3', JSON.stringify(edition.slice(0, 30)));
@@ -1163,22 +1164,86 @@ class TrinityMarketsApp {
     audioService.speakText(script, 'TRINITY9 60-SECOND BRIEF');
   }
 
+  formatRelativeAge(iso) {
+    if (!iso) return '';
+    const ms = Date.now() - new Date(iso).getTime();
+    if (!Number.isFinite(ms) || ms < 0) return '';
+    const mins = Math.floor(ms / 60000);
+    if (mins < 2) return 'Just now';
+    if (mins < 60) return `${mins}m ago`;
+    const hrs = Math.floor(mins / 60);
+    if (hrs < 24) return `${hrs}h ago`;
+    return `${Math.floor(hrs / 24)}d ago`;
+  }
+
+  updateLiveEditionLabels() {
+    const latestIso = this.state.lastEditionTimestamp || this.getAllArticles()[0]?.publishedIso || null;
+    const age = this.formatRelativeAge(latestIso);
+    const label = age ? `LIVE · Updated ${age}` : 'LIVE EDITION';
+    const topEl = document.getElementById('liveEditionTimestamp');
+    if (topEl) topEl.textContent = label;
+    const badgeEl = document.getElementById('autonomousSyncStatusText');
+    if (badgeEl) badgeEl.textContent = label;
+  }
+
+  stepBreakingTicker(delta = 1) {
+    const items = this._breakingItems || [];
+    if (!items.length) return;
+    this._breakingIdx = ((this._breakingIdx || 0) + delta + items.length) % items.length;
+    this.paintBreakingTickerItem();
+  }
+
+  paintBreakingTickerItem() {
+    const track = document.getElementById('breakingTickerTrack');
+    const items = this._breakingItems || [];
+    if (!track || !items.length) return;
+    const idx = (this._breakingIdx || 0) % items.length;
+    const a = items[idx];
+    const age = this.formatRelativeAge(a.publishedIso);
+    const deskName = (a.category || 'Breaking').split('&')[0].trim();
+    const ageHtml = age ? `<span class="breaking-ticker-age">&middot; ${this.escapeHtml(age)}</span>` : '';
+    track.innerHTML = `
+      <a href="#/article/${a.slug || a.id}" class="breaking-ticker-link" title="${this.escapeHtml(a.title)}">
+        <span class="breaking-ticker-cat">${this.escapeHtml(deskName)}</span>
+        <span class="breaking-sep">&middot;</span>
+        <span class="breaking-ticker-link-title">${this.escapeHtml(a.title)}</span>
+        ${ageHtml}
+      </a>
+      <div class="breaking-ticker-controls" aria-label="Switch breaking headline">
+        <button type="button" class="breaking-nav-btn" aria-label="Previous breaking headline" onclick="window.trinityApp?.stepBreakingTicker(-1)">&lsaquo;</button>
+        <button type="button" class="breaking-nav-btn" aria-label="Next breaking headline" onclick="window.trinityApp?.stepBreakingTicker(1)">&rsaquo;</button>
+      </div>
+    `;
+  }
+
   renderBreakingTicker() {
     const track = document.getElementById('breakingTickerTrack');
     if (!track) return;
     const all = this.getAllArticles();
-    const top = all.filter(a => a.isTrending).slice(0, 10);
-    const items = top.length > 0 ? top : all.slice(0, 10);
+    const top = all.filter(a => a.isTrending).slice(0, 8);
+    const items = top.length > 0 ? top : all.slice(0, 8);
     if (items.length === 0) return;
 
-    const html = items.map(a => `
-      <a href="#/article/${a.slug || a.id}" class="breaking-ticker-link">
-        <span class="breaking-ticker-cat">[${a.category || 'LIVE'}]</span>
-        <span>${a.title}</span>
-      </a>
-    `).join('');
-    // Duplicate for seamless infinite marquee
-    track.innerHTML = html + html;
+    this._breakingItems = items;
+    if ((this._breakingIdx || 0) >= items.length) this._breakingIdx = 0;
+    this.paintBreakingTickerItem();
+
+    const bar = document.getElementById('breakingTickerBar');
+    if (bar && !bar.dataset.hoverBound) {
+      bar.dataset.hoverBound = '1';
+      bar.addEventListener('mouseenter', () => { this._breakingPaused = true; });
+      bar.addEventListener('mouseleave', () => { this._breakingPaused = false; });
+      bar.addEventListener('focusin', () => { this._breakingPaused = true; });
+      bar.addEventListener('focusout', () => { this._breakingPaused = false; });
+    }
+    if (this._breakingCycleTimer) clearInterval(this._breakingCycleTimer);
+    if (items.length > 1) {
+      this._breakingCycleTimer = setInterval(() => {
+        if (!this._breakingPaused && document.visibilityState !== 'hidden') {
+          this.stepBreakingTicker(1);
+        }
+      }, 7000);
+    }
   }
 
   renderWebStories() {
@@ -7027,6 +7092,7 @@ ${lt.flowNarrative ? `**Today's Global Market Context**: ${lt.flowNarrative}\n` 
     if (!dateEl) return;
     const now = new Date();
     dateEl.textContent = now.toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'short', day: 'numeric' });
+    this.updateLiveEditionLabels();
   }
 
   onMarketUpdate(data, meta = {}) {

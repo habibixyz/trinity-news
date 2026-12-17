@@ -3276,8 +3276,24 @@ body.sidebar-collapsed .topbar-brand {
     padding: 0.15rem 0.45rem;
   }
 
-  .topbar-brand {
+  .topbar-ticker {
     display: none !important;
+  }
+
+  .topbar-brand {
+    display: inline-flex !important;
+    align-items: center;
+    gap: 0.42rem;
+    width: auto !important;
+    min-width: 0;
+    border-right: none !important;
+    padding: 0 0.25rem !important;
+    margin-right: auto;
+  }
+
+  .topbar-brand-name {
+    font-size: 1.02rem;
+    letter-spacing: 0.04em;
   }
 
   .topbar-brand.standalone-brand {
@@ -3303,12 +3319,13 @@ body.sidebar-collapsed .topbar-brand {
   }
 
   .editorial-dateline-strip {
-    flex-direction: column;
-    align-items: flex-start;
-    justify-content: flex-start;
-    gap: 0.3rem;
-    padding: 0.3rem 0;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.38rem 0;
     margin-bottom: 0.25rem;
+    border-bottom: 1px solid var(--border-subtle);
   }
 
   .dateline-edition,
@@ -3317,26 +3334,7 @@ body.sidebar-collapsed .topbar-brand {
   }
 
   .dateline-right {
-    display: flex !important;
-    width: 100%;
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    scrollbar-width: none;
-    align-items: center;
-    gap: 0.4rem;
-    padding: 0.35rem 0 0.1rem;
-    border-top: none;
-  }
-
-  .dateline-right::-webkit-scrollbar {
-    display: none;
-  }
-
-  .dateline-link {
-    font-size: 0.68rem;
-    font-weight: 700;
-    padding: 0.3rem 0.72rem;
-    flex-shrink: 0;
+    display: none !important;
   }
 
   .dateline-left {
@@ -3345,6 +3343,17 @@ body.sidebar-collapsed .topbar-brand {
     align-items: center;
     justify-content: space-between;
     gap: 0.5rem;
+  }
+
+  .dateline-status {
+    background: transparent !important;
+    border: none !important;
+    padding: 0 !important;
+    color: var(--text-secondary) !important;
+    font-size: 0.67rem !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.02em;
+    box-shadow: none !important;
   }
 
   .news-cards-grid {
@@ -7910,80 +7919,135 @@ body.sidebar-collapsed .topbar-brand {
 .breaking-ticker-bar {
   display: flex;
   align-items: center;
-  background: var(--brand-accent-soft);
-  border: 1px solid var(--brand-accent-soft);
-  border-radius: 5px;
+  background: transparent;
+  border: none;
+  border-top: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+  border-radius: 0;
   overflow: hidden;
-  margin-bottom: 0.75rem;
-  height: 36px;
+  margin: 0.15rem 0 0.75rem;
+  padding: 0.42rem 0;
+  min-height: 34px;
 }
 
 .breaking-ticker-badge {
   flex-shrink: 0;
-  background: var(--brand-accent);
-  color: #ffffff;
-  font-family: var(--font-mono);
+  background: transparent;
+  color: var(--brand-accent);
+  font-family: var(--font-sans);
   font-size: 0.66rem;
-  font-weight: 900;
+  font-weight: 800;
   letter-spacing: 0.08em;
-  padding: 0 0.85rem;
-  height: 100%;
-  display: flex;
+  padding: 0 0.75rem 0 0;
+  border-right: 1px solid var(--border-subtle);
+  display: inline-flex;
   align-items: center;
+  gap: 0.4rem;
+}
+
+.breaking-ticker-badge::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--brand-accent);
+  display: inline-block;
 }
 
 .breaking-ticker-viewport {
   flex: 1;
   min-width: 0;
   overflow: hidden;
-  white-space: nowrap;
-  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 14px, #000 calc(100% - 14px), transparent 100%);
-  mask-image: linear-gradient(to right, transparent 0%, #000 14px, #000 calc(100% - 14px), transparent 100%);
+  padding-left: 0.75rem;
 }
 
 .breaking-ticker-track {
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  gap: 2.5rem;
-  padding-left: 1rem;
-  animation: breakingScroll 110s linear infinite;
-}
-
-.breaking-ticker-track:hover {
-  animation-play-state: paused;
-}
-
-@keyframes breakingScroll {
-  0% {
-    transform: translateX(0);
-  }
-
-  100% {
-    transform: translateX(-50%);
-  }
+  justify-content: space-between;
+  gap: 0.65rem;
+  width: 100%;
+  min-width: 0;
+  animation: none;
 }
 
 .breaking-ticker-link {
   font-family: var(--font-sans);
-  font-size: 0.78rem;
+  font-size: 0.82rem;
   font-weight: 600;
   color: var(--text-primary);
   text-decoration: none;
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  gap: 0.45rem;
+  gap: 0.4rem;
+  min-width: 0;
+  flex: 1;
 }
 
-.breaking-ticker-link:hover {
-  color: var(--brand-accent);
+.breaking-ticker-link-title {
+  color: var(--text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+.breaking-sep {
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.breaking-ticker-age {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.breaking-ticker-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.15rem;
+  flex-shrink: 0;
+}
+
+.breaking-nav-btn {
+  width: 24px;
+  height: 24px;
+  border-radius: 4px;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  line-height: 1;
+  padding: 0;
+}
+
+.breaking-nav-btn:hover {
+  color: var(--text-primary);
+  background: var(--ui-accent-soft);
+}
+
+.breaking-ticker-link:hover .breaking-ticker-link-title {
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }
 
 .breaking-ticker-cat {
-  font-family: var(--font-mono);
-  font-size: 0.62rem;
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
   font-weight: 700;
   color: var(--brand-accent);
   text-transform: uppercase;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 /* Visual Web Stories (9:16) */
@@ -8578,19 +8642,16 @@ body.sidebar-collapsed .topbar-brand {
   }
 
   .breaking-ticker-bar {
-    height: 38px;
-    padding: 0 0.4rem;
-    gap: 0.35rem;
-    margin: 0.35rem 0 0.75rem;
-    border-radius: 12px;
+    min-height: 34px;
+    padding: 0.35rem 0;
+    gap: 0;
+    margin: 0.15rem 0 0.65rem;
+    border-radius: 0;
   }
 
   .breaking-ticker-badge {
     font-size: 0.6rem;
-    padding: 0 0.65rem;
-    height: 26px;
-    line-height: 26px;
-    border-radius: 8px;
+    padding: 0 0.55rem 0 0;
   }
 
   .news18-desk-strip {
@@ -8608,11 +8669,16 @@ body.sidebar-collapsed .topbar-brand {
 
   .section-head {
     flex-direction: column;
-    align-items: flex-start;
-    gap: 0.4rem;
-    padding-bottom: 0.65rem;
-    margin-bottom: 0.85rem;
+    align-items: flex-start !important;
+    text-align: left;
+    gap: 0.35rem;
+    padding-bottom: 0.55rem;
+    margin-bottom: 0.65rem;
     border-bottom-width: 1px;
+  }
+
+  #autonomousSyncStatusBadge {
+    display: none !important;
   }
 
   .section-title {
@@ -8832,9 +8898,9 @@ body.sidebar-collapsed .topbar-brand {
    ========================================================================== */
 .wapo-masthead {
   text-align: center;
-  padding: 0.35rem 0 0.55rem;
+  padding: 0.18rem 0 0.38rem;
   border-bottom: 1px solid var(--border-subtle);
-  margin-bottom: 0.35rem;
+  margin-bottom: 0.28rem;
 }
 
 .sidebar-brand-area {
@@ -8858,7 +8924,7 @@ body.sidebar-collapsed .topbar-brand {
   justify-content: center;
   gap: 0.45rem;
   font-family: 'Playfair Display', 'Newsreader', Georgia, serif;
-  font-size: clamp(2.1rem, 4.5vw, 3.2rem);
+  font-size: clamp(1.7rem, 3.6vw, 2.45rem);
   font-weight: 900;
   letter-spacing: 0.06em;
   line-height: 1.05;
@@ -8909,13 +8975,53 @@ body.sidebar-collapsed .topbar-brand {
   overflow-x: visible;
 }
 
+/* Desktop already renders News Desks in the permanent left sidebar; avoid duplicate row above fold */
+@media (min-width: 1025px) {
+  .news18-desk-strip {
+    display: none;
+  }
+}
+
 @media (max-width: 768px) {
+  .wapo-masthead {
+    display: none;
+  }
+
+  .editorial-dateline-strip {
+    font-size: 0.67rem;
+    padding: 0.25rem 0;
+    margin-bottom: 0.35rem;
+  }
+
+  .news-feed-section > .section-head .section-subtitle {
+    display: none;
+  }
+
+  .breaking-ticker-controls,
+  .breaking-ticker-age,
+  .breaking-ticker-cat,
+  .breaking-sep {
+    display: none !important;
+  }
+
+  .breaking-ticker-link-title {
+    white-space: normal;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    line-height: 1.32;
+    font-size: 0.8rem;
+  }
+
   .news18-desk-strip {
     justify-content: flex-start;
     flex-wrap: nowrap;
     overflow-x: auto;
     scrollbar-width: none;
-    gap: 0.35rem;
+    gap: 0.4rem;
+    padding: 0.45rem 0;
+    margin-bottom: 0.65rem;
+    border-top: none;
   }
 
   .news18-desk-strip::-webkit-scrollbar {
@@ -8926,11 +9032,11 @@ body.sidebar-collapsed .topbar-brand {
 .desk-strip-pill {
   font-family: var(--font-sans);
   font-size: 0.78rem;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0;
   text-transform: none;
-  padding: 0.36rem 0.75rem;
-  border: 1px solid transparent;
+  padding: 0.36rem 0.8rem;
+  border: 1px solid var(--border-subtle);
   border-radius: 9999px;
   background: transparent;
   color: var(--text-secondary);
@@ -8939,21 +9045,36 @@ body.sidebar-collapsed .topbar-brand {
 
 .desk-strip-pill:hover,
 .desk-strip-pill.active {
-  background: rgba(200, 16, 46, 0.1);
-  border-color: rgba(200, 16, 46, 0.25);
-  color: #c8102e;
+  background: var(--text-primary);
+  border-color: var(--text-primary);
+  color: var(--text-inverse);
+  font-weight: 700;
   text-decoration: none;
 }
 
 .desk-strip-pill.breaking-pill {
-  color: #c8102e;
+  color: var(--text-primary);
+  border-color: var(--border-subtle);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.desk-strip-pill.breaking-pill::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #c8102e;
+  display: inline-block;
+  flex-shrink: 0;
 }
 
 .desk-strip-pill.breaking-pill:hover,
 .desk-strip-pill.breaking-pill.active {
-  background: #c8102e;
-  border-color: #c8102e;
-  color: #ffffff;
+  background: var(--text-primary);
+  border-color: var(--text-primary);
+  color: var(--text-inverse);
 }
 
 .desk-strip-pill.wealth-tab-pill {
@@ -9064,20 +9185,25 @@ body.sidebar-collapsed .topbar-brand {
   color: #c8102e;
 }
 
+/* Refined newspaper-hairline Breaking Strip (replaces pink pill override) */
 .breaking-ticker-bar {
-  border-radius: 12px;
-  padding: 0.25rem 0.45rem;
-  border-color: rgba(200, 16, 46, 0.28);
-  background: rgba(200, 16, 46, 0.06);
+  border-radius: 0;
+  padding: 0.42rem 0;
+  border-top: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+  border-left: none;
+  border-right: none;
+  background: transparent;
 }
 
 .breaking-ticker-badge {
   font-family: var(--font-sans);
-  background: #c8102e;
-  border-radius: 8px;
-  height: 26px;
-  padding: 0 0.68rem;
-  box-shadow: 0 2px 8px rgba(200, 16, 46, 0.28);
+  background: transparent;
+  color: #c8102e;
+  border-radius: 0;
+  height: auto;
+  padding: 0 0.75rem 0 0;
+  box-shadow: none;
 }
 
 .breaking-ticker-cat {
@@ -9085,8 +9211,8 @@ body.sidebar-collapsed .topbar-brand {
   color: #c8102e;
 }
 
-.breaking-ticker-link:hover {
-  color: #c8102e;
+.breaking-ticker-link:hover .breaking-ticker-link-title {
+  color: var(--text-primary);
 }
 
 .story-media img,
@@ -10931,7 +11057,13 @@ body.sidebar-collapsed .topbar-brand {
   }
 
   .main-wrapper {
-    padding-bottom: 1rem !important;
+    padding-bottom: calc(5.5rem + env(safe-area-inset-bottom)) !important;
+  }
+
+  .global-audio-bar {
+    bottom: calc(4.15rem + env(safe-area-inset-bottom));
+    z-index: 630;
+    padding: 0.55rem 0.85rem;
   }
 
   /* Stop iPhone Safari auto-zoom on form inputs */
