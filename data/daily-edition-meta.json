@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-17T21:41:01.944Z",
-  "formattedDate": "Thursday, December 17, 2026",
-  "articleCount": 852,
-  "newArticlesAdded": 20,
-  "trendingCount": 380,
+  "generatedAt": "2026-12-18T11:52:11.149Z",
+  "formattedDate": "Friday, December 18, 2026",
+  "articleCount": 870,
+  "newArticlesAdded": 18,
+  "trendingCount": 397,
   "desks": [
     {
       "desk": "Trending & Market Movers",
@@ -15,15 +15,15 @@
     },
     {
       "desk": "Stocks & Equities",
-      "count": 0
-    },
-    {
-      "desk": "Macro & Banking",
       "count": 2
     },
     {
+      "desk": "Macro & Banking",
+      "count": 0
+    },
+    {
       "desk": "Indian Markets & Dalal St",
-      "count": 3
+      "count": 2
     },
     {
       "desk": "Crypto & Digital Assets",
@@ -31,7 +31,7 @@
     },
     {
       "desk": "Energy & Critical Commodities",
-      "count": 0
+      "count": 1
     },
     {
       "desk": "Private Equity & VC",
@@ -43,11 +43,11 @@
     },
     {
       "desk": "Commercial Real Estate",
-      "count": 1
+      "count": 0
     },
     {
       "desk": "Banking & Global Fintech",
-      "count": 1
+      "count": 0
     },
     {
       "desk": "Policy & Rate Cuts",
@@ -75,10 +75,10 @@
     }
   ],
   "geminiTrace": {
-    "callsUsed": 56,
+    "callsUsed": 41,
     "maxCallsCap": 65,
-    "successes": 47,
-    "quotaHits": 1,
+    "successes": 39,
+    "quotaHits": 0,
     "skippedByCap": 0,
     "hardQuotaStop": false
   },

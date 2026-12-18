@@ -1,6 +1,11 @@
 # Dependencies
 node_modules/
 package-lock.json
+__pycache__/
+*.pyc
+.pytest_cache/
+quant/.venv/
+quant/output/
 
 # Environment & Secrets
 .env

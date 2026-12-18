@@ -11,6 +11,11 @@
     <priority>0.95</priority>
   </url>
   <url>
+    <loc>https://www.trinity9.online/quant.html</loc>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://www.trinity9.online/wealth.html</loc>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
@@ -54,6 +59,114 @@
     <loc>https://www.trinity9.online/contact.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/urban-company-shares-hit-record-high-after-8-rally-extending-2026-gains-to.html</loc>
+    <lastmod>2026-12-18T11:49:14.062Z</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/waaree-energies-shares-crash-to-52-week-low-after-pm-surya-ghar-update.html</loc>
+    <lastmod>2026-12-18T11:49:14.061Z</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/anthropic-launches-claude-conjectures-with-100m-research-grants.html</loc>
+    <lastmod>2026-12-18T07:06:04.000Z</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/us-commerce-secretary-howard-lutnick-defends-record-in-chip-smuggling-heari.html</loc>
+    <lastmod>2026-12-17T23:22:33.000Z</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/upcoming-psu-ipos-in-2027-secl-nlc-india-and-iifcl-line-up-for-dalal-street.html</loc>
+    <lastmod>2026-12-18T11:49:41.115Z</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/motilal-oswal-bullish-on-hospitality-stocks-with-up-to-33-upside.html</loc>
+    <lastmod>2026-12-18T11:49:41.116Z</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/silver-crashes-from-record-highs-what-behind-the-27-lakh-plunge.html</loc>
+    <lastmod>2026-12-18T11:50:05.026Z</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/chandigarh-born-coder-sunny-gupta-sells-apptio-to-ibm-for-40000-crore.html</loc>
+    <lastmod>2026-12-18T11:50:05.186Z</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/bitcoin-developers-drop-controversial-tripwire-in-new-quantum-security-prop.html</loc>
+    <lastmod>2026-12-18T09:54:19.000Z</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/ether-reclaims-no-2-crypto-spot-from-usdt-as-bitcoin-slips-below-45k.html</loc>
+    <lastmod>2026-12-18T07:24:15.000Z</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/us-and-china-in-early-talks-over-crude-oil-refining-deals.html</loc>
+    <lastmod>2026-12-17T23:59:26.000Z</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/hardware-startup-autofac-secures-seed-funding-for-fluid-lines.html</loc>
+    <lastmod>2026-12-17T19:30:32.000Z</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/ecb-wage-tracker-pinned-at-27-for-2027-amid-easing-pressures.html</loc>
+    <lastmod>2026-12-18T09:00:00.000Z</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/kerala-twin-priests-and-29-kin-booked-in-rs-25-crore-church-fraud.html</loc>
+    <lastmod>2026-12-18T11:51:17.651Z</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/trump-angry-bird-nickname-triggers-uk-diplomatic-memo-probe.html</loc>
+    <lastmod>2026-12-18T11:51:34.470Z</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/ipl-co-founder-lalit-modi-projects-usd-12-billion-media-rights-valuation.html</loc>
+    <lastmod>2026-12-18T11:51:44.524Z</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/maruti-suzuki-announces-car-price-hike-of-up-to-rs-30000-from-january-2027.html</loc>
+    <lastmod>2026-12-18T11:51:53.144Z</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/delhi-drafts-private-universities-bill-25-quotas-and-fee-relief.html</loc>
+    <lastmod>2026-12-18T11:52:01.773Z</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
   </url>
   <url>
     <loc>https://www.trinity9.online/news/google-finance-launches-dedicated-ios-app-with-ai-research-features.html</loc>
@@ -338,7 +451,7 @@
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://www.trinity9.online/news/uc-berkeley-professor-launches-valency-to-protect-scholarly-work-in-the-ai-.html</loc>
+    <loc>https://www.trinity9.online/news/uc-berkeley-professor-launches-valency-to-protect-scholarly-work-in-the-ai.html</loc>
     <lastmod>2026-12-16T20:40:08.000Z</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
@@ -374,7 +487,7 @@
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://www.trinity9.online/news/us-commerce-secretary-howard-lutnick-faces-senate-hearing-on-nvidia-export-.html</loc>
+    <loc>https://www.trinity9.online/news/us-commerce-secretary-howard-lutnick-faces-senate-hearing-on-nvidia-export.html</loc>
     <lastmod>2026-12-17T02:23:09.000Z</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
@@ -386,7 +499,7 @@
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://www.trinity9.online/news/microsoft-and-amazon-join-white-house-ai-pact-amid-critical-infrastructure-.html</loc>
+    <loc>https://www.trinity9.online/news/microsoft-and-amazon-join-white-house-ai-pact-amid-critical-infrastructure.html</loc>
     <lastmod>2026-12-17T03:28:01.000Z</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
@@ -752,7 +865,7 @@
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://www.trinity9.online/news/3-ed-officials-arrested-in-rs-90-lakh-extortion-plot-linked-to-virat-kohli-.html</loc>
+    <loc>https://www.trinity9.online/news/3-ed-officials-arrested-in-rs-90-lakh-extortion-plot-linked-to-virat-kohli.html</loc>
     <lastmod>2026-12-15T15:59:24.000Z</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
@@ -1874,7 +1987,7 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.trinity9.online/news/wall-street-week-ahead-investors-seek-balm-in-tech-earnings-after-bruising-.html</loc>
+    <loc>https://www.trinity9.online/news/wall-street-week-ahead-investors-seek-balm-in-tech-earnings-after-bruising.html</loc>
     <lastmod>2026-12-11T23:26:44.000Z</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
@@ -2948,7 +3061,7 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.trinity9.online/news/iceland-supermarket-bought-private-jet-months-before-boss-named-uk-cost-of-.html</loc>
+    <loc>https://www.trinity9.online/news/iceland-supermarket-bought-private-jet-months-before-boss-named-uk-cost-of.html</loc>
     <lastmod>2026-12-10T14:17:21.000Z</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>

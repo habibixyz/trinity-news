@@ -16,6 +16,7 @@ import { resolveEditorialImage } from './editorialImages.js';
 import { computeRealWealth } from '../js/wealthCore.js';
 import { handleMcpJsonRpc } from '../api/mcp.js';
 import anomaliesHandler from '../api/anomalies.js';
+import quantHandler, { studentTTwoTailedPValue, computeQuantMetrics } from '../api/quant.js';
 import { TOP_100_STOCKS } from '../js/top100Stocks.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -88,6 +89,9 @@ assert(appJs.includes('hydrateArticleBodyFromStaticHtml('), 'Static 14KB article
 assert(appJs.includes('renderToken !== this._articleRenderSeq'), 'Concurrent renderArticleView race guard missing');
 assert(appJs.includes('id="moversBannerWrap"') && appJs.includes('getChartsTabData('), '45s live movers refresh hook missing');
 assert(appJs.includes('renderOilContextPanelHtml('), 'Live Crude Oil ticker context panel missing');
+assert(appJs.includes('renderQuantView(') && appJs.includes('renderQuantLabView('), 'Quant & Filing Lab view routing/renderer missing from app.js');
+assert(html.includes('id="viewQuant"') && html.includes('href="#/quant"'), 'Quant & Filing Lab section/nav link missing from index.html');
+assert(mainCss.includes('.quant-lab-wrap') && mainCss.includes('.quant-kpi-grid'), 'Quant Lab responsive styles missing from styles/main.css');
 assert(appJs.includes('${this.renderArticleSourcesHtml(article)}') && appJs.includes('renderArticleSourcesHtml(article)') && appJs.includes('target="_blank" rel="noopener noreferrer"'), 'Interactive SPA article view must render clickable external source attribution');
 assert(!appJs.includes('cuelinks') && !appJs.includes('partnerOffers'), 'Removed Cuelinks references resurfaced in app.js');
 assert(
@@ -121,6 +125,16 @@ assert(sourcedRecent >= 85 && directRecent >= 80, `Recent 100 direct coverage to
 assert(telemetry?.macro?.oil?.price && telemetry?.macro?.usdInr, 'live-telemetry.json missing core macro fields');
 assert(Array.isArray(TOP_100_STOCKS) && TOP_100_STOCKS.length === 100 && TOP_100_STOCKS.every(s => s && s.symbol && s.name && Number.isFinite(s.rawPrice) && s.rawPrice > 0), 'TOP_100_STOCKS seed list invalid or incomplete');
 assert(Array.isArray(telemetry?.top100Equities) && telemetry.top100Equities.length === 100 && telemetry.top100Equities.some(s => s.symbol === 'ANT'), 'live-telemetry.json top100Equities must contain 100 real ranked stocks');
+const trailingHyphens = dailyFull.filter(a => /-$/.test(String(a?.slug || '')));
+assert(trailingHyphens.length === 0, `${trailingHyphens.length} articles still have trailing-hyphen slugs`);
+assert(!fs.readdirSync(path.join(ROOT, 'news')).some(f => f.endsWith('-.html')), 'Trailing-hyphen HTML files remain in news/');
+const quantHtml = fs.readFileSync(path.join(ROOT, 'quant.html'), 'utf8');
+assert(quantHtml.includes('rel="canonical" href="https://www.trinity9.online/quant.html"') && quantHtml.includes('id="viewQuant"'), 'quant.html must define canonical URL and #viewQuant root');
+const sitemapXml = fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8');
+assert(sitemapXml.includes('https://www.trinity9.online/quant.html'), 'sitemap.xml must include crawlable /quant.html URL');
+const vercelCfg = JSON.parse(fs.readFileSync(path.join(ROOT, 'vercel.json'), 'utf8'));
+assert(Array.isArray(vercelCfg.redirects) && vercelCfg.redirects.length >= 7 && vercelCfg.redirects.every(r => r.permanent === true), 'vercel.json must keep permanent 301 redirects for renamed trailing-hyphen slugs');
+assert(Array.isArray(vercelCfg.rewrites) && vercelCfg.rewrites.some(r => r.source === '/quant/' && r.destination === '/quant.html'), 'vercel.json must rewrite /quant/ to /quant.html');
 
 let checkedStatic = 0;
 let linkedStatic = 0;
@@ -327,6 +341,37 @@ const mockRes = {
 };
 await anomaliesHandler({ method: 'GET', query: { limit: '2' } }, mockRes);
 assert(anomStatus === 200 && anomPayload && Array.isArray(anomPayload.anomalies) && anomPayload.anomalies.length <= 2, 'api/anomalies handler must return 200 JSON with bounded anomalies array');
+
+let quantStatus = 0;
+let quantPayload = null;
+const quantHeaders = {};
+const mockQuantRes = {
+  setHeader(k, v) { quantHeaders[k] = v; },
+  status(code) { quantStatus = code; return this; },
+  json(data) { quantPayload = data; return this; },
+  end() { return this; }
+};
+await quantHandler({ method: 'OPTIONS', query: {} }, mockQuantRes);
+assert(quantStatus === 204 && quantHeaders['Access-Control-Allow-Origin'] === '*', 'api/quant OPTIONS preflight must return 204 with CORS header');
+await quantHandler({ method: 'GET', query: { symbol: 'INVALID SYMBOL!' } }, mockQuantRes);
+assert(quantStatus === 400 && quantPayload && typeof quantPayload.error === 'string', 'api/quant must reject malformed ticker symbols with 400');
+
+// Verify Student-t p-value parity vs SciPy & INR full-period TDD Sortino convention
+assert(Math.abs(studentTTwoTailedPValue(1.0, 1) - 0.5) < 1e-6, 'Student-t df=1 |t|=1 two-tailed p-value must equal 0.5');
+assert(Math.abs(studentTTwoTailedPValue(2.5, 5) - 0.054494) < 1e-4, 'Student-t df=5 |t|=2.5 two-tailed p-value mismatch vs SciPy');
+const synthBars = Array.from({ length: 40 }, (_, i) => ({
+  date: new Date(Date.UTC(2026, 0, i + 1)).toISOString().slice(0, 10),
+  price: 100 * (1 + i * 0.004 + ((i % 3 === 0) ? -0.01 : 0.006))
+}));
+const inrQuant = computeQuantMetrics(synthBars, 'RELIANCE.NS', null, '^NSEI');
+assert(inrQuant.currency === 'INR' && inrQuant.risk.riskFreeAnnualPct === 6.5, 'INR tickers must default to 6.5% INR risk-free rate');
+assert(inrQuant.risk.sortinoConvention === 'full_period_target_downside_deviation', 'Sortino must declare full_period_target_downside_deviation');
+assert(inrQuant.risk.riskFreeSource === 'static_currency_benchmark_assumption', 'Default rf must declare static_currency_benchmark_assumption');
+const customQuant = computeQuantMetrics(synthBars, 'NVDA', null, 'SPY', 0.052);
+assert(customQuant.risk.riskFreeAnnualPct === 5.2 && customQuant.risk.riskFreeSource === 'user_override', 'Custom rf override must report user_override');
+await quantHandler({ method: 'GET', query: { mode: 'quote', symbol: 'INVALID SYMBOL!' } }, mockQuantRes);
+assert(quantStatus === 400 && quantHeaders['Cache-Control'] === 'no-store', 'api/quant mode=quote must set Cache-Control: no-store');
+assert(inrQuant.sigma.percentileBasis === 'signed_daily_return_percentile', 'Percentile must explicitly declare signed_daily_return_percentile');
 
 // Verify editorial image routing never leaks toy robots onto Auto "Model" or AI lawsuit stories
 const leafImg = resolveEditorialImage('2027 Nissan Leaf Loses Base Model, Bringing a $5,200 Price Hike', 'auto', new Set());

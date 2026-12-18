@@ -8,6 +8,7 @@ import { fetchAllowedRssFeed } from './api/wire.js';
 import mcpHandler from './api/mcp.js';
 import wealthHandler from './api/wealth.js';
 import anomaliesHandler from './api/anomalies.js';
+import quantHandler from './api/quant.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -123,6 +124,12 @@ const server = http.createServer((req, res) => {
     return;
   }
 
+  if (urlPath === '/api/quant') {
+    req.query = Object.fromEntries(new URLSearchParams(urlParts[1] || ''));
+    quantHandler(req, adaptServerlessRes(res));
+    return;
+  }
+
   if (urlPath === '/api/anomalies') {
     req.query = Object.fromEntries(new URLSearchParams(urlParts[1] || ''));
     anomaliesHandler(req, adaptServerlessRes(res));
@@ -231,8 +238,17 @@ const server = http.createServer((req, res) => {
     return;
   }
 
+  const effectivePath = (urlPath === '/quant' || urlPath === '/quant/') ? '/quant.html' : urlPath;
+
+  if (/^\/news\/[^/]+-\.html$/.test(effectivePath)) {
+    const cleanTarget = effectivePath.replace(/-+\.html$/, '.html');
+    res.writeHead(301, { Location: cleanTarget });
+    res.end();
+    return;
+  }
+
   // Strict Path Traversal Mitigation: Ensure filePath stays strictly within ROOT_DIR
-  const normalizedPath = path.normalize(decodeURIComponent(urlPath));
+  const normalizedPath = path.normalize(decodeURIComponent(effectivePath));
   let relativePath = (normalizedPath === '/' || normalizedPath === '\\' || normalizedPath === '.') ? '/index.html' : normalizedPath;
   let filePath = path.resolve(ROOT_DIR, '.' + path.sep + relativePath.replace(/^[\/\\]+/, ''));
 

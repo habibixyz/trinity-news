@@ -198,12 +198,13 @@ function sanitizeArticleContent(html) {
 }
 
 function slugify(text) {
-  return text
+  return String(text || '')
     .toLowerCase()
     .replace(/[^a-z0-9\s-]/g, '')
     .trim()
-    .replace(/\s+/g, '-')
-    .slice(0, 75);
+    .replace(/[\s-]+/g, '-')
+    .slice(0, 75)
+    .replace(/^-+|-+$/g, '');
 }
 
 function hasValidSourceAttribution(article) {
@@ -2127,7 +2128,7 @@ function buildStaticPartnerHtml(a) {
   return '';
 }
 
-function generateSeoFiles(articles, desks, newArticles = articles) {
+export function generateSeoFiles(articles, desks = DESKS, newArticles = articles) {
   const baseUrl = (process.env.SITE_URL || 'https://www.trinity9.online').replace(/\/+$/, '');
   const nowIso = new Date().toISOString();
 
@@ -2278,6 +2279,7 @@ function generateSeoFiles(articles, desks, newArticles = articles) {
   const staticUrls = [
     { loc: `${baseUrl}/`, changefreq: 'hourly', priority: '1.0' },
     { loc: `${baseUrl}/sensex.html`, changefreq: 'hourly', priority: '0.95' },
+    { loc: `${baseUrl}/quant.html`, changefreq: 'daily', priority: '0.9' },
     { loc: `${baseUrl}/wealth.html`, changefreq: 'daily', priority: '0.9' },
     { loc: `${baseUrl}/archive.html`, changefreq: 'hourly', priority: '0.8' },
     { loc: `${baseUrl}/about.html`, changefreq: 'monthly', priority: '0.6' },

@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-17T21:41:01.910Z",
-  "totalCycles": 4,
+  "updatedAt": "2026-12-18T11:52:11.102Z",
+  "totalCycles": 6,
   "globalLessons": [
     "Always separate reported facts from analytical implication (\"Why It Matters\") and avoid repeating the headline across three paragraphs.",
     "Name the specific filing, central bank statement, exchange notice, or brokerage firm behind every numerical or forecast claim.",
@@ -24,43 +24,46 @@
     ],
     "policy-and-ratecuts": [
       "Every numerical figure and basis point shift must have direct local entity-matched support in telemetry."
+    ],
+    "global-trade": [
+      "Global Trade desk drafts must anchor every report in explicit supply-chain, tariff, or trade metrics rather than general humanitarian aid."
     ]
   },
   "deskStats": {
     "trending": {
-      "approved": 5,
+      "approved": 7,
       "revised": 2,
       "held": 2,
-      "scoreSamples": 9,
-      "avgFactual": 9.45,
-      "avgValueAdd": 8.56,
-      "avgClarity": 9.45,
+      "scoreSamples": 11,
+      "avgFactual": 9.55,
+      "avgValueAdd": 8.73,
+      "avgClarity": 9.55,
       "recentHoldReasons": [
         "Thin body (192 words < 250 minimum)",
         "Thin body (239 words < 250 minimum)"
       ]
     },
     "ai-and-frontier-tech": {
-      "approved": 6,
+      "approved": 8,
       "revised": 4,
       "held": 2,
-      "scoreSamples": 12,
-      "avgFactual": 9.67,
-      "avgValueAdd": 8.59,
-      "avgClarity": 9.59,
+      "scoreSamples": 14,
+      "avgFactual": 9.72,
+      "avgValueAdd": 8.65,
+      "avgClarity": 9.65,
       "recentHoldReasons": [
         "Thin body (229 words < 250 minimum)",
         "Thin body (226 words < 250 minimum)"
       ]
     },
     "stocks-and-equities": {
-      "approved": 2,
+      "approved": 4,
       "revised": 1,
       "held": 5,
-      "scoreSamples": 8,
-      "avgFactual": 8.5,
-      "avgValueAdd": 6.87,
-      "avgClarity": 8.38,
+      "scoreSamples": 10,
+      "avgFactual": 8.8,
+      "avgValueAdd": 7.3,
+      "avgClarity": 8.7,
       "recentHoldReasons": [
         "Chief Editor AI pass held story (The source filing lacks any financial data, earnings metrics, valuation multiples, broker notes, or specifi",
         "Claim figure(s) lack local entity-matched support in source/telemetry: 2.82%",
@@ -83,13 +86,13 @@
       ]
     },
     "indian-markets": {
-      "approved": 6,
+      "approved": 8,
       "revised": 2,
       "held": 4,
-      "scoreSamples": 12,
-      "avgFactual": 9.17,
-      "avgValueAdd": 7.92,
-      "avgClarity": 9.17,
+      "scoreSamples": 14,
+      "avgFactual": 9.29,
+      "avgValueAdd": 8.15,
+      "avgClarity": 9.29,
       "recentHoldReasons": [
         "Chief Editor AI pass held story (Desk standard violation: The draft lacks any structural anchoring to BSE/NSE moves, SEBI/RBI policy, INR be",
         "Chief Editor AI pass held story (Desk standard requires anchoring to BSE/NSE moves, RBI/SEBI policy, FII/DII flows, or corporate earnings wi",
@@ -98,48 +101,49 @@
       ]
     },
     "crypto-and-digital-assets": {
-      "approved": 9,
+      "approved": 11,
       "revised": 1,
       "held": 1,
-      "scoreSamples": 11,
-      "avgFactual": 9.91,
-      "avgValueAdd": 9,
-      "avgClarity": 9.82,
+      "scoreSamples": 13,
+      "avgFactual": 9.93,
+      "avgValueAdd": 9.07,
+      "avgClarity": 9.85,
       "recentHoldReasons": [
         "Claim figure(s) lack local entity-matched support in source/telemetry: $1.74"
       ]
     },
     "energy-and-commodities": {
-      "approved": 1,
+      "approved": 2,
       "revised": 0,
       "held": 1,
-      "scoreSamples": 2,
-      "avgFactual": 6.5,
-      "avgValueAdd": 6.5,
-      "avgClarity": 7,
+      "scoreSamples": 3,
+      "avgFactual": 7.67,
+      "avgValueAdd": 7.33,
+      "avgClarity": 8,
       "recentHoldReasons": [
         "Chief Editor AI pass held story (The source text provided is corrupted with HTML boilerplate and CSS code, leaving virtually no substantive "
       ]
     },
     "private-equity-and-vc": {
-      "approved": 2,
+      "approved": 3,
       "revised": 1,
       "held": 0,
-      "scoreSamples": 3,
-      "avgFactual": 9.33,
-      "avgValueAdd": 8.33,
-      "avgClarity": 9.33,
+      "scoreSamples": 4,
+      "avgFactual": 9.5,
+      "avgValueAdd": 8.5,
+      "avgClarity": 9.5,
       "recentHoldReasons": []
     },
     "global-trade": {
       "approved": 1,
       "revised": 1,
-      "held": 1,
-      "scoreSamples": 3,
-      "avgFactual": 9.33,
-      "avgValueAdd": 8.33,
-      "avgClarity": 9.33,
+      "held": 2,
+      "scoreSamples": 4,
+      "avgFactual": 8.25,
+      "avgValueAdd": 7.25,
+      "avgClarity": 8.25,
       "recentHoldReasons": [
+        "Chief Editor AI pass held story (The source material lacks specific trade, tariff, or supply-chain metrics required by the Global Trade desk",
         "Thin body (236 words < 250 minimum)"
       ]
     },
@@ -168,13 +172,13 @@
       ]
     },
     "policy-and-ratecuts": {
-      "approved": 1,
+      "approved": 2,
       "revised": 0,
       "held": 5,
-      "scoreSamples": 6,
-      "avgFactual": 8.33,
-      "avgValueAdd": 8,
-      "avgClarity": 8.5,
+      "scoreSamples": 7,
+      "avgFactual": 8.57,
+      "avgValueAdd": 8.14,
+      "avgClarity": 8.71,
       "recentHoldReasons": [
         "Claim figure(s) lack local entity-matched support in source/telemetry: 1.1%, 1.4%",
         "Claim figure(s) lack local entity-matched support in source/telemetry: 1.1%, 1.4%",
@@ -184,54 +188,54 @@
       ]
     },
     "india": {
-      "approved": 3,
+      "approved": 4,
       "revised": 1,
       "held": 0,
-      "scoreSamples": 4,
-      "avgFactual": 9.75,
+      "scoreSamples": 5,
+      "avgFactual": 9.8,
       "avgValueAdd": 9,
-      "avgClarity": 9.75,
+      "avgClarity": 9.8,
       "recentHoldReasons": []
     },
     "world": {
-      "approved": 2,
+      "approved": 3,
       "revised": 1,
       "held": 1,
-      "scoreSamples": 4,
-      "avgFactual": 9.25,
+      "scoreSamples": 5,
+      "avgFactual": 9.4,
       "avgValueAdd": 9,
-      "avgClarity": 9.5,
+      "avgClarity": 9.6,
       "recentHoldReasons": [
         "Thin body (235 words < 250 minimum)"
       ]
     },
     "cricket-and-sports": {
-      "approved": 4,
+      "approved": 5,
       "revised": 0,
       "held": 0,
-      "scoreSamples": 3,
+      "scoreSamples": 4,
       "avgFactual": 10,
       "avgValueAdd": 9,
       "avgClarity": 10,
       "recentHoldReasons": []
     },
     "auto": {
-      "approved": 1,
+      "approved": 2,
       "revised": 2,
       "held": 1,
-      "scoreSamples": 4,
-      "avgFactual": 9.5,
-      "avgValueAdd": 8.5,
-      "avgClarity": 9.25,
+      "scoreSamples": 5,
+      "avgFactual": 9.6,
+      "avgValueAdd": 8.6,
+      "avgClarity": 9.4,
       "recentHoldReasons": [
         "Thin body (194 words < 250 minimum)"
       ]
     },
     "education-and-careers": {
-      "approved": 3,
+      "approved": 4,
       "revised": 0,
       "held": 0,
-      "scoreSamples": 3,
+      "scoreSamples": 4,
       "avgFactual": 10,
       "avgValueAdd": 9,
       "avgClarity": 10,
@@ -240,33 +244,33 @@
   },
   "sourceStats": {
     "livemint.com": {
-      "approved": 8,
+      "approved": 14,
       "revised": 3,
       "held": 5,
-      "lastSeenAt": "2026-12-17T21:40:57.390Z"
+      "lastSeenAt": "2026-12-18T11:52:10.039Z"
     },
     "techcrunch.com": {
-      "approved": 9,
+      "approved": 10,
       "revised": 4,
       "held": 0,
-      "lastSeenAt": "2026-12-17T21:40:57.390Z"
+      "lastSeenAt": "2026-12-18T11:52:10.039Z"
     },
     "news18.com": {
-      "approved": 6,
+      "approved": 10,
       "revised": 0,
       "held": 1,
-      "lastSeenAt": "2026-12-17T21:40:57.390Z"
+      "lastSeenAt": "2026-12-18T11:52:10.039Z"
+    },
+    "cointelegraph.com": {
+      "approved": 6,
+      "revised": 1,
+      "held": 1,
+      "lastSeenAt": "2026-12-18T11:52:10.039Z"
     },
     "marketwatch.com": {
       "approved": 1,
       "revised": 1,
       "held": 4,
-      "lastSeenAt": "2026-12-17T21:40:57.390Z"
-    },
-    "cointelegraph.com": {
-      "approved": 4,
-      "revised": 1,
-      "held": 1,
       "lastSeenAt": "2026-12-17T21:40:57.390Z"
     },
     "federalreserve.gov": {
@@ -276,10 +280,16 @@
       "lastSeenAt": "2026-12-17T21:40:57.390Z"
     },
     "hindustantimes.com": {
-      "approved": 4,
+      "approved": 5,
       "revised": 0,
       "held": 1,
-      "lastSeenAt": "2026-12-17T17:51:41.542Z"
+      "lastSeenAt": "2026-12-18T11:52:10.039Z"
+    },
+    "bbc.co.uk": {
+      "approved": 3,
+      "revised": 3,
+      "held": 0,
+      "lastSeenAt": "2026-12-18T11:52:10.039Z"
     },
     "decrypt.co": {
       "approved": 5,
@@ -287,23 +297,17 @@
       "held": 0,
       "lastSeenAt": "2026-12-17T21:40:57.390Z"
     },
+    "ecb.europa.eu": {
+      "approved": 2,
+      "revised": 0,
+      "held": 3,
+      "lastSeenAt": "2026-12-18T11:52:10.039Z"
+    },
     "investing.com": {
       "approved": 0,
       "revised": 0,
       "held": 4,
       "lastSeenAt": "2026-12-17T08:24:53.470Z"
-    },
-    "bbc.co.uk": {
-      "approved": 1,
-      "revised": 3,
-      "held": 0,
-      "lastSeenAt": "2026-12-17T17:51:41.542Z"
-    },
-    "ecb.europa.eu": {
-      "approved": 1,
-      "revised": 0,
-      "held": 3,
-      "lastSeenAt": "2026-12-17T21:40:57.390Z"
     },
     "msn.com": {
       "approved": 1,
@@ -400,9 +404,33 @@
       "revised": 0,
       "held": 0,
       "lastSeenAt": "2026-12-17T21:40:57.390Z"
+    },
+    "mining.com": {
+      "approved": 1,
+      "revised": 0,
+      "held": 0,
+      "lastSeenAt": "2026-12-18T11:52:10.039Z"
+    },
+    "euronews.com": {
+      "approved": 0,
+      "revised": 0,
+      "held": 1,
+      "lastSeenAt": "2026-12-18T11:52:10.039Z"
     }
   },
   "recentRuns": [
+    {
+      "at": "2026-12-18T11:52:10.039Z",
+      "published": 18,
+      "revised": 0,
+      "held": 1
+    },
+    {
+      "at": "2026-12-18T11:33:05.779Z",
+      "published": 0,
+      "revised": 0,
+      "held": 0
+    },
     {
       "at": "2026-12-17T21:40:57.390Z",
       "published": 20,

@@ -1,9 +1,54 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    {
+      "source": "/news/3-ed-officials-arrested-in-rs-90-lakh-extortion-plot-linked-to-virat-kohli-.html",
+      "destination": "/news/3-ed-officials-arrested-in-rs-90-lakh-extortion-plot-linked-to-virat-kohli.html",
+      "permanent": true
+    },
+    {
+      "source": "/news/iceland-supermarket-bought-private-jet-months-before-boss-named-uk-cost-of-.html",
+      "destination": "/news/iceland-supermarket-bought-private-jet-months-before-boss-named-uk-cost-of.html",
+      "permanent": true
+    },
+    {
+      "source": "/news/microsoft-and-amazon-join-white-house-ai-pact-amid-critical-infrastructure-.html",
+      "destination": "/news/microsoft-and-amazon-join-white-house-ai-pact-amid-critical-infrastructure.html",
+      "permanent": true
+    },
+    {
+      "source": "/news/uc-berkeley-professor-launches-valency-to-protect-scholarly-work-in-the-ai-.html",
+      "destination": "/news/uc-berkeley-professor-launches-valency-to-protect-scholarly-work-in-the-ai.html",
+      "permanent": true
+    },
+    {
+      "source": "/news/urban-company-shares-hit-record-high-after-8-rally-extending-2026-gains-to-.html",
+      "destination": "/news/urban-company-shares-hit-record-high-after-8-rally-extending-2026-gains-to.html",
+      "permanent": true
+    },
+    {
+      "source": "/news/us-commerce-secretary-howard-lutnick-faces-senate-hearing-on-nvidia-export-.html",
+      "destination": "/news/us-commerce-secretary-howard-lutnick-faces-senate-hearing-on-nvidia-export.html",
+      "permanent": true
+    },
+    {
+      "source": "/news/wall-street-week-ahead-investors-seek-balm-in-tech-earnings-after-bruising-.html",
+      "destination": "/news/wall-street-week-ahead-investors-seek-balm-in-tech-earnings-after-bruising.html",
+      "permanent": true
+    }
+  ],
   "rewrites": [
     {
       "source": "/api/mcp/.well-known/glama.json",
       "destination": "/api/mcp?glama_claim=1"
+    },
+    {
+      "source": "/quant",
+      "destination": "/quant.html"
+    },
+    {
+      "source": "/quant/",
+      "destination": "/quant.html"
     }
   ]
 }

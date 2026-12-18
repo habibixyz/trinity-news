@@ -88,8 +88,10 @@
     crossorigin="anonymous"></script>
 
   <!-- Main Stylesheet (root-absolute + automatic retry fallback) -->
-  <link id="trinityMainStylesheet" rel="stylesheet" href="/styles/main.css?v=35.7"
-    onerror="if(!this.dataset.retried){this.dataset.retried='1';this.href='/styles/main.css?v=35.7&amp;t='+Date.now();}">
+
+
+  <link id="trinityMainStylesheet" rel="stylesheet" href="/styles/main.css?v=35.9"
+    onerror="if(!this.dataset.retried){this.dataset.retried='1';this.href='/styles/main.css?v=35.9&amp;t='+Date.now();}">
   <link rel="icon" type="image/svg+xml" href="/assets/trinity9-mark.svg">
 
   <!-- Vercel Web Analytics -->
@@ -322,6 +324,16 @@
           <span>Executive Briefing</span>
         </a>
 
+        <a href="#/quant" class="sidebar-link" data-route="quant">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 3v18h18" />
+            <path d="M18 9l-5 5-2-2-4 4" />
+            <circle cx="18" cy="9" r="1.5" fill="currentColor" />
+          </svg>
+          <span>Quant &amp; Filing Lab</span>
+          <span class="sidebar-link-badge gold">PRO</span>
+        </a>
+
         <a href="#/terminal" class="sidebar-link" data-route="terminal">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <circle cx="12" cy="12" r="10" />
@@ -411,7 +423,7 @@
         <!-- Dateline Strip -->
         <div class="editorial-dateline-strip">
           <div class="dateline-left">
-            <span class="dateline-date" id="currentDynamicDate">Thursday, Dec 17, 2026</span>
+            <span class="dateline-date" id="currentDynamicDate">Friday, Dec 18, 2026</span>
             <span class="dateline-sep">&bull;</span>
             <span class="dateline-status" id="liveEditionTimestamp">LIVE EDITION</span>
           </div>
@@ -476,198 +488,324 @@
               <div class="news-cards-grid" id="newsCardsGrid">
                 <!-- SSR_TOP_STORIES_START -->
 
-      <article class="story-card story-card-lead">
-        <a href="/news/google-finance-launches-dedicated-ios-app-with-ai-research-features.html" class="story-media">
-          <img src="https://live.staticflickr.com/65535/55501059601_6bdc65e99d_b.jpg" alt="Google Finance Launches Dedicated iOS App With AI Research Features" loading="eager" decoding="async" referrerpolicy="no-referrer">
-          <div class="story-tags-overlay">
-            <span class="story-category-tag">Trending &amp; Market Movers</span>
-          </div>
-        </a>
-        <div class="story-content">
-          <div class="story-meta"><span>Thursday, December 17, 2026</span><span>&bull;</span><span>3 min read</span></div>
-          <h3 class="story-title"><a href="/news/google-finance-launches-dedicated-ios-app-with-ai-research-features.html">Google Finance Launches Dedicated iOS App With AI Research Features</a></h3>
-          <p class="story-excerpt">Google brings its AI-powered financial research tool to the iPhone, intensifying competition with Yahoo Finance and Robinhood.</p>
-          <div class="story-footer">
-            <div class="author-info"><div class="name">TRINITY Editorial Desk</div><div class="role">Trending &amp; Market Movers Bureau</div></div>
-          </div>
-        </div>
-      </article>
-      <article class="story-card">
-        <a href="/news/mercado-bitcoin-reopens-crypto-withdrawals-six-weeks-after-hack.html" class="story-media">
-          <img src="https://live.staticflickr.com/2887/12798144524_a76bf73ef0_b.jpg" alt="Mercado Bitcoin Reopens Crypto Withdrawals Six Weeks After Hack" loading="eager" decoding="async" referrerpolicy="no-referrer">
-          <div class="story-tags-overlay">
-            <span class="story-category-tag">Trending &amp; Market Movers</span>
-          </div>
-        </a>
-        <div class="story-content">
-          <div class="story-meta"><span>Thursday, December 17, 2026</span><span>&bull;</span><span>3 min read</span></div>
-          <h3 class="story-title"><a href="/news/mercado-bitcoin-reopens-crypto-withdrawals-six-weeks-after-hack.html">Mercado Bitcoin Reopens Crypto Withdrawals Six Weeks After Hack</a></h3>
-          <p class="story-excerpt">Brazil&apos;s largest crypto exchange resumes outbound transfers for 188 currencies following a November security breach.</p>
-          <div class="story-footer">
-            <div class="author-info"><div class="name">TRINITY Editorial Desk</div><div class="role">Trending &amp; Market Movers Bureau</div></div>
-          </div>
-        </div>
-      </article>
-      <article class="story-card">
-        <a href="/news/lovable-expands-ai-platform-to-build-native-ios-and-android-apps.html" class="story-media">
-          <img src="https://images.rawpixel.com/editor_1024/cHJpdmF0ZS9zdGF0aWMvaW1hZ2Uvd2Vic2l0ZS8yMDIyLTA0L2xyL3B4NzE4NTktaW1hZ2Uta3d2djc0czIuanBn.jpg" alt="Lovable Expands AI Platform to Build Native iOS and Android Apps" loading="lazy" decoding="async" referrerpolicy="no-referrer">
-          <div class="story-tags-overlay">
-            <span class="story-category-tag">AI &amp; Frontier Tech</span>
-          </div>
-        </a>
-        <div class="story-content">
-          <div class="story-meta"><span>Thursday, December 17, 2026</span><span>&bull;</span><span>3 min read</span></div>
-          <h3 class="story-title"><a href="/news/lovable-expands-ai-platform-to-build-native-ios-and-android-apps.html">Lovable Expands AI Platform to Build Native iOS and Android Apps</a></h3>
-          <p class="story-excerpt">No-code AI builder Lovable now lets users create and submit native iOS and Android apps directly through prompts.</p>
-          <div class="story-footer">
-            <div class="author-info"><div class="name">TRINITY Editorial Desk</div><div class="role">AI &amp; Frontier Tech Bureau</div></div>
-          </div>
-        </div>
-      </article>
-      <article class="story-card">
-        <a href="/news/mistral-targets-chinas-open-ai-lead-with-nano-and-flash-5.html" class="story-media">
-          <img src="https://images.unsplash.com/photo-1620712943543-bcc4688e7485?w=1200&amp;auto=format&amp;fit=crop&amp;q=80" alt="Mistral Targets China&apos;s Open AI Lead With Nano and Flash 5" loading="lazy" decoding="async" referrerpolicy="no-referrer">
-          <div class="story-tags-overlay">
-            <span class="story-category-tag">AI &amp; Frontier Tech</span>
-          </div>
-        </a>
-        <div class="story-content">
-          <div class="story-meta"><span>Thursday, December 17, 2026</span><span>&bull;</span><span>3 min read</span></div>
-          <h3 class="story-title"><a href="/news/mistral-targets-chinas-open-ai-lead-with-nano-and-flash-5.html">Mistral Targets China&apos;s Open AI Lead With Nano and Flash 5</a></h3>
-          <p class="story-excerpt">French startup Mistral has launched two new open-weight AI models, aiming directly at competitors like DeepSeek and Moonshot.</p>
-          <div class="story-footer">
-            <div class="author-info"><div class="name">TRINITY Editorial Desk</div><div class="role">AI &amp; Frontier Tech Bureau</div></div>
-          </div>
-        </div>
-      </article>
-      <article class="story-card">
-        <a href="/news/federal-reserve-proposes-updating-over-20-fixed-dollar-bank-regulations.html" class="story-media">
-          <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Eccles_Building_%2826088200676%29.jpg/1280px-Eccles_Building_%2826088200676%29.jpg?utm_source=commons.wikimedia.org&amp;utm_campaign=imageinfo&amp;utm_content=thumbnail" alt="Federal Reserve Proposes Updating Over 20 Fixed-Dollar Bank Regulations" loading="lazy" decoding="async" referrerpolicy="no-referrer">
-          <div class="story-tags-overlay">
-            <span class="story-category-tag">Macro &amp; Banking</span>
-          </div>
-        </a>
-        <div class="story-content">
-          <div class="story-meta"><span>Thursday, December 17, 2026</span><span>&bull;</span><span>3 min read</span></div>
-          <h3 class="story-title"><a href="/news/federal-reserve-proposes-updating-over-20-fixed-dollar-bank-regulations.html">Federal Reserve Proposes Updating Over 20 Fixed-Dollar Bank Regulations</a></h3>
-          <p class="story-excerpt">The U.S. central bank aims to adjust financial rules for economic changes and introduce a five-year automatic indexing mechanism.</p>
-          <div class="story-footer">
-            <div class="author-info"><div class="name">TRINITY Editorial Desk</div><div class="role">Macro &amp; Banking Bureau</div></div>
-          </div>
-        </div>
-      </article>
-      <article class="story-card">
-        <a href="/news/federal-reserve-finalizes-overhaul-of-bank-capital-and-basel-iii-standards.html" class="story-media">
-          <img src="https://images.unsplash.com/photo-1444723121867-7a241cacace9?w=1200&amp;auto=format&amp;fit=crop&amp;q=80" alt="Federal Reserve Finalizes Overhaul of Bank Capital and Basel III Standards" loading="lazy" decoding="async" referrerpolicy="no-referrer">
-          <div class="story-tags-overlay">
-            <span class="story-category-tag">Macro &amp; Banking</span>
-          </div>
-        </a>
-        <div class="story-content">
-          <div class="story-meta"><span>Thursday, December 17, 2026</span><span>&bull;</span><span>3 min read</span></div>
-          <h3 class="story-title"><a href="/news/federal-reserve-finalizes-overhaul-of-bank-capital-and-basel-iii-standards.html">Federal Reserve Finalizes Overhaul of Bank Capital and Basel III Standards</a></h3>
-          <p class="story-excerpt">US regulators finalized rules to streamline bank capital requirements, incorporate Basel III, and adjust treatment of unrealized securities losses.</p>
-          <div class="story-footer">
-            <div class="author-info"><div class="name">TRINITY Editorial Desk</div><div class="role">Macro &amp; Banking Bureau</div></div>
-          </div>
-        </div>
-      </article>
-      <article class="story-card">
-        <a href="/news/us-approves-gas-pipeline-for-oracle-and-openais-massive-165b-ai-project.html" class="story-media">
-          <img src="https://cdn.stocksnap.io/img-thumbs/960w/WUBMLJRYEK.jpg" alt="US Approves Gas Pipeline for Oracle and OpenAI&apos;s Massive $165B AI Project" loading="lazy" decoding="async" referrerpolicy="no-referrer">
-          <div class="story-tags-overlay">
-            <span class="story-category-tag">Indian Markets &amp; Dalal St</span>
-          </div>
-        </a>
-        <div class="story-content">
-          <div class="story-meta"><span>Thursday, December 17, 2026</span><span>&bull;</span><span>3 min read</span></div>
-          <h3 class="story-title"><a href="/news/us-approves-gas-pipeline-for-oracle-and-openais-massive-165b-ai-project.html">US Approves Gas Pipeline for Oracle and OpenAI&apos;s Massive $165B AI Project</a></h3>
-          <p class="story-excerpt">US regulators cleared a key natural gas pipeline for Oracle and OpenAI&apos;s massive New Mexico AI data centre project.</p>
-          <div class="story-footer">
-            <div class="author-info"><div class="name">TRINITY Editorial Desk</div><div class="role">Indian Markets &amp; Dalal St Bureau</div></div>
-          </div>
-        </div>
-      </article>
-      <article class="story-card">
-        <a href="/news/cashfree-weighs-250m-valuation-in-paytm-buyout-talks.html" class="story-media">
-          <img src="https://images.unsplash.com/photo-1553877522-43269d4ea984?w=1200&amp;auto=format&amp;fit=crop&amp;q=80" alt="Cashfree Weighs $250M Valuation in Paytm Buyout Talks" loading="lazy" decoding="async" referrerpolicy="no-referrer">
-          <div class="story-tags-overlay">
-            <span class="story-category-tag">Indian Markets &amp; Dalal St</span>
-          </div>
-        </a>
-        <div class="story-content">
-          <div class="story-meta"><span>Thursday, December 17, 2026</span><span>&bull;</span><span>3 min read</span></div>
-          <h3 class="story-title"><a href="/news/cashfree-weighs-250m-valuation-in-paytm-buyout-talks.html">Cashfree Weighs $250M Valuation in Paytm Buyout Talks</a></h3>
-          <p class="story-excerpt">Digital payments provider Cashfree explores a controlling stake sale to rival Paytm amid valuation resets.</p>
-          <div class="story-footer">
-            <div class="author-info"><div class="name">TRINITY Editorial Desk</div><div class="role">Indian Markets &amp; Dalal St Bureau</div></div>
-          </div>
-        </div>
-      </article>
-      <article class="story-card">
-        <a href="/news/aditya-birla-health-fined-by-consumer-panel-over-claim-rejection.html" class="story-media">
-          <img src="https://images.unsplash.com/photo-1524492412937-b28074a5d7da?w=1200&amp;auto=format&amp;fit=crop&amp;q=80" alt="Aditya Birla Health Fined by Consumer Panel Over Claim Rejection" loading="lazy" decoding="async" referrerpolicy="no-referrer">
-          <div class="story-tags-overlay">
-            <span class="story-category-tag">Indian Markets &amp; Dalal St</span>
-          </div>
-        </a>
-        <div class="story-content">
-          <div class="story-meta"><span>Thursday, December 17, 2026</span><span>&bull;</span><span>3 min read</span></div>
-          <h3 class="story-title"><a href="/news/aditya-birla-health-fined-by-consumer-panel-over-claim-rejection.html">Aditya Birla Health Fined by Consumer Panel Over Claim Rejection</a></h3>
-          <p class="story-excerpt">Delhi consumer commission penalizes Aditya Birla Health Insurance for wrongfully denying a policyholder&apos;s medical claim.</p>
-          <div class="story-footer">
-            <div class="author-info"><div class="name">TRINITY Editorial Desk</div><div class="role">Indian Markets &amp; Dalal St Bureau</div></div>
-          </div>
-        </div>
-      </article>
-      <article class="story-card">
-        <a href="/news/bitcoin-bounces-8-while-fear-index-stays-frozen-at-5.html" class="story-media">
-          <img src="https://live.staticflickr.com/8108/8632995730_0487b35db6_b.jpg" alt="Bitcoin Bounces 8% While Fear Index Stays Frozen at 5" loading="lazy" decoding="async" referrerpolicy="no-referrer">
-          <div class="story-tags-overlay">
-            <span class="story-category-tag">Crypto &amp; Digital Assets</span>
-          </div>
-        </a>
-        <div class="story-content">
-          <div class="story-meta"><span>Thursday, December 17, 2026</span><span>&bull;</span><span>3 min read</span></div>
-          <h3 class="story-title"><a href="/news/bitcoin-bounces-8-while-fear-index-stays-frozen-at-5.html">Bitcoin Bounces 8% While Fear Index Stays Frozen at 5</a></h3>
-          <p class="story-excerpt">BTC jumped to $46,163.90 as Nvidia lifted stocks, but extreme market fear and 4.97% Treasury yields keep caution high.</p>
-          <div class="story-footer">
-            <div class="author-info"><div class="name">TRINITY Editorial Desk</div><div class="role">Crypto &amp; Digital Assets Bureau</div></div>
-          </div>
-        </div>
-      </article>
-      <article class="story-card">
-        <a href="/news/sp-ranks-ethereum-lowest-risk-for-defi-lending.html" class="story-media">
-          <img src="https://images.unsplash.com/photo-1621416894569-0f39ed31d247?w=1200&amp;auto=format&amp;fit=crop&amp;q=80" alt="S&amp;P Ranks Ethereum Lowest Risk for DeFi Lending" loading="lazy" decoding="async" referrerpolicy="no-referrer">
-          <div class="story-tags-overlay">
-            <span class="story-category-tag">Crypto &amp; Digital Assets</span>
-          </div>
-        </a>
-        <div class="story-content">
-          <div class="story-meta"><span>Thursday, December 17, 2026</span><span>&bull;</span><span>3 min read</span></div>
-          <h3 class="story-title"><a href="/news/sp-ranks-ethereum-lowest-risk-for-defi-lending.html">S&amp;P Ranks Ethereum Lowest Risk for DeFi Lending</a></h3>
-          <p class="story-excerpt">Credit rating agency scores Ethereum a 1 out of 6 for risk, outpacing Solana and Arbitrum in a Dec. 16 report.</p>
-          <div class="story-footer">
-            <div class="author-info"><div class="name">TRINITY Editorial Desk</div><div class="role">Crypto &amp; Digital Assets Bureau</div></div>
-          </div>
-        </div>
-      </article>
-      <article class="story-card">
-        <a href="/news/nvidia-board-summoned-to-testify-on-china-chip-smuggling.html" class="story-media">
-          <img src="https://cdn.stocksnap.io/img-thumbs/960w/CGZ3XDOZHV.jpg" alt="Nvidia Board Summoned to Testify on China Chip Smuggling" loading="lazy" decoding="async" referrerpolicy="no-referrer">
-          <div class="story-tags-overlay">
-            <span class="story-category-tag">Private Equity &amp; VC</span>
-          </div>
-        </a>
-        <div class="story-content">
-          <div class="story-meta"><span>Thursday, December 17, 2026</span><span>&bull;</span><span>3 min read</span></div>
-          <h3 class="story-title"><a href="/news/nvidia-board-summoned-to-testify-on-china-chip-smuggling.html">Nvidia Board Summoned to Testify on China Chip Smuggling</a></h3>
-          <p class="story-excerpt">US Senators demand Nvidia leadership answer questions over advanced AI chips diverted to China.</p>
-          <div class="story-footer">
-            <div class="author-info"><div class="name">TRINITY Editorial Desk</div><div class="role">Private Equity &amp; VC Bureau</div></div>
-          </div>
-        </div>
-      </article>
+                <article class="story-card story-card-lead">
+                  <a href="/news/urban-company-shares-hit-record-high-after-8-rally-extending-2026-gains-to.html"
+                    class="story-media">
+                    <img
+                      src="https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f?w=1200&amp;auto=format&amp;fit=crop&amp;q=80"
+                      alt="Urban Company Shares Hit Record High After 8% Rally, Extending 2026 Gains to 54%"
+                      loading="eager" decoding="async" referrerpolicy="no-referrer">
+                    <div class="story-tags-overlay">
+                      <span class="story-category-tag">Trending &amp; Market Movers</span>
+                    </div>
+                  </a>
+                  <div class="story-content">
+                    <div class="story-meta"><span>Friday, December 18, 2026</span><span>&bull;</span><span>3 min
+                        read</span></div>
+                    <h3 class="story-title"><a
+                        href="/news/urban-company-shares-hit-record-high-after-8-rally-extending-2026-gains-to.html">Urban
+                        Company Shares Hit Record High After 8% Rally, Extending 2026 Gains to 54%</a></h3>
+                    <p class="story-excerpt">Home services provider Urban Company hits record ₹206.25, capping a
+                      dramatic second-half turnaround.</p>
+                    <div class="story-footer">
+                      <div class="author-info">
+                        <div class="name">TRINITY Editorial Desk</div>
+                        <div class="role">Trending &amp; Market Movers Bureau</div>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+                <article class="story-card">
+                  <a href="/news/waaree-energies-shares-crash-to-52-week-low-after-pm-surya-ghar-update.html"
+                    class="story-media">
+                    <img
+                      src="https://images.rawpixel.com/editor_1024/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvbG9jMjAyMDczNDI2MC1pbWFnZS5qcGc.jpg"
+                      alt="Waaree Energies Shares Crash to 52-Week Low After PM Surya Ghar Update" loading="eager"
+                      decoding="async" referrerpolicy="no-referrer">
+                    <div class="story-tags-overlay">
+                      <span class="story-category-tag">Trending &amp; Market Movers</span>
+                    </div>
+                  </a>
+                  <div class="story-content">
+                    <div class="story-meta"><span>Friday, December 18, 2026</span><span>&bull;</span><span>3 min
+                        read</span></div>
+                    <h3 class="story-title"><a
+                        href="/news/waaree-energies-shares-crash-to-52-week-low-after-pm-surya-ghar-update.html">Waaree
+                        Energies Shares Crash to 52-Week Low After PM Surya Ghar Update</a></h3>
+                    <p class="story-excerpt">Solar stocks slide as India&apos;s rooftop solar scheme hits its 1-crore
+                      household application target and pauses fresh entries.</p>
+                    <div class="story-footer">
+                      <div class="author-info">
+                        <div class="name">TRINITY Editorial Desk</div>
+                        <div class="role">Trending &amp; Market Movers Bureau</div>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+                <article class="story-card">
+                  <a href="/news/anthropic-launches-claude-conjectures-with-100m-research-grants.html"
+                    class="story-media">
+                    <img src="https://cdn.stocksnap.io/img-thumbs/960w/WUBMLJRYEK.jpg"
+                      alt="Anthropic Launches Claude Conjectures With $100M Research Grants" loading="lazy"
+                      decoding="async" referrerpolicy="no-referrer">
+                    <div class="story-tags-overlay">
+                      <span class="story-category-tag">AI &amp; Frontier Tech</span>
+                    </div>
+                  </a>
+                  <div class="story-content">
+                    <div class="story-meta"><span>Friday, December 18, 2026</span><span>&bull;</span><span>3 min
+                        read</span></div>
+                    <h3 class="story-title"><a
+                        href="/news/anthropic-launches-claude-conjectures-with-100m-research-grants.html">Anthropic
+                        Launches Claude Conjectures With $100M Research Grants</a></h3>
+                    <p class="story-excerpt">Anthropic&apos;s AI model generated hundreds of biological discoveries,
+                      backed by a massive $100m grant program for independent researchers.</p>
+                    <div class="story-footer">
+                      <div class="author-info">
+                        <div class="name">TRINITY Editorial Desk</div>
+                        <div class="role">AI &amp; Frontier Tech Bureau</div>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+                <article class="story-card">
+                  <a href="/news/us-commerce-secretary-howard-lutnick-defends-record-in-chip-smuggling-heari.html"
+                    class="story-media">
+                    <img src="https://cdn.stocksnap.io/img-thumbs/960w/PUWNNLCU1C.jpg"
+                      alt="US Commerce Secretary Howard Lutnick Defends Record in Chip Smuggling Hearing" loading="lazy"
+                      decoding="async" referrerpolicy="no-referrer">
+                    <div class="story-tags-overlay">
+                      <span class="story-category-tag">AI &amp; Frontier Tech</span>
+                    </div>
+                  </a>
+                  <div class="story-content">
+                    <div class="story-meta"><span>Friday, December 18, 2026</span><span>&bull;</span><span>3 min
+                        read</span></div>
+                    <h3 class="story-title"><a
+                        href="/news/us-commerce-secretary-howard-lutnick-defends-record-in-chip-smuggling-heari.html">US
+                        Commerce Secretary Howard Lutnick Defends Record in Chip Smuggling Hearing</a></h3>
+                    <p class="story-excerpt">Commerce Secretary Howard Lutnick rejects resignation calls during a fiery
+                      Senate hearing over illicit Nvidia chip shipments to China.</p>
+                    <div class="story-footer">
+                      <div class="author-info">
+                        <div class="name">TRINITY Editorial Desk</div>
+                        <div class="role">AI &amp; Frontier Tech Bureau</div>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+                <article class="story-card">
+                  <a href="/news/upcoming-psu-ipos-in-2027-secl-nlc-india-and-iifcl-line-up-for-dalal-street.html"
+                    class="story-media">
+                    <img
+                      src="https://images.unsplash.com/photo-1567157577867-05ccb1388e66?w=1200&amp;auto=format&amp;fit=crop&amp;q=80"
+                      alt="Upcoming PSU IPOs in 2027: SECL, NLC India, and IIFCL Line Up for Dalal Street"
+                      loading="lazy" decoding="async" referrerpolicy="no-referrer">
+                    <div class="story-tags-overlay">
+                      <span class="story-category-tag">Stocks &amp; Equities</span>
+                    </div>
+                  </a>
+                  <div class="story-content">
+                    <div class="story-meta"><span>Friday, December 18, 2026</span><span>&bull;</span><span>3 min
+                        read</span></div>
+                    <h3 class="story-title"><a
+                        href="/news/upcoming-psu-ipos-in-2027-secl-nlc-india-and-iifcl-line-up-for-dalal-street.html">Upcoming
+                        PSU IPOs in 2027: SECL, NLC India, and IIFCL Line Up for Dalal Street</a></h3>
+                    <p class="story-excerpt">South Eastern Coalfields, NLC India Renewables, and IIFCL target early 2027
+                      public listings.</p>
+                    <div class="story-footer">
+                      <div class="author-info">
+                        <div class="name">TRINITY Editorial Desk</div>
+                        <div class="role">Stocks &amp; Equities Bureau</div>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+                <article class="story-card">
+                  <a href="/news/motilal-oswal-bullish-on-hospitality-stocks-with-up-to-33-upside.html"
+                    class="story-media">
+                    <img src="https://cdn.stocksnap.io/img-thumbs/960w/I6XJM4PDE1.jpg"
+                      alt="Motilal Oswal Bullish on Hospitality Stocks With Up To 33% Upside" loading="lazy"
+                      decoding="async" referrerpolicy="no-referrer">
+                    <div class="story-tags-overlay">
+                      <span class="story-category-tag">Stocks &amp; Equities</span>
+                    </div>
+                  </a>
+                  <div class="story-content">
+                    <div class="story-meta"><span>Friday, December 18, 2026</span><span>&bull;</span><span>3 min
+                        read</span></div>
+                    <h3 class="story-title"><a
+                        href="/news/motilal-oswal-bullish-on-hospitality-stocks-with-up-to-33-upside.html">Motilal Oswal
+                        Bullish on Hospitality Stocks With Up To 33% Upside</a></h3>
+                    <p class="story-excerpt">Domestic brokerage sets bullish targets for Indian Hotels, Lemon Tree, and
+                      Ventive.</p>
+                    <div class="story-footer">
+                      <div class="author-info">
+                        <div class="name">TRINITY Editorial Desk</div>
+                        <div class="role">Stocks &amp; Equities Bureau</div>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+                <article class="story-card">
+                  <a href="/news/silver-crashes-from-record-highs-what-behind-the-27-lakh-plunge.html"
+                    class="story-media">
+                    <img
+                      src="https://images.rawpixel.com/editor_1024/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvd2s3MDAwMzIyNi1pbWFnZS1rcDZja3l5NC5qcGc.jpg"
+                      alt="Silver Crashes From Record Highs: What Behind the ₹2.7 Lakh Plunge?" loading="lazy"
+                      decoding="async" referrerpolicy="no-referrer">
+                    <div class="story-tags-overlay">
+                      <span class="story-category-tag">Indian Markets &amp; Dalal St</span>
+                    </div>
+                  </a>
+                  <div class="story-content">
+                    <div class="story-meta"><span>Friday, December 18, 2026</span><span>&bull;</span><span>3 min
+                        read</span></div>
+                    <h3 class="story-title"><a
+                        href="/news/silver-crashes-from-record-highs-what-behind-the-27-lakh-plunge.html">Silver Crashes
+                        From Record Highs: What Behind the ₹2.7 Lakh Plunge?</a></h3>
+                    <p class="story-excerpt">MCX silver tumbles from record peaks as higher margins, speculative
+                      unwinding, and tightening US monetary policy spark a sharp reversal.</p>
+                    <div class="story-footer">
+                      <div class="author-info">
+                        <div class="name">TRINITY Editorial Desk</div>
+                        <div class="role">Indian Markets &amp; Dalal St Bureau</div>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+                <article class="story-card">
+                  <a href="/news/chandigarh-born-coder-sunny-gupta-sells-apptio-to-ibm-for-40000-crore.html"
+                    class="story-media">
+                    <img
+                      src="https://images.unsplash.com/photo-1524492412937-b28074a5d7da?w=1200&amp;auto=format&amp;fit=crop&amp;q=80"
+                      alt="Chandigarh-Born Coder Sunny Gupta Sells Apptio to IBM for ₹40,000 Crore" loading="lazy"
+                      decoding="async" referrerpolicy="no-referrer">
+                    <div class="story-tags-overlay">
+                      <span class="story-category-tag">Indian Markets &amp; Dalal St</span>
+                    </div>
+                  </a>
+                  <div class="story-content">
+                    <div class="story-meta"><span>Friday, December 18, 2026</span><span>&bull;</span><span>3 min
+                        read</span></div>
+                    <h3 class="story-title"><a
+                        href="/news/chandigarh-born-coder-sunny-gupta-sells-apptio-to-ibm-for-40000-crore.html">Chandigarh-Born
+                        Coder Sunny Gupta Sells Apptio to IBM for ₹40,000 Crore</a></h3>
+                    <p class="story-excerpt">How an ex-IBM developer from Chandigarh built Apptio and executed a $4.6
+                      billion cash exit.</p>
+                    <div class="story-footer">
+                      <div class="author-info">
+                        <div class="name">TRINITY Editorial Desk</div>
+                        <div class="role">Indian Markets &amp; Dalal St Bureau</div>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+                <article class="story-card">
+                  <a href="/news/bitcoin-developers-drop-controversial-tripwire-in-new-quantum-security-prop.html"
+                    class="story-media">
+                    <img src="https://live.staticflickr.com/65535/51489986219_62f69fd926_b.jpg"
+                      alt="Bitcoin Developers Drop Controversial &apos;Tripwire&apos; in New Quantum Security Proposal"
+                      loading="lazy" decoding="async" referrerpolicy="no-referrer">
+                    <div class="story-tags-overlay">
+                      <span class="story-category-tag">Crypto &amp; Digital Assets</span>
+                    </div>
+                  </a>
+                  <div class="story-content">
+                    <div class="story-meta"><span>Friday, December 18, 2026</span><span>&bull;</span><span>3 min
+                        read</span></div>
+                    <h3 class="story-title"><a
+                        href="/news/bitcoin-developers-drop-controversial-tripwire-in-new-quantum-security-prop.html">Bitcoin
+                        Developers Drop Controversial &apos;Tripwire&apos; in New Quantum Security Proposal</a></h3>
+                    <p class="story-excerpt">Pieter Wuille and Bitcoin developers introduce the &apos;Waystone&apos;
+                      update, making quantum backups optional for users.</p>
+                    <div class="story-footer">
+                      <div class="author-info">
+                        <div class="name">TRINITY Editorial Desk</div>
+                        <div class="role">Crypto &amp; Digital Assets Bureau</div>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+                <article class="story-card">
+                  <a href="/news/ether-reclaims-no-2-crypto-spot-from-usdt-as-bitcoin-slips-below-45k.html"
+                    class="story-media">
+                    <img src="https://live.staticflickr.com/4520/37723569205_d8aaef512f_b.jpg"
+                      alt="Ether Reclaims No. 2 Crypto Spot from USDT as Bitcoin Slips Below $45K" loading="lazy"
+                      decoding="async" referrerpolicy="no-referrer">
+                    <div class="story-tags-overlay">
+                      <span class="story-category-tag">Crypto &amp; Digital Assets</span>
+                    </div>
+                  </a>
+                  <div class="story-content">
+                    <div class="story-meta"><span>Friday, December 18, 2026</span><span>&bull;</span><span>3 min
+                        read</span></div>
+                    <h3 class="story-title"><a
+                        href="/news/ether-reclaims-no-2-crypto-spot-from-usdt-as-bitcoin-slips-below-45k.html">Ether
+                        Reclaims No. 2 Crypto Spot from USDT as Bitcoin Slips Below $45K</a></h3>
+                    <p class="story-excerpt">Ether edges past Tether&apos;s market cap to retake the second spot as spot
+                      ETH ETFs post strong inflows and Bitcoin pulls back.</p>
+                    <div class="story-footer">
+                      <div class="author-info">
+                        <div class="name">TRINITY Editorial Desk</div>
+                        <div class="role">Crypto &amp; Digital Assets Bureau</div>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+                <article class="story-card">
+                  <a href="/news/us-and-china-in-early-talks-over-crude-oil-refining-deals.html" class="story-media">
+                    <img
+                      src="https://images.unsplash.com/photo-1555848962-6e79363ec58f?w=1200&amp;auto=format&amp;fit=crop&amp;q=80"
+                      alt="US and China in Early Talks Over Crude Oil Refining Deals" loading="lazy" decoding="async"
+                      referrerpolicy="no-referrer">
+                    <div class="story-tags-overlay">
+                      <span class="story-category-tag">Energy &amp; Critical Commodities</span>
+                    </div>
+                  </a>
+                  <div class="story-content">
+                    <div class="story-meta"><span>Friday, December 18, 2026</span><span>&bull;</span><span>3 min
+                        read</span></div>
+                    <h3 class="story-title"><a
+                        href="/news/us-and-china-in-early-talks-over-crude-oil-refining-deals.html">US and China in
+                        Early Talks Over Crude Oil Refining Deals</a></h3>
+                    <p class="story-excerpt">US Energy Secretary Chris Wright says private energy companies could soon
+                      send domestic crude to China for refining.</p>
+                    <div class="story-footer">
+                      <div class="author-info">
+                        <div class="name">TRINITY Editorial Desk</div>
+                        <div class="role">Energy &amp; Critical Commodities Bureau</div>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+                <article class="story-card">
+                  <a href="/news/hardware-startup-autofac-secures-seed-funding-for-fluid-lines.html"
+                    class="story-media">
+                    <img
+                      src="https://images.unsplash.com/photo-1505373877841-8d25f7d46678?w=1200&amp;auto=format&amp;fit=crop&amp;q=80"
+                      alt="Hardware Startup Autofac Secures Seed Funding for Fluid Lines" loading="lazy"
+                      decoding="async" referrerpolicy="no-referrer">
+                    <div class="story-tags-overlay">
+                      <span class="story-category-tag">Private Equity &amp; VC</span>
+                    </div>
+                  </a>
+                  <div class="story-content">
+                    <div class="story-meta"><span>Friday, December 18, 2026</span><span>&bull;</span><span>3 min
+                        read</span></div>
+                    <h3 class="story-title"><a
+                        href="/news/hardware-startup-autofac-secures-seed-funding-for-fluid-lines.html">Hardware Startup
+                        Autofac Secures Seed Funding for Fluid Lines</a></h3>
+                    <p class="story-excerpt">Autofac emerges from stealth with a $4.5 million seed round led by Root
+                      Ventures to automate fluid line manufacturing.</p>
+                    <div class="story-footer">
+                      <div class="author-info">
+                        <div class="name">TRINITY Editorial Desk</div>
+                        <div class="role">Private Equity &amp; VC Bureau</div>
+                      </div>
+                    </div>
+                  </div>
+                </article>
                 <!-- SSR_TOP_STORIES_END -->
               </div>
               <div id="homeLoadMoreWrap" class="load-more-wrap"></div>
@@ -730,62 +868,76 @@
               <div class="rail-wire-list" id="railBreakingWire">
                 <!-- SSR_RAIL_WIRE_START -->
 
-      <a href="/news/google-finance-launches-dedicated-ios-app-with-ai-research-features.html" class="rail-wire-item">
-        <span class="rail-wire-rank">01</span>
-        <div>
-          <div class="rail-wire-cat">Trending &amp; Market Movers</div>
-          <div class="rail-wire-title">Google Finance Launches Dedicated iOS App With AI Research Features</div>
-        </div>
-      </a>
-      <a href="/news/mercado-bitcoin-reopens-crypto-withdrawals-six-weeks-after-hack.html" class="rail-wire-item">
-        <span class="rail-wire-rank">02</span>
-        <div>
-          <div class="rail-wire-cat">Trending &amp; Market Movers</div>
-          <div class="rail-wire-title">Mercado Bitcoin Reopens Crypto Withdrawals Six Weeks After Hack</div>
-        </div>
-      </a>
-      <a href="/news/lovable-expands-ai-platform-to-build-native-ios-and-android-apps.html" class="rail-wire-item">
-        <span class="rail-wire-rank">03</span>
-        <div>
-          <div class="rail-wire-cat">AI &amp; Frontier Tech</div>
-          <div class="rail-wire-title">Lovable Expands AI Platform to Build Native iOS and Android Apps</div>
-        </div>
-      </a>
-      <a href="/news/mistral-targets-chinas-open-ai-lead-with-nano-and-flash-5.html" class="rail-wire-item">
-        <span class="rail-wire-rank">04</span>
-        <div>
-          <div class="rail-wire-cat">AI &amp; Frontier Tech</div>
-          <div class="rail-wire-title">Mistral Targets China&apos;s Open AI Lead With Nano and Flash 5</div>
-        </div>
-      </a>
-      <a href="/news/federal-reserve-proposes-updating-over-20-fixed-dollar-bank-regulations.html" class="rail-wire-item">
-        <span class="rail-wire-rank">05</span>
-        <div>
-          <div class="rail-wire-cat">Macro &amp; Banking</div>
-          <div class="rail-wire-title">Federal Reserve Proposes Updating Over 20 Fixed-Dollar Bank Regulations</div>
-        </div>
-      </a>
-      <a href="/news/federal-reserve-finalizes-overhaul-of-bank-capital-and-basel-iii-standards.html" class="rail-wire-item">
-        <span class="rail-wire-rank">06</span>
-        <div>
-          <div class="rail-wire-cat">Macro &amp; Banking</div>
-          <div class="rail-wire-title">Federal Reserve Finalizes Overhaul of Bank Capital and Basel III Standards</div>
-        </div>
-      </a>
-      <a href="/news/us-approves-gas-pipeline-for-oracle-and-openais-massive-165b-ai-project.html" class="rail-wire-item">
-        <span class="rail-wire-rank">07</span>
-        <div>
-          <div class="rail-wire-cat">Indian Markets &amp; Dalal St</div>
-          <div class="rail-wire-title">US Approves Gas Pipeline for Oracle and OpenAI&apos;s Massive $165B AI Project</div>
-        </div>
-      </a>
-      <a href="/news/cashfree-weighs-250m-valuation-in-paytm-buyout-talks.html" class="rail-wire-item">
-        <span class="rail-wire-rank">08</span>
-        <div>
-          <div class="rail-wire-cat">Indian Markets &amp; Dalal St</div>
-          <div class="rail-wire-title">Cashfree Weighs $250M Valuation in Paytm Buyout Talks</div>
-        </div>
-      </a>
+                <a href="/news/urban-company-shares-hit-record-high-after-8-rally-extending-2026-gains-to.html"
+                  class="rail-wire-item">
+                  <span class="rail-wire-rank">01</span>
+                  <div>
+                    <div class="rail-wire-cat">Trending &amp; Market Movers</div>
+                    <div class="rail-wire-title">Urban Company Shares Hit Record High After 8% Rally, Extending 2026
+                      Gains to 54%</div>
+                  </div>
+                </a>
+                <a href="/news/waaree-energies-shares-crash-to-52-week-low-after-pm-surya-ghar-update.html"
+                  class="rail-wire-item">
+                  <span class="rail-wire-rank">02</span>
+                  <div>
+                    <div class="rail-wire-cat">Trending &amp; Market Movers</div>
+                    <div class="rail-wire-title">Waaree Energies Shares Crash to 52-Week Low After PM Surya Ghar Update
+                    </div>
+                  </div>
+                </a>
+                <a href="/news/anthropic-launches-claude-conjectures-with-100m-research-grants.html"
+                  class="rail-wire-item">
+                  <span class="rail-wire-rank">03</span>
+                  <div>
+                    <div class="rail-wire-cat">AI &amp; Frontier Tech</div>
+                    <div class="rail-wire-title">Anthropic Launches Claude Conjectures With $100M Research Grants</div>
+                  </div>
+                </a>
+                <a href="/news/us-commerce-secretary-howard-lutnick-defends-record-in-chip-smuggling-heari.html"
+                  class="rail-wire-item">
+                  <span class="rail-wire-rank">04</span>
+                  <div>
+                    <div class="rail-wire-cat">AI &amp; Frontier Tech</div>
+                    <div class="rail-wire-title">US Commerce Secretary Howard Lutnick Defends Record in Chip Smuggling
+                      Hearing</div>
+                  </div>
+                </a>
+                <a href="/news/upcoming-psu-ipos-in-2027-secl-nlc-india-and-iifcl-line-up-for-dalal-street.html"
+                  class="rail-wire-item">
+                  <span class="rail-wire-rank">05</span>
+                  <div>
+                    <div class="rail-wire-cat">Stocks &amp; Equities</div>
+                    <div class="rail-wire-title">Upcoming PSU IPOs in 2027: SECL, NLC India, and IIFCL Line Up for Dalal
+                      Street</div>
+                  </div>
+                </a>
+                <a href="/news/motilal-oswal-bullish-on-hospitality-stocks-with-up-to-33-upside.html"
+                  class="rail-wire-item">
+                  <span class="rail-wire-rank">06</span>
+                  <div>
+                    <div class="rail-wire-cat">Stocks &amp; Equities</div>
+                    <div class="rail-wire-title">Motilal Oswal Bullish on Hospitality Stocks With Up To 33% Upside</div>
+                  </div>
+                </a>
+                <a href="/news/silver-crashes-from-record-highs-what-behind-the-27-lakh-plunge.html"
+                  class="rail-wire-item">
+                  <span class="rail-wire-rank">07</span>
+                  <div>
+                    <div class="rail-wire-cat">Indian Markets &amp; Dalal St</div>
+                    <div class="rail-wire-title">Silver Crashes From Record Highs: What Behind the ₹2.7 Lakh Plunge?
+                    </div>
+                  </div>
+                </a>
+                <a href="/news/chandigarh-born-coder-sunny-gupta-sells-apptio-to-ibm-for-40000-crore.html"
+                  class="rail-wire-item">
+                  <span class="rail-wire-rank">08</span>
+                  <div>
+                    <div class="rail-wire-cat">Indian Markets &amp; Dalal St</div>
+                    <div class="rail-wire-title">Chandigarh-Born Coder Sunny Gupta Sells Apptio to IBM for ₹40,000 Crore
+                    </div>
+                  </div>
+                </a>
                 <!-- SSR_RAIL_WIRE_END -->
               </div>
             </div>
@@ -969,6 +1121,12 @@
       </section>
 
       <!-- PAGE VIEW 18: Legal & Trust Pages (About, Privacy, Terms, Disclaimer, Contact) -->
+      <!-- PAGE VIEW 18: Quant & Filing Lab -->
+      <section id="viewQuant" class="app-page-view hidden">
+        <div class="quant-page-container" id="quantPageContainer"></div>
+      </section>
+
+      <!-- PAGE VIEW 19: Legal & Trust Pages (About, Privacy, Terms, Disclaimer, Contact) -->
       <section id="viewLegal" class="app-page-view hidden">
         <div class="legal-page-container" id="legalPageContainer"></div>
       </section>
@@ -1000,6 +1158,7 @@
           else if (h.indexOf('research') === 0) targetId = 'viewResearch';
           else if (h.indexOf('live') === 0) targetId = 'viewLive';
           else if (h.indexOf('calendar') === 0) targetId = 'viewCalendar';
+          else if (h === 'quant' || h.indexOf('quant') === 0) targetId = 'viewQuant';
           else if (h === 'labs' || h.indexOf('labs') === 0 || ['about', 'contact', 'privacy', 'terms', 'disclaimer'].indexOf(h) !== -1) targetId = 'viewLegal';
           if (targetId !== 'viewHome') {
             var views = document.querySelectorAll('.app-page-view');
@@ -1056,6 +1215,8 @@
             <li><a href="#/labs">Trinity9Labs Studio</a></li>
             <li><a href="/sensex.html">BSE SENSEX Live</a></li>
             <li><a href="#/wealth">Real Wealth Check</a></li>
+            <li><a href="#/quant">Quant &amp; Filing Lab</a></li>
+            <li><a href="/quant.html">Quant &amp; Filing Lab</a></li>
             <li><a href="#/contact">Contact &amp; Corrections</a></li>
             <li><a href="#/privacy">Privacy Policy</a> &middot; <a href="/privacy.html#consent"
                 onclick="if(window.trinityApp&&window.trinityApp.openPrivacyChoices){event.preventDefault();window.trinityApp.openPrivacyChoices();}">Privacy
@@ -1247,6 +1408,7 @@
 
   <!-- Scripts -->
   <script type="module" src="/js/app.js?v=35.5"></script>
+  <script type="module" src="/js/app.js?v=35.6"></script>
 
   <!-- Sidebar toggle script (inline, no module dependency) -->
   <script>

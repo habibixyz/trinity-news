@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Quant &amp; Filing Lab — Stock Risk, Sigma Z-Scores &amp; SEC Filing Research | TRINITY9</title>
+  <meta name="description"
+    content="Free educational and quantitative research lab across US equities, SENSEX, NIFTY 50, commodities, FX &amp; crypto. Measure annualized volatility, sigma Z-scores, full-period TDD Sortino ratios, Sharpe, VaR, max drawdown, intraday VWAP, and descriptive SEC EDGAR post-filing performance.">
+  <meta name="keywords"
+    content="quant research lab, sigma z-score calculator, full period sortino ratio, sec edgar event study, sensex quantitative analytics, intraday vwap research, trinity9">
+  <meta name="author" content="TRINITY9 Editorial Board">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+
+  <meta property="og:site_name" content="TRINITY9">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="TRINITY9 Quant &amp; Filing Lab | Research &amp; SEC Filing Analytics">
+  <meta property="og:description"
+    content="Analyze historical volatility, sigma moves, Sortino/Sharpe ratios, correlations, and descriptive SEC post-filing returns across global equities, India benchmarks, commodities &amp; crypto.">
+  <meta property="og:url" content="https://www.trinity9.online/quant.html">
+  <meta property="og:image" content="https://www.trinity9.online/assets/trinity9-og-share.jpg">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@Trinity9labs">
+  <meta name="twitter:title" content="TRINITY9 Quant &amp; Filing Lab">
+  <meta name="twitter:description"
+    content="Quantitative research tool for volatility, sigma outliers, Sortino/Sharpe ratios, correlations, and descriptive SEC filing history.">
+  <meta name="twitter:image" content="https://www.trinity9.online/assets/trinity9-og-share.jpg">
+
+  <link rel="canonical" href="https://www.trinity9.online/quant.html">
+  <link rel="alternate" type="application/rss+xml" title="TRINITY9 RSS Feed" href="https://www.trinity9.online/rss.xml">
+  <link rel="icon" type="image/svg+xml" href="/assets/trinity9-mark.svg">
+  <link rel="apple-touch-icon" href="/assets/trinity9-mark.svg">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "TRINITY9 Quant & Filing Lab",
+        "url": "https://www.trinity9.online/quant.html",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "Web",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "publisher": {
+          "@type": "NewsMediaOrganization",
+          "name": "TRINITY9",
+          "url": "https://www.trinity9.online",
+          "sameAs": ["https://x.com/Trinity9labs"],
+          "logo": "https://www.trinity9.online/assets/trinity9-mark.svg"
+        },
+        "description": "Educational quantitative market research and SEC EDGAR post-filing descriptive analytics tool computing realized volatility, signed daily return Z-scores, full-period Target Downside Deviation Sortino, Sharpe, Value at Risk, max drawdown, and multi-asset correlations."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is TRINITY9 Quant & Filing Lab a real-time execution terminal or a research tool?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "TRINITY9 Quant & Filing Lab is an educational and quantitative research tool. Multi-month risk metrics (volatility, Sharpe, Sortino, drawdown, beta, correlation) are computed on daily close history, equity/index session quotes come from public feeds with unverified or exchange-delayed status labels, and selected crypto pairs stream via Binance Spot USDT."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How are Sortino ratios and SEC filing post-move tables calculated?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Sortino uses full-period Target Downside Deviation across all observations with configurable annual risk-free rate assumptions (4.5% USD / 6.5% INR defaults). SEC post-filing tables report descriptive historical close-to-close return distributions anchored to the first trading session on or after each filing date."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;700&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700&amp;display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="/styles/main.css?v=35.8">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('trinity_theme') || 'light';
+        document.documentElement.style.backgroundColor = (t === 'dark') ? '#09090d' : '#ffffff';
+      } catch (e) { }
+    })();
+  </script>
+</head>
+
+<body class="theme-light">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('trinity_theme') || 'light';
+        document.body.className = (t === 'dark') ? 'theme-dark' : 'theme-light';
+      } catch (e) { }
+    })();
+  </script>
+
+  <header class="topbar">
+    <a href="/" class="topbar-brand">
+      <span class="topbar-brand-name">TRINITY9</span>
+      <span class="topbar-brand-tag">QUANT LAB</span>
+    </a>
+    <nav class="news18-desk-strip" style="margin:0 1rem;border:none;flex:1;overflow-x:auto;" aria-label="Primary">
+      <a href="/" class="desk-strip-pill">Top News</a>
+      <a href="/quant.html" class="desk-strip-pill active">Quant &amp; Filing Lab</a>
+      <a href="/sensex.html" class="desk-strip-pill">BSE SENSEX</a>
+      <a href="/wealth.html" class="desk-strip-pill">Real Wealth</a>
+      <a href="/archive.html" class="desk-strip-pill">All News Archive</a>
+      <a href="/#/data" class="desk-strip-pill">World Money Flow</a>
+    </nav>
+    <div class="topbar-actions">
+      <button class="topbar-btn" id="quantThemeToggleBtn" title="Toggle Theme" aria-label="Toggle Theme">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="viewQuant" style="max-width:1280px;margin:1.25rem auto 0;padding:0 1.25rem 3rem;">
+    <div id="standaloneQuantContainer">
+      <div class="quant-loading-card">
+        <h1 style="margin:0 0 0.45rem;font-size:1.35rem;">TRINITY9 Quant &amp; Filing Lab</h1>
+        <p style="margin:0;color:var(--text-muted);font-size:0.88rem;">Loading deterministic quantitative metrics, intraday VWAP snapshots, and SEC EDGAR post-filing analytics&hellip;</p>
+      </div>
+    </div>
+
+    <section class="quant-panel" style="margin-top:1.5rem;" aria-label="Methodology and Research Scope">
+      <div class="quant-panel-head">
+        <h2>Methodology, Coverage &amp; Research Limitations</h2>
+        <span>Learning &amp; Research Tool</span>
+      </div>
+      <div style="font-size:0.86rem;line-height:1.65;color:var(--text-secondary);display:grid;gap:0.75rem;">
+        <p style="margin:0;">
+          <strong>Daily Historical Risk Analytics:</strong> Annualized volatility (20D/60D/full window), rolling 60-session signed return Z-scores (&sigma;), Sharpe ratios, full-period Target Downside Deviation Sortino ratios (counting above-target sessions as zero downside), 95% empirical Value at Risk, maximum drawdown paths, benchmark betas, and pairwise return correlations are computed deterministically from daily adjusted close bars mapped to each exchange&rsquo;s local calendar date.
+        </p>
+        <p style="margin:0;">
+          <strong>Quote Status &amp; Crypto Venue Disclosure:</strong> Equity and index session quotes (including US stocks and Indian symbols such as <code>^BSESN</code> SENSEX, <code>^NSEI</code> NIFTY 50, <code>.NS</code>, and <code>.BO</code>) rely on public Yahoo Finance Chart endpoints and display exchange delay status transparently where provided. Selected crypto benchmarks (such as <code>BTC-USD</code>) optionally stream <code>USDT</code> spot trades directly from Binance when live auto-refresh is enabled. This panel is designed for educational and market-research use—not high-frequency or live trading execution.
+        </p>
+        <p style="margin:0;">
+          <strong>Descriptive SEC Filing History:</strong> For US SEC-reporting issuers, filing dates are aligned forward to the next active exchange session (<code>T0</code>) to summarize historical raw and benchmark-excess returns over <code>+1D</code>, <code>+5D</code>, and <code>+20D</code> with exact Student&rsquo;s <em>t</em>-test statistics. Because daily closes do not separate pre-market vs after-hours release timing or model expected normal returns, these tables are strictly descriptive and not proof of predictive alpha.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" style="margin-left:0;">
+    <div class="footer-disclaimer-box" role="note" aria-label="Important Disclaimer">
+      <a href="/disclaimer.html" class="footer-disclaimer-link">IMPORTANT DISCLAIMER:</a>
+      All quantitative calculations, risk ratios, intraday VWAP figures, and SEC filing event summaries published across
+      <strong>TRINITY9</strong> (<code>trinity9.online</code>) are provided for general educational and research purposes only.
+      Nothing on this page constitutes financial, investment, tax, or legal advice, or a solicitation to trade securities or digital assets.
+      Always perform independent verification using primary filings and licensed market terminals before acting.
+    </div>
+    <div class="footer-bottom-bar">
+      <div>&copy; 2026 TRINITY9 &middot; Made with <span aria-label="love" style="color:#ef4444;">&#10084;&#65039;</span> in India</div>
+      <div>
+        <a href="/" style="color:inherit;">Home</a> &middot;
+        <a href="/archive.html" style="color:inherit;">Archive</a> &middot;
+        <a href="/wealth.html" style="color:inherit;">Real Wealth</a> &middot;
+        <a href="/editorial-policy.html" style="color:inherit;">Editorial Policy</a> &middot;
+        <a href="/privacy.html" style="color:inherit;">Privacy</a> &middot;
+        <a href="/disclaimer.html" style="color:inherit;">Disclaimer</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast-msg" id="toastMsg"><span id="toastText">Action completed</span></div>
+
+  <script type="module">
+    import { renderQuantLabView } from '/js/quantLab.js';
+
+    function showToast(msg) {
+      const el = document.getElementById('toastMsg');
+      const txt = document.getElementById('toastText');
+      if (!el || !txt) return;
+      txt.textContent = msg;
+      el.classList.add('show');
+      setTimeout(() => el.classList.remove('show'), 2600);
+    }
+
+    document.getElementById('quantThemeToggleBtn')?.addEventListener('click', () => {
+      const isDark = document.body.classList.contains('theme-dark');
+      const next = isDark ? 'light' : 'dark';
+      document.body.className = next === 'dark' ? 'theme-dark' : 'theme-light';
+      document.documentElement.style.backgroundColor = next === 'dark' ? '#09090d' : '#ffffff';
+      try { localStorage.setItem('trinity_theme', next); } catch { }
+    });
+
+    renderQuantLabView(document.getElementById('standaloneQuantContainer'), {}, { showToast });
+  </script>
+</body>
+
+</html>

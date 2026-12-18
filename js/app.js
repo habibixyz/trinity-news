@@ -29,6 +29,7 @@ import { GeminiArticleService } from './geminiArticleService.js';
 import { ChartService } from './chartService.js';
 import { audioService } from './audioService.js';
 import { renderWealthAndMorningView } from './wealthPulse.js';
+import { renderQuantLabView } from './quantLab.js?v=35.2';
 import { aiCopilotService } from './aiCopilotService.js';
 import { matchAmazonPick, renderAmazonPartnerCard } from './amazonPicks.js';
 import { calendarService } from './calendarService.js';
@@ -773,6 +774,14 @@ class TrinityMarketsApp {
         this.updateSEO({
           title: "Macro Economic Calendar & Earnings | TRINITY9",
           description: "Central bank rate decisions, inflation prints, jobs reports, and major earnings events."
+        });
+      } else if (hash === 'quant' || hash.startsWith('quant')) {
+        this.showView('viewQuant');
+        this.renderQuantView();
+        this.updateSEO({
+          title: "Quant & Filing Lab | TRINITY9",
+          description: "Live return volatility, sigma anomaly Z-scores, Sharpe/Sortino, max drawdown, and SEC EDGAR post-filing event-study drift.",
+          canonicalUrl: "https://www.trinity9.online/quant.html"
         });
       } else if (hash === 'charts' || hash.startsWith('charts') || hash === 'markets' || hash.startsWith('markets')) {
         const subTab = (hash.split('/')[1] || '').split('?')[0].toLowerCase();
@@ -6220,6 +6229,14 @@ ${lt.flowNarrative ? `**Today's Global Market Context**: ${lt.flowNarrative}\n` 
         this.renderBriefingView(true);
       }
     }
+  }
+
+  renderQuantView() {
+    const container = document.getElementById('quantPageContainer');
+    if (!container) return;
+    renderQuantLabView(container, this.state, {
+      showToast: (msg) => this.showToast?.(msg)
+    });
   }
 
   renderWealthView(skipFetch = false) {
