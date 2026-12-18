@@ -4,9 +4,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Quant &amp; Filing Lab — Stock Risk, Sigma Z-Scores &amp; SEC Filing Research | TRINITY9</title>
+  <title>Risk &amp; Research — Swings, Past Drops &amp; Benchmark Comparison | TRINITY9</title>
   <meta name="description"
-    content="Free educational and quantitative research lab across US equities, SENSEX, NIFTY 50, commodities, FX &amp; crypto. Measure annualized volatility, sigma Z-scores, full-period TDD Sortino ratios, Sharpe, VaR, max drawdown, intraday VWAP, and descriptive SEC EDGAR post-filing performance.">
+    content="Understand how much any stock, index, or crypto asset usually swings, its biggest past drop, and how it compares with S&amp;P 500 or NIFTY 50—plus optional Sharpe, Sortino, VaR, correlations, and SEC filing research.">
   <meta name="keywords"
     content="quant research lab, sigma z-score calculator, full period sortino ratio, sec edgar event study, sensex quantitative analytics, intraday vwap research, trinity9">
   <meta name="author" content="TRINITY9 Editorial Board">
@@ -14,15 +14,15 @@
 
   <meta property="og:site_name" content="TRINITY9">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="TRINITY9 Quant &amp; Filing Lab | Research &amp; SEC Filing Analytics">
+  <meta property="og:title" content="TRINITY9 Risk &amp; Research | Swings, Past Drops &amp; Benchmark Tool">
   <meta property="og:description"
-    content="Analyze historical volatility, sigma moves, Sortino/Sharpe ratios, correlations, and descriptive SEC post-filing returns across global equities, India benchmarks, commodities &amp; crypto.">
+    content="Plain-English historical risk analysis across US equities, India benchmarks, commodities &amp; crypto—plus optional specialist ratios and SEC filing history.">
   <meta property="og:url" content="https://www.trinity9.online/quant.html">
   <meta property="og:image" content="https://www.trinity9.online/assets/trinity9-og-share.jpg">
 
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@Trinity9labs">
-  <meta name="twitter:title" content="TRINITY9 Quant &amp; Filing Lab">
+  <meta name="twitter:title" content="TRINITY9 Risk &amp; Research">
   <meta name="twitter:description"
     content="Quantitative research tool for volatility, sigma outliers, Sortino/Sharpe ratios, correlations, and descriptive SEC filing history.">
   <meta name="twitter:image" content="https://www.trinity9.online/assets/trinity9-og-share.jpg">
@@ -38,7 +38,7 @@
     "@graph": [
       {
         "@type": "WebApplication",
-        "name": "TRINITY9 Quant & Filing Lab",
+        "name": "TRINITY9 Risk & Research",
         "url": "https://www.trinity9.online/quant.html",
         "applicationCategory": "FinanceApplication",
         "operatingSystem": "Web",
@@ -87,7 +87,7 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;700&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700&amp;display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="/styles/main.css?v=35.8">
+  <link rel="stylesheet" href="/styles/main.css?v=37.0">
   <script>
     (function () {
       try {
@@ -111,15 +111,15 @@
   <header class="topbar">
     <a href="/" class="topbar-brand">
       <span class="topbar-brand-name">TRINITY9</span>
-      <span class="topbar-brand-tag">QUANT LAB</span>
+      <span class="topbar-brand-tag">RESEARCH</span>
     </a>
     <nav class="news18-desk-strip" style="margin:0 1rem;border:none;flex:1;overflow-x:auto;" aria-label="Primary">
       <a href="/" class="desk-strip-pill">Top News</a>
-      <a href="/quant.html" class="desk-strip-pill active">Quant &amp; Filing Lab</a>
+      <a href="/#/charts" class="desk-strip-pill">Markets &amp; Charts</a>
+      <a href="/quant.html" class="desk-strip-pill active">Risk &amp; Research</a>
       <a href="/sensex.html" class="desk-strip-pill">BSE SENSEX</a>
       <a href="/wealth.html" class="desk-strip-pill">Real Wealth</a>
       <a href="/archive.html" class="desk-strip-pill">All News Archive</a>
-      <a href="/#/data" class="desk-strip-pill">World Money Flow</a>
     </nav>
     <div class="topbar-actions">
       <button class="topbar-btn" id="quantThemeToggleBtn" title="Toggle Theme" aria-label="Toggle Theme">
@@ -130,11 +130,11 @@
     </div>
   </header>
 
-  <main id="viewQuant" style="max-width:1280px;margin:1.25rem auto 0;padding:0 1.25rem 3rem;">
+  <main id="viewQuant" style="max-width:1280px;margin:1.25rem auto 0;padding:0 1rem 1.25rem;">
     <div id="standaloneQuantContainer">
       <div class="quant-loading-card">
-        <h1 style="margin:0 0 0.45rem;font-size:1.35rem;">TRINITY9 Quant &amp; Filing Lab</h1>
-        <p style="margin:0;color:var(--text-muted);font-size:0.88rem;">Loading deterministic quantitative metrics, intraday VWAP snapshots, and SEC EDGAR post-filing analytics&hellip;</p>
+        <h1 style="margin:0 0 0.45rem;font-size:1.35rem;">TRINITY9 Risk &amp; Research</h1>
+        <p style="margin:0;color:var(--text-muted);font-size:0.88rem;">Loading historical price swings, biggest past drops &amp; benchmark comparison&hellip;</p>
       </div>
     </div>
 
@@ -181,7 +181,7 @@
   <div class="toast-msg" id="toastMsg"><span id="toastText">Action completed</span></div>
 
   <script type="module">
-    import { renderQuantLabView } from '/js/quantLab.js';
+    import { renderQuantLabView } from '/js/quantLab.js?v=37.0';
 
     function showToast(msg) {
       const el = document.getElementById('toastMsg');

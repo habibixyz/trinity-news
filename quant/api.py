@@ -168,6 +168,7 @@ def get_full_analysis(
     benchmark: str | None = Query(default=None),
     range_str: str = Query(default="2y", pattern="^(6mo|1y|2y|5y)$"),
     rf_pct: float | None = Query(default=None, ge=0.0, le=25.0),
+    lite: bool = Query(default=False),
 ) -> dict:
     try:
         return analyze_asset(
@@ -175,6 +176,7 @@ def get_full_analysis(
             benchmark=benchmark,
             range_str=range_str,
             risk_free_annual=(rf_pct / 100.0) if rf_pct is not None else None,
+            lite=lite,
         )
     except ValueError as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc

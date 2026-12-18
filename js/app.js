@@ -29,7 +29,7 @@ import { GeminiArticleService } from './geminiArticleService.js';
 import { ChartService } from './chartService.js';
 import { audioService } from './audioService.js';
 import { renderWealthAndMorningView } from './wealthPulse.js';
-import { renderQuantLabView } from './quantLab.js?v=35.2';
+import { renderQuantLabView } from './quantLab.js?v=37.0';
 import { aiCopilotService } from './aiCopilotService.js';
 import { matchAmazonPick, renderAmazonPartnerCard } from './amazonPicks.js';
 import { calendarService } from './calendarService.js';
@@ -776,11 +776,16 @@ class TrinityMarketsApp {
           description: "Central bank rate decisions, inflation prints, jobs reports, and major earnings events."
         });
       } else if (hash === 'quant' || hash.startsWith('quant')) {
+        const hashQuery = hash.includes('?') ? hash.split('?')[1] : '';
+        const qParams = new URLSearchParams(hashQuery);
+        const pathSym = hash.startsWith('quant/') ? decodeURIComponent(hash.replace('quant/', '').split('?')[0]) : '';
+        const pageParams = new URLSearchParams(window.location.search);
+        const reqSym = qParams.get('symbol') || pathSym || pageParams.get('symbol') || '';
         this.showView('viewQuant');
-        this.renderQuantView();
+        this.renderQuantView(reqSym);
         this.updateSEO({
-          title: "Quant & Filing Lab | TRINITY9",
-          description: "Live return volatility, sigma anomaly Z-scores, Sharpe/Sortino, max drawdown, and SEC EDGAR post-filing event-study drift.",
+          title: "Risk & Research — Swings, Worst Drops & Benchmarks | TRINITY9",
+          description: "Understand how much any stock, index, or coin usually swings, its worst past drop, and how it compares with its benchmark.",
           canonicalUrl: "https://www.trinity9.online/quant.html"
         });
       } else if (hash === 'charts' || hash.startsWith('charts') || hash === 'markets' || hash.startsWith('markets')) {
@@ -792,8 +797,8 @@ class TrinityMarketsApp {
         this.showView('viewMarkets');
         this.renderMarketsView();
         this.updateSEO({
-          title: "Live Charts & Market Screener | TRINITY9",
-          description: "Interactive candlestick and line charts, multi-asset screener, and market movers."
+          title: "Markets & Charts — Live Quotes, RSI & Screener | TRINITY9",
+          description: "Live prices, interactive charts, RSI, moving averages, volume, top gainers, and watchlists across Crypto, US Stocks & India."
         });
       } else if (hash.startsWith('ticker/')) {
         const symbol = hash.replace('ticker/', '').split('?')[0];
@@ -1499,21 +1504,24 @@ class TrinityMarketsApp {
               <span class="cricket-live-dot"></span>
               <span>Live Cricket Scores</span>
             </span>
-            <span class="cricket-scores-scope">ICC &amp; IPL</span>
+            <span class="cricket-scores-head-right">
+              <span class="cricket-scores-scope">ICC &amp; IPL</span>
+              ${matches.length > 1 ? '<span class="cricket-swipe-hint">Swipe &rarr;</span>' : ''}
+            </span>
           </div>
-          <div class="cricket-scores-grid">
+          <div class="cricket-scores-grid ${matches.length === 1 ? 'is-single' : ''}">
             ${matches.map(m => `
-              <div class="cricket-score-card">
+              <div class="cricket-score-card ${m.isLive ? 'is-live' : 'is-upcoming'}">
                 <div class="cricket-score-status">
-                  <span class="${m.isLive ? 'cricket-score-badge-live' : 'cricket-score-badge-matchday'}">${m.isLive ? '● LIVE / IN PROGRESS' : 'UPCOMING · TODAY'}</span>
+                  <span class="${m.isLive ? 'cricket-score-badge-live' : 'cricket-score-badge-matchday'}">${m.isLive ? '<span class="cricket-badge-dot"></span>LIVE' : 'TODAY &middot; FIXTURE'}</span>
                 </div>
                 <div class="cricket-score-teams">
                   <div class="cricket-score-team-row ${m.sideA.isBatting ? 'is-batting' : ''}">
-                    <span class="cricket-team-name">${this.escapeHtml(m.sideA.team)}${m.sideA.isBatting ? ' *' : ''}</span>
-                    ${m.sideA.score ? `<span class="cricket-score-val">${this.escapeHtml(m.sideA.score)}</span>` : ''}
+                    <span class="cricket-team-name">${this.escapeHtml(m.sideA.team)}${m.sideA.isBatting ? '<span class="cricket-bat-pill">BAT</span>' : ''}</span>
+                    ${m.sideA.score ? `<span class="cricket-score-val">${this.escapeHtml(m.sideA.score)}</span>` : (!m.isLive ? '<span class="cricket-vs-tag">vs</span>' : '')}
                   </div>
                   <div class="cricket-score-team-row ${m.sideB.isBatting ? 'is-batting' : ''}">
-                    <span class="cricket-team-name">${!m.isLive ? '<span style="color:var(--text-muted);font-weight:500;">vs </span>' : ''}${this.escapeHtml(m.sideB.team)}${m.sideB.isBatting ? ' *' : ''}</span>
+                    <span class="cricket-team-name">${this.escapeHtml(m.sideB.team)}${m.sideB.isBatting ? '<span class="cricket-bat-pill">BAT</span>' : ''}</span>
                     ${m.sideB.score ? `<span class="cricket-score-val">${this.escapeHtml(m.sideB.score)}</span>` : ''}
                   </div>
                 </div>
@@ -3776,7 +3784,7 @@ class TrinityMarketsApp {
         : m.value;
       const pos = pct >= 0;
       return `
-        <button type="button" class="mover-pill-chip" onclick="window.trinityApp.navigate('ticker/${this.escapeHtml(m.symbol)}')">
+        <button type="button" class="mover-pill-chip" onclick="window.trinityApp.selectMarketsChartSymbol('${this.escapeHtml(m.symbol)}')">
           <span class="mover-sym">${this.escapeHtml(shortSym)}</span>
           <span class="mover-price">${this.escapeHtml(dispVal || '--')}</span>
           <span class="mover-pct ${pos ? 'pos' : 'neg'}">${pos ? '+' : ''}${pct.toFixed(2)}%</span>
@@ -4076,17 +4084,23 @@ class TrinityMarketsApp {
     }
 
     const isStarred = watchlist.includes(activeAsset?.symbol);
+    const quoteSourceLabel = activeAsset?.dataSource
+      || (activeAsset?.category === 'Crypto' ? 'CoinGecko / Binance' : (activeAsset?.category === 'India' ? 'NSE / BSE Telemetry' : 'Public Market Feed'));
+    const updatedTimeLabel = this.marketService?.lastUpdated
+      ? this.marketService.lastUpdated.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' })
+      : 'Syncing...';
+    const researchSym = this.mapAssetToResearchSymbol(activeAsset);
 
     container.innerHTML = `
       <!-- Section Title -->
       <div class="section-head charts-view-head" style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1.15rem;">
         <div>
-          <h1 class="section-title">Pro Charts &amp; Screener</h1>
-          <p class="section-subtitle">Real-Time Crypto, US Tech &amp; BSE SENSEX 30 Telemetry</p>
+          <h1 class="section-title">Markets &amp; Charts</h1>
+          <p class="section-subtitle">Watchlist, interactive charts, RSI, moving averages &amp; gainers across Crypto, US Tech &amp; India</p>
         </div>
         <div class="charts-live-pill">
           <span class="data-live-dot"></span>
-          <span>LIVE QUOTES</span>
+          <span>${this.escapeHtml(quoteSourceLabel)} &middot; Updated ${this.escapeHtml(updatedTimeLabel)}</span>
         </div>
       </div>
 
@@ -4130,6 +4144,9 @@ class TrinityMarketsApp {
                 <span style="color: var(--text-muted); font-size: 0.72rem; font-family: var(--font-mono);">Rank #${activeAsset?.rank || 1}</span>
               </div>
               <div class="pro-chart-name">${activeAsset?.name || activeAsset?.symbol}</div>
+              <div class="pro-chart-freshness" style="font-size:0.72rem;color:var(--text-muted);font-family:var(--font-mono);margin-top:0.2rem;">
+                Source: ${this.escapeHtml(quoteSourceLabel)} &middot; Updated ${this.escapeHtml(updatedTimeLabel)}
+              </div>
             </div>
           </div>
 
@@ -4182,6 +4199,9 @@ class TrinityMarketsApp {
             </button>
             <a href="#/ticker/${activeAsset?.symbol}" class="btn-chart-action">
               <span>Full Detail &rarr;</span>
+            </a>
+            <a href="#/quant?symbol=${encodeURIComponent(researchSym)}" class="btn-chart-action btn-risk-research-link">
+              <span>Understand this asset&rsquo;s risk &rarr;</span>
             </a>
           </div>
         </div>
@@ -4281,7 +4301,7 @@ class TrinityMarketsApp {
       const sparklineSvg = this.chartService ? this.chartService.generateSvgSparkline(m.value, m.symbol, m.positive, 120, 36, m.sparkline7d) : '';
 
       return `
-                  <tr class="screener-row ${isSelected ? 'active-chart-row' : ''}" onclick="window.trinityApp.navigate('ticker/${m.symbol}')" title="Open ${m.name || m.symbol} quote &amp; converter">
+                  <tr class="screener-row ${isSelected ? 'active-chart-row' : ''}" onclick="window.trinityApp.selectMarketsChartSymbol('${this.escapeHtml(m.symbol)}')" title="Select ${this.escapeHtml(m.name || m.symbol)} on chart &amp; screener">
                     <td class="screener-rank-cell">
                       <div class="screener-rank-wrap">
                         <button class="screener-star-btn ${starActive ? 'starred' : ''}" onclick="window.trinityApp.toggleWatchlist('${m.symbol}', event)" title="Toggle Watchlist">
@@ -4356,7 +4376,7 @@ class TrinityMarketsApp {
       const shortSym = m.symbol.replace(/-USD$|-INR$|\.NS$/i, '');
       const iconHtml = this.renderAssetIconHtml(m);
       return `
-              <div class="cmc-token-row ${isSelected ? 'active-chart-row' : ''}" onclick="window.trinityApp.navigate('ticker/${m.symbol}')">
+              <div class="cmc-token-row ${isSelected ? 'active-chart-row' : ''}" onclick="window.trinityApp.selectMarketsChartSymbol('${this.escapeHtml(m.symbol)}')">
                 <span class="cmc-rank">${m.rank || '--'}</span>
                 <div class="cmc-asset-col">
                   <div class="cmc-asset-circle">${iconHtml}</div>
@@ -4928,6 +4948,15 @@ class TrinityMarketsApp {
 
         <div class="ticker-big-price-row">
           <div class="ticker-huge-val" style="font-variant-numeric: tabular-nums;">${ticker.value}</div>
+        </div>
+
+        <div class="pro-chart-actions-group" style="margin:0.75rem 0 1rem;">
+          <button type="button" class="btn-chart-action" onclick="window.trinityApp.state.terminalActiveSymbol='${this.escapeHtml(ticker.symbol)}'; window.trinityApp.navigate('charts/${ticker.category === 'Crypto' ? 'crypto' : (ticker.category === 'India' ? 'india' : 'stocks')}');">
+            <span>Chart &amp; RSI &rarr;</span>
+          </button>
+          <a href="#/quant?symbol=${encodeURIComponent(this.mapAssetToResearchSymbol(ticker))}" class="btn-chart-action btn-risk-research-link">
+            <span>Understand this asset&rsquo;s risk &rarr;</span>
+          </a>
         </div>
 
         <p style="color: var(--text-secondary); max-width: 800px; line-height: 1.6; margin-bottom: 1rem;">
@@ -6231,10 +6260,37 @@ ${lt.flowNarrative ? `**Today's Global Market Context**: ${lt.flowNarrative}\n` 
     }
   }
 
-  renderQuantView() {
+  mapAssetToResearchSymbol(asset) {
+    const raw = String(asset?.symbol || 'BTC-USD').trim().toUpperCase();
+    if (raw === 'SENSEX' || raw === 'BSESN') return '^BSESN';
+    if (raw === 'NIFTY50' || raw === 'NIFTY') return '^NSEI';
+    if (raw === 'GOLD') return 'GC=F';
+    if (raw === 'BRENT') return 'BZ=F';
+    if (raw === 'WTI' || raw === 'CL=F') return 'CL=F';
+    if (asset?.category === 'Crypto' && !raw.includes('-')) {
+      return `${raw}-USD`;
+    }
+    if (asset?.category === 'India' && !raw.startsWith('^') && !raw.endsWith('.NS') && !raw.endsWith('.BO')) {
+      return `${raw}.NS`;
+    }
+    return raw;
+  }
+
+  selectMarketsChartSymbol(symbol) {
+    if (!symbol) return;
+    this.state.terminalActiveSymbol = symbol;
+    this.renderMarketsView();
+    const studio = document.getElementById('proChartStudioBox');
+    if (studio && typeof studio.scrollIntoView === 'function') {
+      studio.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+
+  renderQuantView(initialSymbol = '') {
     const container = document.getElementById('quantPageContainer');
     if (!container) return;
     renderQuantLabView(container, this.state, {
+      initialSymbol,
       showToast: (msg) => this.showToast?.(msg)
     });
   }

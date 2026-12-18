@@ -14,6 +14,8 @@ const SEC_HEADERS = {
 };
 
 let secTickerCache = null;
+const ohlcvCache = new Map();
+const BENCHMARK_TTL_SYMS = new Set(['SPY', '^NSEI', '^BSESN']);
 const SAFE_SYMBOL_RE = /^[A-Za-z0-9.^=\-_]{1,20}$/;
 
 function roundNum(val, decimals = 4) {
@@ -136,8 +138,16 @@ async function fetchJsonWithTimeout(url, headers = {}, timeoutMs = 10000) {
 }
 
 async function fetchOhlcvBars(symbol, rangeStr = '2y') {
+  const cleanSym = symbol.trim().toUpperCase();
   const cleanRange = ['3mo', '6mo', '1y', '2y', '5y'].includes(rangeStr) ? rangeStr : '2y';
-  const encoded = encodeURIComponent(symbol.trim());
+  const cacheKey = `${cleanSym}|${cleanRange}`;
+  const ttlMs = BENCHMARK_TTL_SYMS.has(cleanSym) ? 300_000 : 120_000;
+  const cached = ohlcvCache.get(cacheKey);
+  if (cached && (Date.now() - cached.ts) < ttlMs) {
+    return cached.value;
+  }
+
+  const encoded = encodeURIComponent(cleanSym);
   const urls = [
     `https://query1.finance.yahoo.com/v8/finance/chart/${encoded}?range=${cleanRange}&interval=1d&events=history`,
     `https://query2.finance.yahoo.com/v8/finance/chart/${encoded}?range=${cleanRange}&interval=1d&events=history`
@@ -178,10 +188,13 @@ async function fetchOhlcvBars(symbol, rangeStr = '2y') {
     byDate.set(date, { date, price });
   }
 
-  return {
+  const result = {
     bars: Array.from(byDate.values()).sort((a, b) => a.date.localeCompare(b.date)),
     meta: quoteMeta
   };
+  if (ohlcvCache.size >= 150) ohlcvCache.clear();
+  ohlcvCache.set(cacheKey, { ts: Date.now(), value: result });
+  return result;
 }
 
 async function fetchIntradaySnapshot(symbol) {
@@ -809,16 +822,20 @@ export default async function handler(req, res) {
     const rfAnnual = rfParsed !== null && Number.isFinite(rfParsed) && rfParsed >= 0 && rfParsed <= 25
       ? rfParsed / 100
       : null;
+    const lite = q.lite === '1' || q.lite === 'true';
     const forms = String(q.forms || '8-K,10-Q')
       .split(',')
       .map((s) => s.trim().toUpperCase())
       .filter(Boolean)
       .slice(0, 4);
 
-    const [assetSeries, benchSeries, intraday] = await Promise.all([
+    const [assetSeries, benchSeries, intraday, filingsRes] = await Promise.all([
       fetchOhlcvBars(symbol, rangeStr),
       benchmark !== symbol ? fetchOhlcvBars(benchmark, rangeStr).catch(() => null) : Promise.resolve(null),
-      fetchIntradaySnapshot(symbol).catch(() => null)
+      lite ? Promise.resolve(null) : fetchIntradaySnapshot(symbol).catch(() => null),
+      (!lite && isUsSecEligible(symbol))
+        ? fetchSecFilings(symbol, forms.length ? forms : ['8-K', '10-Q'], 16).catch((err) => ({ symbol, found: false, error: err.message }))
+        : Promise.resolve(null)
     ]);
 
     const quant = computeQuantMetrics(
@@ -830,22 +847,18 @@ export default async function handler(req, res) {
       intraday?.quote || assetSeries.meta
     );
 
-    let filings = null;
+    const filings = filingsRes;
     let eventStudy = null;
-    if (isUsSecEligible(symbol)) {
-      try {
-        filings = await fetchSecFilings(symbol, forms.length ? forms : ['8-K', '10-Q'], 16);
-        const dates = (filings.filings || []).map((f) => f.filingDate).filter(Boolean);
-        if (dates.length) {
-          eventStudy = runEventStudy(assetSeries.bars, dates, symbol, benchSeries ? benchSeries.bars : null);
-        }
-      } catch (err) {
-        filings = { symbol, found: false, error: err.message };
+    if (filings && !filings.error) {
+      const dates = (filings.filings || []).map((f) => f.filingDate).filter(Boolean);
+      if (dates.length) {
+        eventStudy = runEventStudy(assetSeries.bars, dates, symbol, benchSeries ? benchSeries.bars : null);
       }
     }
 
     return res.status(200).json({
       engine: 'node-serverless',
+      lite,
       symbol,
       benchmark,
       range: rangeStr,

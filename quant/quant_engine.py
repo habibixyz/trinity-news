@@ -7,6 +7,8 @@ max drawdown, cross-asset beta/correlations, and filing event-study drift.
 from __future__ import annotations
 
 import math
+import threading
+import time
 from datetime import datetime, timezone
 from typing import Any, Iterable
 from urllib.parse import quote
@@ -19,6 +21,9 @@ from scipy import stats
 
 TRADING_DAYS_PER_YEAR = 252
 YAHOO_HEADERS = {"User-Agent": "Mozilla/5.0 (compatible; TrinityQuant/1.0)"}
+_OHLCV_CACHE: dict[tuple[str, str, str], tuple[float, pd.DataFrame]] = {}
+_OHLCV_LOCK = threading.Lock()
+_BENCHMARK_TTL_SYMBOLS = {"SPY", "^NSEI", "^BSESN"}
 
 
 def _session_dates_from_timestamps(timestamps: list[int], tz_name: str | None) -> pd.DatetimeIndex:
@@ -92,8 +97,17 @@ def fetch_ohlcv_history(
     interval: str = "1d",
     timeout_sec: float = 12.0,
 ) -> pd.DataFrame:
-    """Fetch real daily OHLCV history from Yahoo Finance chart endpoints."""
-    encoded = quote(symbol.strip(), safe="")
+    """Fetch real daily OHLCV history from Yahoo Finance chart endpoints (with short TTL cache)."""
+    clean_sym = symbol.upper().strip()
+    cache_key = (clean_sym, range_str, interval)
+    ttl = 300.0 if clean_sym in _BENCHMARK_TTL_SYMBOLS else 120.0
+    now = time.monotonic()
+    with _OHLCV_LOCK:
+        cached = _OHLCV_CACHE.get(cache_key)
+        if cached and (now - cached[0]) < ttl:
+            return cached[1].copy()
+
+    encoded = quote(clean_sym, safe="")
     endpoints = [
         f"https://query1.finance.yahoo.com/v8/finance/chart/{encoded}?range={range_str}&interval={interval}&events=history",
         f"https://query2.finance.yahoo.com/v8/finance/chart/{encoded}?range={range_str}&interval={interval}&events=history",
@@ -142,6 +156,10 @@ def fetch_ohlcv_history(
     df["adjclose"] = df["adjclose"].fillna(df["close"])
     out = df.set_index("date")
     out.attrs["market_meta"] = quote_meta
+    with _OHLCV_LOCK:
+        if len(_OHLCV_CACHE) >= 150:
+            _OHLCV_CACHE.clear()
+        _OHLCV_CACHE[cache_key] = (time.monotonic(), out.copy())
     return out
 
 

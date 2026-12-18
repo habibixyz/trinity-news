@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import json
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import Any
 
@@ -44,19 +45,54 @@ def analyze_asset(
     forms: tuple[str, ...] = ("8-K", "10-Q"),
     filing_limit: int = 16,
     risk_free_annual: float | None = None,
+    lite: bool = False,
     export_dir: str | None = None,
 ) -> dict[str, Any]:
-    """Run full Engine A (SEC filings) + Engine B (Quant metrics & event study) analysis."""
+    """Run Engine A + Engine B analysis concurrently (skipping heavy SEC/intraday calls when lite=True)."""
     clean_sym = symbol.upper().strip()
     bench_sym = (benchmark or default_benchmark_for(clean_sym)).upper().strip()
+    sec_eligible = (not lite) and is_us_sec_eligible(clean_sym)
 
-    asset_df = fetch_ohlcv_history(clean_sym, range_str=range_str)
+    asset_df = None
     bench_df = None
-    if bench_sym != clean_sym:
+    sec_report = None
+    intraday = None
+
+    def _safe_bench():
         try:
-            bench_df = fetch_ohlcv_history(bench_sym, range_str=range_str)
+            return fetch_ohlcv_history(bench_sym, range_str=range_str)
         except Exception:
-            bench_df = None
+            return None
+
+    def _safe_sec():
+        try:
+            rep = fetch_sec_filings(
+                clean_sym,
+                forms=forms,
+                limit=filing_limit,
+                extract_latest=True,
+            )
+            rep["found"] = bool(rep.get("filings"))
+            return rep
+        except Exception as exc:
+            return {"symbol": clean_sym, "found": False, "error": str(exc)}
+
+    def _safe_intraday():
+        try:
+            return fetch_intraday_snapshot(clean_sym)
+        except Exception:
+            return None
+
+    with ThreadPoolExecutor(max_workers=2 if lite else 4) as pool:
+        f_asset = pool.submit(fetch_ohlcv_history, clean_sym, range_str=range_str)
+        f_bench = pool.submit(_safe_bench) if bench_sym != clean_sym else None
+        f_sec = pool.submit(_safe_sec) if sec_eligible else None
+        f_intra = pool.submit(_safe_intraday) if not lite else None
+
+        asset_df = f_asset.result()
+        bench_df = f_bench.result() if f_bench else None
+        sec_report = f_sec.result() if f_sec else None
+        intraday = f_intra.result() if f_intra else None
 
     quant = compute_quant_metrics(
         asset_df,
@@ -66,36 +102,20 @@ def analyze_asset(
         risk_free_annual=risk_free_annual,
     )
 
-    sec_report = None
     event_study = None
-    if is_us_sec_eligible(clean_sym):
-        try:
-            sec_report = fetch_sec_filings(
-                clean_sym,
-                forms=forms,
-                limit=filing_limit,
-                extract_latest=True,
+    if sec_report and not sec_report.get("error"):
+        filing_dates = [f["filingDate"] for f in sec_report.get("filings", []) if f.get("filingDate")]
+        if filing_dates:
+            event_study = run_event_study(
+                asset_df,
+                filing_dates,
+                symbol=clean_sym,
+                benchmark_df=bench_df,
             )
-            sec_report["found"] = bool(sec_report.get("filings"))
-            filing_dates = [f["filingDate"] for f in sec_report.get("filings", []) if f.get("filingDate")]
-            if filing_dates:
-                event_study = run_event_study(
-                    asset_df,
-                    filing_dates,
-                    symbol=clean_sym,
-                    benchmark_df=bench_df,
-                )
-        except Exception as exc:
-            sec_report = {"symbol": clean_sym, "found": False, "error": str(exc)}
-
-    intraday = None
-    try:
-        intraday = fetch_intraday_snapshot(clean_sym)
-    except Exception:
-        intraday = None
 
     result = {
         "engine": "python-fastapi",
+        "lite": lite,
         "symbol": clean_sym,
         "benchmark": bench_sym,
         "range": range_str,

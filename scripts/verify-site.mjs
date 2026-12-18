@@ -90,8 +90,9 @@ assert(appJs.includes('renderToken !== this._articleRenderSeq'), 'Concurrent ren
 assert(appJs.includes('id="moversBannerWrap"') && appJs.includes('getChartsTabData('), '45s live movers refresh hook missing');
 assert(appJs.includes('renderOilContextPanelHtml('), 'Live Crude Oil ticker context panel missing');
 assert(appJs.includes('renderQuantView(') && appJs.includes('renderQuantLabView('), 'Quant & Filing Lab view routing/renderer missing from app.js');
-assert(html.includes('id="viewQuant"') && html.includes('href="#/quant"'), 'Quant & Filing Lab section/nav link missing from index.html');
-assert(mainCss.includes('.quant-lab-wrap') && mainCss.includes('.quant-kpi-grid'), 'Quant Lab responsive styles missing from styles/main.css');
+assert(appJs.includes('Understand this asset') && appJs.includes('mapAssetToResearchSymbol(') && !appJs.includes("urlParams.get('symbol')"), 'Markets & Charts -> Risk & Research asset link missing or invalid urlParams ref in app.js');
+assert(html.includes('id="viewQuant"') && html.includes('href="#/quant"') && html.includes('Markets &amp; Charts') && html.includes('Risk &amp; Research'), 'Markets & Charts / Risk & Research section/nav links missing from index.html');
+assert(mainCss.includes('.quant-lab-wrap') && mainCss.includes('.quant-simple-grid') && mainCss.includes('.btn-risk-research-link'), 'Risk & Research responsive styles missing from styles/main.css');
 assert(appJs.includes('${this.renderArticleSourcesHtml(article)}') && appJs.includes('renderArticleSourcesHtml(article)') && appJs.includes('target="_blank" rel="noopener noreferrer"'), 'Interactive SPA article view must render clickable external source attribution');
 assert(!appJs.includes('cuelinks') && !appJs.includes('partnerOffers'), 'Removed Cuelinks references resurfaced in app.js');
 assert(
