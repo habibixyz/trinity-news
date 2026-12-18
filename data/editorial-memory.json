@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-17T21:41:01.910Z",
-  "totalCycles": 4,
+  "updatedAt": "2026-12-18T03:00:02.707Z",
+  "totalCycles": 5,
   "globalLessons": [
     "Always separate reported facts from analytical implication (\"Why It Matters\") and avoid repeating the headline across three paragraphs.",
     "Name the specific filing, central bank statement, exchange notice, or brokerage firm behind every numerical or forecast claim.",
@@ -28,13 +28,13 @@
   },
   "deskStats": {
     "trending": {
-      "approved": 5,
+      "approved": 6,
       "revised": 2,
       "held": 2,
-      "scoreSamples": 9,
-      "avgFactual": 9.45,
-      "avgValueAdd": 8.56,
-      "avgClarity": 9.45,
+      "scoreSamples": 10,
+      "avgFactual": 9.5,
+      "avgValueAdd": 8.7,
+      "avgClarity": 9.5,
       "recentHoldReasons": [
         "Thin body (192 words < 250 minimum)",
         "Thin body (239 words < 250 minimum)"
@@ -246,10 +246,10 @@
       "lastSeenAt": "2026-12-17T21:40:57.390Z"
     },
     "techcrunch.com": {
-      "approved": 9,
+      "approved": 10,
       "revised": 4,
       "held": 0,
-      "lastSeenAt": "2026-12-17T21:40:57.390Z"
+      "lastSeenAt": "2026-12-18T03:00:02.706Z"
     },
     "news18.com": {
       "approved": 6,
@@ -403,6 +403,12 @@
     }
   },
   "recentRuns": [
+    {
+      "at": "2026-12-18T03:00:02.707Z",
+      "published": 1,
+      "revised": 0,
+      "held": 0
+    },
     {
       "at": "2026-12-17T21:40:57.390Z",
       "published": 20,

@@ -1,8 +1,88 @@
 [
   {
+    "id": "art-live-1797562761846-1",
+    "slug": "indias-deep-tech-vcs-face-shift-as-startups-move-to-us",
+    "isLead": true,
+    "isTrending": true,
+    "clickScore": 101,
+    "trendingScore": null,
+    "trendingRank": 1,
+    "trendingBadge": "BREAKING WIRE",
+    "trendingVelocity": null,
+    "title": "India's Deep Tech VCs Face Shift As Startups Move to U.S.",
+    "seoTitle": "India's Deep Tech VCs Face Shift As Startups Move to U.S. | TRINITY9",
+    "metaDescription": "Domestic venture capital risk aversion drives Indian deep tech startups like Copperhead to seek U.S. incorporation and capital.",
+    "subtitle": "Domestic venture capital risk aversion drives Indian deep tech startups like Copperhead to seek U.S. incorporation and capital.",
+    "category": "Trending & Market Movers",
+    "categorySlug": "trending",
+    "region": "Global Trading Desks",
+    "author": {
+      "name": "TRINITY Editorial Desk",
+      "role": "Trending & Market Movers Bureau",
+      "avatar": "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=150&auto=format&fit=crop&q=80"
+    },
+    "date": "Friday, December 18, 2026",
+    "publishedIso": "2026-12-18T01:02:00.000Z",
+    "readTime": "3 min read",
+    "image": "https://images.unsplash.com/photo-1570168007204-dfb528c6958f?w=1200&auto=format&fit=crop&q=80",
+    "inlineImages": [],
+    "caption": "TRINITY9 · Trending & Market Movers Desk",
+    "tags": [
+      "Trending & Market Movers",
+      "TRINITY9",
+      "India deep tech funding",
+      "Tracxn report 2026",
+      "Copperhead startup",
+      "Silicon Valley VC risk appetite",
+      "india",
+      "deep",
+      "tech",
+      "face",
+      "shift",
+      "startups"
+    ],
+    "takeaways": [
+      "First-time deep tech startup funding in India dropped 53% to 84 deals in 2026, according to a Tracxn market report.",
+      "Overall Indian deep tech capital rose 38% to $3.1 billion, but the 10 largest rounds captured over half of the money.",
+      "Bengaluru-based PCB design tool startup Copperhead shifted its incorporation and IP to the U.S. after pitching 30 local VCs."
+    ],
+    "content": "<p class=\"lead-para\">India’s push to become a global deep tech contender is hitting a funding wall as local venture capitalists show a conservative risk appetite, prompting founders to shift their intellectual property and engineering teams to the United States.</p><h2>What Happened</h2><p>Bengaluru-based startup <strong>Copperhead</strong>, which builds artificial intelligence tools for designing printed circuit boards (PCBs), is moving its incorporation and core assets to the U.S. Founder <strong>Animesh Chauhan</strong> stated in interviews and on social media that he initiated the pivot after meeting with roughly 30 India-focused venture firms without securing a deal.</p><p>Chauhan reported that many domestic investors lacked the technical background to evaluate complex hardware and software integration. Market intelligence firm <strong>Tracxn</strong> confirmed a wider cooling trend in early-stage access, highlighting a stark divide between government ambitions and actual private deployment.</p><h2>The Numbers That Matter</h2><p>Data from <strong>Tracxn</strong> revealed that the number of deep tech startups securing first-time funding in India fell <strong>53%</strong> to <strong>84</strong> over the year. Total sector funding grew <strong>38%</strong> year-over-year to a record <strong>$3.1 billion</strong>, but deal counts dropped <strong>42%</strong> to <strong>348</strong> rounds.</p><p>The numbers indicate severe concentration, with the 10 largest funding rounds accounting for more than half of all capital deployed during the period. Meanwhile, benchmark indices traded flat locally, with the <strong>Sensex</strong> at <strong>83,527.41</strong> and <strong>Nifty 50</strong> at <strong>25,660.25</strong> amid ongoing foreign institutional inflows.</p><h2>Why It Matters</h2><p>The friction exposes a structural gap in India's technology ecosystem, where massive macroeconomic ambition clashes with a lack of specialized technical evaluation among domestic investors. Founders frequently find themselves forced to seek validation and backing from Silicon Valley networks that possess the requisite technical expertise.</p><p>This capital drain risks stripping India of its homegrown intellectual property in critical fields like advanced hardware, semiconductors, and artificial intelligence design. While large, established players secure massive checks, emerging innovators are structurally locked out of early domestic capital.</p><h2>What to Watch Next</h2><p>Market observers will monitor whether domestic venture funds adjust their technical evaluation criteria to capture early-stage deep tech opportunities. Additional shifts of domestic intellectual property to overseas jurisdictions could also prompt policy reassessments from Indian regulators aiming to retain local innovation talent.</p>",
+    "verifiedSourceEvent": "India’s deep tech ambitions collide with its VCs’ risk appetite",
+    "sourceAttribution": {
+      "publisher": "techcrunch.com",
+      "url": "https://techcrunch.com/2026/12/17/indias-deep-tech-ambitions-collide-with-its-vcs-risk-appetite/"
+    },
+    "sourceRecord": {
+      "publisher": "techcrunch.com",
+      "url": "https://techcrunch.com/2026/12/17/indias-deep-tech-ambitions-collide-with-its-vcs-risk-appetite/",
+      "publishedIso": "2026-12-18T01:02:00.000Z",
+      "checkedFigures": [
+        "53%",
+        "38%",
+        "$3.1",
+        "42%"
+      ],
+      "deskStandard": "Cross-asset & breaking news desk: require named wire/publisher confirmation, clear why-it-matters impact, and exact event scope without hype.",
+      "addedContext": "Primary reporting paired with live market telemetry and structured takeaways",
+      "editorialWorkflow": "ai-two-pass-chief-editor-plus-claim-gate",
+      "chiefEditorReview": {
+        "engine": "gemini-chief-editor-v1",
+        "verdict": "APPROVE",
+        "scores": {
+          "factualIntegrity": 10,
+          "valueAdd": 10,
+          "clarity": 10
+        },
+        "notes": "The draft strictly adheres to all newsroom guidelines, incorporating verified Tracxn metrics, precise market data, and exact source attribution without hallucinating facts.",
+        "reviewedAt": "2026-12-18T02:59:19.164Z"
+      },
+      "humanReviewed": false
+    }
+  },
+  {
     "id": "art-live-1797543355820-1",
     "slug": "google-finance-launches-dedicated-ios-app-with-ai-research-features",
-    "isLead": true,
+    "isLead": false,
     "isTrending": true,
     "clickScore": 95,
     "trendingScore": null,

@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-12-17T21:41:01.944Z",
-  "formattedDate": "Thursday, December 17, 2026",
-  "articleCount": 852,
-  "newArticlesAdded": 20,
-  "trendingCount": 380,
+  "generatedAt": "2026-12-18T03:00:02.741Z",
+  "formattedDate": "Friday, December 18, 2026",
+  "articleCount": 853,
+  "newArticlesAdded": 1,
+  "trendingCount": 381,
   "desks": [
     {
       "desk": "Trending & Market Movers",
-      "count": 2
+      "count": 1
     },
     {
       "desk": "AI & Frontier Tech",
-      "count": 2
+      "count": 0
     },
     {
       "desk": "Stocks & Equities",
@@ -19,15 +19,15 @@
     },
     {
       "desk": "Macro & Banking",
-      "count": 2
+      "count": 0
     },
     {
       "desk": "Indian Markets & Dalal St",
-      "count": 3
+      "count": 0
     },
     {
       "desk": "Crypto & Digital Assets",
-      "count": 2
+      "count": 0
     },
     {
       "desk": "Energy & Critical Commodities",
@@ -35,7 +35,7 @@
     },
     {
       "desk": "Private Equity & VC",
-      "count": 1
+      "count": 0
     },
     {
       "desk": "Global Trade & Geopolitics",
@@ -43,44 +43,44 @@
     },
     {
       "desk": "Commercial Real Estate",
-      "count": 1
+      "count": 0
     },
     {
       "desk": "Banking & Global Fintech",
-      "count": 1
+      "count": 0
     },
     {
       "desk": "Policy & Rate Cuts",
-      "count": 1
+      "count": 0
     },
     {
       "desk": "India News",
-      "count": 1
+      "count": 0
     },
     {
       "desk": "World & Politics",
-      "count": 1
+      "count": 0
     },
     {
       "desk": "Cricket & Sports",
-      "count": 1
+      "count": 0
     },
     {
       "desk": "Auto & Mobility",
-      "count": 1
+      "count": 0
     },
     {
       "desk": "Education & Careers",
-      "count": 1
+      "count": 0
     }
   ],
   "geminiTrace": {
-    "callsUsed": 56,
+    "callsUsed": 8,
     "maxCallsCap": 65,
-    "successes": 47,
-    "quotaHits": 1,
-    "skippedByCap": 0,
-    "hardQuotaStop": false
+    "successes": 2,
+    "quotaHits": 4,
+    "skippedByCap": 15,
+    "hardQuotaStop": true
   },
   "generator": "TRINITY Autonomous Real-World Ingestion & Synthesis Engine v3.0"
 }
