@@ -114,13 +114,14 @@ function benchmarkSummary(benchRel, assetSymbol = 'This asset') {
 
 function chartRouteForSymbol(sym) {
   const upper = String(sym || '').toUpperCase().trim();
+  const q = upper ? `?symbol=${encodeURIComponent(upper)}` : '';
   if (upper.endsWith('.NS') || upper.endsWith('.BO') || upper === '^NSEI' || upper === '^BSESN') {
-    return '#/charts/india';
+    return `/#/charts/india${q}`;
   }
   if (upper.includes('-USD') || upper.includes('-INR')) {
-    return '#/charts/crypto';
+    return `/#/charts/crypto${q}`;
   }
-  return '#/charts/stocks';
+  return `/#/charts/stocks${q}`;
 }
 
 function csvCell(val) {

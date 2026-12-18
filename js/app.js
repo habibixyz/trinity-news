@@ -29,7 +29,7 @@ import { GeminiArticleService } from './geminiArticleService.js';
 import { ChartService } from './chartService.js';
 import { audioService } from './audioService.js';
 import { renderWealthAndMorningView } from './wealthPulse.js';
-import { renderQuantLabView } from './quantLab.js?v=37.0';
+import { renderQuantLabView } from './quantLab.js?v=37.2';
 import { aiCopilotService } from './aiCopilotService.js';
 import { matchAmazonPick, renderAmazonPartnerCard } from './amazonPicks.js';
 import { calendarService } from './calendarService.js';
@@ -794,6 +794,13 @@ class TrinityMarketsApp {
         else if (subTab === 'india') this.state.chartsPrimaryTab = 'India';
         else if (subTab === 'crypto') this.state.chartsPrimaryTab = 'Crypto';
         try { localStorage.setItem('trinity_charts_primary_tab', this.state.chartsPrimaryTab || 'Crypto'); } catch { }
+        const hashQuery = hash.includes('?') ? hash.split('?')[1] : '';
+        const reqChartSym = (new URLSearchParams(hashQuery).get('symbol') || '').trim().toUpperCase();
+        if (reqChartSym) {
+          if (reqChartSym === '^BSESN') this.state.terminalActiveSymbol = 'SENSEX';
+          else if (reqChartSym === '^NSEI') this.state.terminalActiveSymbol = 'NIFTY50';
+          else this.state.terminalActiveSymbol = reqChartSym;
+        }
         this.showView('viewMarkets');
         this.renderMarketsView();
         this.updateSEO({
@@ -4069,7 +4076,12 @@ class TrinityMarketsApp {
 
     // Active Asset for Pro Chart Workstation (must belong to active tabPool)
     let activeSymbol = this.state.terminalActiveSymbol || (primaryTab === 'Stocks' ? 'NVDA' : (primaryTab === 'India' ? 'SENSEX' : 'BTC-USD'));
-    let activeAsset = tabPool.find(m => m.symbol === activeSymbol) || filtered[0] || tabPool[0] || rawData[0];
+    const normActive = activeSymbol.replace(/-(USD|INR)$/i, '').replace(/\.(NS|BO)$/i, '');
+    let activeAsset = tabPool.find(m => m.symbol === activeSymbol)
+      || tabPool.find(m => m.symbol === normActive || `${m.symbol}-USD` === activeSymbol)
+      || filtered[0]
+      || tabPool[0]
+      || rawData[0];
     if (activeAsset) this.state.terminalActiveSymbol = activeAsset.symbol;
 
     // Calculate 24h range needle position (0% - 100%)
