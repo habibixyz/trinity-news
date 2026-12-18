@@ -2,6 +2,72 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://www.trinity9.online/news/wall-street-targets-1-trillion-for-anthropic-as-safety-clashes.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-18T20:48:26.000Z</news:publication_date>
+      <news:title>Wall Street Targets $1 Trillion for Anthropic as Safety Clashes</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/anthropic-pledges-up-to-100m-for-scientists-to-test-claudes-biology-discove.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-18T13:00:03.000Z</news:publication_date>
+      <news:title>Anthropic Pledges Up to $100M for Scientists to Test Claude&apos;s Biology Discoveries</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/commerce-secretary-howard-lutnick-defends-ai-chip-controls-amid-bipartisan.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-17T21:56:23.000Z</news:publication_date>
+      <news:title>Commerce Secretary Howard Lutnick Defends AI Chip Controls Amid Bipartisan Senate Grilling</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/wall-street-rises-as-megacaps-offset-microns-semiconductor-slump.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-18T21:24:33.469Z</news:publication_date>
+      <news:title>Wall Street Rises as Megacaps Offset Micron&apos;s Semiconductor Slump</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/kotak-mahindra-bank-cleared-by-rbi-to-acquire-up-to-999-stake-in-indusind-b.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-18T21:24:58.427Z</news:publication_date>
+      <news:title>Kotak Mahindra Bank Cleared by RBI to Acquire Up to 9.99% Stake in IndusInd Bank</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/bitcoin-reclaims-45k-after-bank-of-japan-raises-rates-to-31-year-high.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-18T17:40:44.000Z</news:publication_date>
+      <news:title>Bitcoin Reclaims $45K After Bank of Japan Raises Rates to 31-Year High</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://www.trinity9.online/news/urban-company-shares-hit-record-high-after-8-rally-extending-2026-gains-to.html</loc>
     <news:news>
       <news:publication>
@@ -607,28 +673,6 @@
     </news:news>
   </url>
   <url>
-    <loc>https://www.trinity9.online/news/state-ags-target-frontier-ai-giants-with-century-old-laws.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-16T20:48:54.000Z</news:publication_date>
-      <news:title>State AGs Target Frontier AI Giants With Century-Old Laws</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/googles-1-billion-ftc-settlement-over-school-ai-search.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-16T17:49:10.000Z</news:publication_date>
-      <news:title>Google’s $1 Billion FTC Settlement Over School AI Search</news:title>
-    </news:news>
-  </url>
-  <url>
     <loc>https://www.trinity9.online/news/nasdaq-futures-surge-2-as-nvidia-and-ai-chip-stocks-rally-hard.html</loc>
     <news:news>
       <news:publication>
@@ -684,28 +728,6 @@
     </news:news>
   </url>
   <url>
-    <loc>https://www.trinity9.online/news/cathie-woods-ark-buys-16m-in-coinbase-and-circle-shares-at-one-year-lows.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-16T19:17:12.000Z</news:publication_date>
-      <news:title>Cathie Wood&apos;s ARK Buys $16M in Coinbase and Circle Shares at One-Year Lows</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/tsinghua-researcher-uses-openai-to-target-bitcoin-cryptography.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-16T20:36:03.000Z</news:publication_date>
-      <news:title>Tsinghua Researcher Uses OpenAI to Target Bitcoin Cryptography</news:title>
-    </news:news>
-  </url>
-  <url>
     <loc>https://www.trinity9.online/news/oil-extends-gains-as-middle-east-shipping-risks-threaten-gulf-flows.html</loc>
     <news:news>
       <news:publication>
@@ -714,17 +736,6 @@
       </news:publication>
       <news:publication_date>2026-12-17T09:51:00.000Z</news:publication_date>
       <news:title>Oil Extends Gains as Middle East Shipping Risks Threaten Gulf Flows</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/uc-berkeley-professor-launches-valency-to-protect-scholarly-work-in-the-ai.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-16T20:40:08.000Z</news:publication_date>
-      <news:title>UC Berkeley Professor Launches Valency to Protect Scholarly Work in the AI Era</news:title>
     </news:news>
   </url>
   <url>
@@ -926,61 +937,6 @@
     </news:news>
   </url>
   <url>
-    <loc>https://www.trinity9.online/news/google-agrees-to-record-1b-ftc-settlement-over-ai-tools-in-schools.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-16T21:15:58.000Z</news:publication_date>
-      <news:title>Google Agrees to Record $1B FTC Settlement Over AI Tools in Schools</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/retiring-at-45-with-5m-why-business-class-flights-are-the-only-splurge.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-16T21:15:00.000Z</news:publication_date>
-      <news:title>Retiring at 45 with $5M: Why business-class flights are the only splurge</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/cyera-secures-1b-funding-round-to-push-enterprise-agent-safety-valuation-to.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-16T19:13:34.000Z</news:publication_date>
-      <news:title>Cyera Secures $1B Funding Round to Push Enterprise Agent Safety Valuation to $20B</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/meta-deploys-muse-ai-agent-to-smart-glasses-in-us-beta.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-16T20:38:07.000Z</news:publication_date>
-      <news:title>Meta Deploys Muse AI Agent to Smart Glasses in U.S. Beta</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/ssc-miami-international-and-kbr-rally-on-sp-index-shuffle.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-16T17:38:46.000Z</news:publication_date>
-      <news:title>SS&amp;C, Miami International, and KBR Rally on S&amp;P Index Shuffle</news:title>
-    </news:news>
-  </url>
-  <url>
     <loc>https://www.trinity9.online/news/micron-soars-75-after-85b-apple-deal-for-us-made-5g-modem-memory.html</loc>
     <news:news>
       <news:publication>
@@ -1025,39 +981,6 @@
     </news:news>
   </url>
   <url>
-    <loc>https://www.trinity9.online/news/commodity-markets-split-on-247-trading-as-crypto-platforms-gain-ground.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-16T21:19:53.000Z</news:publication_date>
-      <news:title>Commodity Markets Split on 24/7 Trading as Crypto Platforms Gain Ground</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/gemini-seeks-50m-debt-raise-and-flags-potential-bitcoin-sales.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-16T18:54:11.000Z</news:publication_date>
-      <news:title>Gemini Seeks $50M Debt Raise and Flags Potential Bitcoin Sales</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/north-korean-hackers-siphon-record-74b-in-crypto.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-16T16:03:47.000Z</news:publication_date>
-      <news:title>North Korean Hackers Siphon Record $7.4B in Crypto</news:title>
-    </news:news>
-  </url>
-  <url>
     <loc>https://www.trinity9.online/news/modi-leads-global-south-voice-at-g20-as-consensus-breaks.html</loc>
     <news:news>
       <news:publication>
@@ -1080,17 +1003,6 @@
     </news:news>
   </url>
   <url>
-    <loc>https://www.trinity9.online/news/rohit-179-levels-series-as-india-survive-wellalage-scare.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-16T18:15:23.000Z</news:publication_date>
-      <news:title>Rohit 179 Levels Series as India Survive Wellalage Scare</news:title>
-    </news:news>
-  </url>
-  <url>
     <loc>https://www.trinity9.online/news/micro-reveals-microverdi-a-tiny-retro-electric-suv.html</loc>
     <news:news>
       <news:publication>
@@ -1099,6 +1011,17 @@
       </news:publication>
       <news:publication_date>2026-12-16T22:30:00.000Z</news:publication_date>
       <news:title>Micro Reveals Microverdi: A Tiny Retro Electric SUV</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/bits-pilani-wilp-and-hcltech-launch-new-btech-programs.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-16T23:26:46.059Z</news:publication_date>
+      <news:title>BITS Pilani WILP and HCLTech Launch New B.Tech Programs</news:title>
     </news:news>
   </url>
 </urlset>
