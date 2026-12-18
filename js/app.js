@@ -23,10 +23,10 @@ import {
   findTickerBySymbol,
   findPerspectiveBySlugOrId
 } from './newsData.js';
-import { MarketService } from './marketService.js?v=35.2';
+import { MarketService } from './marketService.js?v=37.3';
 import { NewsScraperService } from './newsScraperService.js';
 import { GeminiArticleService } from './geminiArticleService.js';
-import { ChartService } from './chartService.js';
+import { ChartService } from './chartService.js?v=37.3';
 import { audioService } from './audioService.js';
 import { renderWealthAndMorningView } from './wealthPulse.js';
 import { renderQuantLabView } from './quantLab.js?v=37.2';
@@ -1875,7 +1875,7 @@ class TrinityMarketsApp {
         </a>
       </div>
       ${radarAssets.map(m => {
-      const sparklineSvg = this.chartService ? this.chartService.generateSvgSparkline(m.value, m.symbol, m.positive, 160, 38) : '';
+      const sparklineSvg = this.chartService ? this.chartService.generateSvgSparkline(m.value, m.symbol, m.positive, 160, 38, m.sparkline7d) : '';
 
       return `
           <div class="sparkline-radar-card" onclick="window.trinityApp.selectAssetAndGoToCharts('${m.symbol}')" title="Analyze ${m.name || m.symbol} in Pro Chart Studio">
@@ -4353,7 +4353,7 @@ class TrinityMarketsApp {
                       ${this.formatMarketCapDisplay(m.marketCap)}
                     </td>
                     <td style="text-align: right; padding-right: 1.75rem;">
-                      <div class="sparkline-container">
+                      <div class="sparkline-container" id="screener-spark-${this.escapeHtml(m.symbol)}">
                         ${sparklineSvg}
                       </div>
                     </td>
@@ -4399,7 +4399,7 @@ class TrinityMarketsApp {
                 </div>
                 <div class="cmc-price-col" id="cmc-price-${m.symbol}">${displayPrice}</div>
                 <div class="cmc-change-col">
-                  <div class="cmc-mini-spark">${miniSpark}</div>
+                  <div class="cmc-mini-spark" id="cmc-spark-${this.escapeHtml(m.symbol)}">${miniSpark}</div>
                   <span class="cmc-pct ${m.positive ? 'pos' : 'neg'}" id="cmc-pct-${m.symbol}">${m.positive ? '▲' : '▼'} ${(m.change || '').replace(/^[+-]/, '')}</span>
                 </div>
               </div>
@@ -7257,6 +7257,16 @@ ${lt.flowNarrative ? `**Today's Global Market Context**: ${lt.flowNarrative}\n` 
         if (mobPct) {
           mobPct.className = `cmc-pct ${m.positive ? 'pos' : 'neg'}`;
           mobPct.textContent = `${m.positive ? '▲' : '▼'} ${(m.change || '').replace(/^[+-]/, '')}`;
+        }
+        if (!meta.isTick && this.chartService && Array.isArray(m.sparkline7d) && m.sparkline7d.length >= 3) {
+          const mobSpark = document.getElementById(`cmc-spark-${m.symbol}`);
+          if (mobSpark) {
+            mobSpark.innerHTML = this.chartService.generateSvgSparkline(m.value, m.symbol, m.positive, 64, 22, m.sparkline7d);
+          }
+          const deskSpark = document.getElementById(`screener-spark-${m.symbol}`);
+          if (deskSpark) {
+            deskSpark.innerHTML = this.chartService.generateSvgSparkline(m.value, m.symbol, m.positive, 130, 38, m.sparkline7d);
+          }
         }
         const snapCell = document.getElementById(`snapshot-price-${m.symbol}`);
         if (snapCell && snapCell.textContent && snapCell.textContent.trim() !== m.value) {

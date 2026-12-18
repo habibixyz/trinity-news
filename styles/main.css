@@ -8569,6 +8569,10 @@ body.sidebar-collapsed .topbar-brand {
     align-items: center;
   }
 
+  .cmc-mini-spark:has(.sparkline-empty) {
+    display: none;
+  }
+
   .cmc-pct {
     font-family: var(--font-sans);
     font-size: 0.7rem;
@@ -8625,6 +8629,28 @@ body.sidebar-collapsed .topbar-brand {
     width: 100%;
     border-radius: 9999px;
   }
+}
+
+.sparkline-empty {
+  display: none;
+}
+
+.sparkline-container:has(.sparkline-empty) {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+}
+
+.sparkline-container:has(.sparkline-empty)::after {
+  content: '—';
+}
+
+.snapshot-sparkline:has(.sparkline-empty),
+.amc-spark:has(.sparkline-empty) {
+  display: none;
 }
 
 /* ==========================================================================

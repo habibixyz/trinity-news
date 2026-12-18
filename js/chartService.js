@@ -41,20 +41,12 @@ export class ChartService {
    */
   generateSvgSparkline(basePrice, symbol = 'ASSET', isPositive = true, width = 135, height = 40, realSeries = null) {
     let values = null;
-    if (Array.isArray(realSeries) && realSeries.length >= 4) {
-      values = realSeries.map(Number).filter(n => !isNaN(n) && n > 0);
+    if (Array.isArray(realSeries) && realSeries.length >= 3) {
+      values = realSeries.map(Number).filter(n => Number.isFinite(n) && n > 0);
     }
 
     if (!values || values.length < 3) {
-      // Honest flat reference hairline when a symbol lacks a live multi-day array (never fabricate noise)
-      const strokeColor = isPositive ? '#2ebd85' : '#f6465d';
-      const midY = (height / 2).toFixed(1);
-      return `
-        <svg class="sparkline-svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" aria-label="Live price trend baseline">
-          <line x1="4" y1="${midY}" x2="${width - 4}" y2="${midY}" stroke="${strokeColor}" stroke-width="1.5" stroke-dasharray="3 3" stroke-opacity="0.55" />
-          <circle cx="${width - 4}" cy="${midY}" r="2.2" fill="${strokeColor}" />
-        </svg>
-      `;
+      return `<span class="sparkline-empty" aria-hidden="true"></span>`;
     }
 
     const min = Math.min(...values);

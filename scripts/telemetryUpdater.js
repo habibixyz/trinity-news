@@ -299,16 +299,23 @@ async function fetchTop100Sparklines(targets = [], prevEquities = [], prevUpdate
   const prevBySym = new Map((prevEquities || []).filter(e => Array.isArray(e?.sparkline7d) && e.sparkline7d.length >= 3).map(e => [e.symbol, e.sparkline7d]));
   const prevAge = prevUpdatedAt ? (Date.now() - new Date(prevUpdatedAt).getTime()) : Infinity;
   const out = new Map();
-  if (prevAge < 2 * 3600_000) {
-    for (const [k, v] of prevBySym.entries()) out.set(k, v);
-  }
+  // Always keep previously captured 7D curves as baseline so stocks never lose sparklines on transient timeouts
+  for (const [k, v] of prevBySym.entries()) out.set(k, v);
 
-  const list = (targets && targets.length ? targets : TOP_100_STOCKS).filter(s => !out.has(s.symbol));
+  const stale = prevAge >= 4 * 3600_000;
+  const isServerless = Boolean(process.env.VERCEL || process.env.AWS_LAMBDA_FUNCTION_NAME);
+  if (!stale && out.size >= 80) return out;
+  if (isServerless && out.size >= 80) return out;
+
+  const list = (targets && targets.length ? targets : TOP_100_STOCKS).filter(s => stale || !out.has(s.symbol));
+  const startedAt = Date.now();
+  const budgetMs = isServerless ? 2500 : 18000;
   for (let i = 0; i < list.length; i += 20) {
+    if (Date.now() - startedAt > budgetMs) break;
     const chunk = list.slice(i, i + 20);
     await Promise.allSettled(chunk.map(async s => {
       const yahSym = s.symbol === 'BRK.B' ? 'BRK-B' : s.symbol;
-      const data = await fetchJson(`https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(yahSym)}?range=10d&interval=1d`, 5000);
+      const data = await fetchJson(`https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(yahSym)}?range=10d&interval=1d`, isServerless ? 2200 : 5000);
       const closes = (data?.chart?.result?.[0]?.indicators?.quote?.[0]?.close || []).filter(v => Number.isFinite(v));
       if (closes.length >= 3) {
         out.set(s.symbol, closes.slice(-7).map(v => Number(v.toFixed(v >= 100 ? 2 : 4))));

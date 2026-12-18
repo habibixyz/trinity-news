@@ -92,6 +92,10 @@ export class MarketService {
         if (cached && Array.isArray(cached.coins)) {
           this.applyCoinGeckoCoins(cached.coins);
         }
+        const cachedTelemetry = JSON.parse(localStorage.getItem('trinity_telemetry_cache_v1') || 'null');
+        if (cachedTelemetry && cachedTelemetry.data) {
+          this.applyTelemetryData(cachedTelemetry.data);
+        }
       }
     } catch {}
     this.onUpdate = onUpdateCallback;
@@ -473,16 +477,51 @@ export class MarketService {
   async fetchFromTrinityTelemetry() {
     try {
       let data = null;
-      try {
-        const res = await fetch('/api/telemetry', { cache: 'no-store', signal: AbortSignal.timeout(4500) });
-        if (res.ok) data = await res.json();
-      } catch {}
-      if (!data || data.error) {
-        const staticRes = await fetch(`data/live-telemetry.json?t=${Date.now()}`, { cache: 'no-store', signal: AbortSignal.timeout(4500) });
-        if (staticRes.ok) data = await staticRes.json();
+      const staticPromise = fetch(`data/live-telemetry.json?t=${Date.now()}`, { cache: 'no-store', signal: AbortSignal.timeout(4500) })
+        .then(r => (r.ok ? r.json() : null))
+        .catch(() => null);
+      const apiPromise = fetch('/api/telemetry', { cache: 'no-store', signal: AbortSignal.timeout(6500) })
+        .then(r => (r.ok ? r.json() : null))
+        .catch(() => null);
+
+      const staticData = await staticPromise;
+      if (staticData && !staticData.error) {
+        data = staticData;
+        this.applyTelemetryData(staticData);
+        if (this.onUpdate) {
+          this.onUpdate(this.data, { isSyncing: true, lastUpdated: this.lastUpdated });
+        }
       }
+
+      const apiData = await apiPromise;
+      if (apiData && !apiData.error) {
+        data = apiData;
+        this.applyTelemetryData(apiData);
+      }
+
       if (!data || data.error) return;
-      this.latestTelemetry = data;
+      try {
+        if (typeof localStorage !== 'undefined') {
+          localStorage.setItem('trinity_telemetry_cache_v1', JSON.stringify({
+            ts: Date.now(),
+            data: {
+              worldIndices: data.worldIndices || [],
+              usEquities: data.usEquities || [],
+              top100Equities: data.top100Equities || [],
+              indiaMarket: data.indiaMarket || {},
+              macro: data.macro || {}
+            }
+          }));
+        }
+      } catch {}
+    } catch (e) {
+      console.warn('[TRINITY] Telemetry sync warning:', e.message);
+    }
+  }
+
+  applyTelemetryData(data) {
+    if (!data || data.error) return;
+    this.latestTelemetry = data;
 
       const patch = (sym, rawVal, formattedVal, chgPct, extras = null) => {
         if (!Number.isFinite(rawVal)) return;
@@ -610,9 +649,6 @@ export class MarketService {
       if (Number.isFinite(m.us10y)) patch('US10Y', m.us10y, `${m.us10y.toFixed(3)}%`);
       if (Number.isFinite(m.india10y)) patch('IN10Y', m.india10y, `${m.india10y.toFixed(3)}%`);
       if (Number.isFinite(m.usdInr)) patch('USD-INR', m.usdInr, m.usdInr.toFixed(2));
-    } catch (e) {
-      console.warn('[TRINITY] Telemetry sync warning:', e.message);
-    }
   }
 
   /* ==================== Disabled: Real live feeds only (zero fake jitter) ==================== */
