@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-18T03:00:02.707Z",
-  "totalCycles": 5,
+  "updatedAt": "2026-12-18T11:45:18.421Z",
+  "totalCycles": 6,
   "globalLessons": [
     "Always separate reported facts from analytical implication (\"Why It Matters\") and avoid repeating the headline across three paragraphs.",
     "Name the specific filing, central bank statement, exchange notice, or brokerage firm behind every numerical or forecast claim.",
@@ -28,39 +28,39 @@
   },
   "deskStats": {
     "trending": {
-      "approved": 6,
+      "approved": 8,
       "revised": 2,
       "held": 2,
-      "scoreSamples": 10,
-      "avgFactual": 9.5,
-      "avgValueAdd": 8.7,
-      "avgClarity": 9.5,
+      "scoreSamples": 12,
+      "avgFactual": 9.59,
+      "avgValueAdd": 8.75,
+      "avgClarity": 9.59,
       "recentHoldReasons": [
         "Thin body (192 words < 250 minimum)",
         "Thin body (239 words < 250 minimum)"
       ]
     },
     "ai-and-frontier-tech": {
-      "approved": 6,
+      "approved": 7,
       "revised": 4,
       "held": 2,
-      "scoreSamples": 12,
-      "avgFactual": 9.67,
-      "avgValueAdd": 8.59,
-      "avgClarity": 9.59,
+      "scoreSamples": 13,
+      "avgFactual": 9.7,
+      "avgValueAdd": 8.62,
+      "avgClarity": 9.62,
       "recentHoldReasons": [
         "Thin body (229 words < 250 minimum)",
         "Thin body (226 words < 250 minimum)"
       ]
     },
     "stocks-and-equities": {
-      "approved": 2,
+      "approved": 3,
       "revised": 1,
       "held": 5,
-      "scoreSamples": 8,
-      "avgFactual": 8.5,
-      "avgValueAdd": 6.87,
-      "avgClarity": 8.38,
+      "scoreSamples": 9,
+      "avgFactual": 8.67,
+      "avgValueAdd": 7.22,
+      "avgClarity": 8.56,
       "recentHoldReasons": [
         "Chief Editor AI pass held story (The source filing lacks any financial data, earnings metrics, valuation multiples, broker notes, or specifi",
         "Claim figure(s) lack local entity-matched support in source/telemetry: 2.82%",
@@ -83,13 +83,13 @@
       ]
     },
     "indian-markets": {
-      "approved": 6,
+      "approved": 7,
       "revised": 2,
       "held": 4,
-      "scoreSamples": 12,
-      "avgFactual": 9.17,
-      "avgValueAdd": 7.92,
-      "avgClarity": 9.17,
+      "scoreSamples": 13,
+      "avgFactual": 9.23,
+      "avgValueAdd": 8,
+      "avgClarity": 9.23,
       "recentHoldReasons": [
         "Chief Editor AI pass held story (Desk standard violation: The draft lacks any structural anchoring to BSE/NSE moves, SEBI/RBI policy, INR be",
         "Chief Editor AI pass held story (Desk standard requires anchoring to BSE/NSE moves, RBI/SEBI policy, FII/DII flows, or corporate earnings wi",
@@ -240,10 +240,10 @@
   },
   "sourceStats": {
     "livemint.com": {
-      "approved": 8,
+      "approved": 12,
       "revised": 3,
       "held": 5,
-      "lastSeenAt": "2026-12-17T21:40:57.390Z"
+      "lastSeenAt": "2026-12-18T11:45:18.421Z"
     },
     "techcrunch.com": {
       "approved": 10,
@@ -287,17 +287,17 @@
       "held": 0,
       "lastSeenAt": "2026-12-17T21:40:57.390Z"
     },
+    "bbc.co.uk": {
+      "approved": 2,
+      "revised": 3,
+      "held": 0,
+      "lastSeenAt": "2026-12-18T11:45:18.421Z"
+    },
     "investing.com": {
       "approved": 0,
       "revised": 0,
       "held": 4,
       "lastSeenAt": "2026-12-17T08:24:53.470Z"
-    },
-    "bbc.co.uk": {
-      "approved": 1,
-      "revised": 3,
-      "held": 0,
-      "lastSeenAt": "2026-12-17T17:51:41.542Z"
     },
     "ecb.europa.eu": {
       "approved": 1,
@@ -403,6 +403,12 @@
     }
   },
   "recentRuns": [
+    {
+      "at": "2026-12-18T11:45:18.421Z",
+      "published": 5,
+      "revised": 0,
+      "held": 0
+    },
     {
       "at": "2026-12-18T03:00:02.707Z",
       "published": 1,

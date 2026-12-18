@@ -2,6 +2,61 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://www.trinity9.online/news/urban-company-shares-jump-8-to-record-high-extending-2026-rally.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-18T11:42:56.265Z</news:publication_date>
+      <news:title>Urban Company Shares Jump 8% to Record High, Extending 2026 Rally</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/silver-crashes-from-record-highs-what-behind-the-historic-drop.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-18T11:42:56.266Z</news:publication_date>
+      <news:title>Silver Crashes From Record Highs: What Behind the Historic Drop?</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/anthropic-deploys-claude-agents-for-biological-discoveries.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-18T07:06:04.000Z</news:publication_date>
+      <news:title>Anthropic Deploys Claude Agents for Biological Discoveries</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/motilal-oswal-bullish-on-hospitality-stocks-with-up-to-33-upside.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-18T11:43:27.768Z</news:publication_date>
+      <news:title>Motilal Oswal Bullish on Hospitality Stocks With Up to 33% Upside</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/chandigarh-born-coder-sunny-gupta-sells-apptio-to-ibm-for-40000-crore.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-18T11:43:41.230Z</news:publication_date>
+      <news:title>Chandigarh-Born Coder Sunny Gupta Sells Apptio to IBM for ₹40,000 Crore</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://www.trinity9.online/news/indias-deep-tech-vcs-face-shift-as-startups-move-to-us.html</loc>
     <news:news>
       <news:publication>
@@ -956,138 +1011,6 @@
       </news:publication>
       <news:publication_date>2026-12-16T16:36:16.809Z</news:publication_date>
       <news:title>BTech Student Working Night Shifts Secures US Startup Internship</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/uk-inflation-holds-steady-at-36-in-november.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-16T09:11:30.000Z</news:publication_date>
-      <news:title>UK Inflation Holds Steady at 3.6% in November</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/did-new-york-fed-president-john-williams-just-tip-the-central-banks-hand.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-16T09:23:00.000Z</news:publication_date>
-      <news:title>Did New York Fed President John Williams Just Tip the Central Bank&apos;s Hand?</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/vanta-cuts-16-of-staff-despite-hitting-400m-in-revenue.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-16T06:45:18.000Z</news:publication_date>
-      <news:title>Vanta Cuts 16% of Staff Despite Hitting $400M in Revenue</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/woolworths-cyber-attack-extends-outages-into-next-year.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-16T07:42:40.000Z</news:publication_date>
-      <news:title>Woolworths Cyber-Attack Extends Outages Into Next Year</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/australia-sells-36-tonnes-of-gold-should-indian-investors-worry.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-16T09:47:16.972Z</news:publication_date>
-      <news:title>Australia Sells 36 Tonnes of Gold: Should Indian Investors Worry?</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/veritas-finance-and-incred-holdings-list-at-discounts-on-bse-nse.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-16T09:47:18.677Z</news:publication_date>
-      <news:title>Veritas Finance and InCred Holdings List at Discounts on BSE, NSE</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/cryptoquant-ceo-says-bitcoin-bottom-could-hit-40k-or-30k.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-16T08:43:09.000Z</news:publication_date>
-      <news:title>CryptoQuant CEO Says Bitcoin Bottom Could Hit $40K or $30K</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/crypto-insurers-to-scrutinize-post-quantum-plans-at-renewals.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-16T04:32:00.000Z</news:publication_date>
-      <news:title>Crypto Insurers to Scrutinize Post-Quantum Plans at Renewals</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/italys-inflation-holds-steady-at-56-in-november-istat-confirms.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-16T03:39:54.000Z</news:publication_date>
-      <news:title>Italy’s Inflation Holds Steady at 5.6% in November, ISTAT Confirms</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/supreme-court-intervenes-in-mp-elephant-cremation-legal-battle.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-16T07:17:23.000Z</news:publication_date>
-      <news:title>Supreme Court Intervenes in MP Elephant Cremation Legal Battle</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/matheesha-pathirana-breaks-ipl-auction-record-with-inr-28-crore-bid.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-16T09:43:44.000Z</news:publication_date>
-      <news:title>Matheesha Pathirana Breaks IPL Auction Record With INR 28 Crore Bid</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/motor1com-releases-50-future-cars-worth-waiting-for-2027-2031.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-16T09:11:42.000Z</news:publication_date>
-      <news:title>Motor1.com Releases 50 Future Cars Worth Waiting For 2027-2031</news:title>
     </news:news>
   </url>
 </urlset>

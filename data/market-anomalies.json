@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-18T02:58:27.736Z",
-  "count": 31,
+  "updatedAt": "2026-12-18T11:42:45.076Z",
+  "count": 33,
   "anomalies": [
     {
       "symbol": "ARM",
@@ -13,7 +13,7 @@
       "priceFormatted": "$192.6",
       "severity": "HIGH",
       "note": "Arm Holdings plc (NASDAQ) moved +12.77%",
-      "detectedAt": "2026-12-18T02:58:27.736Z"
+      "detectedAt": "2026-12-18T11:42:45.076Z"
     },
     {
       "symbol": "NVDA",
@@ -26,7 +26,7 @@
       "priceFormatted": "$137.77",
       "severity": "HIGH",
       "note": "NVIDIA Corporation (NASDAQ) moved +11.75%",
-      "detectedAt": "2026-12-18T02:58:27.736Z"
+      "detectedAt": "2026-12-18T11:42:45.076Z"
     },
     {
       "symbol": "AMD",
@@ -39,7 +39,7 @@
       "priceFormatted": "$507.18",
       "severity": "HIGH",
       "note": "Advanced Micro Devices, Inc. (NASDAQ) moved +11.60%",
-      "detectedAt": "2026-12-18T02:58:27.736Z"
+      "detectedAt": "2026-12-18T11:42:45.076Z"
     },
     {
       "symbol": "MRVL",
@@ -52,7 +52,7 @@
       "priceFormatted": "$176.69",
       "severity": "HIGH",
       "note": "Marvell Technology, Inc. (NASDAQ) moved +11.02%",
-      "detectedAt": "2026-12-18T02:58:27.736Z"
+      "detectedAt": "2026-12-18T11:42:45.076Z"
     },
     {
       "symbol": "INTC",
@@ -65,7 +65,7 @@
       "priceFormatted": "$58.59",
       "severity": "HIGH",
       "note": "Intel Corporation (NASDAQ) moved +9.21%",
-      "detectedAt": "2026-12-18T02:58:27.736Z"
+      "detectedAt": "2026-12-18T11:42:45.076Z"
     },
     {
       "symbol": "DELL",
@@ -78,7 +78,7 @@
       "priceFormatted": "$349.76",
       "severity": "HIGH",
       "note": "Dell Technologies Inc. (NYSE) moved +8.39%",
-      "detectedAt": "2026-12-18T02:58:27.736Z"
+      "detectedAt": "2026-12-18T11:42:45.076Z"
     },
     {
       "symbol": "LRCX",
@@ -91,7 +91,7 @@
       "priceFormatted": "$199.65",
       "severity": "MODERATE",
       "note": "Lam Research Corporation (NASDAQ) moved +7.99%",
-      "detectedAt": "2026-12-18T02:58:27.736Z"
+      "detectedAt": "2026-12-18T11:42:45.076Z"
     },
     {
       "symbol": "AVGO",
@@ -104,7 +104,7 @@
       "priceFormatted": "$389.05",
       "severity": "MODERATE",
       "note": "Broadcom Inc. (NASDAQ) moved +7.87%",
-      "detectedAt": "2026-12-18T02:58:27.736Z"
+      "detectedAt": "2026-12-18T11:42:45.076Z"
     },
     {
       "symbol": "ANET",
@@ -117,7 +117,7 @@
       "priceFormatted": "$219.67",
       "severity": "MODERATE",
       "note": "Arista Networks, Inc. (NYSE) moved +7.62%",
-      "detectedAt": "2026-12-18T02:58:27.736Z"
+      "detectedAt": "2026-12-18T11:42:45.076Z"
     },
     {
       "symbol": "KLAC",
@@ -130,7 +130,7 @@
       "priceFormatted": "$151.3",
       "severity": "MODERATE",
       "note": "KLA Corporation (NASDAQ) moved +7.37%",
-      "detectedAt": "2026-12-18T02:58:27.736Z"
+      "detectedAt": "2026-12-18T11:42:45.076Z"
     },
     {
       "symbol": "MU",
@@ -143,7 +143,7 @@
       "priceFormatted": "$859.81",
       "severity": "MODERATE",
       "note": "Micron Technology, Inc. (NASDAQ) moved +7.24%",
-      "detectedAt": "2026-12-18T02:58:27.736Z"
+      "detectedAt": "2026-12-18T11:42:45.076Z"
     },
     {
       "symbol": "AMAT",
@@ -156,7 +156,7 @@
       "priceFormatted": "$326.57",
       "severity": "MODERATE",
       "note": "Applied Materials, Inc. (NASDAQ) moved +7.11%",
-      "detectedAt": "2026-12-18T02:58:27.736Z"
+      "detectedAt": "2026-12-18T11:42:45.076Z"
     },
     {
       "symbol": "TSM",
@@ -169,7 +169,7 @@
       "priceFormatted": "$357.07",
       "severity": "MODERATE",
       "note": "Taiwan Semiconductor Manufacturing Company Ltd. (NYSE) moved +7.10%",
-      "detectedAt": "2026-12-18T02:58:27.736Z"
+      "detectedAt": "2026-12-18T11:42:45.076Z"
     },
     {
       "symbol": "ADI",
@@ -182,7 +182,7 @@
       "priceFormatted": "$362.86",
       "severity": "MODERATE",
       "note": "Analog Devices, Inc. (NASDAQ) moved +6.96%",
-      "detectedAt": "2026-12-18T02:58:27.736Z"
+      "detectedAt": "2026-12-18T11:42:45.076Z"
     },
     {
       "symbol": "QCOM",
@@ -195,7 +195,7 @@
       "priceFormatted": "$168.01",
       "severity": "MODERATE",
       "note": "QUALCOMM Incorporated (NASDAQ) moved +6.87%",
-      "detectedAt": "2026-12-18T02:58:27.736Z"
+      "detectedAt": "2026-12-18T11:42:45.076Z"
     },
     {
       "symbol": "ORCL",
@@ -208,7 +208,7 @@
       "priceFormatted": "$120.01",
       "severity": "MODERATE",
       "note": "Oracle Corporation (NYSE) moved +6.75%",
-      "detectedAt": "2026-12-18T02:58:27.736Z"
+      "detectedAt": "2026-12-18T11:42:45.076Z"
     },
     {
       "symbol": "SKHY",
@@ -221,7 +221,7 @@
       "priceFormatted": "$136.82",
       "severity": "MODERATE",
       "note": "SK hynix Inc. (NASDAQ) moved +6.60%",
-      "detectedAt": "2026-12-18T02:58:27.736Z"
+      "detectedAt": "2026-12-18T11:42:45.076Z"
     },
     {
       "symbol": "PLTR",
@@ -234,7 +234,7 @@
       "priceFormatted": "$194.8",
       "severity": "MODERATE",
       "note": "Palantir Technologies Inc. (NASDAQ) moved +6.47%",
-      "detectedAt": "2026-12-18T02:58:27.736Z"
+      "detectedAt": "2026-12-18T11:42:45.076Z"
     },
     {
       "symbol": "TXN",
@@ -247,7 +247,20 @@
       "priceFormatted": "$290.88",
       "severity": "MODERATE",
       "note": "Texas Instruments Incorporated (NASDAQ) moved +6.45%",
-      "detectedAt": "2026-12-18T02:58:27.736Z"
+      "detectedAt": "2026-12-18T11:42:45.076Z"
+    },
+    {
+      "symbol": "CRYPTO_TOTAL",
+      "name": "Total Crypto Market Cap",
+      "assetClass": "Crypto",
+      "deskSlug": "crypto-and-digital-assets",
+      "direction": "DROP",
+      "changePct": -5.71,
+      "changeFormatted": "-5.71%",
+      "priceFormatted": "$1.66T",
+      "severity": "MODERATE",
+      "note": "Total Crypto Market Cap moved -5.71%",
+      "detectedAt": "2026-12-18T11:42:45.076Z"
     },
     {
       "symbol": "GOOGL",
@@ -260,7 +273,7 @@
       "priceFormatted": "$279.92",
       "severity": "MODERATE",
       "note": "Alphabet Inc. (NASDAQ) moved +5.23%",
-      "detectedAt": "2026-12-18T02:58:27.736Z"
+      "detectedAt": "2026-12-18T11:42:45.076Z"
     },
     {
       "symbol": "APH",
@@ -273,7 +286,7 @@
       "priceFormatted": "$77.4",
       "severity": "MODERATE",
       "note": "Amphenol Corporation (NYSE) moved +5.15%",
-      "detectedAt": "2026-12-18T02:58:27.736Z"
+      "detectedAt": "2026-12-18T11:42:45.076Z"
     },
     {
       "symbol": "ASML",
@@ -286,7 +299,7 @@
       "priceFormatted": "$1396.2",
       "severity": "MODERATE",
       "note": "ASML Holding N.V. (NASDAQ) moved +5.02%",
-      "detectedAt": "2026-12-18T02:58:27.736Z"
+      "detectedAt": "2026-12-18T11:42:45.076Z"
     },
     {
       "symbol": "GEV",
@@ -299,7 +312,7 @@
       "priceFormatted": "$805.2",
       "severity": "MODERATE",
       "note": "GE Vernova Inc. (NYSE) moved +4.97%",
-      "detectedAt": "2026-12-18T02:58:27.736Z"
+      "detectedAt": "2026-12-18T11:42:45.076Z"
     },
     {
       "symbol": "ANT",
@@ -312,20 +325,7 @@
       "priceFormatted": "$137.5",
       "severity": "MODERATE",
       "note": "Anthropic, PBC (NASDAQ) moved +4.64%",
-      "detectedAt": "2026-12-18T02:58:27.736Z"
-    },
-    {
-      "symbol": "CAT",
-      "name": "Caterpillar, Inc.",
-      "assetClass": "Equity",
-      "deskSlug": "stocks-and-equities",
-      "direction": "SURGE",
-      "changePct": 4.59,
-      "changeFormatted": "+4.59%",
-      "priceFormatted": "$569.64",
-      "severity": "MODERATE",
-      "note": "Caterpillar, Inc. (NYSE) moved +4.59%",
-      "detectedAt": "2026-12-18T02:58:27.736Z"
+      "detectedAt": "2026-12-18T11:42:45.076Z"
     }
   ]
 }
