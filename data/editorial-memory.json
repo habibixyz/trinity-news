@@ -1,20 +1,21 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-19T16:15:03.167Z",
-  "totalCycles": 11,
+  "updatedAt": "2026-12-19T20:43:44.081Z",
+  "totalCycles": 12,
   "globalLessons": [
-    "Name the specific filing, central bank statement, exchange notice, or brokerage firm behind every numerical or forecast claim.",
     "Reject vague filler conclusions (\"remains to be seen\", \"as investors navigate\") in favor of concrete upcoming catalysts or dates.",
     "Zero-source hallucinations and empty source feeds must trigger immediate automated desk rejection before text generation begins.",
     "Enforce a strict 250-word minimum floor at the pre-draft telemetry gate to eliminate thin-body article holds.",
     "Equity desk drafts must contain explicit financial data, multiples, or catalysts before clearing generation.",
-    "Every draft must explicitly anchor macro or political events to quantitative supply-chain, valuation, or transactional metrics to pass gating."
+    "Every draft must explicitly anchor macro or political events to quantitative supply-chain, valuation, or transactional metrics to pass gating.",
+    "Every regional political, legal, or security event must cite concrete fiscal budget allocations or market-impact metrics to clear desk gates."
   ],
   "deskLessons": {
     "stocks-and-equities": [
       "Anchor equity movers to specific EPS/revenue surprises, guidance changes, or named brokerage notes with ticker context.",
       "Mandate explicit broker names, ticker contexts, and upcoming catalysts for every equity forecast to prevent generic AI phrasing.",
-      "Mandate explicit ticker symbols, broker notes, and valuation multiples in the intake telemetry before generating equity coverage."
+      "Mandate explicit ticker symbols, broker notes, and valuation multiples in the intake telemetry before generating equity coverage.",
+      "Equity and market index drafts must explicitly feature verified ticker symbols, brokerage firm names, and valuation multiples."
     ],
     "indian-markets": [
       "Connect Dalal Street index or sector moves directly to NIFTY 50 / SENSEX, INR, RBI liquidity, or FII/DII flows only when relevant.",
@@ -32,14 +33,15 @@
   },
   "deskStats": {
     "trending": {
-      "approved": 13,
+      "approved": 14,
       "revised": 2,
-      "held": 4,
-      "scoreSamples": 19,
-      "avgFactual": 9.43,
-      "avgValueAdd": 8.27,
-      "avgClarity": 9.27,
+      "held": 5,
+      "scoreSamples": 21,
+      "avgFactual": 9.25,
+      "avgValueAdd": 8.15,
+      "avgClarity": 9.1,
       "recentHoldReasons": [
+        "Chief Editor AI pass held story (The source material is a consumer product hands-on review rather than a high-impact financial or corporate ",
         "Chief Editor AI pass held story (The source text is fundamentally anecdotal, relying on anonymous, unsourced claims without verifiable compa",
         "Chief Editor AI pass held story (This is a corporate press release/media scheduling announcement for tech conferences, lacking material fina",
         "Thin body (192 words < 250 minimum)",
@@ -49,12 +51,14 @@
     "ai-and-frontier-tech": {
       "approved": 14,
       "revised": 5,
-      "held": 3,
-      "scoreSamples": 22,
-      "avgFactual": 9.77,
-      "avgValueAdd": 8.73,
-      "avgClarity": 9.73,
+      "held": 5,
+      "scoreSamples": 24,
+      "avgFactual": 9.29,
+      "avgValueAdd": 8.25,
+      "avgClarity": 9.29,
       "recentHoldReasons": [
+        "Chief Editor AI pass held story (The source material is a thin consumer newsletter navigation page lacking any hard enterprise data, corpora",
+        "Chief Editor AI pass held story (The draft fails to meet the TRINITY9 desk standard and accumulated newsroom lessons: it lacks explicit fina",
         "Thin body (248 words < 250 minimum)",
         "Thin body (229 words < 250 minimum)",
         "Thin body (226 words < 250 minimum)"
@@ -63,18 +67,18 @@
     "stocks-and-equities": {
       "approved": 7,
       "revised": 1,
-      "held": 10,
-      "scoreSamples": 18,
-      "avgFactual": 8.5,
-      "avgValueAdd": 6.72,
-      "avgClarity": 8.16,
+      "held": 11,
+      "scoreSamples": 19,
+      "avgFactual": 8.53,
+      "avgValueAdd": 6.52,
+      "avgClarity": 7.99,
       "recentHoldReasons": [
+        "Chief Editor AI pass held story (The draft violates mandatory Equity desk standards by omitting explicit ticker symbols, named brokerage not",
         "Chief Editor AI pass held story (The draft violates the Stocks & Equities desk standards by failing to cite explicit ticker symbols, broker ",
         "Chief Editor AI pass held story (The raw 8-K filing lacks specific ticker symbols, earnings metrics, broker notes, or valuation multiples re",
         "Chief Editor AI pass held story (The draft lacks required broker notes, explicit valuation multiples, and specific upcoming earnings catalys",
         "Chief Editor AI pass held story (The source filing lacks essential equity desk requirements such as specific ticker symbols, broker notes, v",
-        "Claim figure(s) lack local entity-matched support in source/telemetry: 1.46%",
-        "Chief Editor AI pass held story (The source filing lacks any financial data, earnings metrics, valuation multiples, broker notes, or specifi"
+        "Claim figure(s) lack local entity-matched support in source/telemetry: 1.46%"
       ]
     },
     "macro-and-banking": {
@@ -91,14 +95,15 @@
       ]
     },
     "indian-markets": {
-      "approved": 14,
+      "approved": 15,
       "revised": 2,
-      "held": 5,
-      "scoreSamples": 20,
-      "avgFactual": 9.25,
-      "avgValueAdd": 8.15,
-      "avgClarity": 9.25,
+      "held": 6,
+      "scoreSamples": 22,
+      "avgFactual": 9.32,
+      "avgValueAdd": 8.23,
+      "avgClarity": 9.32,
       "recentHoldReasons": [
+        "Claim figure(s) lack local entity-matched support in source/telemetry: ₹350",
         "Chief Editor AI pass held story (This is a real estate consumer dispute story from West Bengal, which completely violates the Indian Markets",
         "Chief Editor AI pass held story (Desk standard violation: The draft lacks any structural anchoring to BSE/NSE moves, SEBI/RBI policy, INR be",
         "Chief Editor AI pass held story (Desk standard requires anchoring to BSE/NSE moves, RBI/SEBI policy, FII/DII flows, or corporate earnings wi",
@@ -107,13 +112,13 @@
       ]
     },
     "crypto-and-digital-assets": {
-      "approved": 15,
+      "approved": 17,
       "revised": 1,
       "held": 1,
-      "scoreSamples": 17,
+      "scoreSamples": 19,
       "avgFactual": 9.94,
       "avgValueAdd": 9.06,
-      "avgClarity": 9.89,
+      "avgClarity": 9.91,
       "recentHoldReasons": [
         "Claim figure(s) lack local entity-matched support in source/telemetry: $1.74"
       ]
@@ -131,13 +136,13 @@
       ]
     },
     "private-equity-and-vc": {
-      "approved": 3,
+      "approved": 4,
       "revised": 1,
       "held": 1,
-      "scoreSamples": 5,
-      "avgFactual": 9.4,
-      "avgValueAdd": 7.6,
-      "avgClarity": 9,
+      "scoreSamples": 6,
+      "avgFactual": 9.5,
+      "avgValueAdd": 7.83,
+      "avgClarity": 9.17,
       "recentHoldReasons": [
         "Chief Editor AI pass held story (The Private Equity & VC desk standard requires named fund/founder/acquirer announcements, disclosed deal si"
       ]
@@ -145,12 +150,13 @@
     "global-trade": {
       "approved": 1,
       "revised": 1,
-      "held": 3,
-      "scoreSamples": 5,
-      "avgFactual": 7.6,
-      "avgValueAdd": 6.6,
-      "avgClarity": 7.6,
+      "held": 4,
+      "scoreSamples": 6,
+      "avgFactual": 7.33,
+      "avgValueAdd": 6.17,
+      "avgClarity": 7.17,
       "recentHoldReasons": [
+        "Chief Editor AI pass held story (The source material is a domestic security and geopolitical intelligence report concerning vandalism, which",
         "Chief Editor AI pass held story (The source text lacks explicit trade, tariff, or supply-chain metrics required by the Global Trade desk sta",
         "Chief Editor AI pass held story (The source material lacks specific trade, tariff, or supply-chain metrics required by the Global Trade desk",
         "Thin body (236 words < 250 minimum)"
@@ -199,30 +205,32 @@
     "india": {
       "approved": 5,
       "revised": 1,
-      "held": 0,
-      "scoreSamples": 6,
-      "avgFactual": 9.83,
-      "avgValueAdd": 9,
-      "avgClarity": 9.83,
-      "recentHoldReasons": []
+      "held": 1,
+      "scoreSamples": 7,
+      "avgFactual": 9.14,
+      "avgValueAdd": 8.29,
+      "avgClarity": 9.28,
+      "recentHoldReasons": [
+        "Chief Editor AI pass held story (The draft fails to anchor the political and legal event to quantitative supply-chain, valuation, or transac"
+      ]
     },
     "world": {
       "approved": 4,
-      "revised": 1,
+      "revised": 2,
       "held": 1,
-      "scoreSamples": 6,
-      "avgFactual": 9.5,
-      "avgValueAdd": 9,
-      "avgClarity": 9.67,
+      "scoreSamples": 7,
+      "avgFactual": 9.43,
+      "avgValueAdd": 8.86,
+      "avgClarity": 9.57,
       "recentHoldReasons": [
         "Thin body (235 words < 250 minimum)"
       ]
     },
     "cricket-and-sports": {
-      "approved": 6,
+      "approved": 7,
       "revised": 0,
       "held": 0,
-      "scoreSamples": 5,
+      "scoreSamples": 6,
       "avgFactual": 10,
       "avgValueAdd": 9,
       "avgClarity": 10,
@@ -231,20 +239,21 @@
     "auto": {
       "approved": 3,
       "revised": 2,
-      "held": 1,
-      "scoreSamples": 6,
-      "avgFactual": 9.67,
-      "avgValueAdd": 8.67,
-      "avgClarity": 9.5,
+      "held": 2,
+      "scoreSamples": 7,
+      "avgFactual": 9,
+      "avgValueAdd": 8,
+      "avgClarity": 8.86,
       "recentHoldReasons": [
+        "Chief Editor AI pass held story (The draft violates accumulated newsroom lessons by failing to include specific financial data, pricing figu",
         "Thin body (194 words < 250 minimum)"
       ]
     },
     "education-and-careers": {
-      "approved": 5,
+      "approved": 6,
       "revised": 0,
       "held": 0,
-      "scoreSamples": 5,
+      "scoreSamples": 6,
       "avgFactual": 10,
       "avgValueAdd": 9,
       "avgClarity": 10,
@@ -253,28 +262,40 @@
   },
   "sourceStats": {
     "livemint.com": {
-      "approved": 28,
+      "approved": 30,
       "revised": 3,
-      "held": 7,
-      "lastSeenAt": "2026-12-19T16:15:00.860Z"
+      "held": 8,
+      "lastSeenAt": "2026-12-19T20:43:43.356Z"
     },
     "techcrunch.com": {
-      "approved": 14,
+      "approved": 15,
       "revised": 4,
-      "held": 3,
-      "lastSeenAt": "2026-12-19T16:15:00.860Z"
+      "held": 4,
+      "lastSeenAt": "2026-12-19T20:43:43.356Z"
     },
     "news18.com": {
-      "approved": 15,
+      "approved": 17,
       "revised": 0,
-      "held": 1,
-      "lastSeenAt": "2026-12-19T16:15:00.860Z"
+      "held": 3,
+      "lastSeenAt": "2026-12-19T20:43:43.356Z"
     },
     "cointelegraph.com": {
-      "approved": 9,
+      "approved": 10,
       "revised": 1,
       "held": 1,
-      "lastSeenAt": "2026-12-19T16:15:00.860Z"
+      "lastSeenAt": "2026-12-19T20:43:43.356Z"
+    },
+    "bbc.co.uk": {
+      "approved": 3,
+      "revised": 4,
+      "held": 0,
+      "lastSeenAt": "2026-12-19T20:43:43.356Z"
+    },
+    "decrypt.co": {
+      "approved": 7,
+      "revised": 0,
+      "held": 0,
+      "lastSeenAt": "2026-12-19T20:43:43.356Z"
     },
     "marketwatch.com": {
       "approved": 1,
@@ -294,17 +315,11 @@
       "held": 1,
       "lastSeenAt": "2026-12-18T11:52:10.039Z"
     },
-    "bbc.co.uk": {
-      "approved": 3,
-      "revised": 3,
-      "held": 0,
-      "lastSeenAt": "2026-12-18T11:52:10.039Z"
-    },
-    "decrypt.co": {
-      "approved": 6,
-      "revised": 0,
-      "held": 0,
-      "lastSeenAt": "2026-12-19T02:56:18.269Z"
+    "theverge.com": {
+      "approved": 1,
+      "revised": 1,
+      "held": 4,
+      "lastSeenAt": "2026-12-19T20:43:43.356Z"
     },
     "ecb.europa.eu": {
       "approved": 2,
@@ -312,23 +327,17 @@
       "held": 3,
       "lastSeenAt": "2026-12-18T11:52:10.039Z"
     },
-    "theverge.com": {
-      "approved": 1,
-      "revised": 1,
-      "held": 3,
-      "lastSeenAt": "2026-12-19T11:11:16.876Z"
+    "arstechnica.com": {
+      "approved": 4,
+      "revised": 0,
+      "held": 1,
+      "lastSeenAt": "2026-12-19T20:43:43.356Z"
     },
     "investing.com": {
       "approved": 0,
       "revised": 0,
       "held": 4,
       "lastSeenAt": "2026-12-17T08:24:53.470Z"
-    },
-    "arstechnica.com": {
-      "approved": 4,
-      "revised": 0,
-      "held": 0,
-      "lastSeenAt": "2026-12-19T16:15:00.860Z"
     },
     "msn.com": {
       "approved": 1,
@@ -342,6 +351,18 @@
       "held": 3,
       "lastSeenAt": "2026-12-19T16:15:00.860Z"
     },
+    "nytimes.com": {
+      "approved": 0,
+      "revised": 0,
+      "held": 3,
+      "lastSeenAt": "2026-12-19T20:43:43.356Z"
+    },
+    "finance.yahoo.com": {
+      "approved": 1,
+      "revised": 0,
+      "held": 2,
+      "lastSeenAt": "2026-12-19T20:43:43.356Z"
+    },
     "caranddriver.com": {
       "approved": 0,
       "revised": 2,
@@ -353,18 +374,6 @@
       "revised": 0,
       "held": 0,
       "lastSeenAt": "2026-12-17T17:51:41.541Z"
-    },
-    "nytimes.com": {
-      "approved": 0,
-      "revised": 0,
-      "held": 2,
-      "lastSeenAt": "2026-12-19T16:15:00.860Z"
-    },
-    "finance.yahoo.com": {
-      "approved": 1,
-      "revised": 0,
-      "held": 1,
-      "lastSeenAt": "2026-12-19T16:15:00.860Z"
     },
     "mining.com": {
       "approved": 2,
@@ -434,6 +443,12 @@
     }
   },
   "recentRuns": [
+    {
+      "at": "2026-12-19T20:43:43.356Z",
+      "published": 8,
+      "revised": 1,
+      "held": 8
+    },
     {
       "at": "2026-12-19T16:15:00.861Z",
       "published": 13,

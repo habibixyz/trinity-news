@@ -2,6 +2,94 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://www.trinity9.online/news/ashish-kacholia-and-kamath-brothers-take-stakes-in-shalimar-paints.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-19T20:40:12.820Z</news:publication_date>
+      <news:title>Ashish Kacholia and Kamath Brothers Take Stakes in Shalimar Paints</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/why-india-ranks-22nd-in-global-per-capita-gold-investment-despite-high-dema.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-19T20:41:38.262Z</news:publication_date>
+      <news:title>Why India Ranks 22nd in Global Per Capita Gold Investment Despite High Demand</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/ethereum-l2s-base-and-arbitrum-target-2027-quantum-wallet-upgrades.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-19T15:01:03.000Z</news:publication_date>
+      <news:title>Ethereum L2s Base and Arbitrum Target 2027 Quantum Wallet Upgrades</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/binance-halts-kucoin-transfers-following-new-eu-sanctions.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-18T22:05:48.000Z</news:publication_date>
+      <news:title>Binance Halts KuCoin Transfers Following New EU Sanctions</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/sequoias-track-record-holds-up-despite-restructuring-uc-disclosures-show.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-18T22:30:13.000Z</news:publication_date>
+      <news:title>Sequoia’s Track Record Holds Up Despite Restructuring, UC Disclosures Show</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/top-democrat-outraged-by-us-plan-to-ship-6bn-in-arms-to-israel.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-19T19:12:38.000Z</news:publication_date>
+      <news:title>Top Democrat Outraged By US Plan To Ship $6bn In Arms To Israel</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/ioa-launches-fit-for-the-future-strategy-ahead-of-centenary.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-19T20:43:26.104Z</news:publication_date>
+      <news:title>IOA Launches &apos;Fit For The Future&apos; Strategy Ahead Of Centenary</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/kerala-directs-schools-to-implement-sops-for-student-drug-detection.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-19T20:43:37.338Z</news:publication_date>
+      <news:title>Kerala Directs Schools to Implement SOPs for Student Drug Detection</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://www.trinity9.online/news/tech-mahindra-surpasses-wipro-in-market-cap-race.html</loc>
     <news:news>
       <news:publication>
@@ -21,17 +109,6 @@
       </news:publication>
       <news:publication_date>2026-12-19T16:10:59.451Z</news:publication_date>
       <news:title>Gold&apos;s 2026 Rollercoaster: Record Highs, A 30% Crash and 3 Major Lessons</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/st-louis-pbs-affiliate-recovers-70-years-of-media-after-cloud-provider-coll.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-18T22:55:08.000Z</news:publication_date>
-      <news:title>St. Louis PBS Affiliate Recovers 70 Years of Media After Cloud Provider Collapse</news:title>
     </news:news>
   </url>
   <url>
@@ -464,17 +541,6 @@
     </news:news>
   </url>
   <url>
-    <loc>https://www.trinity9.online/news/hardware-startup-autofac-secures-seed-funding-for-fluid-lines.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-17T19:30:32.000Z</news:publication_date>
-      <news:title>Hardware Startup Autofac Secures Seed Funding for Fluid Lines</news:title>
-    </news:news>
-  </url>
-  <url>
     <loc>https://www.trinity9.online/news/ecb-wage-tracker-pinned-at-27-for-2027-amid-easing-pressures.html</loc>
     <news:news>
       <news:publication>
@@ -541,50 +607,6 @@
     </news:news>
   </url>
   <url>
-    <loc>https://www.trinity9.online/news/google-finance-launches-dedicated-ios-app-with-ai-research-features.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-17T19:01:29.000Z</news:publication_date>
-      <news:title>Google Finance Launches Dedicated iOS App With AI Research Features</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/mercado-bitcoin-reopens-crypto-withdrawals-six-weeks-after-hack.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-17T20:05:41.000Z</news:publication_date>
-      <news:title>Mercado Bitcoin Reopens Crypto Withdrawals Six Weeks After Hack</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/lovable-expands-ai-platform-to-build-native-ios-and-android-apps.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-17T18:09:35.000Z</news:publication_date>
-      <news:title>Lovable Expands AI Platform to Build Native iOS and Android Apps</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/mistral-targets-chinas-open-ai-lead-with-nano-and-flash-5.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-17T18:29:37.000Z</news:publication_date>
-      <news:title>Mistral Targets China&apos;s Open AI Lead With Nano and Flash 5</news:title>
-    </news:news>
-  </url>
-  <url>
     <loc>https://www.trinity9.online/news/federal-reserve-proposes-updating-over-20-fixed-dollar-bank-regulations.html</loc>
     <news:news>
       <news:publication>
@@ -640,50 +662,6 @@
     </news:news>
   </url>
   <url>
-    <loc>https://www.trinity9.online/news/bitcoin-bounces-8-while-fear-index-stays-frozen-at-5.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-17T18:01:58.000Z</news:publication_date>
-      <news:title>Bitcoin Bounces 8% While Fear Index Stays Frozen at 5</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/sp-ranks-ethereum-lowest-risk-for-defi-lending.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-17T20:05:06.000Z</news:publication_date>
-      <news:title>S&amp;P Ranks Ethereum Lowest Risk for DeFi Lending</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/nvidia-board-summoned-to-testify-on-china-chip-smuggling.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-17T17:42:57.000Z</news:publication_date>
-      <news:title>Nvidia Board Summoned to Testify on China Chip Smuggling</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/lutnick-faces-bipartisan-senate-backlash-over-advanced-nvidia-chip-handling.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-17T20:06:00.000Z</news:publication_date>
-      <news:title>Lutnick Faces Bipartisan Senate Backlash Over Advanced Nvidia Chip Handling</news:title>
-    </news:news>
-  </url>
-  <url>
     <loc>https://www.trinity9.online/news/ahmedabad-world-police-and-fire-games-2029-launches-tagline-contest-with-rs.html</loc>
     <news:news>
       <news:publication>
@@ -736,149 +714,6 @@
       </news:publication>
       <news:publication_date>2026-12-17T21:40:43.369Z</news:publication_date>
       <news:title>India Joins €93.5 Billion EU Research Programme</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/hardware-startup-pocket-reports-600k-device-sales-as-work-agent-nears.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-17T17:00:00.000Z</news:publication_date>
-      <news:title>Hardware Startup Pocket Reports 600K Device Sales as Work Agent Nears</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/california-police-recover-200m-in-stolen-nvidia-chips-after-high-speed-chas.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-17T16:51:38.000Z</news:publication_date>
-      <news:title>California Police Recover $200M in Stolen Nvidia Chips After High-Speed Chase</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/pvr-inox-shares-surge-81-on-blockbuster-movie-lineup-and-q2-recovery.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-17T17:46:36.276Z</news:publication_date>
-      <news:title>PVR Inox Shares Surge 81% on Blockbuster Movie Lineup and Q2 Recovery</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/federal-reserve-terminates-enforcement-action-on-kentucky-bank.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-17T17:47:03.611Z</news:publication_date>
-      <news:title>Federal Reserve Terminates Enforcement Action on Kentucky Bank</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/federal-reserve-releases-december-fomc-economic-projections.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-17T17:47:03.612Z</news:publication_date>
-      <news:title>Federal Reserve Releases December FOMC Economic Projections</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/rbi-penalizes-sai-sanjivani-co-operative-bank-over-kyc-lapses.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-17T17:35:00.000Z</news:publication_date>
-      <news:title>RBI Penalizes Sai Sanjivani Co-operative Bank Over KYC Lapses</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/zostel-oyo-legal-fight-returns-to-court-ahead-of-prism-ipo-listing.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-17T17:47:18.415Z</news:publication_date>
-      <news:title>Zostel-OYO Legal Fight Returns to Court Ahead of PRISM IPO Listing</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/ethereum-foundation-warns-of-new-cryptographic-attack-threatening-bitcoin.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-17T16:26:58.000Z</news:publication_date>
-      <news:title>Ethereum Foundation Warns of New Cryptographic Attack Threatening Bitcoin</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/crypto-lobby-resets-dc-strategy-as-democrats-take-congress.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-17T17:12:06.000Z</news:publication_date>
-      <news:title>Crypto Lobby Resets D.C. Strategy as Democrats Take Congress</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/envoys-demand-israeli-withdrawal-from-southern-syria-and-un-buffer-zone.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-17T17:00:21.000Z</news:publication_date>
-      <news:title>Envoys Demand Israeli Withdrawal From Southern Syria and UN Buffer Zone</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/harvard-and-oxford-to-set-up-offshore-campuses-in-hyderabad-cm-reddy.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-17T17:50:31.284Z</news:publication_date>
-      <news:title>Harvard and Oxford to set up offshore campuses in Hyderabad: CM Reddy</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/trump-livestreams-g20-summit-meetings-at-doral-golf-resort.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-17T17:50:39.034Z</news:publication_date>
-      <news:title>Trump Livestreams G20 Summit Meetings at Doral Golf Resort</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/stephen-bunting-wins-scrappy-pdc-world-championship-opener.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-17T16:58:12.000Z</news:publication_date>
-      <news:title>Stephen Bunting Wins Scrappy PDC World Championship Opener</news:title>
     </news:news>
   </url>
 </urlset>

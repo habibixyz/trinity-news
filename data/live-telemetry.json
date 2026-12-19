@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19T16:10:48.772Z",
+  "updatedAt": "2026-12-19T20:40:02.248Z",
   "kpis": [
     {
       "id": "sentiment",
@@ -31,8 +31,8 @@
     {
       "id": "derivatives-oi",
       "label": "Derivatives OI",
-      "value": "$99.77B",
-      "change": "Vol $248.46B",
+      "value": "$98.90B",
+      "change": "Vol $217.82B",
       "subtext": "Top 25 Exchanges · Live Perpetuals",
       "positive": true,
       "icon": "stocks"
@@ -327,18 +327,6 @@
       "note": "World Equity Cap: $141.30T"
     },
     {
-      "id": "crypto",
-      "bucket": "Crypto & Digital Assets",
-      "proxy": "Total Cap $1.77T",
-      "icon": "crypto",
-      "changePct": 0.27,
-      "changeFormatted": "+0.27%",
-      "volumeFormatted": "$59.59B",
-      "direction": "Inflow",
-      "positive": true,
-      "note": "BTC Dominance: 53.5%"
-    },
-    {
       "id": "bonds",
       "bucket": "US Treasury Bonds (20Y+)",
       "proxy": "Long Bonds (TLT)",
@@ -361,6 +349,18 @@
       "direction": "Outflow",
       "positive": false,
       "note": "DII -₹150.79 Cr · FII +₹4,126.17 Cr"
+    },
+    {
+      "id": "crypto",
+      "bucket": "Crypto & Digital Assets",
+      "proxy": "Total Cap $1.77T",
+      "icon": "crypto",
+      "changePct": -0.85,
+      "changeFormatted": "-0.85%",
+      "volumeFormatted": "$53.52B",
+      "direction": "Outflow",
+      "positive": false,
+      "note": "BTC Dominance: 53.5%"
     },
     {
       "id": "gold",
@@ -586,10 +586,10 @@
   },
   "cryptoGlobal": {
     "totalMarketCap": "$1.77T",
-    "totalVolume24h": "$59.59B",
-    "marketCapChange24h": 0.27,
+    "totalVolume24h": "$53.52B",
+    "marketCapChange24h": -0.85,
     "btcDominance": "53.5%",
-    "ethDominance": "10.8%"
+    "ethDominance": "10.7%"
   },
   "centralBanks": [
     {
@@ -642,7 +642,7 @@
     }
   ],
   "wealthBenchmarks": {
-    "historyUpdatedAt": "2026-12-19T16:10:56.901Z",
+    "historyUpdatedAt": "2026-12-19T20:40:10.343Z",
     "history": {
       "2000": {
         "goldUsdOz": 273.6,
@@ -1148,8 +1148,8 @@
       "nasdaq": 24888.18,
       "nifty50": 25728.55,
       "sensex": 83654.4,
-      "btcUsd": 47159.99,
-      "btcChgPct": 3.81,
+      "btcUsd": 46994.75,
+      "btcChgPct": 2.97,
       "usdInr": 92.31,
       "fxPerUsd": {
         "USD": 1,
@@ -5626,8 +5626,8 @@
     }
   ],
   "_meta": {
-    "btcPrice": 47159.99,
-    "btcChgPct": 3.81,
+    "btcPrice": 46994.75,
+    "btcChgPct": 2.97,
     "usdInr": 92.31,
     "sources": [
       "Alternative.me",

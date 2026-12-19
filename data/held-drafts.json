@@ -1,5 +1,61 @@
 [
   {
+    "title": "TechCrunch Tests Xteink X4 Classic: Mini E-Reader Reviewed",
+    "desk": "trending",
+    "reason": "Chief Editor AI pass held story (The source material is a consumer product hands-on review rather than a high-impact financial or corporate event, failing to clear our strict desk mandate for robust quantitative supply-chain, corporate valuation, or transactional metrics.)",
+    "sourceUrl": "https://techcrunch.com/2026/12/19/the-xteink-x4-classic-is-a-great-mini-reader-but-its-not-really-distraction-free/",
+    "heldAt": "2026-12-19T20:40:21.177Z"
+  },
+  {
+    "title": "St. Louis PBS Station Recovers 50TB of Data After Legal Battle",
+    "desk": "ai-and-frontier-tech",
+    "reason": "Chief Editor AI pass held story (The draft fails to meet the TRINITY9 desk standard and accumulated newsroom lessons: it lacks explicit financial data, multiples, transactional metrics, or macroeconomic/supply-chain anchors required for equity/tech desk coverage, and is fundamentally a local news human-interest story rather than an enterprise infrastructure or hardware capex play.)",
+    "sourceUrl": "https://arstechnica.com/information-technology/2026/12/pbs-station-learned-important-lessons-after-losing-access-to-50tb-of-data/",
+    "heldAt": "2026-12-19T20:40:34.675Z"
+  },
+  {
+    "title": "The Verge Details Installer Recommendations for 2026 Media and Tech",
+    "desk": "ai-and-frontier-tech",
+    "reason": "Chief Editor AI pass held story (The source material is a thin consumer newsletter navigation page lacking any hard enterprise data, corporate capex figures, or concrete financial disclosures required by our newsroom standards.)",
+    "sourceUrl": "https://www.theverge.com/tech/1059462/best-things-installer-2026",
+    "heldAt": "2026-12-19T20:40:35.469Z"
+  },
+  {
+    "title": "Wall Street Rallies as S&P 500 Reclaims 7,300 Heading Into Year-End",
+    "desk": "stocks-and-equities",
+    "reason": "Chief Editor AI pass held story (The draft violates mandatory Equity desk standards by omitting explicit ticker symbols, named brokerage notes, and required valuation multiples.)",
+    "sourceUrl": "https://finance.yahoo.com/markets/stocks/articles/stock-market-today-dec-18-223301340.html",
+    "heldAt": "2026-12-19T20:41:35.428Z"
+  },
+  {
+    "title": "PC Jeweller Deploys ₹400 Crore for Retail and Lab-Grown Expansion",
+    "desk": "indian-markets",
+    "reason": "Claim figure(s) lack local entity-matched support in source/telemetry: ₹350",
+    "sourceUrl": "https://www.livemint.com/companies/news/pc-jeweller-plans-750-crore-investment-to-launch-lightweight-gold-lab-grown-diamond-products-and-expand-its-stores-11797699985866.html",
+    "heldAt": "2026-12-19T20:41:42.530Z"
+  },
+  {
+    "title": "Poland Alleges Russia Paid Teenagers for Graffiti Campaign",
+    "desk": "global-trade",
+    "reason": "Chief Editor AI pass held story (The source material is a domestic security and geopolitical intelligence report concerning vandalism, which fails to provide the mandatory trade, tariff, supply-chain, or bilateral volume metrics required by the Global Trade desk standards and accumulated newsroom rules.)",
+    "sourceUrl": "https://www.nytimes.com/2026/12/19/world/europe/poland-russia-ukraine-sabotage.html",
+    "heldAt": "2026-12-19T20:42:32.054Z"
+  },
+  {
+    "title": "Sonia Gandhi FIR: Delhi Court Order On 1980 Voter List Explained",
+    "desk": "india",
+    "reason": "Chief Editor AI pass held story (The draft fails to anchor the political and legal event to quantitative supply-chain, valuation, or transactional market metrics as mandated by accumulated newsroom desk standards.)",
+    "sourceUrl": "https://www.news18.com/videos/breaking-news/sonia-gandhi-fir-explained-the-1980-voter-list-controversy-court-order-next-legal-steps-news18-10474964.html",
+    "heldAt": "2026-12-19T20:42:50.544Z"
+  },
+  {
+    "title": "Pune RTA Sets Fixed Base Fares For Uber, Ola And Rapido Starting January 1",
+    "desk": "auto",
+    "reason": "Chief Editor AI pass held story (The draft violates accumulated newsroom lessons by failing to include specific financial data, pricing figures, or multiples (beyond percentage caps), and the source text lacks the required concrete valuation or transactional metrics to clear the equity desk standard.)",
+    "sourceUrl": "https://www.news18.com/cities/pune/pune-cab-fares-to-change-from-january-1-check-new-uber-ola-rapido-and-other-taxi-rates-ws-l-10474461.html",
+    "heldAt": "2026-12-19T20:43:36.591Z"
+  },
+  {
     "title": "Goldman Sachs Private Credit Corp Files 8-K Detailing Unregistered Equity Sales",
     "desk": "stocks-and-equities",
     "reason": "Chief Editor AI pass held story (The raw 8-K filing lacks specific ticker symbols, earnings metrics, broker notes, or valuation multiples required by the Stocks & Equities desk standard, making it unsuitable for publication.)",
