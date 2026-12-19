@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19T11:10:16.305Z",
+  "updatedAt": "2026-12-19T16:10:48.772Z",
   "kpis": [
     {
       "id": "sentiment",
@@ -31,8 +31,8 @@
     {
       "id": "derivatives-oi",
       "label": "Derivatives OI",
-      "value": "$102.79B",
-      "change": "Vol $323.98B",
+      "value": "$99.77B",
+      "change": "Vol $248.46B",
       "subtext": "Top 25 Exchanges · Live Perpetuals",
       "positive": true,
       "icon": "stocks"
@@ -260,7 +260,7 @@
       "dayHighFormatted": "60,915.44",
       "dayLowFormatted": "60,168.13",
       "high52wFormatted": "72,831.73",
-      "low52wFormatted": "49,257.15",
+      "low52wFormatted": "49,982.2",
       "pointsChange": 716.39,
       "changePct": 1.2,
       "changeFormatted": "+1.20%",
@@ -303,18 +303,6 @@
   ],
   "moneyFlows": [
     {
-      "id": "crypto",
-      "bucket": "Crypto & Digital Assets",
-      "proxy": "Total Cap $1.78T",
-      "icon": "crypto",
-      "changePct": 3.47,
-      "changeFormatted": "+3.47%",
-      "volumeFormatted": "$69.85B",
-      "direction": "Inflow",
-      "positive": true,
-      "note": "BTC Dominance: 53.4%"
-    },
-    {
       "id": "us-tech",
       "bucket": "US Tech & AI Equities",
       "proxy": "Nasdaq 100 (QQQ)",
@@ -337,6 +325,18 @@
       "direction": "Inflow",
       "positive": true,
       "note": "World Equity Cap: $141.30T"
+    },
+    {
+      "id": "crypto",
+      "bucket": "Crypto & Digital Assets",
+      "proxy": "Total Cap $1.77T",
+      "icon": "crypto",
+      "changePct": 0.27,
+      "changeFormatted": "+0.27%",
+      "volumeFormatted": "$59.59B",
+      "direction": "Inflow",
+      "positive": true,
+      "note": "BTC Dominance: 53.5%"
     },
     {
       "id": "bonds",
@@ -375,7 +375,7 @@
       "note": "Traditional Inflation & Crisis Hedge"
     }
   ],
-  "flowNarrative": "Global mood is cautious — Stocks show Fear (40/100) while Crypto sits in Extreme Fear (12/100). Today, money is flowing fastest into Crypto & Digital Assets (+3.47%) and US Tech & AI Equities (+1.57%), while rotating out of Gold & Safe Havens (-1.53%).",
+  "flowNarrative": "Global mood is cautious — Stocks show Fear (40/100) while Crypto sits in Extreme Fear (12/100). Today, money is flowing fastest into US Tech & AI Equities (+1.57%) and Broad Global & US Stocks (+1.48%), while rotating out of Gold & Safe Havens (-1.53%).",
   "etfs": [
     {
       "ticker": "IBIT",
@@ -549,7 +549,7 @@
       "dayHighFormatted": "$88.57",
       "dayLowFormatted": "$86.64",
       "high52wFormatted": "$126.10",
-      "low52wFormatted": "$59.41",
+      "low52wFormatted": "$59.45",
       "volumeFormatted": "$2.9M",
       "sparkline7d": [
         90.18,
@@ -585,10 +585,10 @@
     }
   },
   "cryptoGlobal": {
-    "totalMarketCap": "$1.78T",
-    "totalVolume24h": "$69.85B",
-    "marketCapChange24h": 3.47,
-    "btcDominance": "53.4%",
+    "totalMarketCap": "$1.77T",
+    "totalVolume24h": "$59.59B",
+    "marketCapChange24h": 0.27,
+    "btcDominance": "53.5%",
     "ethDominance": "10.8%"
   },
   "centralBanks": [
@@ -642,7 +642,7 @@
     }
   ],
   "wealthBenchmarks": {
-    "historyUpdatedAt": "2026-12-19T11:10:24.537Z",
+    "historyUpdatedAt": "2026-12-19T16:10:56.901Z",
     "history": {
       "2000": {
         "goldUsdOz": 273.6,
@@ -1148,8 +1148,8 @@
       "nasdaq": 24888.18,
       "nifty50": 25728.55,
       "sensex": 83654.4,
-      "btcUsd": 47147.24,
-      "btcChgPct": 6,
+      "btcUsd": 47159.99,
+      "btcChgPct": 3.81,
       "usdInr": 92.31,
       "fxPerUsd": {
         "USD": 1,
@@ -2022,7 +2022,7 @@
         "dayHighFormatted": "₹1,325.40",
         "dayLowFormatted": "₹1,307.10",
         "high52wFormatted": "₹1,370.00",
-        "low52wFormatted": "₹1,075.70",
+        "low52wFormatted": "₹1,077.70",
         "athFormatted": "₹1,370.00",
         "change1h": "+0.21%",
         "change7d": "+1.30%",
@@ -2323,7 +2323,7 @@
       "dayHighFormatted": "$357.78",
       "dayLowFormatted": "$348.32",
       "high52wFormatted": "$487.47",
-      "low52wFormatted": "$286.38",
+      "low52wFormatted": "$291.21",
       "pointsChange": -2.01,
       "changePct": -0.56,
       "changeFormatted": "-0.56%",
@@ -2415,7 +2415,7 @@
       "dayHighFormatted": "$812.70",
       "dayLowFormatted": "$764.38",
       "high52wFormatted": "$1,255.00",
-      "low52wFormatted": "$251.75",
+      "low52wFormatted": "$268.29",
       "pointsChange": -53.44,
       "changePct": -6.21,
       "changeFormatted": "-6.21%",
@@ -2484,7 +2484,7 @@
       "dayHighFormatted": "$154.45",
       "dayLowFormatted": "$151.16",
       "high52wFormatted": "$188.50",
-      "low52wFormatted": "$115.96",
+      "low52wFormatted": "$117.34",
       "pointsChange": 4.18,
       "changePct": 2.78,
       "changeFormatted": "+2.78%",
@@ -2507,7 +2507,7 @@
       "dayHighFormatted": "$201.17",
       "dayLowFormatted": "$197.37",
       "high52wFormatted": "$236.48",
-      "low52wFormatted": "$147.19",
+      "low52wFormatted": "$148.70",
       "pointsChange": 3.83,
       "changePct": 1.95,
       "changeFormatted": "+1.95%",
@@ -5626,8 +5626,8 @@
     }
   ],
   "_meta": {
-    "btcPrice": 47147.24,
-    "btcChgPct": 6,
+    "btcPrice": 47159.99,
+    "btcChgPct": 3.81,
     "usdInr": 92.31,
     "sources": [
       "Alternative.me",

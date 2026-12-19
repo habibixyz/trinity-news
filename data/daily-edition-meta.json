@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-19T11:11:16.915Z",
+  "generatedAt": "2026-12-19T16:15:03.260Z",
   "formattedDate": "Saturday, December 19, 2026",
-  "articleCount": 889,
-  "newArticlesAdded": 4,
-  "trendingCount": 415,
+  "articleCount": 902,
+  "newArticlesAdded": 13,
+  "trendingCount": 428,
   "desks": [
     {
       "desk": "Trending & Market Movers",
@@ -11,7 +11,7 @@
     },
     {
       "desk": "AI & Frontier Tech",
-      "count": 1
+      "count": 2
     },
     {
       "desk": "Stocks & Equities",
@@ -23,15 +23,15 @@
     },
     {
       "desk": "Indian Markets & Dalal St",
-      "count": 1
+      "count": 2
     },
     {
       "desk": "Crypto & Digital Assets",
-      "count": 0
+      "count": 1
     },
     {
       "desk": "Energy & Critical Commodities",
-      "count": 0
+      "count": 1
     },
     {
       "desk": "Private Equity & VC",
@@ -55,32 +55,32 @@
     },
     {
       "desk": "India News",
-      "count": 0
+      "count": 1
     },
     {
       "desk": "World & Politics",
-      "count": 0
+      "count": 1
     },
     {
       "desk": "Cricket & Sports",
-      "count": 0
+      "count": 1
     },
     {
       "desk": "Auto & Mobility",
-      "count": 0
+      "count": 1
     },
     {
       "desk": "Education & Careers",
-      "count": 0
+      "count": 1
     }
   ],
   "geminiTrace": {
-    "callsUsed": 14,
+    "callsUsed": 42,
     "maxCallsCap": 65,
-    "successes": 13,
+    "successes": 35,
     "quotaHits": 1,
-    "skippedByCap": 12,
-    "hardQuotaStop": true
+    "skippedByCap": 0,
+    "hardQuotaStop": false
   },
   "generator": "TRINITY Autonomous Real-World Ingestion & Synthesis Engine v3.0"
 }

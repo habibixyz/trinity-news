@@ -1,5 +1,33 @@
 [
   {
+    "title": "Goldman Sachs Private Credit Corp Files 8-K Detailing Unregistered Equity Sales",
+    "desk": "stocks-and-equities",
+    "reason": "Chief Editor AI pass held story (The raw 8-K filing lacks specific ticker symbols, earnings metrics, broker notes, or valuation multiples required by the Stocks & Equities desk standard, making it unsuitable for publication.)",
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1920145/000119312526503443/0001193125-26-503443-index.htm",
+    "heldAt": "2026-12-19T16:11:47.174Z"
+  },
+  {
+    "title": "S&P 500 Reclaims 7,300 as Wall Street Extends Powerful Rebound Rally",
+    "desk": "stocks-and-equities",
+    "reason": "Chief Editor AI pass held story (The draft violates the Stocks & Equities desk standards by failing to cite explicit ticker symbols, broker notes, or specific earnings drivers, relying instead on generic market commentary.)",
+    "sourceUrl": "https://finance.yahoo.com/markets/stocks/articles/stock-market-today-dec-18-223301340.html",
+    "heldAt": "2026-12-19T16:11:50.137Z"
+  },
+  {
+    "title": "AdvancedMD Takes Healthcare Software Offline For 65,000 Providers Over Security Concern",
+    "desk": "private-equity-and-vc",
+    "reason": "Chief Editor AI pass held story (The Private Equity & VC desk standard requires named fund/founder/acquirer announcements, disclosed deal size or stage, and strategic thesis context. This source text covers a software outage rather than a PE/VC transaction, failing to clear our strict financial desk gating rules.)",
+    "sourceUrl": "https://techcrunch.com/2026/12/18/advancedmd-takes-healthcare-software-used-by-65000-providers-offline-over-a-security-concern/",
+    "heldAt": "2026-12-19T16:13:37.805Z"
+  },
+  {
+    "title": "French Budget Passes After Sébastien Lecornu Survives Confidence Votes",
+    "desk": "global-trade",
+    "reason": "Chief Editor AI pass held story (The source text lacks explicit trade, tariff, or supply-chain metrics required by the Global Trade desk standard, making the draft overly speculative regarding trade flows.)",
+    "sourceUrl": "https://www.nytimes.com/2026/12/19/world/europe/france-budget-protests-crisis.html",
+    "heldAt": "2026-12-19T16:13:55.823Z"
+  },
+  {
     "title": "OpenAI Expands Skydive Voice Control to Windows",
     "desk": "ai-and-frontier-tech",
     "reason": "Thin body (248 words < 250 minimum)",
