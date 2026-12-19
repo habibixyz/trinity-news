@@ -1,5 +1,26 @@
 [
   {
+    "title": "OpenAI Expands Skydive Voice Control to Windows",
+    "desk": "ai-and-frontier-tech",
+    "reason": "Thin body (248 words < 250 minimum)",
+    "sourceUrl": "https://www.theverge.com/ai-artificial-intelligence/1059712/openai-chatgpt-skydive-windows-voice-control",
+    "heldAt": "2026-12-19T11:10:40.413Z"
+  },
+  {
+    "title": "Goldman Sachs Private Credit Corp. Drops New 8-K Regulatory Filing",
+    "desk": "stocks-and-equities",
+    "reason": "Chief Editor AI pass held story (The source filing lacks essential equity desk requirements such as specific ticker symbols, broker notes, valuation multiples, and earnings/revenue guidance.)",
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1920145/000119312526503443/0001193125-26-503443-index.htm",
+    "heldAt": "2026-12-19T11:10:50.864Z"
+  },
+  {
+    "title": "Wall Street Rallies as Nasdaq Jumps 5.5% While Micron Slips",
+    "desk": "stocks-and-equities",
+    "reason": "Chief Editor AI pass held story (The draft lacks required broker notes, explicit valuation multiples, and specific upcoming earnings catalysts mandated by the Stocks & Equities desk standard.)",
+    "sourceUrl": "https://seekingalpha.com/news/4684772-nasdaq-adds-55-this-week-as-wall-street-ends-in-the-green",
+    "heldAt": "2026-12-19T11:10:51.365Z"
+  },
+  {
     "title": "Cybersecurity Leaders Face Unprecedented Burnout Amid AI Attacks",
     "desk": "trending",
     "reason": "Chief Editor AI pass held story (The source text is fundamentally anecdotal, relying on anonymous, unsourced claims without verifiable company names or hard financial impact metrics, failing our strict equity/market-moving desk standards.)",

@@ -2,6 +2,50 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://www.trinity9.online/news/micron-q1fy27-results-dividend-36b-buyback-and-guidance.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-19T11:10:26.969Z</news:publication_date>
+      <news:title>Micron Q1FY27 Results: Dividend, $36B Buyback, And Guidance</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/indian-oil-dividend-meeting-next-week-psu-stock-return-and-payout-history.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-19T11:10:26.971Z</news:publication_date>
+      <news:title>Indian Oil Dividend Meeting Next Week: PSU Stock Return and Payout History</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/thinking-machines-launches-real-time-ai-preview-amid-40b-valuation-talk.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-18T01:32:25.000Z</news:publication_date>
+      <news:title>Thinking Machines Launches Real-Time AI Preview Amid $40B Valuation Talk</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/aurobindo-pharmas-us-arm-acquires-70-stake-in-lightning-intermediate.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-19T11:10:54.471Z</news:publication_date>
+      <news:title>Aurobindo Pharma&apos;s US Arm Acquires 70% Stake in Lightning Intermediate</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://www.trinity9.online/news/anthropic-crosses-2-trillion-ahead-of-nasdaq-100-inclusion.html</loc>
     <news:news>
       <news:publication>
@@ -827,17 +871,6 @@
     </news:news>
   </url>
   <url>
-    <loc>https://www.trinity9.online/news/oil-extends-gains-as-middle-east-shipping-risks-threaten-gulf-flows.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-17T09:51:00.000Z</news:publication_date>
-      <news:title>Oil Extends Gains as Middle East Shipping Risks Threaten Gulf Flows</news:title>
-    </news:news>
-  </url>
-  <url>
     <loc>https://www.trinity9.online/news/only-28-of-196-lakh-crore-sc-welfare-funds-spent-till-october-ncsc.html</loc>
     <news:news>
       <news:publication>
@@ -868,105 +901,6 @@
       </news:publication>
       <news:publication_date>2026-12-17T12:04:37.659Z</news:publication_date>
       <news:title>School Students Cite Exams and Homework as Major Stress Factors in QS Survey</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/microsoft-and-amazon-join-white-house-ai-pact-amid-critical-infrastructure.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-17T03:28:01.000Z</news:publication_date>
-      <news:title>Microsoft and Amazon Join White House AI Pact Amid Critical Infrastructure Warnings</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/how-indian-households-bore-the-brunt-of-inflation-and-emis-in-2026.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-17T08:19:53.211Z</news:publication_date>
-      <news:title>How Indian Households Bore the Brunt of Inflation and EMIs in 2026</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/cycle-pures-satvik-launches-rudrakart-to-tap-luxury-spirituality.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-17T08:19:56.480Z</news:publication_date>
-      <news:title>Cycle Pure&apos;s Satvik Launches Rudrakart to Tap Luxury Spirituality</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/ethereum-researcher-justin-drake-warns-tornado-cash-users-to-withdraw-funds.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-17T05:14:29.000Z</news:publication_date>
-      <news:title>Ethereum Researcher Justin Drake Warns Tornado Cash Users to Withdraw Funds</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/israeli-strike-on-un-facility-in-syria-kills-four-peacekeepers-raising-regi.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-17T07:11:00.000Z</news:publication_date>
-      <news:title>Israeli Strike on UN Facility in Syria Kills Four Peacekeepers, Raising Regional Trade and Transit Risks</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/indian-origin-strategist-identified-as-us-iran-backchannel-broker-financial.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-17T08:01:02.000Z</news:publication_date>
-      <news:title>Indian-Origin Strategist Identified as US-Iran Backchannel Broker: Financial Times</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/zelensky-slams-trumps-claim-that-ukraine-blocks-peace.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-17T05:13:55.000Z</news:publication_date>
-      <news:title>Zelensky Slams Trump&apos;s Claim That Ukraine Blocks Peace</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/ca-ceo-addresses-perth-pitch-after-first-test.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-17T05:31:39.000Z</news:publication_date>
-      <news:title>CA CEO Addresses Perth Pitch After First Test</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/google-to-let-schools-disable-ai-features-after-1b-settlement.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-17T08:24:53.064Z</news:publication_date>
-      <news:title>Google to Let Schools Disable AI Features After $1B Settlement</news:title>
     </news:news>
   </url>
 </urlset>

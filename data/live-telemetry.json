@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19T02:55:00.072Z",
+  "updatedAt": "2026-12-19T11:10:16.305Z",
   "kpis": [
     {
       "id": "sentiment",
@@ -31,8 +31,8 @@
     {
       "id": "derivatives-oi",
       "label": "Derivatives OI",
-      "value": "$101.87B",
-      "change": "Vol $335.50B",
+      "value": "$102.79B",
+      "change": "Vol $323.98B",
       "subtext": "Top 25 Exchanges · Live Perpetuals",
       "positive": true,
       "icon": "stocks"
@@ -69,8 +69,8 @@
     "globalIndexName": "MSCI All-Country World (ACWI)",
     "globalIndexChgPct": 1,
     "globalIndexPrice": "$149.01",
-    "usCapFormatted": "$71.92T",
-    "usCapUsd": 71919500000000,
+    "usCapFormatted": "$72.94T",
+    "usCapUsd": 72936000000000,
     "indiaCapFormatted": "$10.56T",
     "indiaCapUsd": 10559581760000
   },
@@ -162,8 +162,8 @@
       "high52wFormatted": "26,373.2",
       "low52wFormatted": "22,179.9",
       "pointsChange": 68.3,
-      "changePct": 0.27,
-      "changeFormatted": "+0.27%",
+      "changePct": 0.24,
+      "changeFormatted": "+0.24%",
       "positive": true,
       "sparkline7d": [
         25719.45,
@@ -179,16 +179,16 @@
       "symbol": "^BSESN",
       "name": "BSE SENSEX",
       "region": "India",
-      "priceFormatted": "83,912.12",
+      "priceFormatted": "83,654.4",
       "openFormatted": "83,694.27",
       "prevCloseFormatted": "83,586.55",
       "dayHighFormatted": "83,987.3",
       "dayLowFormatted": "83,170.22",
       "high52wFormatted": "85,883.5",
       "low52wFormatted": "71,292.88",
-      "pointsChange": 325.57,
-      "changePct": 0.39,
-      "changeFormatted": "+0.39%",
+      "pointsChange": 67.85,
+      "changePct": 0.14,
+      "changeFormatted": "+0.14%",
       "positive": true,
       "sparkline7d": [
         83839.77,
@@ -303,6 +303,18 @@
   ],
   "moneyFlows": [
     {
+      "id": "crypto",
+      "bucket": "Crypto & Digital Assets",
+      "proxy": "Total Cap $1.78T",
+      "icon": "crypto",
+      "changePct": 3.47,
+      "changeFormatted": "+3.47%",
+      "volumeFormatted": "$69.85B",
+      "direction": "Inflow",
+      "positive": true,
+      "note": "BTC Dominance: 53.4%"
+    },
+    {
       "id": "us-tech",
       "bucket": "US Tech & AI Equities",
       "proxy": "Nasdaq 100 (QQQ)",
@@ -339,18 +351,6 @@
       "note": "US 10Y Yield: 4.98%"
     },
     {
-      "id": "crypto",
-      "bucket": "Crypto & Digital Assets",
-      "proxy": "Total Cap $1.76T",
-      "icon": "crypto",
-      "changePct": 0.11,
-      "changeFormatted": "+0.11%",
-      "volumeFormatted": "$71.64B",
-      "direction": "Inflow",
-      "positive": true,
-      "note": "BTC Dominance: 53.3%"
-    },
-    {
       "id": "emerging",
       "bucket": "Emerging Markets & India",
       "proxy": "MSCI EM (EEM) / NIFTY",
@@ -375,7 +375,7 @@
       "note": "Traditional Inflation & Crisis Hedge"
     }
   ],
-  "flowNarrative": "Global mood is cautious — Stocks show Fear (40/100) while Crypto sits in Extreme Fear (12/100). Today, money is flowing fastest into US Tech & AI Equities (+1.57%) and Broad Global & US Stocks (+1.48%), while rotating out of Gold & Safe Havens (-1.53%).",
+  "flowNarrative": "Global mood is cautious — Stocks show Fear (40/100) while Crypto sits in Extreme Fear (12/100). Today, money is flowing fastest into Crypto & Digital Assets (+3.47%) and US Tech & AI Equities (+1.57%), while rotating out of Gold & Safe Havens (-1.53%).",
   "etfs": [
     {
       "ticker": "IBIT",
@@ -429,11 +429,11 @@
       "ticker": "NIFTYBEES",
       "name": "Nippon India ETF Nifty 50 BeES",
       "exchange": "NSE",
-      "priceFormatted": "₹294.23",
-      "changePct": 0.55,
-      "changeFormatted": "+0.55%",
+      "priceFormatted": "₹294.40",
+      "changePct": 0.61,
+      "changeFormatted": "+0.61%",
       "turnoverFormatted": "$17.5M",
-      "dollarFlowProxyFormatted": "+$96.1K",
+      "dollarFlowProxyFormatted": "+$106.3K",
       "positive": true,
       "marketTime": "2026-12-18T09:59:55.000Z"
     },
@@ -491,7 +491,7 @@
     "india10y": 7.28,
     "india10yDate": "2026-11-01",
     "spreadBps": 230,
-    "usdInr": 92.3,
+    "usdInr": 92.31,
     "vix": {
       "price": 17.39,
       "chgPct": -14.67,
@@ -516,20 +516,20 @@
         105.72,
         106.62,
         106.05,
-        106.44
+        106.29
       ]
     },
     "oil": {
-      "price": 81.05,
-      "chgPct": 0.17,
-      "positive": true,
-      "pointsChange": -0.46,
+      "price": 80.69,
+      "chgPct": -0.27,
+      "positive": false,
+      "pointsChange": -0.82,
       "prevCloseFormatted": "$81.51",
       "dayHighFormatted": "$81.53",
       "dayLowFormatted": "$79.85",
       "high52wFormatted": "$119.48",
       "low52wFormatted": "$55.76",
-      "volumeFormatted": "$13.2M",
+      "volumeFormatted": "$13.1M",
       "sparkline7d": [
         81.91,
         77.2,
@@ -537,14 +537,14 @@
         76.08,
         78.34,
         81.51,
-        81.05
+        81.25
       ]
     },
     "brent": {
-      "price": 88.23,
-      "chgPct": 0.59,
+      "price": 87.8,
+      "chgPct": 0.1,
       "positive": true,
-      "pointsChange": -1.43,
+      "pointsChange": -1.86,
       "prevCloseFormatted": "$89.66",
       "dayHighFormatted": "$88.57",
       "dayLowFormatted": "$86.64",
@@ -558,21 +558,21 @@
         83.17,
         86.18,
         89.66,
-        88.23
+        90.02
       ]
     },
-    "brentWtiSpread": 7.18,
+    "brentWtiSpread": 7.11,
     "gold": {
-      "price": 3675.1,
-      "chgPct": -1.59,
+      "price": 3677.9,
+      "chgPct": -1.52,
       "positive": false,
-      "pointsChange": -59.5,
+      "pointsChange": -56.7,
       "prevCloseFormatted": "$3,734.60",
       "dayHighFormatted": "$3,731.80",
       "dayLowFormatted": "$3,644.20",
       "high52wFormatted": "$5,586.20",
       "low52wFormatted": "$3,425.20",
-      "volumeFormatted": "$375.0M",
+      "volumeFormatted": "$375.3M",
       "sparkline7d": [
         3745.8,
         3743.7,
@@ -580,15 +580,15 @@
         3738.1,
         3638.8,
         3734.6,
-        3675.1
+        3677.9
       ]
     }
   },
   "cryptoGlobal": {
-    "totalMarketCap": "$1.76T",
-    "totalVolume24h": "$71.64B",
-    "marketCapChange24h": 0.11,
-    "btcDominance": "53.3%",
+    "totalMarketCap": "$1.78T",
+    "totalVolume24h": "$69.85B",
+    "marketCapChange24h": 3.47,
+    "btcDominance": "53.4%",
     "ethDominance": "10.8%"
   },
   "centralBanks": [
@@ -642,7 +642,7 @@
     }
   ],
   "wealthBenchmarks": {
-    "historyUpdatedAt": "2026-12-19T02:55:08.217Z",
+    "historyUpdatedAt": "2026-12-19T11:10:24.537Z",
     "history": {
       "2000": {
         "goldUsdOz": 273.6,
@@ -1141,26 +1141,26 @@
       }
     },
     "current": {
-      "goldUsdOz": 3675.1,
-      "goldUsdPerGram": 118.16,
-      "goldInrPer10g": 109053,
+      "goldUsdOz": 3677.9,
+      "goldUsdPerGram": 118.25,
+      "goldInrPer10g": 109154,
       "sp500": 7301.33,
       "nasdaq": 24888.18,
       "nifty50": 25728.55,
-      "sensex": 83912.12,
-      "btcUsd": 46710.82,
-      "btcChgPct": 5.03,
-      "usdInr": 92.3,
+      "sensex": 83654.4,
+      "btcUsd": 47147.24,
+      "btcChgPct": 6,
+      "usdInr": 92.31,
       "fxPerUsd": {
         "USD": 1,
-        "INR": 92.3,
-        "EUR": 0.9371,
-        "GBP": 0.7831,
+        "INR": 92.31,
+        "EUR": 0.9373,
+        "GBP": 0.783,
         "AUD": 1.5475,
         "AED": 3.6727,
         "SGD": 1.3024,
         "JPY": 161.78,
-        "CAD": 1.4422
+        "CAD": 1.4423
       },
       "indiaCpiYoY": 2.95,
       "usPceYoY": 3.26
@@ -1170,8 +1170,8 @@
     "indiaVix": {
       "price": 13.39,
       "priceFormatted": "13.39",
-      "changePct": -5.44,
-      "changeFormatted": "-5.44%",
+      "changePct": -8.14,
+      "changeFormatted": "-8.14%",
       "positive": false
     },
     "sensexHeavyweights": [
@@ -1202,8 +1202,8 @@
         "changePct": 0.16,
         "changeFormatted": "+0.16%",
         "positive": true,
-        "marketCapInr": 16831772746706,
-        "marketCapFormatted": "₹16.8 Lakh Cr ($182B)",
+        "marketCapInr": 16858160537109,
+        "marketCapFormatted": "₹16.9 Lakh Cr ($183B)",
         "volumeFormatted": "₹1,763 Cr"
       },
       {
@@ -1233,8 +1233,8 @@
         "changePct": -0.12,
         "changeFormatted": "-0.12%",
         "positive": false,
-        "marketCapInr": 13499361796609,
-        "marketCapFormatted": "₹13.5 Lakh Cr ($146B)",
+        "marketCapInr": 13527916923961,
+        "marketCapFormatted": "₹13.5 Lakh Cr ($147B)",
         "volumeFormatted": "₹2,079 Cr"
       },
       {
@@ -1264,8 +1264,8 @@
         "changePct": -1.4,
         "changeFormatted": "-1.40%",
         "positive": false,
-        "marketCapInr": 11924128924805,
-        "marketCapFormatted": "₹11.9 Lakh Cr ($129B)",
+        "marketCapInr": 11762409273926,
+        "marketCapFormatted": "₹11.8 Lakh Cr ($127B)",
         "volumeFormatted": "₹1,440 Cr"
       },
       {
@@ -1295,7 +1295,7 @@
         "changePct": 0.34,
         "changeFormatted": "+0.34%",
         "positive": true,
-        "marketCapInr": 4455504583622,
+        "marketCapInr": 4456316100586,
         "marketCapFormatted": "₹4.5 Lakh Cr ($48B)",
         "volumeFormatted": "₹1,128 Cr"
       },
@@ -1326,8 +1326,8 @@
         "changePct": 1.8,
         "changeFormatted": "+1.80%",
         "positive": true,
-        "marketCapInr": 9027128068848,
-        "marketCapFormatted": "₹9.0 Lakh Cr ($98B)",
+        "marketCapInr": 9189942001953,
+        "marketCapFormatted": "₹9.2 Lakh Cr ($100B)",
         "volumeFormatted": "₹1,122 Cr"
       },
       {
@@ -1357,8 +1357,8 @@
         "changePct": -1.75,
         "changeFormatted": "-1.75%",
         "positive": false,
-        "marketCapInr": 12692605019531,
-        "marketCapFormatted": "₹12.7 Lakh Cr ($138B)",
+        "marketCapInr": 12490596942351,
+        "marketCapFormatted": "₹12.5 Lakh Cr ($135B)",
         "volumeFormatted": "₹3,233 Cr"
       },
       {
@@ -1388,8 +1388,8 @@
         "changePct": 2.7,
         "changeFormatted": "+2.70%",
         "positive": true,
-        "marketCapInr": 9998765932091,
-        "marketCapFormatted": "₹10.0 Lakh Cr ($108B)",
+        "marketCapInr": 10246150927734,
+        "marketCapFormatted": "₹10.2 Lakh Cr ($111B)",
         "volumeFormatted": "₹1,473 Cr"
       },
       {
@@ -1419,8 +1419,8 @@
         "changePct": 0.81,
         "changeFormatted": "+0.81%",
         "positive": true,
-        "marketCapInr": 5903849893797,
-        "marketCapFormatted": "₹5.9 Lakh Cr ($64B)",
+        "marketCapInr": 5950837295532,
+        "marketCapFormatted": "₹6.0 Lakh Cr ($64B)",
         "volumeFormatted": "₹863 Cr"
       },
       {
@@ -1450,7 +1450,7 @@
         "changePct": 0.2,
         "changeFormatted": "+0.20%",
         "positive": true,
-        "marketCapInr": 3802420570186,
+        "marketCapInr": 3826232620353,
         "marketCapFormatted": "₹3.8 Lakh Cr ($41B)",
         "volumeFormatted": "₹696 Cr"
       },
@@ -1481,8 +1481,8 @@
         "changePct": -1.7,
         "changeFormatted": "-1.70%",
         "positive": false,
-        "marketCapInr": 4454279073120,
-        "marketCapFormatted": "₹4.5 Lakh Cr ($48B)",
+        "marketCapInr": 4379651744469,
+        "marketCapFormatted": "₹4.4 Lakh Cr ($47B)",
         "volumeFormatted": "₹1,103 Cr"
       },
       {
@@ -1500,19 +1500,19 @@
         "change1h": "-0.20%",
         "change7d": "+2.73%",
         "sparkline7d": [
-          518.7,
           510,
           520.5,
           522.4,
           516.2,
           517,
-          518.9
+          518.9,
+          520.85
         ],
-        "pointsChange": 3.85,
+        "pointsChange": 1.95,
         "changePct": 0.38,
         "changeFormatted": "+0.38%",
         "positive": true,
-        "marketCapInr": 5163482343750,
+        "marketCapInr": 5184374803982,
         "marketCapFormatted": "₹5.2 Lakh Cr ($56B)",
         "volumeFormatted": "₹734 Cr"
       },
@@ -1543,8 +1543,8 @@
         "changePct": 1.44,
         "changeFormatted": "+1.44%",
         "positive": true,
-        "marketCapInr": 6814534195312,
-        "marketCapFormatted": "₹6.8 Lakh Cr ($74B)",
+        "marketCapInr": 6901460439013,
+        "marketCapFormatted": "₹6.9 Lakh Cr ($75B)",
         "volumeFormatted": "₹1,013 Cr"
       },
       {
@@ -1574,7 +1574,7 @@
         "changePct": -0.87,
         "changeFormatted": "-0.87%",
         "positive": false,
-        "marketCapInr": 4312869213776,
+        "marketCapInr": 4305408040192,
         "marketCapFormatted": "₹4.3 Lakh Cr ($47B)",
         "volumeFormatted": "₹745 Cr"
       },
@@ -1605,8 +1605,8 @@
         "changePct": 4.62,
         "changeFormatted": "+4.62%",
         "positive": true,
-        "marketCapInr": 4986660334055,
-        "marketCapFormatted": "₹5.0 Lakh Cr ($54B)",
+        "marketCapInr": 5206434484863,
+        "marketCapFormatted": "₹5.2 Lakh Cr ($56B)",
         "volumeFormatted": "₹1,859 Cr"
       },
       {
@@ -1636,8 +1636,8 @@
         "changePct": 0.51,
         "changeFormatted": "+0.51%",
         "positive": true,
-        "marketCapInr": 4244434524536,
-        "marketCapFormatted": "₹4.2 Lakh Cr ($46B)",
+        "marketCapInr": 4268392060815,
+        "marketCapFormatted": "₹4.3 Lakh Cr ($46B)",
         "volumeFormatted": "₹396 Cr"
       },
       {
@@ -1667,8 +1667,8 @@
         "changePct": 0.88,
         "changeFormatted": "+0.88%",
         "positive": true,
-        "marketCapInr": 3894109331055,
-        "marketCapFormatted": "₹3.9 Lakh Cr ($42B)",
+        "marketCapInr": 3923823830729,
+        "marketCapFormatted": "₹3.9 Lakh Cr ($43B)",
         "volumeFormatted": "₹384 Cr"
       },
       {
@@ -1698,8 +1698,8 @@
         "changePct": -0.68,
         "changeFormatted": "-0.68%",
         "positive": false,
-        "marketCapInr": 4170819538696,
-        "marketCapFormatted": "₹4.2 Lakh Cr ($45B)",
+        "marketCapInr": 4138859235718,
+        "marketCapFormatted": "₹4.1 Lakh Cr ($45B)",
         "volumeFormatted": "₹478 Cr"
       },
       {
@@ -1729,8 +1729,8 @@
         "changePct": 1.43,
         "changeFormatted": "+1.43%",
         "positive": true,
-        "marketCapInr": 3091782018266,
-        "marketCapFormatted": "₹3.1 Lakh Cr ($33B)",
+        "marketCapInr": 3130083671476,
+        "marketCapFormatted": "₹3.1 Lakh Cr ($34B)",
         "volumeFormatted": "₹303 Cr"
       },
       {
@@ -1760,7 +1760,7 @@
         "changePct": 0.49,
         "changeFormatted": "+0.49%",
         "positive": true,
-        "marketCapInr": 5094736543442,
+        "marketCapInr": 5119759461426,
         "marketCapFormatted": "₹5.1 Lakh Cr ($55B)",
         "volumeFormatted": "₹278 Cr"
       },
@@ -1791,8 +1791,8 @@
         "changePct": 0.57,
         "changeFormatted": "+0.57%",
         "positive": true,
-        "marketCapInr": 3549052260284,
-        "marketCapFormatted": "₹3.5 Lakh Cr ($38B)",
+        "marketCapInr": 3567835241706,
+        "marketCapFormatted": "₹3.6 Lakh Cr ($39B)",
         "volumeFormatted": "₹342 Cr"
       },
       {
@@ -1822,7 +1822,7 @@
         "changePct": 0.57,
         "changeFormatted": "+0.57%",
         "positive": true,
-        "marketCapInr": 2012969571533,
+        "marketCapInr": 2037312421278,
         "marketCapFormatted": "₹2.0 Lakh Cr ($22B)",
         "volumeFormatted": "₹446 Cr"
       },
@@ -1853,7 +1853,7 @@
         "changePct": -0.24,
         "changeFormatted": "-0.24%",
         "positive": false,
-        "marketCapInr": 2485586289551,
+        "marketCapInr": 2478610836914,
         "marketCapFormatted": "₹2.5 Lakh Cr ($27B)",
         "volumeFormatted": "₹183 Cr"
       },
@@ -1884,7 +1884,7 @@
         "changePct": -0.37,
         "changeFormatted": "-0.37%",
         "positive": false,
-        "marketCapInr": 4205531475880,
+        "marketCapInr": 4204725146484,
         "marketCapFormatted": "₹4.2 Lakh Cr ($46B)",
         "volumeFormatted": "₹472 Cr"
       },
@@ -1903,19 +1903,19 @@
         "change1h": "+0.01%",
         "change7d": "+2.15%",
         "sparkline7d": [
-          1831,
           1835.5,
           1865,
           1890.9,
           1899.5,
           1872.4,
-          1855
+          1855,
+          1860.1
         ],
-        "pointsChange": -12.3,
+        "pointsChange": 5.1,
         "changePct": 0.28,
         "changeFormatted": "+0.28%",
         "positive": true,
-        "marketCapInr": 2962932380533,
+        "marketCapInr": 2976870432063,
         "marketCapFormatted": "₹3.0 Lakh Cr ($32B)",
         "volumeFormatted": "₹129 Cr"
       },
@@ -1946,8 +1946,8 @@
         "changePct": -0.89,
         "changeFormatted": "-0.89%",
         "positive": false,
-        "marketCapInr": 2457944244385,
-        "marketCapFormatted": "₹2.5 Lakh Cr ($27B)",
+        "marketCapInr": 2432525503906,
+        "marketCapFormatted": "₹2.4 Lakh Cr ($26B)",
         "volumeFormatted": "₹232 Cr"
       },
       {
@@ -1977,8 +1977,8 @@
         "changePct": 3.15,
         "changeFormatted": "+3.15%",
         "positive": true,
-        "marketCapInr": 1830589378911,
-        "marketCapFormatted": "₹1.8 Lakh Cr ($20B)",
+        "marketCapInr": 1882858359375,
+        "marketCapFormatted": "₹1.9 Lakh Cr ($20B)",
         "volumeFormatted": "₹537 Cr"
       },
       {
@@ -1996,20 +1996,20 @@
         "change1h": "+0.18%",
         "change7d": "+2.81%",
         "sparkline7d": [
-          1297,
           1282.8,
           1287.7,
           1287.3,
           1288.8,
           1315,
-          1302
+          1302,
+          1318.1
         ],
-        "pointsChange": 3.1,
+        "pointsChange": 16.1,
         "changePct": 1.24,
         "changeFormatted": "+1.24%",
         "positive": true,
-        "marketCapInr": 2511243847488,
-        "marketCapFormatted": "₹2.5 Lakh Cr ($27B)",
+        "marketCapInr": 2545085622765,
+        "marketCapFormatted": "₹2.5 Lakh Cr ($28B)",
         "volumeFormatted": "₹198 Cr"
       },
       {
@@ -2027,19 +2027,19 @@
         "change1h": "+0.21%",
         "change7d": "+1.30%",
         "sparkline7d": [
-          1358.6,
           1315,
           1307.2,
           1309.2,
           1302.5,
           1312.5,
-          1312.4
+          1312.4,
+          1325.4
         ],
-        "pointsChange": 12.9,
+        "pointsChange": 13,
         "changePct": 0.99,
         "changeFormatted": "+0.99%",
         "positive": true,
-        "marketCapInr": 3204523114391,
+        "marketCapInr": 3240226684570,
         "marketCapFormatted": "₹3.2 Lakh Cr ($35B)",
         "volumeFormatted": "₹204 Cr"
       },
@@ -2070,8 +2070,8 @@
         "changePct": -0.9,
         "changeFormatted": "-0.90%",
         "positive": false,
-        "marketCapInr": 3092036436035,
-        "marketCapFormatted": "₹3.1 Lakh Cr ($34B)",
+        "marketCapInr": 3062797320801,
+        "marketCapFormatted": "₹3.1 Lakh Cr ($33B)",
         "volumeFormatted": "₹334 Cr"
       },
       {
@@ -2101,8 +2101,8 @@
         "changePct": -0.78,
         "changeFormatted": "-0.78%",
         "positive": false,
-        "marketCapInr": 1720873545593,
-        "marketCapFormatted": "₹1.7 Lakh Cr ($19B)",
+        "marketCapInr": 1700450727149,
+        "marketCapFormatted": "₹1.7 Lakh Cr ($18B)",
         "volumeFormatted": "₹3,553 Cr"
       }
     ]
@@ -2542,7 +2542,7 @@
       "high52wFormatted": "$360.83",
       "low52wFormatted": "$243.42",
       "athFormatted": "$360.83",
-      "marketCapUsd": 4908389834978,
+      "marketCapUsd": 4908389812853,
       "marketCapFormatted": "$4.91T",
       "volumeFormatted": "$49.38B",
       "sparkline7d": [
@@ -2573,7 +2573,7 @@
       "high52wFormatted": "$408.61",
       "low52wFormatted": "$259.00",
       "athFormatted": "$408.61",
-      "marketCapUsd": 3427050451537,
+      "marketCapUsd": 3431430363647,
       "marketCapFormatted": "$3.43T",
       "volumeFormatted": "$16.86B",
       "sparkline7d": [
@@ -2604,7 +2604,7 @@
       "high52wFormatted": "$243.37",
       "low52wFormatted": "$118.25",
       "athFormatted": "$243.37",
-      "marketCapUsd": 3389280105107,
+      "marketCapUsd": 3389280029297,
       "marketCapFormatted": "$3.39T",
       "volumeFormatted": "$53.80B",
       "sparkline7d": [
@@ -2635,7 +2635,7 @@
       "high52wFormatted": "$559.15",
       "low52wFormatted": "$349.20",
       "athFormatted": "$559.15",
-      "marketCapUsd": 3357753862319,
+      "marketCapUsd": 3357753723668,
       "marketCapFormatted": "$3.36T",
       "volumeFormatted": "$28.43B",
       "sparkline7d": [
@@ -2666,7 +2666,7 @@
       "high52wFormatted": "$287.20",
       "low52wFormatted": "$196.00",
       "athFormatted": "$287.20",
-      "marketCapUsd": 2858777263178,
+      "marketCapUsd": 2858777396685,
       "marketCapFormatted": "$2.86T",
       "volumeFormatted": "$23.72B",
       "sparkline7d": [
@@ -2697,7 +2697,7 @@
       "high52wFormatted": "$225.64",
       "low52wFormatted": "$104.83",
       "athFormatted": "$225.64",
-      "marketCapUsd": 2091483830274,
+      "marketCapUsd": 2091483780020,
       "marketCapFormatted": "$2.09T",
       "volumeFormatted": "$59.12B",
       "sparkline7d": [
@@ -2728,7 +2728,7 @@
       "high52wFormatted": "$155.99",
       "low52wFormatted": "$73.85",
       "athFormatted": "$155.99",
-      "marketCapUsd": 2072765218965,
+      "marketCapUsd": 2072765316866,
       "marketCapFormatted": "$2.07T",
       "volumeFormatted": "$87.73B",
       "sparkline7d": [
@@ -2759,7 +2759,7 @@
       "high52wFormatted": "$495.00",
       "low52wFormatted": "$278.00",
       "athFormatted": "$495.00",
-      "marketCapUsd": 1870773976067,
+      "marketCapUsd": 1870773976367,
       "marketCapFormatted": "$1.87T",
       "volumeFormatted": "$39.25B",
       "sparkline7d": [
@@ -2790,7 +2790,7 @@
       "high52wFormatted": "$779.82",
       "low52wFormatted": "$520.26",
       "athFormatted": "$796.25",
-      "marketCapUsd": 1821219469722,
+      "marketCapUsd": 1821219557478,
       "marketCapFormatted": "$1.82T",
       "volumeFormatted": "$14.04B",
       "sparkline7d": [
@@ -2821,8 +2821,8 @@
       "high52wFormatted": "$487.47",
       "low52wFormatted": "$291.21",
       "athFormatted": "$487.47",
-      "marketCapUsd": 1636094323276,
-      "marketCapFormatted": "$1.64T",
+      "marketCapUsd": 1663493032039,
+      "marketCapFormatted": "$1.66T",
       "volumeFormatted": "$4.68B",
       "sparkline7d": [
         324.26,
@@ -2852,7 +2852,7 @@
       "high52wFormatted": "$498.83",
       "low52wFormatted": "$297.38",
       "athFormatted": "$498.83",
-      "marketCapUsd": 1554738321371,
+      "marketCapUsd": 1554738273342,
       "marketCapFormatted": "$1.55T",
       "volumeFormatted": "$22.57B",
       "sparkline7d": [
@@ -2914,7 +2914,7 @@
       "high52wFormatted": "$596.92",
       "low52wFormatted": "$464.01",
       "athFormatted": "$596.92",
-      "marketCapUsd": 1224397194124,
+      "marketCapUsd": 1223595184895,
       "marketCapFormatted": "$1.22T",
       "volumeFormatted": "$14.21B",
       "sparkline7d": [
@@ -2929,37 +2929,6 @@
     },
     {
       "rank": 14,
-      "symbol": "MU",
-      "name": "Micron Technology, Inc.",
-      "exchange": "NASDAQ",
-      "rawPrice": 806.37,
-      "priceFormatted": "$806.37",
-      "changePct": -6.22,
-      "changeFormatted": "-6.22%",
-      "positive": false,
-      "change1h": "+0.76%",
-      "change7d": "+10.80%",
-      "openFormatted": "$797.88",
-      "dayHighFormatted": "$812.74",
-      "dayLowFormatted": "$764.38",
-      "high52wFormatted": "$1,255.00",
-      "low52wFormatted": "$268.29",
-      "athFormatted": "$1,255.00",
-      "marketCapUsd": 1032907009663,
-      "marketCapFormatted": "$1.03T",
-      "volumeFormatted": "$56.60B",
-      "sparkline7d": [
-        709.77,
-        756.75,
-        739.65,
-        743.26,
-        801.79,
-        859.81,
-        806.37
-      ]
-    },
-    {
-      "rank": 15,
       "symbol": "WMT",
       "name": "Walmart Inc.",
       "exchange": "NASDAQ",
@@ -2976,7 +2945,7 @@
       "high52wFormatted": "$135.16",
       "low52wFormatted": "$102.15",
       "athFormatted": "$135.16",
-      "marketCapUsd": 964311324813,
+      "marketCapUsd": 964311293098,
       "marketCapFormatted": "$964.31B",
       "volumeFormatted": "$8.14B",
       "sparkline7d": [
@@ -2987,6 +2956,37 @@
         119.43,
         120.12,
         121.78
+      ]
+    },
+    {
+      "rank": 15,
+      "symbol": "MU",
+      "name": "Micron Technology, Inc.",
+      "exchange": "NASDAQ",
+      "rawPrice": 806.37,
+      "priceFormatted": "$806.37",
+      "changePct": -6.22,
+      "changeFormatted": "-6.22%",
+      "positive": false,
+      "change1h": "+0.76%",
+      "change7d": "+10.80%",
+      "openFormatted": "$797.88",
+      "dayHighFormatted": "$812.74",
+      "dayLowFormatted": "$764.38",
+      "high52wFormatted": "$1,255.00",
+      "low52wFormatted": "$268.29",
+      "athFormatted": "$1,255.00",
+      "marketCapUsd": 911726388887,
+      "marketCapFormatted": "$911.73B",
+      "volumeFormatted": "$56.60B",
+      "sparkline7d": [
+        709.77,
+        756.75,
+        739.65,
+        743.26,
+        801.79,
+        859.81,
+        806.37
       ]
     },
     {
@@ -3007,7 +3007,7 @@
       "high52wFormatted": "$658.52",
       "low52wFormatted": "$188.22",
       "athFormatted": "$658.52",
-      "marketCapUsd": 841102348669,
+      "marketCapUsd": 841102404861,
       "marketCapFormatted": "$841.10B",
       "volumeFormatted": "$18.00B",
       "sparkline7d": [
@@ -3038,7 +3038,7 @@
       "high52wFormatted": "$366.50",
       "low52wFormatted": "$279.10",
       "athFormatted": "$366.50",
-      "marketCapUsd": 807916098043,
+      "marketCapUsd": 807916143607,
       "marketCapFormatted": "$807.92B",
       "volumeFormatted": "$4.42B",
       "sparkline7d": [
@@ -3069,7 +3069,7 @@
       "high52wFormatted": "$442.23",
       "low52wFormatted": "$293.89",
       "athFormatted": "$442.23",
-      "marketCapUsd": 793424530452,
+      "marketCapUsd": 793424487185,
       "marketCapFormatted": "$793.42B",
       "volumeFormatted": "$5.93B",
       "sparkline7d": [
@@ -3100,8 +3100,8 @@
       "high52wFormatted": "$199.87",
       "low52wFormatted": "$101.91",
       "athFormatted": "$199.87",
-      "marketCapUsd": 640443070846,
-      "marketCapFormatted": "$640.44B",
+      "marketCapUsd": 640966308649,
+      "marketCapFormatted": "$640.97B",
       "volumeFormatted": "$2.63B",
       "sparkline7d": [
         124.62,
@@ -3131,7 +3131,7 @@
       "high52wFormatted": "$188.50",
       "low52wFormatted": "$117.34",
       "athFormatted": "$188.50",
-      "marketCapUsd": 629464830885,
+      "marketCapUsd": 629464800454,
       "marketCapFormatted": "$629.46B",
       "volumeFormatted": "$5.70B",
       "sparkline7d": [
@@ -3162,7 +3162,7 @@
       "high52wFormatted": "$290.25",
       "low52wFormatted": "$200.91",
       "athFormatted": "$290.25",
-      "marketCapUsd": 611721616600,
+      "marketCapUsd": 611721622497,
       "marketCapFormatted": "$611.72B",
       "volumeFormatted": "$4.18B",
       "sparkline7d": [
@@ -3193,7 +3193,7 @@
       "high52wFormatted": "$682.16",
       "low52wFormatted": "$464.52",
       "athFormatted": "$682.16",
-      "marketCapUsd": 570446133749,
+      "marketCapUsd": 570446105861,
       "marketCapFormatted": "$570.45B",
       "volumeFormatted": "$5.16B",
       "sparkline7d": [
@@ -3224,8 +3224,8 @@
       "high52wFormatted": "$1,999.96",
       "low52wFormatted": "$1,050.00",
       "athFormatted": "$1,999.96",
-      "marketCapUsd": 532043747803,
-      "marketCapFormatted": "$532.04B",
+      "marketCapUsd": 541709813591,
+      "marketCapFormatted": "$541.71B",
       "volumeFormatted": "$3.74B",
       "sparkline7d": [
         1247.01,
@@ -3255,7 +3255,7 @@
       "high52wFormatted": "$132.32",
       "low52wFormatted": "$72.80",
       "athFormatted": "$132.32",
-      "marketCapUsd": 516342451313,
+      "marketCapUsd": 516342451092,
       "marketCapFormatted": "$516.34B",
       "volumeFormatted": "$11.00B",
       "sparkline7d": [
@@ -3286,7 +3286,7 @@
       "high52wFormatted": "$302.98",
       "low52wFormatted": "$190.75",
       "athFormatted": "$302.98",
-      "marketCapUsd": 504071123513,
+      "marketCapUsd": 504071138608,
       "marketCapFormatted": "$504.07B",
       "volumeFormatted": "$3.19B",
       "sparkline7d": [
@@ -3317,7 +3317,7 @@
       "high52wFormatted": "$212.94",
       "low52wFormatted": "$106.37",
       "athFormatted": "$212.94",
-      "marketCapUsd": 492163930757,
+      "marketCapUsd": 492163909810,
       "marketCapFormatted": "$492.16B",
       "volumeFormatted": "$8.63B",
       "sparkline7d": [
@@ -3348,7 +3348,7 @@
       "high52wFormatted": "$1,123.67",
       "low52wFormatted": "$846.80",
       "athFormatted": "$1,123.67",
-      "marketCapUsd": 461976838820,
+      "marketCapUsd": 461976841957,
       "marketCapFormatted": "$461.98B",
       "volumeFormatted": "$5.49B",
       "sparkline7d": [
@@ -3379,7 +3379,7 @@
       "high52wFormatted": "$178.24",
       "low52wFormatted": "$137.62",
       "athFormatted": "$180.43",
-      "marketCapUsd": 403943242299,
+      "marketCapUsd": 403943253811,
       "marketCapFormatted": "$403.94B",
       "volumeFormatted": "$4.55B",
       "sparkline7d": [
@@ -3410,7 +3410,7 @@
       "high52wFormatted": "$100.56",
       "low52wFormatted": "$67.27",
       "athFormatted": "$100.56",
-      "marketCapUsd": 401711644823,
+      "marketCapUsd": 401711629044,
       "marketCapFormatted": "$401.71B",
       "volumeFormatted": "$3.79B",
       "sparkline7d": [
@@ -3441,7 +3441,7 @@
       "high52wFormatted": "$503.50",
       "low52wFormatted": "$139.57",
       "athFormatted": "$503.50",
-      "marketCapUsd": 400196441613,
+      "marketCapUsd": 400196460022,
       "marketCapFormatted": "$400.20B",
       "volumeFormatted": "$7.53B",
       "sparkline7d": [
@@ -3472,7 +3472,7 @@
       "high52wFormatted": "$236.48",
       "low52wFormatted": "$148.70",
       "athFormatted": "$236.48",
-      "marketCapUsd": 394204627508,
+      "marketCapUsd": 394204630897,
       "marketCapFormatted": "$394.20B",
       "volumeFormatted": "$4.20B",
       "sparkline7d": [
@@ -3503,7 +3503,7 @@
       "high52wFormatted": "$250.25",
       "low52wFormatted": "$92.27",
       "athFormatted": "$345.72",
-      "marketCapUsd": 378177794940,
+      "marketCapUsd": 378177785334,
       "marketCapFormatted": "$378.18B",
       "volumeFormatted": "$5.44B",
       "sparkline7d": [
@@ -3534,7 +3534,7 @@
       "high52wFormatted": "$388.84",
       "low52wFormatted": "$268.91",
       "athFormatted": "$388.84",
-      "marketCapUsd": 350760985133,
+      "marketCapUsd": 350760981204,
       "marketCapFormatted": "$350.76B",
       "volumeFormatted": "$2.84B",
       "sparkline7d": [
@@ -3565,7 +3565,7 @@
       "high52wFormatted": "$156.92",
       "low52wFormatted": "$100.40",
       "athFormatted": "$156.92",
-      "marketCapUsd": 335322738980,
+      "marketCapUsd": 335322750997,
       "marketCapFormatted": "$335.32B",
       "volumeFormatted": "$2.83B",
       "sparkline7d": [
@@ -3596,7 +3596,7 @@
       "high52wFormatted": "$397.63",
       "low52wFormatted": "$277.15",
       "athFormatted": "$439.37",
-      "marketCapUsd": 331486497387,
+      "marketCapUsd": 331486524278,
       "marketCapFormatted": "$331.49B",
       "volumeFormatted": "$2.90B",
       "sparkline7d": [
@@ -3627,7 +3627,7 @@
       "high52wFormatted": "$65.23",
       "low52wFormatted": "$43.55",
       "athFormatted": "$65.23",
-      "marketCapUsd": 321273734565,
+      "marketCapUsd": 321273739788,
       "marketCapFormatted": "$321.27B",
       "volumeFormatted": "$4.06B",
       "sparkline7d": [
@@ -3658,7 +3658,7 @@
       "high52wFormatted": "$142.35",
       "low52wFormatted": "$34.95",
       "athFormatted": "$142.35",
-      "marketCapUsd": 312522000814,
+      "marketCapUsd": 312521995945,
       "marketCapFormatted": "$312.52B",
       "volumeFormatted": "$9.04B",
       "sparkline7d": [
@@ -3689,7 +3689,7 @@
       "high52wFormatted": "$461.62",
       "low52wFormatted": "$255.97",
       "athFormatted": "$630.73",
-      "marketCapUsd": 311170747087,
+      "marketCapUsd": 311170742729,
       "marketCapFormatted": "$311.17B",
       "volumeFormatted": "$3.00B",
       "sparkline7d": [
@@ -3720,7 +3720,7 @@
       "high52wFormatted": "$229.68",
       "low52wFormatted": "$115.42",
       "athFormatted": "$229.68",
-      "marketCapUsd": 285781607774,
+      "marketCapUsd": 285781606301,
       "marketCapFormatted": "$285.78B",
       "volumeFormatted": "$3.47B",
       "sparkline7d": [
@@ -3751,7 +3751,7 @@
       "high52wFormatted": "$214.35",
       "low52wFormatted": "$151.63",
       "athFormatted": "$214.35",
-      "marketCapUsd": 282023148552,
+      "marketCapUsd": 282023155243,
       "marketCapFormatted": "$282.02B",
       "volumeFormatted": "$1.60B",
       "sparkline7d": [
@@ -3766,37 +3766,6 @@
     },
     {
       "rank": 41,
-      "symbol": "TXN",
-      "name": "Texas Instruments Incorporated",
-      "exchange": "NASDAQ",
-      "rawPrice": 299.9,
-      "priceFormatted": "$299.90",
-      "changePct": 3.1,
-      "changeFormatted": "+3.10%",
-      "positive": true,
-      "change1h": "+0.36%",
-      "change7d": "+9.96%",
-      "openFormatted": "$286.46",
-      "dayHighFormatted": "$300.34",
-      "dayLowFormatted": "$284.25",
-      "high52wFormatted": "$334.03",
-      "low52wFormatted": "$173.44",
-      "athFormatted": "$334.03",
-      "marketCapUsd": 274039724980,
-      "marketCapFormatted": "$274.04B",
-      "volumeFormatted": "$8.69B",
-      "sparkline7d": [
-        269.79,
-        275.85,
-        261.85,
-        259.04,
-        273.26,
-        290.88,
-        299.9
-      ]
-    },
-    {
-      "rank": 42,
       "symbol": "NVS",
       "name": "Novartis AG",
       "exchange": "NYSE",
@@ -3813,8 +3782,8 @@
       "high52wFormatted": "$170.46",
       "low52wFormatted": "$135.55",
       "athFormatted": "$170.46",
-      "marketCapUsd": 272922155944,
-      "marketCapFormatted": "$272.92B",
+      "marketCapUsd": 274441643338,
+      "marketCapFormatted": "$274.44B",
       "volumeFormatted": "$253.7M",
       "sparkline7d": [
         152.09,
@@ -3824,6 +3793,37 @@
         148.38,
         149.7,
         148.82
+      ]
+    },
+    {
+      "rank": 42,
+      "symbol": "TXN",
+      "name": "Texas Instruments Incorporated",
+      "exchange": "NASDAQ",
+      "rawPrice": 299.9,
+      "priceFormatted": "$299.90",
+      "changePct": 3.1,
+      "changeFormatted": "+3.10%",
+      "positive": true,
+      "change1h": "+0.36%",
+      "change7d": "+9.96%",
+      "openFormatted": "$286.46",
+      "dayHighFormatted": "$300.34",
+      "dayLowFormatted": "$284.25",
+      "high52wFormatted": "$334.03",
+      "low52wFormatted": "$173.44",
+      "athFormatted": "$334.03",
+      "marketCapUsd": 274039714802,
+      "marketCapFormatted": "$274.04B",
+      "volumeFormatted": "$8.69B",
+      "sparkline7d": [
+        269.79,
+        275.85,
+        261.85,
+        259.04,
+        273.26,
+        290.88,
+        299.9
       ]
     },
     {
@@ -3844,7 +3844,7 @@
       "high52wFormatted": "$226.88",
       "low52wFormatted": "$170.78",
       "athFormatted": "$226.88",
-      "marketCapUsd": 272182154219,
+      "marketCapUsd": 272182155171,
       "marketCapFormatted": "$272.18B",
       "volumeFormatted": "$1.77B",
       "sparkline7d": [
@@ -3875,7 +3875,7 @@
       "high52wFormatted": "$212.71",
       "low52wFormatted": "$153.41",
       "athFormatted": "$212.71",
-      "marketCapUsd": 268775237927,
+      "marketCapUsd": 268775255909,
       "marketCapFormatted": "$268.78B",
       "volumeFormatted": "$903.6M",
       "sparkline7d": [
@@ -3906,7 +3906,7 @@
       "high52wFormatted": "$727.56",
       "low52wFormatted": "$435.27",
       "athFormatted": "$727.56",
-      "marketCapUsd": 263951795492,
+      "marketCapUsd": 263951805445,
       "marketCapFormatted": "$263.95B",
       "volumeFormatted": "$2.16B",
       "sparkline7d": [
@@ -3937,7 +3937,7 @@
       "high52wFormatted": "$286.99",
       "low52wFormatted": "$85.68",
       "athFormatted": "$286.99",
-      "marketCapUsd": 262946412367,
+      "marketCapUsd": 262946405081,
       "marketCapFormatted": "$262.95B",
       "volumeFormatted": "$6.50B",
       "sparkline7d": [
@@ -3968,7 +3968,7 @@
       "high52wFormatted": "$232.25",
       "low52wFormatted": "$152.80",
       "athFormatted": "$232.25",
-      "marketCapUsd": 262919606289,
+      "marketCapUsd": 262919612002,
       "marketCapFormatted": "$262.92B",
       "volumeFormatted": "$2.21B",
       "sparkline7d": [
@@ -3983,99 +3983,6 @@
     },
     {
       "rank": 48,
-      "symbol": "IBM",
-      "name": "International Business Machines Corporation",
-      "exchange": "NYSE",
-      "rawPrice": 276.58,
-      "priceFormatted": "$276.58",
-      "changePct": 2.13,
-      "changeFormatted": "+2.13%",
-      "positive": true,
-      "change1h": "-0.66%",
-      "change7d": "-1.33%",
-      "openFormatted": "$274.45",
-      "dayHighFormatted": "$284.27",
-      "dayLowFormatted": "$273.81",
-      "high52wFormatted": "$332.46",
-      "low52wFormatted": "$199.19",
-      "athFormatted": "$332.46",
-      "marketCapUsd": 261401514773,
-      "marketCapFormatted": "$261.40B",
-      "volumeFormatted": "$4.96B",
-      "sparkline7d": [
-        278.38,
-        275.3,
-        270.75,
-        265.64,
-        267.77,
-        270.82,
-        276.58
-      ]
-    },
-    {
-      "rank": 49,
-      "symbol": "CAT",
-      "name": "Caterpillar, Inc.",
-      "exchange": "NYSE",
-      "rawPrice": 571.11,
-      "priceFormatted": "$571.11",
-      "changePct": 0.26,
-      "changeFormatted": "+0.26%",
-      "positive": true,
-      "change1h": "-0.41%",
-      "change7d": "+7.14%",
-      "openFormatted": "$565.76",
-      "dayHighFormatted": "$579.72",
-      "dayLowFormatted": "$565.76",
-      "high52wFormatted": "$1,073.46",
-      "low52wFormatted": "$508.11",
-      "athFormatted": "$1,073.46",
-      "marketCapUsd": 261336617288,
-      "marketCapFormatted": "$261.34B",
-      "volumeFormatted": "$3.50B",
-      "sparkline7d": [
-        530.2,
-        530,
-        532.2,
-        528.5,
-        544.63,
-        569.64,
-        571.11
-      ]
-    },
-    {
-      "rank": 50,
-      "symbol": "AMAT",
-      "name": "Applied Materials, Inc.",
-      "exchange": "NASDAQ",
-      "rawPrice": 328.26,
-      "priceFormatted": "$328.26",
-      "changePct": 0.52,
-      "changeFormatted": "+0.52%",
-      "positive": true,
-      "change1h": "+0.74%",
-      "change7d": "+8.99%",
-      "openFormatted": "$320.47",
-      "dayHighFormatted": "$328.56",
-      "dayLowFormatted": "$310.86",
-      "high52wFormatted": "$739.67",
-      "low52wFormatted": "$255.96",
-      "athFormatted": "$739.67",
-      "marketCapUsd": 258382499782,
-      "marketCapFormatted": "$258.38B",
-      "volumeFormatted": "$5.20B",
-      "sparkline7d": [
-        296.9,
-        309.87,
-        297.27,
-        290.13,
-        304.9,
-        326.57,
-        328.26
-      ]
-    },
-    {
-      "rank": 51,
       "symbol": "SHEL",
       "name": "Shell PLC",
       "exchange": "NYSE",
@@ -4092,8 +3999,8 @@
       "high52wFormatted": "$109.37",
       "low52wFormatted": "$68.63",
       "athFormatted": "$109.37",
-      "marketCapUsd": 257272010605,
-      "marketCapFormatted": "$257.27B",
+      "marketCapUsd": 262907587992,
+      "marketCapFormatted": "$262.91B",
       "volumeFormatted": "$473.3M",
       "sparkline7d": [
         97.87,
@@ -4106,38 +4013,69 @@
       ]
     },
     {
-      "rank": 52,
-      "symbol": "AMGN",
-      "name": "Amgen Inc.",
-      "exchange": "NASDAQ",
-      "rawPrice": 475.54,
-      "priceFormatted": "$475.54",
-      "changePct": 0.76,
-      "changeFormatted": "+0.76%",
+      "rank": 49,
+      "symbol": "IBM",
+      "name": "International Business Machines Corporation",
+      "exchange": "NYSE",
+      "rawPrice": 276.58,
+      "priceFormatted": "$276.58",
+      "changePct": 2.13,
+      "changeFormatted": "+2.13%",
       "positive": true,
-      "change1h": "+0.19%",
-      "change7d": "+0.83%",
-      "openFormatted": "$475.71",
-      "dayHighFormatted": "$478.24",
-      "dayLowFormatted": "$465.46",
-      "high52wFormatted": "$488.53",
-      "low52wFormatted": "$318.21",
-      "athFormatted": "$488.53",
-      "marketCapUsd": 257225060899,
-      "marketCapFormatted": "$257.23B",
-      "volumeFormatted": "$4.20B",
+      "change1h": "-0.66%",
+      "change7d": "-1.33%",
+      "openFormatted": "$274.45",
+      "dayHighFormatted": "$284.27",
+      "dayLowFormatted": "$273.81",
+      "high52wFormatted": "$332.46",
+      "low52wFormatted": "$199.19",
+      "athFormatted": "$332.46",
+      "marketCapUsd": 261401495013,
+      "marketCapFormatted": "$261.40B",
+      "volumeFormatted": "$4.96B",
       "sparkline7d": [
-        471.67,
-        472.32,
-        474.83,
-        464.08,
-        466.91,
-        471.95,
-        475.54
+        278.38,
+        275.3,
+        270.75,
+        265.64,
+        267.77,
+        270.82,
+        276.58
       ]
     },
     {
-      "rank": 53,
+      "rank": 50,
+      "symbol": "CAT",
+      "name": "Caterpillar, Inc.",
+      "exchange": "NYSE",
+      "rawPrice": 571.11,
+      "priceFormatted": "$571.11",
+      "changePct": 0.26,
+      "changeFormatted": "+0.26%",
+      "positive": true,
+      "change1h": "-0.41%",
+      "change7d": "+7.14%",
+      "openFormatted": "$565.76",
+      "dayHighFormatted": "$579.72",
+      "dayLowFormatted": "$565.76",
+      "high52wFormatted": "$1,073.46",
+      "low52wFormatted": "$508.11",
+      "athFormatted": "$1,073.46",
+      "marketCapUsd": 261336603864,
+      "marketCapFormatted": "$261.34B",
+      "volumeFormatted": "$3.50B",
+      "sparkline7d": [
+        530.2,
+        530,
+        532.2,
+        528.5,
+        544.63,
+        569.64,
+        571.11
+      ]
+    },
+    {
+      "rank": 51,
       "symbol": "HSBC",
       "name": "HSBC Holdings, plc.",
       "exchange": "NYSE",
@@ -4154,8 +4092,8 @@
       "high52wFormatted": "$107.92",
       "low52wFormatted": "$73.32",
       "athFormatted": "$107.92",
-      "marketCapUsd": 257172373357,
-      "marketCapFormatted": "$257.17B",
+      "marketCapUsd": 260715649989,
+      "marketCapFormatted": "$260.72B",
       "volumeFormatted": "$172.1M",
       "sparkline7d": [
         79.59,
@@ -4165,6 +4103,68 @@
         74.28,
         75.72,
         75.99
+      ]
+    },
+    {
+      "rank": 52,
+      "symbol": "AMAT",
+      "name": "Applied Materials, Inc.",
+      "exchange": "NASDAQ",
+      "rawPrice": 328.26,
+      "priceFormatted": "$328.26",
+      "changePct": 0.52,
+      "changeFormatted": "+0.52%",
+      "positive": true,
+      "change1h": "+0.74%",
+      "change7d": "+8.99%",
+      "openFormatted": "$320.47",
+      "dayHighFormatted": "$328.56",
+      "dayLowFormatted": "$310.86",
+      "high52wFormatted": "$739.67",
+      "low52wFormatted": "$255.96",
+      "athFormatted": "$739.67",
+      "marketCapUsd": 258382501674,
+      "marketCapFormatted": "$258.38B",
+      "volumeFormatted": "$5.20B",
+      "sparkline7d": [
+        296.9,
+        309.87,
+        297.27,
+        290.13,
+        304.9,
+        326.57,
+        328.26
+      ]
+    },
+    {
+      "rank": 53,
+      "symbol": "AMGN",
+      "name": "Amgen Inc.",
+      "exchange": "NASDAQ",
+      "rawPrice": 475.54,
+      "priceFormatted": "$475.54",
+      "changePct": 0.76,
+      "changeFormatted": "+0.76%",
+      "positive": true,
+      "change1h": "+0.19%",
+      "change7d": "+0.83%",
+      "openFormatted": "$475.71",
+      "dayHighFormatted": "$478.24",
+      "dayLowFormatted": "$465.46",
+      "high52wFormatted": "$488.53",
+      "low52wFormatted": "$318.21",
+      "athFormatted": "$488.53",
+      "marketCapUsd": 257225058868,
+      "marketCapFormatted": "$257.23B",
+      "volumeFormatted": "$4.20B",
+      "sparkline7d": [
+        471.67,
+        472.32,
+        474.83,
+        464.08,
+        466.91,
+        471.95,
+        475.54
       ]
     },
     {
@@ -4185,7 +4185,7 @@
       "high52wFormatted": "$108.95",
       "low52wFormatted": "$56.56",
       "athFormatted": "$134.12",
-      "marketCapUsd": 252662247443,
+      "marketCapUsd": 252662244343,
       "marketCapFormatted": "$252.66B",
       "volumeFormatted": "$5.50B",
       "sparkline7d": [
@@ -4216,7 +4216,7 @@
       "high52wFormatted": "$438.50",
       "low52wFormatted": "$170.76",
       "athFormatted": "$438.50",
-      "marketCapUsd": 246311534294,
+      "marketCapUsd": 246311532675,
       "marketCapFormatted": "$246.31B",
       "volumeFormatted": "$5.15B",
       "sparkline7d": [
@@ -4247,7 +4247,7 @@
       "high52wFormatted": "$218.57",
       "low52wFormatted": "$156.92",
       "athFormatted": "$218.57",
-      "marketCapUsd": 246038131279,
+      "marketCapUsd": 246038117293,
       "marketCapFormatted": "$246.04B",
       "volumeFormatted": "$144.6M",
       "sparkline7d": [
@@ -4278,8 +4278,8 @@
       "high52wFormatted": "$248.90",
       "low52wFormatted": "$166.10",
       "athFormatted": "$255.23",
-      "marketCapUsd": 239875258762,
-      "marketCapFormatted": "$239.88B",
+      "marketCapUsd": 242880112294,
+      "marketCapFormatted": "$242.88B",
       "volumeFormatted": "$64.7M",
       "sparkline7d": [
         206.59,
@@ -4309,7 +4309,7 @@
       "high52wFormatted": "$1,153.99",
       "low52wFormatted": "$770.09",
       "athFormatted": "$1,153.99",
-      "marketCapUsd": 237358604561,
+      "marketCapUsd": 237358596786,
       "marketCapFormatted": "$237.36B",
       "volumeFormatted": "$3.32B",
       "sparkline7d": [
@@ -4340,7 +4340,7 @@
       "high52wFormatted": "$97.76",
       "low52wFormatted": "$72.52",
       "athFormatted": "$97.76",
-      "marketCapUsd": 235345057463,
+      "marketCapUsd": 235345071377,
       "marketCapFormatted": "$235.35B",
       "volumeFormatted": "$2.21B",
       "sparkline7d": [
@@ -4371,8 +4371,8 @@
       "high52wFormatted": "$255.90",
       "low52wFormatted": "$144.97",
       "athFormatted": "$313.28",
-      "marketCapUsd": 229523968297,
-      "marketCapFormatted": "$229.52B",
+      "marketCapUsd": 234356316260,
+      "marketCapFormatted": "$234.36B",
       "volumeFormatted": "$372.4M",
       "sparkline7d": [
         199.28,
@@ -4402,7 +4402,7 @@
       "high52wFormatted": "$548.20",
       "low52wFormatted": "$420.53",
       "athFormatted": "$548.20",
-      "marketCapUsd": 226856240817,
+      "marketCapUsd": 226856242515,
       "marketCapFormatted": "$226.86B",
       "volumeFormatted": "$2.94B",
       "sparkline7d": [
@@ -4433,7 +4433,7 @@
       "high52wFormatted": "$595.51",
       "low52wFormatted": "$110.22",
       "athFormatted": "$595.51",
-      "marketCapUsd": 220886271811,
+      "marketCapUsd": 220886265644,
       "marketCapFormatted": "$220.89B",
       "volumeFormatted": "$3.87B",
       "sparkline7d": [
@@ -4464,7 +4464,7 @@
       "high52wFormatted": "$134.39",
       "low52wFormatted": "$92.19",
       "athFormatted": "$203.02",
-      "marketCapUsd": 220540794891,
+      "marketCapUsd": 220540781758,
       "marketCapFormatted": "$220.54B",
       "volumeFormatted": "$3.07B",
       "sparkline7d": [
@@ -4495,7 +4495,7 @@
       "high52wFormatted": "$1,195.94",
       "low52wFormatted": "$617.11",
       "athFormatted": "$1,195.94",
-      "marketCapUsd": 216415850604,
+      "marketCapUsd": 216415840215,
       "marketCapFormatted": "$216.42B",
       "volumeFormatted": "$3.33B",
       "sparkline7d": [
@@ -4526,7 +4526,7 @@
       "high52wFormatted": "$180.88",
       "low52wFormatted": "$94.00",
       "athFormatted": "$182.19",
-      "marketCapUsd": 213261085198,
+      "marketCapUsd": 213261081922,
       "marketCapFormatted": "$213.26B",
       "volumeFormatted": "$4.74B",
       "sparkline7d": [
@@ -4541,6 +4541,37 @@
     },
     {
       "rank": 66,
+      "symbol": "ARM",
+      "name": "Arm Holdings plc",
+      "exchange": "NASDAQ",
+      "rawPrice": 195.25,
+      "priceFormatted": "$195.25",
+      "changePct": 1.38,
+      "changeFormatted": "+1.38%",
+      "positive": true,
+      "change1h": "+0.38%",
+      "change7d": "+27.76%",
+      "openFormatted": "$186.50",
+      "dayHighFormatted": "$195.33",
+      "dayLowFormatted": "$185.92",
+      "high52wFormatted": "$452.70",
+      "low52wFormatted": "$100.02",
+      "athFormatted": "$452.70",
+      "marketCapUsd": 208917500000,
+      "marketCapFormatted": "$208.92B",
+      "volumeFormatted": "$1.40B",
+      "sparkline7d": [
+        152.12,
+        156.95,
+        151.9,
+        156.44,
+        170.79,
+        192.6,
+        195.25
+      ]
+    },
+    {
+      "rank": 67,
       "symbol": "MUFG",
       "name": "Mitsubishi UFJ Financial Group, Inc.",
       "exchange": "NYSE",
@@ -4557,8 +4588,8 @@
       "high52wFormatted": "$24.26",
       "low52wFormatted": "$15.75",
       "athFormatted": "$27.86",
-      "marketCapUsd": 208463317772,
-      "marketCapFormatted": "$208.46B",
+      "marketCapUsd": 208811627409,
+      "marketCapFormatted": "$208.81B",
       "volumeFormatted": "$50.7M",
       "sparkline7d": [
         19.3,
@@ -4568,37 +4599,6 @@
         18.18,
         18.7,
         18.71
-      ]
-    },
-    {
-      "rank": 67,
-      "symbol": "BABA",
-      "name": "Alibaba Group Holding Limited",
-      "exchange": "NYSE",
-      "rawPrice": 83.64,
-      "priceFormatted": "$83.64",
-      "changePct": 0.07,
-      "changeFormatted": "+0.07%",
-      "positive": true,
-      "change1h": "-0.50%",
-      "change7d": "-3.96%",
-      "openFormatted": "$82.58",
-      "dayHighFormatted": "$84.25",
-      "dayLowFormatted": "$82.16",
-      "high52wFormatted": "$181.10",
-      "low52wFormatted": "$80.96",
-      "athFormatted": "$319.32",
-      "marketCapUsd": 208370456130,
-      "marketCapFormatted": "$208.37B",
-      "volumeFormatted": "$849.9M",
-      "sparkline7d": [
-        85.29,
-        87.22,
-        85.35,
-        82.9,
-        82.92,
-        83.58,
-        83.64
       ]
     },
     {
@@ -4619,7 +4619,7 @@
       "high52wFormatted": "$51.68",
       "low52wFormatted": "$38.68",
       "athFormatted": "$64.00",
-      "marketCapUsd": 207685818253,
+      "marketCapUsd": 207685815552,
       "marketCapFormatted": "$207.69B",
       "volumeFormatted": "$3.60B",
       "sparkline7d": [
@@ -4634,33 +4634,33 @@
     },
     {
       "rank": 69,
-      "symbol": "ARM",
-      "name": "Arm Holdings plc",
-      "exchange": "NASDAQ",
-      "rawPrice": 195.25,
-      "priceFormatted": "$195.25",
-      "changePct": 1.38,
-      "changeFormatted": "+1.38%",
+      "symbol": "BABA",
+      "name": "Alibaba Group Holding Limited",
+      "exchange": "NYSE",
+      "rawPrice": 83.64,
+      "priceFormatted": "$83.64",
+      "changePct": 0.07,
+      "changeFormatted": "+0.07%",
       "positive": true,
-      "change1h": "+0.38%",
-      "change7d": "+27.76%",
-      "openFormatted": "$186.50",
-      "dayHighFormatted": "$195.33",
-      "dayLowFormatted": "$185.92",
-      "high52wFormatted": "$452.70",
-      "low52wFormatted": "$100.02",
-      "athFormatted": "$452.70",
-      "marketCapUsd": 206082006531,
-      "marketCapFormatted": "$206.08B",
-      "volumeFormatted": "$1.40B",
+      "change1h": "-0.50%",
+      "change7d": "-3.96%",
+      "openFormatted": "$82.58",
+      "dayHighFormatted": "$84.25",
+      "dayLowFormatted": "$82.16",
+      "high52wFormatted": "$181.10",
+      "low52wFormatted": "$80.96",
+      "athFormatted": "$319.32",
+      "marketCapUsd": 206972841657,
+      "marketCapFormatted": "$206.97B",
+      "volumeFormatted": "$849.9M",
       "sparkline7d": [
-        152.12,
-        156.95,
-        151.9,
-        156.44,
-        170.79,
-        192.6,
-        195.25
+        85.29,
+        87.22,
+        85.35,
+        82.9,
+        82.92,
+        83.58,
+        83.64
       ]
     },
     {
@@ -4681,7 +4681,7 @@
       "high52wFormatted": "$386.26",
       "low52wFormatted": "$286.00",
       "athFormatted": "$387.49",
-      "marketCapUsd": 202654222711,
+      "marketCapUsd": 202654226849,
       "marketCapFormatted": "$202.65B",
       "volumeFormatted": "$1.72B",
       "sparkline7d": [
@@ -4712,7 +4712,7 @@
       "high52wFormatted": "$341.75",
       "low52wFormatted": "$229.20",
       "athFormatted": "$341.75",
-      "marketCapUsd": 199454759193,
+      "marketCapUsd": 199454768724,
       "marketCapFormatted": "$199.45B",
       "volumeFormatted": "$2.32B",
       "sparkline7d": [
@@ -4743,7 +4743,7 @@
       "high52wFormatted": "$307.37",
       "low52wFormatted": "$121.41",
       "athFormatted": "$307.37",
-      "marketCapUsd": 199118718343,
+      "marketCapUsd": 199118723869,
       "marketCapFormatted": "$199.12B",
       "volumeFormatted": "$3.57B",
       "sparkline7d": [
@@ -4774,7 +4774,7 @@
       "high52wFormatted": "$179.68",
       "low52wFormatted": "$116.88",
       "athFormatted": "$179.68",
-      "marketCapUsd": 194187411757,
+      "marketCapUsd": 194187411796,
       "marketCapFormatted": "$194.19B",
       "volumeFormatted": "$3.23B",
       "sparkline7d": [
@@ -4805,7 +4805,7 @@
       "high52wFormatted": "$89.93",
       "low52wFormatted": "$59.01",
       "athFormatted": "$89.93",
-      "marketCapUsd": 194133321767,
+      "marketCapUsd": 194133324721,
       "marketCapFormatted": "$194.13B",
       "volumeFormatted": "$2.29B",
       "sparkline7d": [
@@ -4836,7 +4836,7 @@
       "high52wFormatted": "$171.48",
       "low52wFormatted": "$123.47",
       "athFormatted": "$196.88",
-      "marketCapUsd": 189925227254,
+      "marketCapUsd": 189925218901,
       "marketCapFormatted": "$189.93B",
       "volumeFormatted": "$3.94B",
       "sparkline7d": [
@@ -4851,37 +4851,6 @@
     },
     {
       "rank": 76,
-      "symbol": "WELL",
-      "name": "Welltower Inc.",
-      "exchange": "NYSE",
-      "rawPrice": 253.47,
-      "priceFormatted": "$253.47",
-      "changePct": -0.39,
-      "changeFormatted": "-0.39%",
-      "positive": false,
-      "change1h": "-0.70%",
-      "change7d": "+1.12%",
-      "openFormatted": "$254.19",
-      "dayHighFormatted": "$258.03",
-      "dayLowFormatted": "$253.17",
-      "high52wFormatted": "$258.29",
-      "low52wFormatted": "$181.47",
-      "athFormatted": "$258.29",
-      "marketCapUsd": 185948089816,
-      "marketCapFormatted": "$185.95B",
-      "volumeFormatted": "$2.41B",
-      "sparkline7d": [
-        250.76,
-        251.32,
-        253.83,
-        251.38,
-        253.16,
-        254.45,
-        253.47
-      ]
-    },
-    {
-      "rank": 77,
       "symbol": "BHP",
       "name": "BHP Group Limited",
       "exchange": "NYSE",
@@ -4898,8 +4867,8 @@
       "high52wFormatted": "$98.71",
       "low52wFormatted": "$60.27",
       "athFormatted": "$98.71",
-      "marketCapUsd": 184528409124,
-      "marketCapFormatted": "$184.53B",
+      "marketCapUsd": 187935279428,
+      "marketCapFormatted": "$187.94B",
       "volumeFormatted": "$283.7M",
       "sparkline7d": [
         73.84,
@@ -4909,6 +4878,37 @@
         70.8,
         73.66,
         74.02
+      ]
+    },
+    {
+      "rank": 77,
+      "symbol": "WELL",
+      "name": "Welltower Inc.",
+      "exchange": "NYSE",
+      "rawPrice": 253.47,
+      "priceFormatted": "$253.47",
+      "changePct": -0.39,
+      "changeFormatted": "-0.39%",
+      "positive": false,
+      "change1h": "-0.70%",
+      "change7d": "+1.12%",
+      "openFormatted": "$254.19",
+      "dayHighFormatted": "$258.03",
+      "dayLowFormatted": "$253.17",
+      "high52wFormatted": "$258.29",
+      "low52wFormatted": "$181.47",
+      "athFormatted": "$258.29",
+      "marketCapUsd": 185948092941,
+      "marketCapFormatted": "$185.95B",
+      "volumeFormatted": "$2.41B",
+      "sparkline7d": [
+        250.76,
+        251.32,
+        253.83,
+        251.38,
+        253.16,
+        254.45,
+        253.47
       ]
     },
     {
@@ -4929,7 +4929,7 @@
       "high52wFormatted": "$147.96",
       "low52wFormatted": "$102.01",
       "athFormatted": "$570.00",
-      "marketCapUsd": 182800775753,
+      "marketCapUsd": 182800785462,
       "marketCapFormatted": "$182.80B",
       "volumeFormatted": "$2.48B",
       "sparkline7d": [
@@ -4960,9 +4960,9 @@
       "high52wFormatted": "₹1,611.80",
       "low52wFormatted": "₹1,152.20",
       "athFormatted": "₹1,611.80",
-      "marketCapUsd": 182369280532,
-      "marketCapFormatted": "$182.37B",
-      "volumeFormatted": "$191.1M",
+      "marketCapUsd": 182625506848,
+      "marketCapFormatted": "$182.63B",
+      "volumeFormatted": "$191.0M",
       "sparkline7d": [
         1278.8,
         1284.7,
@@ -4991,7 +4991,7 @@
       "high52wFormatted": "$95.78",
       "low52wFormatted": "$62.16",
       "athFormatted": "$95.78",
-      "marketCapUsd": 182101870264,
+      "marketCapUsd": 182101875442,
       "marketCapFormatted": "$182.10B",
       "volumeFormatted": "$111.4M",
       "sparkline7d": [
@@ -5022,7 +5022,7 @@
       "high52wFormatted": "$129.46",
       "low52wFormatted": "$81.97",
       "athFormatted": "$142.60",
-      "marketCapUsd": 181732641654,
+      "marketCapUsd": 181732637904,
       "marketCapFormatted": "$181.73B",
       "volumeFormatted": "$1.84B",
       "sparkline7d": [
@@ -5053,7 +5053,7 @@
       "high52wFormatted": "$259.92",
       "low52wFormatted": "$121.99",
       "athFormatted": "$259.92",
-      "marketCapUsd": 180669494093,
+      "marketCapUsd": 180669506531,
       "marketCapFormatted": "$180.67B",
       "volumeFormatted": "$4.03B",
       "sparkline7d": [
@@ -5084,7 +5084,7 @@
       "high52wFormatted": "$1,242.12",
       "low52wFormatted": "$917.39",
       "athFormatted": "$1,242.12",
-      "marketCapUsd": 179255795323,
+      "marketCapUsd": 179255798411,
       "marketCapFormatted": "$179.26B",
       "volumeFormatted": "$2.17B",
       "sparkline7d": [
@@ -5115,7 +5115,7 @@
       "high52wFormatted": "$445.91",
       "low52wFormatted": "$270.46",
       "athFormatted": "$445.91",
-      "marketCapUsd": 177214630022,
+      "marketCapUsd": 177214634230,
       "marketCapFormatted": "$177.21B",
       "volumeFormatted": "$4.22B",
       "sparkline7d": [
@@ -5130,37 +5130,6 @@
     },
     {
       "rank": 85,
-      "symbol": "NVO",
-      "name": "Novo Nordisk A/S",
-      "exchange": "NYSE",
-      "rawPrice": 38.49,
-      "priceFormatted": "$38.49",
-      "changePct": -4.28,
-      "changeFormatted": "-4.28%",
-      "positive": false,
-      "change1h": "-0.14%",
-      "change7d": "-6.60%",
-      "openFormatted": "$39.81",
-      "dayHighFormatted": "$39.86",
-      "dayLowFormatted": "$38.41",
-      "high52wFormatted": "$64.16",
-      "low52wFormatted": "$35.12",
-      "athFormatted": "$148.15",
-      "marketCapUsd": 177108008985,
-      "marketCapFormatted": "$177.11B",
-      "volumeFormatted": "$776.7M",
-      "sparkline7d": [
-        40.57,
-        40.67,
-        39.51,
-        39.89,
-        39.61,
-        40.21,
-        38.49
-      ]
-    },
-    {
-      "rank": 86,
       "symbol": "TMUS",
       "name": "T-Mobile US, Inc.",
       "exchange": "NASDAQ",
@@ -5177,7 +5146,7 @@
       "high52wFormatted": "$224.75",
       "low52wFormatted": "$143.75",
       "athFormatted": "$276.49",
-      "marketCapUsd": 174737600522,
+      "marketCapUsd": 174737612405,
       "marketCapFormatted": "$174.74B",
       "volumeFormatted": "$2.47B",
       "sparkline7d": [
@@ -5191,7 +5160,7 @@
       ]
     },
     {
-      "rank": 87,
+      "rank": 86,
       "symbol": "TD",
       "name": "Toronto Dominion Bank (The)",
       "exchange": "NYSE",
@@ -5208,7 +5177,7 @@
       "high52wFormatted": "$128.79",
       "low52wFormatted": "$91.05",
       "athFormatted": "$128.79",
-      "marketCapUsd": 174688549670,
+      "marketCapUsd": 174688545527,
       "marketCapFormatted": "$174.69B",
       "volumeFormatted": "$158.9M",
       "sparkline7d": [
@@ -5219,6 +5188,37 @@
         106.17,
         107.08,
         107.59
+      ]
+    },
+    {
+      "rank": 87,
+      "symbol": "NVO",
+      "name": "Novo Nordisk A/S",
+      "exchange": "NYSE",
+      "rawPrice": 38.49,
+      "priceFormatted": "$38.49",
+      "changePct": -4.28,
+      "changeFormatted": "-4.28%",
+      "positive": false,
+      "change1h": "-0.14%",
+      "change7d": "-6.60%",
+      "openFormatted": "$39.81",
+      "dayHighFormatted": "$39.86",
+      "dayLowFormatted": "$38.41",
+      "high52wFormatted": "$64.16",
+      "low52wFormatted": "$35.12",
+      "athFormatted": "$148.15",
+      "marketCapUsd": 173143377868,
+      "marketCapFormatted": "$173.14B",
+      "volumeFormatted": "$776.7M",
+      "sparkline7d": [
+        40.57,
+        40.67,
+        39.51,
+        39.89,
+        39.61,
+        40.21,
+        38.49
       ]
     },
     {
@@ -5239,7 +5239,7 @@
       "high52wFormatted": "$98.75",
       "low52wFormatted": "$74.41",
       "athFormatted": "$98.75",
-      "marketCapUsd": 172482441773,
+      "marketCapUsd": 172482433410,
       "marketCapFormatted": "$172.48B",
       "volumeFormatted": "$1.40B",
       "sparkline7d": [
@@ -5270,7 +5270,7 @@
       "high52wFormatted": "$721.22",
       "low52wFormatted": "$458.92",
       "athFormatted": "$721.22",
-      "marketCapUsd": 167903828650,
+      "marketCapUsd": 167897584657,
       "marketCapFormatted": "$167.90B",
       "volumeFormatted": "$1.03B",
       "sparkline7d": [
@@ -5301,7 +5301,7 @@
       "high52wFormatted": "$315.99",
       "low52wFormatted": "$219.98",
       "athFormatted": "$315.99",
-      "marketCapUsd": 167531079715,
+      "marketCapUsd": 167531088429,
       "marketCapFormatted": "$167.53B",
       "volumeFormatted": "$1.54B",
       "sparkline7d": [
@@ -5332,7 +5332,7 @@
       "high52wFormatted": "$242.80",
       "low52wFormatted": "$160.93",
       "athFormatted": "$296.02",
-      "marketCapUsd": 164042284507,
+      "marketCapUsd": 164042280653,
       "marketCapFormatted": "$164.04B",
       "volumeFormatted": "$1.27B",
       "sparkline7d": [
@@ -5363,7 +5363,7 @@
       "high52wFormatted": "$738.01",
       "low52wFormatted": "$225.19",
       "athFormatted": "$745.61",
-      "marketCapUsd": 162914498662,
+      "marketCapUsd": 162914500692,
       "marketCapFormatted": "$162.91B",
       "volumeFormatted": "$6.56B",
       "sparkline7d": [
@@ -5394,7 +5394,7 @@
       "high52wFormatted": "$114.53",
       "low52wFormatted": "$83.96",
       "athFormatted": "$114.53",
-      "marketCapUsd": 160138991924,
+      "marketCapUsd": 160138991411,
       "marketCapFormatted": "$160.14B",
       "volumeFormatted": "$1.90B",
       "sparkline7d": [
@@ -5425,7 +5425,7 @@
       "high52wFormatted": "$29.44",
       "low52wFormatted": "$19.89",
       "athFormatted": "$45.24",
-      "marketCapUsd": 159115508807,
+      "marketCapUsd": 159115512861,
       "marketCapFormatted": "$159.12B",
       "volumeFormatted": "$2.23B",
       "sparkline7d": [
@@ -5456,8 +5456,8 @@
       "high52wFormatted": "$15.05",
       "low52wFormatted": "$10.44",
       "athFormatted": "$21.41",
-      "marketCapUsd": 156922266110,
-      "marketCapFormatted": "$156.92B",
+      "marketCapUsd": 158187515963,
+      "marketCapFormatted": "$158.19B",
       "volumeFormatted": "$74.7M",
       "sparkline7d": [
         11.17,
@@ -5487,7 +5487,7 @@
       "high52wFormatted": "$329.88",
       "low52wFormatted": "$70.69",
       "athFormatted": "$329.88",
-      "marketCapUsd": 153860640013,
+      "marketCapUsd": 153860639459,
       "marketCapFormatted": "$153.86B",
       "volumeFormatted": "$6.27B",
       "sparkline7d": [
@@ -5518,7 +5518,7 @@
       "high52wFormatted": "$154.28",
       "low52wFormatted": "$90.75",
       "athFormatted": "$154.28",
-      "marketCapUsd": 153478900911,
+      "marketCapUsd": 153478898393,
       "marketCapFormatted": "$153.48B",
       "volumeFormatted": "$2.27B",
       "sparkline7d": [
@@ -5549,7 +5549,7 @@
       "high52wFormatted": "$170.00",
       "low52wFormatted": "$122.78",
       "athFormatted": "$170.00",
-      "marketCapUsd": 153190974095,
+      "marketCapUsd": 153190964717,
       "marketCapFormatted": "$153.19B",
       "volumeFormatted": "$2.08B",
       "sparkline7d": [
@@ -5580,8 +5580,8 @@
       "high52wFormatted": "$28.65",
       "low52wFormatted": "$19.32",
       "athFormatted": "$31.48",
-      "marketCapUsd": 148746207233,
-      "marketCapFormatted": "$148.75B",
+      "marketCapUsd": 149773054818,
+      "marketCapFormatted": "$149.77B",
       "volumeFormatted": "$108.6M",
       "sparkline7d": [
         25.34,
@@ -5611,8 +5611,8 @@
       "high52wFormatted": "$86.60",
       "low52wFormatted": "$62.43",
       "athFormatted": "$136.08",
-      "marketCapUsd": 147879384806,
-      "marketCapFormatted": "$147.88B",
+      "marketCapUsd": 149240775035,
+      "marketCapFormatted": "$149.24B",
       "volumeFormatted": "$121.1M",
       "sparkline7d": [
         76.9,
@@ -5626,9 +5626,9 @@
     }
   ],
   "_meta": {
-    "btcPrice": 46710.82,
-    "btcChgPct": 5.03,
-    "usdInr": 92.295,
+    "btcPrice": 47147.24,
+    "btcChgPct": 6,
+    "usdInr": 92.31,
     "sources": [
       "Alternative.me",
       "CoinGecko",
