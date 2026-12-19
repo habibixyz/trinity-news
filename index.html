@@ -90,8 +90,8 @@
   <!-- Main Stylesheet (root-absolute + automatic retry fallback) -->
 
 
-  <link id="trinityMainStylesheet" rel="stylesheet" href="/styles/main.css?v=37.6"
-    onerror="if(!this.dataset.retried){this.dataset.retried='1';this.href='/styles/main.css?v=37.6&amp;t='+Date.now();}">
+  <link id="trinityMainStylesheet" rel="stylesheet" href="/styles/main.css?v=37.7"
+    onerror="if(!this.dataset.retried){this.dataset.retried='1';this.href='/styles/main.css?v=37.7&amp;t='+Date.now();}">
   <link rel="icon" type="image/svg+xml" href="/assets/trinity9-mark.svg">
 
   <!-- Vercel Web Analytics -->
@@ -127,10 +127,11 @@
   <header class="topbar" id="siteTopbar">
     <!-- Hamburger (mobile only) -->
     <button class="topbar-hamburger" id="sidebarToggleBtn" aria-label="Toggle sidebar" title="Toggle sidebar">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-        <line x1="3" y1="6" x2="21" y2="6" />
-        <line x1="3" y1="12" x2="21" y2="12" />
-        <line x1="3" y1="18" x2="21" y2="18" />
+      <svg class="anim-ico anim-ico-menu" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+        stroke-width="2.5">
+        <line class="ico-bar-1" x1="3" y1="6" x2="21" y2="6" />
+        <line class="ico-bar-2" x1="3" y1="12" x2="21" y2="12" />
+        <line class="ico-bar-3" x1="3" y1="18" x2="21" y2="18" />
       </svg>
     </button>
 
@@ -160,28 +161,32 @@
     <!-- Right actions: Clean, essential utilities only -->
     <div class="topbar-actions">
       <a href="#/search" class="topbar-btn" id="openSearchBtn" title="Search (⌘K)" aria-label="Search">
-        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+        <svg class="anim-ico anim-ico-search" width="13" height="13" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2.5">
           <circle cx="11" cy="11" r="8" />
           <path d="m21 21-4.3-4.3" />
         </svg>
       </a>
 
       <button class="topbar-btn" id="themeToggleBtn" title="Toggle Theme (Dark / Light)" aria-label="Toggle Theme">
-        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <svg class="anim-ico anim-ico-moon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          stroke-width="2">
           <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
         </svg>
       </button>
 
       <a href="#/saved" class="topbar-btn topbar-bookmark" id="openBookmarksBtn" title="Saved Bookmarks"
         aria-label="Saved Bookmarks">
-        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <svg class="anim-ico anim-ico-bookmark" width="13" height="13" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2">
           <path d="m19 21-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
         </svg>
         <span class="badge-count" id="bookmarkCountBadge" style="display:none;">0</span>
       </a>
 
       <a href="#/settings" class="topbar-btn" title="Settings" aria-label="Settings">
-        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <svg class="anim-ico anim-ico-gear" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          stroke-width="2">
           <circle cx="12" cy="12" r="3" />
           <path
             d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0 2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" />
@@ -216,16 +221,18 @@
         <div class="sidebar-nav-label">News Desks</div>
 
         <a href="#/" class="sidebar-link" data-route="home">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <svg class="anim-ico anim-ico-home" width="14" height="14" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2">
             <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
-            <polyline points="9 22 9 12 15 12 15 22" />
+            <polyline class="ico-stroke" pathLength="100" points="9 22 9 12 15 12 15 22" />
           </svg>
           <span>Top News &amp; Home</span>
         </a>
 
         <a href="#/trending" class="sidebar-link" data-route="trending">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
+          <svg class="anim-ico anim-ico-bolt" width="14" height="14" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2">
+            <path class="ico-stroke" pathLength="100" d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
           </svg>
           <span>Breaking &amp; Trending</span>
           <span class="sidebar-link-badge green">LIVE</span>
@@ -269,43 +276,49 @@
         <div class="sidebar-nav-label">Markets &amp; Tools</div>
 
         <a href="#/charts" class="sidebar-link" data-route="charts">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <polyline points="22 7 13.5 15.5 8.5 10.5 2 17" />
-            <polyline points="16 7 22 7 22 13" />
+          <svg class="anim-ico anim-ico-chart" width="14" height="14" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2">
+            <polyline class="ico-stroke" pathLength="100" points="22 7 13.5 15.5 8.5 10.5 2 17" />
+            <polyline class="ico-head" points="16 7 22 7 22 13" />
           </svg>
           <span>Markets &amp; Charts</span>
           <span class="sidebar-link-badge blue">LIVE</span>
         </a>
 
         <a href="#/data" class="sidebar-link" data-route="data">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <svg class="anim-ico anim-ico-globe" width="14" height="14" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2">
             <circle cx="12" cy="12" r="10" />
             <line x1="2" y1="12" x2="22" y2="12" />
-            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+            <path class="ico-spin"
+              d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
           </svg>
           <span>World Money Flow &amp; Data</span>
           <span class="sidebar-link-badge green">LIVE</span>
         </a>
 
         <a href="#/wealth" class="sidebar-link" data-route="wealth">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+          <svg class="anim-ico anim-ico-wealth" width="14" height="14" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2">
+            <path class="ico-stroke" pathLength="100" d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
           </svg>
           <span>Real Wealth &amp; Morning Card</span>
           <span class="sidebar-link-badge green">NEW</span>
         </a>
 
         <a href="/sensex.html" class="sidebar-link">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M3 17l6-6 4 4 8-8" />
-            <path d="M17 7h4v4" />
+          <svg class="anim-ico anim-ico-chart" width="14" height="14" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2">
+            <path class="ico-stroke" pathLength="100" d="M3 17l6-6 4 4 8-8" />
+            <path class="ico-head" d="M17 7h4v4" />
           </svg>
           <span>BSE SENSEX Live</span>
           <span class="sidebar-link-badge green">LIVE</span>
         </a>
 
         <a href="#/calendar" class="sidebar-link" data-route="calendar">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <svg class="anim-ico anim-ico-pop" width="14" height="14" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2">
             <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
             <line x1="16" y1="2" x2="16" y2="6" />
             <line x1="8" y1="2" x2="8" y2="6" />
@@ -315,7 +328,8 @@
         </a>
 
         <a href="#/briefing" class="sidebar-link" data-route="briefing">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <svg class="anim-ico anim-ico-pop" width="14" height="14" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2">
             <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
             <polyline points="14 2 14 8 20 8" />
             <line x1="16" y1="13" x2="8" y2="13" />
@@ -325,17 +339,19 @@
         </a>
 
         <a href="#/quant" class="sidebar-link" data-route="quant">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <svg class="anim-ico anim-ico-chart" width="14" height="14" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2">
             <path d="M3 3v18h18" />
-            <path d="M18 9l-5 5-2-2-4 4" />
-            <circle cx="18" cy="9" r="1.5" fill="currentColor" />
+            <path class="ico-stroke" pathLength="100" d="M18 9l-5 5-2-2-4 4" />
+            <circle class="ico-head" cx="18" cy="9" r="1.5" fill="currentColor" />
           </svg>
           <span>Risk &amp; Research</span>
           <span class="sidebar-link-badge gold">PRO</span>
         </a>
 
         <a href="#/terminal" class="sidebar-link" data-route="terminal">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <svg class="anim-ico anim-ico-pulse" width="14" height="14" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2">
             <circle cx="12" cy="12" r="10" />
             <path d="m10 15 5-3-5-3v6z" />
             <path d="M2 12h2" />
@@ -352,14 +368,16 @@
         <div class="sidebar-nav-label">Workspace</div>
 
         <a href="#/saved" class="sidebar-link" data-route="saved">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <svg class="anim-ico anim-ico-bookmark" width="14" height="14" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2">
             <path d="m19 21-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
           </svg>
           <span>Watchlist &amp; Saved</span>
         </a>
 
         <a href="#/about" class="sidebar-link" data-route="about">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <svg class="anim-ico anim-ico-pop" width="14" height="14" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2">
             <circle cx="12" cy="12" r="10" />
             <line x1="12" y1="16" x2="12" y2="12" />
             <line x1="12" y1="8" x2="12.01" y2="8" />
@@ -368,7 +386,8 @@
         </a>
 
         <a href="#/labs" class="sidebar-link" data-route="labs">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <svg class="anim-ico anim-ico-pop" width="14" height="14" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2">
             <polyline points="16 18 22 12 16 6" />
             <polyline points="8 6 2 12 8 18" />
           </svg>
@@ -1356,48 +1375,49 @@
   <nav class="mobile-bottom-nav" id="mobileBottomNav" aria-label="Mobile Primary Navigation">
     <a href="#/" class="mobile-nav-item active" data-route="home">
       <span class="mobile-nav-icon">
-        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-          stroke-linecap="round" stroke-linejoin="round">
+        <svg class="anim-ico anim-ico-home" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
-          <polyline points="9 22 9 12 15 12 15 22" />
+          <polyline class="ico-stroke" pathLength="100" points="9 22 9 12 15 12 15 22" />
         </svg>
       </span>
       <span class="mobile-nav-label">Today</span>
     </a>
     <a href="#/charts" class="mobile-nav-item" data-route="charts">
       <span class="mobile-nav-icon">
-        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-          stroke-linecap="round" stroke-linejoin="round">
-          <polyline points="22 7 13.5 15.5 8.5 10.5 2 17" />
-          <polyline points="16 7 22 7 22 13" />
+        <svg class="anim-ico anim-ico-chart" width="19" height="19" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline class="ico-stroke" pathLength="100" points="22 7 13.5 15.5 8.5 10.5 2 17" />
+          <polyline class="ico-head" points="16 7 22 7 22 13" />
         </svg>
       </span>
       <span class="mobile-nav-label">Markets</span>
     </a>
     <a href="#/data" class="mobile-nav-item" data-route="data">
       <span class="mobile-nav-icon">
-        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-          stroke-linecap="round" stroke-linejoin="round">
+        <svg class="anim-ico anim-ico-globe" width="19" height="19" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <circle cx="12" cy="12" r="10" />
           <line x1="2" y1="12" x2="22" y2="12" />
-          <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+          <path class="ico-spin"
+            d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
         </svg>
       </span>
       <span class="mobile-nav-label">Flow</span>
     </a>
     <a href="#/wealth" class="mobile-nav-item" data-route="wealth">
       <span class="mobile-nav-icon">
-        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-          stroke-linecap="round" stroke-linejoin="round">
-          <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+        <svg class="anim-ico anim-ico-wealth" width="19" height="19" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path class="ico-stroke" pathLength="100" d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
         </svg>
       </span>
       <span class="mobile-nav-label">Wealth</span>
     </a>
     <a href="#/terminal" class="mobile-nav-item" data-route="terminal">
       <span class="mobile-nav-icon">
-        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-          stroke-linecap="round" stroke-linejoin="round">
+        <svg class="anim-ico anim-ico-search" width="19" height="19" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <circle cx="11" cy="11" r="8" />
           <path d="m21 21-4.3-4.3" />
         </svg>

@@ -14870,3 +14870,238 @@ button.oil-stat-card:hover {
     font-size: 0.72rem;
   }
 }
+
+
+/* ============================================================================
+   Playful SVG Micro-Animations (60fps GPU Transforms & Stroke-Draw)
+   ============================================================================ */
+.anim-ico {
+  transform-origin: center;
+  transform-box: fill-box;
+  transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+  overflow: visible;
+}
+
+.anim-ico .ico-stroke,
+.anim-ico .ico-head,
+.anim-ico .ico-spin,
+.anim-ico .ico-bar-1,
+.anim-ico .ico-bar-2,
+.anim-ico .ico-bar-3 {
+  transform-origin: center;
+  transform-box: fill-box;
+}
+
+/* Tactile press feedback on tap/click */
+.topbar-btn:active .anim-ico,
+.topbar-hamburger:active .anim-ico,
+.mobile-nav-item:active .anim-ico {
+  transform: scale(0.84);
+}
+
+/* Brand radar pulse on hover */
+.topbar-brand:hover .trinity-brand-mark circle {
+  animation: icoRadarPulse 0.7s ease-in-out;
+}
+
+/* Hamburger bars stagger */
+.topbar-hamburger:hover .ico-bar-1 {
+  transform: translateX(2px);
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.topbar-hamburger:hover .ico-bar-2 {
+  transform: scaleX(0.75);
+  transition: transform 0.22s 0.04s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.topbar-hamburger:hover .ico-bar-3 {
+  transform: translateX(2px);
+  transition: transform 0.2s 0.08s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Trigger cute animations on active mobile tab OR desktop hover/active link */
+.mobile-nav-item.active .mobile-nav-icon {
+  animation: navPillBounce 0.42s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.mobile-nav-item.active .anim-ico-home,
+.sidebar-link:hover .anim-ico-home,
+.sidebar-link.active .anim-ico-home {
+  animation: icoHomeHop 0.48s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.mobile-nav-item.active .anim-ico-home .ico-stroke,
+.sidebar-link:hover .anim-ico-home .ico-stroke {
+  stroke-dasharray: 100;
+  animation: icoStrokeDraw 0.48s ease-out;
+}
+
+.mobile-nav-item.active .anim-ico-chart .ico-stroke,
+.sidebar-link:hover .anim-ico-chart .ico-stroke,
+.sidebar-link.active .anim-ico-chart .ico-stroke {
+  stroke-dasharray: 100;
+  animation: icoStrokeDraw 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mobile-nav-item.active .anim-ico-chart .ico-head,
+.sidebar-link:hover .anim-ico-chart .ico-head {
+  animation: icoHeadPop 0.48s 0.12s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.mobile-nav-item.active .anim-ico-globe,
+.sidebar-link:hover .anim-ico-globe,
+.sidebar-link.active .anim-ico-globe {
+  animation: icoGlobeNudge 0.65s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.mobile-nav-item.active .anim-ico-globe .ico-spin,
+.sidebar-link:hover .anim-ico-globe .ico-spin {
+  animation: icoGlobeFlip 0.65s ease-out;
+}
+
+.mobile-nav-item.active .anim-ico-wealth,
+.sidebar-link:hover .anim-ico-wealth,
+.sidebar-link.active .anim-ico-wealth {
+  animation: icoCoinWiggle 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.mobile-nav-item.active .anim-ico-wealth .ico-stroke,
+.sidebar-link:hover .anim-ico-wealth .ico-stroke {
+  stroke-dasharray: 100;
+  animation: icoStrokeDraw 0.52s ease-out;
+}
+
+.mobile-nav-item.active .anim-ico-search,
+.topbar-btn:hover .anim-ico-search,
+.sidebar-link:hover .anim-ico-search {
+  animation: icoSearchPeek 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.sidebar-link:hover .anim-ico-bolt,
+.sidebar-link.active .anim-ico-bolt {
+  animation: icoBoltZap 0.48s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.topbar-btn:hover .anim-ico-bookmark,
+.sidebar-link:hover .anim-ico-bookmark,
+.sidebar-link.active .anim-ico-bookmark {
+  animation: icoBookmarkHop 0.46s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.topbar-btn:hover .anim-ico-gear {
+  transform: rotate(90deg);
+}
+
+.topbar-btn:hover .anim-ico-moon {
+  animation: icoMoonRock 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+body.theme-dark #themeToggleBtn .anim-ico-moon {
+  animation: icoMoonToDark 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+body.theme-light #themeToggleBtn .anim-ico-moon {
+  animation: icoMoonToLight 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.sidebar-link:hover .anim-ico-pop,
+.sidebar-link:hover .anim-ico-pulse {
+  animation: icoHomeHop 0.42s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes navPillBounce {
+  0%   { transform: scale(0.86); }
+  55%  { transform: scale(1.08); }
+  100% { transform: scale(1); }
+}
+
+@keyframes icoStrokeDraw {
+  0%   { stroke-dashoffset: 100; }
+  100% { stroke-dashoffset: 0; }
+}
+
+@keyframes icoHomeHop {
+  0%   { transform: translateY(0) scale(1); }
+  40%  { transform: translateY(-3px) scale(1.14); }
+  75%  { transform: translateY(1px) scale(0.96); }
+  100% { transform: translateY(0) scale(1); }
+}
+
+@keyframes icoHeadPop {
+  0%   { transform: scale(0.6); opacity: 0.4; }
+  60%  { transform: scale(1.22); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes icoGlobeNudge {
+  0%   { transform: rotate(0deg) scale(1); }
+  45%  { transform: rotate(22deg) scale(1.12); }
+  80%  { transform: rotate(-6deg) scale(0.98); }
+  100% { transform: rotate(0deg) scale(1); }
+}
+
+@keyframes icoGlobeFlip {
+  0%   { transform: scaleX(1); }
+  50%  { transform: scaleX(0.35); }
+  100% { transform: scaleX(1); }
+}
+
+@keyframes icoCoinWiggle {
+  0%   { transform: rotate(0deg) scale(1); }
+  30%  { transform: rotate(-14deg) scale(1.15); }
+  65%  { transform: rotate(10deg) scale(1.06); }
+  100% { transform: rotate(0deg) scale(1); }
+}
+
+@keyframes icoSearchPeek {
+  0%   { transform: rotate(0deg) scale(1); }
+  40%  { transform: rotate(-18deg) scale(1.15); }
+  75%  { transform: rotate(6deg) scale(0.98); }
+  100% { transform: rotate(0deg) scale(1); }
+}
+
+@keyframes icoBoltZap {
+  0%   { transform: scale(1) translateY(0); }
+  35%  { transform: scale(1.2) translateY(-2px) rotate(-6deg); }
+  70%  { transform: scale(0.95) translateY(1px); }
+  100% { transform: scale(1) translateY(0); }
+}
+
+@keyframes icoBookmarkHop {
+  0%   { transform: translateY(0) scaleY(1); }
+  45%  { transform: translateY(-3px) scaleY(1.14); }
+  80%  { transform: translateY(1px) scaleY(0.96); }
+  100% { transform: translateY(0) scaleY(1); }
+}
+
+@keyframes icoMoonRock {
+  0%   { transform: rotate(0deg); }
+  45%  { transform: rotate(-24deg) scale(1.12); }
+  80%  { transform: rotate(10deg); }
+  100% { transform: rotate(0deg) scale(1); }
+}
+
+@keyframes icoMoonToDark {
+  0%   { transform: rotate(-45deg) scale(0.85); }
+  60%  { transform: rotate(12deg) scale(1.12); }
+  100% { transform: rotate(0deg) scale(1); }
+}
+
+@keyframes icoMoonToLight {
+  0%   { transform: rotate(45deg) scale(0.85); }
+  60%  { transform: rotate(-12deg) scale(1.12); }
+  100% { transform: rotate(0deg) scale(1); }
+}
+
+@keyframes icoRadarPulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50%      { transform: scale(1.25); opacity: 0.75; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-ico,
+  .anim-ico *,
+  .mobile-nav-item.active .mobile-nav-icon {
+    animation: none !important;
+    transition: none !important;
+  }
+}
