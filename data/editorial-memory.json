@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-18T21:26:56.998Z",
-  "totalCycles": 8,
+  "updatedAt": "2026-12-19T02:56:18.270Z",
+  "totalCycles": 9,
   "globalLessons": [
     "Always separate reported facts from analytical implication (\"Why It Matters\") and avoid repeating the headline across three paragraphs.",
     "Name the specific filing, central bank statement, exchange notice, or brokerage firm behind every numerical or forecast claim.",
@@ -31,40 +31,41 @@
   },
   "deskStats": {
     "trending": {
-      "approved": 8,
+      "approved": 9,
       "revised": 2,
-      "held": 3,
-      "scoreSamples": 13,
-      "avgFactual": 9.54,
-      "avgValueAdd": 8.31,
-      "avgClarity": 9.24,
+      "held": 4,
+      "scoreSamples": 15,
+      "avgFactual": 9.27,
+      "avgValueAdd": 8.07,
+      "avgClarity": 9.07,
       "recentHoldReasons": [
+        "Chief Editor AI pass held story (The source text is fundamentally anecdotal, relying on anonymous, unsourced claims without verifiable compa",
         "Chief Editor AI pass held story (This is a corporate press release/media scheduling announcement for tech conferences, lacking material fina",
         "Thin body (192 words < 250 minimum)",
         "Thin body (239 words < 250 minimum)"
       ]
     },
     "ai-and-frontier-tech": {
-      "approved": 9,
+      "approved": 11,
       "revised": 5,
       "held": 2,
-      "scoreSamples": 16,
-      "avgFactual": 9.69,
-      "avgValueAdd": 8.63,
-      "avgClarity": 9.63,
+      "scoreSamples": 18,
+      "avgFactual": 9.73,
+      "avgValueAdd": 8.67,
+      "avgClarity": 9.67,
       "recentHoldReasons": [
         "Thin body (229 words < 250 minimum)",
         "Thin body (226 words < 250 minimum)"
       ]
     },
     "stocks-and-equities": {
-      "approved": 5,
+      "approved": 7,
       "revised": 1,
       "held": 6,
-      "scoreSamples": 12,
-      "avgFactual": 9,
-      "avgValueAdd": 7.58,
-      "avgClarity": 8.92,
+      "scoreSamples": 14,
+      "avgFactual": 9.15,
+      "avgValueAdd": 7.78,
+      "avgClarity": 9.07,
       "recentHoldReasons": [
         "Claim figure(s) lack local entity-matched support in source/telemetry: 1.46%",
         "Chief Editor AI pass held story (The source filing lacks any financial data, earnings metrics, valuation multiples, broker notes, or specifi",
@@ -88,13 +89,13 @@
       ]
     },
     "indian-markets": {
-      "approved": 9,
+      "approved": 11,
       "revised": 2,
       "held": 5,
-      "scoreSamples": 16,
-      "avgFactual": 9.07,
-      "avgValueAdd": 7.95,
-      "avgClarity": 9.07,
+      "scoreSamples": 18,
+      "avgFactual": 9.17,
+      "avgValueAdd": 8.06,
+      "avgClarity": 9.17,
       "recentHoldReasons": [
         "Chief Editor AI pass held story (This is a real estate consumer dispute story from West Bengal, which completely violates the Indian Markets",
         "Chief Editor AI pass held story (Desk standard violation: The draft lacks any structural anchoring to BSE/NSE moves, SEBI/RBI policy, INR be",
@@ -104,13 +105,13 @@
       ]
     },
     "crypto-and-digital-assets": {
-      "approved": 12,
+      "approved": 14,
       "revised": 1,
       "held": 1,
-      "scoreSamples": 14,
+      "scoreSamples": 16,
       "avgFactual": 9.94,
       "avgValueAdd": 9.06,
-      "avgClarity": 9.86,
+      "avgClarity": 9.88,
       "recentHoldReasons": [
         "Claim figure(s) lack local entity-matched support in source/telemetry: $1.74"
       ]
@@ -247,16 +248,16 @@
   },
   "sourceStats": {
     "livemint.com": {
-      "approved": 16,
+      "approved": 21,
       "revised": 3,
       "held": 7,
-      "lastSeenAt": "2026-12-18T21:26:56.998Z"
+      "lastSeenAt": "2026-12-19T02:56:18.269Z"
     },
     "techcrunch.com": {
-      "approved": 11,
+      "approved": 13,
       "revised": 4,
-      "held": 1,
-      "lastSeenAt": "2026-12-18T21:26:56.998Z"
+      "held": 2,
+      "lastSeenAt": "2026-12-19T02:56:18.269Z"
     },
     "news18.com": {
       "approved": 10,
@@ -265,10 +266,10 @@
       "lastSeenAt": "2026-12-18T11:52:10.039Z"
     },
     "cointelegraph.com": {
-      "approved": 7,
+      "approved": 8,
       "revised": 1,
       "held": 1,
-      "lastSeenAt": "2026-12-18T21:26:56.998Z"
+      "lastSeenAt": "2026-12-19T02:56:18.269Z"
     },
     "marketwatch.com": {
       "approved": 1,
@@ -295,10 +296,10 @@
       "lastSeenAt": "2026-12-18T11:52:10.039Z"
     },
     "decrypt.co": {
-      "approved": 5,
+      "approved": 6,
       "revised": 0,
       "held": 0,
-      "lastSeenAt": "2026-12-17T21:40:57.390Z"
+      "lastSeenAt": "2026-12-19T02:56:18.269Z"
     },
     "ecb.europa.eu": {
       "approved": 2,
@@ -422,6 +423,12 @@
     }
   },
   "recentRuns": [
+    {
+      "at": "2026-12-19T02:56:18.270Z",
+      "published": 9,
+      "revised": 0,
+      "held": 1
+    },
     {
       "at": "2026-12-18T21:26:56.998Z",
       "published": 6,

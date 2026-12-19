@@ -2,6 +2,105 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://www.trinity9.online/news/anthropic-crosses-2-trillion-ahead-of-nasdaq-100-inclusion.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-19T02:55:12.100Z</news:publication_date>
+      <news:title>Anthropic Crosses $2 Trillion Ahead of Nasdaq-100 Inclusion</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/openai-launches-live-video-chat-and-screen-sharing-in-chatgpt.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-18T16:00:00.000Z</news:publication_date>
+      <news:title>OpenAI Launches Live Video Chat and Screen Sharing in ChatGPT</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/indias-deep-tech-funding-gap-pushes-founders-toward-us-markets.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-18T01:02:00.000Z</news:publication_date>
+      <news:title>India&apos;s Deep Tech Funding Gap Pushes Founders Toward U.S. Markets</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/gold-slides-toward-second-weekly-loss-as-hawkish-fed-stirs-caution.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-19T02:55:27.772Z</news:publication_date>
+      <news:title>Gold Slides Toward Second Weekly Loss as Hawkish Fed Stirs Caution</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/palmer-square-and-jpmorgan-launch-first-us-hybrid-clo.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-19T02:55:27.772Z</news:publication_date>
+      <news:title>Palmer Square and JPMorgan Launch First US Hybrid CLO</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/west-bengal-couple-wins-full-refund-after-4-year-bungalow-delay.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-19T02:55:38.510Z</news:publication_date>
+      <news:title>West Bengal Couple Wins Full Refund After 4-Year Bungalow Delay</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/itat-rejects-automatic-penalties-under-indias-black-money-act.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-19T02:55:38.510Z</news:publication_date>
+      <news:title>ITAT Rejects Automatic Penalties Under India&apos;s Black Money Act</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/crypto-thefts-top-record-10-billion-in-2026-as-north-korea-targets-rich-wal.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-18T21:36:02.000Z</news:publication_date>
+      <news:title>Crypto Thefts Top Record $10 Billion in 2026 as North Korea Targets Rich Wallets</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/texas-approves-new-grid-fees-for-bitcoin-miners-and-ai-centers.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-18T21:09:22.000Z</news:publication_date>
+      <news:title>Texas Approves New Grid Fees for Bitcoin Miners and AI Centers</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://www.trinity9.online/news/wall-street-targets-1-trillion-for-anthropic-as-safety-clashes.html</loc>
     <news:news>
       <news:publication>
@@ -772,50 +871,6 @@
     </news:news>
   </url>
   <url>
-    <loc>https://www.trinity9.online/news/fintech-vc-ribbit-capital-eyes-15-billion-across-three-new-funds.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-16T22:40:04.000Z</news:publication_date>
-      <news:title>Fintech VC Ribbit Capital Eyes $1.5 Billion Across Three New Funds</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/tesla-applies-for-driverless-testing-permit-in-california.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-16T22:30:49.000Z</news:publication_date>
-      <news:title>Tesla Applies for Driverless Testing Permit in California</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/us-commerce-secretary-howard-lutnick-faces-senate-hearing-on-nvidia-export.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-17T02:23:09.000Z</news:publication_date>
-      <news:title>US Commerce Secretary Howard Lutnick Faces Senate Hearing on Nvidia Export Controls</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/google-launches-titanium-its-first-dedicated-cybersecurity-frontier-model.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-16T22:01:11.000Z</news:publication_date>
-      <news:title>Google Launches Titanium, Its First Dedicated Cybersecurity Frontier Model</news:title>
-    </news:news>
-  </url>
-  <url>
     <loc>https://www.trinity9.online/news/microsoft-and-amazon-join-white-house-ai-pact-amid-critical-infrastructure.html</loc>
     <news:news>
       <news:publication>
@@ -857,17 +912,6 @@
       </news:publication>
       <news:publication_date>2026-12-17T05:14:29.000Z</news:publication_date>
       <news:title>Ethereum Researcher Justin Drake Warns Tornado Cash Users to Withdraw Funds</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/sec-staff-clarifies-rules-for-certain-defi-lending-pools.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-17T00:44:15.000Z</news:publication_date>
-      <news:title>SEC Staff Clarifies Rules for Certain DeFi Lending Pools</news:title>
     </news:news>
   </url>
   <url>
@@ -915,17 +959,6 @@
     </news:news>
   </url>
   <url>
-    <loc>https://www.trinity9.online/news/scout-patents-emergency-systems-for-dead-high-voltage-batteries.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-16T23:30:00.000Z</news:publication_date>
-      <news:title>Scout Patents Emergency Systems for Dead High-Voltage Batteries</news:title>
-    </news:news>
-  </url>
-  <url>
     <loc>https://www.trinity9.online/news/google-to-let-schools-disable-ai-features-after-1b-settlement.html</loc>
     <news:news>
       <news:publication>
@@ -934,94 +967,6 @@
       </news:publication>
       <news:publication_date>2026-12-17T08:24:53.064Z</news:publication_date>
       <news:title>Google to Let Schools Disable AI Features After $1B Settlement</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/micron-soars-75-after-85b-apple-deal-for-us-made-5g-modem-memory.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-16T23:24:05.309Z</news:publication_date>
-      <news:title>Micron Soars 7.5% After $8.5B Apple Deal for US-Made 5G Modem Memory</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/apple-and-micron-seal-85-billion-us-chip-deal.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-16T23:24:07.425Z</news:publication_date>
-      <news:title>Apple and Micron Seal $8.5 Billion US Chip Deal</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/ai-fintech-ramp-hits-78-billion-valuation-in-massive-funding-round.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-16T23:24:09.714Z</news:publication_date>
-      <news:title>AI Fintech Ramp Hits $78 Billion Valuation in Massive Funding Round</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/schwab-strategist-bitcoin-miners-might-return-to-mining-as-ai-economics-shi.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-16T21:44:46.000Z</news:publication_date>
-      <news:title>Schwab Strategist: Bitcoin Miners Might Return to Mining as AI Economics Shift</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/modi-leads-global-south-voice-at-g20-as-consensus-breaks.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-16T22:38:35.000Z</news:publication_date>
-      <news:title>Modi leads Global South voice at G20 as consensus breaks</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/us-supreme-court-agrees-to-review-83m-carroll-defamation-case-against-trump.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-16T21:50:42.000Z</news:publication_date>
-      <news:title>US Supreme Court Agrees to Review $83M Carroll Defamation Case Against Trump</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/micro-reveals-microverdi-a-tiny-retro-electric-suv.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-16T22:30:00.000Z</news:publication_date>
-      <news:title>Micro Reveals Microverdi: A Tiny Retro Electric SUV</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/bits-pilani-wilp-and-hcltech-launch-new-btech-programs.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-16T23:26:46.059Z</news:publication_date>
-      <news:title>BITS Pilani WILP and HCLTech Launch New B.Tech Programs</news:title>
     </news:news>
   </url>
 </urlset>
