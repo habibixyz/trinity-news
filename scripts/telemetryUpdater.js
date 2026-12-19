@@ -539,20 +539,27 @@ export function resolveYahooChartSymbol(symbol = '') {
 export async function fetchLiveChartSeries(symbol, timeframe = '1M') {
   const yahooSym = resolveYahooChartSymbol(symbol);
   const tf = String(timeframe || '1M').toUpperCase();
-  let range = '1mo', interval = '1d', formatType = 'date';
-  if (tf === '24H' || tf === '1D' || tf === '1H') {
-    range = '1d'; interval = '15m'; formatType = 'time';
+  const is24h = (tf === '24H' || tf === '1D' || tf === '1H');
+  let range = '3mo', interval = '1d', formatType = 'date';
+  if (is24h) {
+    // Use 2d/15m (96-bar rolling 24h) so crypto at 00:xx UTC or stocks at market open always have full candles
+    range = '2d'; interval = '15m'; formatType = 'time';
   } else if (tf === '7D' || tf === '1W') {
-    range = '5d'; interval = '1h'; formatType = 'datetime';
+    range = '5d'; interval = '30m'; formatType = 'datetime';
   } else if (tf === '1Y') {
-    range = '1y'; interval = '1wk'; formatType = 'month';
+    range = '1y'; interval = '1d'; formatType = 'date';
   } else if (tf === 'ALL' || tf === '5Y') {
-    range = '5y'; interval = '1mo'; formatType = 'year';
+    range = '5y'; interval = '1wk'; formatType = 'month';
   }
 
-  const data = await fetchJson(`https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(yahooSym)}?range=${range}&interval=${interval}`);
-  const result = data?.chart?.result?.[0];
-  const ts = result?.timestamp || [];
+  let data = await fetchJson(`https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(yahooSym)}?range=${range}&interval=${interval}`);
+  let result = data?.chart?.result?.[0];
+  let ts = result?.timestamp || [];
+  if (is24h && ts.length < 18) {
+    data = await fetchJson(`https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(yahooSym)}?range=5d&interval=15m`);
+    result = data?.chart?.result?.[0];
+    ts = result?.timestamp || [];
+  }
   const q = result?.indicators?.quote?.[0] || {};
   const candles = [];
 
@@ -587,12 +594,14 @@ export async function fetchLiveChartSeries(symbol, timeframe = '1M') {
     });
   }
 
+  const finalCandles = is24h && candles.length > 96 ? candles.slice(-96) : candles;
+
   return {
     symbol: String(symbol || yahooSym).toUpperCase(),
     yahooSymbol: yahooSym,
     timeframe: tf,
     source: 'Yahoo Finance Live OHLC',
-    candles
+    candles: finalCandles
   };
 }
 

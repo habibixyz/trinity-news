@@ -23,10 +23,10 @@ import {
   findTickerBySymbol,
   findPerspectiveBySlugOrId
 } from './newsData.js';
-import { MarketService } from './marketService.js?v=37.3';
+import { MarketService } from './marketService.js?v=37.4';
 import { NewsScraperService } from './newsScraperService.js';
 import { GeminiArticleService } from './geminiArticleService.js';
-import { ChartService } from './chartService.js?v=37.3';
+import { ChartService } from './chartService.js?v=37.6';
 import { audioService } from './audioService.js';
 import { renderWealthAndMorningView } from './wealthPulse.js';
 import { renderQuantLabView } from './quantLab.js?v=37.2';

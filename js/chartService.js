@@ -1,9 +1,62 @@
 /**
  * TRINITY MARKETS — Institutional Financial Chart Engine
- * High-performance HTML5 Canvas rendering for multi-timeframe asset telemetry.
- * Supports: Line/Candlestick OHLC modes, SMA 10/20, RSI (14), Volume Histograms, 
- * Interactive Crosshairs & Hover Tooltips, and Deterministic SVG Sparklines.
+ * Powered by TradingView Lightweight Charts (Apache-2.0) with HTML5 Canvas fallback.
+ * Supports: Candlestick & Area Line modes, SMA 10/20, Volume Histograms,
+ * synced RSI (14) pane, Touch/Pinch & Wheel Zoom, Live OHLC Legend, and SVG Sparklines.
  */
+
+let _lwcLoadPromise = null;
+
+function loadLightweightChartsLib() {
+  if (typeof window === 'undefined' || typeof document === 'undefined') {
+    return Promise.resolve(null);
+  }
+  if (window.LightweightCharts && typeof window.LightweightCharts.createChart === 'function') {
+    return Promise.resolve(window.LightweightCharts);
+  }
+  if (_lwcLoadPromise) return _lwcLoadPromise;
+
+  const urls = [
+    'https://unpkg.com/lightweight-charts@4.2.3/dist/lightweight-charts.standalone.production.js',
+    'https://cdn.jsdelivr.net/npm/lightweight-charts@4.2.3/dist/lightweight-charts.standalone.production.js'
+  ];
+
+  const loadScript = (src) => new Promise((resolve, reject) => {
+    const script = document.createElement('script');
+    script.src = src;
+    script.async = true;
+    const timer = setTimeout(() => {
+      script.remove();
+      reject(new Error('timeout'));
+    }, 6000);
+    script.onload = () => {
+      clearTimeout(timer);
+      if (window.LightweightCharts && typeof window.LightweightCharts.createChart === 'function') {
+        resolve(window.LightweightCharts);
+      } else {
+        reject(new Error('missing_global'));
+      }
+    };
+    script.onerror = () => {
+      clearTimeout(timer);
+      script.remove();
+      reject(new Error('load_error'));
+    };
+    document.head.appendChild(script);
+  });
+
+  _lwcLoadPromise = (async () => {
+    for (const url of urls) {
+      try {
+        return await loadScript(url);
+      } catch { }
+    }
+    _lwcLoadPromise = null;
+    return null;
+  })();
+
+  return _lwcLoadPromise;
+}
 
 export class ChartService {
   constructor() {
@@ -17,9 +70,19 @@ export class ChartService {
     this.ctx = null;
     this.container = null;
     this.tooltipEl = null;
+    this.tvHostEl = null;
+    this.tvLegendEl = null;
+    this.tvStatusEl = null;
+    this.tvChart = null;
+    this.tvRsiChart = null;
+    this.tvMainPaneEl = null;
+    this.tvRsiPaneEl = null;
+    this.tvSeriesMap = {};
+    this._resizeObserver = null;
+    this._barLookup = new Map();
     this.hoverIndex = null;
     this.hoverPos = null;
-    
+
     let savedTheme = 'dark';
     try {
       if (typeof localStorage !== 'undefined') {
@@ -32,12 +95,7 @@ export class ChartService {
   }
 
   /**
-   * Generates a deterministic, crisp SVG Sparkline for CoinGecko/CoinMarketCap style tables
-   * @param {number|string} basePrice 
-   * @param {string} symbol 
-   * @param {boolean} isPositive 
-   * @param {number} width 
-   * @param {number} height 
+   * Generates a crisp SVG Sparkline for CoinGecko/Stocks/Sensex tables
    */
   generateSvgSparkline(basePrice, symbol = 'ASSET', isPositive = true, width = 135, height = 40, realSeries = null) {
     let values = null;
@@ -84,7 +142,7 @@ export class ChartService {
   }
 
   /**
-   * Generates deterministic historical time series for an asset with OHLC & volume
+   * Deterministic fallback series generator (used only if direct caller requests synthetic series)
    */
   generateTimeSeries(basePrice, symbol, timeframe = '1M') {
     const numericBase = parseFloat(String(basePrice).replace(/[^0-9.-]+/g, '')) || 100;
@@ -111,11 +169,6 @@ export class ChartService {
       case '1W':
         points = 56;
         timeIntervalMs = 3 * 60 * 60 * 1000;
-        formatType = 'datetime';
-        break;
-      case '1M':
-        points = 45;
-        timeIntervalMs = 24 * 60 * 60 * 1000;
         formatType = 'date';
         break;
       case '1Y':
@@ -153,7 +206,7 @@ export class ChartService {
 
     const scaleFactor = numericBase / rawWalk[rawWalk.length - 1];
     const series = [];
-    
+
     for (let i = 0; i < points; i++) {
       const timestamp = new Date(now - (points - 1 - i) * timeIntervalMs);
       const close = rawWalk[i] * scaleFactor;
@@ -176,11 +229,9 @@ export class ChartService {
       });
     }
 
-    // Calculate Indicators
     this.calculateSMA(series, 10, 'sma10');
     this.calculateSMA(series, 20, 'sma20');
     this.calculateRSI(series, 14);
-
     return series;
   }
 
@@ -232,20 +283,72 @@ export class ChartService {
     }
   }
 
+  destroy() {
+    if (this._resizeObserver) {
+      try { this._resizeObserver.disconnect(); } catch { }
+      this._resizeObserver = null;
+    }
+    if (this.tvRsiChart) {
+      try { this.tvRsiChart.remove(); } catch { }
+      this.tvRsiChart = null;
+    }
+    if (this.tvChart) {
+      try { this.tvChart.remove(); } catch { }
+      this.tvChart = null;
+    }
+    this.tvSeriesMap = {};
+  }
+
+  setTheme(theme) {
+    this.theme = theme === 'dark' ? 'dark' : 'light';
+    this.drawChart();
+  }
+
+  draw() {
+    try {
+      const stored = typeof localStorage !== 'undefined' ? localStorage.getItem('trinity_theme') : null;
+      if (stored === 'dark' || stored === 'light') {
+        this.theme = stored;
+      }
+    } catch {}
+    this.drawChart();
+  }
+
   mount(containerId, asset, initialTimeframe = '1M') {
     this.container = typeof containerId === 'string' ? document.getElementById(containerId) : containerId;
     if (!this.container) return;
 
+    this.destroy();
     this.activeTimeframe = initialTimeframe;
     this.currentAsset = asset;
-    this.theme = localStorage.getItem('trinity_theme') || 'dark';
+    try {
+      this.theme = localStorage.getItem('trinity_theme') || this.theme || 'dark';
+    } catch {}
 
     this.renderContainerStructure();
     this.updateChart();
 
-    if (!this.resizeHandler) {
-      this.resizeHandler = () => this.drawChart();
+    if (!this.resizeHandler && typeof window !== 'undefined') {
+      this.resizeHandler = () => this._resizeActiveChart();
       window.addEventListener('resize', this.resizeHandler);
+    }
+  }
+
+  _resizeActiveChart() {
+    if (this.tvChart && this.tvMainPaneEl) {
+      const w = this.tvHostEl?.clientWidth || this.tvMainPaneEl.clientWidth;
+      const mainH = this.tvMainPaneEl.clientHeight;
+      if (w > 40 && mainH > 40) {
+        this.tvChart.applyOptions({ width: w, height: mainH });
+      }
+      if (this.tvRsiChart && this.tvRsiPaneEl && this.tvRsiPaneEl.style.display !== 'none') {
+        const rsiH = this.tvRsiPaneEl.clientHeight;
+        if (w > 40 && rsiH > 30) {
+          this.tvRsiChart.applyOptions({ width: w, height: rsiH });
+        }
+      }
+    } else if (this.canvas && this.currentData?.length) {
+      this._drawFallbackCanvas();
     }
   }
 
@@ -260,41 +363,60 @@ export class ChartService {
             <button class="tf-btn ${this.activeTimeframe === '1Y' ? 'active' : ''}" data-tf="1Y">1Y</button>
             <button class="tf-btn ${this.activeTimeframe === 'ALL' || this.activeTimeframe === '5Y' ? 'active' : ''}" data-tf="ALL">ALL</button>
           </div>
-          
+
           <div class="chart-mode-selector">
-            <button class="mode-btn ${this.chartMode === 'candlestick' ? 'active' : ''}" data-mode="candlestick" title="Candlestick OHLC">🕯️ Candles</button>
-            <button class="mode-btn ${this.chartMode === 'line' ? 'active' : ''}" data-mode="line" title="Smooth Area Line">📈 Line</button>
-            <button class="indicator-btn ${this.showSMA ? 'active' : ''}" id="toggleSMABtn">SMA (10/20)</button>
-            <button class="indicator-btn ${this.showVolume ? 'active' : ''}" id="toggleVolBtn">Volume</button>
-            <button class="indicator-btn ${this.showRSI ? 'active' : ''}" id="toggleRSIBtn">RSI (14)</button>
+            <button class="mode-btn ${this.chartMode === 'candlestick' ? 'active' : ''}" data-mode="candlestick" title="Candlestick OHLC"><span class="tv-lbl-full">🕯️ Candles</span><span class="tv-lbl-short">Candles</span></button>
+            <button class="mode-btn ${this.chartMode === 'line' ? 'active' : ''}" data-mode="line" title="Smooth Area Line"><span class="tv-lbl-full">📈 Line</span><span class="tv-lbl-short">Line</span></button>
+            <button class="indicator-btn ${this.showSMA ? 'active' : ''}" id="toggleSMABtn"><span class="tv-lbl-full">SMA (10/20)</span><span class="tv-lbl-short">SMA</span></button>
+            <button class="indicator-btn ${this.showVolume ? 'active' : ''}" id="toggleVolBtn"><span class="tv-lbl-full">Volume</span><span class="tv-lbl-short">Vol</span></button>
+            <button class="indicator-btn ${this.showRSI ? 'active' : ''}" id="toggleRSIBtn"><span class="tv-lbl-full">RSI (14)</span><span class="tv-lbl-short">RSI</span></button>
           </div>
         </div>
+        <div class="tv-ohlc-legend" id="trinityTvLegend" style="display: none;"></div>
         <div class="canvas-container chart-canvas-box">
-          <canvas id="trinityChartCanvas" style="display: block; cursor: crosshair;"></canvas>
+          <div class="tv-chart-host" id="trinityTvChartHost">
+            <div class="tv-main-pane" id="trinityTvMainPane"></div>
+            <div class="tv-rsi-pane" id="trinityTvRsiPane" style="display: none;">
+              <span class="tv-rsi-pane-label">RSI (14)</span>
+            </div>
+          </div>
+          <div class="tv-chart-status" id="trinityTvStatus" style="display: none;"></div>
+          <canvas id="trinityChartCanvas" style="display: none; cursor: crosshair;"></canvas>
           <div class="chart-tooltip" id="chartTooltip" style="display: none; position: absolute; pointer-events: none; z-index: 20;"></div>
         </div>
       </div>
     `;
 
+    this.tvHostEl = this.container.querySelector('#trinityTvChartHost');
+    this.tvMainPaneEl = this.container.querySelector('#trinityTvMainPane');
+    this.tvRsiPaneEl = this.container.querySelector('#trinityTvRsiPane');
+    this.tvLegendEl = this.container.querySelector('#trinityTvLegend');
+    this.tvStatusEl = this.container.querySelector('#trinityTvStatus');
     this.canvas = this.container.querySelector('#trinityChartCanvas');
-    this.ctx = this.canvas.getContext('2d');
+    this.ctx = this.canvas?.getContext('2d') || null;
     this.tooltipEl = this.container.querySelector('#chartTooltip');
 
-    // Attach control listeners
+    if (typeof ResizeObserver !== 'undefined' && this.tvHostEl?.parentElement) {
+      this._resizeObserver = new ResizeObserver(() => this._resizeActiveChart());
+      this._resizeObserver.observe(this.tvHostEl.parentElement);
+    }
+
     this.container.querySelectorAll('.tf-btn').forEach(btn => {
       btn.addEventListener('click', (e) => {
+        const target = e.currentTarget;
         this.container.querySelectorAll('.tf-btn').forEach(b => b.classList.remove('active'));
-        e.target.classList.add('active');
-        this.activeTimeframe = e.target.getAttribute('data-tf');
+        target.classList.add('active');
+        this.activeTimeframe = target.getAttribute('data-tf');
         this.updateChart();
       });
     });
 
     this.container.querySelectorAll('.mode-btn').forEach(btn => {
       btn.addEventListener('click', (e) => {
+        const target = e.currentTarget;
         this.container.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
-        e.target.classList.add('active');
-        this.chartMode = e.target.getAttribute('data-mode');
+        target.classList.add('active');
+        this.chartMode = target.getAttribute('data-mode');
         this.drawChart();
       });
     });
@@ -326,11 +448,521 @@ export class ChartService {
       });
     }
 
-    // Attach interactive crosshair & tooltip handlers
-    this.canvas.addEventListener('mousemove', (e) => this.handleCanvasMouseMove(e));
-    this.canvas.addEventListener('mouseleave', () => this.handleCanvasMouseLeave());
+    if (this.canvas) {
+      this.canvas.addEventListener('mousemove', (e) => this.handleCanvasMouseMove(e));
+      this.canvas.addEventListener('mouseleave', () => this.handleCanvasMouseLeave());
+    }
   }
 
+  _getPriceSpec(candles = []) {
+    const sym = String(this.currentAsset?.symbol || '').toUpperCase();
+    const isPointUnit = ['SENSEX', 'NIFTY50', 'SP500', 'NASDAQ', 'DOW', 'DXY'].includes(sym);
+    const isPctUnit = ['US10Y', 'IN10Y'].includes(sym);
+    const isInrUnit = !isPointUnit && !isPctUnit && (sym.includes('INR') || sym.endsWith('.NS') || sym.endsWith('.BO') || this.currentAsset?.category === 'India');
+    const unitPrefix = isPointUnit || isPctUnit ? '' : (isInrUnit ? '₹' : '$');
+    const unitSuffix = isPctUnit ? '%' : '';
+
+    const samplePrice = candles.length ? candles[candles.length - 1].close : (parseFloat(String(this.currentAsset?.rawPrice || this.currentAsset?.value || '100').replace(/[^0-9.-]/g, '')) || 100);
+    let precision = 2;
+    let minMove = 0.01;
+    if (samplePrice > 0 && samplePrice < 0.01) {
+      precision = 6;
+      minMove = 0.000001;
+    } else if (samplePrice > 0 && samplePrice < 1) {
+      precision = 4;
+      minMove = 0.0001;
+    }
+
+    const formatNum = (n) => {
+      if (!Number.isFinite(n)) return '--';
+      if (isInrUnit) {
+        return n.toLocaleString('en-IN', { minimumFractionDigits: precision, maximumFractionDigits: precision });
+      }
+      if (n >= 1000) {
+        return n.toLocaleString('en-US', { minimumFractionDigits: precision, maximumFractionDigits: precision });
+      }
+      return n.toFixed(precision);
+    };
+
+    const formatPrice = (n) => `${unitPrefix}${formatNum(n)}${unitSuffix}`;
+    return { precision, minMove, unitPrefix, unitSuffix, formatNum, formatPrice };
+  }
+
+  _setStatus(message) {
+    if (this.tvStatusEl) {
+      this.tvStatusEl.textContent = message;
+      this.tvStatusEl.style.display = message ? 'flex' : 'none';
+    }
+    if (this.tvLegendEl && message) {
+      this.tvLegendEl.style.display = 'none';
+    }
+    if (this.tvRsiChart) {
+      try { this.tvRsiChart.remove(); } catch { }
+      this.tvRsiChart = null;
+    }
+    if (this.tvChart) {
+      try { this.tvChart.remove(); } catch { }
+      this.tvChart = null;
+    }
+    if (this.canvas && !this.tvHostEl) {
+      this._drawCanvasStatus(message);
+    }
+  }
+
+  _updateLegend(bar, spec) {
+    if (!this.tvLegendEl || !bar) return;
+    const isBull = bar.close >= bar.open;
+    const chgPct = bar.open ? ((bar.close - bar.open) / bar.open) * 100 : 0;
+    const color = isBull ? '#2ebd85' : '#f6465d';
+    const sign = chgPct >= 0 ? '+' : '';
+    const sma10Txt = Number.isFinite(bar.sma10) ? `<span><i style="color:#3b82f6;">SMA10</i> ${spec.formatNum(bar.sma10)}</span>` : '';
+    const sma20Txt = Number.isFinite(bar.sma20) ? `<span><i style="color:#f59e0b;">SMA20</i> ${spec.formatNum(bar.sma20)}</span>` : '';
+    const rsiTxt = this.showRSI && Number.isFinite(bar.rsi) ? `<span><i style="color:#8b5cf6;">RSI</i> ${bar.rsi.toFixed(1)}</span>` : '';
+
+    this.tvLegendEl.style.display = 'flex';
+    this.tvLegendEl.innerHTML = `
+      <span class="tv-leg-ohlc">
+        <span><em>O</em> ${spec.formatNum(bar.open)}</span>
+        <span><em>H</em> ${spec.formatNum(bar.high)}</span>
+        <span><em>L</em> ${spec.formatNum(bar.low)}</span>
+        <span style="color:${color};font-weight:700;"><em>C</em> ${spec.formatNum(bar.close)} (${sign}${chgPct.toFixed(2)}%)</span>
+      </span>
+      ${(sma10Txt || sma20Txt || rsiTxt) ? `<span class="tv-leg-ind">${sma10Txt}${sma20Txt}${rsiTxt}</span>` : ''}
+    `;
+  }
+
+  _applyLiveCandles(candles, targetSymbol, targetTf) {
+    if (!Array.isArray(candles) || candles.length < 5) return false;
+    if (!this.currentAsset || this.currentAsset.symbol !== targetSymbol || this.activeTimeframe !== targetTf) return false;
+
+    // Sort chronologically & deduplicate timestamps (required by TradingView Lightweight Charts)
+    const dedup = new Map();
+    for (const c of candles) {
+      const tMs = c.time instanceof Date ? c.time.getTime() : Number(new Date(c.time).getTime());
+      const close = Number(c.close);
+      if (!Number.isFinite(tMs) || !Number.isFinite(close) || close <= 0) continue;
+      const tSec = Math.floor(tMs / 1000);
+      const open = Number.isFinite(Number(c.open)) ? Number(c.open) : close;
+      const high = Number.isFinite(Number(c.high)) ? Number(c.high) : Math.max(open, close);
+      const low = Number.isFinite(Number(c.low)) ? Number(c.low) : Math.min(open, close);
+      const vol = Number.isFinite(Number(c.volume)) ? Number(c.volume) : 0;
+      dedup.set(tSec, {
+        ...c,
+        timeSec: tSec,
+        time: new Date(tSec * 1000),
+        open,
+        high: Math.max(high, open, close),
+        low: Math.min(low, open, close),
+        close,
+        volume: Math.max(0, vol)
+      });
+    }
+
+    const normalized = Array.from(dedup.values()).sort((a, b) => a.timeSec - b.timeSec);
+    if (normalized.length < 5) return false;
+
+    this.calculateSMA(normalized, 10, 'sma10');
+    this.calculateSMA(normalized, 20, 'sma20');
+    this.calculateRSI(normalized, 14);
+    this.currentData = normalized;
+    this.drawChart();
+    return true;
+  }
+
+  _resolveCoinGeckoId() {
+    if (this.currentAsset?.coingeckoId) return this.currentAsset.coingeckoId;
+    const ms = typeof window !== 'undefined' ? window.trinityApp?.marketService : null;
+    if (!ms?.data) return '';
+    const raw = String(this.currentAsset?.symbol || '').toUpperCase().trim();
+    const withUsd = raw.includes('-') ? raw : `${raw}-USD`;
+    const match = ms.data.find(m => m.symbol === raw || m.symbol === withUsd);
+    return match?.coingeckoId || '';
+  }
+
+  updateChart() {
+    if (!this.currentAsset) return;
+    const targetSymbol = this.currentAsset.symbol || 'ASSET';
+    const targetTf = this.activeTimeframe;
+    const cacheKey = `${targetSymbol}:${targetTf}`;
+    const reqId = (this._chartReqSeq = (this._chartReqSeq || 0) + 1);
+
+    // Preload TradingView Lightweight Charts in parallel with data fetch
+    const libPromise = loadLightweightChartsLib();
+
+    const cached = this._liveCandleCache.get(cacheKey);
+    if (cached && (Date.now() - cached.ts) < 60_000) {
+      libPromise.then(() => {
+        if (reqId === this._chartReqSeq) {
+          this._applyLiveCandles(cached.candles, targetSymbol, targetTf);
+        }
+      });
+      return;
+    }
+
+    this.currentData = [];
+    this._setStatus(`Loading TradingView chart for ${targetSymbol} (${targetTf})...`);
+
+    const cgId = this._resolveCoinGeckoId();
+    const ms = typeof window !== 'undefined' ? window.trinityApp?.marketService : null;
+
+    Promise.all([
+      libPromise,
+      fetch(`/api/chart?symbol=${encodeURIComponent(targetSymbol)}&tf=${encodeURIComponent(targetTf)}`)
+        .then(r => (r.ok ? r.json() : null))
+        .catch(() => null)
+    ])
+      .then(([, res]) => {
+        if (reqId !== this._chartReqSeq) return true;
+        if (res && Array.isArray(res.candles) && res.candles.length >= 5) {
+          this._liveCandleCache.set(cacheKey, { ts: Date.now(), candles: res.candles });
+          this._applyLiveCandles(res.candles, targetSymbol, targetTf);
+          return true;
+        }
+        return false;
+      })
+      .then((applied) => {
+        if (reqId !== this._chartReqSeq || applied) return;
+        if (cgId && ms && typeof ms.fetchCoinMarketChart === 'function') {
+          return ms.fetchCoinMarketChart(cgId, targetTf).then((liveSeries) => {
+            if (reqId !== this._chartReqSeq) return;
+            if (liveSeries && liveSeries.length >= 5) {
+              this._liveCandleCache.set(cacheKey, { ts: Date.now(), candles: liveSeries });
+              this._applyLiveCandles(liveSeries, targetSymbol, targetTf);
+            } else {
+              this._setStatus(`Live OHLC data temporarily unavailable for ${targetSymbol} (${targetTf})`);
+            }
+          });
+        }
+        this._setStatus(`Live OHLC data temporarily unavailable for ${targetSymbol} (${targetTf})`);
+      })
+      .catch(() => {
+        if (reqId === this._chartReqSeq) {
+          this._setStatus(`Live OHLC data temporarily unavailable for ${targetSymbol} (${targetTf})`);
+        }
+      });
+  }
+
+  drawChart() {
+    if (!this.currentData || this.currentData.length === 0) return;
+    if (this.tvStatusEl) this.tvStatusEl.style.display = 'none';
+
+    const LWC = typeof window !== 'undefined' ? window.LightweightCharts : null;
+    if (LWC && typeof LWC.createChart === 'function' && this.tvHostEl) {
+      if (this.canvas) this.canvas.style.display = 'none';
+      if (this.tooltipEl) this.tooltipEl.style.display = 'none';
+      this.tvHostEl.style.display = 'block';
+      this._drawTradingViewChart(LWC);
+      return;
+    }
+
+    // Fallback to HTML5 canvas renderer if Lightweight Charts CDN is unreachable
+    if (this.tvHostEl) this.tvHostEl.style.display = 'none';
+    if (this.canvas) {
+      this.canvas.style.display = 'block';
+      this._drawFallbackCanvas();
+    }
+  }
+
+  _drawTradingViewChart(LWC) {
+    if (!this.tvMainPaneEl) return;
+    const parent = this.tvHostEl.parentElement;
+    const width = Math.max(240, parent?.clientWidth || this.tvHostEl.clientWidth || 600);
+    const totalHeight = Math.max(240, parent?.clientHeight || this.tvHostEl.clientHeight || 380);
+    const isDark = (this.theme === 'dark');
+    const tf = String(this.activeTimeframe || '1M').toUpperCase();
+    const isIntraday = ['1H', '24H', '1D', '7D', '1W'].includes(tf);
+    const spec = this._getPriceSpec(this.currentData);
+    const hasVolume = this.showVolume && this.currentData.some(d => Number(d.volume) > 0);
+    const showRsiPane = Boolean(this.showRSI && this.currentData.length >= 15 && this.tvRsiPaneEl);
+
+    if (this.tvRsiChart) {
+      try { this.tvRsiChart.remove(); } catch { }
+      this.tvRsiChart = null;
+    }
+    if (this.tvChart) {
+      try { this.tvChart.remove(); } catch { }
+      this.tvChart = null;
+    }
+
+    const rsiHeight = showRsiPane ? (width < 520 ? 84 : 96) : 0;
+    const mainHeight = Math.max(160, totalHeight - rsiHeight);
+    if (this.tvRsiPaneEl) {
+      this.tvRsiPaneEl.style.display = showRsiPane ? 'block' : 'none';
+      this.tvRsiPaneEl.style.height = showRsiPane ? `${rsiHeight}px` : '0px';
+    }
+    this.tvMainPaneEl.style.height = showRsiPane ? `${mainHeight}px` : '100%';
+
+    const commonOpts = {
+      width,
+      layout: {
+        background: { type: LWC.ColorType?.Solid ?? 'solid', color: isDark ? '#09090d' : '#ffffff' },
+        textColor: isDark ? '#94a3b8' : '#475569',
+        fontFamily: '"JetBrains Mono", "Inter", monospace',
+        fontSize: width < 520 ? 10 : 11,
+        attributionLogo: false
+      },
+      grid: {
+        vertLines: { color: isDark ? 'rgba(255, 255, 255, 0.05)' : 'rgba(15, 23, 42, 0.05)' },
+        horzLines: { color: isDark ? 'rgba(255, 255, 255, 0.05)' : 'rgba(15, 23, 42, 0.05)' }
+      },
+      crosshair: {
+        mode: LWC.CrosshairMode?.Normal ?? 0,
+        vertLine: {
+          color: isDark ? 'rgba(255, 255, 255, 0.35)' : 'rgba(15, 23, 42, 0.32)',
+          labelBackgroundColor: isDark ? '#1e293b' : '#0f172a'
+        },
+        horzLine: {
+          color: isDark ? 'rgba(255, 255, 255, 0.35)' : 'rgba(15, 23, 42, 0.32)',
+          labelBackgroundColor: isDark ? '#1e293b' : '#0f172a'
+        }
+      },
+      handleScroll: {
+        mouseWheel: true,
+        pressedMouseMove: true,
+        horzTouchDrag: true,
+        vertTouchDrag: false
+      },
+      handleScale: {
+        axisPressedMouseMove: true,
+        mouseWheel: true,
+        pinch: true
+      }
+    };
+
+    const chart = LWC.createChart(this.tvMainPaneEl, {
+      ...commonOpts,
+      height: mainHeight,
+      rightPriceScale: {
+        borderColor: isDark ? 'rgba(255, 255, 255, 0.08)' : 'rgba(15, 23, 42, 0.08)',
+        minimumWidth: width < 520 ? 64 : 76,
+        scaleMargins: {
+          top: 0.08,
+          bottom: hasVolume ? 0.22 : 0.08
+        }
+      },
+      timeScale: {
+        visible: !showRsiPane,
+        borderColor: isDark ? 'rgba(255, 255, 255, 0.08)' : 'rgba(15, 23, 42, 0.08)',
+        timeVisible: isIntraday,
+        secondsVisible: false,
+        rightOffset: 2,
+        minBarSpacing: 3
+      }
+    });
+
+    this.tvChart = chart;
+    this._barLookup = new Map(this.currentData.map(d => [d.timeSec, d]));
+
+    const priceFormat = {
+      type: 'custom',
+      minMove: spec.minMove,
+      formatter: spec.formatPrice
+    };
+    let mainSeries = null;
+
+    if (this.chartMode === 'candlestick') {
+      mainSeries = chart.addCandlestickSeries({
+        upColor: '#2ebd85',
+        downColor: '#f6465d',
+        borderVisible: false,
+        wickUpColor: '#2ebd85',
+        wickDownColor: '#f6465d',
+        priceFormat
+      });
+      mainSeries.setData(this.currentData.map(d => ({
+        time: d.timeSec,
+        open: d.open,
+        high: d.high,
+        low: d.low,
+        close: d.close
+      })));
+    } else {
+      const firstP = this.currentData[0].close;
+      const lastP = this.currentData[this.currentData.length - 1].close;
+      const isUp = lastP >= firstP;
+      const lineCol = isUp ? '#2ebd85' : '#f6465d';
+      mainSeries = chart.addAreaSeries({
+        lineColor: lineCol,
+        topColor: isUp ? 'rgba(46, 189, 133, 0.32)' : 'rgba(246, 70, 93, 0.32)',
+        bottomColor: isUp ? 'rgba(46, 189, 133, 0.02)' : 'rgba(246, 70, 93, 0.02)',
+        lineWidth: 2,
+        priceFormat
+      });
+      mainSeries.setData(this.currentData.map(d => ({
+        time: d.timeSec,
+        value: d.close
+      })));
+    }
+
+    if (this.showSMA) {
+      const sma10Data = this.currentData.filter(d => Number.isFinite(d.sma10)).map(d => ({ time: d.timeSec, value: d.sma10 }));
+      if (sma10Data.length >= 2) {
+        const sma10 = chart.addLineSeries({
+          color: '#3b82f6',
+          lineWidth: 1.5,
+          priceFormat,
+          priceLineVisible: false,
+          lastValueVisible: false,
+          crosshairMarkerVisible: false
+        });
+        sma10.setData(sma10Data);
+      }
+
+      const sma20Data = this.currentData.filter(d => Number.isFinite(d.sma20)).map(d => ({ time: d.timeSec, value: d.sma20 }));
+      if (sma20Data.length >= 2) {
+        const sma20 = chart.addLineSeries({
+          color: '#f59e0b',
+          lineWidth: 1.5,
+          priceFormat,
+          priceLineVisible: false,
+          lastValueVisible: false,
+          crosshairMarkerVisible: false
+        });
+        sma20.setData(sma20Data);
+      }
+    }
+
+    if (hasVolume) {
+      const volSeries = chart.addHistogramSeries({
+        priceFormat: { type: 'volume' },
+        priceScaleId: 'vol',
+        priceLineVisible: false,
+        lastValueVisible: false
+      });
+      chart.priceScale('vol').applyOptions({
+        scaleMargins: { top: 0.80, bottom: 0.0 }
+      });
+      volSeries.setData(this.currentData.map(d => ({
+        time: d.timeSec,
+        value: d.volume,
+        color: d.close >= d.open ? 'rgba(46, 189, 133, 0.32)' : 'rgba(246, 70, 93, 0.32)'
+      })));
+    }
+
+    let rsiChart = null;
+    let rsiSeries = null;
+    if (showRsiPane) {
+      rsiChart = LWC.createChart(this.tvRsiPaneEl, {
+        ...commonOpts,
+        height: rsiHeight,
+        rightPriceScale: {
+          borderColor: isDark ? 'rgba(255, 255, 255, 0.08)' : 'rgba(15, 23, 42, 0.08)',
+          minimumWidth: width < 520 ? 64 : 76,
+          scaleMargins: { top: 0.14, bottom: 0.14 }
+        },
+        timeScale: {
+          visible: true,
+          borderColor: isDark ? 'rgba(255, 255, 255, 0.08)' : 'rgba(15, 23, 42, 0.08)',
+          timeVisible: isIntraday,
+          secondsVisible: false,
+          rightOffset: 2,
+          minBarSpacing: 3
+        }
+      });
+      this.tvRsiChart = rsiChart;
+
+      rsiSeries = rsiChart.addLineSeries({
+        color: '#8b5cf6',
+        lineWidth: 1.5,
+        priceLineVisible: false,
+        lastValueVisible: true,
+        priceFormat: { type: 'custom', minMove: 0.1, formatter: (v) => Number(v).toFixed(1) },
+        autoscaleInfoProvider: () => ({
+          priceRange: { minValue: 15, maxValue: 85 }
+        })
+      });
+      rsiSeries.setData(this.currentData.map(d => ({
+        time: d.timeSec,
+        value: Number.isFinite(d.rsi) ? d.rsi : 50
+      })));
+      rsiSeries.createPriceLine({
+        price: 70,
+        color: 'rgba(239, 68, 68, 0.38)',
+        lineWidth: 1,
+        lineStyle: LWC.LineStyle?.Dashed ?? 2,
+        axisLabelVisible: false
+      });
+      rsiSeries.createPriceLine({
+        price: 30,
+        color: 'rgba(16, 185, 129, 0.38)',
+        lineWidth: 1,
+        lineStyle: LWC.LineStyle?.Dashed ?? 2,
+        axisLabelVisible: false
+      });
+    }
+
+    const total = this.currentData.length;
+    if (tf === '1M' && total > 34) {
+      const visRange = { from: total - 32, to: total + 1 };
+      chart.timeScale().setVisibleLogicalRange(visRange);
+      if (rsiChart) rsiChart.timeScale().setVisibleLogicalRange(visRange);
+    } else {
+      chart.timeScale().fitContent();
+      if (rsiChart) rsiChart.timeScale().fitContent();
+    }
+
+    if (rsiChart) {
+      let syncingRange = false;
+      chart.timeScale().subscribeVisibleLogicalRangeChange((range) => {
+        if (syncingRange || !range) return;
+        syncingRange = true;
+        try { rsiChart.timeScale().setVisibleLogicalRange(range); } catch { }
+        syncingRange = false;
+      });
+      rsiChart.timeScale().subscribeVisibleLogicalRangeChange((range) => {
+        if (syncingRange || !range) return;
+        syncingRange = true;
+        try { chart.timeScale().setVisibleLogicalRange(range); } catch { }
+        syncingRange = false;
+      });
+    }
+
+    const latestBar = this.currentData[total - 1];
+    this._updateLegend(latestBar, spec);
+
+    let syncingCrosshair = false;
+    chart.subscribeCrosshairMove((param) => {
+      if (!param || !param.time) {
+        this._updateLegend(latestBar, spec);
+        if (rsiChart && !syncingCrosshair) {
+          syncingCrosshair = true;
+          try { rsiChart.clearCrosshairPosition(); } catch { }
+          syncingCrosshair = false;
+        }
+        return;
+      }
+      const bar = this._barLookup.get(param.time);
+      this._updateLegend(bar || latestBar, spec);
+      if (rsiChart && rsiSeries && bar && !syncingCrosshair) {
+        syncingCrosshair = true;
+        try { rsiChart.setCrosshairPosition(bar.rsi ?? 50, bar.timeSec, rsiSeries); } catch { }
+        syncingCrosshair = false;
+      }
+    });
+
+    if (rsiChart) {
+      rsiChart.subscribeCrosshairMove((param) => {
+        if (!param || !param.time) {
+          this._updateLegend(latestBar, spec);
+          if (!syncingCrosshair) {
+            syncingCrosshair = true;
+            try { chart.clearCrosshairPosition(); } catch { }
+            syncingCrosshair = false;
+          }
+          return;
+        }
+        const bar = this._barLookup.get(param.time);
+        this._updateLegend(bar || latestBar, spec);
+        if (bar && !syncingCrosshair) {
+          syncingCrosshair = true;
+          try { chart.setCrosshairPosition(bar.close, bar.timeSec, mainSeries); } catch { }
+          syncingCrosshair = false;
+        }
+      });
+    }
+  }
+
+  /* ==================== Legacy Canvas Fallback Renderer ==================== */
   handleCanvasMouseMove(e) {
     if (!this.currentData || this.currentData.length === 0 || !this.canvas) return;
     const rect = this.canvas.getBoundingClientRect();
@@ -342,7 +974,6 @@ export class ChartService {
     const margin = { top: 25, right: 75, bottom: this.showRSI ? 85 : 30, left: 15 };
     const chartW = width - margin.left - margin.right;
 
-    // Determine nearest data point index
     const clampedX = Math.max(margin.left, Math.min(margin.left + chartW, x));
     const ratio = (clampedX - margin.left) / chartW;
     const index = Math.round(ratio * (this.currentData.length - 1));
@@ -350,7 +981,7 @@ export class ChartService {
     if (index >= 0 && index < this.currentData.length) {
       this.hoverIndex = index;
       this.hoverPos = { x, y };
-      this.drawChart();
+      this._drawFallbackCanvas();
       this.updateTooltip(this.currentData[index], x, y, width);
     }
   }
@@ -358,10 +989,8 @@ export class ChartService {
   handleCanvasMouseLeave() {
     this.hoverIndex = null;
     this.hoverPos = null;
-    if (this.tooltipEl) {
-      this.tooltipEl.style.display = 'none';
-    }
-    this.drawChart();
+    if (this.tooltipEl) this.tooltipEl.style.display = 'none';
+    this._drawFallbackCanvas();
   }
 
   updateTooltip(point, mouseX, mouseY, containerWidth) {
@@ -371,25 +1000,13 @@ export class ChartService {
     const changePct = ((point.close - point.open) / point.open) * 100;
     const changeSign = changePct >= 0 ? '+' : '';
     const color = isBullish ? '#2ebd85' : '#f6465d';
+    const spec = this._getPriceSpec(this.currentData);
 
     const dObj = point.time instanceof Date ? point.time : new Date(point.time);
     let dateStr = point.label || dObj.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
     if (point.formatType === 'time') {
       dateStr = dObj.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
     }
-
-    const fmt = (n) => {
-      if (n >= 1000) return n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-      if (n >= 1) return n.toFixed(2);
-      return n.toFixed(4);
-    };
-
-    const sym = this.currentAsset?.symbol || '';
-    const isPointUnit = ['SENSEX', 'NIFTY50', 'SP500', 'NASDAQ', 'DOW', 'DXY'].includes(sym);
-    const isPctUnit = ['US10Y', 'IN10Y'].includes(sym);
-    const isInrUnit = !isPointUnit && !isPctUnit && (sym.includes('INR') || this.currentAsset?.category === 'India');
-    const unitPrefix = isPointUnit || isPctUnit ? '' : (isInrUnit ? '₹' : '$');
-    const unitSuffix = isPctUnit ? '%' : '';
 
     this.tooltipEl.innerHTML = `
       <div style="background: ${isDark ? '#0c0c12' : '#ffffff'}; border: 1px solid ${isDark ? 'rgba(255,255,255,0.2)' : 'rgba(0,0,0,0.18)'}; padding: 0.65rem 0.85rem; border-radius: 6px; box-shadow: 0 10px 25px rgba(0,0,0,0.5); font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; min-width: 170px;">
@@ -398,41 +1015,26 @@ export class ChartService {
           <span style="color: ${color}; font-weight: 700;">${changeSign}${changePct.toFixed(2)}%</span>
         </div>
         <div style="font-size: 1.05rem; font-weight: 800; color: ${color}; margin-bottom: 0.4rem;">
-          ${unitPrefix}${fmt(point.close)}${unitSuffix}
+          ${spec.formatPrice(point.close)}
         </div>
         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.25rem 0.5rem; color: var(--text-secondary); font-size: 0.68rem;">
-          <div><span style="color: var(--text-muted);">Open:</span> ${fmt(point.open)}</div>
-          <div><span style="color: var(--text-muted);">High:</span> ${fmt(point.high)}</div>
-          <div><span style="color: var(--text-muted);">Low:</span> ${fmt(point.low)}</div>
+          <div><span style="color: var(--text-muted);">Open:</span> ${spec.formatNum(point.open)}</div>
+          <div><span style="color: var(--text-muted);">High:</span> ${spec.formatNum(point.high)}</div>
+          <div><span style="color: var(--text-muted);">Low:</span> ${spec.formatNum(point.low)}</div>
           <div><span style="color: var(--text-muted);">Vol:</span> ${(point.volume / 1000000).toFixed(1)}M</div>
           ${point.rsi ? `<div style="grid-column: 1/-1; padding-top: 0.2rem; border-top: 1px solid var(--border-subtle);"><span style="color: #8b5cf6;">RSI(14):</span> ${point.rsi.toFixed(1)}</div>` : ''}
         </div>
       </div>
     `;
 
-    // Positioning logic (keep within canvas bounds)
     this.tooltipEl.style.display = 'block';
     const tooltipWidth = 190;
     let leftPos = mouseX + 15;
     if (leftPos + tooltipWidth > containerWidth - 20) {
       leftPos = mouseX - tooltipWidth - 15;
     }
-    let topPos = Math.max(10, mouseY - 60);
-
     this.tooltipEl.style.left = `${leftPos}px`;
-    this.tooltipEl.style.top = `${topPos}px`;
-  }
-
-  _applyLiveCandles(candles, targetSymbol, targetTf) {
-    if (!Array.isArray(candles) || candles.length < 5) return false;
-    if (!this.currentAsset || this.currentAsset.symbol !== targetSymbol || this.activeTimeframe !== targetTf) return false;
-    const normalized = candles.map(c => ({ ...c, time: new Date(c.time) }));
-    this.calculateSMA(normalized, 10, 'sma10');
-    this.calculateSMA(normalized, 20, 'sma20');
-    this.calculateRSI(normalized, 14);
-    this.currentData = normalized;
-    this.drawChart();
-    return true;
+    this.tooltipEl.style.top = `${Math.max(10, mouseY - 60)}px`;
   }
 
   _drawCanvasStatus(message) {
@@ -459,73 +1061,8 @@ export class ChartService {
     this.ctx.textAlign = 'left';
   }
 
-  updateChart() {
-    if (!this.currentAsset) return;
-    const targetSymbol = this.currentAsset.symbol || 'ASSET';
-    const targetTf = this.activeTimeframe;
-    const cacheKey = `${targetSymbol}:${targetTf}`;
-    const reqId = (this._chartReqSeq = (this._chartReqSeq || 0) + 1);
-    const cached = this._liveCandleCache.get(cacheKey);
-    if (cached && (Date.now() - cached.ts) < 60_000) {
-      if (this._applyLiveCandles(cached.candles, targetSymbol, targetTf)) return;
-    }
-
-    // Honest loading screen while fetching live exchange OHLC candles (never render synthetic candles)
-    this.currentData = [];
-    this._drawCanvasStatus(`Loading real market candles for ${targetSymbol} (${targetTf})...`);
-
-    const cgId = this.currentAsset.coingeckoId;
-    const ms = typeof window !== 'undefined' ? window.trinityApp?.marketService : null;
-
-    fetch(`/api/chart?symbol=${encodeURIComponent(targetSymbol)}&tf=${encodeURIComponent(targetTf)}`)
-      .then(r => (r.ok ? r.json() : null))
-      .then((res) => {
-        if (reqId !== this._chartReqSeq) return true;
-        if (res && Array.isArray(res.candles) && res.candles.length >= 5) {
-          this._liveCandleCache.set(cacheKey, { ts: Date.now(), candles: res.candles });
-          this._applyLiveCandles(res.candles, targetSymbol, targetTf);
-          return true;
-        }
-        return false;
-      })
-      .then((applied) => {
-        if (reqId !== this._chartReqSeq || applied) return;
-        if (cgId && ms && typeof ms.fetchCoinMarketChart === 'function') {
-          return ms.fetchCoinMarketChart(cgId, targetTf).then((liveSeries) => {
-            if (reqId !== this._chartReqSeq) return;
-            if (liveSeries && liveSeries.length >= 5) {
-              this._liveCandleCache.set(cacheKey, { ts: Date.now(), candles: liveSeries });
-              this._applyLiveCandles(liveSeries, targetSymbol, targetTf);
-            } else {
-              this._drawCanvasStatus(`Live OHLC data temporarily unavailable for ${targetSymbol} (${targetTf})`);
-            }
-          });
-        }
-        this._drawCanvasStatus(`Live OHLC data temporarily unavailable for ${targetSymbol} (${targetTf})`);
-      })
-      .catch(() => {
-        if (reqId !== this._chartReqSeq) return;
-        if (cgId && ms && typeof ms.fetchCoinMarketChart === 'function') {
-          ms.fetchCoinMarketChart(cgId, targetTf).then((liveSeries) => {
-            if (reqId !== this._chartReqSeq) return;
-            if (liveSeries && liveSeries.length >= 5) {
-              this._applyLiveCandles(liveSeries, targetSymbol, targetTf);
-            } else {
-              this._drawCanvasStatus(`Live OHLC data temporarily unavailable for ${targetSymbol} (${targetTf})`);
-            }
-          }).catch(() => {
-            if (reqId === this._chartReqSeq) {
-              this._drawCanvasStatus(`Live OHLC data temporarily unavailable for ${targetSymbol} (${targetTf})`);
-            }
-          });
-        } else {
-          this._drawCanvasStatus(`Live OHLC data temporarily unavailable for ${targetSymbol} (${targetTf})`);
-        }
-      });
-  }
-
-  drawChart() {
-    if (!this.canvas || !this.currentData || this.currentData.length === 0) return;
+  _drawFallbackCanvas() {
+    if (!this.canvas || !this.ctx || !this.currentData || this.currentData.length === 0) return;
 
     const parent = this.canvas.parentElement;
     const width = parent.clientWidth;
@@ -537,13 +1074,13 @@ export class ChartService {
     this.canvas.style.width = `${width}px`;
     this.canvas.style.height = `${height}px`;
 
-    this.ctx.setTransform(1, 0, 0, 1, 0, 0); // reset transform
+    this.ctx.setTransform(1, 0, 0, 1, 0, 0);
     this.ctx.scale(dpr, dpr);
 
     const isDark = (this.theme === 'dark');
     const bgColor = isDark ? '#09090d' : '#ffffff';
     const gridColor = isDark ? 'rgba(255, 255, 255, 0.06)' : 'rgba(0, 0, 0, 0.06)';
-    const textColor = isDark ? '#71717a' : '#71717a';
+    const textColor = '#71717a';
     const greenColor = '#2ebd85';
     const redColor = '#f6465d';
     const accentColor = isDark ? '#ffffff' : '#000000';
@@ -551,7 +1088,6 @@ export class ChartService {
     this.ctx.fillStyle = bgColor;
     this.ctx.fillRect(0, 0, width, height);
 
-    // Calculate layout regions
     const margin = { top: 25, right: 75, bottom: this.showRSI ? 85 : 30, left: 15 };
     const chartW = width - margin.left - margin.right;
     const chartH = height - margin.top - margin.bottom;
@@ -561,7 +1097,6 @@ export class ChartService {
     const minP = Math.min(...lows) * 0.995;
     const maxP = Math.max(...highs) * 1.005;
 
-    // Draw Horizontal Grid Lines & Price Labels
     this.ctx.strokeStyle = gridColor;
     this.ctx.lineWidth = 1;
 
@@ -582,9 +1117,8 @@ export class ChartService {
     const getX = (idx) => margin.left + (chartW / (this.currentData.length - 1)) * idx;
     const getY = (val) => margin.top + chartH - ((val - minP) / (maxP - minP)) * chartH;
 
-    // Volume Histogram (drawn at bottom of main chart area)
     if (this.showVolume) {
-      const maxVol = Math.max(...this.currentData.map(d => d.volume));
+      const maxVol = Math.max(...this.currentData.map(d => d.volume)) || 1;
       const volH = chartH * 0.22;
       const barW = Math.max(2, (chartW / this.currentData.length) * 0.6);
 
@@ -597,7 +1131,6 @@ export class ChartService {
       });
     }
 
-    // Main Chart Rendering (Candlesticks vs Line)
     if (this.chartMode === 'candlestick') {
       const candleW = Math.max(3, (chartW / this.currentData.length) * 0.65);
 
@@ -610,7 +1143,6 @@ export class ChartService {
         const isBullish = d.close >= d.open;
         const color = isBullish ? greenColor : redColor;
 
-        // Wick
         this.ctx.strokeStyle = color;
         this.ctx.lineWidth = 1.4;
         this.ctx.beginPath();
@@ -618,14 +1150,12 @@ export class ChartService {
         this.ctx.lineTo(x, lowY);
         this.ctx.stroke();
 
-        // Body
         this.ctx.fillStyle = color;
         const topY = Math.min(openY, closeY);
         const bH = Math.max(2, Math.abs(closeY - openY));
         this.ctx.fillRect(x - candleW / 2, topY, candleW, bH);
       });
-
-    } else { // Smooth Line mode
+    } else {
       this.ctx.strokeStyle = accentColor;
       this.ctx.lineWidth = 2;
       this.ctx.beginPath();
@@ -638,7 +1168,6 @@ export class ChartService {
       });
       this.ctx.stroke();
 
-      // Gradient Fill Under Line
       const grad = this.ctx.createLinearGradient(0, margin.top, 0, margin.top + chartH);
       grad.addColorStop(0, isDark ? 'rgba(255, 255, 255, 0.18)' : 'rgba(0, 0, 0, 0.12)');
       grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
@@ -649,13 +1178,11 @@ export class ChartService {
       this.ctx.fill();
     }
 
-    // SMA 10 & 20 Overlays
     if (this.showSMA) {
       this.drawSMALine(this.currentData, 'sma10', '#3b82f6', getX, getY);
       this.drawSMALine(this.currentData, 'sma20', '#f59e0b', getX, getY);
     }
 
-    // RSI Sub-chart Panel
     if (this.showRSI) {
       const rsiYTop = height - 68;
       const rsiH = 46;
@@ -666,7 +1193,6 @@ export class ChartService {
       this.ctx.strokeStyle = gridColor;
       this.ctx.strokeRect(margin.left, rsiYTop, chartW, rsiH);
 
-      // 70 / 30 Overbought/Oversold thresholds
       this.ctx.strokeStyle = 'rgba(239, 68, 68, 0.35)';
       this.ctx.setLineDash([3, 3]);
       this.ctx.beginPath();
@@ -683,14 +1209,12 @@ export class ChartService {
       this.ctx.stroke();
       this.ctx.setLineDash([]);
 
-      // Label RSI
       this.ctx.fillStyle = textColor;
       this.ctx.font = '9px "JetBrains Mono", monospace';
       this.ctx.fillText('RSI(14)', margin.left + 5, rsiYTop + 12);
       this.ctx.fillText('70', margin.left + chartW + 5, y70 + 3);
       this.ctx.fillText('30', margin.left + chartW + 5, y30 + 3);
 
-      // Plot RSI curve
       this.ctx.strokeStyle = '#8b5cf6';
       this.ctx.lineWidth = 1.5;
       this.ctx.beginPath();
@@ -704,7 +1228,6 @@ export class ChartService {
       this.ctx.stroke();
     }
 
-    // Crosshair Lines & Right Price Badge when Hovered
     if (this.hoverIndex !== null && this.hoverIndex >= 0 && this.hoverIndex < this.currentData.length) {
       const activePoint = this.currentData[this.hoverIndex];
       const hX = getX(this.hoverIndex);
@@ -714,26 +1237,22 @@ export class ChartService {
       this.ctx.lineWidth = 1;
       this.ctx.setLineDash([4, 4]);
 
-      // Vertical line
       this.ctx.beginPath();
       this.ctx.moveTo(hX, margin.top);
       this.ctx.lineTo(hX, margin.top + chartH);
       this.ctx.stroke();
 
-      // Horizontal line
       this.ctx.beginPath();
       this.ctx.moveTo(margin.left, hY);
       this.ctx.lineTo(margin.left + chartW, hY);
       this.ctx.stroke();
       this.ctx.setLineDash([]);
 
-      // Glowing dot at active price
       this.ctx.fillStyle = activePoint.close >= activePoint.open ? greenColor : redColor;
       this.ctx.beginPath();
       this.ctx.arc(hX, hY, 4, 0, Math.PI * 2);
       this.ctx.fill();
 
-      // Price badge on right axis
       const badgeText = activePoint.close.toFixed(2);
       this.ctx.fillStyle = activePoint.close >= activePoint.open ? greenColor : redColor;
       this.ctx.fillRect(margin.left + chartW + 2, hY - 9, 68, 18);

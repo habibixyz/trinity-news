@@ -803,9 +803,42 @@ export class MarketService {
     if (!coinId) return null;
     const tfDays = { '1H': '1', '24H': '1', '1D': '1', '7D': '7', '1W': '7', '1M': '30', '1Y': '365', 'ALL': '365', '5Y': '365' };
     const days = tfDays[timeframe] || '30';
-    const cacheKey = `trinity_cg_chart_${coinId}_${days}`;
+    const cacheKey = `trinity_cg_chart_v2_${coinId}_${days}`;
     const cached = this.readCgCache(cacheKey, 180000);
     if (cached) return cached;
+
+    try {
+      // Prefer real OHLC candles from CoinGecko when available
+      const ohlcUrl = `${CONFIG.COINGECKO_BASE}/coins/${encodeURIComponent(coinId)}/ohlc?vs_currency=usd&days=${days}`;
+      const ohlcRes = await fetch(ohlcUrl, { signal: AbortSignal.timeout(6500) });
+      if (ohlcRes.ok) {
+        const rows = await ohlcRes.json();
+        if (Array.isArray(rows) && rows.length >= 8) {
+          const series = rows
+            .filter(r => Array.isArray(r) && r.length >= 5 && Number.isFinite(r[4]))
+            .map(r => {
+              const dt = new Date(r[0]);
+              const timeLabel = days === '1'
+                ? dt.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: false })
+                : dt.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+              return {
+                timestamp: dt,
+                time: r[0],
+                label: timeLabel,
+                open: Number(r[1]),
+                high: Number(r[2]),
+                low: Number(r[3]),
+                close: Number(r[4]),
+                volume: 0
+              };
+            });
+          if (series.length >= 8) {
+            this.writeCgCache(cacheKey, series);
+            return series;
+          }
+        }
+      }
+    } catch {}
 
     try {
       const url = `${CONFIG.COINGECKO_BASE}/coins/${encodeURIComponent(coinId)}/market_chart?vs_currency=usd&days=${days}`;
@@ -816,8 +849,8 @@ export class MarketService {
       const vols = Array.isArray(json?.total_volumes) ? json.total_volumes : [];
       if (prices.length < 10) return null;
 
-      // Downsample to ~48 clean points for crisp OHLC/line rendering
-      const step = Math.max(1, Math.floor(prices.length / 48));
+      // Downsample to ~96 clean points for crisp TradingView rendering
+      const step = Math.max(1, Math.floor(prices.length / 96));
       const sampled = [];
       for (let i = 0; i < prices.length; i += step) {
         sampled.push({ ts: prices[i][0], price: prices[i][1], vol: vols[i] ? vols[i][1] : 0 });
