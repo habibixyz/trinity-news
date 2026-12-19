@@ -4843,7 +4843,7 @@ class TrinityMarketsApp {
               <h3 style="font-family: var(--font-serif); font-size: 1.22rem; margin: 0.15rem 0 0; color: var(--text-primary);">${ticker.symbol === 'SENSEX' ? 'BSE SENSEX Session Pulse &amp; Index Movers' : 'NIFTY 50 Session Pulse &amp; Index Movers'}</h3>
             </div>
             <div style="display:flex;gap:0.75rem;flex-wrap:wrap;align-items:center;">
-              <a href="/sensex.html" style="font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; color: var(--text-secondary); text-decoration: none;">Dedicated SENSEX Desk &rarr;</a>
+              <a href="${ticker.symbol === 'SENSEX' ? '#/charts/india' : '#/ticker/SENSEX'}" style="font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; color: var(--text-secondary); text-decoration: none;">${ticker.symbol === 'SENSEX' ? 'Sensex 32 & Charts' : 'BSE SENSEX Desk'} &rarr;</a>
               <a href="#/data" style="font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; color: var(--text-secondary); text-decoration: none;">Full Macro &amp; FII Flows &rarr;</a>
             </div>
           </div>
