@@ -1,5 +1,19 @@
 [
   {
+    "title": "OpenAI Claims Breakthrough on Millennium Prize Math Problem",
+    "desk": "ai-and-frontier-tech",
+    "reason": "Chief Editor AI pass held story (The source material mentions OpenAI and Anthropic claims regarding Millennium Prize problems, but the underlying premise touches on unverified or speculative frontier developments that do not meet strict institutional newsroom verification standards for empirical financial or mathematical proof.)",
+    "sourceUrl": "https://www.theverge.com/ai-artificial-intelligence/1059950/openai-solves-another-millennium-prize-mathematics-problem",
+    "heldAt": "2026-12-20T16:27:56.897Z"
+  },
+  {
+    "title": "Goldman Sachs Private Credit Corp. Files New SEC Disclosure",
+    "desk": "stocks-and-equities",
+    "reason": "Chief Editor AI pass held story (The source filing lacks explicit ticker symbols, broker coverage notes, and valuation multiples required by the Stocks & Equities desk standards.)",
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1920145/000119312526503443/0001193125-26-503443-index.htm",
+    "heldAt": "2026-12-20T16:28:15.016Z"
+  },
+  {
     "title": "South Korean Exam Guru Found Dead Amid AI Cheating Probes",
     "desk": "ai-and-frontier-tech",
     "reason": "Chief Editor AI pass held story (The source material covers a tragic suicide and exam cheating investigation, which conflicts with our strict desk standards requiring enterprise adoption, hardware capex, disclosed deal figures, and financial data as primary drivers.)",
@@ -334,19 +348,5 @@
     "reason": "Chief Editor AI pass held story (The draft violates our strict stocks desk standard by lacking specific broker names, ticker contexts, and concrete upcoming catalysts, leaning too heavily on generic AI framing.)",
     "sourceUrl": "https://www.msn.com/en-us/money/top-stocks/wall-street-is-sending-mixed-messages-of-alarming-doom-and-massive-gains/ar-AA2jFvdE",
     "heldAt": "2026-12-17T08:19:27.505Z"
-  },
-  {
-    "title": "Micron Reports Earnings As Wall Street Focuses On Future Demand",
-    "desk": "macro-and-banking",
-    "reason": "Claim figure(s) lack local entity-matched support in source/telemetry: 1.30%, 4.895%",
-    "sourceUrl": "https://www.marketwatch.com/story/microns-earnings-report-is-expected-to-show-major-growth-but-wall-street-is-jittery-beea1707?mod=mw_rss_topstories",
-    "heldAt": "2026-12-17T08:19:33.336Z"
-  },
-  {
-    "title": "Sensex and Nifty Slide as RBI Rate Hike and FII Outflows Hit Dalal Street",
-    "desk": "indian-markets",
-    "reason": "Chief Editor AI pass held story (The draft contains severe chronological contradictions between the draft's older index numbers (Nifty 22,359) and the verified live market snapshot (Nifty 25,666), and improperly mixes historical source dates with current desk constraints.)",
-    "sourceUrl": "https://www.livemint.com/market/stock-market-news/stock-market-crash-terrible-thursday-for-sensex-nifty-as-over-rs-7-lakh-cr-investors-wealth-eroded-what-went-wrong-11791442321941.html",
-    "heldAt": "2026-12-17T08:19:58.580Z"
   }
 ]

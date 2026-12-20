@@ -2,6 +2,83 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://www.trinity9.online/news/sbi-securities-issues-buy-call-on-physicswallah-after-25-rally.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-20T16:27:44.309Z</news:publication_date>
+      <news:title>SBI Securities Issues Buy Call on Physicswallah After 25% Rally</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/north-korea-drains-crypto-fast-but-cashing-out-still-takes-months.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-20T15:01:04.000Z</news:publication_date>
+      <news:title>North Korea Drains Crypto Fast, But Cashing Out Still Takes Months</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/a16z-partner-martin-casado-dismisses-ai-cybersecurity-apocalypse-fears.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-18T23:43:27.000Z</news:publication_date>
+      <news:title>a16z Partner Martin Casado Dismisses AI Cybersecurity &apos;Apocalypse&apos; Fears</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/sp-500-reclaims-7301-in-three-day-surge-as-tech-and-cruise-stocks-rally.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-18T22:13:01.000Z</news:publication_date>
+      <news:title>S&amp;P 500 Reclaims 7,301 in Three-Day Surge as Tech and Cruise Stocks Rally</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/vedanta-plans-1-lakh-crore-investment-in-bihar-metals.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-20T16:28:17.456Z</news:publication_date>
+      <news:title>Vedanta Plans ₹1 Lakh Crore Investment in Bihar Metals</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/rbi-announces-1-lakh-crore-vrr-auction-to-ease-banking-cash-crunch.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-20T16:28:17.517Z</news:publication_date>
+      <news:title>RBI Announces ₹1 Lakh Crore VRR Auction to Ease Banking Cash Crunch</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/uk-police-flaw-in-crypto-crime-data-sparks-security-concerns.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-20T14:00:00.000Z</news:publication_date>
+      <news:title>UK Police Flaw in Crypto Crime Data Sparks Security Concerns</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://www.trinity9.online/news/silver-enters-2027-consolidation-phase-after-64-crash-from-record-highs.html</loc>
     <news:news>
       <news:publication>
@@ -365,17 +442,6 @@
     </news:news>
   </url>
   <url>
-    <loc>https://www.trinity9.online/news/openai-launches-live-video-chat-and-screen-sharing-in-chatgpt.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-18T16:00:00.000Z</news:publication_date>
-      <news:title>OpenAI Launches Live Video Chat and Screen Sharing in ChatGPT</news:title>
-    </news:news>
-  </url>
-  <url>
     <loc>https://www.trinity9.online/news/gold-slides-toward-second-weekly-loss-as-hawkish-fed-stirs-caution.html</loc>
     <news:news>
       <news:publication>
@@ -453,17 +519,6 @@
     </news:news>
   </url>
   <url>
-    <loc>https://www.trinity9.online/news/anthropic-pledges-up-to-100m-for-scientists-to-test-claudes-biology-discove.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-18T13:00:03.000Z</news:publication_date>
-      <news:title>Anthropic Pledges Up to $100M for Scientists to Test Claude&apos;s Biology Discoveries</news:title>
-    </news:news>
-  </url>
-  <url>
     <loc>https://www.trinity9.online/news/wall-street-rises-as-megacaps-offset-microns-semiconductor-slump.html</loc>
     <news:news>
       <news:publication>
@@ -494,127 +549,6 @@
       </news:publication>
       <news:publication_date>2026-12-18T17:40:44.000Z</news:publication_date>
       <news:title>Bitcoin Reclaims $45K After Bank of Japan Raises Rates to 31-Year High</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/urban-company-shares-hit-record-high-after-8-rally-extending-2026-gains-to.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-18T11:49:14.062Z</news:publication_date>
-      <news:title>Urban Company Shares Hit Record High After 8% Rally, Extending 2026 Gains to 54%</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/waaree-energies-shares-crash-to-52-week-low-after-pm-surya-ghar-update.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-18T11:49:14.061Z</news:publication_date>
-      <news:title>Waaree Energies Shares Crash to 52-Week Low After PM Surya Ghar Update</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/upcoming-psu-ipos-in-2027-secl-nlc-india-and-iifcl-line-up-for-dalal-street.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-18T11:49:41.115Z</news:publication_date>
-      <news:title>Upcoming PSU IPOs in 2027: SECL, NLC India, and IIFCL Line Up for Dalal Street</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/motilal-oswal-bullish-on-hospitality-stocks-with-up-to-33-upside.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-18T11:49:41.116Z</news:publication_date>
-      <news:title>Motilal Oswal Bullish on Hospitality Stocks With Up To 33% Upside</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/silver-crashes-from-record-highs-what-behind-the-27-lakh-plunge.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-18T11:50:05.026Z</news:publication_date>
-      <news:title>Silver Crashes From Record Highs: What Behind the ₹2.7 Lakh Plunge?</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/chandigarh-born-coder-sunny-gupta-sells-apptio-to-ibm-for-40000-crore.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-18T11:50:05.186Z</news:publication_date>
-      <news:title>Chandigarh-Born Coder Sunny Gupta Sells Apptio to IBM for ₹40,000 Crore</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/kerala-twin-priests-and-29-kin-booked-in-rs-25-crore-church-fraud.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-18T11:51:17.651Z</news:publication_date>
-      <news:title>Kerala Twin Priests And 29 Kin Booked In Rs 2.5 Crore Church Fraud</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/trump-angry-bird-nickname-triggers-uk-diplomatic-memo-probe.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-18T11:51:34.470Z</news:publication_date>
-      <news:title>Trump ‘Angry Bird’ Nickname Triggers UK Diplomatic Memo Probe</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/ipl-co-founder-lalit-modi-projects-usd-12-billion-media-rights-valuation.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-18T11:51:44.524Z</news:publication_date>
-      <news:title>IPL Co-Founder Lalit Modi Projects USD 12 Billion Media Rights Valuation</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/maruti-suzuki-announces-car-price-hike-of-up-to-rs-30000-from-january-2027.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-18T11:51:53.144Z</news:publication_date>
-      <news:title>Maruti Suzuki Announces Car Price Hike Of Up To Rs 30,000 From January 2027</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/delhi-drafts-private-universities-bill-25-quotas-and-fee-relief.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-18T11:52:01.773Z</news:publication_date>
-      <news:title>Delhi Drafts Private Universities Bill: 25% Quotas and Fee Relief</news:title>
     </news:news>
   </url>
 </urlset>

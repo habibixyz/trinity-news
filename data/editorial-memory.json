@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-20T11:19:43.117Z",
-  "totalCycles": 14,
+  "updatedAt": "2026-12-20T16:28:56.019Z",
+  "totalCycles": 15,
   "globalLessons": [
     "Reject vague filler conclusions (\"remains to be seen\", \"as investors navigate\") in favor of concrete upcoming catalysts or dates.",
     "Zero-source hallucinations and empty source feeds must trigger immediate automated desk rejection before text generation begins.",
@@ -33,13 +33,13 @@
   },
   "deskStats": {
     "trending": {
-      "approved": 18,
+      "approved": 20,
       "revised": 2,
       "held": 5,
-      "scoreSamples": 25,
-      "avgFactual": 9.37,
-      "avgValueAdd": 8.36,
-      "avgClarity": 9.24,
+      "scoreSamples": 27,
+      "avgFactual": 9.41,
+      "avgValueAdd": 8.44,
+      "avgClarity": 9.3,
       "recentHoldReasons": [
         "Chief Editor AI pass held story (The source material is a consumer product hands-on review rather than a high-impact financial or corporate ",
         "Chief Editor AI pass held story (The source text is fundamentally anecdotal, relying on anonymous, unsourced claims without verifiable compa",
@@ -50,36 +50,36 @@
     },
     "ai-and-frontier-tech": {
       "approved": 14,
-      "revised": 6,
-      "held": 8,
-      "scoreSamples": 28,
-      "avgFactual": 8.96,
-      "avgValueAdd": 7.71,
-      "avgClarity": 8.83,
+      "revised": 7,
+      "held": 9,
+      "scoreSamples": 30,
+      "avgFactual": 8.8,
+      "avgValueAdd": 7.56,
+      "avgClarity": 8.71,
       "recentHoldReasons": [
+        "Chief Editor AI pass held story (The source material mentions OpenAI and Anthropic claims regarding Millennium Prize problems, but the under",
         "Chief Editor AI pass held story (The draft violates our strict desk standard requiring explicit fiscal budget allocations, valuation metrics",
         "Chief Editor AI pass held story (The source material covers a tragic suicide and exam cheating investigation, which conflicts with our stric",
         "Chief Editor AI pass held story (This is a tragic human interest and crime/suicide story from the BBC, entirely unsuited for a Financial Tim",
         "Chief Editor AI pass held story (The source material is a thin consumer newsletter navigation page lacking any hard enterprise data, corpora",
-        "Chief Editor AI pass held story (The draft fails to meet the TRINITY9 desk standard and accumulated newsroom lessons: it lacks explicit fina",
-        "Thin body (248 words < 250 minimum)"
+        "Chief Editor AI pass held story (The draft fails to meet the TRINITY9 desk standard and accumulated newsroom lessons: it lacks explicit fina"
       ]
     },
     "stocks-and-equities": {
       "approved": 7,
-      "revised": 2,
-      "held": 14,
-      "scoreSamples": 23,
-      "avgFactual": 8.6,
-      "avgValueAdd": 6.65,
-      "avgClarity": 8.17,
+      "revised": 3,
+      "held": 15,
+      "scoreSamples": 25,
+      "avgFactual": 8.59,
+      "avgValueAdd": 6.51,
+      "avgClarity": 8.03,
       "recentHoldReasons": [
+        "Chief Editor AI pass held story (The source filing lacks explicit ticker symbols, broker coverage notes, and valuation multiples required by",
         "Chief Editor AI pass held story (The draft misses explicit broker notes, target valuation multiples, and mandatory equity desk telemetry met",
         "Claim figure(s) lack local entity-matched support in source/telemetry: 3.3%, 1.46%",
         "Claim figure(s) lack local entity-matched support in source/telemetry: 3.3%, 1.46%",
         "Chief Editor AI pass held story (The draft violates mandatory Equity desk standards by omitting explicit ticker symbols, named brokerage not",
-        "Chief Editor AI pass held story (The draft violates the Stocks & Equities desk standards by failing to cite explicit ticker symbols, broker ",
-        "Chief Editor AI pass held story (The raw 8-K filing lacks specific ticker symbols, earnings metrics, broker notes, or valuation multiples re"
+        "Chief Editor AI pass held story (The draft violates the Stocks & Equities desk standards by failing to cite explicit ticker symbols, broker "
       ]
     },
     "macro-and-banking": {
@@ -96,13 +96,13 @@
       ]
     },
     "indian-markets": {
-      "approved": 17,
+      "approved": 19,
       "revised": 3,
       "held": 7,
-      "scoreSamples": 24,
-      "avgFactual": 9.34,
-      "avgValueAdd": 8.17,
-      "avgClarity": 9.29,
+      "scoreSamples": 26,
+      "avgFactual": 9.39,
+      "avgValueAdd": 8.27,
+      "avgClarity": 9.35,
       "recentHoldReasons": [
         "Claim figure(s) lack local entity-matched support in source/telemetry: ₹5000",
         "Claim figure(s) lack local entity-matched support in source/telemetry: ₹350",
@@ -113,7 +113,7 @@
       ]
     },
     "crypto-and-digital-assets": {
-      "approved": 18,
+      "approved": 19,
       "revised": 1,
       "held": 1,
       "scoreSamples": 19,
@@ -263,16 +263,16 @@
   },
   "sourceStats": {
     "livemint.com": {
-      "approved": 36,
+      "approved": 39,
       "revised": 5,
       "held": 9,
-      "lastSeenAt": "2026-12-20T11:19:43.116Z"
+      "lastSeenAt": "2026-12-20T16:28:56.019Z"
     },
     "techcrunch.com": {
       "approved": 15,
-      "revised": 4,
+      "revised": 5,
       "held": 4,
-      "lastSeenAt": "2026-12-19T20:43:43.356Z"
+      "lastSeenAt": "2026-12-20T16:28:56.019Z"
     },
     "news18.com": {
       "approved": 17,
@@ -281,10 +281,10 @@
       "lastSeenAt": "2026-12-19T20:43:43.356Z"
     },
     "cointelegraph.com": {
-      "approved": 11,
+      "approved": 12,
       "revised": 1,
       "held": 1,
-      "lastSeenAt": "2026-12-20T11:19:43.117Z"
+      "lastSeenAt": "2026-12-20T16:28:56.019Z"
     },
     "bbc.co.uk": {
       "approved": 3,
@@ -293,10 +293,16 @@
       "lastSeenAt": "2026-12-20T11:19:43.116Z"
     },
     "decrypt.co": {
-      "approved": 7,
+      "approved": 8,
       "revised": 0,
       "held": 0,
-      "lastSeenAt": "2026-12-19T20:43:43.356Z"
+      "lastSeenAt": "2026-12-20T16:28:56.019Z"
+    },
+    "theverge.com": {
+      "approved": 1,
+      "revised": 1,
+      "held": 5,
+      "lastSeenAt": "2026-12-20T16:28:56.019Z"
     },
     "marketwatch.com": {
       "approved": 1,
@@ -316,12 +322,6 @@
       "held": 1,
       "lastSeenAt": "2026-12-18T11:52:10.039Z"
     },
-    "theverge.com": {
-      "approved": 1,
-      "revised": 1,
-      "held": 4,
-      "lastSeenAt": "2026-12-19T20:43:43.356Z"
-    },
     "ecb.europa.eu": {
       "approved": 2,
       "revised": 0,
@@ -340,17 +340,17 @@
       "held": 4,
       "lastSeenAt": "2026-12-17T08:24:53.470Z"
     },
+    "sec.gov": {
+      "approved": 0,
+      "revised": 0,
+      "held": 4,
+      "lastSeenAt": "2026-12-20T16:28:56.019Z"
+    },
     "msn.com": {
       "approved": 1,
       "revised": 0,
       "held": 2,
       "lastSeenAt": "2026-12-17T17:51:41.541Z"
-    },
-    "sec.gov": {
-      "approved": 0,
-      "revised": 0,
-      "held": 3,
-      "lastSeenAt": "2026-12-19T16:15:00.860Z"
     },
     "nytimes.com": {
       "approved": 0,
@@ -387,6 +387,12 @@
       "revised": 0,
       "held": 0,
       "lastSeenAt": "2026-12-19T16:15:00.860Z"
+    },
+    "fool.com": {
+      "approved": 0,
+      "revised": 1,
+      "held": 1,
+      "lastSeenAt": "2026-12-20T16:28:56.019Z"
     },
     "coinfomania.com": {
       "approved": 1,
@@ -441,15 +447,15 @@
       "revised": 0,
       "held": 1,
       "lastSeenAt": "2026-12-18T11:52:10.039Z"
-    },
-    "fool.com": {
-      "approved": 0,
-      "revised": 0,
-      "held": 1,
-      "lastSeenAt": "2026-12-20T11:19:43.116Z"
     }
   },
   "recentRuns": [
+    {
+      "at": "2026-12-20T16:28:56.019Z",
+      "published": 7,
+      "revised": 2,
+      "held": 2
+    },
     {
       "at": "2026-12-20T11:19:43.117Z",
       "published": 4,
