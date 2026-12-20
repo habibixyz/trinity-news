@@ -1,8 +1,330 @@
 [
   {
+    "id": "art-live-1797765528386-1",
+    "slug": "silver-enters-2027-consolidation-phase-after-64-crash-from-record-highs",
+    "isLead": true,
+    "isTrending": true,
+    "clickScore": 105,
+    "trendingScore": null,
+    "trendingRank": 1,
+    "trendingBadge": "BREAKING WIRE",
+    "trendingVelocity": null,
+    "title": "Silver Enters 2027 Consolidation Phase After 64% Crash from Record Highs",
+    "seoTitle": "Silver Enters 2027 Consolidation Phase After 64% Crash fro… | TRINITY9",
+    "metaDescription": "MCX silver futures trade near ₹1.51L as experts forecast range-bound action through mid-2027.",
+    "subtitle": "MCX silver futures trade near ₹1.51L as experts forecast range-bound action through mid-2027.",
+    "category": "Trending & Market Movers",
+    "categorySlug": "trending",
+    "region": "Global Trading Desks",
+    "author": {
+      "name": "TRINITY Editorial Desk",
+      "role": "Trending & Market Movers Bureau",
+      "avatar": "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=150&auto=format&fit=crop&q=80"
+    },
+    "date": "Sunday, December 20, 2026",
+    "publishedIso": "2026-12-20T11:18:40.716Z",
+    "readTime": "3 min read",
+    "image": "https://images.rawpixel.com/editor_1024/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDIyLTA0L3drMzM5Nzk5MjAtaW1hZ2Uta3A2Y2luMnAuanBn.jpg",
+    "inlineImages": [],
+    "caption": "TRINITY9 · Trending & Market Movers Desk",
+    "tags": [
+      "Trending & Market Movers",
+      "TRINITY9",
+      "silver price forecast 2027",
+      "MCX silver futures",
+      "PL Capital silver report",
+      "Metals Focus silver outlook",
+      "silver",
+      "enters",
+      "2027",
+      "consolidation",
+      "phase",
+      "crash"
+    ],
+    "takeaways": [
+      "MCX silver futures dropped nearly 64.5% from a record high of ₹4.26 lakh per kg in January 2026.",
+      "PL Capital projects a trading range between ₹1,46,000 and ₹1,90,000 per kg for the first half of 2027.",
+      "Structural supply deficits persist with a sixth straight annual deficit and 70% mined as a by-product."
+    ],
+    "content": "<p class=\"lead-para\">Silver prices are settling into a prolonged consolidation phase for early 2027 following a dramatic cycle of record highs and steep corrections tracked by livemint.com reporting.</p><h2>What Happened</h2><p>Following a massive run that pushed prices above <strong>₹4 lakh</strong>, silver staged a sharp <strong>64.5%</strong> correction back below <strong>₹2 lakh</strong> levels. According to market analysis published by livemint.com, experts anticipate a flat consolidation period lasting the next three to four months rather than a renewed crash or an immediate recovery rally.</p><p>Highlighting structural supply tightness, a report from PL Capital noted that the broader market is currently experiencing its sixth straight annual deficit. Furthermore, approximately <strong>70%</strong> of global silver emerges strictly as a by-product from other mining operations, while China has instituted licensing requirements for silver exports.</p><h2>The Numbers That Matter</h2><p>MCX Silver Futures for March expiry closed marginally lower at <strong>₹1,51,400 per kilogram</strong> on Friday, December 18, 2026. This stands in sharp contrast to the record high of <strong>₹4.26 lakh per kg</strong> touched on January 29, 2026.</p><p>Looking ahead into the first half of 2027, analysts at PL Capital project trading boundaries to hold between <strong>₹1,46,000 and ₹1,90,000 per kg</strong>. Meanwhile, broader macroeconomic pressures persist as the US 10-year Treasury yield hovers around <strong>4.9%</strong> alongside a firmer US dollar.</p><h2>Why It Matters</h2><p>The combination of macroeconomic headwinds and evolving industrial demand creates complex cross-asset dynamics for precious metals. Philip Newman, managing director of Metals Focus, pointed out to pv magazine that a firmer dollar and high bond yields continue to weigh heavily on silver demand.</p><p>At the same time, shifting technological trends—specifically declining silver consumption intensities within solar cells—threaten to trim industrial demand and potentially push the market toward a small surplus next year, tempering aggressive bullish projections.</p><h2>What to Watch Next</h2><p>Market participants will monitor whether silver prices can stabilize inside the projected <strong>₹1,46,000 to ₹1,90,000</strong> range through the first half of 2027. Observers will also track ongoing changes in Chinese export licensing policies and shifting fabrication demand from the solar energy sector.</p>",
+    "verifiedSourceEvent": "Silver price forecast, 2027: Crash or comeback? Experts see neither as prediction but hint at consolidation - here’s why",
+    "sourceAttribution": {
+      "publisher": "livemint.com",
+      "url": "https://www.livemint.com/market/stock-market-news/silver-price-forecast-2027-crash-or-comeback-experts-see-neither-hint-at-consolidation-as-solar-demand-weakens-11797754917244.html"
+    },
+    "sourceRecord": {
+      "publisher": "livemint.com",
+      "url": "https://www.livemint.com/market/stock-market-news/silver-price-forecast-2027-crash-or-comeback-experts-see-neither-hint-at-consolidation-as-solar-demand-weakens-11797754917244.html",
+      "publishedIso": "2026-12-20T11:18:40.716Z",
+      "checkedFigures": [
+        "₹4",
+        "64.5%",
+        "₹2",
+        "70%",
+        "₹151400",
+        "₹4.26",
+        "₹146000",
+        "₹190000",
+        "4.9%"
+      ],
+      "deskStandard": "Cross-asset & breaking news desk: require named wire/publisher confirmation, clear why-it-matters impact, and exact event scope without hype.",
+      "addedContext": "Primary reporting paired with live market telemetry and structured takeaways",
+      "editorialWorkflow": "ai-two-pass-chief-editor-plus-claim-gate",
+      "chiefEditorReview": {
+        "engine": "gemini-chief-editor-v1",
+        "verdict": "APPROVE",
+        "scores": {
+          "factualIntegrity": 10,
+          "valueAdd": 10,
+          "clarity": 10
+        },
+        "notes": "The draft strictly adheres to all source facts, incorporates precise financial metrics, and meets every cross-asset and market-mover standard without introducing unverified claims.",
+        "reviewedAt": "2026-12-20T11:18:45.262Z"
+      },
+      "humanReviewed": false
+    }
+  },
+  {
+    "id": "art-live-1797765532518-2",
+    "slug": "vedanta-aluminium-eyes-buyback-and-ftse-entry-ahead-of-key-board-meeting",
+    "isLead": false,
+    "isTrending": true,
+    "clickScore": 93,
+    "trendingScore": null,
+    "trendingRank": 2,
+    "trendingBadge": "BREAKING WIRE",
+    "trendingVelocity": null,
+    "title": "Vedanta Aluminium Eyes Buyback and FTSE Entry Ahead of Key Board Meeting",
+    "seoTitle": "Vedanta Aluminium Eyes Buyback and FTSE Entry Ahead of Key… | TRINITY9",
+    "metaDescription": "Vedanta Aluminium shares face a critical test on Monday as investors weigh a pending share buyback and FTSE inclusion against recent price drops.",
+    "subtitle": "Vedanta Aluminium shares face a critical test on Monday as investors weigh a pending share buyback and FTSE inclusion against recent price drops.",
+    "category": "Trending & Market Movers",
+    "categorySlug": "trending",
+    "region": "Global Trading Desks",
+    "author": {
+      "name": "TRINITY Editorial Desk",
+      "role": "Trending & Market Movers Bureau",
+      "avatar": "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=150&auto=format&fit=crop&q=80"
+    },
+    "date": "Sunday, December 20, 2026",
+    "publishedIso": "2026-12-20T11:18:40.715Z",
+    "readTime": "3 min read",
+    "image": "https://images.unsplash.com/photo-1612010167108-3e6b327405f0?w=1200&auto=format&fit=crop&q=80",
+    "inlineImages": [],
+    "caption": "TRINITY9 · Trending & Market Movers Desk",
+    "tags": [
+      "Trending & Market Movers",
+      "TRINITY9",
+      "Vedanta Aluminium share price",
+      "Vedanta buyback news",
+      "FTSE Russell Global Equity Index",
+      "December 22 board meeting",
+      "vedanta",
+      "aluminium",
+      "eyes",
+      "buyback",
+      "ftse",
+      "entry"
+    ],
+    "takeaways": [
+      "Vedanta Aluminium's board meets on Dec 22 to consider a share buyback proposal.",
+      "The stock faces high volatility, closing 4.34% lower at ₹349.15 ahead of the meeting.",
+      "The company is also slated for inclusion in the FTSE Russell Global Equity Index Series."
+    ],
+    "content": "<p class=\"lead-para\">Vedanta Aluminium shares are set for active trading on Monday, December 21, as market participants monitor a pivotal corporate buyback proposal alongside upcoming global index inclusion.</p><h2>What Happened</h2><p>According to reporting from <strong>livemint.com</strong>, Vedanta Aluminium shares will stay in sharp focus on Monday, December 21, as investors track two major catalysts. The company informed stock exchanges that its board of directors will convene on Tuesday, December 22, to consider and approve a share buyback for fully paid-up equity shares.</p><p>Alongside the buyback deliberations, the firm is tracking its inclusion in the FTSE Russell Global Equity Index Series. The regulatory filings confirm that the buyback evaluation follows the Companies Act, 2013, and SEBI Buy-back of Securities Regulations, 2018, though definitive size, price, and record date terms remain unannounced.</p><h2>The Numbers That Matter</h2><p>On Friday, the stock opened at <strong>₹372.80</strong> on the NSE, moving between an intraday high of <strong>₹376</strong> and a low of <strong>₹340</strong>. Shares ultimately closed down <strong>4.34%</strong> at <strong>₹349.15</strong> compared to the previous close of <strong>₹365</strong>.</p><h2>Why It Matters</h2><p>Corporate share buybacks typically serve as a mechanism to signal management confidence, enhance shareholder returns, and improve earnings per share by lowering outstanding equity counts. However, the absence of finalized financial parameters leaves valuation impacts dependent strictly on upcoming board disclosures.</p><p>Simultaneously, passive fund flows tied to the FTSE Russell Global Equity Index inclusion can create structural demand shifts for the equity. Broader market context shows domestic indices holding steady with the Nifty 50 at <strong>25,728.55</strong> and robust foreign institutional inflows recorded at <strong>₹4,126.17 Cr</strong>, setting an active backdrop for metal sector movements.</p><h2>What to Watch Next</h2><p>Investors should monitor the official exchange filings following the December 22 board meeting for exact pricing, volume limits, and buyback structure details.</p>",
+    "verifiedSourceEvent": "Vedanta Aluminium shares in focus on Mon, Dec 21 ahead of board meet for share buyback, FTSE inclusion; Buy or sell?",
+    "sourceAttribution": {
+      "publisher": "livemint.com",
+      "url": "https://www.livemint.com/market/stock-market-news/vedanta-aluminium-shares-in-focus-on-mon-dec-21-ahead-of-board-meet-for-share-buyback-ftse-inclusion-buy-or-sell-11797760775218.html"
+    },
+    "sourceRecord": {
+      "publisher": "livemint.com",
+      "url": "https://www.livemint.com/market/stock-market-news/vedanta-aluminium-shares-in-focus-on-mon-dec-21-ahead-of-board-meet-for-share-buyback-ftse-inclusion-buy-or-sell-11797760775218.html",
+      "publishedIso": "2026-12-20T11:18:40.715Z",
+      "checkedFigures": [
+        "₹372.80",
+        "₹376",
+        "₹340",
+        "4.34%",
+        "₹349.15",
+        "₹365",
+        "₹4126.17"
+      ],
+      "deskStandard": "Cross-asset & breaking news desk: require named wire/publisher confirmation, clear why-it-matters impact, and exact event scope without hype.",
+      "addedContext": "Primary reporting paired with live market telemetry and structured takeaways",
+      "editorialWorkflow": "ai-two-pass-chief-editor-plus-claim-gate",
+      "chiefEditorReview": {
+        "engine": "gemini-chief-editor-v1",
+        "verdict": "APPROVE",
+        "scores": {
+          "factualIntegrity": 10,
+          "valueAdd": 9,
+          "clarity": 10
+        },
+        "notes": "The draft strictly adheres to all newsroom constraints by embedding exact financial metrics, trading ranges, and market snapshots without adding unverified speculation.",
+        "reviewedAt": "2026-12-20T11:18:48.386Z"
+      },
+      "humanReviewed": false
+    }
+  },
+  {
+    "id": "art-live-1797765559102-3",
+    "slug": "delhi-court-rules-bikanervala-cannot-monopolize-bikaner-trademark",
+    "isLead": false,
+    "isTrending": true,
+    "clickScore": 99,
+    "trendingScore": null,
+    "trendingRank": 3,
+    "trendingBadge": "BREAKING WIRE",
+    "trendingVelocity": null,
+    "title": "Delhi Court Rules Bikanervala Cannot Monopolize 'Bikaner' Trademark",
+    "seoTitle": "Delhi Court Rules Bikanervala Cannot Monopolize 'Bikaner' … | TRINITY9",
+    "metaDescription": "Tis Hazari Court denies exclusive rights over generic terms under Section 17, awarding ₹3 lakh in trade dress damages.",
+    "subtitle": "Tis Hazari Court denies exclusive rights over generic terms under Section 17, awarding ₹3 lakh in trade dress damages.",
+    "category": "Indian Markets & Dalal St",
+    "categorySlug": "indian-markets",
+    "region": "Dalal Street / Mumbai",
+    "author": {
+      "name": "TRINITY Editorial Desk",
+      "role": "Indian Markets & Dalal St Bureau",
+      "avatar": "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=150&auto=format&fit=crop&q=80"
+    },
+    "date": "Sunday, December 20, 2026",
+    "publishedIso": "2026-12-20T11:19:12.344Z",
+    "readTime": "3 min read",
+    "image": "https://images.unsplash.com/photo-1540910419892-4a36d2c3266c?w=1200&auto=format&fit=crop&q=80",
+    "inlineImages": [],
+    "caption": "TRINITY9 · Indian Markets & Dalal St Desk",
+    "tags": [
+      "Indian Markets & Dalal St",
+      "TRINITY9",
+      "Bikanervala trademark ruling",
+      "Delhi High Court",
+      "Trade Marks Act Section 17",
+      "Bikaner Cornerwala",
+      "Dalal Street",
+      "Nifty 50",
+      "Sensex",
+      "delhi",
+      "court",
+      "rules"
+    ],
+    "takeaways": [
+      "A Delhi court ruled that generic terms like 'Bikaner' and 'Vala' cannot be exclusively monopolized by a single business under Section 17 of the Trade Marks Act.",
+      "Bikanervala was awarded ₹3 lakh in damages after a rival firm was permanently barred from copying its distinctive red-and-yellow packaging.",
+      "The ruling impacts consumer and retail sector brand strategies on Dalal Street, emphasizing total trade dress protection over geographic naming rights."
+    ],
+    "content": "<p class=\"lead-para\">A Delhi court has delivered a notable trademark judgment affecting the consumer and retail sector, ruling that individual common terms cannot be legally fenced off by a single commercial entity.</p><h2>What Happened</h2><p>District Judge <strong>Anil Kumar Sisodia</strong> at the Tis Hazari Courts rejected Bikanervala's plea to block a rival business from operating under the name Bikaner Cornerwala. According to reporting by <strong>Bar and Bench</strong>, the court held in a December 3 judgment that the words 'Bikaner' and 'Vala' are generic in nature.</p><p>While denying exclusive rights over the standalone words, the court permanently barred the rival firm from using packaging that imitated Bikanervala's distinctive red-and-yellow striped label. The presiding judge cited <strong>Section 17 of the Trade Marks Act, 1999</strong>, noting that a composite trademark's protection applies to the mark as a whole rather than its individual elements.</p><h2>The Numbers That Matter</h2><p>The commercial court awarded Bikanervala <strong>₹3 lakh</strong> in damages for trade dress infringement against the rival operator. Bikanervala established its commercial footprint in Delhi starting in <strong>1981</strong>, building extensive market equity around its signature red-and-yellow packaging and bold white lettering.</p><p>Against a broader macro backdrop where benchmark indices trade at <strong>SENSEX 83,654.4</strong> and <strong>NIFTY 50 25,728.55</strong> alongside recent institutional flows of <strong>FII +₹4,126.17 Cr</strong> and <strong>DII -₹150.79 Cr</strong>, intellectual property enforcement remains a critical valuation driver for unlisted and listed consumer goods players navigating competitive retail ecosystems.</p><h2>Why It Matters</h2><p>This ruling sets an important precedent for the unorganized and organized food retail sector across India, where regional geographical names are frequently integrated into brand identities. By reinforcing that composite marks acquire distinctiveness through reputation rather than granting monopoly over dictionary words, the judiciary balances brand protection with fair market competition.</p><p>As retail brands navigate intellectual property disputes, the decision underlines the legal necessity of protecting overall trade dress—such as color schemes and visual layouts—rather than relying solely on common geographical terms.</p><h2>What To Watch Next</h2><p>Legal analysts will monitor whether Bikanervala challenges elements of the ruling in higher appellate forums or pursues similar infringement actions against other regional competitors. Observers will also track how India's commercial courts apply Section 17 standards to upcoming trademark disputes in the consumer goods space.</p>",
+    "verifiedSourceEvent": "Can Bikanervala stop rivals from using 'Bikaner' and 'Vala'? What Delhi court's ruling means",
+    "sourceAttribution": {
+      "publisher": "livemint.com",
+      "url": "https://www.livemint.com/companies/news/can-bikanervala-stop-rivals-from-using-bikaner-and-vala-what-delhi-courts-ruling-means-11797758052102.html"
+    },
+    "sourceRecord": {
+      "publisher": "livemint.com",
+      "url": "https://www.livemint.com/companies/news/can-bikanervala-stop-rivals-from-using-bikaner-and-vala-what-delhi-courts-ruling-means-11797758052102.html",
+      "publishedIso": "2026-12-20T11:19:12.344Z",
+      "checkedFigures": [
+        "₹3",
+        "₹4126.17",
+        "₹150.79"
+      ],
+      "deskStandard": "Anchor to BSE/NSE moves, RBI/SEBI policy, FII/DII flows, or quarterly corporate earnings with concrete INR/index benchmarks.",
+      "addedContext": "Primary reporting paired with live market telemetry and structured takeaways",
+      "editorialWorkflow": "ai-two-pass-chief-editor-plus-claim-gate",
+      "chiefEditorReview": {
+        "engine": "gemini-chief-editor-v1",
+        "verdict": "REVISE",
+        "scores": {
+          "factualIntegrity": 9,
+          "valueAdd": 6,
+          "clarity": 8
+        },
+        "notes": "The draft lacks required financial market grounding, failing to connect the corporate trademark dispute to consumer/retail sector equities on the BSE/NSE or broader macroeconomic flow data.",
+        "reviewedAt": "2026-12-20T11:19:15.937Z"
+      },
+      "humanReviewed": false
+    }
+  },
+  {
+    "id": "art-live-1797765565292-4",
+    "slug": "korean-older-investors-hit-hard-by-crypto-slump-and-retirement-anxiety",
+    "isLead": false,
+    "isTrending": true,
+    "clickScore": 88,
+    "trendingScore": null,
+    "trendingRank": 4,
+    "trendingBadge": "BREAKING WIRE",
+    "trendingVelocity": null,
+    "title": "Korean Older Investors Hit Hard By Crypto Slump And Retirement Anxiety",
+    "seoTitle": "Korean Older Investors Hit Hard By Crypto Slump And Retire… | TRINITY9",
+    "metaDescription": "Older investors holding 80% of South Korea's crypto face steep losses as Bitcoin drops 63% from its record high.",
+    "subtitle": "Older investors holding 80% of South Korea's crypto face steep losses as Bitcoin drops 63% from its record high.",
+    "category": "Crypto & Digital Assets",
+    "categorySlug": "crypto-and-digital-assets",
+    "region": "Zug / Singapore",
+    "author": {
+      "name": "TRINITY Editorial Desk",
+      "role": "Crypto & Digital Assets Bureau",
+      "avatar": "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=150&auto=format&fit=crop&q=80"
+    },
+    "date": "Sunday, December 20, 2026",
+    "publishedIso": "2026-12-20T07:43:00.000Z",
+    "readTime": "3 min read",
+    "image": "https://live.staticflickr.com/65535/51488976308_fbbc4c876e_b.jpg",
+    "inlineImages": [],
+    "caption": "TRINITY9 · Crypto & Digital Assets Desk",
+    "tags": [
+      "Crypto & Digital Assets",
+      "TRINITY9",
+      "South Korea crypto",
+      "Bitcoin retirement",
+      "crypto market crash",
+      "spot Bitcoin ETFs",
+      "cryptocurrency news",
+      "bitcoin",
+      "digital assets",
+      "korean",
+      "older",
+      "investors"
+    ],
+    "takeaways": [
+      "Investors aged 40 and older hold approximately 80 percent of all crypto assets in South Korea.",
+      "Data from the ruling Democratic Party shows local accounts totaled $53.7 billion across five major exchanges.",
+      "Global unrealized losses topped $400 billion, roughly doubling levels seen in the 2022 market crash."
+    ],
+    "content": "<p class=\"lead-para\">A sharp crypto market contraction has left older South Korean investors facing severe portfolio drawdowns as retirement nears, according to local reporting and political data.</p><h2>What Happened</h2><p>South Korean retail participants aged 40 and above now hold roughly <strong>80 percent</strong> of the country's total digital asset holdings, according to data obtained by the ruling Democratic Party. Many older investors who entered the market during previous rallies are now grappling with steep unrealized losses as market conditions sour.</p><p>One Seoul-based office worker identified as Jung told reporters that a <strong>40 million won ($30,000)</strong> allocation made during last year's Bitcoin craze has shrunk by nearly 60 percent, leaving a remaining balance of about <strong>16 million won</strong>.</p><h2>The Numbers That Matter</h2><p>Data from South Korea's five major cryptocurrency exchanges shows that individual investors held <strong>$53.7 billion</strong> across nearly <strong>20 million</strong> accounts as of late autumn. This wealth concentration among older demographics coincides with a broader market pullback that saw Bitcoin trading down roughly <strong>63 percent</strong> from its all-time high of <strong>$126,200</strong> recorded the prior October. Globally, Bloomberg data cited by local reporting indicated that total unrealized investor losses surpassed <strong>$400 billion</strong>, roughly double the figures recorded during the 2022 crypto market crash.</p><h2>Why It Matters</h2><p>The heavy exposure of middle-aged and older demographics to volatile digital assets introduces systemic retirement planning risks within South Korea's household sector. Unlike younger cohorts with longer recovery horizons, retail participants nearing retirement age face constrained timelines to rebuild depleted capital reserves following significant asset depreciation.</p><p>At the same time, macro pressures including central bank monetary tightening and persistent outflows from US spot Bitcoin exchange-traded funds continue to weigh heavily on overall market liquidity and asset valuations.</p><h2>What To Watch Next</h2><p>Market observers are monitoring whether sustained downward pressure on digital asset valuations will prompt stricter retail protection measures or shifts in domestic exchange oversight by South Korean regulators.</p>",
+    "verifiedSourceEvent": "Korean crypto investors feeling quantum anxiety as they near retirement: Report",
+    "sourceAttribution": {
+      "publisher": "cointelegraph.com",
+      "url": "https://cointelegraph.com/news/korean-investors-feeling-quantum-anxiety-as-they-near-retirement-report?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+    },
+    "sourceRecord": {
+      "publisher": "cointelegraph.com",
+      "url": "https://cointelegraph.com/news/korean-investors-feeling-quantum-anxiety-as-they-near-retirement-report?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "publishedIso": "2026-12-20T07:43:00.000Z",
+      "checkedFigures": [
+        "$30000",
+        "$53.7",
+        "$126200",
+        "$400"
+      ],
+      "deskStandard": "Prioritize spot ETF flows, protocol/security updates, and named regulatory filings over price hype.",
+      "addedContext": "Primary reporting paired with live market telemetry and structured takeaways",
+      "editorialWorkflow": "ai-two-pass-chief-editor-plus-claim-gate",
+      "chiefEditorReview": {
+        "engine": "deterministic-fallback-after-timeout",
+        "verdict": "APPROVE",
+        "notes": "Chief Editor AI pass unavailable/timed out; verified via deterministic claim gate",
+        "reviewedAt": "2026-12-20T11:19:24.197Z"
+      },
+      "humanReviewed": false
+    }
+  },
+  {
     "id": "art-live-1797734409664-1",
     "slug": "nvidia-down-24-in-2026-why-wall-street-cuttings-miss-the-42-upside",
-    "isLead": true,
+    "isLead": false,
     "isTrending": true,
     "clickScore": 99,
     "trendingScore": null,

@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20T02:39:46.908Z",
+  "updatedAt": "2026-12-20T11:18:30.216Z",
   "kpis": [
     {
       "id": "sentiment",
@@ -31,8 +31,8 @@
     {
       "id": "derivatives-oi",
       "label": "Derivatives OI",
-      "value": "$98.15B",
-      "change": "Vol $167.38B",
+      "value": "$98.60B",
+      "change": "Vol $150.31B",
       "subtext": "Top 25 Exchanges · Live Perpetuals",
       "positive": true,
       "icon": "stocks"
@@ -365,17 +365,17 @@
     {
       "id": "crypto",
       "bucket": "Crypto & Digital Assets",
-      "proxy": "Total Cap $1.76T",
+      "proxy": "Total Cap $1.72T",
       "icon": "crypto",
-      "changePct": -3.35,
-      "changeFormatted": "-3.35%",
-      "volumeFormatted": "$41.33B",
+      "changePct": -5.67,
+      "changeFormatted": "-5.67%",
+      "volumeFormatted": "$35.43B",
       "direction": "Outflow",
       "positive": false,
-      "note": "BTC Dominance: 53.3%"
+      "note": "BTC Dominance: 54.1%"
     }
   ],
-  "flowNarrative": "Global mood is cautious — Stocks show Fear (40/100) while Crypto sits in Extreme Fear (13/100). Today, money is flowing fastest into US Tech & AI Equities (+1.57%) and Broad Global & US Stocks (+1.48%), while rotating out of Crypto & Digital Assets (-3.35%).",
+  "flowNarrative": "Global mood is cautious — Stocks show Fear (40/100) while Crypto sits in Extreme Fear (13/100). Today, money is flowing fastest into US Tech & AI Equities (+1.57%) and Broad Global & US Stocks (+1.48%), while rotating out of Crypto & Digital Assets (-5.67%).",
   "etfs": [
     {
       "ticker": "IBIT",
@@ -537,7 +537,7 @@
         76.08,
         78.34,
         81.51,
-        81.25
+        80.69
       ]
     },
     "brent": {
@@ -558,7 +558,7 @@
         83.17,
         86.18,
         89.66,
-        90.02
+        87.8
       ]
     },
     "brentWtiSpread": 7.11,
@@ -585,11 +585,11 @@
     }
   },
   "cryptoGlobal": {
-    "totalMarketCap": "$1.76T",
-    "totalVolume24h": "$41.33B",
-    "marketCapChange24h": -3.35,
-    "btcDominance": "53.3%",
-    "ethDominance": "10.8%"
+    "totalMarketCap": "$1.72T",
+    "totalVolume24h": "$35.43B",
+    "marketCapChange24h": -5.67,
+    "btcDominance": "54.1%",
+    "ethDominance": "11.0%"
   },
   "centralBanks": [
     {
@@ -642,7 +642,7 @@
     }
   ],
   "wealthBenchmarks": {
-    "historyUpdatedAt": "2026-12-20T02:39:55.031Z",
+    "historyUpdatedAt": "2026-12-20T11:18:38.352Z",
     "history": {
       "2000": {
         "goldUsdOz": 273.6,
@@ -1148,8 +1148,8 @@
       "nasdaq": 24888.18,
       "nifty50": 25728.55,
       "sensex": 83654.4,
-      "btcUsd": 46702.22,
-      "btcChgPct": -0.05,
+      "btcUsd": 46404.14,
+      "btcChgPct": -1.67,
       "usdInr": 92.31,
       "fxPerUsd": {
         "USD": 1,
@@ -5626,8 +5626,8 @@
     }
   ],
   "_meta": {
-    "btcPrice": 46702.22,
-    "btcChgPct": -0.05,
+    "btcPrice": 46404.14,
+    "btcChgPct": -1.67,
     "usdInr": 92.31,
     "sources": [
       "Alternative.me",

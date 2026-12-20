@@ -2,6 +2,50 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://www.trinity9.online/news/silver-enters-2027-consolidation-phase-after-64-crash-from-record-highs.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-20T11:18:40.716Z</news:publication_date>
+      <news:title>Silver Enters 2027 Consolidation Phase After 64% Crash from Record Highs</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/vedanta-aluminium-eyes-buyback-and-ftse-entry-ahead-of-key-board-meeting.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-20T11:18:40.715Z</news:publication_date>
+      <news:title>Vedanta Aluminium Eyes Buyback and FTSE Entry Ahead of Key Board Meeting</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/delhi-court-rules-bikanervala-cannot-monopolize-bikaner-trademark.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-20T11:19:12.344Z</news:publication_date>
+      <news:title>Delhi Court Rules Bikanervala Cannot Monopolize &apos;Bikaner&apos; Trademark</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/korean-older-investors-hit-hard-by-crypto-slump-and-retirement-anxiety.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-20T07:43:00.000Z</news:publication_date>
+      <news:title>Korean Older Investors Hit Hard By Crypto Slump And Retirement Anxiety</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://www.trinity9.online/news/nvidia-down-24-in-2026-why-wall-street-cuttings-miss-the-42-upside.html</loc>
     <news:news>
       <news:publication>
@@ -475,17 +519,6 @@
     </news:news>
   </url>
   <url>
-    <loc>https://www.trinity9.online/news/anthropic-launches-claude-conjectures-with-100m-research-grants.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-18T07:06:04.000Z</news:publication_date>
-      <news:title>Anthropic Launches Claude Conjectures With $100M Research Grants</news:title>
-    </news:news>
-  </url>
-  <url>
     <loc>https://www.trinity9.online/news/upcoming-psu-ipos-in-2027-secl-nlc-india-and-iifcl-line-up-for-dalal-street.html</loc>
     <news:news>
       <news:publication>
@@ -527,39 +560,6 @@
       </news:publication>
       <news:publication_date>2026-12-18T11:50:05.186Z</news:publication_date>
       <news:title>Chandigarh-Born Coder Sunny Gupta Sells Apptio to IBM for ₹40,000 Crore</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/bitcoin-developers-drop-controversial-tripwire-in-new-quantum-security-prop.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-18T09:54:19.000Z</news:publication_date>
-      <news:title>Bitcoin Developers Drop Controversial &apos;Tripwire&apos; in New Quantum Security Proposal</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/ether-reclaims-no-2-crypto-spot-from-usdt-as-bitcoin-slips-below-45k.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-18T07:24:15.000Z</news:publication_date>
-      <news:title>Ether Reclaims No. 2 Crypto Spot from USDT as Bitcoin Slips Below $45K</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/ecb-wage-tracker-pinned-at-27-for-2027-amid-easing-pressures.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-18T09:00:00.000Z</news:publication_date>
-      <news:title>ECB Wage Tracker Pinned at 2.7% for 2027 Amid Easing Pressures</news:title>
     </news:news>
   </url>
   <url>

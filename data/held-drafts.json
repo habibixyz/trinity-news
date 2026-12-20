@@ -1,5 +1,40 @@
 [
   {
+    "title": "South Korean Exam Guru Found Dead Amid AI Cheating Probes",
+    "desk": "ai-and-frontier-tech",
+    "reason": "Chief Editor AI pass held story (The source material covers a tragic suicide and exam cheating investigation, which conflicts with our strict desk standards requiring enterprise adoption, hardware capex, disclosed deal figures, and financial data as primary drivers.)",
+    "sourceUrl": "https://www.bbc.co.uk/news/articles/cwgklldrp8lko?at_medium=RSS&at_campaign=rss",
+    "heldAt": "2026-12-20T11:18:57.787Z"
+  },
+  {
+    "title": "Global Cyber-Attack Surge Hits Government and Corporate Networks",
+    "desk": "ai-and-frontier-tech",
+    "reason": "Chief Editor AI pass held story (The draft violates our strict desk standard requiring explicit fiscal budget allocations, valuation metrics, or disclosed deal figures for tech/security coverage.)",
+    "sourceUrl": "https://www.bbc.co.uk/news/articles/cm879zv1v791o?at_medium=RSS&at_campaign=rss",
+    "heldAt": "2026-12-20T11:18:59.775Z"
+  },
+  {
+    "title": "Nasdaq Jumps 5.5% as Wall Street Rallies; S&P 500 Reaches 7,301",
+    "desk": "stocks-and-equities",
+    "reason": "Claim figure(s) lack local entity-matched support in source/telemetry: 3.3%, 1.46%",
+    "sourceUrl": "https://seekingalpha.com/news/4684772-nasdaq-adds-55-this-week-as-wall-street-ends-in-the-green",
+    "heldAt": "2026-12-20T11:19:07.465Z"
+  },
+  {
+    "title": "S&P 500 Reclaims 7,300 in Powerful Three-Day Market Rally",
+    "desk": "stocks-and-equities",
+    "reason": "Chief Editor AI pass held story (The draft misses explicit broker notes, target valuation multiples, and mandatory equity desk telemetry metrics required by TRINITY9 desk standards.)",
+    "sourceUrl": "https://www.fool.com/coverage/stock-market-today/2026/12/18/stock-market-today-dec-18-stocks-surge-again-as-s-and-p-500-reclaims-7-300-can-the-rally-continue/",
+    "heldAt": "2026-12-20T11:19:09.644Z"
+  },
+  {
+    "title": "IRFC Bags Maharatna Status, Hands ₹1,245 Cr Interim Dividend to Govt",
+    "desk": "indian-markets",
+    "reason": "Claim figure(s) lack local entity-matched support in source/telemetry: ₹5000",
+    "sourceUrl": "https://www.livemint.com/companies/news/nirmala-sitharaman-receives-1-245-crore-dividend-cheque-from-irfc-psu-get-maharatna-status-11797748680366.html",
+    "heldAt": "2026-12-20T11:19:20.405Z"
+  },
+  {
     "title": "South Korean Exam Scrutiny Intensifies Following AI Cheating Allegations",
     "desk": "ai-and-frontier-tech",
     "reason": "Chief Editor AI pass held story (This is a tragic human interest and crime/suicide story from the BBC, entirely unsuited for a Financial Times/Bloomberg-tier enterprise AI and frontier tech desk, despite forced macro insertions.)",
@@ -313,40 +348,5 @@
     "reason": "Chief Editor AI pass held story (The draft contains severe chronological contradictions between the draft's older index numbers (Nifty 22,359) and the verified live market snapshot (Nifty 25,666), and improperly mixes historical source dates with current desk constraints.)",
     "sourceUrl": "https://www.livemint.com/market/stock-market-news/stock-market-crash-terrible-thursday-for-sensex-nifty-as-over-rs-7-lakh-cr-investors-wealth-eroded-what-went-wrong-11791442321941.html",
     "heldAt": "2026-12-17T08:19:58.580Z"
-  },
-  {
-    "title": "Venezuela's Oil and Mining Sectors Face Infrastructure Hurdles",
-    "desk": "energy-and-commodities",
-    "reason": "Chief Editor AI pass held story (The source text provided is corrupted with HTML boilerplate and CSS code, leaving virtually no substantive reporting on Venezuela's oil and mining sectors to anchor a legitimate FT/Bloomberg-style article.)",
-    "sourceUrl": "https://www.thehindubusinessline.com/news/world/venezuelas-oil-and-mining-sectors-large-potential-weak-infrastructure/article70472758.ece",
-    "heldAt": "2026-12-17T08:20:38.570Z"
-  },
-  {
-    "title": "Finland’s Debt Projected to Approach 100% of GDP by 2031",
-    "desk": "banking-and-fintech",
-    "reason": "Chief Editor AI pass held story (The raw source facts are completely empty, yet the draft fabricates specific details like a publication date of December 17, 2026, violating our desk standards and factual integrity requirements.)",
-    "sourceUrl": "https://www.investing.com/news/economic-indicators/finlands-debt-seen-nearing-100-of-gdp-by-2031-93CH-5091833",
-    "heldAt": "2026-12-17T08:22:40.073Z"
-  },
-  {
-    "title": "Bangko Sentral ng Pilipinas Raises Benchmark Rate to 5.75%",
-    "desk": "banking-and-fintech",
-    "reason": "Chief Editor AI pass held story (The verified source facts are entirely empty, yet the draft invents specific monetary policy details and dates attributed to a secondary aggregator without a direct primary bank filing or regulator notice.)",
-    "sourceUrl": "https://www.investing.com/news/economic-indicators/philippine-central-bank-raises-rate-to-575-in-fifth-hike-93CH-5091742",
-    "heldAt": "2026-12-17T08:22:41.156Z"
-  },
-  {
-    "title": "Crude Oil Inventories Drop Sharply Defying Forecasts",
-    "desk": "policy-and-ratecuts",
-    "reason": "Chief Editor AI pass held story (The source facts provided are empty, yet the draft fabricates specific claims about a sharp crude inventory drop reported by investing.com on a specific future date.)",
-    "sourceUrl": "https://www.investing.com/news/economic-indicators/crude-oil-inventories-drop-sharply-defying-forecasts-93CH-5090510",
-    "heldAt": "2026-12-17T08:22:48.395Z"
-  },
-  {
-    "title": "U.S. Business Inventories Hold Steady in Latest Census Bureau Release",
-    "desk": "policy-and-ratecuts",
-    "reason": "Claim figure(s) lack local entity-matched support in source/telemetry: 1.30%",
-    "sourceUrl": "https://www.investing.com/news/economic-indicators/business-inventories-steady-matching-forecasts-and-previous-levels-93CH-5090440",
-    "heldAt": "2026-12-17T08:22:50.741Z"
   }
 ]
