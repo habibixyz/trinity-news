@@ -5,6 +5,8 @@
 ## Remote MCP Server (Zero Auth, JSON-RPC 2.0 over HTTP)
 - Endpoint: https://www.trinity9.online/api/mcp
 - Metadata (GET): https://www.trinity9.online/api/mcp
+- Well-Known MCP Discovery: https://www.trinity9.online/.well-known/mcp.json
+- A2A Agent Card: https://www.trinity9.online/.well-known/agent.json
 - Exposed MCP Tools (`POST /api/mcp` with `tools/list` or `tools/call`):
   - `get_market_pulse`: Live Global/US/India equity market caps, Dual Fear & Greed indices, US10Y / India10Y / Crude / Gold / USD-INR, NSE FII/DII flows, central bank rates, and active anomalies.
   - `get_asset_snapshot`: Look up Top 100 Global Equities, Sensex 30 / India indices, and matching TRINITY9 source-attributed news dispatches by ticker or name.

@@ -43,6 +43,18 @@
       "destination": "/api/mcp?glama_claim=1"
     },
     {
+      "source": "/.well-known/agent.json",
+      "destination": "/api/mcp?well_known=agent"
+    },
+    {
+      "source": "/.well-known/agent-card.json",
+      "destination": "/api/mcp?well_known=agent"
+    },
+    {
+      "source": "/.well-known/mcp.json",
+      "destination": "/api/mcp?well_known=mcp"
+    },
+    {
       "source": "/quant",
       "destination": "/quant.html"
     },

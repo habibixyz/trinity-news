@@ -113,7 +113,13 @@ const server = http.createServer((req, res) => {
     return rawRes;
   };
 
-  if (urlPath === '/api/mcp' || urlPath === '/api/mcp/.well-known/glama.json') {
+  if (
+    urlPath === '/api/mcp' ||
+    urlPath === '/api/mcp/.well-known/glama.json' ||
+    urlPath === '/.well-known/mcp.json' ||
+    urlPath === '/.well-known/agent.json' ||
+    urlPath === '/.well-known/agent-card.json'
+  ) {
     mcpHandler(req, adaptServerlessRes(res));
     return;
   }

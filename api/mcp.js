@@ -14,6 +14,64 @@ const SERVER_INFO = {
   version: '1.0.0'
 };
 
+const mcpInstanceStats = {
+  startedAt: new Date().toISOString(),
+  requestsTotal: 0,
+  initializeTotal: 0,
+  toolsListTotal: 0,
+  toolsCallTotal: 0,
+  errorsTotal: 0,
+  lastCallAt: null,
+  byTool: {}
+};
+
+export function getWellKnownMcpManifest() {
+  return {
+    $schema: 'https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json',
+    name: 'io.github.habibixyz/trinity9-intelligence',
+    title: 'TRINITY9 Intelligence',
+    description: 'Live global equities, India markets, sourced news, anomalies & purchasing-power MCP server.',
+    version: SERVER_INFO.version,
+    protocolVersion: MCP_PROTOCOL_VERSION,
+    endpoint: 'https://www.trinity9.online/api/mcp',
+    transport: 'streamable-http',
+    authentication: { type: 'none' },
+    docs: 'https://www.trinity9.online/llms.txt',
+    tools: MCP_TOOLS
+  };
+}
+
+export function getWellKnownAgentCard() {
+  return {
+    name: 'TRINITY9 Intelligence',
+    description: 'Live financial telemetry, Top 100 equities, Indian markets (SENSEX/NIFTY), anomaly detection, real purchasing-power calculator, and source-attributed global news dispatches.',
+    url: 'https://www.trinity9.online/api/mcp',
+    documentationUrl: 'https://www.trinity9.online/llms.txt',
+    provider: {
+      organization: 'TRINITY9',
+      url: 'https://www.trinity9.online'
+    },
+    version: SERVER_INFO.version,
+    capabilities: {
+      streaming: false,
+      pushNotifications: false,
+      stateTransitionHistory: false,
+      mcp: true
+    },
+    authentication: {
+      schemes: ['none']
+    },
+    defaultInputModes: ['application/json', 'text/plain'],
+    defaultOutputModes: ['application/json', 'text/plain'],
+    skills: MCP_TOOLS.map((tool) => ({
+      id: tool.name,
+      name: tool.name,
+      description: tool.description,
+      tags: ['finance', 'markets', 'news', 'trinity9']
+    }))
+  };
+}
+
 const MCP_TOOLS = [
   {
     name: 'get_market_pulse',
@@ -275,6 +333,8 @@ export async function handleMcpJsonRpc(rpc = {}) {
   const method = rpc.method;
 
   if (method === 'initialize') {
+    mcpInstanceStats.initializeTotal += 1;
+    mcpInstanceStats.lastCallAt = new Date().toISOString();
     return {
       jsonrpc: '2.0',
       id,
@@ -291,6 +351,8 @@ export async function handleMcpJsonRpc(rpc = {}) {
   }
 
   if (method === 'tools/list') {
+    mcpInstanceStats.toolsListTotal += 1;
+    mcpInstanceStats.lastCallAt = new Date().toISOString();
     return {
       jsonrpc: '2.0',
       id,
@@ -301,8 +363,23 @@ export async function handleMcpJsonRpc(rpc = {}) {
   if (method === 'tools/call') {
     const toolName = rpc.params?.name;
     const toolArgs = rpc.params?.arguments || {};
+    const startedMs = Date.now();
+    mcpInstanceStats.toolsCallTotal += 1;
+    mcpInstanceStats.lastCallAt = new Date().toISOString();
+    if (toolName) {
+      mcpInstanceStats.byTool[toolName] = (mcpInstanceStats.byTool[toolName] || 0) + 1;
+    }
     try {
       const payload = await executeMcpToolCall(toolName, toolArgs);
+      if (process.env.NODE_ENV !== 'test' && !process.env.TRINITY_SILENT_MCP_LOG) {
+        console.log(JSON.stringify({
+          tag: 'MCP_CALL',
+          tool: toolName || 'unknown',
+          ok: true,
+          durationMs: Date.now() - startedMs,
+          at: mcpInstanceStats.lastCallAt
+        }));
+      }
       return {
         jsonrpc: '2.0',
         id,
@@ -313,6 +390,15 @@ export async function handleMcpJsonRpc(rpc = {}) {
         }
       };
     } catch (err) {
+      mcpInstanceStats.errorsTotal += 1;
+      console.warn(JSON.stringify({
+        tag: 'MCP_CALL',
+        tool: toolName || 'unknown',
+        ok: false,
+        error: err.message,
+        durationMs: Date.now() - startedMs,
+        at: mcpInstanceStats.lastCallAt
+      }));
       return {
         jsonrpc: '2.0',
         id,
@@ -350,8 +436,21 @@ export default async function handler(req, res) {
     return res.status(204).end();
   }
 
+  mcpInstanceStats.requestsTotal += 1;
+
   if (req.method === 'GET') {
     const reqUrl = String(req.url || '');
+    if (reqUrl.includes('stats=1') || req.query?.stats === '1') {
+      res.setHeader('Cache-Control', 'no-store');
+      return res.status(200).json({
+        serverInfo: SERVER_INFO,
+        note: 'Warm serverless instance counters (resets on cold start; persistent logs emitted via [MCP_CALL] stdout).',
+        instanceStats: mcpInstanceStats
+      });
+    }
+
+    res.setHeader('Cache-Control', 'public, s-maxage=3600, stale-while-revalidate=86400');
+
     if (
       reqUrl.includes('.well-known/glama.json') ||
       reqUrl.includes('glama_claim=1') ||
@@ -363,15 +462,38 @@ export default async function handler(req, res) {
       });
     }
 
+    if (
+      reqUrl.includes('.well-known/agent.json') ||
+      reqUrl.includes('.well-known/agent-card.json') ||
+      reqUrl.includes('well_known=agent') ||
+      req.query?.well_known === 'agent'
+    ) {
+      return res.status(200).json(getWellKnownAgentCard());
+    }
+
+    if (
+      reqUrl.includes('.well-known/mcp.json') ||
+      reqUrl.includes('well_known=mcp') ||
+      req.query?.well_known === 'mcp'
+    ) {
+      return res.status(200).json(getWellKnownMcpManifest());
+    }
+
     return res.status(200).json({
       protocol: 'Model Context Protocol (JSON-RPC 2.0 over HTTP)',
       protocolVersion: MCP_PROTOCOL_VERSION,
       serverInfo: SERVER_INFO,
       endpoint: 'https://www.trinity9.online/api/mcp',
+      wellKnown: {
+        mcp: 'https://www.trinity9.online/.well-known/mcp.json',
+        agentCard: 'https://www.trinity9.online/.well-known/agent.json'
+      },
       docs: 'https://www.trinity9.online/llms.txt',
       tools: MCP_TOOLS
     });
   }
+
+  res.setHeader('Cache-Control', 'no-store');
 
   try {
     const body = await readJsonBody(req);

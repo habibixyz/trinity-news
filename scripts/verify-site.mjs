@@ -14,7 +14,7 @@ import {
 import { detectMarketAnomalies } from './anomalyWatcher.js';
 import { resolveEditorialImage } from './editorialImages.js';
 import { computeRealWealth } from '../js/wealthCore.js';
-import { handleMcpJsonRpc } from '../api/mcp.js';
+import mcpHandler, { getWellKnownAgentCard, getWellKnownMcpManifest, handleMcpJsonRpc } from '../api/mcp.js';
 import anomaliesHandler from '../api/anomalies.js';
 import quantHandler, { studentTTwoTailedPValue, computeQuantMetrics } from '../api/quant.js';
 import { TOP_100_STOCKS } from '../js/top100Stocks.js';
@@ -325,6 +325,28 @@ assert(!mcpNews?.result?.isError && mcpNews?.result?.structuredContent?.articles
 // Verify actionable MCP miss hints + Gemini per-run API call budget enforcement
 const mcpMiss = await handleMcpJsonRpc({ jsonrpc: '2.0', id: 5, method: 'tools/call', params: { name: 'get_asset_snapshot', arguments: { symbol: 'UNKNOWN_XYZ_999' } } });
 assert(!mcpMiss?.result?.isError && mcpMiss?.result?.structuredContent?.found === false && typeof mcpMiss?.result?.structuredContent?.hint === 'string' && Array.isArray(mcpMiss?.result?.structuredContent?.suggestions), 'MCP get_asset_snapshot miss must return actionable hint and symbol suggestions');
+
+const agentCard = getWellKnownAgentCard();
+const mcpManifest = getWellKnownMcpManifest();
+assert(agentCard.url === 'https://www.trinity9.online/api/mcp' && Array.isArray(agentCard.skills) && agentCard.skills.length === 5, 'Agent card must list all 5 MCP skills');
+assert(mcpManifest.endpoint === 'https://www.trinity9.online/api/mcp' && mcpManifest.transport === 'streamable-http', 'MCP manifest well-known payload invalid');
+assert(vercelCfg.rewrites.some(r => r.source === '/.well-known/agent.json') && vercelCfg.rewrites.some(r => r.source === '/.well-known/mcp.json'), 'vercel.json must expose /.well-known/agent.json and /.well-known/mcp.json');
+
+let mcpStatsRes = null;
+const mcpStatsHeaders = {};
+await mcpHandler(
+  { method: 'GET', url: '/api/mcp?stats=1', query: { stats: '1' } },
+  { setHeader(k, v) { mcpStatsHeaders[k] = v; }, status() { return this; }, json(d) { mcpStatsRes = d; return this; }, end() {} }
+);
+assert(mcpStatsRes?.instanceStats && typeof mcpStatsRes.instanceStats.toolsCallTotal === 'number', 'GET /api/mcp?stats=1 must return instanceStats telemetry');
+assert(mcpStatsHeaders['Cache-Control'] === 'no-store', 'GET /api/mcp?stats=1 must set Cache-Control: no-store');
+
+const mcpDiscoveryHeaders = {};
+await mcpHandler(
+  { method: 'GET', url: '/.well-known/agent.json', query: { well_known: 'agent' } },
+  { setHeader(k, v) { mcpDiscoveryHeaders[k] = v; }, status() { return this; }, json() { return this; }, end() {} }
+);
+assert(String(mcpDiscoveryHeaders['Cache-Control'] || '').includes('s-maxage=3600'), 'MCP discovery endpoints must set Edge CDN s-maxage=3600');
 
 geminiRunTracker.reset(2);
 geminiRunTracker.calls = 2;
