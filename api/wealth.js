@@ -3,7 +3,7 @@ import { CURRENCY_CONFIG, computeRealWealth, fmtMoney } from '../js/wealthCore.j
 
 export default async function handler(req, res) {
   res.setHeader('Content-Type', 'application/json; charset=utf-8');
-  res.setHeader('Cache-Control', 'public, s-maxage=60, stale-while-revalidate=120');
+  res.setHeader('Cache-Control', 'public, max-age=120, s-maxage=300, stale-while-revalidate=600');
   res.setHeader('Access-Control-Allow-Origin', '*');
 
   try {
@@ -16,7 +16,7 @@ export default async function handler(req, res) {
 
     let telemetry = readCachedTelemetry();
     if (!telemetry) {
-      telemetry = await refreshTelemetry({ force: false, maxAgeMs: 120_000 });
+      telemetry = await refreshTelemetry({ force: false, maxAgeMs: 300_000 });
     }
 
     const result = computeRealWealth({ amount, year, growthPct, currency: cfg.code, telemetry });

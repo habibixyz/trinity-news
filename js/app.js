@@ -23,7 +23,7 @@ import {
   findTickerBySymbol,
   findPerspectiveBySlugOrId
 } from './newsData.js';
-import { MarketService } from './marketService.js?v=37.4';
+import { MarketService } from './marketService.js?v=37.8';
 import { NewsScraperService } from './newsScraperService.js';
 import { GeminiArticleService } from './geminiArticleService.js';
 import { ChartService } from './chartService.js?v=37.6';
@@ -6219,7 +6219,7 @@ ${lt.flowNarrative ? `**Today's Global Market Context**: ${lt.flowNarrative}\n` 
       } else {
         this.stopTelemetryAutoRefresh();
       }
-    }, 60000);
+    }, 180000);
   }
 
   stopTelemetryAutoRefresh() {
@@ -6235,7 +6235,7 @@ ${lt.flowNarrative ? `**Today's Global Market Context**: ${lt.flowNarrative}\n` 
     try {
       let data = null;
       try {
-        const res = await fetch(`/api/telemetry${force ? '?force=1' : ''}`, { cache: 'no-store' });
+        const res = await fetch(`/api/telemetry${force ? '?force=1' : ''}`, force ? { cache: 'no-store' } : undefined);
         if (res.ok) data = await res.json();
       } catch { }
 

@@ -94,7 +94,7 @@ function loadIndexArticles() {
 async function getTelemetrySafe() {
   let tel = readCachedTelemetry();
   if (!tel) {
-    tel = await refreshTelemetry({ force: false, maxAgeMs: 120_000 }).catch(() => null);
+    tel = await refreshTelemetry({ force: false, maxAgeMs: 300_000 }).catch(() => null);
   }
   return tel || {};
 }

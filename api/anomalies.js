@@ -7,7 +7,7 @@ import { detectMarketAnomalies, readMarketAnomalies } from '../scripts/anomalyWa
  */
 export default async function handler(req, res) {
   res.setHeader('Content-Type', 'application/json; charset=utf-8');
-  res.setHeader('Cache-Control', 'public, s-maxage=60, stale-while-revalidate=120');
+  res.setHeader('Cache-Control', 'public, max-age=120, s-maxage=300, stale-while-revalidate=600');
   res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Access-Control-Allow-Methods', 'GET, OPTIONS');
 
@@ -18,7 +18,7 @@ export default async function handler(req, res) {
   try {
     let telemetry = readCachedTelemetry();
     if (!telemetry) {
-      telemetry = await refreshTelemetry({ force: false, maxAgeMs: 120_000 }).catch(() => null);
+      telemetry = await refreshTelemetry({ force: false, maxAgeMs: 300_000 }).catch(() => null);
     }
 
     const snap = telemetry ? detectMarketAnomalies(telemetry) : readMarketAnomalies();

@@ -101,6 +101,7 @@ export class MarketService {
     this.onUpdate = onUpdateCallback;
     this.isFetching = false;
     this.lastUpdated = new Date();
+    this._lastTelemetryFetchAt = 0;
     this.syncInterval = null;
     this.tickInterval = null;
     this.status = 'initializing';
@@ -476,11 +477,19 @@ export class MarketService {
   /* ==================== SOURCE 4: Live TRINITY9 Telemetry Feed (Indices, Gold, Oil, Yields, DXY) ==================== */
   async fetchFromTrinityTelemetry() {
     try {
+      const now = Date.now();
+      if (this._lastTelemetryFetchAt && (now - this._lastTelemetryFetchAt) < 180_000) {
+        return;
+      }
+      this._lastTelemetryFetchAt = now;
+
       let data = null;
-      const staticPromise = fetch(`data/live-telemetry.json?t=${Date.now()}`, { cache: 'no-store', signal: AbortSignal.timeout(4500) })
-        .then(r => (r.ok ? r.json() : null))
-        .catch(() => null);
-      const apiPromise = fetch('/api/telemetry', { cache: 'no-store', signal: AbortSignal.timeout(6500) })
+      const staticPromise = !this.latestTelemetry
+        ? fetch(`data/live-telemetry.json?t=${now}`, { signal: AbortSignal.timeout(4500) })
+            .then(r => (r.ok ? r.json() : null))
+            .catch(() => null)
+        : Promise.resolve(null);
+      const apiPromise = fetch('/api/telemetry', { signal: AbortSignal.timeout(6500) })
         .then(r => (r.ok ? r.json() : null))
         .catch(() => null);
 
