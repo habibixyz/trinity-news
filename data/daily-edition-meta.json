@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-20T16:28:56.081Z",
+  "generatedAt": "2026-12-20T20:53:16.482Z",
   "formattedDate": "Sunday, December 20, 2026",
-  "articleCount": 926,
-  "newArticlesAdded": 7,
-  "trendingCount": 452,
+  "articleCount": 931,
+  "newArticlesAdded": 5,
+  "trendingCount": 457,
   "desks": [
     {
       "desk": "Trending & Market Movers",
@@ -11,7 +11,7 @@
     },
     {
       "desk": "AI & Frontier Tech",
-      "count": 1
+      "count": 0
     },
     {
       "desk": "Stocks & Equities",
@@ -27,7 +27,7 @@
     },
     {
       "desk": "Crypto & Digital Assets",
-      "count": 1
+      "count": 0
     },
     {
       "desk": "Energy & Critical Commodities",
@@ -77,8 +77,8 @@
   "geminiTrace": {
     "callsUsed": 18,
     "maxCallsCap": 65,
-    "successes": 17,
-    "quotaHits": 1,
+    "successes": 16,
+    "quotaHits": 2,
     "skippedByCap": 9,
     "hardQuotaStop": true
   },

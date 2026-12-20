@@ -2,6 +2,61 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://www.trinity9.online/news/sebi-board-to-weigh-1-lakh-sme-ipo-limit-and-fpi-rules-on-dec-22.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-20T20:52:24.180Z</news:publication_date>
+      <news:title>Sebi Board to Weigh ₹1 Lakh SME IPO Limit and FPI Rules on Dec 22</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/satya-nadellas-285m-msft-stock-sale-before-washingtons-7-tax.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-20T20:52:24.180Z</news:publication_date>
+      <news:title>Satya Nadella’s $285M MSFT Stock Sale Before Washington&apos;s 7% Tax</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/nasdaq-jumps-55-as-wall-street-rallies.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-18T21:14:30.000Z</news:publication_date>
+      <news:title>Nasdaq Jumps 5.5% as Wall Street Rallies</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/lockheed-and-embraer-vie-for-1-lakh-cr-iaf-transport-deal.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-20T20:52:47.127Z</news:publication_date>
+      <news:title>Lockheed and Embraer Vie for ₹1 Lakh Cr IAF Transport Deal</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/gm-enters-tomahawk-missile-supply-chain-in-raytheon-deal.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-20T20:52:47.127Z</news:publication_date>
+      <news:title>GM Enters Tomahawk Missile Supply Chain in Raytheon Deal</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://www.trinity9.online/news/sbi-securities-issues-buy-call-on-physicswallah-after-25-rally.html</loc>
     <news:news>
       <news:publication>
@@ -332,17 +387,6 @@
     </news:news>
   </url>
   <url>
-    <loc>https://www.trinity9.online/news/french-parliament-passes-2027-budget-without-stablecoin-swap-tax.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-18T20:49:01.000Z</news:publication_date>
-      <news:title>French Parliament Passes 2027 Budget Without Stablecoin Swap Tax</news:title>
-    </news:news>
-  </url>
-  <url>
     <loc>https://www.trinity9.online/news/punjab-expands-mukh-mantri-sehat-yojna-with-10-lakh-cashless-cover.html</loc>
     <news:news>
       <news:publication>
@@ -508,17 +552,6 @@
     </news:news>
   </url>
   <url>
-    <loc>https://www.trinity9.online/news/wall-street-targets-1-trillion-for-anthropic-as-safety-clashes.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-18T20:48:26.000Z</news:publication_date>
-      <news:title>Wall Street Targets $1 Trillion for Anthropic as Safety Clashes</news:title>
-    </news:news>
-  </url>
-  <url>
     <loc>https://www.trinity9.online/news/wall-street-rises-as-megacaps-offset-microns-semiconductor-slump.html</loc>
     <news:news>
       <news:publication>
@@ -538,17 +571,6 @@
       </news:publication>
       <news:publication_date>2026-12-18T21:24:58.427Z</news:publication_date>
       <news:title>Kotak Mahindra Bank Cleared by RBI to Acquire Up to 9.99% Stake in IndusInd Bank</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/bitcoin-reclaims-45k-after-bank-of-japan-raises-rates-to-31-year-high.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-18T17:40:44.000Z</news:publication_date>
-      <news:title>Bitcoin Reclaims $45K After Bank of Japan Raises Rates to 31-Year High</news:title>
     </news:news>
   </url>
 </urlset>

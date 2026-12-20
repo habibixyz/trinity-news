@@ -1,5 +1,26 @@
 [
   {
+    "title": "Anthropic Restricts AI Research Capabilities in Upcoming Opus Model",
+    "desk": "ai-and-frontier-tech",
+    "reason": "Chief Editor AI pass held story (The draft fails our strict desk standard requiring explicit fiscal budget allocations or market-impact metrics to anchor regional political or security claims (such as China competition), and lacks proprietary transactional deal figures or hardware capex data.)",
+    "sourceUrl": "https://techcrunch.com/2026/12/19/is-anthropic-restricting-ai-research-for-safety-or-to-kneecap-its-competitors/",
+    "heldAt": "2026-12-20T20:52:35.274Z"
+  },
+  {
+    "title": "South Korean Exam Scrutiny Intensifies After AI Cheating Allegations",
+    "desk": "ai-and-frontier-tech",
+    "reason": "Chief Editor AI pass held story (This is a tragic human-interest story about a student's suicide and cheating allegations, completely unsuited for TRINITY9's financial, enterprise-tech, and capital-markets desk mandate, and fails to anchor macro metrics to quantitative supply-chain or valuation data.)",
+    "sourceUrl": "https://www.bbc.co.uk/news/articles/cwgklldrp8lko?at_medium=RSS&at_campaign=rss",
+    "heldAt": "2026-12-20T20:52:36.117Z"
+  },
+  {
+    "title": "Goldman Sachs Private Credit Corp. Files Unregistered Equity Sale",
+    "desk": "stocks-and-equities",
+    "reason": "Chief Editor AI pass held story (The draft lacks required equity desk standards such as explicit broker notes, valuation multiples, and specific capital deployment catalysts for an unregistered equity sale, making it too thin for publication.)",
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1920145/000119312526503443/0001193125-26-503443-index.htm",
+    "heldAt": "2026-12-20T20:52:41.598Z"
+  },
+  {
     "title": "OpenAI Claims Breakthrough on Millennium Prize Math Problem",
     "desk": "ai-and-frontier-tech",
     "reason": "Chief Editor AI pass held story (The source material mentions OpenAI and Anthropic claims regarding Millennium Prize problems, but the underlying premise touches on unverified or speculative frontier developments that do not meet strict institutional newsroom verification standards for empirical financial or mathematical proof.)",
@@ -327,26 +348,5 @@
     "reason": "Thin body (248 words < 250 minimum)",
     "sourceUrl": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261214~b573aaf2f2.en.html",
     "heldAt": "2026-12-17T12:04:01.819Z"
-  },
-  {
-    "title": "JPMorgan Estimates $140 Billion in Stock Buying for Year-End Rebalancing",
-    "desk": "world",
-    "reason": "Thin body (235 words < 250 minimum)",
-    "sourceUrl": "https://www.hindustantimes.com/world-news/us-news/jpmorgan-sees-140-billion-in-stock-buying-as-global-funds-prepare-for-a-year-end-market-rally-101797505542627.html",
-    "heldAt": "2026-12-17T12:04:20.842Z"
-  },
-  {
-    "title": "Nissan Gravite 7-Seater Gets Rs 85,999 December 2026 Discounts",
-    "desk": "auto",
-    "reason": "Thin body (194 words < 250 minimum)",
-    "sourceUrl": "https://www.news18.com/photogallery/auto/nissan-gravite-this-7-seater-family-car-gets-big-discounts-in-december-2026-shil-ws-l-10469486.html",
-    "heldAt": "2026-12-17T12:04:36.808Z"
-  },
-  {
-    "title": "Wall Street Issues Wildly Mixed Forecasts for 2027",
-    "desk": "stocks-and-equities",
-    "reason": "Chief Editor AI pass held story (The draft violates our strict stocks desk standard by lacking specific broker names, ticker contexts, and concrete upcoming catalysts, leaning too heavily on generic AI framing.)",
-    "sourceUrl": "https://www.msn.com/en-us/money/top-stocks/wall-street-is-sending-mixed-messages-of-alarming-doom-and-massive-gains/ar-AA2jFvdE",
-    "heldAt": "2026-12-17T08:19:27.505Z"
   }
 ]
