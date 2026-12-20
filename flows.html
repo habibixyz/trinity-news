@@ -95,12 +95,12 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;700&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700&amp;display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="/styles/main.css?v=37.9">
+  <link rel="stylesheet" href="/styles/main.css?v=38.4">
   <script>
     (function () {
       try {
         var t = localStorage.getItem('trinity_theme') || 'light';
-        document.documentElement.style.backgroundColor = (t === 'dark') ? '#09090d' : '#ffffff';
+        document.documentElement.style.backgroundColor = (t === 'dark') ? '#000000' : '#ffffff';
       } catch (e) { }
     })();
   </script>
@@ -198,11 +198,15 @@
   <script>
     (function () {
       const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      function esc(s) {
+        return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+
       document.getElementById('flowsThemeToggleBtn')?.addEventListener('click', () => {
         const isDark = document.body.classList.contains('theme-dark');
         const next = isDark ? 'light' : 'dark';
         document.body.className = next === 'dark' ? 'theme-dark' : 'theme-light';
-        document.documentElement.style.backgroundColor = next === 'dark' ? '#09090d' : '#ffffff';
+        document.documentElement.style.backgroundColor = next === 'dark' ? '#000000' : '#ffffff';
         try { localStorage.setItem('trinity_theme', next); } catch { }
       });
 
@@ -235,22 +239,39 @@
           const linePath = coords.map((pt, i) => `${i === 0 ? 'M' : 'L'} ${pt[0].toFixed(1)},${pt[1].toFixed(1)}`).join(' ');
           const areaPath = `${linePath} L ${coords[coords.length - 1][0].toFixed(1)},${padT + plotH} L ${coords[0][0].toFixed(1)},${padT + plotH} Z`;
           const isUp = (defi?.stablecoin7dPct ?? 0) >= 0;
-          const col = isUp ? '#10b981' : '#ef4444';
+          const col = '#2f8af5';
           const lastPt = coords[coords.length - 1];
+          const latestVal = Number(hist[hist.length - 1]?.totalB || 0);
+          const ptsJson = esc(JSON.stringify(hist.map((p, i) => ({
+            label: String(p.label || ''),
+            val: Number(Number(p.totalB || 0).toFixed(2)),
+            x: Number(coords[i][0].toFixed(1)),
+            y: Number(coords[i][1].toFixed(1))
+          }))));
           svg = `
-            <svg viewBox="0 0 ${w} ${h}" class="defi-area-svg" role="img" aria-label="30-Day Global Stablecoin Supply Trend">
-              <defs><linearGradient id="stFlowsGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="${col}" stop-opacity="0.34"/><stop offset="100%" stop-color="${col}" stop-opacity="0.02"/></linearGradient></defs>
-              <line x1="${padL}" y1="${padT}" x2="${w - padR}" y2="${padT}" stroke="currentColor" stroke-opacity="0.08" stroke-dasharray="4 4"/>
-              <line x1="${padL}" y1="${padT + plotH}" x2="${w - padR}" y2="${padT + plotH}" stroke="currentColor" stroke-opacity="0.14"/>
-              <path d="${areaPath}" fill="url(#stFlowsGrad)"/>
-              <path d="${linePath}" fill="none" stroke="${col}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-              <circle cx="${lastPt[0].toFixed(1)}" cy="${lastPt[1].toFixed(1)}" r="4" fill="${col}"/>
-              <text x="${padL + 2}" y="${padT + 10}" class="defi-svg-axis">$${maxV.toFixed(1)}B high</text>
-              <text x="${padL + 2}" y="${padT + plotH - 4}" class="defi-svg-axis">$${minV.toFixed(1)}B low</text>
-              <text x="${padL}" y="${h - 4}" class="defi-svg-axis">${esc(hist[0].label)}</text>
-              <text x="${w / 2}" y="${h - 4}" text-anchor="middle" class="defi-svg-axis">${esc(hist[Math.floor(hist.length / 2)].label)}</text>
-              <text x="${w - padR}" y="${h - 4}" text-anchor="end" class="defi-svg-axis">${esc(hist[hist.length - 1].label)}</text>
-            </svg>`;
+            <div class="defi-chart-wrap">
+              <div class="defi-chart-readout">
+                <span class="defi-readout-val"><span style="color:var(--text-muted);font-weight:500;">Latest:</span> ${esc(hist[hist.length - 1].label)} &middot; <strong>$${latestVal.toFixed(2)}B</strong></span>
+                <span class="defi-readout-hint">Click or drag on line for prices</span>
+              </div>
+              <div class="defi-chart-tooltip hidden"></div>
+              <svg viewBox="0 0 ${w} ${h}" class="defi-area-svg" data-points="${ptsJson}" data-view-w="${w}" data-pad-l="${padL}" data-plot-w="${plotW}" role="img" aria-label="30-Day Global Stablecoin Supply Trend">
+                <defs><linearGradient id="stFlowsGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="${col}" stop-opacity="0.34"/><stop offset="100%" stop-color="${col}" stop-opacity="0.02"/></linearGradient></defs>
+                <line x1="${padL}" y1="${padT}" x2="${w - padR}" y2="${padT}" stroke="currentColor" stroke-opacity="0.08" stroke-dasharray="4 4"/>
+                <line x1="${padL}" y1="${padT + plotH}" x2="${w - padR}" y2="${padT + plotH}" stroke="currentColor" stroke-opacity="0.14"/>
+                <path d="${areaPath}" fill="url(#stFlowsGrad)"/>
+                <path d="${linePath}" fill="none" stroke="${col}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="${lastPt[0].toFixed(1)}" cy="${lastPt[1].toFixed(1)}" r="4" fill="${col}"/>
+                <line class="defi-xhair-line" x1="0" y1="${padT}" x2="0" y2="${padT + plotH}" stroke="#f8fafc" stroke-opacity="0.48" stroke-dasharray="3 3" style="opacity:0;" />
+                <circle class="defi-xhair-halo" cx="0" cy="0" r="9" fill="${col}" fill-opacity="0.28" style="opacity:0;" />
+                <circle class="defi-xhair-dot" cx="0" cy="0" r="4.5" fill="${col}" stroke="#ffffff" stroke-width="1.5" style="opacity:0;" />
+                <text x="${padL + 2}" y="${padT + 10}" class="defi-svg-axis">$${maxV.toFixed(1)}B high</text>
+                <text x="${padL + 2}" y="${padT + plotH - 4}" class="defi-svg-axis">$${minV.toFixed(1)}B low</text>
+                <text x="${padL}" y="${h - 4}" class="defi-svg-axis">${esc(hist[0].label)}</text>
+                <text x="${w / 2}" y="${h - 4}" text-anchor="middle" class="defi-svg-axis">${esc(hist[Math.floor(hist.length / 2)].label)}</text>
+                <text x="${w - padR}" y="${h - 4}" text-anchor="end" class="defi-svg-axis">${esc(hist[hist.length - 1].label)}</text>
+              </svg>
+            </div>`;
         }
 
         const chains = defi?.topChains || [];
@@ -300,12 +321,54 @@
           ${kpis.length ? `
             <section class="quant-panel" style="margin-top:1.25rem;">
               <div class="quant-panel-head"><h2>Global Cross-Asset Money Flow Summary</h2><span>${esc(data?.flowNarrative || '')}</span></div>
-              <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0.75rem;">
+              <div class="money-flows-grid">
                 ${kpis.map(f => `<div class="defi-kpi-card"><div class="defi-kpi-label">${esc(f.bucket)} (${esc(f.proxy)})</div><div class="defi-kpi-val" style="font-size:1.1rem;color:${f.positive ? 'var(--mkt-up)' : 'var(--mkt-down)'};">${esc(f.direction)} &middot; ${esc(f.changeFormatted)}</div><div class="defi-kpi-sub" style="color:var(--text-muted);">${esc(f.note)}</div></div>`).join('')}
               </div>
             </section>
           ` : ''}
         `;
+
+        root.querySelectorAll('.defi-chart-wrap').forEach((wrap) => {
+          const svgEl = wrap.querySelector('.defi-area-svg');
+          const tt = wrap.querySelector('.defi-chart-tooltip');
+          const ro = wrap.querySelector('.defi-readout-val');
+          const xL = wrap.querySelector('.defi-xhair-line');
+          const ha = wrap.querySelector('.defi-xhair-halo');
+          const dt = wrap.querySelector('.defi-xhair-dot');
+          if (!svgEl || !tt || !xL || !ha || !dt) return;
+          let pts = [];
+          try { pts = JSON.parse(svgEl.dataset.points || '[]'); } catch { return; }
+          if (!pts.length) return;
+          const vW = Number(svgEl.dataset.viewW || 620), pL = Number(svgEl.dataset.padL || 8), plW = Number(svgEl.dataset.plotW || 604);
+          const fV = Number(pts[0].val || 0);
+          let pinned = null;
+          const drawPt = (i, isPin) => {
+            const p = pts[Math.max(0, Math.min(pts.length - 1, i))];
+            if (!p) return;
+            const prev = i > 0 ? pts[i - 1] : null;
+            const d0 = p.val - fV;
+            const d1 = prev ? (p.val - prev.val) : 0;
+            xL.setAttribute('x1', p.x); xL.setAttribute('x2', p.x); xL.style.opacity = '1';
+            ha.setAttribute('cx', p.x); ha.setAttribute('cy', p.y); ha.style.opacity = '1';
+            dt.setAttribute('cx', p.x); dt.setAttribute('cy', p.y); dt.style.opacity = '1';
+            tt.style.left = Math.max(14, Math.min(86, (p.x / vW) * 100)) + '%';
+            tt.classList.remove('hidden');
+            tt.innerHTML = `<div class="defi-tt-date">${esc(p.label)}${isPin ? ' · PINNED' : ''}</div><div class="defi-tt-price">$${p.val.toFixed(2)}B</div><div class="defi-tt-delta" style="color:${d0 >= 0 ? '#10b981' : '#ef4444'};">${d0 >= 0 ? '+' : ''}$${d0.toFixed(2)}B vs 30D start${prev ? ` (${d1 >= 0 ? '+' : ''}$${d1.toFixed(2)}B 1d)` : ''}</div>`;
+            if (ro) ro.innerHTML = `<span style="color:var(--text-muted);font-weight:500;">${isPin ? 'Pinned' : 'Point'}:</span> ${esc(p.label)} &middot; <strong style="color:var(--text-primary);">$${p.val.toFixed(2)}B</strong>`;
+          };
+          const idxEv = (ev) => {
+            const r = svgEl.getBoundingClientRect();
+            const cx = ev.touches?.[0]?.clientX ?? ev.clientX;
+            return Math.round(Math.max(0, Math.min(1, (((cx - r.left) / (r.width || 1)) * vW - pL) / plW)) * (pts.length - 1));
+          };
+          svgEl.addEventListener('click', (ev) => { const i = idxEv(ev); pinned = (pinned === i) ? null : i; drawPt(pinned ?? (pts.length - 1), pinned != null); });
+          svgEl.addEventListener('pointermove', (ev) => { if (ev.pointerType === 'mouse' && pinned != null) return; drawPt(idxEv(ev), false); });
+          svgEl.addEventListener('touchstart', (ev) => { pinned = idxEv(ev); drawPt(pinned, true); }, { passive: true });
+          svgEl.addEventListener('pointerleave', () => {
+            if (pinned != null) { drawPt(pinned, true); return; }
+            xL.style.opacity = '0'; ha.style.opacity = '0'; dt.style.opacity = '0'; tt.classList.add('hidden');
+          });
+        });
       }
 
       async function boot() {

@@ -26,7 +26,7 @@ import {
 import { MarketService } from './marketService.js?v=37.8';
 import { NewsScraperService } from './newsScraperService.js';
 import { GeminiArticleService } from './geminiArticleService.js';
-import { ChartService } from './chartService.js?v=37.6';
+import { ChartService } from './chartService.js?v=38.4';
 import { audioService } from './audioService.js';
 import { renderWealthAndMorningView } from './wealthPulse.js';
 import { renderQuantLabView } from './quantLab.js?v=37.2';
@@ -6441,23 +6441,24 @@ ${lt.flowNarrative ? `**Today's Global Market Context**: ${lt.flowNarrative}\n` 
       </div>
 
       <!-- 2. Plain-English Global Money Story + Where World Money Is Flowing -->
-      <div style="background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 1.5rem; margin-bottom: 2.25rem;">
-        <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; flex-wrap: wrap; border-bottom: 1px solid var(--border-subtle); padding-bottom: 1rem; margin-bottom: 1.25rem;">
+      <div class="dl-panel">
+        <div class="dl-panel-head">
           <div>
-            <h2 style="font-family: var(--font-serif); font-size: 1.4rem; margin: 0; color: var(--text-primary);">Where Is The World's Money Flowing Right Now?</h2>
-            <p style="font-family: var(--font-sans); font-size: 0.88rem; color: var(--text-secondary); margin: 0.45rem 0 0 0; line-height: 1.5;">
+            <div class="dl-panel-kicker">CROSS-ASSET ROTATION &bull; 24H</div>
+            <h2 class="dl-panel-title">Where Is The World's Money Flowing Right Now?</h2>
+            <p class="dl-panel-sub">
               ${flowNarrative || 'Tracking live capital rotation across global equities, emerging markets, bonds, gold, and digital assets.'}
             </p>
           </div>
-          <span style="font-family: var(--font-mono); font-size: 0.7rem; color: var(--text-muted); white-space: nowrap;">SORTED BY 24H ROTATION</span>
+          <span class="dl-panel-tag">SORTED BY 24H ROTATION</span>
         </div>
 
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem;">
+        <div class="money-flows-grid">
           ${moneyFlows.map(flow => {
       const barWidth = Math.max(8, Math.round((Math.abs(flow.changePct || 0) / maxAbsFlow) * 100));
       const color = flow.positive ? 'var(--mkt-up)' : 'var(--mkt-down)';
       return `
-              <div style="padding: 1rem; border-radius: var(--radius-sm); background: var(--bg-tertiary); border: 1px solid var(--border-subtle); display: flex; flex-direction: column; gap: 0.5rem;">
+              <div class="dl-tile" style="padding: 0.95rem 1rem; display: flex; flex-direction: column; gap: 0.5rem;">
                 <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem;">
                   <span style="font-weight: 700; font-size: 0.88rem; color: var(--text-primary);">${flow.icon ? this.uiIcon(flow.icon, 14) + ' ' : ''}${flow.bucket}</span>
                   <span style="font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; padding: 0.15rem 0.45rem; border-radius: 4px; color: ${color}; background: ${flow.positive ? 'var(--mkt-up-soft)' : 'var(--mkt-down-soft)'};">
@@ -6479,15 +6480,16 @@ ${lt.flowNarrative ? `**Today's Global Market Context**: ${lt.flowNarrative}\n` 
       </div>
 
       <!-- 3. Full World Stock Indices Scorecard -->
-      <div style="background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 1.5rem; margin-bottom: 2.25rem;">
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; border-bottom: 1px solid var(--border-subtle); padding-bottom: 0.75rem; flex-wrap: wrap; gap: 0.5rem;">
+      <div class="dl-panel">
+        <div class="dl-panel-head">
           <div>
-            <h3 style="font-family: var(--font-serif); font-size: 1.3rem; margin: 0; color: var(--text-primary);">Full World Equity Index Pulse</h3>
-            <p style="font-family: var(--font-sans); font-size: 0.78rem; color: var(--text-muted); margin: 0.2rem 0 0 0;">Live benchmark performance across Global, US, India, Europe &amp; Asia-Pacific markets</p>
+            <div class="dl-panel-kicker">GLOBAL BENCHMARKS &bull; LIVE</div>
+            <h3 class="dl-panel-title">Full World Equity Index Pulse</h3>
+            <p class="dl-panel-sub">Live benchmark performance across Global, US, India, Europe &amp; Asia-Pacific markets</p>
           </div>
-          <span style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-muted);">GLOBAL BENCHMARKS</span>
+          <span class="dl-panel-tag">GLOBAL BENCHMARKS</span>
         </div>
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 0.85rem;">
+        <div class="world-indices-grid">
           ${worldIndices.map(idx => {
       const symMap = { '^BSESN': 'SENSEX', '^NSEI': 'NIFTY50', '^GSPC': 'SP500', '^IXIC': 'NASDAQ' };
       const targetSym = symMap[idx.symbol];
@@ -6501,21 +6503,22 @@ ${lt.flowNarrative ? `**Today's Global Market Context**: ${lt.flowNarrative}\n` 
               ${idx.dayLowFormatted && idx.dayHighFormatted ? `<div style="font-family: var(--font-mono); font-size: 0.66rem; color: var(--text-muted); margin-top: 0.28rem;">Range: ${idx.dayLowFormatted} – ${idx.dayHighFormatted}</div>` : ''}
             `;
       return targetSym
-        ? `<a href="#/ticker/${targetSym}" style="display: block; padding: 0.85rem; border-radius: var(--radius-sm); background: var(--bg-tertiary); border: 1px solid var(--border-subtle); text-decoration: none; color: inherit; transition: border-color 0.15s;" title="Open ${idx.name} telemetry">${cardInner}</a>`
-        : `<div style="padding: 0.85rem; border-radius: var(--radius-sm); background: var(--bg-tertiary); border: 1px solid var(--border-subtle);">${cardInner}</div>`;
+        ? `<a href="#/ticker/${targetSym}" class="world-index-card" title="Open ${idx.name} telemetry">${cardInner}</a>`
+        : `<div class="world-index-card">${cardInner}</div>`;
     }).join('')}
         </div>
       </div>
 
-      <div class="data-dashboard-grid" style="display: grid; grid-template-columns: 2fr 1fr; gap: 2rem; margin-bottom: 3rem;">
+      <div class="data-dashboard-grid" style="display: grid; grid-template-columns: 2fr 1fr; gap: 1.25rem; margin-bottom: 1.75rem;">
         <!-- 4. ETF Flows Table -->
-        <div class="etf-flows-card" style="min-width: 0; max-width: 100%; background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 1.5rem;">
-          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem; border-bottom: 1px solid var(--border-subtle); padding-bottom: 0.75rem; gap: 0.75rem; flex-wrap: wrap;">
+        <div class="etf-flows-card dl-panel" style="min-width: 0; max-width: 100%; margin-bottom: 0;">
+          <div class="dl-panel-head">
             <div>
-              <h3 style="font-family: var(--font-serif); font-size: 1.3rem; margin: 0; color: var(--text-primary);">Global &amp; Dalal Street ETF Flows &amp; Volume</h3>
-              <p style="font-family: var(--font-sans); font-size: 0.78rem; color: var(--text-muted); margin: 0.2rem 0 0 0;">Live Exchange Quotes, 24h Dollar Turnover &amp; Signed Dollar Flow Impulse</p>
+              <div class="dl-panel-kicker">EXCHANGE VOLUME &bull; ETF DESK</div>
+              <h3 class="dl-panel-title">Global &amp; Dalal Street ETF Flows &amp; Volume</h3>
+              <p class="dl-panel-sub">Live Exchange Quotes, 24h Dollar Turnover &amp; Signed Dollar Flow Impulse</p>
             </div>
-            <span style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-muted);">TRINITY TELEMETRY DESK</span>
+            <span class="dl-panel-tag">TRINITY TELEMETRY DESK</span>
           </div>
 
           <div class="data-table-responsive" style="overflow-x: auto;">
@@ -6551,10 +6554,13 @@ ${lt.flowNarrative ? `**Today's Global Market Context**: ${lt.flowNarrative}\n` 
         </div>
 
         <!-- 5. Macro Liquidity, Commodities & Dalal Street Flows -->
-        <div class="liquidity-metrics-card" style="min-width: 0; max-width: 100%; background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 1.5rem; display: flex; flex-direction: column; gap: 1rem;">
-          <div style="border-bottom: 1px solid var(--border-subtle); padding-bottom: 0.75rem;">
-            <h3 style="font-family: var(--font-serif); font-size: 1.3rem; margin: 0; color: var(--text-primary);">Safe Havens, Commodities &amp; Dalal St</h3>
-            <p style="font-family: var(--font-sans); font-size: 0.78rem; color: var(--text-muted); margin: 0.2rem 0 0 0;">Sovereign Bonds, Gold, Oil &amp; Institutional Cash Flows</p>
+        <div class="liquidity-metrics-card dl-panel" style="min-width: 0; max-width: 100%; margin-bottom: 0; display: flex; flex-direction: column; gap: 0.9rem;">
+          <div class="dl-panel-head" style="margin-bottom: 0;">
+            <div>
+              <div class="dl-panel-kicker">MACRO &amp; INSTITUTIONAL</div>
+              <h3 class="dl-panel-title">Safe Havens, Commodities &amp; Dalal St</h3>
+              <p class="dl-panel-sub">Sovereign Bonds, Gold, Oil &amp; Institutional Cash Flows</p>
+            </div>
           </div>
 
           <div style="display: flex; flex-direction: column; gap: 0.72rem;">
@@ -6634,12 +6640,14 @@ ${lt.flowNarrative ? `**Today's Global Market Context**: ${lt.flowNarrative}\n` 
       ${this.renderDefiFlowsSectionHtml(data?.defiFlows)}
 
       <!-- 6. Global Central Bank Policy Matrix -->
-      <div class="macro-radar-section" style="margin-bottom: 3rem;">
-        <div class="section-head">
+      <div class="dl-panel macro-radar-section">
+        <div class="dl-panel-head">
           <div>
-            <h2 class="section-title">Global Central Bank Policy Matrix</h2>
-            <p class="section-subtitle">How Interest Rates Drive World Money Flow — Official Policy Rates, Inflation &amp; Real GDP</p>
+            <div class="dl-panel-kicker">POLICY RATES &bull; SOVEREIGN MATRIX</div>
+            <h2 class="dl-panel-title">Global Central Bank Policy Matrix</h2>
+            <p class="dl-panel-sub">How Interest Rates Drive World Money Flow — Official Policy Rates, Inflation &amp; Real GDP</p>
           </div>
+          <span class="dl-panel-tag">G4 CENTRAL BANKS</span>
         </div>
         <div class="rate-cut-cards-grid">
           ${centralBanks.map(cb => {
@@ -6676,6 +6684,108 @@ ${lt.flowNarrative ? `**Today's Global Market Context**: ${lt.flowNarrative}\n` 
         </div>
       </div>
     `;
+    this.bindDefiChartInteractions(container);
+  }
+
+  bindDefiChartInteractions(rootEl) {
+    if (!rootEl) return;
+    const wraps = rootEl.querySelectorAll('.defi-chart-wrap');
+    wraps.forEach((wrap) => {
+      const svg = wrap.querySelector('.defi-area-svg');
+      const tooltip = wrap.querySelector('.defi-chart-tooltip');
+      const readoutEl = wrap.querySelector('.defi-readout-val');
+      const xLine = wrap.querySelector('.defi-xhair-line');
+      const halo = wrap.querySelector('.defi-xhair-halo');
+      const dot = wrap.querySelector('.defi-xhair-dot');
+      if (!svg || !tooltip || !xLine || !halo || !dot) return;
+
+      let pts = [];
+      try { pts = JSON.parse(svg.dataset.points || '[]'); } catch { return; }
+      if (!pts.length) return;
+      const viewW = Number(svg.dataset.viewW || 620);
+      const padL = Number(svg.dataset.padL || 8);
+      const plotW = Number(svg.dataset.plotW || 604);
+      const firstVal = Number(pts[0].val || 0);
+      let pinnedIdx = null;
+
+      const renderPoint = (idx, isPinned) => {
+        const pt = pts[Math.max(0, Math.min(pts.length - 1, idx))];
+        if (!pt) return;
+        const prevPt = idx > 0 ? pts[idx - 1] : null;
+        const diffStart = pt.val - firstVal;
+        const diffDay = prevPt ? (pt.val - prevPt.val) : 0;
+        const pos = diffStart >= 0;
+        const deltaStr = `${pos ? '+' : ''}$${diffStart.toFixed(2)}B vs 30D start`;
+        const dayStr = prevPt ? ` (${diffDay >= 0 ? '+' : ''}$${diffDay.toFixed(2)}B 1d)` : '';
+
+        xLine.setAttribute('x1', pt.x);
+        xLine.setAttribute('x2', pt.x);
+        xLine.style.opacity = '1';
+        halo.setAttribute('cx', pt.x);
+        halo.setAttribute('cy', pt.y);
+        halo.style.opacity = '1';
+        dot.setAttribute('cx', pt.x);
+        dot.setAttribute('cy', pt.y);
+        dot.style.opacity = '1';
+
+        const pctX = Math.max(14, Math.min(86, (pt.x / viewW) * 100));
+        tooltip.style.left = `${pctX}%`;
+        tooltip.classList.remove('hidden');
+        tooltip.innerHTML = `
+          <div class="defi-tt-date">${this.escapeHtml(pt.label)}${isPinned ? ' · PINNED' : ''}</div>
+          <div class="defi-tt-price">$${pt.val.toFixed(2)}B</div>
+          <div class="defi-tt-delta" style="color:${pos ? '#10b981' : '#ef4444'};">${deltaStr}${dayStr}</div>
+        `;
+        if (readoutEl) {
+          readoutEl.innerHTML = `<span style="color:var(--text-muted);font-weight:500;">${isPinned ? 'Pinned' : 'Point'}:</span> ${this.escapeHtml(pt.label)} &middot; <strong style="color:var(--text-primary);">$${pt.val.toFixed(2)}B</strong>`;
+        }
+      };
+
+      const idxFromEvent = (ev) => {
+        const rect = svg.getBoundingClientRect();
+        if (!rect.width) return pts.length - 1;
+        const clientX = ev.touches?.[0]?.clientX ?? ev.clientX;
+        const svgX = ((clientX - rect.left) / rect.width) * viewW;
+        const ratio = Math.max(0, Math.min(1, (svgX - padL) / plotW));
+        return Math.round(ratio * (pts.length - 1));
+      };
+
+      svg.addEventListener('click', (ev) => {
+        const idx = idxFromEvent(ev);
+        pinnedIdx = (pinnedIdx === idx) ? null : idx;
+        if (pinnedIdx != null) {
+          renderPoint(pinnedIdx, true);
+        } else {
+          renderPoint(pts.length - 1, false);
+        }
+      });
+
+      svg.addEventListener('pointermove', (ev) => {
+        if (ev.pointerType === 'mouse' && pinnedIdx != null) return;
+        renderPoint(idxFromEvent(ev), false);
+      });
+
+      svg.addEventListener('touchstart', (ev) => {
+        const idx = idxFromEvent(ev);
+        pinnedIdx = idx;
+        renderPoint(idx, true);
+      }, { passive: true });
+
+      svg.addEventListener('pointerleave', () => {
+        if (pinnedIdx != null) {
+          renderPoint(pinnedIdx, true);
+        } else {
+          xLine.style.opacity = '0';
+          halo.style.opacity = '0';
+          dot.style.opacity = '0';
+          tooltip.classList.add('hidden');
+          const last = pts[pts.length - 1];
+          if (readoutEl && last) {
+            readoutEl.innerHTML = `<span style="color:var(--text-muted);font-weight:500;">Latest:</span> ${this.escapeHtml(last.label)} &middot; <strong>$${last.val.toFixed(2)}B</strong>`;
+          }
+        }
+      });
+    });
   }
 
   renderDefiFlowsSectionHtml(defi) {
@@ -6692,7 +6802,7 @@ ${lt.flowNarrative ? `**Today's Global Market Context**: ${lt.flowNarrative}\n` 
     const stables = Array.isArray(defi.topStablecoins) ? defi.topStablecoins : [];
     const fees = Array.isArray(defi.topFeeProtocols) ? defi.topFeeProtocols : [];
 
-    // Build crisp 30D Stablecoin Supply SVG Area Chart
+    // Build interactive 30D Stablecoin Supply SVG Area Chart
     let stableChartSvg = '';
     if (hist.length >= 4) {
       const vals = hist.map(p => Number(p.totalB)).filter(n => Number.isFinite(n));
@@ -6714,33 +6824,50 @@ ${lt.flowNarrative ? `**Today's Global Market Context**: ${lt.flowNarrative}\n` 
       const linePath = coords.map((pt, i) => `${i === 0 ? 'M' : 'L'} ${pt[0].toFixed(1)},${pt[1].toFixed(1)}`).join(' ');
       const areaPath = `${linePath} L ${coords[coords.length - 1][0].toFixed(1)},${padT + plotH} L ${coords[0][0].toFixed(1)},${padT + plotH} Z`;
       const isUp = (defi.stablecoin7dPct ?? 0) >= 0;
-      const col = isUp ? '#10b981' : '#ef4444';
+      const col = '#2f8af5';
       const firstLbl = this.escapeHtml(hist[0].label || '');
       const midLbl = this.escapeHtml(hist[Math.floor(hist.length / 2)].label || '');
       const lastLbl = this.escapeHtml(hist[hist.length - 1].label || '');
       const lastPt = coords[coords.length - 1];
+      const latestVal = Number(hist[hist.length - 1]?.totalB || 0);
+      const serializedPts = this.escapeHtml(JSON.stringify(hist.map((p, i) => ({
+        label: String(p.label || ''),
+        val: Number(Number(p.totalB || 0).toFixed(2)),
+        x: Number(coords[i][0].toFixed(1)),
+        y: Number(coords[i][1].toFixed(1))
+      }))));
 
       stableChartSvg = `
-        <svg viewBox="0 0 ${w} ${h}" class="defi-area-svg" role="img" aria-label="30-Day Global Stablecoin Supply Trend">
-          <defs>
-            <linearGradient id="defiStableAreaGrad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="${col}" stop-opacity="0.34" />
-              <stop offset="100%" stop-color="${col}" stop-opacity="0.02" />
-            </linearGradient>
-          </defs>
-          <line x1="${padL}" y1="${padT}" x2="${w - padR}" y2="${padT}" stroke="currentColor" stroke-opacity="0.08" stroke-dasharray="4 4" />
-          <line x1="${padL}" y1="${padT + plotH / 2}" x2="${w - padR}" y2="${padT + plotH / 2}" stroke="currentColor" stroke-opacity="0.08" stroke-dasharray="4 4" />
-          <line x1="${padL}" y1="${padT + plotH}" x2="${w - padR}" y2="${padT + plotH}" stroke="currentColor" stroke-opacity="0.14" />
-          <path d="${areaPath}" fill="url(#defiStableAreaGrad)" />
-          <path d="${linePath}" fill="none" stroke="${col}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
-          <circle cx="${lastPt[0].toFixed(1)}" cy="${lastPt[1].toFixed(1)}" r="4" fill="${col}" />
-          <circle cx="${lastPt[0].toFixed(1)}" cy="${lastPt[1].toFixed(1)}" r="8" fill="${col}" fill-opacity="0.2" />
-          <text x="${padL + 2}" y="${padT + 10}" class="defi-svg-axis">$${maxV.toFixed(1)}B high</text>
-          <text x="${padL + 2}" y="${padT + plotH - 4}" class="defi-svg-axis">$${minV.toFixed(1)}B low</text>
-          <text x="${padL}" y="${h - 4}" class="defi-svg-axis">${firstLbl}</text>
-          <text x="${w / 2}" y="${h - 4}" text-anchor="middle" class="defi-svg-axis">${midLbl}</text>
-          <text x="${w - padR}" y="${h - 4}" text-anchor="end" class="defi-svg-axis">${lastLbl}</text>
-        </svg>
+        <div class="defi-chart-wrap">
+          <div class="defi-chart-readout">
+            <span class="defi-readout-val"><span style="color:var(--text-muted);font-weight:500;">Latest:</span> ${lastLbl} &middot; <strong>$${latestVal.toFixed(2)}B</strong></span>
+            <span class="defi-readout-hint">Click or drag on line for prices</span>
+          </div>
+          <div class="defi-chart-tooltip hidden"></div>
+          <svg viewBox="0 0 ${w} ${h}" class="defi-area-svg" data-points="${serializedPts}" data-view-w="${w}" data-pad-l="${padL}" data-plot-w="${plotW}" role="img" aria-label="30-Day Global Stablecoin Supply Trend">
+            <defs>
+              <linearGradient id="defiStableAreaGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="${col}" stop-opacity="0.34" />
+                <stop offset="100%" stop-color="${col}" stop-opacity="0.02" />
+              </linearGradient>
+            </defs>
+            <line x1="${padL}" y1="${padT}" x2="${w - padR}" y2="${padT}" stroke="currentColor" stroke-opacity="0.08" stroke-dasharray="4 4" />
+            <line x1="${padL}" y1="${padT + plotH / 2}" x2="${w - padR}" y2="${padT + plotH / 2}" stroke="currentColor" stroke-opacity="0.08" stroke-dasharray="4 4" />
+            <line x1="${padL}" y1="${padT + plotH}" x2="${w - padR}" y2="${padT + plotH}" stroke="currentColor" stroke-opacity="0.14" />
+            <path d="${areaPath}" fill="url(#defiStableAreaGrad)" />
+            <path d="${linePath}" fill="none" stroke="${col}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="${lastPt[0].toFixed(1)}" cy="${lastPt[1].toFixed(1)}" r="4" fill="${col}" />
+            <circle cx="${lastPt[0].toFixed(1)}" cy="${lastPt[1].toFixed(1)}" r="8" fill="${col}" fill-opacity="0.2" />
+            <line class="defi-xhair-line" x1="0" y1="${padT}" x2="0" y2="${padT + plotH}" stroke="#f8fafc" stroke-opacity="0.48" stroke-dasharray="3 3" style="opacity:0;transition:opacity 0.1s;" />
+            <circle class="defi-xhair-halo" cx="0" cy="0" r="9" fill="${col}" fill-opacity="0.28" style="opacity:0;" />
+            <circle class="defi-xhair-dot" cx="0" cy="0" r="4.5" fill="${col}" stroke="#ffffff" stroke-width="1.5" style="opacity:0;" />
+            <text x="${padL + 2}" y="${padT + 10}" class="defi-svg-axis">$${maxV.toFixed(1)}B high</text>
+            <text x="${padL + 2}" y="${padT + plotH - 4}" class="defi-svg-axis">$${minV.toFixed(1)}B low</text>
+            <text x="${padL}" y="${h - 4}" class="defi-svg-axis">${firstLbl}</text>
+            <text x="${w / 2}" y="${h - 4}" text-anchor="middle" class="defi-svg-axis">${midLbl}</text>
+            <text x="${w - padR}" y="${h - 4}" text-anchor="end" class="defi-svg-axis">${lastLbl}</text>
+          </svg>
+        </div>
       `;
     }
 
@@ -6938,10 +7065,10 @@ ${lt.flowNarrative ? `**Today's Global Market Context**: ${lt.flowNarrative}\n` 
         <div class="settings-row">
           <div>
             <div style="font-weight: 700; color: var(--text-primary);">Editorial Theme Mode</div>
-            <div style="font-size: 0.8rem; color: var(--text-secondary);">Toggle between High-Contrast Dark and Monochrome Light Paper</div>
+            <div style="font-size: 0.8rem; color: var(--text-secondary);">Switch between Dark Slate Terminal and Light Paper Mode</div>
           </div>
           <button class="btn-scrape-now" onclick="window.trinityApp.toggleTheme()">
-            <span>${this.state.theme === 'dark' ? 'Light Paper' : 'Dark Mode'}</span>
+            <span>${this.state.theme === 'dark' ? 'Switch to White Mode' : 'Switch to Dark Mode'}</span>
           </button>
         </div>
 
@@ -7332,33 +7459,39 @@ ${lt.flowNarrative ? `**Today's Global Market Context**: ${lt.flowNarrative}\n` 
 
   /* ==================== Theme & Market Telemetry ==================== */
   applyTheme(theme) {
-    this.state.theme = theme;
-    localStorage.setItem('trinity_theme', theme);
-    document.body.className = `theme-${theme}`;
-    const bgHex = theme === 'dark' ? '#09090d' : '#ffffff';
+    const resolved = theme === 'dark' ? 'dark' : 'light';
+    this.state.theme = resolved;
+    try { localStorage.setItem('trinity_theme', resolved); } catch { }
+    document.body.className = `theme-${resolved}`;
+    const bgHex = resolved === 'dark' ? '#000000' : '#ffffff';
     document.documentElement.style.backgroundColor = bgHex;
     const themeMeta = document.getElementById('metaThemeColor');
     if (themeMeta) themeMeta.setAttribute('content', bgHex);
     const appleStatusMeta = document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]');
-    if (appleStatusMeta) appleStatusMeta.setAttribute('content', theme === 'dark' ? 'black-translucent' : 'default');
+    if (appleStatusMeta) appleStatusMeta.setAttribute('content', resolved === 'dark' ? 'black-translucent' : 'default');
 
-    // Update hamburger menu theme button label and icon
+    const topBtn = document.getElementById('themeToggleBtn');
+    if (topBtn) {
+      topBtn.title = resolved === 'dark' ? 'Switch to White Mode' : 'Switch to Dark Mode';
+      topBtn.innerHTML = resolved === 'dark' ? this.uiIcon('sun', 13) : this.uiIcon('moon', 13);
+    }
+
     const themeLabel = document.getElementById('menuThemeLabel');
     const themeIcon = document.getElementById('menuThemeIcon');
     if (themeLabel) {
-      themeLabel.textContent = theme === 'dark' ? 'Light Mode' : 'Dark Mode';
+      themeLabel.textContent = resolved === 'dark' ? 'White Mode' : 'Dark Mode';
     }
     if (themeIcon) {
-      themeIcon.innerHTML = theme === 'dark' ? this.uiIcon('sun', 14) : this.uiIcon('moon', 14);
+      themeIcon.innerHTML = resolved === 'dark' ? this.uiIcon('sun', 14) : this.uiIcon('moon', 14);
     }
   }
 
   toggleTheme() {
     const newTheme = this.state.theme === 'dark' ? 'light' : 'dark';
     this.applyTheme(newTheme);
-    this.showToast(`Switched to ${newTheme === 'dark' ? 'Dark Mode' : 'Light Paper Mode'}`);
+    this.showToast(`Switched to ${newTheme === 'dark' ? 'Dark Mode' : 'White Mode'}`);
     if (this.chartService) {
-      this.chartService.draw();
+      this.chartService.setTheme?.(newTheme);
     }
     if (this.state.currentRoute === 'settings') {
       this.renderSettingsView();

@@ -73,6 +73,7 @@ export class ChartService {
     this.tvHostEl = null;
     this.tvLegendEl = null;
     this.tvStatusEl = null;
+    this._pinnedBar = null;
     this.tvChart = null;
     this.tvRsiChart = null;
     this.tvMainPaneEl = null;
@@ -83,10 +84,10 @@ export class ChartService {
     this.hoverIndex = null;
     this.hoverPos = null;
 
-    let savedTheme = 'dark';
+    let savedTheme = 'light';
     try {
       if (typeof localStorage !== 'undefined') {
-        savedTheme = localStorage.getItem('trinity_theme') || 'dark';
+        savedTheme = localStorage.getItem('trinity_theme') || 'light';
       }
     } catch {}
     this.theme = savedTheme;
@@ -288,6 +289,7 @@ export class ChartService {
       try { this._resizeObserver.disconnect(); } catch { }
       this._resizeObserver = null;
     }
+    this._pinnedBar = null;
     if (this.tvRsiChart) {
       try { this.tvRsiChart.remove(); } catch { }
       this.tvRsiChart = null;
@@ -322,7 +324,7 @@ export class ChartService {
     this.activeTimeframe = initialTimeframe;
     this.currentAsset = asset;
     try {
-      this.theme = localStorage.getItem('trinity_theme') || this.theme || 'dark';
+      this.theme = localStorage.getItem('trinity_theme') || this.theme || 'light';
     } catch {}
 
     this.renderContainerStructure();
@@ -496,6 +498,7 @@ export class ChartService {
     if (this.tvLegendEl && message) {
       this.tvLegendEl.style.display = 'none';
     }
+    this._pinnedBar = null;
     if (this.tvRsiChart) {
       try { this.tvRsiChart.remove(); } catch { }
       this.tvRsiChart = null;
@@ -509,19 +512,30 @@ export class ChartService {
     }
   }
 
-  _updateLegend(bar, spec) {
+  _updateLegend(bar, spec, isPinned = false) {
     if (!this.tvLegendEl || !bar) return;
     const isBull = bar.close >= bar.open;
     const chgPct = bar.open ? ((bar.close - bar.open) / bar.open) * 100 : 0;
-    const color = isBull ? '#2ebd85' : '#f6465d';
+    const color = isBull ? '#22c55e' : '#fb7185';
     const sign = chgPct >= 0 ? '+' : '';
     const sma10Txt = Number.isFinite(bar.sma10) ? `<span><i style="color:#3b82f6;">SMA10</i> ${spec.formatNum(bar.sma10)}</span>` : '';
     const sma20Txt = Number.isFinite(bar.sma20) ? `<span><i style="color:#f59e0b;">SMA20</i> ${spec.formatNum(bar.sma20)}</span>` : '';
     const rsiTxt = this.showRSI && Number.isFinite(bar.rsi) ? `<span><i style="color:#8b5cf6;">RSI</i> ${bar.rsi.toFixed(1)}</span>` : '';
+    const dtMs = Number(bar.timeSec) ? Number(bar.timeSec) * 1000 : (bar.time ? new Date(bar.time).getTime() : 0);
+    const dtObj = dtMs ? new Date(dtMs) : null;
+    const dtLabel = dtObj && !isNaN(dtObj.getTime())
+      ? (['1H', '24H', '1D', '7D', '1W'].includes(String(this.activeTimeframe || '').toUpperCase())
+        ? dtObj.toLocaleString([], { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })
+        : dtObj.toLocaleDateString([], { month: 'short', day: 'numeric', year: 'numeric' }))
+      : '';
+    const pinHtml = isPinned
+      ? `<span class="tv-leg-pinned"><span>${dtLabel || 'PINNED'}</span><button type="button" class="tv-leg-unpin" title="Unpin back to live price">&times;</button></span>`
+      : (dtLabel ? `<span style="color:var(--text-muted);font-size:0.68rem;">${dtLabel}</span>` : '');
 
     this.tvLegendEl.style.display = 'flex';
     this.tvLegendEl.innerHTML = `
       <span class="tv-leg-ohlc">
+        ${pinHtml}
         <span><em>O</em> ${spec.formatNum(bar.open)}</span>
         <span><em>H</em> ${spec.formatNum(bar.high)}</span>
         <span><em>L</em> ${spec.formatNum(bar.low)}</span>
@@ -529,6 +543,20 @@ export class ChartService {
       </span>
       ${(sma10Txt || sma20Txt || rsiTxt) ? `<span class="tv-leg-ind">${sma10Txt}${sma20Txt}${rsiTxt}</span>` : ''}
     `;
+
+    if (isPinned) {
+      const unpinBtn = this.tvLegendEl.querySelector('.tv-leg-unpin');
+      if (unpinBtn) {
+        unpinBtn.onclick = (ev) => {
+          ev.stopPropagation();
+          this._pinnedBar = null;
+          const latest = this.currentData?.[this.currentData.length - 1];
+          try { this.tvChart?.clearCrosshairPosition(); } catch { }
+          try { this.tvRsiChart?.clearCrosshairPosition(); } catch { }
+          if (latest) this._updateLegend(latest, spec, false);
+        };
+      }
+    }
   }
 
   _applyLiveCandles(candles, targetSymbol, targetTf) {
@@ -675,6 +703,7 @@ export class ChartService {
     const hasVolume = this.showVolume && this.currentData.some(d => Number(d.volume) > 0);
     const showRsiPane = Boolean(this.showRSI && this.currentData.length >= 15 && this.tvRsiPaneEl);
 
+    this._pinnedBar = null;
     if (this.tvRsiChart) {
       try { this.tvRsiChart.remove(); } catch { }
       this.tvRsiChart = null;
@@ -695,25 +724,25 @@ export class ChartService {
     const commonOpts = {
       width,
       layout: {
-        background: { type: LWC.ColorType?.Solid ?? 'solid', color: isDark ? '#09090d' : '#ffffff' },
-        textColor: isDark ? '#94a3b8' : '#475569',
+        background: { type: LWC.ColorType?.Solid ?? 'solid', color: isDark ? '#000000' : '#ffffff' },
+        textColor: isDark ? '#71767b' : '#475569',
         fontFamily: '"JetBrains Mono", "Inter", monospace',
         fontSize: width < 520 ? 10 : 11,
         attributionLogo: false
       },
       grid: {
-        vertLines: { color: isDark ? 'rgba(255, 255, 255, 0.05)' : 'rgba(15, 23, 42, 0.05)' },
+        vertLines: { color: isDark ? 'rgba(255, 255, 255, 0.04)' : 'rgba(15, 23, 42, 0.05)' },
         horzLines: { color: isDark ? 'rgba(255, 255, 255, 0.05)' : 'rgba(15, 23, 42, 0.05)' }
       },
       crosshair: {
         mode: LWC.CrosshairMode?.Normal ?? 0,
         vertLine: {
-          color: isDark ? 'rgba(255, 255, 255, 0.35)' : 'rgba(15, 23, 42, 0.32)',
-          labelBackgroundColor: isDark ? '#1e293b' : '#0f172a'
+          color: isDark ? 'rgba(231, 233, 234, 0.32)' : 'rgba(15, 23, 42, 0.32)',
+          labelBackgroundColor: isDark ? '#16181c' : '#0f172a'
         },
         horzLine: {
-          color: isDark ? 'rgba(255, 255, 255, 0.35)' : 'rgba(15, 23, 42, 0.32)',
-          labelBackgroundColor: isDark ? '#1e293b' : '#0f172a'
+          color: isDark ? 'rgba(231, 233, 234, 0.32)' : 'rgba(15, 23, 42, 0.32)',
+          labelBackgroundColor: isDark ? '#16181c' : '#0f172a'
         }
       },
       handleScroll: {
@@ -762,11 +791,11 @@ export class ChartService {
 
     if (this.chartMode === 'candlestick') {
       mainSeries = chart.addCandlestickSeries({
-        upColor: '#2ebd85',
-        downColor: '#f6465d',
+        upColor: '#10b981',
+        downColor: '#ef4444',
         borderVisible: false,
-        wickUpColor: '#2ebd85',
-        wickDownColor: '#f6465d',
+        wickUpColor: '#10b981',
+        wickDownColor: '#ef4444',
         priceFormat
       });
       mainSeries.setData(this.currentData.map(d => ({
@@ -777,14 +806,10 @@ export class ChartService {
         close: d.close
       })));
     } else {
-      const firstP = this.currentData[0].close;
-      const lastP = this.currentData[this.currentData.length - 1].close;
-      const isUp = lastP >= firstP;
-      const lineCol = isUp ? '#2ebd85' : '#f6465d';
       mainSeries = chart.addAreaSeries({
-        lineColor: lineCol,
-        topColor: isUp ? 'rgba(46, 189, 133, 0.32)' : 'rgba(246, 70, 93, 0.32)',
-        bottomColor: isUp ? 'rgba(46, 189, 133, 0.02)' : 'rgba(246, 70, 93, 0.02)',
+        lineColor: '#1d9bf0',
+        topColor: 'rgba(29, 155, 240, 0.22)',
+        bottomColor: 'rgba(29, 155, 240, 0.00)',
         lineWidth: 2,
         priceFormat
       });
@@ -918,13 +943,41 @@ export class ChartService {
     }
 
     const latestBar = this.currentData[total - 1];
-    this._updateLegend(latestBar, spec);
+    this._updateLegend(latestBar, spec, false);
 
     let syncingCrosshair = false;
+    const applyBarSelection = (bar, pin = false) => {
+      if (!bar) return;
+      if (pin) {
+        this._pinnedBar = (this._pinnedBar?.timeSec === bar.timeSec) ? null : bar;
+      }
+      const targetBar = bar || this._pinnedBar || latestBar;
+      const isPinned = Boolean(this._pinnedBar && targetBar?.timeSec === this._pinnedBar.timeSec);
+      this._updateLegend(targetBar, spec, isPinned);
+      if (rsiChart && rsiSeries && targetBar && !syncingCrosshair) {
+        syncingCrosshair = true;
+        try { rsiChart.setCrosshairPosition(targetBar.rsi ?? 50, targetBar.timeSec, rsiSeries); } catch { }
+        syncingCrosshair = false;
+      }
+      if (pin && this._pinnedBar && !syncingCrosshair) {
+        syncingCrosshair = true;
+        try { chart.setCrosshairPosition(this._pinnedBar.close, this._pinnedBar.timeSec, mainSeries); } catch { }
+        syncingCrosshair = false;
+      }
+    };
+
     chart.subscribeCrosshairMove((param) => {
       if (!param || !param.time) {
-        this._updateLegend(latestBar, spec);
-        if (rsiChart && !syncingCrosshair) {
+        const fallback = this._pinnedBar || latestBar;
+        this._updateLegend(fallback, spec, Boolean(this._pinnedBar));
+        if (this._pinnedBar && !syncingCrosshair) {
+          syncingCrosshair = true;
+          try { chart.setCrosshairPosition(this._pinnedBar.close, this._pinnedBar.timeSec, mainSeries); } catch { }
+          if (rsiChart && rsiSeries) {
+            try { rsiChart.setCrosshairPosition(this._pinnedBar.rsi ?? 50, this._pinnedBar.timeSec, rsiSeries); } catch { }
+          }
+          syncingCrosshair = false;
+        } else if (rsiChart && !syncingCrosshair) {
           syncingCrosshair = true;
           try { rsiChart.clearCrosshairPosition(); } catch { }
           syncingCrosshair = false;
@@ -932,7 +985,7 @@ export class ChartService {
         return;
       }
       const bar = this._barLookup.get(param.time);
-      this._updateLegend(bar || latestBar, spec);
+      this._updateLegend(bar || this._pinnedBar || latestBar, spec, Boolean(!bar && this._pinnedBar));
       if (rsiChart && rsiSeries && bar && !syncingCrosshair) {
         syncingCrosshair = true;
         try { rsiChart.setCrosshairPosition(bar.rsi ?? 50, bar.timeSec, rsiSeries); } catch { }
@@ -940,11 +993,19 @@ export class ChartService {
       }
     });
 
+    if (typeof chart.subscribeClick === 'function') {
+      chart.subscribeClick((param) => {
+        const bar = param?.time ? this._barLookup.get(param.time) : null;
+        if (bar) applyBarSelection(bar, true);
+      });
+    }
+
     if (rsiChart) {
       rsiChart.subscribeCrosshairMove((param) => {
         if (!param || !param.time) {
-          this._updateLegend(latestBar, spec);
-          if (!syncingCrosshair) {
+          const fallback = this._pinnedBar || latestBar;
+          this._updateLegend(fallback, spec, Boolean(this._pinnedBar));
+          if (!this._pinnedBar && !syncingCrosshair) {
             syncingCrosshair = true;
             try { chart.clearCrosshairPosition(); } catch { }
             syncingCrosshair = false;
@@ -952,13 +1013,20 @@ export class ChartService {
           return;
         }
         const bar = this._barLookup.get(param.time);
-        this._updateLegend(bar || latestBar, spec);
+        this._updateLegend(bar || this._pinnedBar || latestBar, spec, Boolean(!bar && this._pinnedBar));
         if (bar && !syncingCrosshair) {
           syncingCrosshair = true;
           try { chart.setCrosshairPosition(bar.close, bar.timeSec, mainSeries); } catch { }
           syncingCrosshair = false;
         }
       });
+
+      if (typeof rsiChart.subscribeClick === 'function') {
+        rsiChart.subscribeClick((param) => {
+          const bar = param?.time ? this._barLookup.get(param.time) : null;
+          if (bar) applyBarSelection(bar, true);
+        });
+      }
     }
   }
 
@@ -1051,10 +1119,10 @@ export class ChartService {
     this.ctx.scale(dpr, dpr);
 
     const isDark = (this.theme === 'dark');
-    this.ctx.fillStyle = isDark ? '#09090d' : '#ffffff';
+    this.ctx.fillStyle = isDark ? '#000000' : '#ffffff';
     this.ctx.fillRect(0, 0, width, height);
 
-    this.ctx.fillStyle = isDark ? '#94a3b8' : '#64748b';
+    this.ctx.fillStyle = isDark ? '#71767b' : '#64748b';
     this.ctx.font = '600 13px "JetBrains Mono", monospace';
     this.ctx.textAlign = 'center';
     this.ctx.fillText(message, width / 2, height / 2);
@@ -1078,11 +1146,11 @@ export class ChartService {
     this.ctx.scale(dpr, dpr);
 
     const isDark = (this.theme === 'dark');
-    const bgColor = isDark ? '#09090d' : '#ffffff';
-    const gridColor = isDark ? 'rgba(255, 255, 255, 0.06)' : 'rgba(0, 0, 0, 0.06)';
-    const textColor = '#71717a';
-    const greenColor = '#2ebd85';
-    const redColor = '#f6465d';
+    const bgColor = isDark ? '#000000' : '#ffffff';
+    const gridColor = isDark ? 'rgba(255, 255, 255, 0.05)' : 'rgba(0, 0, 0, 0.06)';
+    const textColor = '#71767b';
+    const greenColor = '#00ba7c';
+    const redColor = '#ef4444';
     const accentColor = isDark ? '#ffffff' : '#000000';
 
     this.ctx.fillStyle = bgColor;

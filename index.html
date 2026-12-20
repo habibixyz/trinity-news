@@ -90,8 +90,8 @@
   <!-- Main Stylesheet (root-absolute + automatic retry fallback) -->
 
 
-  <link id="trinityMainStylesheet" rel="stylesheet" href="/styles/main.css?v=37.9"
-    onerror="if(!this.dataset.retried){this.dataset.retried='1';this.href='/styles/main.css?v=37.9&amp;t='+Date.now();}">
+  <link id="trinityMainStylesheet" rel="stylesheet" href="/styles/main.css?v=38.4"
+    onerror="if(!this.dataset.retried){this.dataset.retried='1';this.href='/styles/main.css?v=38.4&amp;t='+Date.now();}">
   <link rel="icon" type="image/svg+xml" href="/assets/trinity9-mark.svg">
 
   <!-- Vercel Web Analytics -->
@@ -104,7 +104,7 @@
     (function () {
       try {
         var t = localStorage.getItem('trinity_theme') || 'light';
-        var bg = (t === 'dark') ? '#09090d' : '#ffffff';
+        var bg = (t === 'dark') ? '#000000' : '#ffffff';
         document.documentElement.style.backgroundColor = bg;
         var m = document.getElementById('metaThemeColor');
         if (m) m.setAttribute('content', bg);
@@ -168,7 +168,7 @@
         </svg>
       </a>
 
-      <button class="topbar-btn" id="themeToggleBtn" title="Toggle Theme (Dark / Light)" aria-label="Toggle Theme">
+      <button class="topbar-btn" id="themeToggleBtn" title="Toggle Theme (Dark / White)" aria-label="Toggle Theme">
         <svg class="anim-ico anim-ico-moon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
           stroke-width="2">
           <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
@@ -507,198 +507,326 @@
               <div class="news-cards-grid" id="newsCardsGrid">
                 <!-- SSR_TOP_STORIES_START -->
 
-      <article class="story-card story-card-lead">
-        <a href="/news/silver-enters-2027-consolidation-phase-after-64-crash-from-record-highs.html" class="story-media">
-          <img src="https://images.rawpixel.com/editor_1024/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDIyLTA0L3drMzM5Nzk5MjAtaW1hZ2Uta3A2Y2luMnAuanBn.jpg" alt="Silver Enters 2027 Consolidation Phase After 64% Crash from Record Highs" loading="eager" decoding="async" referrerpolicy="no-referrer">
-          <div class="story-tags-overlay">
-            <span class="story-category-tag">Trending &amp; Market Movers</span>
-          </div>
-        </a>
-        <div class="story-content">
-          <div class="story-meta"><span>Sunday, December 20, 2026</span><span>&bull;</span><span>3 min read</span></div>
-          <h3 class="story-title"><a href="/news/silver-enters-2027-consolidation-phase-after-64-crash-from-record-highs.html">Silver Enters 2027 Consolidation Phase After 64% Crash from Record Highs</a></h3>
-          <p class="story-excerpt">MCX silver futures trade near ₹1.51L as experts forecast range-bound action through mid-2027.</p>
-          <div class="story-footer">
-            <div class="author-info"><div class="name">TRINITY Editorial Desk</div><div class="role">Trending &amp; Market Movers Bureau</div></div>
-          </div>
-        </div>
-      </article>
-      <article class="story-card">
-        <a href="/news/vedanta-aluminium-eyes-buyback-and-ftse-entry-ahead-of-key-board-meeting.html" class="story-media">
-          <img src="https://images.unsplash.com/photo-1612010167108-3e6b327405f0?w=1200&amp;auto=format&amp;fit=crop&amp;q=80" alt="Vedanta Aluminium Eyes Buyback and FTSE Entry Ahead of Key Board Meeting" loading="eager" decoding="async" referrerpolicy="no-referrer">
-          <div class="story-tags-overlay">
-            <span class="story-category-tag">Trending &amp; Market Movers</span>
-          </div>
-        </a>
-        <div class="story-content">
-          <div class="story-meta"><span>Sunday, December 20, 2026</span><span>&bull;</span><span>3 min read</span></div>
-          <h3 class="story-title"><a href="/news/vedanta-aluminium-eyes-buyback-and-ftse-entry-ahead-of-key-board-meeting.html">Vedanta Aluminium Eyes Buyback and FTSE Entry Ahead of Key Board Meeting</a></h3>
-          <p class="story-excerpt">Vedanta Aluminium shares face a critical test on Monday as investors weigh a pending share buyback and FTSE inclusion against recent price drops.</p>
-          <div class="story-footer">
-            <div class="author-info"><div class="name">TRINITY Editorial Desk</div><div class="role">Trending &amp; Market Movers Bureau</div></div>
-          </div>
-        </div>
-      </article>
-      <article class="story-card">
-        <a href="/news/delhi-court-rules-bikanervala-cannot-monopolize-bikaner-trademark.html" class="story-media">
-          <img src="https://images.unsplash.com/photo-1540910419892-4a36d2c3266c?w=1200&amp;auto=format&amp;fit=crop&amp;q=80" alt="Delhi Court Rules Bikanervala Cannot Monopolize &apos;Bikaner&apos; Trademark" loading="lazy" decoding="async" referrerpolicy="no-referrer">
-          <div class="story-tags-overlay">
-            <span class="story-category-tag">Indian Markets &amp; Dalal St</span>
-          </div>
-        </a>
-        <div class="story-content">
-          <div class="story-meta"><span>Sunday, December 20, 2026</span><span>&bull;</span><span>3 min read</span></div>
-          <h3 class="story-title"><a href="/news/delhi-court-rules-bikanervala-cannot-monopolize-bikaner-trademark.html">Delhi Court Rules Bikanervala Cannot Monopolize &apos;Bikaner&apos; Trademark</a></h3>
-          <p class="story-excerpt">Tis Hazari Court denies exclusive rights over generic terms under Section 17, awarding ₹3 lakh in trade dress damages.</p>
-          <div class="story-footer">
-            <div class="author-info"><div class="name">TRINITY Editorial Desk</div><div class="role">Indian Markets &amp; Dalal St Bureau</div></div>
-          </div>
-        </div>
-      </article>
-      <article class="story-card">
-        <a href="/news/korean-older-investors-hit-hard-by-crypto-slump-and-retirement-anxiety.html" class="story-media">
-          <img src="https://live.staticflickr.com/65535/51488976308_fbbc4c876e_b.jpg" alt="Korean Older Investors Hit Hard By Crypto Slump And Retirement Anxiety" loading="lazy" decoding="async" referrerpolicy="no-referrer">
-          <div class="story-tags-overlay">
-            <span class="story-category-tag">Crypto &amp; Digital Assets</span>
-          </div>
-        </a>
-        <div class="story-content">
-          <div class="story-meta"><span>Sunday, December 20, 2026</span><span>&bull;</span><span>3 min read</span></div>
-          <h3 class="story-title"><a href="/news/korean-older-investors-hit-hard-by-crypto-slump-and-retirement-anxiety.html">Korean Older Investors Hit Hard By Crypto Slump And Retirement Anxiety</a></h3>
-          <p class="story-excerpt">Older investors holding 80% of South Korea&apos;s crypto face steep losses as Bitcoin drops 63% from its record high.</p>
-          <div class="story-footer">
-            <div class="author-info"><div class="name">TRINITY Editorial Desk</div><div class="role">Crypto &amp; Digital Assets Bureau</div></div>
-          </div>
-        </div>
-      </article>
-      <article class="story-card">
-        <a href="/news/nvidia-down-24-in-2026-why-wall-street-cuttings-miss-the-42-upside.html" class="story-media">
-          <img src="https://images.rawpixel.com/editor_1024/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvcHg3Njc0NzEtaW1hZ2Uta3d5b2toOGIuanBn.jpg" alt="Nvidia Down 24% in 2026: Why Wall Street Cuttings Miss the 42% Upside" loading="lazy" decoding="async" referrerpolicy="no-referrer">
-          <div class="story-tags-overlay">
-            <span class="story-category-tag">Trending &amp; Market Movers</span>
-          </div>
-        </a>
-        <div class="story-content">
-          <div class="story-meta"><span>Sunday, December 20, 2026</span><span>&bull;</span><span>3 min read</span></div>
-          <h3 class="story-title"><a href="/news/nvidia-down-24-in-2026-why-wall-street-cuttings-miss-the-42-upside.html">Nvidia Down 24% in 2026: Why Wall Street Cuttings Miss the 42% Upside</a></h3>
-          <p class="story-excerpt">Wells Fargo cuts Nvidia&apos;s price target to $200 amid 2028 growth visibility concerns, despite a 42% implied upside.</p>
-          <div class="story-footer">
-            <div class="author-info"><div class="name">TRINITY Editorial Desk</div><div class="role">Trending &amp; Market Movers Bureau</div></div>
-          </div>
-        </div>
-      </article>
-      <article class="story-card">
-        <a href="/news/nifty-tests-resistance-as-choice-broking-outlines-sub-100-stock-picks.html" class="story-media">
-          <img src="https://cdn.stocksnap.io/img-thumbs/960w/PWNRDMPYG1.jpg" alt="Nifty Tests Resistance As Choice Broking Outlines Sub-₹100 Stock Picks" loading="lazy" decoding="async" referrerpolicy="no-referrer">
-          <div class="story-tags-overlay">
-            <span class="story-category-tag">Trending &amp; Market Movers</span>
-          </div>
-        </a>
-        <div class="story-content">
-          <div class="story-meta"><span>Sunday, December 20, 2026</span><span>&bull;</span><span>3 min read</span></div>
-          <h3 class="story-title"><a href="/news/nifty-tests-resistance-as-choice-broking-outlines-sub-100-stock-picks.html">Nifty Tests Resistance As Choice Broking Outlines Sub-₹100 Stock Picks</a></h3>
-          <p class="story-excerpt">Choice Broking highlights sub-₹100 stocks as Nifty 50 trades near key technical resistance levels amid global monetary shifts.</p>
-          <div class="story-footer">
-            <div class="author-info"><div class="name">TRINITY Editorial Desk</div><div class="role">Trending &amp; Market Movers Bureau</div></div>
-          </div>
-        </div>
-      </article>
-      <article class="story-card">
-        <a href="/news/ai-voice-agents-drive-millions-of-customer-service-calls-as-enterprise-infr.html" class="story-media">
-          <img src="https://live.staticflickr.com/65535/55501058776_7516f290d7_b.jpg" alt="AI Voice Agents Drive Millions of Customer Service Calls as Enterprise Infrastructure Adapts" loading="lazy" decoding="async" referrerpolicy="no-referrer">
-          <div class="story-tags-overlay">
-            <span class="story-category-tag">AI &amp; Frontier Tech</span>
-          </div>
-        </a>
-        <div class="story-content">
-          <div class="story-meta"><span>Sunday, December 20, 2026</span><span>&bull;</span><span>3 min read</span></div>
-          <h3 class="story-title"><a href="/news/ai-voice-agents-drive-millions-of-customer-service-calls-as-enterprise-infr.html">AI Voice Agents Drive Millions of Customer Service Calls as Enterprise Infrastructure Adapts</a></h3>
-          <p class="story-excerpt">Pindrop security data reveals 2.6 million AI-driven phone calls since July, forcing customer support platforms to scale real-time voice processing infrastructure.</p>
-          <div class="story-footer">
-            <div class="author-info"><div class="name">TRINITY Editorial Desk</div><div class="role">AI &amp; Frontier Tech Bureau</div></div>
-          </div>
-        </div>
-      </article>
-      <article class="story-card">
-        <a href="/news/hedge-funds-gain-ground-in-ai-debt-wave-as-traditional-buyers-step-back.html" class="story-media">
-          <img src="https://live.staticflickr.com/4127/5165286348_eb2019dfab_b.jpg" alt="Hedge Funds Gain Ground in AI Debt Wave as Traditional Buyers Step Back" loading="lazy" decoding="async" referrerpolicy="no-referrer">
-          <div class="story-tags-overlay">
-            <span class="story-category-tag">Stocks &amp; Equities</span>
-          </div>
-        </a>
-        <div class="story-content">
-          <div class="story-meta"><span>Sunday, December 20, 2026</span><span>&bull;</span><span>3 min read</span></div>
-          <h3 class="story-title"><a href="/news/hedge-funds-gain-ground-in-ai-debt-wave-as-traditional-buyers-step-back.html">Hedge Funds Gain Ground in AI Debt Wave as Traditional Buyers Step Back</a></h3>
-          <p class="story-excerpt">Fast-money funds absorb a rising share of high-grade corporate debt to fund the AI infrastructure buildout.</p>
-          <div class="story-footer">
-            <div class="author-info"><div class="name">TRINITY Editorial Desk</div><div class="role">Stocks &amp; Equities Bureau</div></div>
-          </div>
-        </div>
-      </article>
-      <article class="story-card">
-        <a href="/news/us-based-cow-group-submits-3-billion-acquisition-offer-for-troubled-spiceje.html" class="story-media">
-          <img src="https://images.unsplash.com/photo-1553877522-43269d4ea984?w=1200&amp;auto=format&amp;fit=crop&amp;q=80" alt="US-Based Cow Group Submits $3 Billion Acquisition Offer For Troubled SpiceJet" loading="lazy" decoding="async" referrerpolicy="no-referrer">
-          <div class="story-tags-overlay">
-            <span class="story-category-tag">Indian Markets &amp; Dalal St</span>
-          </div>
-        </a>
-        <div class="story-content">
-          <div class="story-meta"><span>Sunday, December 20, 2026</span><span>&bull;</span><span>3 min read</span></div>
-          <h3 class="story-title"><a href="/news/us-based-cow-group-submits-3-billion-acquisition-offer-for-troubled-spiceje.html">US-Based Cow Group Submits $3 Billion Acquisition Offer For Troubled SpiceJet</a></h3>
-          <p class="story-excerpt">US-based Cow Group pitches a multi-billion dollar revival plan for crisis-hit Indian carrier SpiceJet.</p>
-          <div class="story-footer">
-            <div class="author-info"><div class="name">TRINITY Editorial Desk</div><div class="role">Indian Markets &amp; Dalal St Bureau</div></div>
-          </div>
-        </div>
-      </article>
-      <article class="story-card">
-        <a href="/news/bank-of-baroda-raises-555-day-golden-goal-fd-rates-check-yields-on-5-lakh-t.html" class="story-media">
-          <img src="https://live.staticflickr.com/5218/5526839767_8447099faa_b.jpg" alt="Bank of Baroda Raises 555-Day Golden Goal FD Rates: Check Yields on ₹5 Lakh to ₹20 Lakh" loading="lazy" decoding="async" referrerpolicy="no-referrer">
-          <div class="story-tags-overlay">
-            <span class="story-category-tag">Indian Markets &amp; Dalal St</span>
-          </div>
-        </a>
-        <div class="story-content">
-          <div class="story-meta"><span>Sunday, December 20, 2026</span><span>&bull;</span><span>3 min read</span></div>
-          <h3 class="story-title"><a href="/news/bank-of-baroda-raises-555-day-golden-goal-fd-rates-check-yields-on-5-lakh-t.html">Bank of Baroda Raises 555-Day Golden Goal FD Rates: Check Yields on ₹5 Lakh to ₹20 Lakh</a></h3>
-          <p class="story-excerpt">Bank of Baroda hikes special 555-day FD rates by 10 bps, offering up to 7.55% for depositors seeking fixed yields.</p>
-          <div class="story-footer">
-            <div class="author-info"><div class="name">TRINITY Editorial Desk</div><div class="role">Indian Markets &amp; Dalal St Bureau</div></div>
-          </div>
-        </div>
-      </article>
-      <article class="story-card">
-        <a href="/news/ashish-kacholia-and-kamath-brothers-take-stakes-in-shalimar-paints.html" class="story-media">
-          <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1200&amp;auto=format&amp;fit=crop&amp;q=80" alt="Ashish Kacholia and Kamath Brothers Take Stakes in Shalimar Paints" loading="lazy" decoding="async" referrerpolicy="no-referrer">
-          <div class="story-tags-overlay">
-            <span class="story-category-tag">Trending &amp; Market Movers</span>
-          </div>
-        </a>
-        <div class="story-content">
-          <div class="story-meta"><span>Saturday, December 19, 2026</span><span>&bull;</span><span>3 min read</span></div>
-          <h3 class="story-title"><a href="/news/ashish-kacholia-and-kamath-brothers-take-stakes-in-shalimar-paints.html">Ashish Kacholia and Kamath Brothers Take Stakes in Shalimar Paints</a></h3>
-          <p class="story-excerpt">High-profile investors acquire stakes as Shalimar Paints completes its massive share swap with Infra.Market.</p>
-          <div class="story-footer">
-            <div class="author-info"><div class="name">TRINITY Editorial Desk</div><div class="role">Trending &amp; Market Movers Bureau</div></div>
-          </div>
-        </div>
-      </article>
-      <article class="story-card">
-        <a href="/news/why-india-ranks-22nd-in-global-per-capita-gold-investment-despite-high-dema.html" class="story-media">
-          <img src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=1200&amp;auto=format&amp;fit=crop&amp;q=80" alt="Why India Ranks 22nd in Global Per Capita Gold Investment Despite High Demand" loading="lazy" decoding="async" referrerpolicy="no-referrer">
-          <div class="story-tags-overlay">
-            <span class="story-category-tag">Indian Markets &amp; Dalal St</span>
-          </div>
-        </a>
-        <div class="story-content">
-          <div class="story-meta"><span>Saturday, December 19, 2026</span><span>&bull;</span><span>3 min read</span></div>
-          <h3 class="story-title"><a href="/news/why-india-ranks-22nd-in-global-per-capita-gold-investment-despite-high-dema.html">Why India Ranks 22nd in Global Per Capita Gold Investment Despite High Demand</a></h3>
-          <p class="story-excerpt">Switzerland tops the 2025 per capita physical gold rankings at 2.75 grams, while India stands at 0.19 grams.</p>
-          <div class="story-footer">
-            <div class="author-info"><div class="name">TRINITY Editorial Desk</div><div class="role">Indian Markets &amp; Dalal St Bureau</div></div>
-          </div>
-        </div>
-      </article>
+                <article class="story-card story-card-lead">
+                  <a href="/news/silver-enters-2027-consolidation-phase-after-64-crash-from-record-highs.html"
+                    class="story-media">
+                    <img
+                      src="https://images.rawpixel.com/editor_1024/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDIyLTA0L3drMzM5Nzk5MjAtaW1hZ2Uta3A2Y2luMnAuanBn.jpg"
+                      alt="Silver Enters 2027 Consolidation Phase After 64% Crash from Record Highs" loading="eager"
+                      decoding="async" referrerpolicy="no-referrer">
+                    <div class="story-tags-overlay">
+                      <span class="story-category-tag">Trending &amp; Market Movers</span>
+                    </div>
+                  </a>
+                  <div class="story-content">
+                    <div class="story-meta"><span>Sunday, December 20, 2026</span><span>&bull;</span><span>3 min
+                        read</span></div>
+                    <h3 class="story-title"><a
+                        href="/news/silver-enters-2027-consolidation-phase-after-64-crash-from-record-highs.html">Silver
+                        Enters 2027 Consolidation Phase After 64% Crash from Record Highs</a></h3>
+                    <p class="story-excerpt">MCX silver futures trade near ₹1.51L as experts forecast range-bound action
+                      through mid-2027.</p>
+                    <div class="story-footer">
+                      <div class="author-info">
+                        <div class="name">TRINITY Editorial Desk</div>
+                        <div class="role">Trending &amp; Market Movers Bureau</div>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+                <article class="story-card">
+                  <a href="/news/vedanta-aluminium-eyes-buyback-and-ftse-entry-ahead-of-key-board-meeting.html"
+                    class="story-media">
+                    <img
+                      src="https://images.unsplash.com/photo-1612010167108-3e6b327405f0?w=1200&amp;auto=format&amp;fit=crop&amp;q=80"
+                      alt="Vedanta Aluminium Eyes Buyback and FTSE Entry Ahead of Key Board Meeting" loading="eager"
+                      decoding="async" referrerpolicy="no-referrer">
+                    <div class="story-tags-overlay">
+                      <span class="story-category-tag">Trending &amp; Market Movers</span>
+                    </div>
+                  </a>
+                  <div class="story-content">
+                    <div class="story-meta"><span>Sunday, December 20, 2026</span><span>&bull;</span><span>3 min
+                        read</span></div>
+                    <h3 class="story-title"><a
+                        href="/news/vedanta-aluminium-eyes-buyback-and-ftse-entry-ahead-of-key-board-meeting.html">Vedanta
+                        Aluminium Eyes Buyback and FTSE Entry Ahead of Key Board Meeting</a></h3>
+                    <p class="story-excerpt">Vedanta Aluminium shares face a critical test on Monday as investors weigh
+                      a pending share buyback and FTSE inclusion against recent price drops.</p>
+                    <div class="story-footer">
+                      <div class="author-info">
+                        <div class="name">TRINITY Editorial Desk</div>
+                        <div class="role">Trending &amp; Market Movers Bureau</div>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+                <article class="story-card">
+                  <a href="/news/delhi-court-rules-bikanervala-cannot-monopolize-bikaner-trademark.html"
+                    class="story-media">
+                    <img
+                      src="https://images.unsplash.com/photo-1540910419892-4a36d2c3266c?w=1200&amp;auto=format&amp;fit=crop&amp;q=80"
+                      alt="Delhi Court Rules Bikanervala Cannot Monopolize &apos;Bikaner&apos; Trademark" loading="lazy"
+                      decoding="async" referrerpolicy="no-referrer">
+                    <div class="story-tags-overlay">
+                      <span class="story-category-tag">Indian Markets &amp; Dalal St</span>
+                    </div>
+                  </a>
+                  <div class="story-content">
+                    <div class="story-meta"><span>Sunday, December 20, 2026</span><span>&bull;</span><span>3 min
+                        read</span></div>
+                    <h3 class="story-title"><a
+                        href="/news/delhi-court-rules-bikanervala-cannot-monopolize-bikaner-trademark.html">Delhi Court
+                        Rules Bikanervala Cannot Monopolize &apos;Bikaner&apos; Trademark</a></h3>
+                    <p class="story-excerpt">Tis Hazari Court denies exclusive rights over generic terms under Section
+                      17, awarding ₹3 lakh in trade dress damages.</p>
+                    <div class="story-footer">
+                      <div class="author-info">
+                        <div class="name">TRINITY Editorial Desk</div>
+                        <div class="role">Indian Markets &amp; Dalal St Bureau</div>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+                <article class="story-card">
+                  <a href="/news/korean-older-investors-hit-hard-by-crypto-slump-and-retirement-anxiety.html"
+                    class="story-media">
+                    <img src="https://live.staticflickr.com/65535/51488976308_fbbc4c876e_b.jpg"
+                      alt="Korean Older Investors Hit Hard By Crypto Slump And Retirement Anxiety" loading="lazy"
+                      decoding="async" referrerpolicy="no-referrer">
+                    <div class="story-tags-overlay">
+                      <span class="story-category-tag">Crypto &amp; Digital Assets</span>
+                    </div>
+                  </a>
+                  <div class="story-content">
+                    <div class="story-meta"><span>Sunday, December 20, 2026</span><span>&bull;</span><span>3 min
+                        read</span></div>
+                    <h3 class="story-title"><a
+                        href="/news/korean-older-investors-hit-hard-by-crypto-slump-and-retirement-anxiety.html">Korean
+                        Older Investors Hit Hard By Crypto Slump And Retirement Anxiety</a></h3>
+                    <p class="story-excerpt">Older investors holding 80% of South Korea&apos;s crypto face steep losses
+                      as Bitcoin drops 63% from its record high.</p>
+                    <div class="story-footer">
+                      <div class="author-info">
+                        <div class="name">TRINITY Editorial Desk</div>
+                        <div class="role">Crypto &amp; Digital Assets Bureau</div>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+                <article class="story-card">
+                  <a href="/news/nvidia-down-24-in-2026-why-wall-street-cuttings-miss-the-42-upside.html"
+                    class="story-media">
+                    <img
+                      src="https://images.rawpixel.com/editor_1024/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvcHg3Njc0NzEtaW1hZ2Uta3d5b2toOGIuanBn.jpg"
+                      alt="Nvidia Down 24% in 2026: Why Wall Street Cuttings Miss the 42% Upside" loading="lazy"
+                      decoding="async" referrerpolicy="no-referrer">
+                    <div class="story-tags-overlay">
+                      <span class="story-category-tag">Trending &amp; Market Movers</span>
+                    </div>
+                  </a>
+                  <div class="story-content">
+                    <div class="story-meta"><span>Sunday, December 20, 2026</span><span>&bull;</span><span>3 min
+                        read</span></div>
+                    <h3 class="story-title"><a
+                        href="/news/nvidia-down-24-in-2026-why-wall-street-cuttings-miss-the-42-upside.html">Nvidia Down
+                        24% in 2026: Why Wall Street Cuttings Miss the 42% Upside</a></h3>
+                    <p class="story-excerpt">Wells Fargo cuts Nvidia&apos;s price target to $200 amid 2028 growth
+                      visibility concerns, despite a 42% implied upside.</p>
+                    <div class="story-footer">
+                      <div class="author-info">
+                        <div class="name">TRINITY Editorial Desk</div>
+                        <div class="role">Trending &amp; Market Movers Bureau</div>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+                <article class="story-card">
+                  <a href="/news/nifty-tests-resistance-as-choice-broking-outlines-sub-100-stock-picks.html"
+                    class="story-media">
+                    <img src="https://cdn.stocksnap.io/img-thumbs/960w/PWNRDMPYG1.jpg"
+                      alt="Nifty Tests Resistance As Choice Broking Outlines Sub-₹100 Stock Picks" loading="lazy"
+                      decoding="async" referrerpolicy="no-referrer">
+                    <div class="story-tags-overlay">
+                      <span class="story-category-tag">Trending &amp; Market Movers</span>
+                    </div>
+                  </a>
+                  <div class="story-content">
+                    <div class="story-meta"><span>Sunday, December 20, 2026</span><span>&bull;</span><span>3 min
+                        read</span></div>
+                    <h3 class="story-title"><a
+                        href="/news/nifty-tests-resistance-as-choice-broking-outlines-sub-100-stock-picks.html">Nifty
+                        Tests Resistance As Choice Broking Outlines Sub-₹100 Stock Picks</a></h3>
+                    <p class="story-excerpt">Choice Broking highlights sub-₹100 stocks as Nifty 50 trades near key
+                      technical resistance levels amid global monetary shifts.</p>
+                    <div class="story-footer">
+                      <div class="author-info">
+                        <div class="name">TRINITY Editorial Desk</div>
+                        <div class="role">Trending &amp; Market Movers Bureau</div>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+                <article class="story-card">
+                  <a href="/news/ai-voice-agents-drive-millions-of-customer-service-calls-as-enterprise-infr.html"
+                    class="story-media">
+                    <img src="https://live.staticflickr.com/65535/55501058776_7516f290d7_b.jpg"
+                      alt="AI Voice Agents Drive Millions of Customer Service Calls as Enterprise Infrastructure Adapts"
+                      loading="lazy" decoding="async" referrerpolicy="no-referrer">
+                    <div class="story-tags-overlay">
+                      <span class="story-category-tag">AI &amp; Frontier Tech</span>
+                    </div>
+                  </a>
+                  <div class="story-content">
+                    <div class="story-meta"><span>Sunday, December 20, 2026</span><span>&bull;</span><span>3 min
+                        read</span></div>
+                    <h3 class="story-title"><a
+                        href="/news/ai-voice-agents-drive-millions-of-customer-service-calls-as-enterprise-infr.html">AI
+                        Voice Agents Drive Millions of Customer Service Calls as Enterprise Infrastructure Adapts</a>
+                    </h3>
+                    <p class="story-excerpt">Pindrop security data reveals 2.6 million AI-driven phone calls since July,
+                      forcing customer support platforms to scale real-time voice processing infrastructure.</p>
+                    <div class="story-footer">
+                      <div class="author-info">
+                        <div class="name">TRINITY Editorial Desk</div>
+                        <div class="role">AI &amp; Frontier Tech Bureau</div>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+                <article class="story-card">
+                  <a href="/news/hedge-funds-gain-ground-in-ai-debt-wave-as-traditional-buyers-step-back.html"
+                    class="story-media">
+                    <img src="https://live.staticflickr.com/4127/5165286348_eb2019dfab_b.jpg"
+                      alt="Hedge Funds Gain Ground in AI Debt Wave as Traditional Buyers Step Back" loading="lazy"
+                      decoding="async" referrerpolicy="no-referrer">
+                    <div class="story-tags-overlay">
+                      <span class="story-category-tag">Stocks &amp; Equities</span>
+                    </div>
+                  </a>
+                  <div class="story-content">
+                    <div class="story-meta"><span>Sunday, December 20, 2026</span><span>&bull;</span><span>3 min
+                        read</span></div>
+                    <h3 class="story-title"><a
+                        href="/news/hedge-funds-gain-ground-in-ai-debt-wave-as-traditional-buyers-step-back.html">Hedge
+                        Funds Gain Ground in AI Debt Wave as Traditional Buyers Step Back</a></h3>
+                    <p class="story-excerpt">Fast-money funds absorb a rising share of high-grade corporate debt to fund
+                      the AI infrastructure buildout.</p>
+                    <div class="story-footer">
+                      <div class="author-info">
+                        <div class="name">TRINITY Editorial Desk</div>
+                        <div class="role">Stocks &amp; Equities Bureau</div>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+                <article class="story-card">
+                  <a href="/news/us-based-cow-group-submits-3-billion-acquisition-offer-for-troubled-spiceje.html"
+                    class="story-media">
+                    <img
+                      src="https://images.unsplash.com/photo-1553877522-43269d4ea984?w=1200&amp;auto=format&amp;fit=crop&amp;q=80"
+                      alt="US-Based Cow Group Submits $3 Billion Acquisition Offer For Troubled SpiceJet" loading="lazy"
+                      decoding="async" referrerpolicy="no-referrer">
+                    <div class="story-tags-overlay">
+                      <span class="story-category-tag">Indian Markets &amp; Dalal St</span>
+                    </div>
+                  </a>
+                  <div class="story-content">
+                    <div class="story-meta"><span>Sunday, December 20, 2026</span><span>&bull;</span><span>3 min
+                        read</span></div>
+                    <h3 class="story-title"><a
+                        href="/news/us-based-cow-group-submits-3-billion-acquisition-offer-for-troubled-spiceje.html">US-Based
+                        Cow Group Submits $3 Billion Acquisition Offer For Troubled SpiceJet</a></h3>
+                    <p class="story-excerpt">US-based Cow Group pitches a multi-billion dollar revival plan for
+                      crisis-hit Indian carrier SpiceJet.</p>
+                    <div class="story-footer">
+                      <div class="author-info">
+                        <div class="name">TRINITY Editorial Desk</div>
+                        <div class="role">Indian Markets &amp; Dalal St Bureau</div>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+                <article class="story-card">
+                  <a href="/news/bank-of-baroda-raises-555-day-golden-goal-fd-rates-check-yields-on-5-lakh-t.html"
+                    class="story-media">
+                    <img src="https://live.staticflickr.com/5218/5526839767_8447099faa_b.jpg"
+                      alt="Bank of Baroda Raises 555-Day Golden Goal FD Rates: Check Yields on ₹5 Lakh to ₹20 Lakh"
+                      loading="lazy" decoding="async" referrerpolicy="no-referrer">
+                    <div class="story-tags-overlay">
+                      <span class="story-category-tag">Indian Markets &amp; Dalal St</span>
+                    </div>
+                  </a>
+                  <div class="story-content">
+                    <div class="story-meta"><span>Sunday, December 20, 2026</span><span>&bull;</span><span>3 min
+                        read</span></div>
+                    <h3 class="story-title"><a
+                        href="/news/bank-of-baroda-raises-555-day-golden-goal-fd-rates-check-yields-on-5-lakh-t.html">Bank
+                        of Baroda Raises 555-Day Golden Goal FD Rates: Check Yields on ₹5 Lakh to ₹20 Lakh</a></h3>
+                    <p class="story-excerpt">Bank of Baroda hikes special 555-day FD rates by 10 bps, offering up to
+                      7.55% for depositors seeking fixed yields.</p>
+                    <div class="story-footer">
+                      <div class="author-info">
+                        <div class="name">TRINITY Editorial Desk</div>
+                        <div class="role">Indian Markets &amp; Dalal St Bureau</div>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+                <article class="story-card">
+                  <a href="/news/ashish-kacholia-and-kamath-brothers-take-stakes-in-shalimar-paints.html"
+                    class="story-media">
+                    <img
+                      src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1200&amp;auto=format&amp;fit=crop&amp;q=80"
+                      alt="Ashish Kacholia and Kamath Brothers Take Stakes in Shalimar Paints" loading="lazy"
+                      decoding="async" referrerpolicy="no-referrer">
+                    <div class="story-tags-overlay">
+                      <span class="story-category-tag">Trending &amp; Market Movers</span>
+                    </div>
+                  </a>
+                  <div class="story-content">
+                    <div class="story-meta"><span>Saturday, December 19, 2026</span><span>&bull;</span><span>3 min
+                        read</span></div>
+                    <h3 class="story-title"><a
+                        href="/news/ashish-kacholia-and-kamath-brothers-take-stakes-in-shalimar-paints.html">Ashish
+                        Kacholia and Kamath Brothers Take Stakes in Shalimar Paints</a></h3>
+                    <p class="story-excerpt">High-profile investors acquire stakes as Shalimar Paints completes its
+                      massive share swap with Infra.Market.</p>
+                    <div class="story-footer">
+                      <div class="author-info">
+                        <div class="name">TRINITY Editorial Desk</div>
+                        <div class="role">Trending &amp; Market Movers Bureau</div>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+                <article class="story-card">
+                  <a href="/news/why-india-ranks-22nd-in-global-per-capita-gold-investment-despite-high-dema.html"
+                    class="story-media">
+                    <img
+                      src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=1200&amp;auto=format&amp;fit=crop&amp;q=80"
+                      alt="Why India Ranks 22nd in Global Per Capita Gold Investment Despite High Demand" loading="lazy"
+                      decoding="async" referrerpolicy="no-referrer">
+                    <div class="story-tags-overlay">
+                      <span class="story-category-tag">Indian Markets &amp; Dalal St</span>
+                    </div>
+                  </a>
+                  <div class="story-content">
+                    <div class="story-meta"><span>Saturday, December 19, 2026</span><span>&bull;</span><span>3 min
+                        read</span></div>
+                    <h3 class="story-title"><a
+                        href="/news/why-india-ranks-22nd-in-global-per-capita-gold-investment-despite-high-dema.html">Why
+                        India Ranks 22nd in Global Per Capita Gold Investment Despite High Demand</a></h3>
+                    <p class="story-excerpt">Switzerland tops the 2025 per capita physical gold rankings at 2.75 grams,
+                      while India stands at 0.19 grams.</p>
+                    <div class="story-footer">
+                      <div class="author-info">
+                        <div class="name">TRINITY Editorial Desk</div>
+                        <div class="role">Indian Markets &amp; Dalal St Bureau</div>
+                      </div>
+                    </div>
+                  </div>
+                </article>
                 <!-- SSR_TOP_STORIES_END -->
               </div>
               <div id="homeLoadMoreWrap" class="load-more-wrap"></div>
@@ -761,62 +889,78 @@
               <div class="rail-wire-list" id="railBreakingWire">
                 <!-- SSR_RAIL_WIRE_START -->
 
-      <a href="/news/silver-enters-2027-consolidation-phase-after-64-crash-from-record-highs.html" class="rail-wire-item">
-        <span class="rail-wire-rank">01</span>
-        <div>
-          <div class="rail-wire-cat">Trending &amp; Market Movers</div>
-          <div class="rail-wire-title">Silver Enters 2027 Consolidation Phase After 64% Crash from Record Highs</div>
-        </div>
-      </a>
-      <a href="/news/vedanta-aluminium-eyes-buyback-and-ftse-entry-ahead-of-key-board-meeting.html" class="rail-wire-item">
-        <span class="rail-wire-rank">02</span>
-        <div>
-          <div class="rail-wire-cat">Trending &amp; Market Movers</div>
-          <div class="rail-wire-title">Vedanta Aluminium Eyes Buyback and FTSE Entry Ahead of Key Board Meeting</div>
-        </div>
-      </a>
-      <a href="/news/delhi-court-rules-bikanervala-cannot-monopolize-bikaner-trademark.html" class="rail-wire-item">
-        <span class="rail-wire-rank">03</span>
-        <div>
-          <div class="rail-wire-cat">Indian Markets &amp; Dalal St</div>
-          <div class="rail-wire-title">Delhi Court Rules Bikanervala Cannot Monopolize &apos;Bikaner&apos; Trademark</div>
-        </div>
-      </a>
-      <a href="/news/korean-older-investors-hit-hard-by-crypto-slump-and-retirement-anxiety.html" class="rail-wire-item">
-        <span class="rail-wire-rank">04</span>
-        <div>
-          <div class="rail-wire-cat">Crypto &amp; Digital Assets</div>
-          <div class="rail-wire-title">Korean Older Investors Hit Hard By Crypto Slump And Retirement Anxiety</div>
-        </div>
-      </a>
-      <a href="/news/nvidia-down-24-in-2026-why-wall-street-cuttings-miss-the-42-upside.html" class="rail-wire-item">
-        <span class="rail-wire-rank">05</span>
-        <div>
-          <div class="rail-wire-cat">Trending &amp; Market Movers</div>
-          <div class="rail-wire-title">Nvidia Down 24% in 2026: Why Wall Street Cuttings Miss the 42% Upside</div>
-        </div>
-      </a>
-      <a href="/news/nifty-tests-resistance-as-choice-broking-outlines-sub-100-stock-picks.html" class="rail-wire-item">
-        <span class="rail-wire-rank">06</span>
-        <div>
-          <div class="rail-wire-cat">Trending &amp; Market Movers</div>
-          <div class="rail-wire-title">Nifty Tests Resistance As Choice Broking Outlines Sub-₹100 Stock Picks</div>
-        </div>
-      </a>
-      <a href="/news/ai-voice-agents-drive-millions-of-customer-service-calls-as-enterprise-infr.html" class="rail-wire-item">
-        <span class="rail-wire-rank">07</span>
-        <div>
-          <div class="rail-wire-cat">AI &amp; Frontier Tech</div>
-          <div class="rail-wire-title">AI Voice Agents Drive Millions of Customer Service Calls as Enterprise Infrastructure Adapts</div>
-        </div>
-      </a>
-      <a href="/news/hedge-funds-gain-ground-in-ai-debt-wave-as-traditional-buyers-step-back.html" class="rail-wire-item">
-        <span class="rail-wire-rank">08</span>
-        <div>
-          <div class="rail-wire-cat">Stocks &amp; Equities</div>
-          <div class="rail-wire-title">Hedge Funds Gain Ground in AI Debt Wave as Traditional Buyers Step Back</div>
-        </div>
-      </a>
+                <a href="/news/silver-enters-2027-consolidation-phase-after-64-crash-from-record-highs.html"
+                  class="rail-wire-item">
+                  <span class="rail-wire-rank">01</span>
+                  <div>
+                    <div class="rail-wire-cat">Trending &amp; Market Movers</div>
+                    <div class="rail-wire-title">Silver Enters 2027 Consolidation Phase After 64% Crash from Record
+                      Highs</div>
+                  </div>
+                </a>
+                <a href="/news/vedanta-aluminium-eyes-buyback-and-ftse-entry-ahead-of-key-board-meeting.html"
+                  class="rail-wire-item">
+                  <span class="rail-wire-rank">02</span>
+                  <div>
+                    <div class="rail-wire-cat">Trending &amp; Market Movers</div>
+                    <div class="rail-wire-title">Vedanta Aluminium Eyes Buyback and FTSE Entry Ahead of Key Board
+                      Meeting</div>
+                  </div>
+                </a>
+                <a href="/news/delhi-court-rules-bikanervala-cannot-monopolize-bikaner-trademark.html"
+                  class="rail-wire-item">
+                  <span class="rail-wire-rank">03</span>
+                  <div>
+                    <div class="rail-wire-cat">Indian Markets &amp; Dalal St</div>
+                    <div class="rail-wire-title">Delhi Court Rules Bikanervala Cannot Monopolize &apos;Bikaner&apos;
+                      Trademark</div>
+                  </div>
+                </a>
+                <a href="/news/korean-older-investors-hit-hard-by-crypto-slump-and-retirement-anxiety.html"
+                  class="rail-wire-item">
+                  <span class="rail-wire-rank">04</span>
+                  <div>
+                    <div class="rail-wire-cat">Crypto &amp; Digital Assets</div>
+                    <div class="rail-wire-title">Korean Older Investors Hit Hard By Crypto Slump And Retirement Anxiety
+                    </div>
+                  </div>
+                </a>
+                <a href="/news/nvidia-down-24-in-2026-why-wall-street-cuttings-miss-the-42-upside.html"
+                  class="rail-wire-item">
+                  <span class="rail-wire-rank">05</span>
+                  <div>
+                    <div class="rail-wire-cat">Trending &amp; Market Movers</div>
+                    <div class="rail-wire-title">Nvidia Down 24% in 2026: Why Wall Street Cuttings Miss the 42% Upside
+                    </div>
+                  </div>
+                </a>
+                <a href="/news/nifty-tests-resistance-as-choice-broking-outlines-sub-100-stock-picks.html"
+                  class="rail-wire-item">
+                  <span class="rail-wire-rank">06</span>
+                  <div>
+                    <div class="rail-wire-cat">Trending &amp; Market Movers</div>
+                    <div class="rail-wire-title">Nifty Tests Resistance As Choice Broking Outlines Sub-₹100 Stock Picks
+                    </div>
+                  </div>
+                </a>
+                <a href="/news/ai-voice-agents-drive-millions-of-customer-service-calls-as-enterprise-infr.html"
+                  class="rail-wire-item">
+                  <span class="rail-wire-rank">07</span>
+                  <div>
+                    <div class="rail-wire-cat">AI &amp; Frontier Tech</div>
+                    <div class="rail-wire-title">AI Voice Agents Drive Millions of Customer Service Calls as Enterprise
+                      Infrastructure Adapts</div>
+                  </div>
+                </a>
+                <a href="/news/hedge-funds-gain-ground-in-ai-debt-wave-as-traditional-buyers-step-back.html"
+                  class="rail-wire-item">
+                  <span class="rail-wire-rank">08</span>
+                  <div>
+                    <div class="rail-wire-cat">Stocks &amp; Equities</div>
+                    <div class="rail-wire-title">Hedge Funds Gain Ground in AI Debt Wave as Traditional Buyers Step Back
+                    </div>
+                  </div>
+                </a>
                 <!-- SSR_RAIL_WIRE_END -->
               </div>
             </div>
@@ -1286,7 +1430,7 @@
   </nav>
 
   <!-- Scripts -->
-  <script type="module" src="/js/app.js?v=37.9"></script>
+  <script type="module" src="/js/app.js?v=38.4"></script>
 
   <!-- Sidebar toggle script (inline, no module dependency) -->
   <script>
@@ -1335,7 +1479,7 @@
           closeSidebar();
         }
       });
-    })();
+  })();
   </script>
 </body>
 

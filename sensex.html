@@ -98,12 +98,12 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;700&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700&amp;display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="/styles/main.css?v=37.7">
+  <link rel="stylesheet" href="/styles/main.css?v=38.4">
   <script>
     (function () {
       try {
         var t = localStorage.getItem('trinity_theme') || 'light';
-        var bg = (t === 'dark') ? '#09090d' : '#ffffff';
+        var bg = (t === 'dark') ? '#000000' : '#ffffff';
         document.documentElement.style.backgroundColor = bg;
         var m = document.getElementById('metaThemeColor');
         if (m) m.setAttribute('content', bg);
@@ -345,7 +345,7 @@
       const isDark = document.body.classList.contains('theme-dark');
       const next = isDark ? 'light' : 'dark';
       document.body.className = next === 'dark' ? 'theme-dark' : 'theme-light';
-      document.documentElement.style.backgroundColor = next === 'dark' ? '#09090d' : '#ffffff';
+      document.documentElement.style.backgroundColor = next === 'dark' ? '#000000' : '#ffffff';
       try { localStorage.setItem('trinity_theme', next); } catch { }
       chartSvc.setTheme?.(next);
     });

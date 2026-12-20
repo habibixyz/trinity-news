@@ -7,50 +7,50 @@
 @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;0,6..72,800;1,6..72,400;1,6..72,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
 
 :root {
-  /* Strict Monochrome Obsidian Theme (Default) */
-  --bg-primary: #09090b;
-  --bg-secondary: #101014;
-  --bg-tertiary: #18181d;
-  --bg-card: #0e0e12;
-  --bg-card-hover: #14141a;
-  --bg-glass: rgba(12, 12, 16, 0.94);
+  /* True Black Lights-Out OLED Theme (Default Dark Tokens) */
+  --bg-primary: #000000;
+  --bg-secondary: #000000;
+  --bg-tertiary: #111316;
+  --bg-card: #000000;
+  --bg-card-hover: #0b0d10;
+  --bg-glass: #000000;
 
-  --text-primary: #f4f4f5;
-  --text-secondary: #a1a1aa;
-  --text-muted: #71717a;
-  --text-inverse: #09090b;
+  --text-primary: #e7e9ea;
+  --text-secondary: #8b98a5;
+  --text-muted: #71767b;
+  --text-inverse: #000000;
 
-  /* High-Contrast Neutral Chrome & Restrained Brand Crimson */
+  /* Crisp Hairlines, X/DefiLlama Blue & Editorial Crimson 9 */
   --accent-white: #ffffff;
   --accent-dark: #000000;
-  --accent-gray: #27272a;
-  --accent-light-gray: #e4e4e7;
-  --brand-accent: #c8102e;
-  --brand-accent-soft: rgba(200, 16, 46, 0.14);
-  --ui-accent: #f4f4f5;
-  --ui-accent-soft: rgba(255, 255, 255, 0.08);
-  --btn-primary-bg: #f4f4f5;
+  --accent-gray: #16181c;
+  --accent-light-gray: #e7e9ea;
+  --brand-accent: #dc2626;
+  --brand-accent-soft: rgba(220, 38, 38, 0.14);
+  --ui-accent: #1d9bf0;
+  --ui-accent-soft: rgba(29, 155, 240, 0.14);
+  --btn-primary-bg: #e7e9ea;
   --btn-primary-hover: #ffffff;
-  --btn-primary-fg: #09090b;
+  --btn-primary-fg: #000000;
 
-  /* Desaturated Exchange-Grade Market Delta Colors (Strictly for Price Ticks) */
-  --mkt-up: #2ebd85;
-  --mkt-up-soft: rgba(46, 189, 133, 0.12);
-  --mkt-down: #f6465d;
-  --mkt-down-soft: rgba(246, 70, 93, 0.12);
+  /* Clean Flat Market Delta Colors */
+  --mkt-up: #00ba7c;
+  --mkt-up-soft: rgba(0, 186, 124, 0.14);
+  --mkt-down: #ef4444;
+  --mkt-down-soft: rgba(239, 68, 68, 0.14);
 
-  --border-subtle: rgba(255, 255, 255, 0.09);
-  --border-active: rgba(255, 255, 255, 0.24);
-  --border-thick: 2px solid #f4f4f5;
+  --border-subtle: #2f3336;
+  --border-active: #474d52;
+  --border-thick: 2px solid #2f3336;
 
   --font-serif: 'Newsreader', Georgia, 'Times New Roman', serif;
   --font-display: 'Newsreader', Georgia, serif;
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-mono: 'JetBrains Mono', 'SF Mono', Consolas, monospace;
 
-  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.55);
-  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.72);
-  --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.9);
+  --shadow-sm: none;
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.65);
+  --shadow-lg: 0 10px 24px rgba(0, 0, 0, 0.85);
 
   --radius-sm: 6px;
   --radius-md: 8px;
@@ -142,11 +142,10 @@ img {
   max-width: 100%;
   height: auto;
   display: block;
-  filter: contrast(1.04) brightness(0.92) saturate(0.85);
-  transition: filter var(--transition-smooth), transform var(--transition-smooth);
+  transition: transform var(--transition-smooth);
 }
 
-/* Matte & Grainy Film Image Overlay Finish */
+/* Clean Structural Image Framing */
 .lead-media-wrap,
 .story-media,
 .standalone-hero-img,
@@ -164,11 +163,9 @@ img {
   content: '';
   position: absolute;
   inset: 0;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.45'/%3E%3C/svg%3E");
-  mix-blend-mode: overlay;
-  opacity: 0.35;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.05);
   pointer-events: none;
-  z-index: 1;
+  z-index: 2;
 }
 
 .lead-category-pill,
@@ -3768,8 +3765,20 @@ body.sidebar-collapsed .topbar-brand {
 
 .rate-cut-cards-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 1.25rem;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.15rem;
+}
+
+@media (max-width: 1120px) {
+  .rate-cut-cards-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .rate-cut-cards-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 .rate-cut-card {
@@ -4243,7 +4252,11 @@ body.sidebar-collapsed .topbar-brand {
 
 @media (max-width: 1024px) {
   .market-pulse-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .market-pulse-grid .pulse-kpi-card:first-child {
+    grid-column: 1 / -1;
   }
 }
 
@@ -15359,7 +15372,7 @@ body.theme-light #themeToggleBtn .anim-ico-moon {
 .defi-bar-fill {
   height: 100%;
   border-radius: 999px;
-  background: linear-gradient(90deg, #10b981 0%, #3b82f6 100%);
+  background: #1d9bf0;
 }
 
 .defi-fees-grid {
@@ -15453,4 +15466,467 @@ body.theme-light #themeToggleBtn .anim-ico-moon {
   .defi-fees-grid {
     grid-template-columns: 1fr;
   }
+}
+
+/* ==========================================================================
+   Unified DefiLlama-Grade Dark Slate Architecture (Scoped to Dark Mode)
+   Light Mode uses the body.theme-light tokens intact
+   ========================================================================== */
+body.theme-dark {
+  background-color: #000000;
+  background-image: none;
+  color: #e7e9ea;
+  color-scheme: dark;
+}
+
+body.theme-light {
+  color-scheme: light;
+}
+
+body.theme-light .dl-panel-kicker,
+body.theme-light .defi-kicker {
+  color: #2172e5;
+}
+
+body.theme-light .dl-tile {
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+}
+
+body.theme-light .defi-chart-tooltip {
+  background: #111318;
+  color: #f3f4f6;
+  border-color: #2d3240;
+}
+
+body.theme-dark ::selection {
+  background: rgba(29, 155, 240, 0.32);
+  color: #ffffff;
+}
+
+/* True Pitch-Black Chrome Bars */
+body.theme-dark .topbar {
+  background: #000000;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-bottom: 1px solid #2f3336;
+  box-shadow: none;
+}
+
+body.theme-dark .sidebar {
+  background: #000000;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-right: 1px solid #2f3336;
+}
+
+body.theme-dark .mobile-bottom-nav {
+  background: #000000;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-top: 1px solid #2f3336;
+  box-shadow: none;
+}
+
+body.theme-dark .ticker-tape-wrap {
+  background: #000000;
+  border-bottom: 1px solid #2f3336;
+}
+
+/* Masthead & Dateline Strip */
+body.theme-dark .wapo-masthead {
+  border-bottom: 1px solid #2f3336;
+}
+
+body.theme-dark .wapo-masthead-title {
+  text-shadow: none;
+}
+
+body.theme-dark .wapo-masthead-nine,
+body.theme-dark .brand-nine {
+  color: #ef4444;
+  text-shadow: none;
+}
+
+body.theme-dark .wapo-dateline-bar {
+  background: #000000;
+  border-bottom: 1px solid #2f3336;
+}
+
+/* True Pitch-Black Panels (#000000 + Crisp #2f3336 Border) */
+body.theme-dark .lead-story-card,
+body.theme-dark .story-card,
+body.theme-dark .rail-widget,
+body.theme-dark .briefing-snapshot-card,
+body.theme-dark .pro-chart-workstation,
+body.theme-dark .pulse-kpi-card,
+body.theme-dark .quant-simple-card,
+body.theme-dark .defi-flows-section,
+body.theme-dark .rate-cut-card,
+body.theme-dark .screener-section-wrap,
+body.theme-dark .ticker-hero-box,
+body.theme-dark .live-cricket-card,
+body.theme-dark .news-reader-container,
+body.theme-dark .etf-flows-card,
+body.theme-dark .liquidity-metrics-card,
+body.theme-dark .dl-panel {
+  background: #000000;
+  border: 1px solid #2f3336;
+  border-radius: 12px;
+  box-shadow: none;
+}
+
+body.theme-dark .lead-story-card:hover,
+body.theme-dark .story-card:hover,
+body.theme-dark .pulse-kpi-card:hover,
+body.theme-dark .quant-simple-card:hover,
+body.theme-dark .defi-fee-item:hover,
+body.theme-dark .world-index-card:hover {
+  background: #0a0b0d;
+  border-color: #4b5056;
+  box-shadow: none;
+  transform: none;
+}
+
+body.theme-dark .defi-kpi-card,
+body.theme-dark .defi-panel-card,
+body.theme-dark .defi-fee-item,
+body.theme-dark .defi-stable-chip,
+body.theme-dark .quant-card,
+body.theme-dark .wealth-card,
+body.theme-dark .dl-tile {
+  background: #090a0c;
+  border: 1px solid #202327;
+  border-radius: 10px;
+  box-shadow: none;
+}
+
+/* Shared DefiLlama Panel Header System */
+.dl-panel {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  padding: 1.25rem;
+  margin-bottom: 1.75rem;
+}
+
+.dl-panel-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.75rem 1rem;
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--border-subtle);
+  padding-bottom: 0.85rem;
+  margin-bottom: 1.05rem;
+}
+
+.dl-panel-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #1d9bf0;
+  margin-bottom: 0.18rem;
+}
+
+.dl-panel-title {
+  font-family: var(--font-sans);
+  font-size: 1.12rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  margin: 0;
+  color: var(--text-primary);
+}
+
+.dl-panel-sub {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  margin: 0.28rem 0 0 0;
+  line-height: 1.45;
+}
+
+.dl-panel-tag {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-subtle);
+  border-radius: 6px;
+  padding: 0.22rem 0.55rem;
+  white-space: nowrap;
+}
+
+.defi-kicker {
+  color: #1d9bf0;
+}
+
+.defi-sync-tag,
+.defi-mono-badge {
+  border-radius: 6px;
+}
+
+/* Typography Clarity */
+body.theme-dark .story-title,
+body.theme-dark .lead-title {
+  color: #e7e9ea;
+}
+
+body.theme-dark .story-summary,
+body.theme-dark .lead-summary {
+  color: #8b98a5;
+}
+
+body.theme-dark .story-meta {
+  color: #71767b;
+}
+
+/* Calm X-Blue Active States on Black */
+body.theme-dark .sidebar-link:hover {
+  background: #101214;
+  color: #e7e9ea;
+}
+
+body.theme-dark .sidebar-link.active {
+  background: rgba(29, 155, 240, 0.12);
+  color: #e7e9ea;
+  border: 1px solid rgba(29, 155, 240, 0.34);
+  box-shadow: none;
+}
+
+body.theme-dark .sidebar-link.active svg {
+  color: #1d9bf0;
+}
+
+body.theme-dark .desk-strip-pill,
+body.theme-dark .trending-pill-btn {
+  background: #000000;
+  border-color: #2f3336;
+  color: #8b98a5;
+}
+
+body.theme-dark .desk-strip-pill:hover,
+body.theme-dark .trending-pill-btn:hover {
+  background: #121417;
+  border-color: #4b5056;
+  color: #e7e9ea;
+}
+
+body.theme-dark .desk-strip-pill.active,
+body.theme-dark .trending-pill-btn.active {
+  background: #1d9bf0;
+  color: #ffffff;
+  border-color: #1d9bf0;
+  box-shadow: none;
+}
+
+/* Calm Functional Badges */
+body.theme-dark .breaking-ticker-badge {
+  color: #ef4444;
+}
+
+body.theme-dark .story-trending-tag {
+  background: #dc2626;
+  color: #ffffff;
+  box-shadow: none;
+}
+
+body.theme-dark .badge-live {
+  background: rgba(0, 186, 124, 0.12);
+  color: #00ba7c;
+  border-color: rgba(0, 186, 124, 0.3);
+  box-shadow: none;
+}
+
+body.theme-dark .badge-pro {
+  background: rgba(29, 155, 240, 0.14);
+  color: #1d9bf0;
+  border-color: rgba(29, 155, 240, 0.34);
+}
+
+/* Chart Timeframe & Indicator Tabs */
+body.theme-dark .tv-tf-group,
+body.theme-dark .tv-tools-group {
+  background: #0a0b0d;
+  border-color: #2f3336;
+}
+
+body.theme-dark .tv-tf-btn.active,
+body.theme-dark .tv-tool-btn.active {
+  background: #1d9bf0;
+  color: #ffffff;
+  box-shadow: none;
+}
+
+body.theme-dark .icon-btn,
+body.theme-dark .topbar-btn {
+  background: #000000;
+  border-color: #2f3336;
+  color: #e7e9ea;
+}
+
+body.theme-dark .icon-btn:hover,
+body.theme-dark .topbar-btn:hover {
+  background: #121417;
+  border-color: #4b5056;
+  color: #ffffff;
+}
+
+/* ==========================================================================
+   Balanced Money Flow Grids (Zero Orphan Empty Slots) & Interactive Chart
+   ========================================================================== */
+.money-flows-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.95rem;
+}
+
+.world-indices-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.world-index-card {
+  display: block;
+  padding: 0.95rem 1rem;
+  border-radius: var(--radius-sm);
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-subtle);
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+}
+
+a.world-index-card:hover,
+.world-index-card:hover {
+  border-color: var(--border-active);
+  transform: translateY(-2px);
+}
+
+@media (max-width: 960px) {
+  .money-flows-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .world-indices-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .world-indices-grid .world-index-card:first-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 600px) {
+  .money-flows-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Interactive 30D Stablecoin Chart Crosshair & Floating Tooltip */
+.defi-chart-wrap {
+  position: relative;
+  width: 100%;
+  margin-bottom: 0.75rem;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: pan-y;
+}
+
+.defi-area-svg {
+  margin-bottom: 0;
+  cursor: crosshair;
+}
+
+.defi-chart-readout {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.45rem;
+  min-height: 1.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.73rem;
+}
+
+.defi-readout-val {
+  color: var(--text-primary);
+  font-weight: 700;
+}
+
+.defi-readout-hint {
+  color: var(--text-muted);
+  font-size: 0.67rem;
+}
+
+.defi-chart-tooltip {
+  position: absolute;
+  top: 6px;
+  left: 0;
+  transform: translateX(-50%);
+  pointer-events: none;
+  z-index: 6;
+  background: #0d0e11;
+  border: 1px solid #2f3336;
+  border-radius: 6px;
+  padding: 0.34rem 0.55rem;
+  font-family: var(--font-mono);
+  font-size: 0.71rem;
+  line-height: 1.3;
+  color: #e7e9ea;
+  white-space: nowrap;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.65);
+  transition: opacity 0.1s ease;
+}
+
+.defi-chart-tooltip.hidden {
+  display: none;
+}
+
+.defi-tt-date {
+  color: #94a3b8;
+  font-size: 0.65rem;
+}
+
+.defi-tt-price {
+  font-weight: 800;
+  font-size: 0.78rem;
+}
+
+.defi-tt-delta {
+  font-size: 0.65rem;
+  font-weight: 700;
+}
+
+/* TradingView Pinned Price Readout Tag */
+.tv-leg-pinned {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  padding: 0.12rem 0.45rem;
+  border-radius: 4px;
+  background: rgba(33, 114, 229, 0.18);
+  border: 1px solid rgba(47, 138, 245, 0.42);
+  color: #60a5fa;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 700;
+}
+
+.tv-leg-unpin {
+  background: none;
+  border: none;
+  color: inherit;
+  cursor: pointer;
+  padding: 0 0.15rem;
+  font-weight: 800;
+  font-size: 0.75rem;
+  line-height: 1;
 }

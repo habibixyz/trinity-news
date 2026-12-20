@@ -39,7 +39,7 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;700&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700&amp;display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="/styles/main.css?v=35.0">
+  <link rel="stylesheet" href="/styles/main.css?v=38.4">
 
   <script type="application/ld+json">
   {
@@ -125,7 +125,7 @@
     (function () {
       try {
         var t = localStorage.getItem('trinity_theme') || 'dark';
-        document.documentElement.style.backgroundColor = (t === 'dark') ? '#09090d' : '#ffffff';
+        document.documentElement.style.backgroundColor = (t === 'dark') ? '#000000' : '#ffffff';
       } catch (e) { }
     })();
   </script>
@@ -346,7 +346,7 @@
       const isDark = document.body.classList.contains('theme-dark');
       const next = isDark ? 'light' : 'dark';
       document.body.className = next === 'dark' ? 'theme-dark' : 'theme-light';
-      document.documentElement.style.backgroundColor = next === 'dark' ? '#09090d' : '#ffffff';
+      document.documentElement.style.backgroundColor = next === 'dark' ? '#000000' : '#ffffff';
       try { localStorage.setItem('trinity_theme', next); } catch { }
     });
   </script>
