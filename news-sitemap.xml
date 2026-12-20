@@ -2,6 +2,72 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://www.trinity9.online/news/nvidia-down-24-in-2026-why-wall-street-cuttings-miss-the-42-upside.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-20T02:39:57.507Z</news:publication_date>
+      <news:title>Nvidia Down 24% in 2026: Why Wall Street Cuttings Miss the 42% Upside</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/nifty-tests-resistance-as-choice-broking-outlines-sub-100-stock-picks.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-20T02:39:57.508Z</news:publication_date>
+      <news:title>Nifty Tests Resistance As Choice Broking Outlines Sub-₹100 Stock Picks</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/ai-voice-agents-drive-millions-of-customer-service-calls-as-enterprise-infr.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-20T00:40:33.000Z</news:publication_date>
+      <news:title>AI Voice Agents Drive Millions of Customer Service Calls as Enterprise Infrastructure Adapts</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/hedge-funds-gain-ground-in-ai-debt-wave-as-traditional-buyers-step-back.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-20T02:40:22.440Z</news:publication_date>
+      <news:title>Hedge Funds Gain Ground in AI Debt Wave as Traditional Buyers Step Back</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/us-based-cow-group-submits-3-billion-acquisition-offer-for-troubled-spiceje.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-20T02:40:33.505Z</news:publication_date>
+      <news:title>US-Based Cow Group Submits $3 Billion Acquisition Offer For Troubled SpiceJet</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/bank-of-baroda-raises-555-day-golden-goal-fd-rates-check-yields-on-5-lakh-t.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-20T02:40:33.588Z</news:publication_date>
+      <news:title>Bank of Baroda Raises 555-Day Golden Goal FD Rates: Check Yields on ₹5 Lakh to ₹20 Lakh</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://www.trinity9.online/news/ashish-kacholia-and-kamath-brothers-take-stakes-in-shalimar-paints.html</loc>
     <news:news>
       <news:publication>
@@ -233,17 +299,6 @@
     </news:news>
   </url>
   <url>
-    <loc>https://www.trinity9.online/news/thinking-machines-launches-real-time-ai-preview-amid-40b-valuation-talk.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-18T01:32:25.000Z</news:publication_date>
-      <news:title>Thinking Machines Launches Real-Time AI Preview Amid $40B Valuation Talk</news:title>
-    </news:news>
-  </url>
-  <url>
     <loc>https://www.trinity9.online/news/aurobindo-pharmas-us-arm-acquires-70-stake-in-lightning-intermediate.html</loc>
     <news:news>
       <news:publication>
@@ -274,17 +329,6 @@
       </news:publication>
       <news:publication_date>2026-12-18T16:00:00.000Z</news:publication_date>
       <news:title>OpenAI Launches Live Video Chat and Screen Sharing in ChatGPT</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/indias-deep-tech-funding-gap-pushes-founders-toward-us-markets.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-18T01:02:00.000Z</news:publication_date>
-      <news:title>India&apos;s Deep Tech Funding Gap Pushes Founders Toward U.S. Markets</news:title>
     </news:news>
   </url>
   <url>
@@ -376,17 +420,6 @@
     </news:news>
   </url>
   <url>
-    <loc>https://www.trinity9.online/news/commerce-secretary-howard-lutnick-defends-ai-chip-controls-amid-bipartisan.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-17T21:56:23.000Z</news:publication_date>
-      <news:title>Commerce Secretary Howard Lutnick Defends AI Chip Controls Amid Bipartisan Senate Grilling</news:title>
-    </news:news>
-  </url>
-  <url>
     <loc>https://www.trinity9.online/news/wall-street-rises-as-megacaps-offset-microns-semiconductor-slump.html</loc>
     <news:news>
       <news:publication>
@@ -450,17 +483,6 @@
       </news:publication>
       <news:publication_date>2026-12-18T07:06:04.000Z</news:publication_date>
       <news:title>Anthropic Launches Claude Conjectures With $100M Research Grants</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/us-commerce-secretary-howard-lutnick-defends-record-in-chip-smuggling-heari.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-17T23:22:33.000Z</news:publication_date>
-      <news:title>US Commerce Secretary Howard Lutnick Defends Record in Chip Smuggling Hearing</news:title>
     </news:news>
   </url>
   <url>
@@ -530,17 +552,6 @@
     </news:news>
   </url>
   <url>
-    <loc>https://www.trinity9.online/news/us-and-china-in-early-talks-over-crude-oil-refining-deals.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-17T23:59:26.000Z</news:publication_date>
-      <news:title>US and China in Early Talks Over Crude Oil Refining Deals</news:title>
-    </news:news>
-  </url>
-  <url>
     <loc>https://www.trinity9.online/news/ecb-wage-tracker-pinned-at-27-for-2027-amid-easing-pressures.html</loc>
     <news:news>
       <news:publication>
@@ -604,116 +615,6 @@
       </news:publication>
       <news:publication_date>2026-12-18T11:52:01.773Z</news:publication_date>
       <news:title>Delhi Drafts Private Universities Bill: 25% Quotas and Fee Relief</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/federal-reserve-proposes-updating-over-20-fixed-dollar-bank-regulations.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-17T21:36:42.948Z</news:publication_date>
-      <news:title>Federal Reserve Proposes Updating Over 20 Fixed-Dollar Bank Regulations</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/federal-reserve-finalizes-overhaul-of-bank-capital-and-basel-iii-standards.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-17T21:36:42.949Z</news:publication_date>
-      <news:title>Federal Reserve Finalizes Overhaul of Bank Capital and Basel III Standards</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/us-approves-gas-pipeline-for-oracle-and-openais-massive-165b-ai-project.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-17T21:37:01.559Z</news:publication_date>
-      <news:title>US Approves Gas Pipeline for Oracle and OpenAI&apos;s Massive $165B AI Project</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/cashfree-weighs-250m-valuation-in-paytm-buyout-talks.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-17T21:37:01.560Z</news:publication_date>
-      <news:title>Cashfree Weighs $250M Valuation in Paytm Buyout Talks</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/aditya-birla-health-fined-by-consumer-panel-over-claim-rejection.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-17T21:37:01.613Z</news:publication_date>
-      <news:title>Aditya Birla Health Fined by Consumer Panel Over Claim Rejection</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/ahmedabad-world-police-and-fire-games-2029-launches-tagline-contest-with-rs.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-17T21:39:43.494Z</news:publication_date>
-      <news:title>Ahmedabad World Police and Fire Games 2029 Launches Tagline Contest with Rs 1 Lakh Prize</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/eu-fines-tiktok-record-191-billion-over-addictive-design.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-17T21:39:53.339Z</news:publication_date>
-      <news:title>EU Fines TikTok Record €1.91 Billion Over Addictive Design</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/rcb-sold-bcci-approves-historic-rs-16660-crore-takeover.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-17T21:40:11.846Z</news:publication_date>
-      <news:title>RCB Sold: BCCI Approves Historic Rs 16,660 Crore Takeover</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/nissan-gravite-7-seater-gets-big-discounts-in-december-2026.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-17T21:40:33.282Z</news:publication_date>
-      <news:title>Nissan Gravite 7-Seater Gets Big Discounts in December 2026</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/india-joins-935-billion-eu-research-programme.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-17T21:40:43.369Z</news:publication_date>
-      <news:title>India Joins €93.5 Billion EU Research Programme</news:title>
     </news:news>
   </url>
 </urlset>

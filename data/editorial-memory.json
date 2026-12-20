@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-19T20:43:44.081Z",
-  "totalCycles": 12,
+  "updatedAt": "2026-12-20T02:41:03.823Z",
+  "totalCycles": 13,
   "globalLessons": [
     "Reject vague filler conclusions (\"remains to be seen\", \"as investors navigate\") in favor of concrete upcoming catalysts or dates.",
     "Zero-source hallucinations and empty source feeds must trigger immediate automated desk rejection before text generation begins.",
@@ -33,13 +33,13 @@
   },
   "deskStats": {
     "trending": {
-      "approved": 14,
+      "approved": 16,
       "revised": 2,
       "held": 5,
-      "scoreSamples": 21,
-      "avgFactual": 9.25,
-      "avgValueAdd": 8.15,
-      "avgClarity": 9.1,
+      "scoreSamples": 23,
+      "avgFactual": 9.31,
+      "avgValueAdd": 8.26,
+      "avgClarity": 9.18,
       "recentHoldReasons": [
         "Chief Editor AI pass held story (The source material is a consumer product hands-on review rather than a high-impact financial or corporate ",
         "Chief Editor AI pass held story (The source text is fundamentally anecdotal, relying on anonymous, unsourced claims without verifiable compa",
@@ -50,13 +50,14 @@
     },
     "ai-and-frontier-tech": {
       "approved": 14,
-      "revised": 5,
-      "held": 5,
-      "scoreSamples": 24,
-      "avgFactual": 9.29,
-      "avgValueAdd": 8.25,
-      "avgClarity": 9.29,
+      "revised": 6,
+      "held": 6,
+      "scoreSamples": 26,
+      "avgFactual": 9.27,
+      "avgValueAdd": 8,
+      "avgClarity": 9.08,
       "recentHoldReasons": [
+        "Chief Editor AI pass held story (This is a tragic human interest and crime/suicide story from the BBC, entirely unsuited for a Financial Tim",
         "Chief Editor AI pass held story (The source material is a thin consumer newsletter navigation page lacking any hard enterprise data, corpora",
         "Chief Editor AI pass held story (The draft fails to meet the TRINITY9 desk standard and accumulated newsroom lessons: it lacks explicit fina",
         "Thin body (248 words < 250 minimum)",
@@ -66,19 +67,19 @@
     },
     "stocks-and-equities": {
       "approved": 7,
-      "revised": 1,
-      "held": 11,
-      "scoreSamples": 19,
-      "avgFactual": 8.53,
-      "avgValueAdd": 6.52,
-      "avgClarity": 7.99,
+      "revised": 2,
+      "held": 12,
+      "scoreSamples": 21,
+      "avgFactual": 8.57,
+      "avgValueAdd": 6.61,
+      "avgClarity": 8.09,
       "recentHoldReasons": [
+        "Claim figure(s) lack local entity-matched support in source/telemetry: 3.3%, 1.46%",
         "Chief Editor AI pass held story (The draft violates mandatory Equity desk standards by omitting explicit ticker symbols, named brokerage not",
         "Chief Editor AI pass held story (The draft violates the Stocks & Equities desk standards by failing to cite explicit ticker symbols, broker ",
         "Chief Editor AI pass held story (The raw 8-K filing lacks specific ticker symbols, earnings metrics, broker notes, or valuation multiples re",
         "Chief Editor AI pass held story (The draft lacks required broker notes, explicit valuation multiples, and specific upcoming earnings catalys",
-        "Chief Editor AI pass held story (The source filing lacks essential equity desk requirements such as specific ticker symbols, broker notes, v",
-        "Claim figure(s) lack local entity-matched support in source/telemetry: 1.46%"
+        "Chief Editor AI pass held story (The source filing lacks essential equity desk requirements such as specific ticker symbols, broker notes, v"
       ]
     },
     "macro-and-banking": {
@@ -95,7 +96,7 @@
       ]
     },
     "indian-markets": {
-      "approved": 15,
+      "approved": 17,
       "revised": 2,
       "held": 6,
       "scoreSamples": 22,
@@ -262,10 +263,10 @@
   },
   "sourceStats": {
     "livemint.com": {
-      "approved": 30,
-      "revised": 3,
+      "approved": 34,
+      "revised": 4,
       "held": 8,
-      "lastSeenAt": "2026-12-19T20:43:43.356Z"
+      "lastSeenAt": "2026-12-20T02:41:03.823Z"
     },
     "techcrunch.com": {
       "approved": 15,
@@ -287,9 +288,9 @@
     },
     "bbc.co.uk": {
       "approved": 3,
-      "revised": 4,
-      "held": 0,
-      "lastSeenAt": "2026-12-19T20:43:43.356Z"
+      "revised": 5,
+      "held": 1,
+      "lastSeenAt": "2026-12-20T02:41:03.823Z"
     },
     "decrypt.co": {
       "approved": 7,
@@ -381,6 +382,12 @@
       "held": 0,
       "lastSeenAt": "2026-12-19T16:15:00.860Z"
     },
+    "seekingalpha.com": {
+      "approved": 0,
+      "revised": 0,
+      "held": 2,
+      "lastSeenAt": "2026-12-20T02:41:03.823Z"
+    },
     "coinfomania.com": {
       "approved": 1,
       "revised": 0,
@@ -434,15 +441,15 @@
       "revised": 0,
       "held": 1,
       "lastSeenAt": "2026-12-18T11:52:10.039Z"
-    },
-    "seekingalpha.com": {
-      "approved": 0,
-      "revised": 0,
-      "held": 1,
-      "lastSeenAt": "2026-12-19T11:11:16.876Z"
     }
   },
   "recentRuns": [
+    {
+      "at": "2026-12-20T02:41:03.823Z",
+      "published": 6,
+      "revised": 2,
+      "held": 2
+    },
     {
       "at": "2026-12-19T20:43:43.356Z",
       "published": 8,

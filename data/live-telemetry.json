@@ -1,11 +1,11 @@
 {
-  "updatedAt": "2026-12-19T20:40:02.248Z",
+  "updatedAt": "2026-12-20T02:39:46.908Z",
   "kpis": [
     {
       "id": "sentiment",
       "label": "Market Sentiment",
-      "value": "12 / 100",
-      "change": "+2 pts (24h)",
+      "value": "13 / 100",
+      "change": "+1 pts (24h)",
       "subtext": "Extreme Fear · 24h Sentiment Gauge",
       "positive": false,
       "icon": "pulse"
@@ -31,8 +31,8 @@
     {
       "id": "derivatives-oi",
       "label": "Derivatives OI",
-      "value": "$98.90B",
-      "change": "Vol $217.82B",
+      "value": "$98.15B",
+      "change": "Vol $167.38B",
       "subtext": "Top 25 Exchanges · Live Perpetuals",
       "positive": true,
       "icon": "stocks"
@@ -56,10 +56,10 @@
     "positive": false
   },
   "cryptoFearGreed": {
-    "score": 12,
+    "score": 13,
     "rating": "Extreme Fear",
-    "delta": 2,
-    "deltaFormatted": "+2 pts",
+    "delta": 1,
+    "deltaFormatted": "+1 pts",
     "positive": false
   },
   "worldEquities": {
@@ -351,18 +351,6 @@
       "note": "DII -₹150.79 Cr · FII +₹4,126.17 Cr"
     },
     {
-      "id": "crypto",
-      "bucket": "Crypto & Digital Assets",
-      "proxy": "Total Cap $1.77T",
-      "icon": "crypto",
-      "changePct": -0.85,
-      "changeFormatted": "-0.85%",
-      "volumeFormatted": "$53.52B",
-      "direction": "Outflow",
-      "positive": false,
-      "note": "BTC Dominance: 53.5%"
-    },
-    {
       "id": "gold",
       "bucket": "Gold & Safe Havens",
       "proxy": "Gold Trust (GLD)",
@@ -373,9 +361,21 @@
       "direction": "Outflow",
       "positive": false,
       "note": "Traditional Inflation & Crisis Hedge"
+    },
+    {
+      "id": "crypto",
+      "bucket": "Crypto & Digital Assets",
+      "proxy": "Total Cap $1.76T",
+      "icon": "crypto",
+      "changePct": -3.35,
+      "changeFormatted": "-3.35%",
+      "volumeFormatted": "$41.33B",
+      "direction": "Outflow",
+      "positive": false,
+      "note": "BTC Dominance: 53.3%"
     }
   ],
-  "flowNarrative": "Global mood is cautious — Stocks show Fear (40/100) while Crypto sits in Extreme Fear (12/100). Today, money is flowing fastest into US Tech & AI Equities (+1.57%) and Broad Global & US Stocks (+1.48%), while rotating out of Gold & Safe Havens (-1.53%).",
+  "flowNarrative": "Global mood is cautious — Stocks show Fear (40/100) while Crypto sits in Extreme Fear (13/100). Today, money is flowing fastest into US Tech & AI Equities (+1.57%) and Broad Global & US Stocks (+1.48%), while rotating out of Crypto & Digital Assets (-3.35%).",
   "etfs": [
     {
       "ticker": "IBIT",
@@ -585,11 +585,11 @@
     }
   },
   "cryptoGlobal": {
-    "totalMarketCap": "$1.77T",
-    "totalVolume24h": "$53.52B",
-    "marketCapChange24h": -0.85,
-    "btcDominance": "53.5%",
-    "ethDominance": "10.7%"
+    "totalMarketCap": "$1.76T",
+    "totalVolume24h": "$41.33B",
+    "marketCapChange24h": -3.35,
+    "btcDominance": "53.3%",
+    "ethDominance": "10.8%"
   },
   "centralBanks": [
     {
@@ -642,7 +642,7 @@
     }
   ],
   "wealthBenchmarks": {
-    "historyUpdatedAt": "2026-12-19T20:40:10.343Z",
+    "historyUpdatedAt": "2026-12-20T02:39:55.031Z",
     "history": {
       "2000": {
         "goldUsdOz": 273.6,
@@ -1148,8 +1148,8 @@
       "nasdaq": 24888.18,
       "nifty50": 25728.55,
       "sensex": 83654.4,
-      "btcUsd": 46994.75,
-      "btcChgPct": 2.97,
+      "btcUsd": 46702.22,
+      "btcChgPct": -0.05,
       "usdInr": 92.31,
       "fxPerUsd": {
         "USD": 1,
@@ -5626,8 +5626,8 @@
     }
   ],
   "_meta": {
-    "btcPrice": 46994.75,
-    "btcChgPct": 2.97,
+    "btcPrice": 46702.22,
+    "btcChgPct": -0.05,
     "usdInr": 92.31,
     "sources": [
       "Alternative.me",

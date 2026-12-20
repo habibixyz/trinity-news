@@ -1,5 +1,19 @@
 [
   {
+    "title": "South Korean Exam Scrutiny Intensifies Following AI Cheating Allegations",
+    "desk": "ai-and-frontier-tech",
+    "reason": "Chief Editor AI pass held story (This is a tragic human interest and crime/suicide story from the BBC, entirely unsuited for a Financial Times/Bloomberg-tier enterprise AI and frontier tech desk, despite forced macro insertions.)",
+    "sourceUrl": "https://www.bbc.co.uk/news/articles/cwgklldrp8lko?at_medium=RSS&at_campaign=rss",
+    "heldAt": "2026-12-20T02:40:21.372Z"
+  },
+  {
+    "title": "Nasdaq Jumps 5.5% as Wall Street Rallies; S&P 500 Reaches 7,301",
+    "desk": "stocks-and-equities",
+    "reason": "Claim figure(s) lack local entity-matched support in source/telemetry: 3.3%, 1.46%",
+    "sourceUrl": "https://seekingalpha.com/news/4684772-nasdaq-adds-55-this-week-as-wall-street-ends-in-the-green",
+    "heldAt": "2026-12-20T02:40:29.913Z"
+  },
+  {
     "title": "TechCrunch Tests Xteink X4 Classic: Mini E-Reader Reviewed",
     "desk": "trending",
     "reason": "Chief Editor AI pass held story (The source material is a consumer product hands-on review rather than a high-impact financial or corporate event, failing to clear our strict desk mandate for robust quantitative supply-chain, corporate valuation, or transactional metrics.)",
