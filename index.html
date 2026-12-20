@@ -90,8 +90,8 @@
   <!-- Main Stylesheet (root-absolute + automatic retry fallback) -->
 
 
-  <link id="trinityMainStylesheet" rel="stylesheet" href="/styles/main.css?v=39.0"
-    onerror="if(!this.dataset.retried){this.dataset.retried='1';this.href='/styles/main.css?v=39.0&amp;t='+Date.now();}">
+  <link id="trinityMainStylesheet" rel="stylesheet" href="/styles/main.css?v=39.1"
+    onerror="if(!this.dataset.retried){this.dataset.retried='1';this.href='/styles/main.css?v=39.1&amp;t='+Date.now();}">
   <link rel="icon" type="image/svg+xml" href="/assets/trinity9-mark.svg">
 
   <!-- Vercel Web Analytics -->
@@ -885,7 +885,8 @@
                   &rarr;</a>
               </div>
               <div id="railMarketsPulse">
-                <div style="color: var(--text-muted); font-size: 0.76rem; font-family: var(--font-mono);">Syncing sentiment &amp; flows&hellip;</div>
+                <div style="color: var(--text-muted); font-size: 0.76rem; font-family: var(--font-mono);">Syncing
+                  sentiment &amp; flows&hellip;</div>
               </div>
             </div>
 
@@ -988,15 +989,18 @@
           </aside>
         </div>
 
-        <!-- Central Bank Rate Radar -->
-        <div class="macro-radar-section" style="margin-bottom: 4.5rem;">
+        <!-- Central Bank Rate Radar (Live FRED / RBI / ECB / BoE Policy Matrix) -->
+        <div class="macro-radar-section" style="margin-bottom: 2.5rem;">
           <div class="section-head">
             <div>
               <h2 class="section-title">Central Bank Policy Radar</h2>
-              <p class="section-subtitle">Fed, ECB, RBI Rate Trajectories &middot; Inflation Prints &middot; Upcoming
-                Events</p>
+              <p class="section-subtitle">Live Fed, RBI, ECB &amp; BoE Policy Rates &middot; Official Inflation &amp;
+                Real GDP Prints</p>
             </div>
-            <a href="#/category/policy-and-ratecuts" class="btn-scrape-now">All Policy &rarr;</a>
+            <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+              <a href="#/calendar" class="btn-scrape-now">Macro Calendar &rarr;</a>
+              <a href="#/category/policy-and-ratecuts" class="btn-scrape-now">All Policy &rarr;</a>
+            </div>
           </div>
           <div id="macroEventsRadarContainer">
             <!-- Injected by JS -->
@@ -1015,21 +1019,6 @@
           </div>
           <div class="columns-grid" id="foundingColumnsGrid">
             <!-- Injected by JS -->
-          </div>
-        </div>
-
-        <!-- Daily Edition Briefing Strip -->
-        <div class="newsletter-banner">
-          <div class="newsletter-inner">
-            <div class="newsletter-copy">
-              <div class="newsletter-badge">DAILY EDITION BRIEFING</div>
-              <h2 class="newsletter-title">The Morning Markets &amp; World Dispatch</h2>
-              <p class="newsletter-desc">Daily breaking news, global market movers, and live capital-flow updates —
-                curated by TRINITY9.</p>
-            </div>
-            <div class="newsletter-actions">
-              <a href="#/briefing" class="btn-newsletter-submit">Open Daily Briefing &rarr;</a>
-            </div>
           </div>
         </div>
       </section>
@@ -1436,7 +1425,7 @@
   </nav>
 
   <!-- Scripts -->
-  <script type="module" src="/js/app.js?v=39.0"></script>
+  <script type="module" src="/js/app.js?v=39.1"></script>
 
   <!-- Sidebar toggle script (inline, no module dependency) -->
   <script>

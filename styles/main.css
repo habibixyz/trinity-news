@@ -3815,10 +3815,12 @@ body.sidebar-collapsed .topbar-brand {
 
 .cb-rate-huge {
   font-family: var(--font-mono);
-  font-size: 1.6rem;
+  font-size: 1.25rem;
   font-weight: 900;
   color: var(--text-primary);
   letter-spacing: -0.02em;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .cb-stance-pill {

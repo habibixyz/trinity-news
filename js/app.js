@@ -2013,68 +2013,54 @@ class TrinityMarketsApp {
     const container = document.getElementById('macroEventsRadarContainer');
     if (!container) return;
 
+    const liveBanks = this.state.liveTelemetry?.centralBanks
+      || this.marketService?.latestTelemetry?.centralBanks;
+    const banks = (Array.isArray(liveBanks) && liveBanks.length) ? liveBanks : RATE_CUT_TRACKER;
+
     container.innerHTML = `
       <div class="macro-radar-wrapper">
         <div class="rate-cut-cards-grid">
-          ${RATE_CUT_TRACKER.map(cb => {
-      const probNum = parseInt(cb.cutProbability25bps) || 50;
+          ${banks.map(cb => {
+      const barPct = Number.isFinite(cb.barPct) ? cb.barPct : (parseInt(cb.cutProbability25bps) || 50);
+      const rateNum = parseFloat(String(cb.currentRate || '').replace(/[^0-9.-]/g, ''));
+      const infNum = parseFloat(String(cb.inflationRate || '').replace(/[^0-9.-]/g, ''));
+      let metricVal = cb.metricValue || cb.cutProbability25bps || '--';
+      if (metricVal === '--' && Number.isFinite(rateNum) && Number.isFinite(infNum)) {
+        const diff = rateNum - infNum;
+        metricVal = `${diff >= 0 ? '+' : ''}${diff.toFixed(2)}%`;
+      }
+      const infShort = String(cb.inflationRate || '--').replace(/\s*\(.*?\)/, '').trim();
+      const gdpShort = String(cb.growthOutlook || '--').replace(/\s*\(.*?\)/, '').trim();
+
       return `
               <div class="rate-cut-card">
                 <div class="rate-cut-header">
                   <div>
-                    <div class="cb-name">${cb.centralBank}</div>
-                    <span class="cb-stance-pill">${cb.policyStance}</span>
+                    <div class="cb-name">${this.escapeHtml(cb.centralBank)}</div>
+                    <span class="cb-stance-pill">${this.escapeHtml(cb.policyStance)}</span>
                   </div>
-                  <div class="cb-rate-huge">${cb.currentRate}</div>
+                  <div class="cb-rate-huge">${this.escapeHtml(cb.currentRate)}</div>
                 </div>
 
                 <div class="cb-prob-bar-wrap">
                   <div class="cb-prob-label">
-                    <span>Rate Cut Probability (25 bps)</span>
-                    <span style="font-weight: 800; color: var(--text-primary);">${cb.cutProbability25bps}</span>
+                    <span>${this.escapeHtml(cb.metricLabel || 'Policy Metric')}</span>
+                    <span style="font-weight: 800; color: var(--text-primary);">${this.escapeHtml(metricVal)}</span>
                   </div>
                   <div class="cb-prob-bar-bg">
-                    <div class="cb-prob-bar-fill" style="width: ${probNum}%;"></div>
+                    <div class="cb-prob-bar-fill" style="width: ${Math.max(4, Math.min(100, barPct))}%;"></div>
                   </div>
                 </div>
 
                 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; font-family: var(--font-mono); font-size: 0.72rem; padding: 0.4rem 0; border-top: 1px solid var(--border-subtle);">
-                  <div><span style="color: var(--text-muted);">Inflation:</span> <span style="font-weight: 700; color: var(--text-primary);">${cb.inflationRate.split(' ')[0]}</span></div>
-                  <div><span style="color: var(--text-muted);">Real GDP:</span> <span style="font-weight: 700; color: var(--text-primary);">${cb.growthOutlook}</span></div>
+                  <div><span style="color: var(--text-muted);">Inflation:</span> <span style="font-weight: 700; color: var(--text-primary);">${this.escapeHtml(infShort)}</span></div>
+                  <div><span style="color: var(--text-muted);">Real GDP:</span> <span style="font-weight: 700; color: var(--text-primary);">${this.escapeHtml(gdpShort)}</span></div>
                 </div>
 
-                <p class="cb-context">${cb.context}</p>
+                <p class="cb-context">${this.escapeHtml(cb.context)}</p>
               </div>
             `;
     }).join('')}
-        </div>
-
-        <div class="events-ledger-card">
-          <div class="events-ledger-header">
-            <div class="events-ledger-title">Upcoming Macro Financial Events & Rate Decision Calendar</div>
-            <span style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-muted);">LIVE COUNTDOWN & CONSENSUS</span>
-          </div>
-          <div class="events-ledger-list">
-            ${UPCOMING_FINANCIAL_EVENTS.map(evt => `
-              <div class="event-row">
-                <div class="event-date-col">
-                  <div class="event-date-primary">${evt.date}</div>
-                  <div class="event-date-time">${evt.time} • ${evt.region}</div>
-                </div>
-                <div class="event-name-col">
-                  <div class="event-name-title">${evt.event}</div>
-                  <div class="event-name-desc">${evt.details}</div>
-                </div>
-                <div class="event-consensus-col">
-                  <span class="event-consensus-lbl">Market Consensus:</span>
-                  <span class="event-consensus-val">${evt.consensus}</span>
-                </div>
-                <div>
-                  <span class="impact-badge ${evt.impact.toLowerCase()}">${evt.impact}</span>
-                </div>
-              </div>
-            `).join('')}
-          </div>
         </div>
       </div>
     `;
@@ -6372,6 +6358,7 @@ ${lt.flowNarrative ? `**Today's Global Market Context**: ${lt.flowNarrative}\n` 
         this.renderBriefingView(true);
       }
       this.renderRailMarketsPulse();
+      this.renderMacroRadar();
     }
   }
 

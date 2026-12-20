@@ -1298,47 +1298,51 @@ export const ARTICLES = [
   }
 ];
 
-// Central Bank Policy & Rate Cut Matrix
+// Central Bank Policy & Rate Cut Matrix (fallback when telemetry is loading)
 export const RATE_CUT_TRACKER = [
   {
-    centralBank: "Reserve Bank of India (RBI)",
-    currentRate: "6.50%",
-    policyStance: "Neutral (Easing Imminent)",
-    nextMeeting: "Upcoming MPC Review",
-    cutProbability25bps: "68%",
-    inflationRate: "4.15% (Within 4±2% Target)",
-    growthOutlook: "7.2% Real GDP",
-    context: "Governor-led committee indicates softening food inflation and comfortable systemic liquidity pave the way for a 25-50 bps cumulative easing cycle."
+    centralBank: "US Federal Reserve (FOMC)",
+    currentRate: "4.00% – 4.25%",
+    policyStance: "Restrictive / Hold",
+    metricLabel: "Market-Implied Easing Signal (3M T-Bill)",
+    metricValue: "17%",
+    barPct: 17,
+    inflationRate: "3.26% Core PCE",
+    growthOutlook: "4.3% Real GDP",
+    context: "Official FOMC target range synced with FRED 3M Treasury yield benchmarks."
   },
   {
-    centralBank: "US Federal Reserve (FOMC)",
-    currentRate: "4.75% – 5.00%",
-    policyStance: "Accommodative Calibration",
-    nextMeeting: "Upcoming FOMC Decision",
-    cutProbability25bps: "84%",
-    inflationRate: "2.6% Core PCE",
-    growthOutlook: "2.4% Real GDP",
-    context: "Fed chair signals steady rate cuts to achieve terminal neutral rate around 3.25% amid labor market normalization."
+    centralBank: "Reserve Bank of India (RBI)",
+    currentRate: "6.00%",
+    policyStance: "Official Policy Repo Rate",
+    metricLabel: "10Y G-Sec vs Repo Term Spread",
+    metricValue: "+128 bps",
+    barPct: 60,
+    inflationRate: "2.95% CPI",
+    growthOutlook: "7.82% Real GDP",
+    context: "Official RBI Policy Repo Rate paired with latest CPI & Real GDP data."
   },
   {
     centralBank: "European Central Bank (ECB)",
-    currentRate: "3.25%",
-    policyStance: "Active Easing Cycle",
-    nextMeeting: "Governing Council",
-    cutProbability25bps: "78%",
-    inflationRate: "1.9% Harmonized CPI",
-    growthOutlook: "0.8% Real GDP",
-    context: "Eurozone disinflation trajectory allows back-to-back quarterly rate cuts to support lagging German manufacturing demand."
+    currentRate: "2.50%",
+    policyStance: "Deposit Facility Rate",
+    metricLabel: "Real Rate vs HICP Inflation",
+    metricValue: "-1.13%",
+    barPct: 42,
+    inflationRate: "3.63% HICP",
+    growthOutlook: "1.23% Real GDP",
+    context: "Official ECB Deposit Facility Rate & Eurozone Harmonized CPI."
   },
   {
     centralBank: "Bank of England (BoE)",
-    currentRate: "4.75%",
-    policyStance: "Gradual Easing",
-    nextMeeting: "MPC Decision",
-    cutProbability25bps: "62%",
-    inflationRate: "2.3% CPI",
-    growthOutlook: "1.1% Real GDP",
-    context: "Cautious easing cadence balancing wage growth moderation with sovereign gilt issuance absorption."
+    currentRate: "4.00%",
+    policyStance: "Official Bank Rate",
+    metricLabel: "Real Rate vs UK CPI",
+    metricValue: "+0.58%",
+    barPct: 50,
+    inflationRate: "3.42% CPI",
+    growthOutlook: "1.31% Real GDP",
+    context: "Official BoE Bank Rate paired with UK CPI & Real GDP growth."
   }
 ];
 
