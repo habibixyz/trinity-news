@@ -714,6 +714,11 @@ class TrinityMarketsApp {
           (routeAttr && hash === routeAttr) ||
           (routeAttr && hash.startsWith(routeAttr));
         btn.classList.toggle('active', isMatch);
+        if (isMatch) {
+          btn.setAttribute('aria-current', 'page');
+        } else {
+          btn.removeAttribute('aria-current');
+        }
       });
 
       // 13 Full-Page Routes
@@ -1080,19 +1085,39 @@ class TrinityMarketsApp {
 
   renderHomeView() {
     this.renderBreakingTicker();
-    this.renderDailyBriefBanner();
     this.renderMarketSnapshot();
-    this.renderBriefingHero();
-    this.renderBriefingCalendar();
     this.renderWebStories();
     this.renderTrendingFilterBar();
     this.renderDaily10Cards();
     this.renderRailMarketsPulse();
     this.renderRailBreakingWire();
     this.renderRailCricketWidget();
+    this.renderBriefingCalendar();
     this.renderHomeAds();
     this.renderMacroRadar();
     this.renderPerspectivesList();
+    this.syncHomeDisclosureDefaults();
+  }
+
+  syncHomeDisclosureDefaults() {
+    if (this._disclosuresInitialized) return;
+    this._disclosuresInitialized = true;
+    const isDesktop = typeof window !== 'undefined' && window.innerWidth >= 1024;
+    const snapEl = document.getElementById('homeSnapshotDetails');
+    const cbEl = document.getElementById('homeCentralBanksDetails');
+    if (snapEl) snapEl.open = isDesktop;
+    if (cbEl) cbEl.open = isDesktop;
+  }
+
+  getTelemetryFreshnessBadge(lt, sourceLabel = 'Yahoo / FRED') {
+    const updatedIso = lt?.updatedAt || this.state?.lastEditionTimestamp || null;
+    if (!updatedIso) return `${sourceLabel} · Reference`;
+    const ms = new Date(updatedIso).getTime();
+    if (!Number.isFinite(ms)) return `${sourceLabel} · Reference`;
+    const ageMin = Math.max(0, Math.round((Date.now() - ms) / 60_000));
+    const timeStr = new Date(ms).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    const stateTxt = ageMin <= 30 ? 'Live' : 'Delayed';
+    return `${stateTxt} · Updated ${timeStr} · ${sourceLabel}`;
   }
 
   renderDailyBriefBanner() {
@@ -1626,6 +1651,7 @@ class TrinityMarketsApp {
         <a href="#/wealth" class="rail-tool-link">Real Wealth &amp; CPI Check &rarr;</a>
         <a href="#/quant" class="rail-tool-link">Risk &amp; Research Lab &rarr;</a>
       </div>
+      <div class="rail-freshness-line">${this.escapeHtml(this.getTelemetryFreshnessBadge(lt, 'Yahoo · FRED · DefiLlama'))}</div>
     `;
   }
 
@@ -1681,11 +1707,17 @@ class TrinityMarketsApp {
       return { symbol: sym, name: sym, value: '--', change: '0.00%', positive: true };
     });
 
+    const lt = this.state.liveTelemetry || this.marketService?.latestTelemetry || null;
+    const snapMeta = document.getElementById('homeSnapshotMeta');
+    const freshnessStr = this.getTelemetryFreshnessBadge(lt, 'Yahoo · CoinGecko');
+    if (snapMeta) snapMeta.textContent = freshnessStr;
+
     container.innerHTML = `
       <div class="briefing-snapshot-header">
-        <div style="display: flex; align-items: center; gap: 0.5rem;">
+        <div style="display: flex; align-items: center; gap: 0.5rem; flex-wrap:wrap;">
           <span style="color: #ef4444; font-size: 0.8rem;">●</span>
           <span>MARKET SNAPSHOT &bull; 8 CORE BENCHMARKS</span>
+          <span style="font-size:0.65rem;color:var(--text-muted);font-weight:500;">(${this.escapeHtml(freshnessStr)})</span>
         </div>
         <a href="#/charts" style="color: var(--text-secondary); text-decoration: none; display: inline-flex; align-items: center; gap: 0.25rem;">
           Open Pro Screener &rarr;
@@ -2052,9 +2084,9 @@ class TrinityMarketsApp {
                   </div>
                 </div>
 
-                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; font-family: var(--font-mono); font-size: 0.72rem; padding: 0.4rem 0; border-top: 1px solid var(--border-subtle);">
-                  <div><span style="color: var(--text-muted);">Inflation:</span> <span style="font-weight: 700; color: var(--text-primary);">${this.escapeHtml(infShort)}</span></div>
-                  <div><span style="color: var(--text-muted);">Real GDP:</span> <span style="font-weight: 700; color: var(--text-primary);">${this.escapeHtml(gdpShort)}</span></div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.65rem; font-family: var(--font-mono); font-size: 0.72rem; padding: 0.48rem 0; border-top: 1px solid var(--border-subtle);">
+                  <div style="display:flex;flex-direction:column;gap:0.12rem;"><span style="color: var(--text-muted);font-size:0.62rem;text-transform:uppercase;">Inflation</span> <strong style="font-weight: 700; color: var(--text-primary);font-size:0.76rem;">${this.escapeHtml(infShort)}</strong></div>
+                  <div style="display:flex;flex-direction:column;gap:0.12rem;"><span style="color: var(--text-muted);font-size:0.62rem;text-transform:uppercase;">Real GDP</span> <strong style="font-weight: 700; color: var(--text-primary);font-size:0.76rem;">${this.escapeHtml(gdpShort)}</strong></div>
                 </div>
 
                 <p class="cb-context">${this.escapeHtml(cb.context)}</p>
@@ -6358,6 +6390,7 @@ ${lt.flowNarrative ? `**Today's Global Market Context**: ${lt.flowNarrative}\n` 
         this.renderBriefingView(true);
       }
       this.renderRailMarketsPulse();
+      this.renderMarketSnapshot();
       this.renderMacroRadar();
     }
   }

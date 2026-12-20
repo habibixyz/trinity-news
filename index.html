@@ -90,8 +90,8 @@
   <!-- Main Stylesheet (root-absolute + automatic retry fallback) -->
 
 
-  <link id="trinityMainStylesheet" rel="stylesheet" href="/styles/main.css?v=39.1"
-    onerror="if(!this.dataset.retried){this.dataset.retried='1';this.href='/styles/main.css?v=39.1&amp;t='+Date.now();}">
+  <link id="trinityMainStylesheet" rel="stylesheet" href="/styles/main.css?v=39.6"
+    onerror="if(!this.dataset.retried){this.dataset.retried='1';this.href='/styles/main.css?v=39.6&amp;t='+Date.now();}">
   <link rel="icon" type="image/svg+xml" href="/assets/trinity9-mark.svg">
 
   <!-- Vercel Web Analytics -->
@@ -126,7 +126,8 @@
   <!-- ==================== SLIM TOP BAR ==================== -->
   <header class="topbar" id="siteTopbar">
     <!-- Hamburger (mobile only) -->
-    <button class="topbar-hamburger" id="sidebarToggleBtn" aria-label="Toggle sidebar" title="Toggle sidebar">
+    <button class="topbar-hamburger" id="sidebarToggleBtn" aria-label="Toggle navigation sidebar" aria-expanded="false"
+      aria-controls="mainSidebar" title="Toggle sidebar">
       <svg class="anim-ico anim-ico-menu" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
         stroke-width="2.5">
         <line class="ico-bar-1" x1="3" y1="6" x2="21" y2="6" />
@@ -199,7 +200,7 @@
   <div class="sidebar-overlay hidden" id="sidebarOverlay"></div>
 
   <!-- ==================== LEFT SIDEBAR ==================== -->
-  <aside class="sidebar" id="mainSidebar">
+  <aside class="sidebar" id="mainSidebar" aria-label="Primary navigation">
 
     <!-- Sections header (no duplicate brand logo) -->
     <div class="sidebar-brand-area">
@@ -218,7 +219,7 @@
     <!-- Main nav links (Focused, High-Signal Desks) -->
     <nav class="sidebar-nav" id="categoryNavMenu">
       <div class="sidebar-nav-group">
-        <div class="sidebar-nav-label">News Desks</div>
+        <div class="sidebar-nav-label">News</div>
 
         <a href="#/" class="sidebar-link" data-route="home">
           <svg class="anim-ico anim-ico-home" width="14" height="14" viewBox="0 0 24 24" fill="none"
@@ -446,8 +447,9 @@
             <span class="dateline-sep">&bull;</span>
             <span class="dateline-status" id="liveEditionTimestamp">LIVE EDITION</span>
           </div>
-          <div class="dateline-right">
-            <a href="#/briefing" class="dateline-link">EXECUTIVE BRIEFING &rarr;</a>
+          <div class="dateline-right" style="display:flex;align-items:center;gap:0.75rem;flex-wrap:wrap;">
+            <a href="#/charts" class="dateline-link">MARKETS &rarr;</a>
+            <a href="#/briefing" class="dateline-link">BRIEFING &rarr;</a>
           </div>
         </div>
 
@@ -492,11 +494,15 @@
                   <p class="section-subtitle">Verified Markets, India, World, Politics, Crypto, Tech, Sports &amp; Auto
                   </p>
                 </div>
-                <div id="autonomousSyncStatusBadge"
-                  style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-secondary); display: inline-flex; align-items: center; gap: 0.35rem; border: 1px solid var(--border-subtle); padding: 0.25rem 0.6rem; border-radius: 4px; background: var(--bg-elevated);">
-                  <span
-                    style="width: 7px; height: 7px; border-radius: 50%; background: var(--brand-accent); display: inline-block;"></span>
-                  <span id="autonomousSyncStatusText">LIVE EDITION</span>
+                <div class="section-head-actions" style="display:flex;align-items:center;gap:0.45rem;flex-wrap:wrap;">
+                  <a href="#/charts" class="btn-scrape-now section-head-markets-btn"
+                    style="font-size:0.72rem;padding:0.28rem 0.65rem;">Markets &rarr;</a>
+                  <div id="autonomousSyncStatusBadge"
+                    style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-secondary); display: inline-flex; align-items: center; gap: 0.35rem; border: 1px solid var(--border-subtle); padding: 0.25rem 0.6rem; border-radius: 4px; background: var(--bg-elevated);">
+                    <span
+                      style="width: 7px; height: 7px; border-radius: 50%; background: var(--brand-accent); display: inline-block;"></span>
+                    <span id="autonomousSyncStatusText">LIVE EDITION</span>
+                  </div>
                 </div>
               </div>
               <!-- Trending Filter Bar -->
@@ -830,47 +836,76 @@
               <div id="homeLoadMoreWrap" class="load-more-wrap"></div>
             </div>
 
-            <!-- Secondary 60-Second Daily Brief & Ad Slot (placed below the top lead fold) -->
-            <section class="daily-brief-banner" id="dailyBriefBanner" aria-label="60-Second Daily Brief"></section>
             <div class="ad-slot-wrap ad-slot-leaderboard" id="adSlotLeaderboard"></div>
 
-            <!-- 2. Visual Web Stories (9:16 Discover Carousel) -->
-            <div class="web-stories-section" id="webStoriesSection">
-              <div class="section-head"
-                style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.85rem;flex-wrap:wrap;gap:0.5rem;">
-                <div>
-                  <h2 class="section-title" style="font-size:1.15rem;">Visual Web Stories</h2>
-                  <p class="section-subtitle" style="font-size:0.75rem;">Swipeable 9:16 Stories &middot; Markets, Tech,
-                    Cricket &amp; Sports</p>
+            <!-- Progressive Disclosure Secondary Modules (keeps initial feed concise on mobile & tablet) -->
+            <details class="home-disclosure" id="homeSnapshotDetails">
+              <summary class="home-disclosure-summary">
+                <div class="home-disclosure-title-wrap">
+                  <span class="home-disclosure-chev" aria-hidden="true">&#9656;</span>
+                  <span class="home-disclosure-title">Market Snapshot &bull; 8 Core Benchmarks</span>
                 </div>
-                <div class="web-stories-controls">
-                  <button type="button" class="web-story-scroll-btn" onclick="window.trinityApp?.scrollWebStories(-1)"
-                    aria-label="Scroll stories left">&lsaquo;</button>
-                  <button type="button" class="web-story-scroll-btn" onclick="window.trinityApp?.scrollWebStories(1)"
-                    aria-label="Scroll stories right">&rsaquo;</button>
-                  <button type="button" class="web-stories-tap-btn" onclick="window.trinityApp?.openWebStory(0)">TAP TO
-                    VIEW &rarr;</button>
+                <span class="home-disclosure-meta" id="homeSnapshotMeta">SP500, NASDAQ, BTC, ETH, Gold, Oil, DXY,
+                  US10Y</span>
+              </summary>
+              <div class="home-disclosure-body">
+                <div class="briefing-snapshot-wrap" id="briefingSnapshotContainer">
+                  <!-- Injected by JS -->
                 </div>
               </div>
-              <div class="web-stories-strip" id="webStoriesStrip">
-                <!-- Injected by JS -->
+            </details>
+
+            <details class="home-disclosure" id="homeWebStoriesDetails">
+              <summary class="home-disclosure-summary">
+                <div class="home-disclosure-title-wrap">
+                  <span class="home-disclosure-chev" aria-hidden="true">&#9656;</span>
+                  <span class="home-disclosure-title">Visual Web Stories</span>
+                </div>
+                <span class="home-disclosure-meta">Swipeable 9:16 Highlights</span>
+              </summary>
+              <div class="home-disclosure-body">
+                <div class="web-stories-section" id="webStoriesSection" style="margin-bottom:0;">
+                  <div class="section-head"
+                    style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.85rem;flex-wrap:wrap;gap:0.5rem;">
+                    <div>
+                      <h2 class="section-title" style="font-size:1.1rem;">Visual Web Stories</h2>
+                      <p class="section-subtitle" style="font-size:0.75rem;">Swipeable 9:16 Stories &middot; Markets,
+                        Tech,
+                        Cricket &amp; Sports</p>
+                    </div>
+                    <div class="web-stories-controls">
+                      <button type="button" class="web-story-scroll-btn"
+                        onclick="window.trinityApp?.scrollWebStories(-1)"
+                        aria-label="Scroll stories left">&lsaquo;</button>
+                      <button type="button" class="web-story-scroll-btn"
+                        onclick="window.trinityApp?.scrollWebStories(1)"
+                        aria-label="Scroll stories right">&rsaquo;</button>
+                      <button type="button" class="web-stories-tap-btn" onclick="window.trinityApp?.openWebStory(0)">TAP
+                        TO
+                        VIEW &rarr;</button>
+                    </div>
+                  </div>
+                  <div class="web-stories-strip" id="webStoriesStrip">
+                    <!-- Injected by JS -->
+                  </div>
+                </div>
               </div>
-            </div>
+            </details>
 
-            <!-- 3. Daily Briefing Hero: "Why It Matters" (Narrative Synthesis) + "What Matters" (Top 5 Developments) -->
-            <div class="briefing-hero-grid" id="briefingHeroGrid">
-              <!-- Injected by JS -->
-            </div>
-
-            <!-- 4. Core 8-Asset Market Snapshot Bar (S&P 500, NASDAQ, BTC, ETH, Gold, Oil, DXY, 10Y Yield) -->
-            <div class="briefing-snapshot-wrap" id="briefingSnapshotContainer">
-              <!-- Injected by JS -->
-            </div>
-
-            <!-- 5. Today's Macro & Economic Calendar Widget (High/Med/Low Importance) -->
-            <div class="briefing-calendar-widget" id="briefingCalendarWidget">
-              <!-- Injected by JS -->
-            </div>
+            <details class="home-disclosure" id="homeCalendarDetails">
+              <summary class="home-disclosure-summary">
+                <div class="home-disclosure-title-wrap">
+                  <span class="home-disclosure-chev" aria-hidden="true">&#9656;</span>
+                  <span class="home-disclosure-title">Macro &amp; Economic Calendar</span>
+                </div>
+                <span class="home-disclosure-meta">5 Key Catalysts &bull; RBI, FOMC, CPI</span>
+              </summary>
+              <div class="home-disclosure-body">
+                <div class="briefing-calendar-widget" id="briefingCalendarWidget" style="margin-top:0;">
+                  <!-- Injected by JS -->
+                </div>
+              </div>
+            </details>
           </div>
 
           <!-- Desktop Right Rail (Markets & Sentiment Desk + Non-Duplicate Desk Picks + Cricket) -->
@@ -989,38 +1024,62 @@
           </aside>
         </div>
 
-        <!-- Central Bank Rate Radar (Live FRED / RBI / ECB / BoE Policy Matrix) -->
-        <div class="macro-radar-section" style="margin-bottom: 2.5rem;">
-          <div class="section-head">
-            <div>
-              <h2 class="section-title">Central Bank Policy Radar</h2>
-              <p class="section-subtitle">Live Fed, RBI, ECB &amp; BoE Policy Rates &middot; Official Inflation &amp;
-                Real GDP Prints</p>
+        <!-- Central Bank Rate Radar (Progressive disclosure on compact screens) -->
+        <details class="home-disclosure" id="homeCentralBanksDetails">
+          <summary class="home-disclosure-summary">
+            <div class="home-disclosure-title-wrap">
+              <span class="home-disclosure-chev" aria-hidden="true">&#9656;</span>
+              <span class="home-disclosure-title">Central Bank Policy Radar</span>
             </div>
-            <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
-              <a href="#/calendar" class="btn-scrape-now">Macro Calendar &rarr;</a>
-              <a href="#/category/policy-and-ratecuts" class="btn-scrape-now">All Policy &rarr;</a>
+            <span class="home-disclosure-meta" id="homeCentralBanksMeta">Fed, RBI, ECB &amp; BoE &bull; Live
+              Rates</span>
+          </summary>
+          <div class="home-disclosure-body">
+            <div class="macro-radar-section" style="margin-bottom: 0;">
+              <div class="section-head">
+                <div>
+                  <h2 class="section-title">Central Bank Policy Radar</h2>
+                  <p class="section-subtitle">Live Fed, RBI, ECB &amp; BoE Policy Rates &middot; Official Inflation
+                    &amp;
+                    Real GDP Prints</p>
+                </div>
+                <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+                  <a href="#/calendar" class="btn-scrape-now">Macro Calendar &rarr;</a>
+                  <a href="#/category/policy-and-ratecuts" class="btn-scrape-now">All Policy &rarr;</a>
+                </div>
+              </div>
+              <div id="macroEventsRadarContainer">
+                <!-- Injected by JS -->
+              </div>
             </div>
           </div>
-          <div id="macroEventsRadarContainer">
-            <!-- Injected by JS -->
-          </div>
-        </div>
+        </details>
 
-        <!-- Institutional Perspectives -->
-        <div class="founding-voices-section">
-          <div class="section-head">
-            <div>
-              <h2 class="section-title">Institutional Perspectives</h2>
-              <p class="section-subtitle">Executive Essays on Asset Allocation, Regulatory Shifts &amp; Strategic
-                Liquidity</p>
+        <!-- Institutional Perspectives (Progressive disclosure on compact screens) -->
+        <details class="home-disclosure" id="homePerspectivesDetails">
+          <summary class="home-disclosure-summary">
+            <div class="home-disclosure-title-wrap">
+              <span class="home-disclosure-chev" aria-hidden="true">&#9656;</span>
+              <span class="home-disclosure-title">Institutional Perspectives</span>
             </div>
-            <a href="#/perspectives" class="btn-scrape-now">All Essays &rarr;</a>
+            <span class="home-disclosure-meta">3 Executive Research Essays</span>
+          </summary>
+          <div class="home-disclosure-body">
+            <div class="founding-voices-section" style="margin-bottom:0;">
+              <div class="section-head">
+                <div>
+                  <h2 class="section-title">Institutional Perspectives</h2>
+                  <p class="section-subtitle">Executive Essays on Asset Allocation, Regulatory Shifts &amp; Strategic
+                    Liquidity</p>
+                </div>
+                <a href="#/perspectives" class="btn-scrape-now">All Essays &rarr;</a>
+              </div>
+              <div class="columns-grid" id="foundingColumnsGrid">
+                <!-- Injected by JS -->
+              </div>
+            </div>
           </div>
-          <div class="columns-grid" id="foundingColumnsGrid">
-            <!-- Injected by JS -->
-          </div>
-        </div>
+        </details>
       </section>
 
       <!-- PAGE VIEW 2: Article -->
@@ -1425,7 +1484,7 @@
   </nav>
 
   <!-- Scripts -->
-  <script type="module" src="/js/app.js?v=39.1"></script>
+  <script type="module" src="/js/app.js?v=39.4"></script>
 
   <!-- Sidebar toggle script (inline, no module dependency) -->
   <script>
@@ -1435,43 +1494,51 @@
       const sidebar = document.getElementById('mainSidebar');
       const overlay = document.getElementById('sidebarOverlay');
 
-      function closeSidebar() {
+      function setExpandedState(isOpen) {
+        if (btn) btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      }
+
+      function closeSidebar(restoreFocus = false) {
         if (sidebar) sidebar.classList.remove('sidebar-open');
         if (overlay) overlay.classList.add('hidden');
+        setExpandedState(false);
+        if (restoreFocus && btn && window.innerWidth <= 768) {
+          btn.focus();
+        }
       }
 
       function toggleSidebar() {
         if (window.innerWidth > 768) {
-          document.body.classList.toggle('sidebar-collapsed');
+          const collapsed = document.body.classList.toggle('sidebar-collapsed');
+          setExpandedState(!collapsed);
         } else {
           if (sidebar) {
             const isOpen = sidebar.classList.toggle('sidebar-open');
             if (overlay) {
               overlay.classList.toggle('hidden', !isOpen);
             }
+            setExpandedState(isOpen);
+            if (isOpen && closeBtn) closeBtn.focus();
           }
         }
       }
 
       if (btn) btn.addEventListener('click', toggleSidebar);
-      if (closeBtn) closeBtn.addEventListener('click', closeSidebar);
-      if (overlay) overlay.addEventListener('click', closeSidebar);
-
-      // Close mobile sidebar on nav link or action pill click
+      if (closeBtn) closeBtn.addEventListener('click', function () { closeSidebar(true); });
+      if (overlay) overlay.addEventListener('click', function () { closeSidebar(true); });
       if (sidebar) {
         sidebar.querySelectorAll('.sidebar-link, .sidebar-action-pill').forEach(function (el) {
           el.addEventListener('click', function () {
             if (window.innerWidth <= 768) {
-              closeSidebar();
+              closeSidebar(false);
             }
           });
         });
       }
 
-      // Close on Escape key
       window.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape') {
-          closeSidebar();
+        if (e.key === 'Escape' && sidebar && sidebar.classList.contains('sidebar-open')) {
+          closeSidebar(true);
         }
       });
     })();
