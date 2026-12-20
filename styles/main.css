@@ -15105,3 +15105,352 @@ body.theme-light #themeToggleBtn .anim-ico-moon {
     transition: none !important;
   }
 }
+
+
+/* ============================================================================
+   DefiLlama On-Chain Liquidity, Stablecoins & Revenue Section (#/data)
+   ============================================================================ */
+.defi-flows-section {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 1.5rem;
+  margin-bottom: 2.5rem;
+}
+
+.defi-section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
+  padding-bottom: 1rem;
+  margin-bottom: 1.15rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.defi-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--mkt-up, #10b981);
+}
+
+.defi-sync-tag,
+.defi-mono-badge {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-subtle);
+  border-radius: 999px;
+  padding: 0.25rem 0.65rem;
+  white-space: nowrap;
+}
+
+.defi-kpi-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.85rem;
+  margin-bottom: 1.1rem;
+}
+
+.defi-kpi-card {
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  padding: 0.85rem 1rem;
+}
+
+.defi-kpi-label {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+}
+
+.defi-kpi-val {
+  font-family: var(--font-mono);
+  font-size: 1.38rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin: 0.2rem 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.defi-kpi-sub {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+.defi-kpi-sub.up,
+.defi-fee-chg.up,
+.defi-stable-meta em.up {
+  color: var(--mkt-up, #10b981);
+}
+
+.defi-kpi-sub.down,
+.defi-fee-chg.down,
+.defi-stable-meta em.down {
+  color: var(--mkt-down, #ef4444);
+}
+
+.defi-two-col {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 1rem;
+}
+
+.defi-panel-card {
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  padding: 1rem 1.1rem;
+  min-width: 0;
+}
+
+.defi-panel-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.6rem;
+  margin-bottom: 0.75rem;
+}
+
+.defi-panel-head h3 {
+  margin: 0;
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.defi-panel-head span {
+  display: block;
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  margin-top: 0.12rem;
+}
+
+.defi-trend-pill {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 800;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.defi-trend-pill.pos {
+  color: var(--mkt-up, #10b981);
+  background: rgba(16, 185, 129, 0.14);
+}
+
+.defi-trend-pill.neg {
+  color: var(--mkt-down, #ef4444);
+  background: rgba(239, 68, 68, 0.14);
+}
+
+.defi-area-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  margin-bottom: 0.75rem;
+  color: var(--text-muted);
+}
+
+.defi-svg-axis {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  fill: var(--text-muted);
+}
+
+.defi-stable-chips {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.defi-stable-chip {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  padding: 0.45rem 0.6rem;
+}
+
+.defi-stable-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-primary);
+}
+
+.defi-stable-meta {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: var(--text-muted);
+  margin-top: 0.15rem;
+}
+
+.defi-stable-meta em {
+  font-style: normal;
+  font-weight: 700;
+}
+
+.defi-chain-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 0.58rem;
+}
+
+.defi-chain-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.78rem;
+  margin-bottom: 0.2rem;
+}
+
+.defi-chain-name {
+  font-weight: 700;
+  color: var(--text-primary);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.defi-rank {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 800;
+  color: var(--text-muted);
+  min-width: 14px;
+}
+
+.defi-chain-val {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.defi-chain-val em {
+  font-style: normal;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.defi-bar-track {
+  height: 7px;
+  width: 100%;
+  border-radius: 999px;
+  background: var(--bg-card);
+  overflow: hidden;
+}
+
+.defi-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #10b981 0%, #3b82f6 100%);
+}
+
+.defi-fees-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+
+.defi-fee-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.45rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  padding: 0.55rem 0.65rem;
+}
+
+.defi-fee-left {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-width: 0;
+}
+
+.defi-fee-name {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.defi-fee-cat {
+  font-size: 0.65rem;
+  color: var(--text-muted);
+}
+
+.defi-fee-right {
+  text-align: right;
+  font-family: var(--font-mono);
+  flex-shrink: 0;
+}
+
+.defi-fee-val {
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.defi-fee-chg {
+  font-size: 0.65rem;
+  font-weight: 700;
+}
+
+.defi-empty-note {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  text-align: center;
+  padding: 1rem;
+}
+
+@media (max-width: 960px) {
+  .defi-two-col {
+    grid-template-columns: 1fr;
+  }
+
+  .defi-fees-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .defi-flows-section {
+    padding: 0.95rem 0.85rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .defi-kpi-row {
+    grid-template-columns: 1fr;
+    gap: 0.6rem;
+  }
+
+  .defi-stable-chips {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .defi-fees-grid {
+    grid-template-columns: 1fr;
+  }
+}

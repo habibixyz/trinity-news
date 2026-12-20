@@ -2166,7 +2166,7 @@ export function generateSeoFiles(articles, desks = DESKS, newArticles = articles
       <div style="margin-top:1rem;font-family:var(--font-mono);font-size:0.74rem;display:flex;gap:1rem;flex-wrap:wrap;">
         <a href="/archive.html#${xmlEscape(catSlug)}" style="color:var(--text-primary,#f4f4f5);text-decoration:none;">Browse ${xmlEscape(a.category || 'All')} Archive &rarr;</a>
         <a href="/wealth.html" style="color:var(--text-secondary,#cbd5e1);text-decoration:none;">Real Wealth Check</a>
-        <a href="/#/data" style="color:var(--text-secondary,#cbd5e1);text-decoration:none;">World Money Flow</a>
+        <a href="/flows.html" style="color:var(--text-secondary,#cbd5e1);text-decoration:none;">World Money Flow</a>
       </div>
     </section>` : '';
 
@@ -2281,6 +2281,7 @@ export function generateSeoFiles(articles, desks = DESKS, newArticles = articles
     { loc: `${baseUrl}/sensex.html`, changefreq: 'hourly', priority: '0.95' },
     { loc: `${baseUrl}/quant.html`, changefreq: 'daily', priority: '0.9' },
     { loc: `${baseUrl}/wealth.html`, changefreq: 'daily', priority: '0.9' },
+    { loc: `${baseUrl}/flows.html`, changefreq: 'hourly', priority: '0.9' },
     { loc: `${baseUrl}/archive.html`, changefreq: 'hourly', priority: '0.8' },
     { loc: `${baseUrl}/about.html`, changefreq: 'monthly', priority: '0.6' },
     { loc: `${baseUrl}/editorial-policy.html`, changefreq: 'monthly', priority: '0.7' },
@@ -2358,7 +2359,7 @@ ${items.map(a => {
       <a href="/" style="color:var(--text-primary);text-decoration:none;">Home</a>
       <a href="/sensex.html" style="color:var(--text-primary);text-decoration:none;">BSE SENSEX</a>
       <a href="/wealth.html" style="color:var(--text-primary);text-decoration:none;">Real Wealth</a>
-      <a href="/#/data" style="color:var(--text-primary);text-decoration:none;">World Money Flow</a>
+      <a href="/flows.html" style="color:var(--text-primary);text-decoration:none;">World Money Flow</a>
       <a href="/privacy.html#consent" style="color:var(--text-muted);text-decoration:none;">Privacy</a>
       <a href="/about.html" style="color:var(--text-muted);text-decoration:none;">About</a>
     </nav>

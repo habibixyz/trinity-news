@@ -238,7 +238,9 @@ const server = http.createServer((req, res) => {
     return;
   }
 
-  const effectivePath = (urlPath === '/quant' || urlPath === '/quant/') ? '/quant.html' : urlPath;
+  let effectivePath = urlPath;
+  if (urlPath === '/quant' || urlPath === '/quant/') effectivePath = '/quant.html';
+  else if (urlPath === '/flows' || urlPath === '/flows/') effectivePath = '/flows.html';
 
   if (/^\/news\/[^/]+-\.html$/.test(effectivePath)) {
     const cleanTarget = effectivePath.replace(/-+\.html$/, '.html');

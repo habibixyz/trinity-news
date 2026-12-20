@@ -49,6 +49,14 @@
     {
       "source": "/quant/",
       "destination": "/quant.html"
+    },
+    {
+      "source": "/flows",
+      "destination": "/flows.html"
+    },
+    {
+      "source": "/flows/",
+      "destination": "/flows.html"
     }
   ]
 }

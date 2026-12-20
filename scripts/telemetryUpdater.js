@@ -605,6 +605,159 @@ export async function fetchLiveChartSeries(symbol, timeframe = '1M') {
   };
 }
 
+export async function fetchDefiLlamaFlows(prevDefi = null) {
+  const isServerless = Boolean(process.env.VERCEL || process.env.AWS_LAMBDA_FUNCTION_NAME);
+  if (isServerless && prevDefi?.updatedAt && Array.isArray(prevDefi.history30d) && prevDefi.history30d.length >= 10) {
+    const age = Date.now() - new Date(prevDefi.updatedAt).getTime();
+    if (age >= 0 && age < 600_000) {
+      return prevDefi;
+    }
+  }
+
+  const [stRes, chartRes, chainsRes, feesRes] = await Promise.allSettled([
+    fetchJson('https://stablecoins.llama.fi/stablecoins?includePrices=true', 6500),
+    fetchJson('https://stablecoins.llama.fi/stablecoincharts/all', 6500),
+    fetchJson('https://api.llama.fi/v2/chains', 6500),
+    fetchJson('https://api.llama.fi/overview/fees?excludeTotalDataChart=true&excludeTotalDataChartBreakdown=true&dataType=dailyFees', 7000)
+  ]);
+
+  let stablecoinTotalUsd = prevDefi?.stablecoinTotalUsd ?? null;
+  let stablecoin7dPct = prevDefi?.stablecoin7dPct ?? null;
+  let stablecoin7dDeltaUsd = prevDefi?.stablecoin7dDeltaUsd ?? null;
+  let topStablecoins = prevDefi?.topStablecoins || [];
+
+  if (stRes.status === 'fulfilled' && Array.isArray(stRes.value?.peggedAssets)) {
+    const assets = stRes.value.peggedAssets
+      .map(a => {
+        const cur = Number(a?.circulating?.peggedUSD || 0);
+        const prevW = Number(a?.circulatingPrevWeek?.peggedUSD || 0);
+        return {
+          symbol: String(a?.symbol || '').trim(),
+          name: String(a?.name || a?.symbol || '').trim(),
+          circulatingUsd: cur,
+          prevWeekUsd: prevW
+        };
+      })
+      .filter(a => a.symbol && Number.isFinite(a.circulatingUsd) && a.circulatingUsd > 0)
+      .sort((a, b) => b.circulatingUsd - a.circulatingUsd);
+
+    if (assets.length > 0) {
+      const totalNow = assets.reduce((acc, a) => acc + a.circulatingUsd, 0);
+      const totalPrevW = assets.reduce((acc, a) => acc + (a.prevWeekUsd > 0 ? a.prevWeekUsd : a.circulatingUsd), 0);
+      stablecoinTotalUsd = Math.round(totalNow);
+      if (totalPrevW > 0) {
+        stablecoin7dDeltaUsd = Math.round(totalNow - totalPrevW);
+        stablecoin7dPct = Number((((totalNow - totalPrevW) / totalPrevW) * 100).toFixed(2));
+      }
+      topStablecoins = assets.slice(0, 6).map(a => {
+        const chg7d = a.prevWeekUsd > 0 ? Number((((a.circulatingUsd - a.prevWeekUsd) / a.prevWeekUsd) * 100).toFixed(2)) : null;
+        return {
+          symbol: a.symbol,
+          name: a.name,
+          circulatingUsd: Math.round(a.circulatingUsd),
+          circulatingFormatted: fmtUsdCompact(a.circulatingUsd),
+          sharePct: totalNow > 0 ? Number(((a.circulatingUsd / totalNow) * 100).toFixed(1)) : 0,
+          change7dPct: chg7d
+        };
+      });
+    }
+  }
+
+  let history30d = prevDefi?.history30d || [];
+  if (chartRes.status === 'fulfilled' && Array.isArray(chartRes.value) && chartRes.value.length >= 7) {
+    const pts = chartRes.value
+      .slice(-30)
+      .map(pt => {
+        const sec = Number(pt?.date);
+        const usd = Number(pt?.totalCirculatingUSD?.peggedUSD);
+        if (!Number.isFinite(sec) || !Number.isFinite(usd) || usd <= 0) return null;
+        const d = new Date(sec * 1000);
+        return {
+          date: d.toISOString().slice(0, 10),
+          label: d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }),
+          totalB: Number((usd / 1e9).toFixed(2))
+        };
+      })
+      .filter(Boolean);
+    if (pts.length >= 7) history30d = pts;
+  }
+
+  let totalTvlUsd = prevDefi?.totalTvlUsd ?? null;
+  let topChains = prevDefi?.topChains || [];
+  if (chainsRes.status === 'fulfilled' && Array.isArray(chainsRes.value)) {
+    const valid = chainsRes.value
+      .map(c => ({
+        name: String(c?.name || '').trim(),
+        symbol: String(c?.tokenSymbol || '').trim(),
+        tvl: Number(c?.tvl || 0)
+      }))
+      .filter(c => c.name && Number.isFinite(c.tvl) && c.tvl > 0)
+      .sort((a, b) => b.tvl - a.tvl);
+
+    if (valid.length > 0) {
+      const sumTvl = valid.reduce((acc, c) => acc + c.tvl, 0);
+      totalTvlUsd = Math.round(sumTvl);
+      topChains = valid.slice(0, 8).map(c => ({
+        name: c.name,
+        symbol: c.symbol || c.name.slice(0, 4).toUpperCase(),
+        tvl: Math.round(c.tvl),
+        tvlFormatted: fmtUsdCompact(c.tvl),
+        sharePct: sumTvl > 0 ? Number(((c.tvl / sumTvl) * 100).toFixed(1)) : 0
+      }));
+    }
+  }
+
+  let fees24hUsd = prevDefi?.fees24hUsd ?? null;
+  let topFeeProtocols = prevDefi?.topFeeProtocols || [];
+  if (feesRes.status === 'fulfilled' && Array.isArray(feesRes.value?.protocols)) {
+    const total24 = Number(feesRes.value?.total24h);
+    const ranked = feesRes.value.protocols
+      .map(p => ({
+        name: String(p?.displayName || p?.name || '').trim(),
+        category: String(p?.category || 'Protocol').trim(),
+        fees24h: Number(p?.total24h || 0),
+        change1d: Number.isFinite(Number(p?.change_1d)) ? Number(Number(p.change_1d).toFixed(2)) : null
+      }))
+      .filter(p => p.name && Number.isFinite(p.fees24h) && p.fees24h > 0)
+      .sort((a, b) => b.fees24h - a.fees24h);
+
+    if (ranked.length > 0) {
+      fees24hUsd = Number.isFinite(total24) && total24 > 0 ? Math.round(total24) : Math.round(ranked.reduce((a, b) => a + b.fees24h, 0));
+      topFeeProtocols = ranked.slice(0, 8).map(p => ({
+        ...p,
+        fees24h: Math.round(p.fees24h),
+        fees24hFormatted: fmtUsdCompact(p.fees24h)
+      }));
+    }
+  }
+
+  if (!stablecoinTotalUsd && !totalTvlUsd && !fees24hUsd) {
+    return prevDefi || null;
+  }
+
+  const fmtSignedCompact = (n) => {
+    if (!Number.isFinite(n)) return null;
+    const sign = n >= 0 ? '+' : '-';
+    return `${sign}${fmtUsdCompact(Math.abs(n))}`;
+  };
+
+  return {
+    updatedAt: new Date().toISOString(),
+    stablecoinTotalUsd,
+    stablecoinTotalFormatted: stablecoinTotalUsd ? fmtUsdCompact(stablecoinTotalUsd) : (prevDefi?.stablecoinTotalFormatted || '--'),
+    stablecoin7dPct,
+    stablecoin7dDeltaFormatted: fmtSignedCompact(stablecoin7dDeltaUsd),
+    topStablecoins,
+    history30d,
+    totalTvlUsd,
+    totalTvlFormatted: totalTvlUsd ? fmtUsdCompact(totalTvlUsd) : (prevDefi?.totalTvlFormatted || '--'),
+    topChains,
+    fees24hUsd,
+    fees24hFormatted: fees24hUsd ? fmtUsdCompact(fees24hUsd) : (prevDefi?.fees24hFormatted || '--'),
+    topFeeProtocols
+  };
+}
+
 let inFlightRefresh = null;
 
 export async function refreshTelemetry({ force = false, maxAgeMs = 120_000 } = {}) {
@@ -654,7 +807,8 @@ export async function refreshTelemetry({ force = false, maxAgeMs = 120_000 } = {
       wbIndiaCapRes,
       wealthHistoryRes,
       indiaScannerRes,
-      top100ScannerRes
+      top100ScannerRes,
+      defiRes
     ] = await Promise.allSettled([
       fetchJson('https://api.alternative.me/fng/?limit=2'),
       fetchJson('https://production.dataviz.cnn.io/index/fearandgreed/graphdata', 8000, {
@@ -732,7 +886,8 @@ export async function refreshTelemetry({ force = false, maxAgeMs = 120_000 } = {
       fetchWorldBankLatest('IND', 'CM.MKT.LCAP.CD'),
       fetchWealthBenchmarkHistory(prev?.wealthBenchmarks),
       fetchIndiaScannerQuotes(INDIA_BSE30_DEFS),
-      fetchTop100EquitiesScanner()
+      fetchTop100EquitiesScanner(),
+      fetchDefiLlamaFlows(prev?.defiFlows)
     ]);
 
     // 1. Sentiment (Alternative.me Fear & Greed)
@@ -1506,6 +1661,10 @@ export async function refreshTelemetry({ force = false, maxAgeMs = 120_000 } = {
       }
     };
 
+    const defiFlows = (defiRes.status === 'fulfilled' && defiRes.value)
+      ? defiRes.value
+      : (prev?.defiFlows || null);
+
     const payload = {
       updatedAt: nowIso,
       kpis,
@@ -1519,6 +1678,7 @@ export async function refreshTelemetry({ force = false, maxAgeMs = 120_000 } = {
       nseFlows,
       macro,
       cryptoGlobal,
+      defiFlows,
       centralBanks,
       wealthBenchmarks,
       indiaMarket,
@@ -1531,6 +1691,7 @@ export async function refreshTelemetry({ force = false, maxAgeMs = 120_000 } = {
         sources: [
           'Alternative.me',
           'CoinGecko',
+          'DefiLlama',
           'Yahoo Finance',
           'NSE India',
           'Federal Reserve FRED',

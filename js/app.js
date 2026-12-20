@@ -743,8 +743,9 @@ class TrinityMarketsApp {
         this.showView('viewData');
         this.renderDataDashboardView();
         this.updateSEO({
-          title: "World Money Flow & Market Pulse | TRINITY9",
-          description: "Live global equity and crypto market caps, Fear & Greed gauges, world indices, ETF flows, and central bank rates."
+          title: "World Money Flow, Stablecoin Liquidity & DeFi TVL | TRINITY9",
+          description: "Live global equity and crypto market caps, Fear & Greed gauges, world indices, ETF flows, 30-day stablecoin supply, chain TVL, 24h protocol fees & central bank rates.",
+          canonicalUrl: "https://www.trinity9.online/flows.html"
         });
       } else if (hash === 'wealth' || hash.startsWith('wealth') || hash === 'pulse' || hash.startsWith('pulse')) {
         this.showView('viewWealth');
@@ -6326,7 +6327,7 @@ ${lt.flowNarrative ? `**Today's Global Market Context**: ${lt.flowNarrative}\n` 
 
     this.startTelemetryAutoRefresh();
     const data = this.state.liveTelemetry;
-    const isStale = !data?.updatedAt || (Date.now() - new Date(data.updatedAt).getTime() > 90000);
+    const isStale = !data?.updatedAt || !data?.defiFlows || (Date.now() - new Date(data.updatedAt).getTime() > 180_000);
     if (!skipFetch && (!data || isStale)) {
       this.loadLiveDashboardTelemetry(false);
     }
@@ -6629,6 +6630,9 @@ ${lt.flowNarrative ? `**Today's Global Market Context**: ${lt.flowNarrative}\n` 
         </div>
       </div>
 
+      <!-- 5b. On-Chain Capital, Stablecoin Liquidity & Protocol Revenue (DefiLlama) -->
+      ${this.renderDefiFlowsSectionHtml(data?.defiFlows)}
+
       <!-- 6. Global Central Bank Policy Matrix -->
       <div class="macro-radar-section" style="margin-bottom: 3rem;">
         <div class="section-head">
@@ -6671,6 +6675,194 @@ ${lt.flowNarrative ? `**Today's Global Market Context**: ${lt.flowNarrative}\n` 
     }).join('')}
         </div>
       </div>
+    `;
+  }
+
+  renderDefiFlowsSectionHtml(defi) {
+    if (!defi) {
+      return `
+        <section class="defi-flows-section">
+          <div class="defi-empty-note">Syncing on-chain stablecoin liquidity, chain TVL &amp; protocol revenue from DefiLlama&hellip;</div>
+        </section>
+      `;
+    }
+
+    const hist = Array.isArray(defi.history30d) ? defi.history30d : [];
+    const chains = Array.isArray(defi.topChains) ? defi.topChains : [];
+    const stables = Array.isArray(defi.topStablecoins) ? defi.topStablecoins : [];
+    const fees = Array.isArray(defi.topFeeProtocols) ? defi.topFeeProtocols : [];
+
+    // Build crisp 30D Stablecoin Supply SVG Area Chart
+    let stableChartSvg = '';
+    if (hist.length >= 4) {
+      const vals = hist.map(p => Number(p.totalB)).filter(n => Number.isFinite(n));
+      const minV = Math.min(...vals);
+      const maxV = Math.max(...vals);
+      const padV = Math.max(0.5, (maxV - minV) * 0.14);
+      const lo = minV - padV;
+      const hi = maxV + padV;
+      const range = (hi - lo) || 1;
+      const w = 620, h = 156;
+      const padL = 8, padR = 8, padT = 14, padB = 22;
+      const plotW = w - padL - padR;
+      const plotH = h - padT - padB;
+      const coords = hist.map((p, i) => {
+        const x = padL + (i / Math.max(1, hist.length - 1)) * plotW;
+        const y = padT + plotH - ((p.totalB - lo) / range) * plotH;
+        return [x, y];
+      });
+      const linePath = coords.map((pt, i) => `${i === 0 ? 'M' : 'L'} ${pt[0].toFixed(1)},${pt[1].toFixed(1)}`).join(' ');
+      const areaPath = `${linePath} L ${coords[coords.length - 1][0].toFixed(1)},${padT + plotH} L ${coords[0][0].toFixed(1)},${padT + plotH} Z`;
+      const isUp = (defi.stablecoin7dPct ?? 0) >= 0;
+      const col = isUp ? '#10b981' : '#ef4444';
+      const firstLbl = this.escapeHtml(hist[0].label || '');
+      const midLbl = this.escapeHtml(hist[Math.floor(hist.length / 2)].label || '');
+      const lastLbl = this.escapeHtml(hist[hist.length - 1].label || '');
+      const lastPt = coords[coords.length - 1];
+
+      stableChartSvg = `
+        <svg viewBox="0 0 ${w} ${h}" class="defi-area-svg" role="img" aria-label="30-Day Global Stablecoin Supply Trend">
+          <defs>
+            <linearGradient id="defiStableAreaGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="${col}" stop-opacity="0.34" />
+              <stop offset="100%" stop-color="${col}" stop-opacity="0.02" />
+            </linearGradient>
+          </defs>
+          <line x1="${padL}" y1="${padT}" x2="${w - padR}" y2="${padT}" stroke="currentColor" stroke-opacity="0.08" stroke-dasharray="4 4" />
+          <line x1="${padL}" y1="${padT + plotH / 2}" x2="${w - padR}" y2="${padT + plotH / 2}" stroke="currentColor" stroke-opacity="0.08" stroke-dasharray="4 4" />
+          <line x1="${padL}" y1="${padT + plotH}" x2="${w - padR}" y2="${padT + plotH}" stroke="currentColor" stroke-opacity="0.14" />
+          <path d="${areaPath}" fill="url(#defiStableAreaGrad)" />
+          <path d="${linePath}" fill="none" stroke="${col}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+          <circle cx="${lastPt[0].toFixed(1)}" cy="${lastPt[1].toFixed(1)}" r="4" fill="${col}" />
+          <circle cx="${lastPt[0].toFixed(1)}" cy="${lastPt[1].toFixed(1)}" r="8" fill="${col}" fill-opacity="0.2" />
+          <text x="${padL + 2}" y="${padT + 10}" class="defi-svg-axis">$${maxV.toFixed(1)}B high</text>
+          <text x="${padL + 2}" y="${padT + plotH - 4}" class="defi-svg-axis">$${minV.toFixed(1)}B low</text>
+          <text x="${padL}" y="${h - 4}" class="defi-svg-axis">${firstLbl}</text>
+          <text x="${w / 2}" y="${h - 4}" text-anchor="middle" class="defi-svg-axis">${midLbl}</text>
+          <text x="${w - padR}" y="${h - 4}" text-anchor="end" class="defi-svg-axis">${lastLbl}</text>
+        </svg>
+      `;
+    }
+
+    const maxChainTvl = chains.length ? Math.max(...chains.map(c => c.tvl || 0), 1) : 1;
+    const is7dPos = (defi.stablecoin7dPct ?? 0) >= 0;
+    const chg7dStr = defi.stablecoin7dPct != null
+      ? `${is7dPos ? '+' : ''}${defi.stablecoin7dPct}% (7D)`
+      : '--';
+
+    return `
+      <section class="defi-flows-section" aria-label="On-Chain Capital and Stablecoin Flows">
+        <div class="defi-section-head">
+          <div>
+            <div class="defi-kicker">ON-CHAIN LIQUIDITY &bull; DEFILLAMA LIVE</div>
+            <h2 class="section-title" style="margin:0.15rem 0 0;">On-Chain Capital, Stablecoin Supply &amp; Real Protocol Fees</h2>
+            <p class="section-subtitle" style="margin:0.25rem 0 0;">Where crypto liquidity is sitting, which blockchains hold real capital, and which protocols earn real fees.</p>
+          </div>
+          <span class="defi-sync-tag">Auto-updates every 5m &middot; DefiLlama</span>
+        </div>
+
+        <div class="defi-kpi-row">
+          <div class="defi-kpi-card">
+            <div class="defi-kpi-label">Global Stablecoin Supply</div>
+            <div class="defi-kpi-val">${this.escapeHtml(defi.stablecoinTotalFormatted || '--')}</div>
+            <div class="defi-kpi-sub ${is7dPos ? 'up' : 'down'}">${this.escapeHtml(defi.stablecoin7dDeltaFormatted || '')} ${this.escapeHtml(chg7dStr)}</div>
+          </div>
+          <div class="defi-kpi-card">
+            <div class="defi-kpi-label">Total On-Chain DeFi TVL</div>
+            <div class="defi-kpi-val">${this.escapeHtml(defi.totalTvlFormatted || '--')}</div>
+            <div class="defi-kpi-sub">${chains[0] ? `#1 ${this.escapeHtml(chains[0].name)} (${chains[0].sharePct}%)` : 'Across tracked chains'}</div>
+          </div>
+          <div class="defi-kpi-card">
+            <div class="defi-kpi-label">24H User &amp; Protocol Fees</div>
+            <div class="defi-kpi-val">${this.escapeHtml(defi.fees24hFormatted || '--')}</div>
+            <div class="defi-kpi-sub">${fees[0] ? `Leader: ${this.escapeHtml(fees[0].name)} (${this.escapeHtml(fees[0].fees24hFormatted)})` : 'Gross daily user fees'}</div>
+          </div>
+        </div>
+
+        <div class="defi-two-col">
+          <div class="defi-panel-card">
+            <div class="defi-panel-head">
+              <div>
+                <h3>30-Day Stablecoin Liquidity Trend</h3>
+                <span>Total circulating USD-pegged supply (&ldquo;crypto dry powder&rdquo;)</span>
+              </div>
+              <span class="defi-trend-pill ${is7dPos ? 'pos' : 'neg'}">${this.escapeHtml(chg7dStr)}</span>
+            </div>
+            ${stableChartSvg || '<div class="defi-empty-note">Chart waiting for stablecoin series...</div>'}
+            ${stables.length ? `
+              <div class="defi-stable-chips">
+                ${stables.map(s => `
+                  <div class="defi-stable-chip">
+                    <div class="defi-stable-top">
+                      <strong>${this.escapeHtml(s.symbol)}</strong>
+                      <span>${this.escapeHtml(s.circulatingFormatted)}</span>
+                    </div>
+                    <div class="defi-stable-meta">${s.sharePct}% share${s.change7dPct != null ? ` &middot; <em class="${s.change7dPct >= 0 ? 'up' : 'down'}">${s.change7dPct >= 0 ? '+' : ''}${s.change7dPct}%</em>` : ''}</div>
+                  </div>
+                `).join('')}
+              </div>
+            ` : ''}
+          </div>
+
+          <div class="defi-panel-card">
+            <div class="defi-panel-head">
+              <div>
+                <h3>Top Blockchains by TVL</h3>
+                <span>Proportional share of total on-chain capital</span>
+              </div>
+              <span class="defi-mono-badge">TOP 8 CHAINS</span>
+            </div>
+            <div class="defi-chain-bars">
+              ${chains.map((c, idx) => {
+                const wPct = Math.max(6, Math.round(((c.tvl || 0) / maxChainTvl) * 100));
+                return `
+                  <div class="defi-chain-row">
+                    <div class="defi-chain-top">
+                      <span class="defi-chain-name"><span class="defi-rank">${idx + 1}</span> ${this.escapeHtml(c.name)}</span>
+                      <span class="defi-chain-val">${this.escapeHtml(c.tvlFormatted)} <em>(${c.sharePct}%)</em></span>
+                    </div>
+                    <div class="defi-bar-track">
+                      <div class="defi-bar-fill" style="width:${wPct}%;"></div>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        </div>
+
+        ${fees.length ? `
+          <div class="defi-panel-card" style="margin-top: 1rem;">
+            <div class="defi-panel-head">
+              <div>
+                <h3>Top User &amp; Protocol Fee Leaders (24H)</h3>
+                <span>Total 24h gross fees paid by users rather than token emissions</span>
+              </div>
+              <span class="defi-mono-badge">24H FEES</span>
+            </div>
+            <div class="defi-fees-grid">
+              ${fees.map((p, idx) => {
+                const pos = (p.change1d ?? 0) >= 0;
+                return `
+                  <div class="defi-fee-item">
+                    <div class="defi-fee-left">
+                      <span class="defi-rank">${idx + 1}</span>
+                      <div>
+                        <div class="defi-fee-name">${this.escapeHtml(p.name)}</div>
+                        <div class="defi-fee-cat">${this.escapeHtml(p.category)}</div>
+                      </div>
+                    </div>
+                    <div class="defi-fee-right">
+                      <div class="defi-fee-val">${this.escapeHtml(p.fees24hFormatted)}</div>
+                      ${p.change1d != null ? `<div class="defi-fee-chg ${pos ? 'up' : 'down'}">${pos ? '+' : ''}${p.change1d}%</div>` : ''}
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        ` : ''}
+      </section>
     `;
   }
 

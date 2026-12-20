@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>World Money Flow, Stablecoin Liquidity &amp; DeFi TVL | TRINITY9</title>
+  <meta name="description"
+    content="Live global capital flow dashboard tracking World Equity Indices, Stock &amp; Crypto Fear &amp; Greed, Global Stablecoin Supply, Top Blockchains by TVL, 24H User &amp; Protocol Fees, ETF turnover, NSE FII/DII flows &amp; Central Bank rates.">
+  <meta name="keywords"
+    content="world money flow, stablecoin supply chart, defi tvl by chain, protocol fees leaderboard, crypto fear and greed, nse fii dii flows, global market liquidity, defillama trinity9">
+  <meta name="author" content="TRINITY9 Editorial Board">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+
+  <meta property="og:site_name" content="TRINITY9">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="TRINITY9 World Money Flow | Stablecoin Supply, DeFi TVL &amp; Global Capital">
+  <meta property="og:description"
+    content="Track global capital rotation across US stocks, India NSE FII/DII flows, Bitcoin ETFs, 30-day stablecoin supply, chain TVL, and 24h user fees.">
+  <meta property="og:url" content="https://www.trinity9.online/flows.html">
+  <meta property="og:image" content="https://www.trinity9.online/assets/trinity9-og-share.jpg">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@Trinity9labs">
+  <meta name="twitter:title" content="TRINITY9 World Money Flow &amp; On-Chain Liquidity">
+  <meta name="twitter:description"
+    content="Live 30-day stablecoin liquidity chart, top chains by TVL, 24h protocol fees, ETF turnover, and NSE FII/DII cash flows.">
+  <meta name="twitter:image" content="https://www.trinity9.online/assets/trinity9-og-share.jpg">
+
+  <link rel="canonical" href="https://www.trinity9.online/flows.html">
+  <link rel="alternate" type="application/rss+xml" title="TRINITY9 RSS Feed" href="https://www.trinity9.online/rss.xml">
+  <link rel="icon" type="image/svg+xml" href="/assets/trinity9-mark.svg">
+  <link rel="apple-touch-icon" href="/assets/trinity9-mark.svg">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "TRINITY9 World Money Flow & On-Chain Liquidity",
+        "url": "https://www.trinity9.online/flows.html",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "Web",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "publisher": {
+          "@type": "NewsMediaOrganization",
+          "name": "TRINITY9",
+          "url": "https://www.trinity9.online",
+          "sameAs": ["https://x.com/Trinity9labs"],
+          "logo": "https://www.trinity9.online/assets/trinity9-mark.svg"
+        },
+        "description": "Live cross-asset money flow dashboard combining global stock market caps, ETF dollar turnover, NSE FII/DII institutional flows, central bank policy rates, 30-day stablecoin circulating supply, chain TVL rankings, and 24-hour user/protocol fees."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What does Global Stablecoin Supply show in crypto markets?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Global Stablecoin Supply tracks the circulating USD value of fiat-pegged tokens like USDT and USDC across blockchains. Rising 7-day and 30-day supply typically indicates fresh dollar liquidity entering crypto markets, while contractions indicate redemptions."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What are 24H User and Protocol Fees?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "24H User and Protocol Fees represent gross transaction, trading, borrowing, or issuer fees paid by real users over the past 24 hours across blockchains and DeFi applications, sourced from DefiLlama."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How often does TRINITY9 World Money Flow update?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The World Money Flow telemetry endpoint refreshes on a 5-minute edge cache across DefiLlama, CoinGecko, Yahoo Finance, NSE India, Alternative.me, FRED, RBI, Bank of England, and World Bank."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;700&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700&amp;display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="/styles/main.css?v=37.9">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('trinity_theme') || 'light';
+        document.documentElement.style.backgroundColor = (t === 'dark') ? '#09090d' : '#ffffff';
+      } catch (e) { }
+    })();
+  </script>
+</head>
+
+<body class="theme-light">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('trinity_theme') || 'light';
+        document.body.className = (t === 'dark') ? 'theme-dark' : 'theme-light';
+      } catch (e) { }
+    })();
+  </script>
+
+  <header class="topbar">
+    <a href="/" class="topbar-brand">
+      <span class="topbar-brand-name">TRINITY9</span>
+      <span class="topbar-brand-tag">FLOWS</span>
+    </a>
+    <nav class="news18-desk-strip" style="margin:0 1rem;border:none;flex:1;overflow-x:auto;" aria-label="Primary">
+      <a href="/" class="desk-strip-pill">Top News</a>
+      <a href="/#/charts" class="desk-strip-pill">Markets &amp; Charts</a>
+      <a href="/flows.html" class="desk-strip-pill active">World Money Flow</a>
+      <a href="/quant.html" class="desk-strip-pill">Risk &amp; Research</a>
+      <a href="/sensex.html" class="desk-strip-pill">BSE SENSEX</a>
+      <a href="/wealth.html" class="desk-strip-pill">Real Wealth</a>
+      <a href="/archive.html" class="desk-strip-pill">All News Archive</a>
+    </nav>
+    <div class="topbar-actions">
+      <button class="topbar-btn" id="flowsThemeToggleBtn" title="Toggle Theme" aria-label="Toggle Theme">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main style="max-width:1280px;margin:calc(var(--topbar-h) + 1rem) auto 0;padding:0 1rem 2rem;">
+    <div class="section-head data-view-head">
+      <div>
+        <div class="header-edition-tag">WORLD MARKETS &bull; LIVE FLOWS</div>
+        <h1 class="section-title">World Money Flow, Stablecoin Liquidity &amp; DeFi TVL</h1>
+        <p class="section-subtitle">Live global equity sentiment, NSE FII/DII institutional flows, 30-day stablecoin supply, top blockchains by TVL &amp; 24h user fees. <a href="/#/data" style="color:inherit;font-weight:700;text-decoration:underline;">Open inside full TRINITY9 app &rarr;</a></p>
+      </div>
+      <div class="data-head-status-row">
+        <span class="data-live-pill">
+          <span class="data-live-dot"></span>
+          <span id="flowsSyncLabel">Syncing&hellip;</span>
+        </span>
+      </div>
+    </div>
+
+    <div id="standaloneFlowsContainer">
+      <section class="defi-flows-section">
+        <div class="defi-empty-note">Loading global money flow, stablecoin supply, chain TVL &amp; fee data&hellip;</div>
+      </section>
+    </div>
+
+    <section class="quant-panel" style="margin-top:1.25rem;" aria-label="Methodology and Sources">
+      <div class="quant-panel-head">
+        <h2>Methodology &amp; Verified Public Data Sources</h2>
+        <span>Auto-Sync Every 5 Minutes</span>
+      </div>
+      <div style="font-size:0.86rem;line-height:1.65;color:var(--text-secondary);display:grid;gap:0.7rem;">
+        <p style="margin:0;">
+          <strong>On-Chain Liquidity &amp; Fees:</strong> Global circulating stablecoin supply, 30-day USD supply history, blockchain TVL shares, and 24-hour gross user &amp; protocol fees are aggregated from public <strong>DefiLlama</strong> endpoints.
+        </p>
+        <p style="margin:0;">
+          <strong>Global Equities, ETFs &amp; Dalal Street:</strong> Benchmark equity indices, Gold, Brent/WTI crude, sovereign 10Y yields, US ETFs, and NSE India FII/DII net institutional cash flows are sourced from Yahoo Finance, NSE India, Alternative.me, CoinGecko, FRED, RBI, Bank of England, and World Bank for educational market research.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" style="margin-left:0;">
+    <div class="footer-disclaimer-box" role="note" aria-label="Important Disclaimer">
+      <a href="/disclaimer.html" class="footer-disclaimer-link">IMPORTANT DISCLAIMER:</a>
+      All global capital flow metrics, stablecoin supply series, TVL figures, and fee leaderboards on
+      <strong>TRINITY9</strong> (<code>trinity9.online</code>) are provided for informational and research purposes only and do not constitute financial or investment advice.
+    </div>
+    <div class="footer-bottom-bar">
+      <div>&copy; 2026 TRINITY9 &middot; Made with <span aria-label="love" style="color:#ef4444;">&#10084;&#65039;</span> in India</div>
+      <div>
+        <a href="/" style="color:inherit;">Home</a> &middot;
+        <a href="/#/data" style="color:inherit;">Full App Flow View</a> &middot;
+        <a href="/quant.html" style="color:inherit;">Risk &amp; Research</a> &middot;
+        <a href="/wealth.html" style="color:inherit;">Real Wealth</a> &middot;
+        <a href="/sensex.html" style="color:inherit;">BSE SENSEX</a> &middot;
+        <a href="/archive.html" style="color:inherit;">Archive</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      document.getElementById('flowsThemeToggleBtn')?.addEventListener('click', () => {
+        const isDark = document.body.classList.contains('theme-dark');
+        const next = isDark ? 'light' : 'dark';
+        document.body.className = next === 'dark' ? 'theme-dark' : 'theme-light';
+        document.documentElement.style.backgroundColor = next === 'dark' ? '#09090d' : '#ffffff';
+        try { localStorage.setItem('trinity_theme', next); } catch { }
+      });
+
+      function renderFlows(data) {
+        const root = document.getElementById('standaloneFlowsContainer');
+        const lbl = document.getElementById('flowsSyncLabel');
+        if (lbl && data?.updatedAt) {
+          lbl.textContent = 'LIVE · ' + new Date(data.updatedAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        }
+        if (!root) return;
+        const defi = data?.defiFlows;
+        const kpis = data?.moneyFlows || [];
+        const nse = data?.nseFlows || {};
+        const worldEq = data?.worldEquities || {};
+        const cryptoGlob = data?.cryptoGlobal || {};
+
+        let svg = '';
+        const hist = Array.isArray(defi?.history30d) ? defi.history30d : [];
+        if (hist.length >= 4) {
+          const vals = hist.map(p => Number(p.totalB)).filter(n => Number.isFinite(n));
+          const minV = Math.min(...vals), maxV = Math.max(...vals);
+          const padV = Math.max(0.5, (maxV - minV) * 0.14);
+          const lo = minV - padV, hi = maxV + padV, range = (hi - lo) || 1;
+          const w = 620, h = 156, padL = 8, padR = 8, padT = 14, padB = 22;
+          const plotW = w - padL - padR, plotH = h - padT - padB;
+          const coords = hist.map((p, i) => [
+            padL + (i / Math.max(1, hist.length - 1)) * plotW,
+            padT + plotH - ((p.totalB - lo) / range) * plotH
+          ]);
+          const linePath = coords.map((pt, i) => `${i === 0 ? 'M' : 'L'} ${pt[0].toFixed(1)},${pt[1].toFixed(1)}`).join(' ');
+          const areaPath = `${linePath} L ${coords[coords.length - 1][0].toFixed(1)},${padT + plotH} L ${coords[0][0].toFixed(1)},${padT + plotH} Z`;
+          const isUp = (defi?.stablecoin7dPct ?? 0) >= 0;
+          const col = isUp ? '#10b981' : '#ef4444';
+          const lastPt = coords[coords.length - 1];
+          svg = `
+            <svg viewBox="0 0 ${w} ${h}" class="defi-area-svg" role="img" aria-label="30-Day Global Stablecoin Supply Trend">
+              <defs><linearGradient id="stFlowsGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="${col}" stop-opacity="0.34"/><stop offset="100%" stop-color="${col}" stop-opacity="0.02"/></linearGradient></defs>
+              <line x1="${padL}" y1="${padT}" x2="${w - padR}" y2="${padT}" stroke="currentColor" stroke-opacity="0.08" stroke-dasharray="4 4"/>
+              <line x1="${padL}" y1="${padT + plotH}" x2="${w - padR}" y2="${padT + plotH}" stroke="currentColor" stroke-opacity="0.14"/>
+              <path d="${areaPath}" fill="url(#stFlowsGrad)"/>
+              <path d="${linePath}" fill="none" stroke="${col}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="${lastPt[0].toFixed(1)}" cy="${lastPt[1].toFixed(1)}" r="4" fill="${col}"/>
+              <text x="${padL + 2}" y="${padT + 10}" class="defi-svg-axis">$${maxV.toFixed(1)}B high</text>
+              <text x="${padL + 2}" y="${padT + plotH - 4}" class="defi-svg-axis">$${minV.toFixed(1)}B low</text>
+              <text x="${padL}" y="${h - 4}" class="defi-svg-axis">${esc(hist[0].label)}</text>
+              <text x="${w / 2}" y="${h - 4}" text-anchor="middle" class="defi-svg-axis">${esc(hist[Math.floor(hist.length / 2)].label)}</text>
+              <text x="${w - padR}" y="${h - 4}" text-anchor="end" class="defi-svg-axis">${esc(hist[hist.length - 1].label)}</text>
+            </svg>`;
+        }
+
+        const chains = defi?.topChains || [];
+        const maxTvl = chains.length ? Math.max(...chains.map(c => c.tvl || 0), 1) : 1;
+        const fees = defi?.topFeeProtocols || [];
+        const stables = defi?.topStablecoins || [];
+        const is7dPos = (defi?.stablecoin7dPct ?? 0) >= 0;
+
+        root.innerHTML = `
+          <div class="defi-kpi-row" style="margin-bottom:1.25rem;">
+            <div class="defi-kpi-card"><div class="defi-kpi-label">Global Stocks Cap</div><div class="defi-kpi-val">${esc(worldEq.globalCapFormatted || '--')}</div><div class="defi-kpi-sub">US ${esc(worldEq.usCapFormatted || '--')} &middot; India ${esc(worldEq.indiaCapFormatted || '--')}</div></div>
+            <div class="defi-kpi-card"><div class="defi-kpi-label">Crypto Cap</div><div class="defi-kpi-val">${esc(cryptoGlob.totalMarketCap || '--')}</div><div class="defi-kpi-sub">BTC Dom ${esc(cryptoGlob.btcDominance || '--')}</div></div>
+            <div class="defi-kpi-card"><div class="defi-kpi-label">NSE FII / DII Net</div><div class="defi-kpi-val">${esc(nse.fiiNetFormatted || '--')}</div><div class="defi-kpi-sub">DII ${esc(nse.diiNetFormatted || '--')} &middot; ${esc(nse.asOfDate || 'Latest')}</div></div>
+          </div>
+          ${defi ? `
+            <section class="defi-flows-section">
+              <div class="defi-kpi-row">
+                <div class="defi-kpi-card"><div class="defi-kpi-label">Global Stablecoin Supply</div><div class="defi-kpi-val">${esc(defi.stablecoinTotalFormatted)}</div><div class="defi-kpi-sub ${is7dPos ? 'up' : 'down'}">${esc(defi.stablecoin7dDeltaFormatted || '')} (${is7dPos ? '+' : ''}${defi.stablecoin7dPct ?? '--'}% 7D)</div></div>
+                <div class="defi-kpi-card"><div class="defi-kpi-label">Total On-Chain DeFi TVL</div><div class="defi-kpi-val">${esc(defi.totalTvlFormatted)}</div><div class="defi-kpi-sub">${chains[0] ? `#1 ${esc(chains[0].name)} (${chains[0].sharePct}%)` : ''}</div></div>
+                <div class="defi-kpi-card"><div class="defi-kpi-label">24H User &amp; Protocol Fees</div><div class="defi-kpi-val">${esc(defi.fees24hFormatted)}</div><div class="defi-kpi-sub">${fees[0] ? `Leader: ${esc(fees[0].name)} (${esc(fees[0].fees24hFormatted)})` : ''}</div></div>
+              </div>
+              <div class="defi-two-col">
+                <div class="defi-panel-card">
+                  <div class="defi-panel-head"><div><h3>30-Day Stablecoin Liquidity Trend</h3><span>Total circulating USD-pegged supply</span></div></div>
+                  ${svg}
+                  <div class="defi-stable-chips">
+                    ${stables.map(s => `<div class="defi-stable-chip"><div class="defi-stable-top"><strong>${esc(s.symbol)}</strong><span>${esc(s.circulatingFormatted)}</span></div><div class="defi-stable-meta">${s.sharePct}% share</div></div>`).join('')}
+                  </div>
+                </div>
+                <div class="defi-panel-card">
+                  <div class="defi-panel-head"><div><h3>Top Blockchains by TVL</h3><span>Share of total on-chain capital</span></div><span class="defi-mono-badge">TOP 8</span></div>
+                  <div class="defi-chain-bars">
+                    ${chains.map((c, idx) => `<div class="defi-chain-row"><div class="defi-chain-top"><span class="defi-chain-name"><span class="defi-rank">${idx + 1}</span> ${esc(c.name)}</span><span class="defi-chain-val">${esc(c.tvlFormatted)} <em>(${c.sharePct}%)</em></span></div><div class="defi-bar-track"><div class="defi-bar-fill" style="width:${Math.max(6, Math.round(((c.tvl || 0) / maxTvl) * 100))}%;"></div></div></div>`).join('')}
+                  </div>
+                </div>
+              </div>
+              ${fees.length ? `
+                <div class="defi-panel-card" style="margin-top:1rem;">
+                  <div class="defi-panel-head"><div><h3>Top User &amp; Protocol Fee Leaders (24H)</h3><span>Total 24h gross fees paid by users</span></div><span class="defi-mono-badge">24H FEES</span></div>
+                  <div class="defi-fees-grid">
+                    ${fees.map((p, idx) => `<div class="defi-fee-item"><div class="defi-fee-left"><span class="defi-rank">${idx + 1}</span><div><div class="defi-fee-name">${esc(p.name)}</div><div class="defi-fee-cat">${esc(p.category)}</div></div></div><div class="defi-fee-right"><div class="defi-fee-val">${esc(p.fees24hFormatted)}</div>${p.change1d != null ? `<div class="defi-fee-chg ${p.change1d >= 0 ? 'up' : 'down'}">${p.change1d >= 0 ? '+' : ''}${p.change1d}%</div>` : ''}</div></div>`).join('')}
+                  </div>
+                </div>
+              ` : ''}
+            </section>
+          ` : ''}
+          ${kpis.length ? `
+            <section class="quant-panel" style="margin-top:1.25rem;">
+              <div class="quant-panel-head"><h2>Global Cross-Asset Money Flow Summary</h2><span>${esc(data?.flowNarrative || '')}</span></div>
+              <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0.75rem;">
+                ${kpis.map(f => `<div class="defi-kpi-card"><div class="defi-kpi-label">${esc(f.bucket)} (${esc(f.proxy)})</div><div class="defi-kpi-val" style="font-size:1.1rem;color:${f.positive ? 'var(--mkt-up)' : 'var(--mkt-down)'};">${esc(f.direction)} &middot; ${esc(f.changeFormatted)}</div><div class="defi-kpi-sub" style="color:var(--text-muted);">${esc(f.note)}</div></div>`).join('')}
+              </div>
+            </section>
+          ` : ''}
+        `;
+      }
+
+      async function boot() {
+        let data = null;
+        try {
+          const r = await fetch('/api/telemetry');
+          if (r.ok) data = await r.json();
+        } catch { }
+        if (!data || data.error) {
+          try {
+            const r2 = await fetch('/data/live-telemetry.json');
+            if (r2.ok) data = await r2.json();
+          } catch { }
+        }
+        if (data) renderFlows(data);
+      }
+      boot();
+    })();
+  </script>
+</body>
+
+</html>
