@@ -2395,7 +2395,21 @@ function injectHomeSsrContent(articles) {
   if (!fs.existsSync(indexPath)) return;
   let html = fs.readFileSync(indexPath, 'utf8');
   const topStories = (articles || []).slice(0, 12);
-  const wireItems = (articles || []).slice(0, 8);
+  const railPool = (articles || []).length > 18 ? articles.slice(12) : (articles || []).slice(Math.min(6, (articles || []).length));
+  const wireItems = [];
+  const seenWireCats = new Set();
+  for (const a of railPool) {
+    if (wireItems.length >= 6) break;
+    const cat = a.categorySlug || a.category || 'general';
+    if (!seenWireCats.has(cat)) {
+      seenWireCats.add(cat);
+      wireItems.push(a);
+    }
+  }
+  for (const a of railPool) {
+    if (wireItems.length >= 6) break;
+    if (!wireItems.includes(a)) wireItems.push(a);
+  }
 
   const cardsHtml = topStories.map((a, idx) => {
     const slug = xmlEscape(a.slug || a.id);
@@ -2448,15 +2462,15 @@ function injectHomeSsrContent(articles) {
   }));
   html = html.replace(
     /(<span[^>]*id="currentDynamicDate"[^>]*>)[\s\S]*?(<\/span>)/,
-    `$1${ssrDateLabel}$2`
+    (_, open, close) => `${open}${ssrDateLabel}${close}`
   );
   html = html.replace(
     /<!-- SSR_TOP_STORIES_START -->[\s\S]*?<!-- SSR_TOP_STORIES_END -->/,
-    `<!-- SSR_TOP_STORIES_START -->\n${cardsHtml}\n                <!-- SSR_TOP_STORIES_END -->`
+    () => `<!-- SSR_TOP_STORIES_START -->\n${cardsHtml}\n                <!-- SSR_TOP_STORIES_END -->`
   );
   html = html.replace(
     /<!-- SSR_RAIL_WIRE_START -->[\s\S]*?<!-- SSR_RAIL_WIRE_END -->/,
-    `<!-- SSR_RAIL_WIRE_START -->\n${railHtml}\n                <!-- SSR_RAIL_WIRE_END -->`
+    () => `<!-- SSR_RAIL_WIRE_START -->\n${railHtml}\n                <!-- SSR_RAIL_WIRE_END -->`
   );
   fs.writeFileSync(indexPath, html, 'utf8');
 }

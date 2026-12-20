@@ -16168,3 +16168,161 @@ a.world-index-card:hover,
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* ==========================================================================
+   Right-Rail Live Markets & Sentiment Widget (#railMarketsPulse)
+   ========================================================================== */
+.rail-mkt-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.rail-mkt-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.42rem 0.5rem;
+  border-radius: 6px;
+  text-decoration: none;
+  color: inherit;
+  border: 1px solid transparent;
+  transition: background-color 0.14s ease, border-color 0.14s ease;
+}
+
+.rail-mkt-row:hover {
+  background: var(--bg-tertiary);
+  border-color: var(--border-subtle);
+}
+
+.rail-mkt-left {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.rail-mkt-sym {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.rail-mkt-name {
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.rail-mkt-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  font-family: var(--font-mono);
+  flex-shrink: 0;
+}
+
+.rail-mkt-val {
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.rail-mkt-chg {
+  font-size: 0.66rem;
+  font-weight: 700;
+}
+
+.rail-mkt-chg.up {
+  color: var(--mkt-up);
+}
+
+.rail-mkt-chg.down {
+  color: var(--mkt-down);
+}
+
+.rail-mood-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.45rem;
+  margin-top: 0.65rem;
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.rail-mood-tile {
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-subtle);
+  border-radius: 7px;
+  padding: 0.42rem 0.55rem;
+  text-decoration: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.12rem;
+  transition: border-color 0.14s ease;
+}
+
+.theme-dark .rail-mood-tile {
+  background: #090a0c;
+  border-color: #202327;
+}
+
+.rail-mood-tile:hover {
+  border-color: var(--border-active);
+}
+
+.rail-mood-tile span {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.rail-mood-tile strong {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.rail-mood-tile strong.up {
+  color: var(--mkt-up);
+}
+
+.rail-mood-tile strong.down {
+  color: var(--mkt-down);
+}
+
+.rail-tools-strip {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.35rem;
+  margin-top: 0.65rem;
+  padding-top: 0.6rem;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.rail-tool-link {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #1d9bf0;
+  background: rgba(29, 155, 240, 0.08);
+  border: 1px solid rgba(29, 155, 240, 0.22);
+  border-radius: 6px;
+  padding: 0.38rem 0.6rem;
+  text-decoration: none;
+  transition: background-color 0.14s ease, border-color 0.14s ease;
+}
+
+.rail-tool-link:hover {
+  background: rgba(29, 155, 240, 0.16);
+  border-color: rgba(29, 155, 240, 0.45);
+}

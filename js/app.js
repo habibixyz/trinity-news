@@ -1087,6 +1087,7 @@ class TrinityMarketsApp {
     this.renderWebStories();
     this.renderTrendingFilterBar();
     this.renderDaily10Cards();
+    this.renderRailMarketsPulse();
     this.renderRailBreakingWire();
     this.renderRailCricketWidget();
     this.renderHomeAds();
@@ -1551,23 +1552,117 @@ class TrinityMarketsApp {
     adService.renderInto('adSlotRailSticky', 'railSticky');
   }
 
+  renderRailMarketsPulse() {
+    const container = document.getElementById('railMarketsPulse');
+    if (!container) return;
+
+    const rawData = this.marketService ? this.marketService.getMarkets() : MARKET_DATA;
+    const lt = this.state.liveTelemetry || this.marketService?.latestTelemetry || null;
+    if (!lt && !this.state.liveTelemetryLoading) {
+      this.loadLiveDashboardTelemetry(false);
+    }
+
+    const pick = (sym, fallbackName) => {
+      const m = rawData.find(x => x.symbol === sym);
+      return m || { symbol: sym, name: fallbackName, value: '--', change: '0.00%', positive: true };
+    };
+
+    // Only highlight assets NOT duplicated in the 8 Core Benchmarks strip below
+    const indiaIdx = lt?.worldIndices || [];
+    const sensexLive = indiaIdx.find(i => i.symbol === '^BSESN');
+    const niftyLive = indiaIdx.find(i => i.symbol === '^NSEI');
+    const silverMacro = lt?.macro?.silver;
+    const usdInrMacro = lt?.macro?.usdInr;
+
+    const focusRows = [
+      sensexLive ? { symbol: 'SENSEX', name: 'BSE SENSEX 30', value: sensexLive.priceFormatted, change: sensexLive.changeFormatted, positive: sensexLive.positive } : pick('SENSEX', 'BSE SENSEX 30'),
+      niftyLive ? { symbol: 'NIFTY50', name: 'NSE NIFTY 50', value: niftyLive.priceFormatted, change: niftyLive.changeFormatted, positive: niftyLive.positive } : pick('NIFTY50', 'NSE NIFTY 50'),
+      silverMacro?.price ? { symbol: 'SILVER', name: 'Silver Spot (Oz)', value: `$${Number(silverMacro.price).toFixed(2)}`, change: `${silverMacro.chgPct >= 0 ? '+' : ''}${silverMacro.chgPct}%`, positive: silverMacro.positive } : pick('SILVER', 'Silver Spot (Oz)'),
+      usdInrMacro ? { symbol: 'USD-INR', name: 'USD / Indian Rupee', value: `₹${Number(usdInrMacro).toFixed(2)}`, change: 'FX Spot', positive: true } : pick('USD-INR', 'USD / INR')
+    ];
+
+    const stockFg = lt?.stockFearGreed;
+    const cryptoFg = lt?.cryptoFearGreed;
+    const fii = lt?.nseFlows?.fiiNetFormatted;
+    const dii = lt?.nseFlows?.diiNetFormatted;
+    const stables = lt?.defiFlows?.stablecoinTotalFormatted;
+
+    container.innerHTML = `
+      <div class="rail-mood-grid" style="margin-top:0;padding-top:0;border-top:none;margin-bottom:0.65rem;">
+        <a href="#/data" class="rail-mood-tile" title="US Equities Fear &amp; Greed Index">
+          <span>Stocks Mood</span>
+          <strong class="${(stockFg?.score ?? 50) >= 50 ? 'up' : 'down'}">${stockFg ? `${stockFg.score}/100 · ${this.escapeHtml(stockFg.rating || '')}` : 'Syncing…'}</strong>
+        </a>
+        <a href="#/data" class="rail-mood-tile" title="Crypto Market Fear &amp; Greed">
+          <span>Crypto Mood</span>
+          <strong class="${(cryptoFg?.score ?? 50) >= 50 ? 'up' : 'down'}">${cryptoFg ? `${cryptoFg.score}/100 · ${this.escapeHtml(cryptoFg.rating || '')}` : 'Syncing…'}</strong>
+        </a>
+        <a href="#/data" class="rail-mood-tile" title="Latest Institutional Cash Flow (NSE)">
+          <span>FII / DII Cash</span>
+          <strong>${fii ? `${this.escapeHtml(fii)}${dii ? ` / ${this.escapeHtml(dii)}` : ''}` : 'Syncing…'}</strong>
+        </a>
+        <a href="#/data" class="rail-mood-tile" title="DefiLlama Global Stablecoin Liquidity">
+          <span>Stablecoins</span>
+          <strong>${stables ? this.escapeHtml(stables) : 'Syncing…'}</strong>
+        </a>
+      </div>
+
+      <div class="rail-mkt-list" style="padding-top:0.55rem;border-top:1px solid var(--border-subtle);">
+        ${focusRows.map(m => `
+          <a href="#/ticker/${this.escapeHtml(m.symbol)}" class="rail-mkt-row" title="Open ${this.escapeHtml(m.name || m.symbol)} chart">
+            <div class="rail-mkt-left">
+              <span class="rail-mkt-sym">${this.escapeHtml(m.symbol)}</span>
+              <span class="rail-mkt-name">${this.escapeHtml(m.name || m.symbol)}</span>
+            </div>
+            <div class="rail-mkt-right">
+              <span class="rail-mkt-val">${this.escapeHtml(m.value)}</span>
+              <span class="rail-mkt-chg ${m.positive ? 'up' : 'down'}">${this.escapeHtml(m.change || '')}</span>
+            </div>
+          </a>
+        `).join('')}
+      </div>
+
+      <div class="rail-tools-strip">
+        <a href="#/wealth" class="rail-tool-link">Real Wealth &amp; CPI Check &rarr;</a>
+        <a href="#/quant" class="rail-tool-link">Risk &amp; Research Lab &rarr;</a>
+      </div>
+    `;
+  }
+
   renderRailBreakingWire() {
     const container = document.getElementById('railBreakingWire');
     if (!container) return;
 
     const all = this.getAllArticles();
-    const topItems = all.slice(0, 10);
-    if (topItems.length === 0) {
-      container.innerHTML = `<div style="color: var(--text-muted); font-size: 0.78rem;">Syncing live breaking wire...</div>`;
+    // Skip top 12 cover stories so the right rail never duplicates the top feed sitting next to it
+    const pool = all.length > 18 ? all.slice(12) : all.slice(Math.min(6, all.length));
+    const picks = [];
+    const seenCats = new Set();
+
+    for (const item of pool) {
+      if (picks.length >= 6) break;
+      const cat = item.categorySlug || item.category || 'general';
+      if (!seenCats.has(cat)) {
+        seenCats.add(cat);
+        picks.push(item);
+      }
+    }
+    for (const item of pool) {
+      if (picks.length >= 6) break;
+      if (!picks.includes(item)) picks.push(item);
+    }
+
+    if (picks.length === 0) {
+      container.innerHTML = `<div style="color: var(--text-muted); font-size: 0.78rem;">Syncing cross-desk picks...</div>`;
       return;
     }
 
-    container.innerHTML = topItems.map((item, idx) => `
+    container.innerHTML = picks.map((item, idx) => `
       <a href="#/article/${item.slug || item.id}" class="rail-wire-item">
         <span class="rail-wire-rank">${String(idx + 1).padStart(2, '0')}</span>
         <div>
-          <div class="rail-wire-cat">${item.category || 'Top News'}</div>
-          <div class="rail-wire-title">${item.title}</div>
+          <div class="rail-wire-cat">${this.escapeHtml(item.category || 'Desk Pick')}</div>
+          <div class="rail-wire-title">${this.escapeHtml(item.title)}</div>
         </div>
       </a>
     `).join('');
@@ -6254,6 +6349,7 @@ ${lt.flowNarrative ? `**Today's Global Market Context**: ${lt.flowNarrative}\n` 
 
       if (data && !data.error) {
         this.state.liveTelemetry = data;
+        this.marketService?.applyTelemetryData?.(data);
       }
     } catch (err) {
       console.warn('[TRINITY TELEMETRY]', err);
@@ -6275,6 +6371,7 @@ ${lt.flowNarrative ? `**Today's Global Market Context**: ${lt.flowNarrative}\n` 
       if (briefEl && !briefEl.classList.contains('hidden')) {
         this.renderBriefingView(true);
       }
+      this.renderRailMarketsPulse();
     }
   }
 
