@@ -92,70 +92,72 @@ export function drawRealWealthCanvas(canvas, result, hideExactAmounts = true) {
   canvas.height = H;
   const ctx = canvas.getContext('2d');
 
-  // Deep obsidian editorial background
-  const bg = ctx.createLinearGradient(0, 0, W, H);
-  bg.addColorStop(0, '#090b10');
-  bg.addColorStop(0.55, '#0f1420');
-  bg.addColorStop(1, '#111827');
-  ctx.fillStyle = bg;
+  // Pitch-black matte background matching terminal aesthetic
+  ctx.fillStyle = '#000000';
   ctx.fillRect(0, 0, W, H);
+  ctx.strokeStyle = '#2f3336';
+  ctx.lineWidth = 2;
+  ctx.strokeRect(1, 1, W - 2, H - 2);
 
-  // Subtle amber top accent bar
-  ctx.fillStyle = '#f59e0b';
-  ctx.fillRect(0, 0, W, 6);
+  // Subtle top accent bar
+  ctx.fillStyle = '#1d9bf0';
+  ctx.fillRect(0, 0, W, 5);
+
+  const modeBadge = result.mode === 'salary' ? 'SALARY PURCHASING POWER CHECK' : 'SAVINGS & PORTFOLIO BENCHMARK CHECK';
 
   // Header brand + badge
-  ctx.fillStyle = '#f8fafc';
+  ctx.fillStyle = '#e7e9ea';
   ctx.font = '900 30px Georgia, serif';
-  ctx.fillText('TRINITY9', 56, 62);
+  ctx.fillText('TRINITY9', 56, 60);
 
-  ctx.fillStyle = '#f59e0b';
+  ctx.fillStyle = '#1d9bf0';
   ctx.font = '700 13px "JetBrains Mono", monospace';
-  ctx.fillText('REAL WEALTH & PURCHASING POWER CHECK', 228, 60);
+  ctx.fillText(modeBadge, 228, 58);
 
   // Right status pill
-  const pillColor = result.verdictTone === 'positive' ? '#2ebd85' : (result.verdictTone === 'negative' ? '#f6465d' : '#d97706');
-  roundRect(ctx, W - 365, 34, 310, 36, 18);
-  ctx.fillStyle = 'rgba(255,255,255,0.06)';
+  const pillColor = result.verdictTone === 'positive' ? '#00ba7c' : (result.verdictTone === 'negative' ? '#ef4444' : '#f59e0b');
+  roundRect(ctx, W - 400, 32, 344, 36, 18);
+  ctx.fillStyle = '#090a0c';
   ctx.fill();
   ctx.strokeStyle = pillColor;
   ctx.lineWidth = 1.5;
   ctx.stroke();
   ctx.fillStyle = pillColor;
-  ctx.font = '700 12px "JetBrains Mono", monospace';
+  ctx.font = '700 11px "JetBrains Mono", monospace';
   ctx.textAlign = 'center';
-  ctx.fillText(result.verdict, W - 210, 57);
+  ctx.fillText(result.verdict, W - 228, 54);
   ctx.textAlign = 'left';
 
-  // Left hero stat block
-  const baseAmtTxt = hideExactAmounts ? `Baseline (${result.baseYear})` : `${fmtMoney(result.baseNominal, result.currency, true)} (${result.baseYear})`;
-  ctx.fillStyle = '#94a3b8';
+  // Subtitle
+  const baseAmtTxt = hideExactAmounts ? 'Exact amount hidden' : `${fmtMoney(result.baseNominal, result.currency, true)} baseline`;
+  ctx.fillStyle = '#8b98a5';
   ctx.font = '600 16px Inter, sans-serif';
-  ctx.fillText(`Since ${result.baseYear}  •  ${result.currency}  •  Nominal: ${fmtPct(result.growthPct)}  •  ${baseAmtTxt}`, 56, 114);
+  ctx.fillText(`Since Jan ${result.baseYear}  •  ${result.currency}  •  Nominal: ${fmtPct(result.growthPct)}  •  ${baseAmtTxt}`, 56, 110);
 
-  // Gold Power Headline
-  const deltaSigned = fmtPct(result.goldPowerDeltaPct);
-  ctx.fillStyle = result.goldPowerDeltaPct >= 0 ? '#2ebd85' : '#f6465d';
-  ctx.font = '800 56px Inter, sans-serif';
-  ctx.fillText(`${deltaSigned} vs Gold`, 56, 182);
+  // Primary CPI Headline
+  const cpiSigned = fmtPct(result.cpiRealDeltaPct);
+  ctx.fillStyle = result.cpiRealDeltaPct >= 0 ? '#00ba7c' : '#ef4444';
+  ctx.font = '800 50px Inter, sans-serif';
+  ctx.fillText(`${cpiSigned} vs ${result.cpiLabel}`, 56, 174);
 
-  ctx.fillStyle = '#cbd5e1';
-  ctx.font = '500 18px Inter, sans-serif';
-  const gramsDesc = hideExactAmounts
-    ? `Same nominal income/capital holds ${result.goldPowerDeltaPct >= 0 ? 'more' : 'less'} 24K Gold weight than ${result.baseYear}.`
-    : `Buys ${result.goldGramsNow.toFixed(1)}g of Gold today vs ${result.goldGramsThen.toFixed(1)}g in ${result.baseYear}.`;
-  ctx.fillText(gramsDesc, 56, 218);
+  ctx.fillStyle = '#e7e9ea';
+  ctx.font = '500 17px Inter, sans-serif';
+  const goldSigned = fmtPct(result.goldPowerDeltaPct);
+  const subDesc = hideExactAmounts
+    ? `Cumulative inflation: +${result.cpiCumInflationPct.toFixed(1)}%  •  Gold purchasing power: ${goldSigned}`
+    : `Inflation parity: ${fmtMoney(result.cpiEquivalentNeeded, result.currency, true)}  •  Gold: ${result.goldGramsNow.toFixed(1)}g vs ${result.goldGramsThen.toFixed(1)}g (${goldSigned})`;
+  ctx.fillText(subDesc, 56, 210);
 
-  // Three symmetrical summary pills across the full width
-  const drawStatPill = (x, y, w, h, label, value, toneColor = '#f8fafc') => {
-    roundRect(ctx, x, y, w, h, 12);
-    ctx.fillStyle = 'rgba(255,255,255,0.045)';
+  // Three symmetrical summary pills
+  const drawStatPill = (x, y, w, h, label, value, toneColor = '#e7e9ea') => {
+    roundRect(ctx, x, y, w, h, 10);
+    ctx.fillStyle = '#090a0c';
     ctx.fill();
-    ctx.strokeStyle = 'rgba(255,255,255,0.1)';
+    ctx.strokeStyle = '#202327';
     ctx.lineWidth = 1;
     ctx.stroke();
 
-    ctx.fillStyle = '#94a3b8';
+    ctx.fillStyle = '#71767b';
     ctx.font = '700 11px "JetBrains Mono", monospace';
     ctx.fillText(label, x + 20, y + 28);
     ctx.fillStyle = toneColor;
@@ -163,52 +165,52 @@ export function drawRealWealthCanvas(canvas, result, hideExactAmounts = true) {
     ctx.fillText(value, x + 20, y + 66);
   };
 
-  const reqGrowth = ((result.neededForGoldParity / result.baseNominal) - 1) * 100;
   drawStatPill(
-    56, 246, 350, 92,
-    'GOLD PARITY BREAK-EVEN',
-    hideExactAmounts ? `Needs ${fmtPct(reqGrowth)} growth` : fmtMoney(result.neededForGoldParity, result.currency, true)
-  );
-
-  const fxDisplayRate = result.curLocalPerUsd >= 50 ? result.curLocalPerUsd.toFixed(1) : result.curLocalPerUsd.toFixed(2);
-  drawStatPill(
-    424, 246, 360, 92,
-    result.currency === 'USD' ? 'LIVE 24K GOLD RATE' : `USD POWER (1 USD = ${fxDisplayRate} ${result.currency})`,
-    result.currency === 'USD' ? `$${Math.round(result.curGoldPerGram)}/g Spot` : `${fmtPct(result.usdDeltaPct)} vs USD`,
-    result.currency !== 'USD' && result.usdDeltaPct < 0 ? '#f87171' : '#f8fafc'
+    56, 240, 350, 92,
+    `CPI REAL POWER (${result.cpiLabel.toUpperCase()})`,
+    `${cpiSigned} (${result.cpiRealDeltaPct >= 0 ? 'Ahead' : 'Behind'})`,
+    result.cpiRealDeltaPct >= 0 ? '#00ba7c' : '#ef4444'
   );
 
   drawStatPill(
-    802, 246, 342, 92,
-    `24K GOLD IN ${result.currency}`,
-    `${fmtMoney(result.curGoldPerGram, result.currency)}/g`,
-    '#fbbf24'
+    424, 240, 360, 92,
+    '24K GOLD PURCHASING POWER',
+    `${goldSigned} (${fmtMoney(result.curGoldPerGram, result.currency)}/g)`,
+    result.goldPowerDeltaPct >= 0 ? '#00ba7c' : '#f59e0b'
+  );
+
+  const fxDisplayRate = result.curLocalPerUsd >= 50 ? result.curLocalPerUsd.toFixed(2) : result.curLocalPerUsd.toFixed(3);
+  drawStatPill(
+    802, 240, 342, 92,
+    result.currency === 'USD' ? 'GLOBAL RESERVE CURRENCY' : `USD POWER (1$ = ${fxDisplayRate} ${result.currency})`,
+    result.currency === 'USD' ? `$${Math.round(result.curGoldUsdOz)}/oz Gold` : `${fmtPct(result.usdDeltaPct)} vs USD`,
+    result.currency !== 'USD' && result.usdDeltaPct < 0 ? '#ef4444' : '#e7e9ea'
   );
 
   // Benchmark bars panel
-  roundRect(ctx, 56, 362, W - 112, 248, 14);
-  ctx.fillStyle = 'rgba(15, 23, 42, 0.72)';
+  roundRect(ctx, 56, 356, W - 112, 256, 10);
+  ctx.fillStyle = '#090a0c';
   ctx.fill();
-  ctx.strokeStyle = 'rgba(255,255,255,0.12)';
+  ctx.strokeStyle = '#202327';
   ctx.stroke();
 
-  ctx.fillStyle = '#94a3b8';
+  ctx.fillStyle = '#71767b';
   ctx.font = '700 12px "JetBrains Mono", monospace';
-  ctx.fillText(`IF INVESTED IN ${result.baseYear} → LIVE VALUE TODAY (${result.currency})`, 80, 392);
+  ctx.fillText(`JAN ${result.baseYear} TO TODAY — CPI INFLATION & BENCHMARK COMPARISON (${result.currency})`, 80, 386);
 
   const topAssets = result.assets.slice(0, 5);
   const maxPct = Math.max(25, ...topAssets.map(a => Math.abs(a.pct)));
-  let rowY = 428;
+  let rowY = 424;
   for (const asset of topAssets) {
-    ctx.fillStyle = asset.isUser ? '#93c5fd' : '#e2e8f0';
+    ctx.fillStyle = asset.isUser ? '#1d9bf0' : '#e7e9ea';
     ctx.font = `${asset.isUser ? '700' : '600'} 15px Inter, sans-serif`;
     ctx.fillText(asset.label, 80, rowY);
 
-    const barX = 400;
-    const barMaxW = hideExactAmounts ? 600 : 470;
+    const barX = 415;
+    const barMaxW = hideExactAmounts ? 585 : 455;
     const barW = Math.max(12, Math.min(barMaxW, (Math.max(0, asset.pct) / maxPct) * barMaxW));
     roundRect(ctx, barX, rowY - 13, barMaxW, 16, 8);
-    ctx.fillStyle = 'rgba(255,255,255,0.06)';
+    ctx.fillStyle = '#16181c';
     ctx.fill();
 
     roundRect(ctx, barX, rowY - 13, barW, 16, 8);
@@ -216,7 +218,7 @@ export function drawRealWealthCanvas(canvas, result, hideExactAmounts = true) {
     ctx.fill();
 
     ctx.textAlign = 'right';
-    ctx.fillStyle = asset.pct >= 0 ? '#f8fafc' : '#f87171';
+    ctx.fillStyle = asset.pct >= 0 ? '#e7e9ea' : '#ef4444';
     ctx.font = '700 15px "JetBrains Mono", monospace';
     const rightTxt = hideExactAmounts
       ? fmtPct(asset.pct)
@@ -228,12 +230,12 @@ export function drawRealWealthCanvas(canvas, result, hideExactAmounts = true) {
   }
 
   // Footer watermark
-  ctx.fillStyle = '#64748b';
+  ctx.fillStyle = '#71767b';
   ctx.font = '600 13px "JetBrains Mono", monospace';
-  ctx.fillText(`trinity9.online/wealth.html  •  Live Benchmark Feeds (${new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })})`, 56, H - 24);
+  ctx.fillText(`trinity9.online/#/wealth  •  Live FX, Gold & FRED CPI (${new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })})`, 56, H - 24);
   ctx.textAlign = 'right';
-  ctx.fillStyle = '#f59e0b';
-  ctx.fillText('Not financial advice · Built on Live Market Telemetry', W - 56, H - 24);
+  ctx.fillStyle = '#8b98a5';
+  ctx.fillText('Informational only · Not financial advice', W - 56, H - 24);
   ctx.textAlign = 'left';
 }
 
@@ -499,12 +501,12 @@ export function renderWealthAndMorningView(container, telemetry, { showToast }) 
   const initPreset = initCfg.presets[1] || initCfg.presets[0];
 
   let state = {
+    mode: 'salary', // 'salary' | 'portfolio'
     currency: initCurrency,
     amount: initPreset.amount,
     year: initPreset.year || '2022',
     growthPct: initPreset.growth,
-    hideExactAmounts: true,
-    cardFormat: 'square'
+    hideExactAmounts: true
   };
 
   const rawHist = telemetry?.wealthBenchmarks?.history || { '2000': 1, '2005': 1, '2010': 1, '2015': 1, '2020': 1, '2022': 1, '2025': 1 };
@@ -517,11 +519,11 @@ export function renderWealthAndMorningView(container, telemetry, { showToast }) 
 
   container.innerHTML = `
     <div class="wealth-pulse-shell">
-      <div class="section-head" style="margin-bottom:1.5rem;">
+      <div class="section-head" style="margin-bottom:1.4rem;">
         <div>
-          <div class="wealth-kicker">TRINITY9 GLOBAL TOOLS &bull; 9 CURRENCIES &bull; 24/7 LIVE FEED</div>
-          <h1 class="section-title" style="margin-top:0.25rem;">Real Wealth Check &amp; Morning Market Card</h1>
-          <p class="section-subtitle">Measure your salary, raise, or savings against 24K Gold, USD &amp; Global Equities in 9 currencies — and export a privacy-safe PNG card.</p>
+          <div class="wealth-kicker">TRINITY9 PURCHASING POWER LAB &bull; 9 CURRENCIES &bull; LIVE FX &amp; CPI</div>
+          <h1 class="section-title" style="margin-top:0.25rem;">Real Wealth &amp; Inflation Check</h1>
+          <p class="section-subtitle">Separate salary growth from invested capital—see how your numbers held up against household inflation (CPI), 24K Gold, USD &amp; market benchmarks.</p>
         </div>
         <div class="wealth-head-actions">
           <a href="#/data" class="btn-scrape-now">World Money Flow &rarr;</a>
@@ -530,14 +532,25 @@ export function renderWealthAndMorningView(container, telemetry, { showToast }) 
       </div>
 
       <div class="wealth-two-col">
-        <!-- LEFT TOOL: REAL WEALTH CHECK -->
-        <section class="wealth-panel" aria-label="Real Wealth Purchasing Power Check">
+        <!-- LEFT PANEL: INTERACTIVE PURCHASING POWER CALCULATOR -->
+        <section class="wealth-panel" aria-label="Real Wealth Purchasing Power Calculator">
           <div class="wealth-panel-header">
             <div>
-              <h2 class="wealth-panel-title">1. Real Wealth Check</h2>
-              <p class="wealth-panel-sub">Did your raise or portfolio beat Gold, USD &amp; Equities since <span id="wealthSubYear">${esc(state.year)}</span>?</p>
+              <h2 class="wealth-panel-title">1. Choose What You Are Comparing</h2>
+              <p class="wealth-panel-sub" id="wealthModeSub">Salary compares recurring annual pay against everyday CPI inflation &amp; Gold purchasing power.</p>
             </div>
-            <div class="wealth-fx-badge" id="wealthFxPill">Live FX</div>
+            <div class="wealth-fx-badge" id="wealthFxPill">Syncing FX...</div>
+          </div>
+
+          <div class="wealth-mode-bar" role="tablist" aria-label="Comparison Mode">
+            <button type="button" class="wealth-mode-btn active" data-mode="salary" role="tab" aria-selected="true">
+              <span class="wealth-mode-title">Salary / Income</span>
+              <span class="wealth-mode-desc">Recurring annual pay vs costs</span>
+            </button>
+            <button type="button" class="wealth-mode-btn" data-mode="portfolio" role="tab" aria-selected="false">
+              <span class="wealth-mode-title">Savings / Portfolio</span>
+              <span class="wealth-mode-desc">Lump sum vs invested assets</span>
+            </button>
           </div>
 
           <div class="wealth-curr-bar" role="group" aria-label="Select Currency">
@@ -551,7 +564,7 @@ export function renderWealthAndMorningView(container, telemetry, { showToast }) 
 
           <div class="wealth-inputs-grid">
             <label class="wealth-field">
-              <span>Baseline Amount (<span id="wealthCurrLabel">${esc(initCfg.symbol.trim())}</span>)</span>
+              <span id="wealthAmountLabel">Annual Salary in Jan <strong id="wealthAmtYrLbl">${esc(state.year)}</strong> (<span id="wealthCurrLabel">${esc(initCfg.symbol.trim())}</span>)</span>
               <input type="number" id="wealthAmountInput" min="${state.currency === 'JPY' ? 1000 : 100}" step="${initCfg.step}" value="${state.amount}">
             </label>
             <div class="wealth-field wealth-year-field">
@@ -572,59 +585,56 @@ export function renderWealthAndMorningView(container, telemetry, { showToast }) 
               </div>
             </div>
             <label class="wealth-field wealth-field-wide">
-              <span>Your Income / Portfolio Growth Since <strong id="wealthSinceYrLabel">${esc(state.year)}</strong>: <strong id="wealthGrowthVal">${fmtPct(state.growthPct)}</strong></span>
+              <span><span id="wealthGrowthPrompt">Your Salary Raise</span> Since <strong id="wealthSinceYrLabel">${esc(state.year)}</strong>: <strong id="wealthGrowthVal">${fmtPct(state.growthPct)}</strong></span>
               <input type="range" id="wealthGrowthRange" min="-50" max="300" step="1" value="${state.growthPct}">
             </label>
           </div>
 
           <div id="wealthResultsArea"></div>
-
-          <div class="wealth-share-box">
-            <div class="wealth-share-head">
-              <label class="wealth-privacy-toggle">
-                <input type="checkbox" id="wealthPrivacyToggle" checked>
-                <span id="wealthPrivacyText"><svg class="ui-svg-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Hide exact ${esc(initCfg.symbol.trim())} amount on Share Card (Show % &amp; Gold ratio only)</span>
-              </label>
-            </div>
-            <canvas id="wealthShareCanvas" class="wealth-canvas-preview"></canvas>
-            <div class="wealth-btn-row">
-              <button type="button" class="wealth-btn wealth-btn-primary" id="downloadWealthPngBtn">Download Share Card (PNG)</button>
-              <button type="button" class="wealth-btn" id="shareWealthWhatsAppBtn">WhatsApp</button>
-              <button type="button" class="wealth-btn" id="shareWealthXBtn">Post on X</button>
-              <button type="button" class="wealth-btn" id="copyWealthTextBtn">Copy Summary</button>
-            </div>
-          </div>
+          <div id="wealthBenchmarksGuide"></div>
         </section>
 
-        <!-- RIGHT TOOL: 1-TAP MORNING MARKET STATUS CARD -->
-        <section class="wealth-panel" aria-label="Morning Market Status Card">
-          <div class="wealth-panel-header">
-            <div>
-              <h2 class="wealth-panel-title">2. Morning Market Card</h2>
-              <p class="wealth-panel-sub">Auto-generated from live NIFTY, S&amp;P 500, Gold, Oil, FX &amp; Bitcoin.</p>
+        <!-- RIGHT COLUMN: TAKEAWAY, SOURCES & SHARE CARD (BALANCED HEIGHT) -->
+        <div class="wealth-col-stack">
+          <section class="wealth-panel" id="wealthInterpretationPanel" aria-label="Interpretation and Verified Data Sources">
+            <div class="wealth-panel-header">
+              <div>
+                <h2 class="wealth-panel-title">2. What This Result Means &amp; Verified Sources</h2>
+                <p class="wealth-panel-sub">Plain-English interpretation, calculation assumptions, and live data freshness.</p>
+              </div>
+              <span class="wealth-status-pill" id="wealthSyncStatusPill">LIVE TELEMETRY</span>
             </div>
-            <div class="wealth-currency-switch" role="group" aria-label="Card Shape">
-              <button type="button" class="wealth-shape-btn active" data-shape="square">Story / WhatsApp</button>
-              <button type="button" class="wealth-shape-btn" data-shape="wide">Wide (X / LinkedIn)</button>
+
+            <div id="wealthInterpretationBody"></div>
+          </section>
+
+          <section class="wealth-panel" aria-label="Privacy-First Share Card">
+            <div class="wealth-panel-header" style="margin-bottom:0.7rem;">
+              <div>
+                <h2 class="wealth-panel-title">3. Privacy-First Share Card</h2>
+                <p class="wealth-panel-sub">Export a clean summary PNG with exact numbers hidden by default.</p>
+              </div>
             </div>
-          </div>
-
-          <div class="wealth-canvas-wrap">
-            <canvas id="morningCardCanvas" class="wealth-canvas-preview"></canvas>
-          </div>
-
-          <div class="wealth-btn-row" style="margin-top:0.9rem;">
-            <button type="button" class="wealth-btn wealth-btn-emerald" id="downloadMorningPngBtn">Download Morning Card (PNG)</button>
-            <button type="button" class="wealth-btn" id="shareMorningWhatsAppBtn">WhatsApp</button>
-            <button type="button" class="wealth-btn" id="shareMorningXBtn">Post on X</button>
-            <button type="button" class="wealth-btn" id="copyMorningTextBtn">Copy Brief</button>
-          </div>
-
-          <div class="wealth-morning-meta">
-            <span>Last live sync: <strong>${esc(telemetry?.updatedAt ? new Date(telemetry.updatedAt).toLocaleString() : 'Live')}</strong></span>
-            <span>Zero backend image lag &bull; Rendered 100% client-side</span>
-          </div>
-        </section>
+            <div class="wealth-share-box" style="margin-top:0;padding-top:0;border-top:none;">
+              <div class="wealth-share-head">
+                <label class="wealth-privacy-toggle">
+                  <input type="checkbox" id="wealthPrivacyToggle" checked>
+                  <span id="wealthPrivacyText">Privacy ON by default — hide exact ${esc(initCfg.symbol.trim())} amount on PNG card (shows Mode, Year &amp; % ratios only)</span>
+                </label>
+                <div class="wealth-share-disclosure" id="wealthShareDisclosure">
+                  Export preview includes: comparison mode, base year, nominal %, CPI real %, Gold ratio %, and top benchmark %. Exact amounts remain private unless unchecked.
+                </div>
+              </div>
+              <canvas id="wealthShareCanvas" class="wealth-canvas-preview"></canvas>
+              <div class="wealth-btn-row">
+                <button type="button" class="wealth-btn wealth-btn-primary" id="downloadWealthPngBtn">Download Share Card (PNG)</button>
+                <button type="button" class="wealth-btn" id="shareWealthWhatsAppBtn">WhatsApp</button>
+                <button type="button" class="wealth-btn" id="shareWealthXBtn">Post on X</button>
+                <button type="button" class="wealth-btn" id="copyWealthTextBtn">Copy Summary</button>
+              </div>
+            </div>
+          </section>
+        </div>
       </div>
 
       ${renderWealthBooksShelf()}
@@ -633,6 +643,9 @@ export function renderWealthAndMorningView(container, telemetry, { showToast }) 
 
   const presetsEl = container.querySelector('#wealthPresetsRow');
   const amountInput = container.querySelector('#wealthAmountInput');
+  const amountLabel = container.querySelector('#wealthAmountLabel');
+  const modeSubEl = container.querySelector('#wealthModeSub');
+  const growthPromptEl = container.querySelector('#wealthGrowthPrompt');
   const yearField = container.querySelector('.wealth-year-field');
   const yearBtn = container.querySelector('#wealthYearBtn');
   const yearBtnText = container.querySelector('#wealthYearBtnText');
@@ -643,22 +656,26 @@ export function renderWealthAndMorningView(container, telemetry, { showToast }) 
   const growthRange = container.querySelector('#wealthGrowthRange');
   const growthVal = container.querySelector('#wealthGrowthVal');
   const sinceYrLabel = container.querySelector('#wealthSinceYrLabel');
-  const subYearLabel = container.querySelector('#wealthSubYear');
   const currLabel = container.querySelector('#wealthCurrLabel');
   const fxPillEl = container.querySelector('#wealthFxPill');
   const privacyTextEl = container.querySelector('#wealthPrivacyText');
   const resultsArea = container.querySelector('#wealthResultsArea');
+  const guideEl = container.querySelector('#wealthBenchmarksGuide');
+  const interpBodyEl = container.querySelector('#wealthInterpretationBody');
+  const syncStatusPillEl = container.querySelector('#wealthSyncStatusPill');
   const privacyToggle = container.querySelector('#wealthPrivacyToggle');
   const wealthCanvas = container.querySelector('#wealthShareCanvas');
-  const morningCanvas = container.querySelector('#morningCardCanvas');
 
   let latestResult = null;
 
   function renderPresets() {
     const cfg = CURRENCY_CONFIG[state.currency] || CURRENCY_CONFIG.INR;
-    presetsEl.innerHTML = cfg.presets.map((p, idx) =>
-      `<button type="button" class="wealth-preset-chip ${Number(state.amount) === p.amount ? 'active' : ''}" data-idx="${idx}">${esc(p.label)}</button>`
-    ).join('');
+    presetsEl.innerHTML = cfg.presets.map((p, idx) => {
+      const displayLbl = state.mode === 'salary'
+        ? p.label.replace(/Savings|Portfolio|Target|Goal|Super|TFSA|CPF\/Sav|Nest Egg/gi, 'Income')
+        : p.label.replace(/Salary|Starter|Mid-Career|Career/gi, 'Capital');
+      return `<button type="button" class="wealth-preset-chip ${Number(state.amount) === p.amount ? 'active' : ''}" data-idx="${idx}">${esc(displayLbl)}</button>`;
+    }).join('');
     presetsEl.querySelectorAll('.wealth-preset-chip').forEach(btn => {
       btn.addEventListener('click', () => {
         const p = cfg.presets[Number(btn.dataset.idx)];
@@ -705,12 +722,24 @@ export function renderWealthAndMorningView(container, telemetry, { showToast }) 
   function updateWealthView() {
     syncSliderBounds();
     const cfg = CURRENCY_CONFIG[state.currency] || CURRENCY_CONFIG.INR;
+    const isSalary = state.mode === 'salary';
+
+    if (modeSubEl) {
+      modeSubEl.textContent = isSalary
+        ? 'Salary mode measures recurring pay changes against everyday consumer inflation (CPI), plus 1-year Gold/asset opportunity cost.'
+        : 'Portfolio mode compares a single lump sum invested in Jan ' + state.year + ' against Gold, Equities, Bitcoin & Safe Deposits.';
+    }
+    if (amountLabel) {
+      amountLabel.innerHTML = `${isSalary ? 'Annual Salary' : 'Invested Lump Sum'} in Jan <strong>${esc(state.year)}</strong> (<span id="wealthCurrLabel">${esc(cfg.symbol.trim())}</span>)`;
+    }
+    if (growthPromptEl) {
+      growthPromptEl.textContent = isSalary ? 'Your Salary Raise' : 'Your Portfolio Return';
+    }
     growthVal.textContent = fmtPct(state.growthPct);
     sinceYrLabel.textContent = state.year;
-    if (subYearLabel) subYearLabel.textContent = state.year;
-    currLabel.textContent = cfg.symbol.trim();
+    if (currLabel) currLabel.textContent = cfg.symbol.trim();
     if (privacyTextEl) {
-      privacyTextEl.innerHTML = `<svg class="ui-svg-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Hide exact ${cfg.symbol.trim()} amount on Share Card (Show % &amp; Gold ratio only)`;
+      privacyTextEl.textContent = `Privacy ON by default — hide exact ${cfg.symbol.trim()} amount on PNG card (shows Mode, Year & % ratios only)`;
     }
 
     latestResult = computeRealWealth({
@@ -718,15 +747,26 @@ export function renderWealthAndMorningView(container, telemetry, { showToast }) 
       year: state.year,
       growthPct: state.growthPct,
       currency: state.currency,
-      telemetry
+      telemetry,
+      mode: state.mode
     });
 
     if (fxPillEl) {
       if (state.currency === 'USD') {
-        fxPillEl.textContent = `Gold $${Math.round(latestResult.curGoldPerGram)}/g`;
+        fxPillEl.textContent = `Gold $${Math.round(latestResult.curGoldUsdOz)}/oz · ${latestResult.isFallbackFx ? 'Fallback' : 'Live'}`;
       } else {
         const dec = latestResult.curLocalPerUsd >= 50 ? 2 : 3;
         fxPillEl.textContent = `1 USD = ${latestResult.curLocalPerUsd.toFixed(dec)} ${state.currency}`;
+      }
+    }
+
+    if (syncStatusPillEl) {
+      if (latestResult.isTelemetryStale || latestResult.isFallbackFx) {
+        syncStatusPillEl.textContent = latestResult.telemetryUpdatedAt ? 'CACHED TELEMETRY' : 'FALLBACK RATES';
+        syncStatusPillEl.className = 'wealth-status-pill is-stale';
+      } else {
+        syncStatusPillEl.textContent = 'LIVE SYNCED';
+        syncStatusPillEl.className = 'wealth-status-pill is-live';
       }
     }
 
@@ -738,43 +778,43 @@ export function renderWealthAndMorningView(container, telemetry, { showToast }) 
       <div class="wealth-verdict-banner ${verdictCls}">
         <span class="wealth-verdict-pill">${esc(latestResult.verdict)}</span>
         <span class="wealth-verdict-copy">
-          ${fmtMoney(latestResult.baseNominal, state.currency, true)} (${esc(latestResult.baseYear)}) &rarr; ${fmtMoney(latestResult.todayNominal, state.currency, true)} today (${fmtPct(latestResult.growthPct)} nominal)
+          ${fmtMoney(latestResult.baseNominal, state.currency, true)} (Jan ${esc(latestResult.baseYear)}) &rarr; ${fmtMoney(latestResult.todayNominal, state.currency, true)} today (${fmtPct(latestResult.growthPct)} nominal)
         </span>
       </div>
 
       <div class="wealth-metrics-grid">
         <div class="wealth-metric-card">
-          <div class="wealth-metric-label">REAL GOLD PURCHASING POWER</div>
+          <div class="wealth-metric-label">VS HOUSEHOLD INFLATION (${esc(latestResult.cpiLabel.toUpperCase())})</div>
+          <div class="wealth-metric-val ${latestResult.cpiRealDeltaPct >= 0 ? 'pos' : 'neg'}">${fmtPct(latestResult.cpiRealDeltaPct)}</div>
+          <div class="wealth-metric-sub">Basket costs +${latestResult.cpiCumInflationPct.toFixed(1)}% more since Jan ${esc(latestResult.baseYear)} (parity: <strong>${fmtMoney(latestResult.cpiEquivalentNeeded, state.currency, true)}</strong>)</div>
+        </div>
+        <div class="wealth-metric-card">
+          <div class="wealth-metric-label">VS 24K PHYSICAL GOLD</div>
           <div class="wealth-metric-val ${latestResult.goldPowerDeltaPct >= 0 ? 'pos' : 'neg'}">${fmtPct(latestResult.goldPowerDeltaPct)}</div>
-          <div class="wealth-metric-sub">Buys <strong>${latestResult.goldGramsNow.toFixed(1)}g</strong> of 24K Gold today vs <strong>${latestResult.goldGramsThen.toFixed(1)}g</strong> in ${esc(latestResult.baseYear)}</div>
+          <div class="wealth-metric-sub">Buys <strong>${latestResult.goldGramsNow.toFixed(1)}g</strong> today vs <strong>${latestResult.goldGramsThen.toFixed(1)}g</strong> in ${esc(latestResult.baseYear)}</div>
         </div>
         <div class="wealth-metric-card">
-          <div class="wealth-metric-label">GOLD EQUIVALENT NEEDED TODAY</div>
-          <div class="wealth-metric-val">${fmtMoney(latestResult.neededForGoldParity, state.currency, true)}</div>
-          <div class="wealth-metric-sub">${latestResult.shortfallOrSurplus >= 0
-        ? `Ahead by <strong>${fmtMoney(latestResult.shortfallOrSurplus, state.currency, true)}</strong>`
-        : `Short by <strong>${fmtMoney(Math.abs(latestResult.shortfallOrSurplus), state.currency, true)}</strong> vs ${esc(latestResult.baseYear)} parity`}</div>
-        </div>
-        <div class="wealth-metric-card">
-          <div class="wealth-metric-label">${state.currency === 'USD' ? 'LIVE 24K GOLD BENCHMARK' : 'USD PURCHASING POWER'}</div>
+          <div class="wealth-metric-label">${state.currency === 'USD' ? 'LIVE GOLD SPOT BENCHMARK' : 'VS US DOLLAR (FX)'}</div>
           <div class="wealth-metric-val ${state.currency !== 'USD' && latestResult.usdDeltaPct < 0 ? 'neg' : 'pos'}">
             ${state.currency === 'USD' ? `$${Math.round(latestResult.curGoldPerGram)}/g` : fmtPct(latestResult.usdDeltaPct)}
           </div>
           <div class="wealth-metric-sub">
             ${state.currency === 'USD'
-        ? `24K spot gold per gram (${fmtMoney(latestResult.curGoldPerGram * 31.1035, 'USD')}/oz)`
+        ? `Spot: ${fmtMoney(latestResult.curGoldUsdOz, 'USD')}/oz`
         : `${fmtMoney(latestResult.usdNow, 'USD', true)} today vs ${fmtMoney(latestResult.usdThen, 'USD', true)} in ${esc(latestResult.baseYear)} (1$ = ${fxSpotStr} ${state.currency})`}
           </div>
         </div>
       </div>
 
       <div class="wealth-bars-card">
-        <div class="wealth-bars-title">If ${fmtMoney(latestResult.baseNominal, state.currency, true)} Was Invested in Jan ${esc(latestResult.baseYear)} (${state.currency}):</div>
+        <div class="wealth-bars-title">${isSalary
+        ? `CPI Cost Parity vs Saving 1 Year of Your Jan ${esc(latestResult.baseYear)} Pay in Assets (${state.currency}):`
+        : `CPI Cost Parity vs Investing ${fmtMoney(latestResult.baseNominal, state.currency, true)} in Jan ${esc(latestResult.baseYear)} (${state.currency}):`}</div>
         <div class="wealth-bars-list">
           ${latestResult.assets.map(a => {
           const width = Math.max(4, Math.min(100, (Math.max(0, a.pct) / maxBarPct) * 100));
           return `
-              <div class="wealth-bar-row ${a.isUser ? 'is-user' : ''}">
+              <div class="wealth-bar-row ${a.isUser ? 'is-user' : ''}${a.isCpi ? ' is-cpi' : ''}">
                 <div class="wealth-bar-head">
                   <span>${esc(a.label)}</span>
                   <span class="wealth-bar-nums">${fmtMoney(a.value, state.currency, true)} <em>(${fmtPct(a.pct)})</em></span>
@@ -789,43 +829,76 @@ export function renderWealthAndMorningView(container, telemetry, { showToast }) 
       </div>
     `;
 
-    drawRealWealthCanvas(wealthCanvas, latestResult, state.hideExactAmounts);
-  }
+    if (guideEl) {
+      guideEl.innerHTML = `
+        <div class="wealth-explain-grid" style="margin-top:0.9rem;margin-bottom:0;">
+          <div class="wealth-explain-card">
+            <div class="wealth-explain-head"><span class="wealth-dot" style="background:#a855f7;"></span><strong>Household Inflation (${esc(latestResult.cpiLabel)})</strong></div>
+            <p>Measures everyday goods, rent, food &amp; services (${latestResult.cpiLatestYoY != null ? `${latestResult.cpiLatestYoY}% latest YoY` : 'annual avg'}). Does <em>not</em> track asset prices like stocks or property.</p>
+          </div>
+          <div class="wealth-explain-card">
+            <div class="wealth-explain-head"><span class="wealth-dot" style="background:#f59e0b;"></span><strong>24K Physical Gold</strong></div>
+            <p>Tracks global safe-haven store of value &amp; currency debasement (${fmtMoney(latestResult.curGoldPerGram, state.currency)}/g spot). Generates zero cash yield and swings sharply in the short run.</p>
+          </div>
+          <div class="wealth-explain-card">
+            <div class="wealth-explain-head"><span class="wealth-dot" style="background:#00ba7c;"></span><strong>Equities &amp; Bitcoin</strong></div>
+            <p>Price-index benchmarks converted to ${esc(state.currency)} using historical vs live FX rates. Exclude dividends, taxes, brokerage fees, and drawdowns along the path.</p>
+          </div>
+          <div class="wealth-explain-card">
+            <div class="wealth-explain-head"><span class="wealth-dot" style="background:#64748b;"></span><strong>Safe Rate (${esc(cfg.safeLabel)})</strong></div>
+            <p>Assumes fixed annual compounding for cash/treasuries as a baseline. Real post-tax bank/bond yields vary by tax bracket and central bank cycles.</p>
+          </div>
+        </div>
+      `;
+    }
 
-  function updateMorningCard() {
-    drawMorningCardCanvas(morningCanvas, telemetry, state.cardFormat, state.currency);
+    if (interpBodyEl) {
+      const syncedTxt = latestResult.telemetryUpdatedAt
+        ? new Date(latestResult.telemetryUpdatedAt).toLocaleString([], { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })
+        : 'Waiting for telemetry sync';
+      const staleNote = (latestResult.isTelemetryStale || latestResult.isFallbackFx)
+        ? `<div class="wealth-stale-warn">Note: Using ${latestResult.isFallbackFx ? 'fallback FX seed' : 'cached telemetry (>30m old)'}. Click Refresh on World Money Flow or reload to fetch latest quotes.</div>`
+        : '';
+
+      interpBodyEl.innerHTML = `
+        <div class="wealth-plain-summary">
+          <div class="wealth-plain-kicker">PLAIN-ENGLISH SUMMARY &bull; ${isSalary ? 'SALARY MODE' : 'PORTFOLIO MODE'}</div>
+          <p class="wealth-plain-text">${esc(latestResult.plainSummary)}</p>
+          <p class="wealth-plain-sub">
+            ${isSalary
+          ? 'Salaries fund ongoing living costs each month—they do not compound automatically like lump-sum capital. Keeping up with CPI inflation protects day-to-day lifestyle, while Gold/Equity bars show what invested savings could have done over the same window.'
+          : 'Compares a one-time Jan ' + esc(latestResult.baseYear) + ' lump sum against holding CPI consumer purchasing power, physical Gold, equity indices, Bitcoin, or a low-risk local fixed deposit.'}
+          </p>
+        </div>
+
+        <div class="wealth-audit-box">
+          <div class="wealth-audit-title">VERIFIED BENCHMARKS, SOURCES &amp; ASSUMPTIONS</div>
+          ${staleNote}
+          <div class="wealth-audit-grid">
+            <div><span>Comparison Window</span><strong>Jan ${esc(latestResult.baseYear)} &rarr; ${syncedTxt}</strong></div>
+            <div><span>Reconciled FX Spot</span><strong>1 USD = ${fxSpotStr} ${esc(state.currency)} ${latestResult.isFallbackFx ? '(Fallback)' : '(Telemetry)'}</strong></div>
+            <div><span>Inflation Data</span><strong>${esc(latestResult.cpiSource)} (${latestResult.cpiIsLiveYoY ? 'Live FRED YoY' : 'Historical Ref'})</strong></div>
+            <div><span>Price Feeds</span><strong>Yahoo Finance FX/Equities/Gold &bull; CoinGecko</strong></div>
+            <div><span>Currency Basis</span><strong>All global benchmarks FX-adjusted to ${esc(state.currency)}</strong></div>
+            <div><span>Calculation Mode</span><strong>${isSalary ? 'Recurring pay vs CPI + lump-sum opportunity cost' : 'Jan ' + esc(latestResult.baseYear) + ' lump-sum total price multiple'}</strong></div>
+          </div>
+          <div class="wealth-disclaimer-note">
+            Informational comparison built from live market telemetry—not personal financial, tax, or investment advice.
+          </div>
+        </div>
+      `;
+    }
+
+    drawRealWealthCanvas(wealthCanvas, latestResult, state.hideExactAmounts);
   }
 
   function buildWealthShareText() {
     if (!latestResult) return '';
-    const line1 = `My TRINITY9 Real Wealth Check (${latestResult.currency} · since ${latestResult.baseYear}):`;
+    const line1 = `My TRINITY9 ${latestResult.mode === 'salary' ? 'Salary' : 'Portfolio'} Purchasing Power Check (${latestResult.currency} · since Jan ${latestResult.baseYear}):`;
     const line2 = `• Nominal growth: ${fmtPct(latestResult.growthPct)}`;
-    const line3 = `• Purchasing power vs 24K Gold: ${fmtPct(latestResult.goldPowerDeltaPct)}`;
-    const topAsset = latestResult.assets.find(a => !a.isUser);
-    const line4 = topAsset ? `• Best asset since ${latestResult.baseYear}: ${topAsset.label} (${fmtPct(topAsset.pct)})` : '';
-    return `${line1}\n${line2}\n${line3}\n${line4}\n\nCheck yours free: https://www.trinity9.online/wealth.html`;
-  }
-
-  function buildMorningShareText() {
-    const bySym = new Map((telemetry?.worldIndices || []).map(i => [i.symbol, i]));
-    const nifty = bySym.get('^NSEI');
-    const sensex = bySym.get('^BSESN');
-    const sp = bySym.get('^GSPC');
-    const gold = telemetry?.macro?.gold;
-    const oil = telemetry?.macro?.oil;
-    const usdInr = telemetry?.macro?.usdInr;
-    const lines = [
-      `TRINITY9 Morning Market Pulse:`,
-      sensex ? `• BSE SENSEX: ${sensex.priceFormatted} (${sensex.changeFormatted})` : null,
-      nifty ? `• NIFTY 50: ${nifty.priceFormatted} (${nifty.changeFormatted})` : null,
-      sp ? `• S&P 500: ${sp.priceFormatted} (${sp.changeFormatted})` : null,
-      gold ? `• Gold: $${gold.price} (${fmtPct(gold.chgPct)})` : null,
-      oil ? `• Oil: $${oil.price} (${fmtPct(oil.chgPct)})` : null,
-      usdInr ? `• USD/INR: ₹${usdInr}` : null,
-      telemetry?.stockFearGreed ? `• Fear & Greed: Stocks ${telemetry.stockFearGreed.score}/100 | Crypto ${telemetry.cryptoFearGreed?.score ?? '--'}/100` : null,
-      `\nLive tracker: https://www.trinity9.online/wealth.html`
-    ].filter(Boolean);
-    return lines.join('\n');
+    const line3 = `• vs Household Inflation (${latestResult.cpiLabel}): ${fmtPct(latestResult.cpiRealDeltaPct)}`;
+    const line4 = `• vs 24K Gold: ${fmtPct(latestResult.goldPowerDeltaPct)}`;
+    return `${line1}\n${line2}\n${line3}\n${line4}\n\nCheck yours (exact amounts private): https://www.trinity9.online/wealth.html`;
   }
 
   function downloadCanvas(canvasEl, filename) {
@@ -837,6 +910,21 @@ export function renderWealthAndMorningView(container, telemetry, { showToast }) 
   }
 
   // Event bindings
+  container.querySelectorAll('.wealth-mode-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const nextMode = btn.dataset.mode === 'portfolio' ? 'portfolio' : 'salary';
+      if (state.mode === nextMode) return;
+      state.mode = nextMode;
+      container.querySelectorAll('.wealth-mode-btn').forEach(b => {
+        const active = b.dataset.mode === nextMode;
+        b.classList.toggle('active', active);
+        b.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+      renderPresets();
+      updateWealthView();
+    });
+  });
+
   container.querySelectorAll('.wealth-curr-btn').forEach(btn => {
     btn.addEventListener('click', () => {
       const nextCode = btn.dataset.curr;
@@ -857,16 +945,6 @@ export function renderWealthAndMorningView(container, telemetry, { showToast }) 
       syncYearUi(state.year);
       renderPresets();
       updateWealthView();
-      updateMorningCard();
-    });
-  });
-
-  container.querySelectorAll('.wealth-shape-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      container.querySelectorAll('.wealth-shape-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      state.cardFormat = btn.dataset.shape === 'wide' ? 'wide' : 'square';
-      updateMorningCard();
     });
   });
 
@@ -923,11 +1001,7 @@ export function renderWealthAndMorningView(container, telemetry, { showToast }) 
   });
 
   container.querySelector('#downloadWealthPngBtn').addEventListener('click', () => {
-    downloadCanvas(wealthCanvas, `trinity9-real-wealth-${state.currency.toLowerCase()}-${state.year}.png`);
-  });
-
-  container.querySelector('#downloadMorningPngBtn').addEventListener('click', () => {
-    downloadCanvas(morningCanvas, `trinity9-morning-pulse-${new Date().toISOString().slice(0, 10)}.png`);
+    downloadCanvas(wealthCanvas, `trinity9-real-wealth-${state.mode}-${state.currency.toLowerCase()}-${state.year}.png`);
   });
 
   container.querySelector('#shareWealthWhatsAppBtn').addEventListener('click', () => {
@@ -941,18 +1015,6 @@ export function renderWealthAndMorningView(container, telemetry, { showToast }) 
     showToast?.('Copied Real Wealth summary!');
   });
 
-  container.querySelector('#shareMorningWhatsAppBtn').addEventListener('click', () => {
-    window.open(`https://wa.me/?text=${encodeURIComponent(buildMorningShareText())}`, '_blank', 'noopener');
-  });
-  container.querySelector('#shareMorningXBtn').addEventListener('click', () => {
-    window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(buildMorningShareText())}`, '_blank', 'noopener');
-  });
-  container.querySelector('#copyMorningTextBtn').addEventListener('click', async () => {
-    await navigator.clipboard?.writeText(buildMorningShareText()).catch(() => { });
-    showToast?.('Copied Morning Market Brief!');
-  });
-
   renderPresets();
   updateWealthView();
-  updateMorningCard();
 }

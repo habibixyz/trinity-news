@@ -517,6 +517,7 @@ const SYMBOL_CHART_MAP = {
   NASDAQ: '^IXIC',
   DOW: '^DJI',
   GOLD: 'GC=F',
+  SILVER: 'SI=F',
   BRENT: 'BZ=F',
   OIL: 'CL=F',
   DXY: 'DX-Y.NYB',
@@ -855,6 +856,7 @@ export async function refreshTelemetry({ force = false, maxAgeMs = 120_000 } = {
         fetchYahooQuote('EEM'),
         fetchYahooQuote('TLT'),
         fetchYahooQuote('GC=F'),
+        fetchYahooQuote('SI=F'),
         fetchYahooQuote('CL=F'),
         fetchYahooQuote('BZ=F'),
         fetchYahooQuote('DX-Y.NYB'),
@@ -1475,6 +1477,7 @@ export async function refreshTelemetry({ force = false, maxAgeMs = 120_000 } = {
     const oilQ = wmBySymbol.get('CL=F');
     const brentQ = wmBySymbol.get('BZ=F');
     const goldFutQ = wmBySymbol.get('GC=F');
+    const silverFutQ = wmBySymbol.get('SI=F');
     const cryptoChg = cryptoGlobal?.marketCapChange24h;
 
     const moneyFlows = [
@@ -1575,6 +1578,7 @@ export async function refreshTelemetry({ force = false, maxAgeMs = 120_000 } = {
     const oilMacro = formatMacroQuote(oilQ, 2) || prev?.macro?.oil || null;
     const brentMacro = formatMacroQuote(brentQ, 2) || prev?.macro?.brent || null;
     const goldMacro = formatMacroQuote(goldFutQ, 2) || prev?.macro?.gold || null;
+    const silverMacro = formatMacroQuote(silverFutQ, 2) || prev?.macro?.silver || null;
     const brentWtiSpread = (brentMacro?.price && oilMacro?.price)
       ? Number((brentMacro.price - oilMacro.price).toFixed(2))
       : (prev?.macro?.brentWtiSpread ?? null);
@@ -1584,7 +1588,8 @@ export async function refreshTelemetry({ force = false, maxAgeMs = 120_000 } = {
       oil: oilMacro,
       brent: brentMacro,
       brentWtiSpread,
-      gold: goldMacro
+      gold: goldMacro,
+      silver: silverMacro
     };
     Object.assign(macro, extraMacro);
 

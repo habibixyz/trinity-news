@@ -23,12 +23,12 @@ import {
   findTickerBySymbol,
   findPerspectiveBySlugOrId
 } from './newsData.js';
-import { MarketService } from './marketService.js?v=37.8';
+import { MarketService } from './marketService.js?v=38.8';
 import { NewsScraperService } from './newsScraperService.js';
 import { GeminiArticleService } from './geminiArticleService.js';
 import { ChartService } from './chartService.js?v=38.4';
 import { audioService } from './audioService.js';
-import { renderWealthAndMorningView } from './wealthPulse.js';
+import { renderWealthAndMorningView } from './wealthPulse.js?v=38.6';
 import { renderQuantLabView } from './quantLab.js?v=37.2';
 import { aiCopilotService } from './aiCopilotService.js';
 import { matchAmazonPick, renderAmazonPartnerCard } from './amazonPicks.js';
@@ -2469,6 +2469,8 @@ class TrinityMarketsApp {
       { re: /\b(nifty|dalal street|nse)\b/, syms: ['NIFTY50', 'NIFTY'], isIndiaIndex: true },
       { re: /\b(sensex|bse)\b/, syms: ['SENSEX'], isIndiaIndex: true },
       // Macro & Commodities
+      { re: /\b(silver|xagusd|mcx silver|precious metal(?:s)?)\b/, syms: ['SILVER', 'USD-INR'] },
+      { re: /\b(aluminium|aluminum|copper|zinc|vedanta|hindalco)\b/, syms: ['NIFTY50', 'USD-INR'] },
       { re: /\b(gold|bullion|mcx gold)\b/, syms: ['GOLD'] },
       { re: /\b(crude|brent|wti|opec|oil price|petroleum|hormuz)\b/, syms: ['BRENT', 'OIL'] },
       { re: /\b(nasdaq|ai stocks|tech stocks|semiconductor)\b/, syms: ['NASDAQ'] },
@@ -2494,7 +2496,7 @@ class TrinityMarketsApp {
             if (asset && !seenSym.has(asset.symbol)) {
               seenSym.add(asset.symbol);
               matched.push(asset);
-              if (!rule.syms.includes('BRENT')) break;
+              if (!rule.syms.includes('BRENT') && !rule.syms.includes('USD-INR')) break;
             }
           }
         }
@@ -3459,11 +3461,14 @@ class TrinityMarketsApp {
   }
 
   getUsdInrRate() {
+    const ltRate = this.state.liveTelemetry?.macro?.usdInr;
+    if (Number.isFinite(ltRate) && ltRate > 50) {
+      return ltRate;
+    }
     if (this.marketService && typeof this.marketService.getUsdToInrRate === 'function') {
       return this.marketService.getUsdToInrRate();
     }
-    const ltRate = this.state.liveTelemetry?.macro?.usdInr;
-    return Number.isFinite(ltRate) && ltRate > 50 ? ltRate : 91.5;
+    return 91.5;
   }
 
   getAssetUnitPrices(asset) {

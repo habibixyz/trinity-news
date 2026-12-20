@@ -10325,8 +10325,9 @@ body.sidebar-collapsed .topbar-brand {
 }
 
 .theme-dark .wealth-panel {
-  background: #0f1219;
-  border-color: rgba(255, 255, 255, 0.1);
+  background: #000000;
+  border-color: #2f3336;
+  box-shadow: none;
 }
 
 .wealth-panel-header {
@@ -10698,8 +10699,8 @@ body.sidebar-collapsed .topbar-brand {
 }
 
 .theme-dark .wealth-metric-card {
-  background: #141923;
-  border-color: rgba(255, 255, 255, 0.08);
+  background: #090a0c;
+  border-color: #202327;
 }
 
 .wealth-metric-label {
@@ -15929,4 +15930,241 @@ a.world-index-card:hover,
   font-weight: 800;
   font-size: 0.75rem;
   line-height: 1;
+}
+
+/* ==========================================================================
+   Real Wealth Check 2.0 (Mode Split, CPI Explainer & Verified Audit Styles)
+   ========================================================================== */
+.wealth-mode-bar {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.55rem;
+  margin-bottom: 0.85rem;
+}
+
+.wealth-col-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+  min-width: 0;
+}
+
+.wealth-mode-btn {
+  text-align: left;
+  padding: 0.65rem 0.85rem;
+  border-radius: 8px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-tertiary);
+  color: var(--text-primary);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  transition: border-color 0.14s ease, background-color 0.14s ease;
+}
+
+.wealth-mode-btn:hover {
+  border-color: var(--border-active);
+}
+
+.wealth-mode-btn.active {
+  background: var(--ui-accent-soft);
+  border-color: #1d9bf0;
+}
+
+.wealth-mode-title {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.wealth-mode-btn.active .wealth-mode-title {
+  color: #1d9bf0;
+}
+
+.wealth-mode-desc {
+  font-size: 0.71rem;
+  color: var(--text-muted);
+}
+
+.wealth-share-disclosure {
+  font-size: 0.71rem;
+  color: var(--text-muted);
+  margin-top: 0.3rem;
+  line-height: 1.4;
+}
+
+.wealth-status-pill {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 800;
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.wealth-status-pill.is-live {
+  background: var(--mkt-up-soft);
+  color: var(--mkt-up);
+  border: 1px solid rgba(0, 186, 124, 0.35);
+}
+
+.wealth-status-pill.is-stale {
+  background: rgba(245, 158, 11, 0.14);
+  color: #f59e0b;
+  border: 1px solid rgba(245, 158, 11, 0.35);
+}
+
+.wealth-plain-summary {
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-subtle);
+  border-left: 3px solid #1d9bf0;
+  border-radius: 8px;
+  padding: 0.9rem 1rem;
+  margin-bottom: 1rem;
+}
+
+.theme-dark .wealth-plain-summary {
+  background: #090a0c;
+  border-color: #202327;
+  border-left-color: #1d9bf0;
+}
+
+.wealth-plain-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: #1d9bf0;
+  margin-bottom: 0.32rem;
+}
+
+.wealth-plain-text {
+  margin: 0;
+  font-size: 0.96rem;
+  font-weight: 700;
+  line-height: 1.45;
+  color: var(--text-primary);
+}
+
+.wealth-plain-sub {
+  margin: 0.45rem 0 0;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+.wealth-explain-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+  margin-bottom: 1rem;
+}
+
+.wealth-explain-card {
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  padding: 0.75rem 0.85rem;
+}
+
+.theme-dark .wealth-explain-card {
+  background: #090a0c;
+  border-color: #202327;
+}
+
+.wealth-explain-head {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.78rem;
+  color: var(--text-primary);
+  margin-bottom: 0.32rem;
+}
+
+.wealth-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.wealth-explain-card p {
+  margin: 0;
+  font-size: 0.74rem;
+  line-height: 1.45;
+  color: var(--text-secondary);
+}
+
+.wealth-audit-box {
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  padding: 0.85rem 0.95rem;
+  background: var(--bg-tertiary);
+}
+
+.theme-dark .wealth-audit-box {
+  background: #090a0c;
+  border-color: #202327;
+}
+
+.wealth-audit-title {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  margin-bottom: 0.6rem;
+}
+
+.wealth-stale-warn {
+  font-size: 0.74rem;
+  padding: 0.45rem 0.65rem;
+  border-radius: 6px;
+  margin-bottom: 0.65rem;
+  background: rgba(245, 158, 11, 0.14);
+  border: 1px solid rgba(245, 158, 11, 0.32);
+  color: #f59e0b;
+}
+
+.wealth-audit-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.55rem 0.85rem;
+  font-size: 0.75rem;
+}
+
+.wealth-audit-grid div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.wealth-audit-grid span {
+  font-family: var(--font-mono);
+  font-size: 0.63rem;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.wealth-audit-grid strong {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.wealth-disclaimer-note {
+  margin-top: 0.7rem;
+  padding-top: 0.6rem;
+  border-top: 1px solid var(--border-subtle);
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+@media (max-width: 640px) {
+  .wealth-mode-bar,
+  .wealth-explain-grid,
+  .wealth-audit-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }

@@ -269,10 +269,21 @@ export const TOPIC_RULES = [
     ]
   },
 
-  // 12. Gold, Silver, Mining, Copper & Commodities
+  // 12a. Silver & Industrial Metals (dedicated pool so Silver never falls back to Gold bars)
+  {
+    id: 'silver-metals',
+    keywords: ['silver', 'xagusd', 'mcx silver', 'precious metals', 'silver bullion', 'platinum', 'palladium', 'copper', 'aluminium', 'aluminum', 'zinc', 'bauxite'],
+    images: [
+      'https://upload.wikimedia.org/wikipedia/commons/1/16/Silver_Bar_01.jpg',
+      'https://upload.wikimedia.org/wikipedia/commons/a/ab/Rcm_silver_bar_10_ounce_2.JPG',
+      'https://upload.wikimedia.org/wikipedia/commons/d/df/Johnson_Matthey_500_grammes_silver_bullion.jpg'
+    ]
+  },
+
+  // 12b. Gold, Bullion & Mining Commodities
   {
     id: 'commodities',
-    keywords: ['gold', 'silver', 'xauusd', 'metals', 'mining', 'copper', 'bullion', 'commodities', 'commodity', 'natural resources', 'bauxite', 'lithium'],
+    keywords: ['gold', 'xauusd', 'mcx gold', 'gold bullion', 'bullion', 'metals', 'mining', 'commodities', 'commodity', 'natural resources', 'lithium'],
     images: [
       'https://images.unsplash.com/photo-1610375461246-83df859d849d?w=1200&auto=format&fit=crop&q=80',
       'https://images.rawpixel.com/editor_1024/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDIyLTA0L3drMzM5Nzk5MjAtaW1hZ2Uta3A2Y2luMnAuanBn.jpg',

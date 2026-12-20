@@ -652,6 +652,7 @@ export class MarketService {
 
       const m = data.macro || {};
       if (m.gold?.price) patch('GOLD', m.gold.price, `$${Number(m.gold.price).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`, m.gold.chgPct, m.gold);
+      if (m.silver?.price) patch('SILVER', m.silver.price, `$${Number(m.silver.price).toFixed(2)}`, m.silver.chgPct, m.silver);
       if (m.oil?.price) patch('OIL', m.oil.price, `$${Number(m.oil.price).toFixed(2)}`, m.oil.chgPct, m.oil);
       if (m.brent?.price) patch('BRENT', m.brent.price, `$${Number(m.brent.price).toFixed(2)}`, m.brent.chgPct, m.brent);
       if (m.dxy?.price) patch('DXY', m.dxy.price, Number(m.dxy.price).toFixed(2), m.dxy.chgPct, m.dxy);
