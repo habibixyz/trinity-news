@@ -1,5 +1,61 @@
 [
   {
+    "title": "MCX Gold Drops to ₹1.26 Lakh As Silver Settles Near ₹1.51 Lakh",
+    "desk": "trending",
+    "reason": "Claim figure(s) lack local entity-matched support in source/telemetry: 4.979%",
+    "sourceUrl": "https://www.livemint.com/market/stock-market-news/mcx-gold-rate-at-1-26-lakh-per-10-grams-silver-price-at-1-51-lakh-per-kg-how-to-trade-precious-metals-this-week-11797820207742.html",
+    "heldAt": "2026-12-21T02:56:39.642Z"
+  },
+  {
+    "title": "FAA Whistleblower Flags AI Safety Risks in Air Traffic Control Rollout",
+    "desk": "ai-and-frontier-tech",
+    "reason": "Chief Editor AI pass held story (The draft violates accumulated newsroom lessons by failing to anchor the political and regulatory event to concrete fiscal budget allocations, procurement figures, or market-impact metrics.)",
+    "sourceUrl": "https://techcrunch.com/2026/12/19/faa-whistleblower-says-ai-rollout-is-leaving-air-traffic-controllers-confused-and-frustrated/",
+    "heldAt": "2026-12-21T02:56:52.998Z"
+  },
+  {
+    "title": "Patanjali Foods, Kotak Mahindra, and IndiGo Lead Monday Trading Focus",
+    "desk": "stocks-and-equities",
+    "reason": "Claim figure(s) lack local entity-matched support in source/telemetry: ₹4126.17, ₹150.79",
+    "sourceUrl": "https://www.livemint.com/market/stock-market-news/top-stocks-to-watch-today-patanjali-foods-nse-kotak-mahindra-shares-in-focus-on-monday-dec-21-full-list-here-11797817022807.html",
+    "heldAt": "2026-12-21T02:57:05.888Z"
+  },
+  {
+    "title": "S&P 500 Defies Wars and Rate Hikes as Earnings Estimates Climb",
+    "desk": "stocks-and-equities",
+    "reason": "Chief Editor AI pass held story (Draft lacks mandatory explicit broker notes, valuation multiples, and ticker details required by the desk standard and newsroom rules.)",
+    "sourceUrl": "https://www.fool.com/investing/2026/12/17/wars-fed-hikes-and-3-negative-jobs-reports-couldn-t-stop-s-and-p-500-earnings-estimates-from-rising/",
+    "heldAt": "2026-12-21T02:57:10.330Z"
+  },
+  {
+    "title": "New World Sells $28M Hong Kong Penthouses as Luxury Sector Diverges",
+    "desk": "indian-markets",
+    "reason": "Chief Editor AI pass held story (The draft fails the strict desk standard requiring all Indian Markets & Dalal St desks to anchor stories directly to BSE/NSE moves, RBI/SEBI policy, FII/DII flows, or verified corporate earnings with concrete INR/index benchmarks.)",
+    "sourceUrl": "https://www.livemint.com/companies/new-world-sells-28-million-penthouses-in-hong-kong-luxury-boom-11797813204478.html",
+    "heldAt": "2026-12-21T02:57:20.883Z"
+  },
+  {
+    "title": "Xteink X4 Classic E-Reader Challenges Traditional Pocket Devices",
+    "desk": "private-equity-and-vc",
+    "reason": "Chief Editor AI pass held story (The source text is a basic consumer gadget review lacking any PE/VC fund names, deal sizes, funding stages, or venture capital metrics required by the Private Equity & VC desk standards.)",
+    "sourceUrl": "https://techcrunch.com/2026/12/19/the-xteink-x4-classic-is-a-great-mini-reader-but-its-not-really-distraction-free/",
+    "heldAt": "2026-12-21T02:57:53.246Z"
+  },
+  {
+    "title": "PM Modi Criticizes Congress Over Karnataka Cabinet’s Lack of Women",
+    "desk": "india",
+    "reason": "Chief Editor AI pass held story (The draft violates accumulated newsroom lessons by failing to anchor this regional political event to concrete fiscal budget allocations, state expenditure metrics, or market-impact data.)",
+    "sourceUrl": "https://www.news18.com/videos/breaking-news/pm-modi-slams-congress-over-karnataka-s-all-male-cabinet-not-one-woman-minister-news18-10475905.html",
+    "heldAt": "2026-12-21T02:59:26.065Z"
+  },
+  {
+    "title": "Delhi EV Sales Surge 51.8% in 2026 Under New Government Policy",
+    "desk": "auto",
+    "reason": "Chief Editor AI pass held story (The raw source text is heavily corrupted with broken string fragments ('backed by a planned and valid until March 31, 2030'), leading to unverified policy details and incomplete data points that violate Trinity9 financial standards.)",
+    "sourceUrl": "https://www.news18.com/auto/delhis-ev-boom-1-08-lakh-electric-vehicles-registered-in-2026-sales-jump-51-8-supercharged-by-new-govt-policy-ws-lrt-10475046.html",
+    "heldAt": "2026-12-21T03:00:00.328Z"
+  },
+  {
     "title": "Anthropic Restricts AI Research Capabilities in Upcoming Opus Model",
     "desk": "ai-and-frontier-tech",
     "reason": "Chief Editor AI pass held story (The draft fails our strict desk standard requiring explicit fiscal budget allocations or market-impact metrics to anchor regional political or security claims (such as China competition), and lacks proprietary transactional deal figures or hardware capex data.)",
@@ -292,61 +348,5 @@
     "reason": "Thin body (239 words < 250 minimum)",
     "sourceUrl": "https://www.marketwatch.com/story/bond-investors-arent-getting-paid-enough-for-deficit-risks-and-the-ai-debt-market-is-shaky-warns-the-founder-of-a-21-billion-hedge-fund-4b7120b9?mod=mw_rss_topstories",
     "heldAt": "2026-12-17T12:00:25.297Z"
-  },
-  {
-    "title": "Amazon CEO Andy Jassy Sets Trillion-Dollar Sights on AWS",
-    "desk": "trending",
-    "reason": "Thin body (192 words < 250 minimum)",
-    "sourceUrl": "https://www.marketwatch.com/story/amazons-ceo-says-aws-can-become-a-1-trillion-business-if-it-can-stomach-a-220-billion-bill-first-5507d5e1?mod=mw_rss_topstories",
-    "heldAt": "2026-12-17T12:00:31.570Z"
-  },
-  {
-    "title": "OpenAI Unveils 'Skydive' Voice and Screen Control Feature for macOS",
-    "desk": "ai-and-frontier-tech",
-    "reason": "Thin body (226 words < 250 minimum)",
-    "sourceUrl": "https://www.theverge.com/ai-artificial-intelligence/1056919/chatgpt-skydive-voice-control-hands-on",
-    "heldAt": "2026-12-17T12:00:50.415Z"
-  },
-  {
-    "title": "360 ONE Capital Initiates Coverage on Indian Brokerage Stocks With 23% Upside",
-    "desk": "stocks-and-equities",
-    "reason": "Thin body (239 words < 250 minimum)",
-    "sourceUrl": "https://www.livemint.com/market/stock-market-news/groww-motilal-oswal-and-angel-one-shares-360-one-capital-sees-up-to-23-returns-in-broking-stocks-right-time-to-buy-11797503829195.html",
-    "heldAt": "2026-12-17T12:01:33.181Z"
-  },
-  {
-    "title": "Federal Reserve Releases December FOMC Economic Projections",
-    "desk": "macro-and-banking",
-    "reason": "Chief Editor AI pass held story (The draft relies on thin source material and uses slightly vague forward-looking language in the final section, which violates newsroom rules against generic filler.)",
-    "sourceUrl": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209b.htm",
-    "heldAt": "2026-12-17T12:02:02.729Z"
-  },
-  {
-    "title": "Sahara Refund: SC Approves ₹5,000 Cr & Extends Deadline to 2027",
-    "desk": "indian-markets",
-    "reason": "Claim figure(s) lack local entity-matched support in source/telemetry: ₹9718",
-    "sourceUrl": "https://www.livemint.com/money/sahara-refund-status-waiting-for-your-money-good-news-rs-5-000-cr-more-approved-deadline-extended-to-december-2027-11797506048204.html",
-    "heldAt": "2026-12-17T12:02:21.363Z"
-  },
-  {
-    "title": "Woman Wins Insurance Claim Using ChatGPT After Rejection",
-    "desk": "indian-markets",
-    "reason": "Chief Editor AI pass held story (Desk standard requires anchoring to BSE/NSE moves, RBI/SEBI policy, FII/DII flows, or corporate earnings with concrete benchmarks; this foreign human-interest litigation story fails to meet the mandated financial desk scope.)",
-    "sourceUrl": "https://www.livemint.com/money/womans-breast-reduction-surgery-claim-rejected-by-insurance-firm-she-uses-chatgpt-to-win-rs-3-34-lakh-11797503939546.html",
-    "heldAt": "2026-12-17T12:02:29.559Z"
-  },
-  {
-    "title": "Iran Uses Billions in Gold to Bypass US Stranglehold",
-    "desk": "global-trade",
-    "reason": "Thin body (236 words < 250 minimum)",
-    "sourceUrl": "https://www.nytimes.com/2026/12/17/world/middleeast/iran-gold-economy-trade-war-us-sanctions.html",
-    "heldAt": "2026-12-17T12:03:40.760Z"
-  },
-  {
-    "title": "ECB Selects 'Rivers and Birds' Design for Next Euro Banknote Series",
-    "desk": "policy-and-ratecuts",
-    "reason": "Thin body (248 words < 250 minimum)",
-    "sourceUrl": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261214~b573aaf2f2.en.html",
-    "heldAt": "2026-12-17T12:04:01.819Z"
   }
 ]

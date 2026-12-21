@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-20T20:52:13.820Z",
-  "count": 13,
+  "updatedAt": "2026-12-21T02:56:02.668Z",
+  "count": 12,
   "anomalies": [
     {
       "symbol": "ANT",
@@ -13,7 +13,7 @@
       "priceFormatted": "$155.07",
       "severity": "HIGH",
       "note": "Anthropic, PBC (NASDAQ) moved +12.78%",
-      "detectedAt": "2026-12-20T20:52:13.820Z"
+      "detectedAt": "2026-12-21T02:56:02.668Z"
     },
     {
       "symbol": "APP",
@@ -26,7 +26,20 @@
       "priceFormatted": "$491.71",
       "severity": "HIGH",
       "note": "Applovin Corporation (NASDAQ) moved +9.25%",
-      "detectedAt": "2026-12-20T20:52:13.820Z"
+      "detectedAt": "2026-12-21T02:56:02.668Z"
+    },
+    {
+      "symbol": "CRYPTO_TOTAL",
+      "name": "Total Crypto Market Cap",
+      "assetClass": "Crypto",
+      "deskSlug": "crypto-and-digital-assets",
+      "direction": "DROP",
+      "changePct": -6.72,
+      "changeFormatted": "-6.72%",
+      "priceFormatted": "$1.70T",
+      "severity": "MODERATE",
+      "note": "Total Crypto Market Cap moved -6.72%",
+      "detectedAt": "2026-12-21T02:56:02.668Z"
     },
     {
       "symbol": "MU",
@@ -39,7 +52,7 @@
       "priceFormatted": "$806.37",
       "severity": "MODERATE",
       "note": "Micron Technology, Inc. (NASDAQ) moved -6.22%",
-      "detectedAt": "2026-12-20T20:52:13.820Z"
+      "detectedAt": "2026-12-21T02:56:02.668Z"
     },
     {
       "symbol": "CRWD",
@@ -52,7 +65,7 @@
       "priceFormatted": "$255.14",
       "severity": "MODERATE",
       "note": "CrowdStrike Holdings, Inc. (NASDAQ) moved +5.82%",
-      "detectedAt": "2026-12-20T20:52:13.820Z"
+      "detectedAt": "2026-12-21T02:56:02.668Z"
     },
     {
       "symbol": "TMUS",
@@ -65,7 +78,7 @@
       "priceFormatted": "$164.96",
       "severity": "MODERATE",
       "note": "T-Mobile US, Inc. (NASDAQ) moved +5.42%",
-      "detectedAt": "2026-12-20T20:52:13.820Z"
+      "detectedAt": "2026-12-21T02:56:02.668Z"
     },
     {
       "symbol": "PLTR",
@@ -78,20 +91,7 @@
       "priceFormatted": "$204.26",
       "severity": "MODERATE",
       "note": "Palantir Technologies Inc. (NASDAQ) moved +4.86%",
-      "detectedAt": "2026-12-20T20:52:13.820Z"
-    },
-    {
-      "symbol": "CRYPTO_TOTAL",
-      "name": "Total Crypto Market Cap",
-      "assetClass": "Crypto",
-      "deskSlug": "crypto-and-digital-assets",
-      "direction": "DROP",
-      "changePct": -4.79,
-      "changeFormatted": "-4.79%",
-      "priceFormatted": "$1.73T",
-      "severity": "MODERATE",
-      "note": "Total Crypto Market Cap moved -4.79%",
-      "detectedAt": "2026-12-20T20:52:13.820Z"
+      "detectedAt": "2026-12-21T02:56:02.668Z"
     },
     {
       "symbol": "PANW",
@@ -104,7 +104,7 @@
       "priceFormatted": "$487.45",
       "severity": "MODERATE",
       "note": "Palo Alto Networks, Inc. (NASDAQ) moved +4.61%",
-      "detectedAt": "2026-12-20T20:52:13.820Z"
+      "detectedAt": "2026-12-21T02:56:02.668Z"
     },
     {
       "symbol": "TSLA",
@@ -117,7 +117,7 @@
       "priceFormatted": "$393.33",
       "severity": "MODERATE",
       "note": "Tesla, Inc. (NASDAQ) moved +4.60%",
-      "detectedAt": "2026-12-20T20:52:13.820Z"
+      "detectedAt": "2026-12-21T02:56:02.668Z"
     },
     {
       "symbol": "CSCO",
@@ -130,7 +130,7 @@
       "priceFormatted": "$130.97",
       "severity": "MODERATE",
       "note": "Cisco Systems, Inc. (NASDAQ) moved +4.59%",
-      "detectedAt": "2026-12-20T20:52:13.820Z"
+      "detectedAt": "2026-12-21T02:56:02.668Z"
     },
     {
       "symbol": "NVO",
@@ -143,7 +143,7 @@
       "priceFormatted": "$38.49",
       "severity": "MODERATE",
       "note": "Novo Nordisk A/S (NYSE) moved -4.28%",
-      "detectedAt": "2026-12-20T20:52:13.820Z"
+      "detectedAt": "2026-12-21T02:56:02.668Z"
     },
     {
       "symbol": "^IXIC",
@@ -156,20 +156,7 @@
       "priceFormatted": "24,888.18",
       "severity": "MODERATE",
       "note": "Nasdaq Composite benchmark swung +1.92%",
-      "detectedAt": "2026-12-20T20:52:13.820Z"
-    },
-    {
-      "symbol": "GOLD",
-      "name": "Spot / COMEX Gold",
-      "assetClass": "Commodity",
-      "deskSlug": "energy-and-commodities",
-      "direction": "DROP",
-      "changePct": -1.52,
-      "changeFormatted": "-1.52%",
-      "priceFormatted": "$3,677.9",
-      "severity": "MODERATE",
-      "note": "Spot / COMEX Gold moved -1.52%",
-      "detectedAt": "2026-12-20T20:52:13.820Z"
+      "detectedAt": "2026-12-21T02:56:02.668Z"
     }
   ]
 }
