@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-21T03:00:24.134Z",
+  "generatedAt": "2026-12-21T13:45:20.674Z",
   "formattedDate": "Monday, December 21, 2026",
-  "articleCount": 939,
-  "newArticlesAdded": 8,
-  "trendingCount": 465,
+  "articleCount": 943,
+  "newArticlesAdded": 4,
+  "trendingCount": 469,
   "desks": [
     {
       "desk": "Trending & Market Movers",
@@ -15,7 +15,7 @@
     },
     {
       "desk": "Stocks & Equities",
-      "count": 0
+      "count": 2
     },
     {
       "desk": "Macro & Banking",
@@ -23,11 +23,11 @@
     },
     {
       "desk": "Indian Markets & Dalal St",
-      "count": 1
+      "count": 0
     },
     {
       "desk": "Crypto & Digital Assets",
-      "count": 2
+      "count": 0
     },
     {
       "desk": "Energy & Critical Commodities",
@@ -59,11 +59,11 @@
     },
     {
       "desk": "World & Politics",
-      "count": 1
+      "count": 0
     },
     {
       "desk": "Cricket & Sports",
-      "count": 1
+      "count": 0
     },
     {
       "desk": "Auto & Mobility",
@@ -71,16 +71,16 @@
     },
     {
       "desk": "Education & Careers",
-      "count": 1
+      "count": 0
     }
   ],
   "geminiTrace": {
-    "callsUsed": 40,
+    "callsUsed": 19,
     "maxCallsCap": 65,
-    "successes": 33,
-    "quotaHits": 0,
-    "skippedByCap": 0,
-    "hardQuotaStop": false
+    "successes": 10,
+    "quotaHits": 4,
+    "skippedByCap": 13,
+    "hardQuotaStop": true
   },
   "generator": "TRINITY Autonomous Real-World Ingestion & Synthesis Engine v3.0"
 }

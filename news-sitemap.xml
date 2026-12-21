@@ -2,6 +2,50 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://www.trinity9.online/news/china-vows-retaliation-as-us-weighs-strict-ai-chip-export-laws.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-21T13:12:53.000Z</news:publication_date>
+      <news:title>China Vows Retaliation As US Weighs Strict AI Chip Export Laws</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/voter-pushback-hits-ai-infrastructure-disrupting-260b-in-projects.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-21T12:00:51.000Z</news:publication_date>
+      <news:title>Voter Pushback Hits AI Infrastructure, Disrupting $260B in Projects</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/belrise-industries-surges-156-on-900-crore-aercal-acquisition.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-21T13:44:32.380Z</news:publication_date>
+      <news:title>Belrise Industries Surges 15.6% on ₹900 Crore Aercal Acquisition</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/cellecor-gadgets-jumps-5-on-fan-sales-surge-despite-weak-dalal-street.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-21T13:44:32.381Z</news:publication_date>
+      <news:title>Cellecor Gadgets Jumps 5% on Fan Sales Surge Despite Weak Dalal Street</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://www.trinity9.online/news/indias-astrology-apps-eclipse-dating-apps-driven-by-ai-growth.html</loc>
     <news:news>
       <news:publication>
@@ -461,39 +505,6 @@
       </news:publication>
       <news:publication_date>2026-12-19T16:14:50.512Z</news:publication_date>
       <news:title>NTA Confirms No UGC NET Paper Leak After Telegram Fraud Attempt</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/micron-q1fy27-results-dividend-36b-buyback-and-guidance.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-19T11:10:26.969Z</news:publication_date>
-      <news:title>Micron Q1FY27 Results: Dividend, $36B Buyback, And Guidance</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/indian-oil-dividend-meeting-next-week-psu-stock-return-and-payout-history.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-19T11:10:26.971Z</news:publication_date>
-      <news:title>Indian Oil Dividend Meeting Next Week: PSU Stock Return and Payout History</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/aurobindo-pharmas-us-arm-acquires-70-stake-in-lightning-intermediate.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-19T11:10:54.471Z</news:publication_date>
-      <news:title>Aurobindo Pharma&apos;s US Arm Acquires 70% Stake in Lightning Intermediate</news:title>
     </news:news>
   </url>
 </urlset>

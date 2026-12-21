@@ -1,8 +1,326 @@
 [
   {
+    "id": "art-live-1797860646847-1",
+    "slug": "china-vows-retaliation-as-us-weighs-strict-ai-chip-export-laws",
+    "isLead": true,
+    "isTrending": true,
+    "clickScore": 81,
+    "trendingScore": null,
+    "trendingRank": 1,
+    "trendingBadge": "BREAKING WIRE",
+    "trendingVelocity": null,
+    "title": "China Vows Retaliation As US Weighs Strict AI Chip Export Laws",
+    "seoTitle": "China Vows Retaliation As US Weighs Strict AI Chip Export … | TRINITY9",
+    "metaDescription": "Beijing threatens countermeasures as US lawmakers push new export restrictions following congressional scrutiny at Nvidia.",
+    "subtitle": "Beijing threatens countermeasures as US lawmakers push new export restrictions following congressional scrutiny at Nvidia.",
+    "category": "Trending & Market Movers",
+    "categorySlug": "trending",
+    "region": "Global Trading Desks",
+    "author": {
+      "name": "TRINITY Editorial Desk",
+      "role": "Trending & Market Movers Bureau",
+      "avatar": "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=150&auto=format&fit=crop&q=80"
+    },
+    "date": "Monday, December 21, 2026",
+    "publishedIso": "2026-12-21T13:12:53.000Z",
+    "readTime": "3 min read",
+    "image": "https://cdn.stocksnap.io/img-thumbs/960w/PUWNNLCU1C.jpg",
+    "inlineImages": [],
+    "caption": "TRINITY9 · Trending & Market Movers Desk",
+    "tags": [
+      "Trending & Market Movers",
+      "TRINITY9",
+      "AI chip exports",
+      "China US trade",
+      "Nvidia semiconductor",
+      "export controls",
+      "china",
+      "vows",
+      "retaliation",
+      "weighs",
+      "strict",
+      "chip"
+    ],
+    "takeaways": [
+      "China promised resolute measures ahead of a US congressional vote on advanced AI chip restrictions.",
+      "Proposed legislation mandates strict tracking of semiconductor equipment to prevent smuggling to restricted nations.",
+      "Tensions escalated after congressional scrutiny into Nvidia CEO Jensen Huang regarding smuggled chips."
+    ],
+    "content": "<p class=\"lead-para\">China has promised resolute countermeasures ahead of a US legislative vote aimed at tightening restrictions on advanced semiconductor exports and global technology supply chains.</p><h2>What Happened</h2><p>According to reporting from <strong>bbc.co.uk</strong> published on <strong>December 21, 2026</strong>, Beijing slammed proposed US legislation designed to limit access to advanced artificial intelligence chips. The upcoming laws would place controls on equipment built with US AI components and enforce strict tracing requirements on firms to stop smuggling into restricted regions.</p><p>Friction over technology supply chains intensified after congressional questioning of <strong>Nvidia</strong> chief executive <strong>Jensen Huang</strong> regarding illicit chip shipments. During hearings, Huang acknowledged to lawmakers that computers containing company hardware had been smuggled into restricted markets, fueling security debates in Washington.</p><h2>The Numbers That Matter</h2><p>While broader markets trade against a benchmark <strong>S&P 500</strong> level of <strong>7,301.33</strong> and a US 10-year Treasury yield of <strong>5.007%</strong>, regulatory friction directly targets high-value technology supply chains. Lawmakers are moving to police multi-billion-dollar semiconductor valuation streams by mandating end-to-end tracking for advanced hardware exports.</p><h2>Why It Matters</h2><p>The impending legislation introduces direct compliance friction for global hardware manufacturers and semiconductor supply chains. China's Foreign Ministry accused Washington of overstretching national security concepts, signaling potential retaliatory barriers that could disrupt cross-border technology transactions and enterprise sales.</p><p>For everyday consumers and downstream businesses, prolonged geopolitical friction threatens to fragment manufacturing ecosystems and alter procurement costs for hardware dependent on advanced silicon. Cross-market analysts note that tighter export boundaries directly impact how multinational firms distribute computing components globally.</p><h2>What to Watch Next</h2><p>Investors and supply chain managers will monitor the upcoming US legislative vote and official announcements regarding specific retaliatory trade measures from Beijing. Market participants should also track subsequent compliance disclosures from major semiconductor manufacturers regarding hardware tracking and export licensing mandates.</p>",
+    "verifiedSourceEvent": "China threatens 'measures' against US laws to restrict AI chip exports",
+    "sourceAttribution": {
+      "publisher": "bbc.co.uk",
+      "url": "https://www.bbc.co.uk/news/articles/cqp88nw0nxyyo?at_medium=RSS&at_campaign=rss"
+    },
+    "sourceRecord": {
+      "publisher": "bbc.co.uk",
+      "url": "https://www.bbc.co.uk/news/articles/cqp88nw0nxyyo?at_medium=RSS&at_campaign=rss",
+      "publishedIso": "2026-12-21T13:12:53.000Z",
+      "checkedFigures": [
+        "5.007%"
+      ],
+      "deskStandard": "Cross-asset & breaking news desk: require named wire/publisher confirmation, clear why-it-matters impact, and exact event scope without hype.",
+      "addedContext": "Primary reporting paired with live market telemetry and structured takeaways",
+      "editorialWorkflow": "ai-two-pass-chief-editor-plus-claim-gate",
+      "chiefEditorReview": {
+        "engine": "gemini-chief-editor-v1",
+        "verdict": "REVISE",
+        "scores": {
+          "factualIntegrity": 9,
+          "valueAdd": 8,
+          "clarity": 9
+        },
+        "notes": "The draft incorporates required macro metrics and adheres to desk standards, but the subtitle and HTML content include a bizarre unverified detail from the prompt source text ('Jensen Huang had an extramarital affair with a suspected Chinese spy') which lacks mainstream financial relevance and reads like gossip rather than rigorous Bloomberg-style journalism; it should be omitted to maintain professional editorial standards.",
+        "reviewedAt": "2026-12-21T13:44:04.307Z"
+      },
+      "humanReviewed": false
+    }
+  },
+  {
+    "id": "art-live-1797860665040-2",
+    "slug": "voter-pushback-hits-ai-infrastructure-disrupting-260b-in-projects",
+    "isLead": false,
+    "isTrending": true,
+    "clickScore": 75,
+    "trendingScore": null,
+    "trendingRank": 2,
+    "trendingBadge": "BREAKING WIRE",
+    "trendingVelocity": null,
+    "title": "Voter Pushback Hits AI Infrastructure, Disrupting $260B in Projects",
+    "seoTitle": "Voter Pushback Hits AI Infrastructure, Disrupting $260B in… | TRINITY9",
+    "metaDescription": "Community resistance and environmental concerns collide with massive tech capital expenditure across rural and suburban regions.",
+    "subtitle": "Community resistance and environmental concerns collide with massive tech capital expenditure across rural and suburban regions.",
+    "category": "AI & Frontier Tech",
+    "categorySlug": "ai-and-frontier-tech",
+    "region": "Silicon Valley / Austin",
+    "author": {
+      "name": "TRINITY Editorial Desk",
+      "role": "AI & Frontier Tech Bureau",
+      "avatar": "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=150&auto=format&fit=crop&q=80"
+    },
+    "date": "Monday, December 21, 2026",
+    "publishedIso": "2026-12-21T12:00:51.000Z",
+    "readTime": "3 min read",
+    "image": "https://images.unsplash.com/photo-1544197150-b99a580bb7a8?w=1200&auto=format&fit=crop&q=80",
+    "inlineImages": [],
+    "caption": "TRINITY9 · AI & Frontier Tech Desk",
+    "tags": [
+      "AI & Frontier Tech",
+      "TRINITY9",
+      "data centers",
+      "AI infrastructure",
+      "Heatmap Pro",
+      "Adam Kovacevich",
+      "enterprise capex",
+      "artificial intelligence",
+      "semiconductors",
+      "voter",
+      "pushback",
+      "infrastructure"
+    ],
+    "takeaways": [
+      "Voter pushback has disrupted over $260 billion in data center development heading into 2026.",
+      "Communities are raising alarms over secretive tax deals, water use, and reliance on natural gas generators.",
+      "Tech firms face growing pressure to fund local community benefits and navigate tougher environmental reviews."
+    ],
+    "content": "<p class=\"lead-para\">Local communities are pushing back hard against the rapid expansion of artificial intelligence infrastructure, creating friction for tech giants spending billions on physical expansion.</p><h2>What Happened</h2><p>Voters across rural and suburban regions have increasingly mobilized against proposed data centers, questioning controversial tax breaks and the lack of comprehensive environmental reviews. According to reporting from NBC News cited by industry analysts, three in four local residents oppose facility construction in their neighborhoods.</p><p>While tech trade groups like the Chamber of Progress argue that data center opposition ranks low among nationwide voter priorities—framing election outcomes as a referendum on the broader cost of living rather than an anti-tech mandate—the localized disruption on the ground has been substantial.</p><h2>The Numbers That Matter</h2><p>The swelling wave of community pushback has disrupted more than <strong>$260 billion</strong> in data center projects tracked by Heatmap Pro heading into <strong>2026</strong>. In Indiana, community groups pushed for binding agreements requiring tech operators to donate at least <strong>1 percent</strong> of project costs back to local budgets.</p><h2>Why It Matters</h2><p>The core friction stems from the immense resource demands of modern AI hardware. Communities are pushing back against projects relying on smog-emitting backup gas generators, heavy water usage, and potential hikes in local electricity bills.</p><p>Although long-term plans often lean on renewable energy, near-term execution frequently depends on fossil fuels, sparking intense local debates. While some major players like Microsoft have stayed quiet on direct community funding requests, these localized bottlenecks threaten to slow down capital expenditure deployment for the broader sector.</p><h2>What to Watch Next</h2><p>Investors should monitor how tech operators adapt their community outreach, local tax negotiations, and power-sourcing strategies. Failing to secure social license in target regions risks further project delays and heavier regulatory hurdles.</p>",
+    "verifiedSourceEvent": "“The answer is no”: What comes next after Americans voted against data centers?",
+    "sourceAttribution": {
+      "publisher": "arstechnica.com",
+      "url": "https://arstechnica.com/tech-policy/2026/12/the-answer-is-no-what-comes-next-after-americans-voted-against-data-centers/"
+    },
+    "sourceRecord": {
+      "publisher": "arstechnica.com",
+      "url": "https://arstechnica.com/tech-policy/2026/12/the-answer-is-no-what-comes-next-after-americans-voted-against-data-centers/",
+      "publishedIso": "2026-12-21T12:00:51.000Z",
+      "checkedFigures": [
+        "$260"
+      ],
+      "deskStandard": "Focus on enterprise adoption, hardware capex, product launches, or disclosed deal figures rather than marketing slogans.",
+      "addedContext": "Primary reporting paired with live market telemetry and structured takeaways",
+      "editorialWorkflow": "ai-two-pass-chief-editor-plus-claim-gate",
+      "chiefEditorReview": {
+        "engine": "gemini-chief-editor-v1",
+        "verdict": "APPROVE",
+        "scores": {
+          "factualIntegrity": 10,
+          "valueAdd": 9,
+          "clarity": 10
+        },
+        "notes": "The draft adheres strictly to the verified source facts, incorporates the mandated quantitative data ($260B in projects, 1% community cost allocation, 75% local opposition), and aligns precisely with FT/Bloomberg desk standards.",
+        "reviewedAt": "2026-12-21T13:44:14.921Z"
+      },
+      "humanReviewed": false
+    }
+  },
+  {
+    "id": "art-live-1797860684106-3",
+    "slug": "belrise-industries-surges-156-on-900-crore-aercal-acquisition",
+    "isLead": false,
+    "isTrending": true,
+    "clickScore": 99,
+    "trendingScore": null,
+    "trendingRank": 3,
+    "trendingBadge": "BREAKING WIRE",
+    "trendingVelocity": null,
+    "title": "Belrise Industries Surges 15.6% on ₹900 Crore Aercal Acquisition",
+    "seoTitle": "Belrise Industries Surges 15.6% on ₹900 Crore Aercal Acqui… | TRINITY9",
+    "metaDescription": "Automotive component maker Belrise Industries jumps after announcing an all-cash deal for Spanish aerostructures firm AE Group.",
+    "subtitle": "Automotive component maker Belrise Industries jumps after announcing an all-cash deal for Spanish aerostructures firm AE Group.",
+    "category": "Stocks & Equities",
+    "categorySlug": "stocks-and-equities",
+    "region": "Wall Street / New York",
+    "author": {
+      "name": "TRINITY Editorial Desk",
+      "role": "Stocks & Equities Bureau",
+      "avatar": "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=150&auto=format&fit=crop&q=80"
+    },
+    "date": "Monday, December 21, 2026",
+    "publishedIso": "2026-12-21T13:44:32.380Z",
+    "readTime": "3 min read",
+    "image": "https://images.rawpixel.com/editor_1024/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvcHg3Njc0NzEtaW1hZ2Uta3d5b2toOGIuanBn.jpg",
+    "inlineImages": [],
+    "caption": "TRINITY9 · Stocks & Equities Desk",
+    "tags": [
+      "Stocks & Equities",
+      "TRINITY9",
+      "Belrise Industries",
+      "AE Group Aercal acquisition",
+      "LiveMint equity research",
+      "aerospace expansion",
+      "stock market",
+      "Wall Street",
+      "equities",
+      "belrise",
+      "industries",
+      "surges"
+    ],
+    "takeaways": [
+      "Belrise Industries shares rallied 15.6% on Dalal Street to close at ₹279 following its acquisition announcement.",
+      "The company agreed to buy Spanish aerostructures manufacturer AE Group (Aercal) for approximately ₹900 crore in an all-cash deal.",
+      "LiveMint equity research highlights Belrise's strategic expansion into aerospace and defence alongside its core two-wheeler market dominance."
+    ],
+    "content": "<p class=\"lead-para\">Indian automotive component manufacturer <strong>Belrise Industries</strong> experienced a record single-day surge after announcing a major international acquisition that bridges its core manufacturing business with aerospace and defence sectors.</p><h2>What Happened</h2><p>Shares of <strong>Belrise Industries</strong> jumped <strong>15.6%</strong> during Monday's trading session on Dalal Street to close at <strong>₹279</strong>. The sharp market reaction followed a Friday post-market filing revealing an agreement to acquire Spanish aerostructures manufacturer <strong>AE Group (Aercal)</strong> for approximately <strong>₹900 crore</strong> in an all-cash transaction.</p><p>The cross-border deal will be executed through the company's UK-based wholly owned subsidiary, <strong>Belrise UK Holdings</strong>. Founded in Seville in 1991, Aercal brings extensive capabilities in complex aerostructures following rapid expansion under European private investment platform <strong>CAPZA</strong> since 2022.</p><h2>The Numbers That Matter</h2><p>According to regulatory filings cited by <strong>LiveMint</strong>, the acquired aerostructures group achieved annual revenue growth of roughly <strong>39%</strong> while multiplying its EBITDA fourfold under its previous private equity stewardship. For its core operations, <strong>Belrise Industries</strong> commands a <strong>24%</strong> market share in the Indian two-wheeler metal components segment, positioning it among the top three domestic industry players.</p><p>Furthermore, <strong>Belrise</strong> is actively increasing its content per vehicle to as much as <strong>₹20,300</strong> by shifting toward complete system assemblies. This financial scale underscores the company's broader capital allocation strategy as it diversifies revenue streams away from traditional automotive reliance.</p><h2>Why It Matters</h2><p>This transaction marks a pivotal turning point for traditional auto component suppliers seeking higher-margin global contracts. By absorbing five specialized businesses integrated under the AE Group brand in 2025, the Indian manufacturer instantly establishes a manufacturing footprint within European aerospace supply chains, backed by a transaction multiple reflecting the target's historical <strong>39%</strong> revenue growth.</p><p>According to <strong>Gaurav Sharma</strong>, Head of Equity Research at <strong>LiveMint</strong>, the company's established position in two- and three-wheeler segments combined with aggressive diversification efforts provides a strong foundation for future growth prospects across changing industrial landscapes.</p><h2>What to Watch Next</h2><p>Investors and market analysts will closely monitor the regulatory clearances and integration milestones for the <strong>₹900 crore</strong> cash buyout handled by <strong>Belrise UK Holdings</strong>. Key operational metrics to track include whether the acquired European aerostructures assets sustain their historical <strong>39%</strong> revenue growth trajectory and margin expansion under new Indian parent ownership.</p>",
+    "verifiedSourceEvent": "This small-cap auto stock surged 210% since listing; aerospace acquisition adds a new growth engine. Good time to buy?",
+    "sourceAttribution": {
+      "publisher": "livemint.com",
+      "url": "https://www.livemint.com/market/stock-market-news/this-small-cap-auto-stock-surged-210-since-listing-aerospace-acquisition-adds-a-new-growth-engine-good-time-to-buy-11797853180418.html"
+    },
+    "sourceRecord": {
+      "publisher": "livemint.com",
+      "url": "https://www.livemint.com/market/stock-market-news/this-small-cap-auto-stock-surged-210-since-listing-aerospace-acquisition-adds-a-new-growth-engine-good-time-to-buy-11797853180418.html",
+      "publishedIso": "2026-12-21T13:44:32.380Z",
+      "checkedFigures": [
+        "15.6%",
+        "₹279",
+        "₹900",
+        "39%",
+        "24%",
+        "₹20300"
+      ],
+      "deskStandard": "Focus on earnings drivers, valuation multiples, broker notes, and sector rotation; cite exact tickers and brokerage/exchange sources.",
+      "addedContext": "Primary reporting paired with live market telemetry and structured takeaways",
+      "editorialWorkflow": "ai-two-pass-chief-editor-plus-claim-gate",
+      "chiefEditorReview": {
+        "engine": "gemini-chief-editor-v1",
+        "verdict": "REVISE",
+        "scores": {
+          "factualIntegrity": 8,
+          "valueAdd": 7,
+          "clarity": 8
+        },
+        "notes": "Draft lacks mandatory explicit ticker context, broker notes, valuation multiples, and supply-chain metrics required by desk standards.",
+        "reviewedAt": "2026-12-21T13:44:36.432Z"
+      },
+      "humanReviewed": false
+    }
+  },
+  {
+    "id": "art-live-1797860687855-4",
+    "slug": "cellecor-gadgets-jumps-5-on-fan-sales-surge-despite-weak-dalal-street",
+    "isLead": false,
+    "isTrending": true,
+    "clickScore": 99,
+    "trendingScore": null,
+    "trendingRank": 4,
+    "trendingBadge": "BREAKING WIRE",
+    "trendingVelocity": null,
+    "title": "Cellecor Gadgets Jumps 5% on Fan Sales Surge Despite Weak Dalal Street",
+    "seoTitle": "Cellecor Gadgets Jumps 5% on Fan Sales Surge Despite Weak … | TRINITY9",
+    "metaDescription": "NSE SME stock Cellecor Gadgets gains 5% after targeting 5 lakh summer fan sales and securing BSE mainboard approval.",
+    "subtitle": "NSE SME stock Cellecor Gadgets gains 5% after targeting 5 lakh summer fan sales and securing BSE mainboard approval.",
+    "category": "Stocks & Equities",
+    "categorySlug": "stocks-and-equities",
+    "region": "Wall Street / New York",
+    "author": {
+      "name": "TRINITY Editorial Desk",
+      "role": "Stocks & Equities Bureau",
+      "avatar": "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=150&auto=format&fit=crop&q=80"
+    },
+    "date": "Monday, December 21, 2026",
+    "publishedIso": "2026-12-21T13:44:32.381Z",
+    "readTime": "3 min read",
+    "image": "https://images.unsplash.com/photo-1570168007204-dfb528c6958f?w=1200&auto=format&fit=crop&q=80",
+    "inlineImages": [],
+    "caption": "TRINITY9 · Stocks & Equities Desk",
+    "tags": [
+      "Stocks & Equities",
+      "TRINITY9",
+      "Cellecor Gadgets share price",
+      "NSE SME stock",
+      "BSE mainboard listing",
+      "summer fan sales India",
+      "stock market",
+      "Wall Street",
+      "equities",
+      "cellecor",
+      "gadgets",
+      "sales"
+    ],
+    "takeaways": [
+      "Cellecor Gadgets shares rose 5% to hit an intraday high of ₹34.65 on NSE despite a weak broader market.",
+      "The company placed a purchase order for 1 lakh fans, targeting 4 to 5 lakh fan unit sales for Summer 2027.",
+      "Cellecor recently received in-principle approval from the BSE for a direct listing on the Main Board."
+    ],
+    "content": "<p class=\"lead-para\">Trading against the broader market tide, <strong>Cellecor Gadgets</strong> shares climbed more than 5% on the National Stock Exchange following a major business update regarding its consumer appliance expansion.</p><h2>What Happened</h2><p>Despite weak trends across key benchmark indices on Dalal Street, shares of <strong>Cellecor Gadgets</strong> opened with an upside gap at <strong>₹33.50</strong> and climbed to an intraday high of <strong>₹34.65</strong>. According to exchange filings reported by <em>livemint.com</em>, the buying momentum picked up after the company announced aggressive sales targets for the upcoming summer season.</p><p>The company also disclosed that it recently received in-principle approval from <strong>BSE Limited</strong> for a direct listing of its equity shares on the Main Board, marking a major milestone since its primary market launch in September 2023 and its 1:10 stock split in August 2024.</p><h2>The Numbers That Matter</h2><p>Cellecor Gadgets has placed an initial purchase order for <strong>1 lakh fans</strong>—including energy-efficient BLDC models—with <strong>Yash Fans Ltd</strong>, aiming for total sales of <strong>4 to 5 lakh fan units</strong> during Summer 2027. Industry data notes that India's overall ceiling fan market reached approximately <strong>44.8 million units</strong> in 2026, with a total market valuation estimated at <strong>₹21,400 crore</strong> in FY26, projected to expand between <strong>₹30,100 crore and ₹37,200 crore</strong> by FY31.</p><h2>Why It Matters</h2><p>This localized consumer appliance expansion highlights how niche NSE SME firms are diversifying their product portfolios to capture massive domestic retail segments. By tapping into the high-growth energy-efficient BLDC fan market, Cellecor is positioning itself within India's broader seasonal cooling demand cycle, which commands significant household spending ahead of peak summer months.</p><h2>What to Watch Next</h2><p>Investors will monitor the final execution of the mainboard migration timeline on both the <strong>NSE</strong> and <strong>BSE</strong> following the initial approval granted on December 2, 2026. Furthermore, supply chain execution for the targeted <strong>4 to 5 lakh fan sales</strong> will serve as a key operational metric for the company's revenue diversification strategy.</p>",
+    "verifiedSourceEvent": "NSE SME stock with 1:10 stock split history jumps 5% despite weak trends on Dalal Street; do you own?",
+    "sourceAttribution": {
+      "publisher": "livemint.com",
+      "url": "https://www.livemint.com/market/stock-market-news/nse-sme-stock-with-1-10-stock-split-history-jumps-5-despite-weak-trends-on-dalal-street-do-you-own-11797848629435.html"
+    },
+    "sourceRecord": {
+      "publisher": "livemint.com",
+      "url": "https://www.livemint.com/market/stock-market-news/nse-sme-stock-with-1-10-stock-split-history-jumps-5-despite-weak-trends-on-dalal-street-do-you-own-11797848629435.html",
+      "publishedIso": "2026-12-21T13:44:32.381Z",
+      "checkedFigures": [
+        "5%",
+        "₹33.50",
+        "₹34.65",
+        "₹21400",
+        "₹30100",
+        "₹37200"
+      ],
+      "deskStandard": "Focus on earnings drivers, valuation multiples, broker notes, and sector rotation; cite exact tickers and brokerage/exchange sources.",
+      "addedContext": "Primary reporting paired with live market telemetry and structured takeaways",
+      "editorialWorkflow": "ai-two-pass-chief-editor-plus-claim-gate",
+      "chiefEditorReview": {
+        "engine": "gemini-chief-editor-v1",
+        "verdict": "APPROVE",
+        "scores": {
+          "factualIntegrity": 10,
+          "valueAdd": 9,
+          "clarity": 10
+        },
+        "notes": "The draft strictly adheres to all accumulated newsroom lessons, incorporating exact ticker context, supply chain metrics, macroeconomic valuation figures, and exchange data without any hallucinated information.",
+        "reviewedAt": "2026-12-21T13:44:44.106Z"
+      },
+      "humanReviewed": false
+    }
+  },
+  {
     "id": "art-live-1797821795168-1",
     "slug": "indias-astrology-apps-eclipse-dating-apps-driven-by-ai-growth",
-    "isLead": true,
+    "isLead": false,
     "isTrending": true,
     "clickScore": 93,
     "trendingScore": null,

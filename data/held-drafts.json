@@ -1,5 +1,12 @@
 [
   {
+    "title": "Why Everyone Sees Themselves in Artificial Intelligence",
+    "desk": "ai-and-frontier-tech",
+    "reason": "Chief Editor AI pass held story (The source material is an opinion/editorial essay lacking hard enterprise adoption metrics, hardware capex figures, or disclosed deal values required by our desk standards.)",
+    "sourceUrl": "https://www.theverge.com/ai-artificial-intelligence/1056947/narcissus-died-you-know",
+    "heldAt": "2026-12-21T13:44:30.656Z"
+  },
+  {
     "title": "MCX Gold Drops to ₹1.26 Lakh As Silver Settles Near ₹1.51 Lakh",
     "desk": "trending",
     "reason": "Claim figure(s) lack local entity-matched support in source/telemetry: 4.979%",
@@ -341,12 +348,5 @@
     "reason": "Claim figure(s) lack local entity-matched support in source/telemetry: 1.1%, 1.4%",
     "sourceUrl": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.mp261217~97b834c192.en.html",
     "heldAt": "2026-12-17T17:50:30.826Z"
-  },
-  {
-    "title": "Bond Market Underprices Deficit and AI Risks, $21B Hedge Fund Founder Warns",
-    "desk": "trending",
-    "reason": "Thin body (239 words < 250 minimum)",
-    "sourceUrl": "https://www.marketwatch.com/story/bond-investors-arent-getting-paid-enough-for-deficit-risks-and-the-ai-debt-market-is-shaky-warns-the-founder-of-a-21-billion-hedge-fund-4b7120b9?mod=mw_rss_topstories",
-    "heldAt": "2026-12-17T12:00:25.297Z"
   }
 ]
