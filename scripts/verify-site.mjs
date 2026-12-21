@@ -100,6 +100,9 @@ assert(
   'app.js privacy route must disclose web beacons, IP addresses, and Google partner-sites policy link'
 );
 assert(mainCss.includes('.crypto-partner-strip') && mainCss.includes('.ticker-explain-toggle'), 'Required mobile CSS classes missing from styles/main.css');
+const reRenderMatch = appJs.match(/reRenderCurrentRoute\(\)\s*\{[\s\S]*?\n  \}/);
+assert(reRenderMatch && !reRenderMatch[0].includes('meta.isTick'), 'reRenderCurrentRoute() must not reference out-of-scope meta parameter');
+assert(appJs.includes(".story-card:not(.skeleton-card)"), 'renderDaily10Cards() must preserve pre-rendered SSR story cards while loading');
 console.log('✓ app.js & main.css core invariants verified');
 
 // 4. Verify live data integrity & static HTML body extraction

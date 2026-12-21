@@ -244,18 +244,6 @@ class TrinityMarketsApp {
    */
   reRenderCurrentRoute() {
     const route = this.state.currentRoute || '';
-    if (!meta.isTick && this.marketService?.latestTelemetry?.updatedAt) {
-      const mLt = this.marketService.latestTelemetry;
-      const curTs = this.state.liveTelemetry?.updatedAt ? new Date(this.state.liveTelemetry.updatedAt).getTime() : 0;
-      const newTs = new Date(mLt.updatedAt).getTime();
-      if (!this.state.liveTelemetry || newTs >= curTs) {
-        this.state.liveTelemetry = mLt;
-      }
-      if (!route || route === 'home') {
-        this.renderRailMarketsPulse();
-        this.renderMarketSnapshot();
-      }
-    }
     if (route.startsWith('article/')) {
       const slug = route.replace('article/', '').split('?')[0];
       this.renderArticleView(slug);
@@ -276,10 +264,13 @@ class TrinityMarketsApp {
    * or triggers fresh 100-article generation pipeline with progress UI.
    */
   async loadGeminiArticles(isBackgroundSync = false) {
-    // 1. First: fetch tiny meta (1.5 KB) to get the live edition version tag, then load lightweight index (~740 KB / ~180 KB gz)
+    // 1. First: fetch tiny meta (1.5 KB) with a tight timeout to get the live edition version tag
     let versionTag = '';
     try {
-      const metaRes = await fetch('./data/daily-edition-meta.json?_t=' + Date.now(), { cache: 'no-store' });
+      const metaRes = await fetch('./data/daily-edition-meta.json?_t=' + Date.now(), {
+        cache: 'no-store',
+        signal: AbortSignal.timeout(4000)
+      });
       if (metaRes.ok) {
         const meta = await metaRes.json();
         if (isBackgroundSync && this._fullEditionLoaded && meta.generatedAt && meta.generatedAt === this.state.lastEditionTimestamp) {
@@ -318,7 +309,9 @@ class TrinityMarketsApp {
     };
 
     try {
-      const idxRes = await fetch(`./data/daily-edition-index.json${cacheSuffix}`);
+      const idxRes = await fetch(`./data/daily-edition-index.json${cacheSuffix}`, {
+        signal: AbortSignal.timeout(8000)
+      });
       if (idxRes.ok) {
         const editionIdx = await idxRes.json();
         if (Array.isArray(editionIdx) && editionIdx.length > 0) {
@@ -331,7 +324,9 @@ class TrinityMarketsApp {
 
     // Fallback: full daily-edition.json if lightweight index is unavailable
     try {
-      const res = await fetch(`./data/daily-edition.json${cacheSuffix}`);
+      const res = await fetch(`./data/daily-edition.json${cacheSuffix}`, {
+        signal: AbortSignal.timeout(10000)
+      });
       if (res.ok) {
         const edition = await res.json();
         if (Array.isArray(edition) && edition.length > 0) {
@@ -2461,14 +2456,18 @@ class TrinityMarketsApp {
       }
     }
 
-    if (this.state.aiArticlesLoading && (!this.state.aiArticles || this.state.aiArticles.length === 0)) {
-      container.innerHTML = this.renderSkeletonCards(6);
-      if (loadMoreWrap) loadMoreWrap.innerHTML = '';
+    const all = this.getAllArticles();
+    const longForm = all.filter(a => !a.isLiveScraped);
+
+    if (this.state.aiArticlesLoading && longForm.length === 0 && (!this.state.aiArticles || this.state.aiArticles.length === 0)) {
+      const hasSsrCards = Boolean(container.querySelector('.story-card:not(.skeleton-card)'));
+      if (!hasSsrCards) {
+        container.innerHTML = this.renderSkeletonCards(6);
+        if (loadMoreWrap) loadMoreWrap.innerHTML = '';
+      }
       return;
     }
 
-    const all = this.getAllArticles();
-    const longForm = all.filter(a => !a.isLiveScraped);
     let items = longForm.length > 0 ? longForm : all;
 
     if (activeFilter === 'trending') {
