@@ -23,7 +23,7 @@ import {
   findTickerBySymbol,
   findPerspectiveBySlugOrId
 } from './newsData.js';
-import { MarketService } from './marketService.js?v=38.8';
+import { MarketService } from './marketService.js?v=39.7';
 import { NewsScraperService } from './newsScraperService.js';
 import { GeminiArticleService } from './geminiArticleService.js';
 import { ChartService } from './chartService.js?v=38.4';
@@ -244,6 +244,18 @@ class TrinityMarketsApp {
    */
   reRenderCurrentRoute() {
     const route = this.state.currentRoute || '';
+    if (!meta.isTick && this.marketService?.latestTelemetry?.updatedAt) {
+      const mLt = this.marketService.latestTelemetry;
+      const curTs = this.state.liveTelemetry?.updatedAt ? new Date(this.state.liveTelemetry.updatedAt).getTime() : 0;
+      const newTs = new Date(mLt.updatedAt).getTime();
+      if (!this.state.liveTelemetry || newTs >= curTs) {
+        this.state.liveTelemetry = mLt;
+      }
+      if (!route || route === 'home') {
+        this.renderRailMarketsPulse();
+        this.renderMarketSnapshot();
+      }
+    }
     if (route.startsWith('article/')) {
       const slug = route.replace('article/', '').split('?')[0];
       this.renderArticleView(slug);
@@ -1583,7 +1595,12 @@ class TrinityMarketsApp {
 
     const rawData = this.marketService ? this.marketService.getMarkets() : MARKET_DATA;
     const lt = this.state.liveTelemetry || this.marketService?.latestTelemetry || null;
-    if (!lt && !this.state.liveTelemetryLoading) {
+    const ltAgeMs = lt?.updatedAt ? (Date.now() - new Date(lt.updatedAt).getTime()) : Infinity;
+    const missingPulseFields = !lt || !lt.updatedAt || !lt.stockFearGreed || !lt.cryptoFearGreed || !lt.nseFlows || !lt.defiFlows;
+    const cooldownElapsed = !this._lastPulseFetchAttemptAt || (Date.now() - this._lastPulseFetchAttemptAt) > 60_000;
+    const needsPulseFetch = (missingPulseFields || ltAgeMs > 300_000) && cooldownElapsed;
+    if (needsPulseFetch && !this.state.liveTelemetryLoading) {
+      this._lastPulseFetchAttemptAt = Date.now();
       this.loadLiveDashboardTelemetry(false);
     }
 
@@ -1611,24 +1628,25 @@ class TrinityMarketsApp {
     const fii = lt?.nseFlows?.fiiNetFormatted;
     const dii = lt?.nseFlows?.diiNetFormatted;
     const stables = lt?.defiFlows?.stablecoinTotalFormatted;
+    const pendingLabel = (this.state.liveTelemetryLoading || needsPulseFetch) ? 'Syncing…' : 'Unavailable';
 
     container.innerHTML = `
       <div class="rail-mood-grid" style="margin-top:0;padding-top:0;border-top:none;margin-bottom:0.65rem;">
         <a href="#/data" class="rail-mood-tile" title="US Equities Fear &amp; Greed Index">
           <span>Stocks Mood</span>
-          <strong class="${(stockFg?.score ?? 50) >= 50 ? 'up' : 'down'}">${stockFg ? `${stockFg.score}/100 · ${this.escapeHtml(stockFg.rating || '')}` : 'Syncing…'}</strong>
+          <strong class="${(stockFg?.score ?? 50) >= 50 ? 'up' : 'down'}">${stockFg ? `${stockFg.score}/100 · ${this.escapeHtml(stockFg.rating || '')}` : pendingLabel}</strong>
         </a>
         <a href="#/data" class="rail-mood-tile" title="Crypto Market Fear &amp; Greed">
           <span>Crypto Mood</span>
-          <strong class="${(cryptoFg?.score ?? 50) >= 50 ? 'up' : 'down'}">${cryptoFg ? `${cryptoFg.score}/100 · ${this.escapeHtml(cryptoFg.rating || '')}` : 'Syncing…'}</strong>
+          <strong class="${(cryptoFg?.score ?? 50) >= 50 ? 'up' : 'down'}">${cryptoFg ? `${cryptoFg.score}/100 · ${this.escapeHtml(cryptoFg.rating || '')}` : pendingLabel}</strong>
         </a>
         <a href="#/data" class="rail-mood-tile" title="Latest Institutional Cash Flow (NSE)">
           <span>FII / DII Cash</span>
-          <strong>${fii ? `${this.escapeHtml(fii)}${dii ? ` / ${this.escapeHtml(dii)}` : ''}` : 'Syncing…'}</strong>
+          <strong>${fii ? `${this.escapeHtml(fii)}${dii ? ` / ${this.escapeHtml(dii)}` : ''}` : pendingLabel}</strong>
         </a>
         <a href="#/data" class="rail-mood-tile" title="DefiLlama Global Stablecoin Liquidity">
           <span>Stablecoins</span>
-          <strong>${stables ? this.escapeHtml(stables) : 'Syncing…'}</strong>
+          <strong>${stables ? this.escapeHtml(stables) : pendingLabel}</strong>
         </a>
       </div>
 
@@ -3649,6 +3667,18 @@ class TrinityMarketsApp {
 
   reRenderAssetOrCharts() {
     const route = this.state.currentRoute || '';
+    if (!meta.isTick && this.marketService?.latestTelemetry?.updatedAt) {
+      const mLt = this.marketService.latestTelemetry;
+      const curTs = this.state.liveTelemetry?.updatedAt ? new Date(this.state.liveTelemetry.updatedAt).getTime() : 0;
+      const newTs = new Date(mLt.updatedAt).getTime();
+      if (!this.state.liveTelemetry || newTs >= curTs) {
+        this.state.liveTelemetry = mLt;
+      }
+      if (!route || route === 'home') {
+        this.renderRailMarketsPulse();
+        this.renderMarketSnapshot();
+      }
+    }
     if (this.isChartsRoute(route) || route === 'terminal') {
       this.renderMarketsView();
     } else if (route.startsWith('ticker/')) {
@@ -6351,6 +6381,7 @@ ${lt.flowNarrative ? `**Today's Global Market Context**: ${lt.flowNarrative}\n` 
   async loadLiveDashboardTelemetry(force = false) {
     if (this.state.liveTelemetryLoading) return;
     this.state.liveTelemetryLoading = true;
+    this._lastPulseFetchAttemptAt = Date.now();
     try {
       let data = null;
       try {
@@ -7636,6 +7667,18 @@ ${lt.flowNarrative ? `**Today's Global Market Context**: ${lt.flowNarrative}\n` 
     }
 
     const route = this.state.currentRoute || '';
+    if (!meta.isTick && this.marketService?.latestTelemetry?.updatedAt) {
+      const mLt = this.marketService.latestTelemetry;
+      const curTs = this.state.liveTelemetry?.updatedAt ? new Date(this.state.liveTelemetry.updatedAt).getTime() : 0;
+      const newTs = new Date(mLt.updatedAt).getTime();
+      if (!this.state.liveTelemetry || newTs >= curTs) {
+        this.state.liveTelemetry = mLt;
+      }
+      if (!route || route === 'home') {
+        this.renderRailMarketsPulse();
+        this.renderMarketSnapshot();
+      }
+    }
     if (route.startsWith('ticker/')) {
       const sym = route.replace('ticker/', '').split('?')[0];
       const updated = data.find(m => m.symbol === sym);

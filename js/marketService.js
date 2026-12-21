@@ -514,6 +514,14 @@ export class MarketService {
           localStorage.setItem('trinity_telemetry_cache_v1', JSON.stringify({
             ts: Date.now(),
             data: {
+              updatedAt: data.updatedAt || null,
+              stockFearGreed: data.stockFearGreed || null,
+              cryptoFearGreed: data.cryptoFearGreed || null,
+              nseFlows: data.nseFlows || null,
+              defiFlows: data.defiFlows || null,
+              cryptoGlobal: data.cryptoGlobal || null,
+              worldEquities: data.worldEquities || null,
+              centralBanks: data.centralBanks || [],
               worldIndices: data.worldIndices || [],
               usEquities: data.usEquities || [],
               top100Equities: data.top100Equities || [],
@@ -530,7 +538,17 @@ export class MarketService {
 
   applyTelemetryData(data) {
     if (!data || data.error) return;
-    this.latestTelemetry = data;
+    const prev = this.latestTelemetry || {};
+    this.latestTelemetry = {
+      ...data,
+      stockFearGreed: data.stockFearGreed ?? prev.stockFearGreed ?? null,
+      cryptoFearGreed: data.cryptoFearGreed ?? prev.cryptoFearGreed ?? null,
+      nseFlows: data.nseFlows ?? prev.nseFlows ?? null,
+      defiFlows: data.defiFlows ?? prev.defiFlows ?? null,
+      cryptoGlobal: data.cryptoGlobal ?? prev.cryptoGlobal ?? null,
+      worldEquities: data.worldEquities ?? prev.worldEquities ?? null,
+      updatedAt: data.updatedAt ?? prev.updatedAt ?? null
+    };
 
       const patch = (sym, rawVal, formattedVal, chgPct, extras = null) => {
         if (!Number.isFinite(rawVal)) return;
