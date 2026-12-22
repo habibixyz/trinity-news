@@ -475,65 +475,90 @@ export class MarketService {
   }
 
   /* ==================== SOURCE 4: Live TRINITY9 Telemetry Feed (Indices, Gold, Oil, Yields, DXY) ==================== */
-  async fetchFromTrinityTelemetry() {
-    try {
-      const now = Date.now();
-      if (this._lastTelemetryFetchAt && (now - this._lastTelemetryFetchAt) < 180_000) {
-        return;
-      }
-      this._lastTelemetryFetchAt = now;
-
-      let data = null;
-      const staticPromise = !this.latestTelemetry
-        ? fetch(`data/live-telemetry.json?t=${now}`, { signal: AbortSignal.timeout(4500) })
-            .then(r => (r.ok ? r.json() : null))
-            .catch(() => null)
-        : Promise.resolve(null);
-      const apiPromise = fetch('/api/telemetry', { signal: AbortSignal.timeout(6500) })
-        .then(r => (r.ok ? r.json() : null))
-        .catch(() => null);
-
-      const staticData = await staticPromise;
-      if (staticData && !staticData.error) {
-        data = staticData;
-        this.applyTelemetryData(staticData);
-        if (this.onUpdate) {
-          this.onUpdate(this.data, { isSyncing: true, lastUpdated: this.lastUpdated });
-        }
-      }
-
-      const apiData = await apiPromise;
-      if (apiData && !apiData.error) {
-        data = apiData;
-        this.applyTelemetryData(apiData);
-      }
-
-      if (!data || data.error) return;
-      try {
-        if (typeof localStorage !== 'undefined') {
-          localStorage.setItem('trinity_telemetry_cache_v1', JSON.stringify({
-            ts: Date.now(),
-            data: {
-              updatedAt: data.updatedAt || null,
-              stockFearGreed: data.stockFearGreed || null,
-              cryptoFearGreed: data.cryptoFearGreed || null,
-              nseFlows: data.nseFlows || null,
-              defiFlows: data.defiFlows || null,
-              cryptoGlobal: data.cryptoGlobal || null,
-              worldEquities: data.worldEquities || null,
-              centralBanks: data.centralBanks || [],
-              worldIndices: data.worldIndices || [],
-              usEquities: data.usEquities || [],
-              top100Equities: data.top100Equities || [],
-              indiaMarket: data.indiaMarket || {},
-              macro: data.macro || {}
-            }
-          }));
-        }
-      } catch {}
-    } catch (e) {
-      console.warn('[TRINITY] Telemetry sync warning:', e.message);
+  async fetchFromTrinityTelemetry(force = false) {
+    if (!force && this._telemetryPromise) {
+      return this._telemetryPromise;
     }
+
+    const now = Date.now();
+    const lt = this.latestTelemetry;
+    const hasPulseFields = Boolean(lt?.updatedAt && lt?.stockFearGreed && lt?.cryptoFearGreed && lt?.nseFlows && lt?.defiFlows);
+    const cacheFresh = hasPulseFields && (now - new Date(lt.updatedAt).getTime()) < 300_000;
+    if (!force && (cacheFresh || (this._lastTelemetryFetchAt && (now - this._lastTelemetryFetchAt) < 300_000 && hasPulseFields))) {
+      return lt;
+    }
+
+    this._lastTelemetryFetchAt = now;
+    this._telemetryPromise = (async () => {
+      try {
+        let data = null;
+        if (!force && !this.latestTelemetry) {
+          try {
+            const staticRes = await fetch('data/live-telemetry.json', { signal: AbortSignal.timeout(4500) });
+            if (staticRes.ok) {
+              const staticData = await staticRes.json();
+              if (staticData && !staticData.error) {
+                data = staticData;
+                this.applyTelemetryData(staticData);
+                if (this.onUpdate) {
+                  this.onUpdate(this.data, { isSyncing: true, lastUpdated: this.lastUpdated });
+                }
+                const staticFresh = staticData.updatedAt && (Date.now() - new Date(staticData.updatedAt).getTime()) < 300_000;
+                if (staticFresh && staticData.stockFearGreed && staticData.cryptoFearGreed && staticData.nseFlows && staticData.defiFlows) {
+                  this.saveTelemetryCache(staticData);
+                  return staticData;
+                }
+              }
+            }
+          } catch { }
+        }
+
+        const apiRes = await fetch(`/api/telemetry${force ? '?force=1' : ''}`, {
+          ...(force ? { cache: 'no-store' } : {}),
+          signal: AbortSignal.timeout(6500)
+        }).catch(() => null);
+        const apiData = apiRes && apiRes.ok ? await apiRes.json().catch(() => null) : null;
+        if (apiData && !apiData.error) {
+          data = apiData;
+          this.applyTelemetryData(apiData);
+          this.saveTelemetryCache(apiData);
+        }
+        return data;
+      } catch (e) {
+        console.warn('[TRINITY] Telemetry sync warning:', e.message);
+        return null;
+      } finally {
+        this._telemetryPromise = null;
+      }
+    })();
+
+    return this._telemetryPromise;
+  }
+
+  saveTelemetryCache(data) {
+    if (!data || data.error) return;
+    try {
+      if (typeof localStorage !== 'undefined') {
+        localStorage.setItem('trinity_telemetry_cache_v1', JSON.stringify({
+          ts: Date.now(),
+          data: {
+            updatedAt: data.updatedAt || null,
+            stockFearGreed: data.stockFearGreed || null,
+            cryptoFearGreed: data.cryptoFearGreed || null,
+            nseFlows: data.nseFlows || null,
+            defiFlows: data.defiFlows || null,
+            cryptoGlobal: data.cryptoGlobal || null,
+            worldEquities: data.worldEquities || null,
+            centralBanks: data.centralBanks || [],
+            worldIndices: data.worldIndices || [],
+            usEquities: data.usEquities || [],
+            top100Equities: data.top100Equities || [],
+            indiaMarket: data.indiaMarket || {},
+            macro: data.macro || {}
+          }
+        }));
+      }
+    } catch { }
   }
 
   applyTelemetryData(data) {

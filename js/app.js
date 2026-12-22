@@ -23,8 +23,8 @@ import {
   findTickerBySymbol,
   findPerspectiveBySlugOrId
 } from './newsData.js';
-import { MarketService } from './marketService.js?v=39.7';
-import { NewsScraperService } from './newsScraperService.js';
+import { MarketService } from './marketService.js?v=39.9';
+import { NewsScraperService } from './newsScraperService.js?v=39.9';
 import { GeminiArticleService } from './geminiArticleService.js';
 import { ChartService } from './chartService.js?v=38.4';
 import { audioService } from './audioService.js';
@@ -128,10 +128,9 @@ class TrinityMarketsApp {
     window.addEventListener('hashchange', () => this.handleRouting());
     this.handleRouting();
 
-    // Start background services asynchronously
+    // Start background services asynchronously (skip eager 7-feed RSS scrape on home load to protect Vercel CPU)
     try {
       this.marketService.start();
-      this.scraperService.start();
       setInterval(() => {
         if (typeof document !== 'undefined' && document.hidden) return;
         this.loadGeminiArticles(true).catch(() => { });
@@ -429,7 +428,7 @@ class TrinityMarketsApp {
       } catch (err) {
         // Silent catch for background polling
       }
-    }, 180000); // Check every 3 minutes
+    }, 300000); // Check every 3 minutes
   }
 
   /**
@@ -1426,9 +1425,18 @@ class TrinityMarketsApp {
 
   async fetchImportantCricketMatches() {
     const now = Date.now();
-    if (this._cricketScoreCache && (now - this._cricketScoreCache.fetchedAt) < 80000) {
+    if (this._cricketScoreCache && (now - this._cricketScoreCache.fetchedAt) < 180_000) {
       return this._cricketScoreCache.matches;
     }
+    try {
+      if (typeof sessionStorage !== 'undefined') {
+        const stored = JSON.parse(sessionStorage.getItem('trinity_cricket_cache_v1') || 'null');
+        if (stored && Array.isArray(stored.matches) && (now - stored.fetchedAt) < 180_000) {
+          this._cricketScoreCache = stored;
+          return stored.matches;
+        }
+      }
+    } catch { }
     if (this._cricketScoreInFlight) return this._cricketScoreInFlight;
 
     const excludeRe = /\b(under-?19s?|u19|u-19|province|region|academy|club|xi\b|emerg|a\s+team|invitational|challenger|strikers|ke veer|tiigers|singams|bauhinia|jade jets|warm-?up|tour match)\b/i;
@@ -1466,6 +1474,11 @@ class TrinityMarketsApp {
         matches.sort((a, b) => Number(b.isLive) - Number(a.isLive));
         const top = matches.slice(0, 4);
         this._cricketScoreCache = { fetchedAt: Date.now(), matches: top };
+        try {
+          if (typeof sessionStorage !== 'undefined') {
+            sessionStorage.setItem('trinity_cricket_cache_v1', JSON.stringify(this._cricketScoreCache));
+          }
+        } catch { }
         return top;
       } catch {
         return [];
@@ -5313,6 +5326,9 @@ class TrinityMarketsApp {
   renderWireView() {
     const container = document.getElementById('wirePageContainer');
     if (!container) return;
+    if (this.scraperService && (!this.scraperService.lastScrapedTime || (Date.now() - this.scraperService.lastScrapedTime.getTime()) >= 300_000)) {
+      this.scraperService.scrapeAllChannels(true);
+    }
 
     container.innerHTML = `
       <div class="section-head">
@@ -5437,7 +5453,7 @@ class TrinityMarketsApp {
     if (!container) return;
 
     const lt = this.state.liveTelemetry;
-    const isStale = !lt?.updatedAt || (Date.now() - new Date(lt.updatedAt).getTime() > 90000);
+    const isStale = !lt?.updatedAt || (Date.now() - new Date(lt.updatedAt).getTime() > 300_000);
     if (!skipFetch && (!lt || isStale) && !this.state.liveTelemetryLoading) {
       this.loadLiveDashboardTelemetry(false);
     }
@@ -6367,7 +6383,7 @@ ${lt.flowNarrative ? `**Today's Global Market Context**: ${lt.flowNarrative}\n` 
       } else {
         this.stopTelemetryAutoRefresh();
       }
-    }, 180000);
+    }, 300000);
   }
 
   stopTelemetryAutoRefresh() {
@@ -6383,14 +6399,19 @@ ${lt.flowNarrative ? `**Today's Global Market Context**: ${lt.flowNarrative}\n` 
     this._lastPulseFetchAttemptAt = Date.now();
     try {
       let data = null;
-      try {
-        const res = await fetch(`/api/telemetry${force ? '?force=1' : ''}`, force ? { cache: 'no-store' } : undefined);
-        if (res.ok) data = await res.json();
-      } catch { }
+      if (this.marketService?.fetchFromTrinityTelemetry) {
+        data = await this.marketService.fetchFromTrinityTelemetry(force);
+      }
+      if (!data || data.error) {
+        try {
+          const res = await fetch(`/api/telemetry${force ? '?force=1' : ''}`, force ? { cache: 'no-store' } : undefined);
+          if (res.ok) data = await res.json();
+        } catch { }
+      }
 
       if (!data || data.error) {
         try {
-          const staticRes = await fetch(`data/live-telemetry.json?t=${Date.now()}`, { cache: 'no-store' });
+          const staticRes = await fetch('data/live-telemetry.json');
           if (staticRes.ok) data = await staticRes.json();
         } catch { }
       }
@@ -6464,7 +6485,7 @@ ${lt.flowNarrative ? `**Today's Global Market Context**: ${lt.flowNarrative}\n` 
     const container = document.getElementById('wealthPageContainer');
     if (!container) return;
     const data = this.state.liveTelemetry;
-    const isStale = !data?.updatedAt || !data?.wealthBenchmarks?.history || (Date.now() - new Date(data.updatedAt).getTime() > 90000);
+    const isStale = !data?.updatedAt || !data?.wealthBenchmarks?.history || (Date.now() - new Date(data.updatedAt).getTime() > 300_000);
     if (!skipFetch && (!data || isStale)) {
       this.loadLiveDashboardTelemetry(false);
     }
@@ -6479,7 +6500,7 @@ ${lt.flowNarrative ? `**Today's Global Market Context**: ${lt.flowNarrative}\n` 
 
     this.startTelemetryAutoRefresh();
     const data = this.state.liveTelemetry;
-    const isStale = !data?.updatedAt || !data?.defiFlows || (Date.now() - new Date(data.updatedAt).getTime() > 180_000);
+    const isStale = !data?.updatedAt || !data?.defiFlows || (Date.now() - new Date(data.updatedAt).getTime() > 300_000);
     if (!skipFetch && (!data || isStale)) {
       this.loadLiveDashboardTelemetry(false);
     }

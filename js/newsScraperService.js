@@ -100,20 +100,20 @@ export class NewsScraperService {
   }
 
   start() {
-    this.scrapeAllChannels();
+    this.scrapeAllChannels(true);
 
-    // Auto-stream fresh financial dispatches every 90 seconds (pauses when tab is hidden)
+    // Refresh live wire at most every 10 minutes (pauses when tab is hidden)
     if (this.autoStream) {
       if (this.streamInterval) clearInterval(this.streamInterval);
       this.streamInterval = setInterval(() => {
         if (typeof document !== 'undefined' && document.hidden) return;
         this.scrapeAllChannels(true);
-      }, 90000);
+      }, 600_000);
       if (!this._visHandler && typeof document !== 'undefined') {
         this._visHandler = () => {
           if (!document.hidden && this.autoStream) {
             const age = this.lastScrapedTime ? (Date.now() - this.lastScrapedTime.getTime()) : Infinity;
-            if (age >= 60_000) this.scrapeAllChannels(true);
+            if (age >= 300_000) this.scrapeAllChannels(true);
           }
         };
         document.addEventListener('visibilitychange', this._visHandler);
@@ -140,6 +140,9 @@ export class NewsScraperService {
 
   async scrapeAllChannels(isBackground = false) {
     if (this.isScraping) return;
+    if (isBackground && this.lastScrapedTime && (Date.now() - this.lastScrapedTime.getTime()) < 300_000) {
+      return;
+    }
     this.isScraping = true;
 
     if (this.onUpdate) {

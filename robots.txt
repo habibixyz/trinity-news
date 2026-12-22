@@ -1,5 +1,12 @@
 User-agent: *
 Allow: /
+Disallow: /api/telemetry
+Disallow: /api/chart
+Disallow: /api/quant
+Disallow: /api/wealth
+Disallow: /api/anomalies
+Disallow: /api/wire
+Disallow: /api/mcp?
 
 # Machine-readable AI agent & MCP guide:
 # https://www.trinity9.online/llms.txt

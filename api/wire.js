@@ -39,7 +39,7 @@ export async function fetchAllowedRssFeed(feedUrl) {
 
 export default async function handler(req, res) {
   res.setHeader('Content-Type', 'application/xml; charset=utf-8');
-  res.setHeader('Cache-Control', 'public, s-maxage=90, stale-while-revalidate=180');
+  res.setHeader('Cache-Control', 'public, max-age=60, s-maxage=300, stale-while-revalidate=600');
 
   try {
     const feedUrl = String(req.query?.url || '');
