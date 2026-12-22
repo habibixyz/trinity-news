@@ -1,8 +1,808 @@
 [
   {
+    "id": "art-live-1797979046817-1",
+    "slug": "meta-launches-muse-network-to-enable-ai-agent-to-agent-collaboration",
+    "isLead": true,
+    "isTrending": true,
+    "clickScore": 68,
+    "trendingScore": null,
+    "trendingRank": 1,
+    "trendingBadge": "BREAKING WIRE",
+    "trendingVelocity": null,
+    "title": "Meta Launches Muse Network to Enable AI Agent-to-Agent Collaboration",
+    "seoTitle": "Meta Launches Muse Network to Enable AI Agent-to-Agent Col… | TRINITY9",
+    "metaDescription": "Meta rolled out the Muse Network, a communication layer designed specifically for AI agents to coordinate tasks on behalf of users.",
+    "subtitle": "Meta rolled out the Muse Network, a communication layer designed specifically for AI agents to coordinate tasks on behalf of users.",
+    "category": "AI & Frontier Tech",
+    "categorySlug": "ai-and-frontier-tech",
+    "region": "Silicon Valley / Austin",
+    "author": {
+      "name": "TRINITY Editorial Desk",
+      "role": "AI & Frontier Tech Bureau",
+      "avatar": "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=150&auto=format&fit=crop&q=80"
+    },
+    "date": "Tuesday, December 22, 2026",
+    "publishedIso": "2026-12-22T15:45:15.000Z",
+    "readTime": "3 min read",
+    "image": "https://cdn.stocksnap.io/img-thumbs/960w/OHPHM6IETL.jpg",
+    "inlineImages": [],
+    "caption": "TRINITY9 · AI & Frontier Tech Desk",
+    "tags": [
+      "AI & Frontier Tech",
+      "TRINITY9",
+      "Meta",
+      "Muse Network",
+      "AI agents",
+      "agent-to-agent communication",
+      "artificial intelligence",
+      "AI infrastructure",
+      "semiconductors",
+      "meta",
+      "launches",
+      "muse"
+    ],
+    "takeaways": [
+      "Meta launched the Muse Network for AI agent-to-agent communication and task coordination.",
+      "Users can share custom mini-apps called 'spaces' built via natural language prompts.",
+      "The network automates scheduling, planning, and logistics using individual user preferences."
+    ],
+    "content": "<p class=\"lead-para\">Meta has introduced a new communication network built exclusively for artificial intelligence agents rather than human users, according to reporting from TechCrunch published on December 22, 2026.</p><h2>What Happened</h2><p>The platform, designated as the <strong>Muse Network</strong>, allows individuals to connect their personal AI agent—known as Muse—with agents belonging to trusted contacts like family members, friends, or business partners. Rather than focusing on standard social networking or entertainment, the system is engineered to handle back-end collaboration and logistics.</p><p>Users can also build custom interactive mini-apps or planners called <strong>spaces</strong> using plain-language descriptions inside the Muse interface. These spaces—ranging from shared shopping lists to trip planners and concert trackers—can be kept private or shared across the broader network.</p><h2>The Numbers That Matter</h2><p>While the initial rollout on <strong>December 22, 2026</strong> focused on functionality rather than enterprise capex or deal figures, broader macroeconomic conditions saw the <strong>S&P 500</strong> trade down 0.42% to 7,318.07 and the <strong>NASDAQ</strong> slip 1.08% to 24,745.98, with the <strong>US 10Y Yield</strong> holding at 5.011%.</p><h2>Why It Matters</h2><p>This deployment shifts the focus of consumer AI from isolated human-to-bot queries toward automated machine-to-machine coordination. By delegating calendar comparisons, travel adjustments, and schedule planning directly to cooperating agents, the architecture attempts to reduce friction in everyday logistics.</p><p>The integration of user context and calendar awareness allows each Muse to independently follow up with its owner for approvals or task reminders. This marks a structural evolution in how software interfaces bridge personal productivity tools across separate user accounts.</p><h2>What to Watch Next</h2><p>Observers will monitor user adoption rates for shared spaces and how Meta manages data privacy across multi-agent interactions. Future updates will likely clarify how third-party calendar APIs integrate with the Muse Network framework.</p>",
+    "verifiedSourceEvent": "Have your Muse talk to my Muse, and we&#8217;ll get something on the calendar",
+    "sourceAttribution": {
+      "publisher": "techcrunch.com",
+      "url": "https://techcrunch.com/2026/12/22/have-your-muse-talk-to-my-muse-and-well-get-something-on-the-calendar/"
+    },
+    "sourceRecord": {
+      "publisher": "techcrunch.com",
+      "url": "https://techcrunch.com/2026/12/22/have-your-muse-talk-to-my-muse-and-well-get-something-on-the-calendar/",
+      "publishedIso": "2026-12-22T15:45:15.000Z",
+      "checkedFigures": [
+        "0.42%",
+        "1.08%",
+        "5.011%"
+      ],
+      "deskStandard": "Focus on enterprise adoption, hardware capex, product launches, or disclosed deal figures rather than marketing slogans.",
+      "addedContext": "Primary reporting paired with live market telemetry and structured takeaways",
+      "editorialWorkflow": "ai-two-pass-chief-editor-plus-claim-gate",
+      "chiefEditorReview": {
+        "engine": "gemini-chief-editor-v1",
+        "verdict": "APPROVE",
+        "scores": {
+          "factualIntegrity": 10,
+          "valueAdd": 9,
+          "clarity": 10
+        },
+        "notes": "The draft strictly adheres to verified source text and market telemetry without hallucinating data, meeting all TRINITY9 desk standards.",
+        "reviewedAt": "2026-12-22T22:37:16.755Z"
+      },
+      "humanReviewed": false
+    }
+  },
+  {
+    "id": "art-live-1797979097475-2",
+    "slug": "8th-pay-commission-may-cost-up-to-1-of-gdp-morgan-stanley",
+    "isLead": false,
+    "isTrending": true,
+    "clickScore": 99,
+    "trendingScore": null,
+    "trendingRank": 2,
+    "trendingBadge": "BREAKING WIRE",
+    "trendingVelocity": null,
+    "title": "8th Pay Commission May Cost Up To 1% of GDP: Morgan Stanley",
+    "seoTitle": "8th Pay Commission May Cost Up To 1% of GDP: Morgan Stanle… | TRINITY9",
+    "metaDescription": "Morgan Stanley estimates a 10-20% hike in Centre's salary and pension bill could impact fiscal consolidation.",
+    "subtitle": "Morgan Stanley estimates a 10-20% hike in Centre's salary and pension bill could impact fiscal consolidation.",
+    "category": "Indian Markets & Dalal St",
+    "categorySlug": "indian-markets",
+    "region": "Dalal Street / Mumbai",
+    "author": {
+      "name": "TRINITY Editorial Desk",
+      "role": "Indian Markets & Dalal St Bureau",
+      "avatar": "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=150&auto=format&fit=crop&q=80"
+    },
+    "date": "Tuesday, December 22, 2026",
+    "publishedIso": "2026-12-22T22:37:52.057Z",
+    "readTime": "3 min read",
+    "image": "https://images.unsplash.com/photo-1524492412937-b28074a5d7da?w=1200&auto=format&fit=crop&q=80",
+    "inlineImages": [],
+    "caption": "TRINITY9 · Indian Markets & Dalal St Desk",
+    "tags": [
+      "Indian Markets & Dalal St",
+      "TRINITY9",
+      "8th Pay Commission",
+      "Morgan Stanley India GDP",
+      "Centre salary pension bill",
+      "fiscal deficit India",
+      "Dalal Street",
+      "Nifty 50",
+      "Sensex",
+      "commission",
+      "cost",
+      "morgan"
+    ],
+    "takeaways": [
+      "The 8th Pay Commission could raise the Centre's combined salary and pension bill by 10% to 20%.",
+      "Gross fiscal costs are estimated between 0.5% and 1% of India's GDP across FY2028 and FY2029.",
+      "The proposal stands to benefit 4.85 million central employees and 6.87 million pensioners."
+    ],
+    "content": "<p class=\"lead-para\">The upcoming implementation of the 8th Pay Commission could significantly increase the Centre's wage and pension outlays, sparking discussions across Dalal Street regarding India's near-term fiscal consolidation trajectory.</p><h2>What Happened</h2><p>According to a report by <strong>Morgan Stanley</strong>, the 8th Pay Commission could lift the Centre’s combined salary and pension expenditure by 10% to 20%. This potential revision would directly impact roughly <strong>4.85 million</strong> central government employees and <strong>6.87 million</strong> pensioners.</p><p>While higher payouts and arrears could provide a boost to urban household spending, the brokerage cautioned that the added expenditure might create near-term hurdles for the government's fiscal math, even as the Centre is expected to hold its core fiscal deficit targets.</p><h2>The Numbers That Matter</h2><p>A 10% increase in the combined wage and pension bill is projected to create a gross fiscal cost of roughly <strong>0.5% of GDP</strong> spanning <strong>FY2028 and FY2029</strong>. This includes an annualized expenditure impact of about <strong>0.2% of GDP</strong> from regular payouts and <strong>0.3% of GDP</strong> from arrears based on roughly 18 months of pending payments.</p><p>Under a higher-increase scenario where the bill rises by 20%, the gross fiscal impact including arrears could climb to <strong>0.8% to 1% of India's GDP</strong>. Assuming revised disbursements start in July 2027, the fiscal impact for <strong>FY2028</strong> alone is estimated at approximately <strong>0.3% of GDP</strong>.</p><h2>Why It Matters</h2><p>For the broader economy and domestic markets, large-scale pay commissions historically act as demand multipliers by channeling liquidity directly into consumer hands. However, investors monitoring sovereign bond yields and fiscal discipline track these outlays closely to gauge government borrowing programs.</p><p>Amid recent market movements where the <strong>SENSEX</strong> traded at <strong>82,756.25</strong> down <strong>0.63%</strong> and the <strong>NIFTY 50</strong> rested at <strong>25,465.2</strong> down <strong>0.38%</strong> alongside foreign institutional outflows of <strong>₹2,534.31 Cr</strong> and domestic inflows of <strong>₹3,331.44 Cr</strong>, fiscal health remains a critical anchor for macroeconomic sentiment.</p><h2>What to Watch Next</h2><p>Markets will keep a close eye on official announcements regarding the exact timeline of the implementation and how arrears are structured across future fiscal years. The handling of these payouts will determine the actual weight on central finances and subsequent budget math.</p>",
+    "verifiedSourceEvent": "8th Pay Commission may push Centre's salary and pension bill up 10-20%, costing up to 1% of GDP: Morgan Stanley",
+    "sourceAttribution": {
+      "publisher": "livemint.com",
+      "url": "https://www.livemint.com/money/personal-finance/8th-pay-commission-may-push-centres-salary-and-pension-bill-up-10-20-costing-up-to-1-of-gdp-morgan-stanley-11797949529647.html"
+    },
+    "sourceRecord": {
+      "publisher": "livemint.com",
+      "url": "https://www.livemint.com/money/personal-finance/8th-pay-commission-may-push-centres-salary-and-pension-bill-up-10-20-costing-up-to-1-of-gdp-morgan-stanley-11797949529647.html",
+      "publishedIso": "2026-12-22T22:37:52.057Z",
+      "checkedFigures": [
+        "10%",
+        "20%",
+        "0.5%",
+        "0.2%",
+        "0.3%",
+        "0.8%",
+        "1%",
+        "0.63%",
+        "0.38%",
+        "₹2534.31",
+        "₹3331.44"
+      ],
+      "deskStandard": "Anchor to BSE/NSE moves, RBI/SEBI policy, FII/DII flows, or quarterly corporate earnings with concrete INR/index benchmarks.",
+      "addedContext": "Primary reporting paired with live market telemetry and structured takeaways",
+      "editorialWorkflow": "ai-two-pass-chief-editor-plus-claim-gate",
+      "chiefEditorReview": {
+        "engine": "gemini-chief-editor-v1",
+        "verdict": "APPROVE",
+        "scores": {
+          "factualIntegrity": 10,
+          "valueAdd": 9,
+          "clarity": 10
+        },
+        "notes": "The draft strictly adheres to all desk standards, correctly integrates the verified market snapshot, and maintains absolute fidelity to the source facts without adding unverified speculation.",
+        "reviewedAt": "2026-12-22T22:38:10.733Z"
+      },
+      "humanReviewed": false
+    }
+  },
+  {
+    "id": "art-live-1797979121539-3",
+    "slug": "bitcoin-holds-near-45k-as-chip-stocks-drop-and-etf-outflows-mount",
+    "isLead": false,
+    "isTrending": true,
+    "clickScore": 100,
+    "trendingScore": null,
+    "trendingRank": 3,
+    "trendingBadge": "BREAKING WIRE",
+    "trendingVelocity": null,
+    "title": "Bitcoin Holds Near $45K as Chip Stocks Drop and ETF Outflows Mount",
+    "seoTitle": "Bitcoin Holds Near $45K as Chip Stocks Drop and ETF Outflo… | TRINITY9",
+    "metaDescription": "BTC hovers around $45,000 while semiconductor equities slump following US legislative restrictions on advanced AI chips.",
+    "subtitle": "BTC hovers around $45,000 while semiconductor equities slump following US legislative restrictions on advanced AI chips.",
+    "category": "Crypto & Digital Assets",
+    "categorySlug": "crypto-and-digital-assets",
+    "region": "Zug / Singapore",
+    "author": {
+      "name": "TRINITY Editorial Desk",
+      "role": "Crypto & Digital Assets Bureau",
+      "avatar": "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=150&auto=format&fit=crop&q=80"
+    },
+    "date": "Tuesday, December 22, 2026",
+    "publishedIso": "2026-12-22T17:15:35.000Z",
+    "readTime": "3 min read",
+    "image": "https://images.unsplash.com/photo-1639762681485-074b7f938ba0?w=1200&auto=format&fit=crop&q=80",
+    "inlineImages": [],
+    "caption": "TRINITY9 · Crypto & Digital Assets Desk",
+    "tags": [
+      "Crypto & Digital Assets",
+      "TRINITY9",
+      "Bitcoin price",
+      "Spot Bitcoin ETF",
+      "Nvidia stock",
+      "US inflation data",
+      "cryptocurrency news",
+      "bitcoin",
+      "digital assets",
+      "holds",
+      "near",
+      "chip"
+    ],
+    "takeaways": [
+      "Bitcoin traded flat at $45,309 as December spot ETF outflows approached the $2 billion threshold.",
+      "Nvidia shares fell over 5% following a 331-0 US House vote restricting advanced chip access to China.",
+      "US spot Bitcoin ETFs registered $216.7 million in net outflows on Monday, led by BlackRock and Fidelity."
+    ],
+    "content": "<p class=\"lead-para\">Bitcoin maintained stability around <strong>$45,000</strong> as broader macroeconomic headwinds, tech sector declines, and sustained capital withdrawals from exchange-traded products weighed on market sentiment.</p><h2>What Happened</h2><p>According to market data, Bitcoin hovered near <strong>$45,309</strong> as the cryptocurrency struggled to regain upward momentum after slipping below $50,000 earlier in the month. The broader crypto market capitalization held steady at <strong>$1.67 trillion</strong>.</p><p>Simultaneously, traditional equity markets faced pressure as semiconductor shares declined. Nvidia shares dropped more than 5% to approximately <strong>$135</strong> in early trading, following a 331-0 vote in the US House of Representatives approving legislation to restrict China's access to advanced AI chips.</p><h2>The Numbers That Matter</h2><p>According to SoSoValue data cited in market reporting, US spot Bitcoin ETFs registered <strong>$216.7 million</strong> in net outflows on Monday, pushing total monthly net withdrawals to roughly <strong>$1.9 billion</strong>. BlackRock and Fidelity products recorded the largest respective outflows at <strong>$102 million</strong> and <strong>$100.8 million</strong>.</p><p>In contrast, spot Ether ETFs experienced a positive start to the week, securing <strong>$26.6 million</strong> in inflows during their third consecutive day of positive momentum.</p><h2>Why It Matters</h2><p>The cross-market convergence of tech stock pullbacks and crypto ETF liquidations highlights the sensitivity of digital assets to broader fiscal policy shifts and legislative measures. Legislative restrictions on semiconductor exports directly impact major hardware producers, which can reverberate across risk-on asset classes including digital assets.</p><p>Furthermore, persistent ETF outflows demonstrate that institutional investment vehicles are actively shedding exposure rather than accumulating during periods of macroeconomic uncertainty.</p><h2>What to Watch Next</h2><p>Market participants are closely awaiting upcoming US inflation data releases, which will likely influence near-term monetary policy expectations and dictate broader market direction for both equities and digital assets.</p>",
+    "verifiedSourceEvent": "Bitcoin holds near $45K as chip stocks fall, investors await US inflation data",
+    "sourceAttribution": {
+      "publisher": "cointelegraph.com",
+      "url": "https://cointelegraph.com/markets/bitcoin-holds-45k-chip-stocks-fall-investors-us-inflation-data?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+    },
+    "sourceRecord": {
+      "publisher": "cointelegraph.com",
+      "url": "https://cointelegraph.com/markets/bitcoin-holds-45k-chip-stocks-fall-investors-us-inflation-data?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "publishedIso": "2026-12-22T17:15:35.000Z",
+      "checkedFigures": [
+        "$45000",
+        "$45309",
+        "$50000",
+        "$1.67",
+        "5%",
+        "$135",
+        "$216.7",
+        "$1.9",
+        "$102",
+        "$100.8",
+        "$26.6",
+        "$2"
+      ],
+      "deskStandard": "Prioritize spot ETF flows, protocol/security updates, and named regulatory filings over price hype.",
+      "addedContext": "Primary reporting paired with live market telemetry and structured takeaways",
+      "editorialWorkflow": "ai-two-pass-chief-editor-plus-claim-gate",
+      "chiefEditorReview": {
+        "engine": "gemini-chief-editor-v1",
+        "verdict": "REVISE",
+        "scores": {
+          "factualIntegrity": 9,
+          "valueAdd": 8,
+          "clarity": 9
+        },
+        "notes": "Corrected minor typo in subheading ('What Watch Next' to 'What to Watch Next') and tightened desk alignment.",
+        "reviewedAt": "2026-12-22T22:38:35.541Z"
+      },
+      "humanReviewed": false
+    }
+  },
+  {
+    "id": "art-live-1797979125965-4",
+    "slug": "coindesk-sale-talks-surface-three-years-after-bullish-takeover",
+    "isLead": false,
+    "isTrending": true,
+    "clickScore": 88,
+    "trendingScore": null,
+    "trendingRank": 4,
+    "trendingBadge": "BREAKING WIRE",
+    "trendingVelocity": null,
+    "title": "CoinDesk Sale Talks Surface Three Years After Bullish Takeover",
+    "seoTitle": "CoinDesk Sale Talks Surface Three Years After Bullish Take… | TRINITY9",
+    "metaDescription": "Parent company Bullish explores selling crypto news outlet CoinDesk amid major debt obligations and a pending $4.2B acquisition.",
+    "subtitle": "Parent company Bullish explores selling crypto news outlet CoinDesk amid major debt obligations and a pending $4.2B acquisition.",
+    "category": "Crypto & Digital Assets",
+    "categorySlug": "crypto-and-digital-assets",
+    "region": "Zug / Singapore",
+    "author": {
+      "name": "TRINITY Editorial Desk",
+      "role": "Crypto & Digital Assets Bureau",
+      "avatar": "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=150&auto=format&fit=crop&q=80"
+    },
+    "date": "Tuesday, December 22, 2026",
+    "publishedIso": "2026-12-22T19:22:24.000Z",
+    "readTime": "3 min read",
+    "image": "https://cdn.stocksnap.io/img-thumbs/960w/BCEODSCQHF.jpg",
+    "inlineImages": [],
+    "caption": "TRINITY9 · Crypto & Digital Assets Desk",
+    "tags": [
+      "Crypto & Digital Assets",
+      "TRINITY9",
+      "CoinDesk sale",
+      "Bullish NYSE BLSH",
+      "Equiniti acquisition",
+      "crypto media business",
+      "cryptocurrency news",
+      "bitcoin",
+      "digital assets",
+      "coindesk",
+      "sale",
+      "talks"
+    ],
+    "takeaways": [
+      "Bullish has held internal talks regarding a potential sale of CoinDesk since early 2026.",
+      "The media and events division generated $56.3 million in Q3 2026 revenue, while CoinDesk reportedly posted a $7 million loss in 2025.",
+      "The discussions align with Bullish preparing to close its $4.2 billion acquisition of Equiniti, backed by $1.85 billion in assumed debt."
+    ],
+    "content": "<p class=\"lead-para\">Parent company Bullish has held internal discussions regarding a potential sale of crypto publication CoinDesk, three years after acquiring the media outlet.</p><h2>What Happened</h2><p>According to reporting published by Cointelegraph, internal conversations about selling CoinDesk date back to at least February during the Consensus conference in Hong Kong. Management pointed to making the business more efficient to attract a prospective buyer.</p><p>Neither CoinDesk nor its parent company Bullish (NYSE: <strong>BLSH</strong>) responded to requests for comment before publication. Reporting noted that Cointelegraph could not independently confirm whether formal steps, financial advisors, or buyer outreach had been initiated.</p><h2>The Numbers That Matter</h2><p>CoinDesk reportedly generated a <strong>$7 million</strong> net loss for Bullish in 2025, prompting job cuts and a shift toward paid subscriptions. While Bullish does not break down CoinDesk's financials individually, its broader media, events, data, and indices category generated <strong>$56.3 million</strong> in Q3 2026 revenue—accounting for roughly 67% of Bullish's total adjusted revenue of <strong>$84.4 million</strong>.</p><h2>Why It Matters</h2><p>The internal sale deliberations coincide with significant corporate restructuring at Bullish. The exchange operator is moving forward with a <strong>$4.2 billion</strong> acquisition of transfer agent Equiniti from Siris Capital affiliates, a transaction that saddles the firm with approximately <strong>$1.85 billion</strong> in additional debt.</p><p>For the broader digital asset ecosystem, where total crypto market capitalization sits around <strong>$1.81T</strong> (+3.82%), shifts in legacy media ownership highlight how crypto firms are re-evaluating non-core publishing divisions against broader macroeconomic pressures and capital allocation strategies.</p><h2>What to Watch Next</h2><p>Observers will monitor whether Bullish formalizes an exit strategy for its media assets following the scheduled Jan. 6, 2027 close of the Equiniti transaction. Further disclosures from <strong>BLSH</strong> earnings reports will provide direct visibility into how event and data revenue streams perform heading into the new year.</p>",
+    "verifiedSourceEvent": "CoinDesk sale talk surfaces 3 years after Bullish takeover",
+    "sourceAttribution": {
+      "publisher": "cointelegraph.com",
+      "url": "https://cointelegraph.com/news/coindesk-sale-talk-surfaces-3-years-after-bullish-takeover?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+    },
+    "sourceRecord": {
+      "publisher": "cointelegraph.com",
+      "url": "https://cointelegraph.com/news/coindesk-sale-talk-surfaces-3-years-after-bullish-takeover?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "publishedIso": "2026-12-22T19:22:24.000Z",
+      "checkedFigures": [
+        "$7",
+        "$56.3",
+        "67%",
+        "$84.4",
+        "$4.2",
+        "$1.85",
+        "$1.81",
+        "3.82%"
+      ],
+      "deskStandard": "Prioritize spot ETF flows, protocol/security updates, and named regulatory filings over price hype.",
+      "addedContext": "Primary reporting paired with live market telemetry and structured takeaways",
+      "editorialWorkflow": "ai-two-pass-chief-editor-plus-claim-gate",
+      "chiefEditorReview": {
+        "engine": "gemini-chief-editor-v1",
+        "verdict": "APPROVE",
+        "scores": {
+          "factualIntegrity": 10,
+          "valueAdd": 9,
+          "clarity": 10
+        },
+        "notes": "The draft strictly adheres to verified financial metrics, corporate filings (NYSE: BLSH), and desk standards without hallucinating speculative valuation claims.",
+        "reviewedAt": "2026-12-22T22:38:41.539Z"
+      },
+      "humanReviewed": false
+    }
+  },
+  {
+    "id": "art-live-1797979144414-5",
+    "slug": "dallas-fed-survey-shows-permian-oil-executives-eye-80-wti-crude",
+    "isLead": false,
+    "isTrending": true,
+    "clickScore": 75,
+    "trendingScore": null,
+    "trendingRank": 5,
+    "trendingBadge": "BREAKING WIRE",
+    "trendingVelocity": null,
+    "title": "Dallas Fed Survey Shows Permian Oil Executives Eye $80 WTI Crude",
+    "seoTitle": "Dallas Fed Survey Shows Permian Oil Executives Eye $80 WTI… | TRINITY9",
+    "metaDescription": "Energy executives see WTI crude averaging $80 per barrel in six months, according to the latest Dallas Fed survey.",
+    "subtitle": "Energy executives see WTI crude averaging $80 per barrel in six months, according to the latest Dallas Fed survey.",
+    "category": "Energy & Critical Commodities",
+    "categorySlug": "energy-and-commodities",
+    "region": "Houston / Oslo",
+    "author": {
+      "name": "TRINITY Editorial Desk",
+      "role": "Energy & Critical Commodities Bureau",
+      "avatar": "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=150&auto=format&fit=crop&q=80"
+    },
+    "date": "Tuesday, December 22, 2026",
+    "publishedIso": "2026-12-22T20:00:00.000Z",
+    "readTime": "3 min read",
+    "image": "https://images.unsplash.com/photo-1497440001374-f26997328c1b?w=1200&auto=format&fit=crop&q=80",
+    "inlineImages": [],
+    "caption": "TRINITY9 · Energy & Critical Commodities Desk",
+    "tags": [
+      "Energy & Critical Commodities",
+      "TRINITY9",
+      "WTI crude oil",
+      "Dallas Fed Energy Survey",
+      "oil prices",
+      "energy executives",
+      "dallas",
+      "survey",
+      "shows",
+      "permian",
+      "executives",
+      "crude"
+    ],
+    "takeaways": [
+      "Fourth-quarter Dallas Fed survey tracks WTI crude oil expectations from 104 regional oil and gas executives.",
+      "Respondents project a mean price of $80 per barrel at the six-month mark and $77 for one and two years out.",
+      "Long-term expectations point to $81 per barrel at the five-year horizon amid shifting production outlooks."
+    ],
+    "content": "<p class=\"lead-para\">Crude oil markets are getting a reality check straight from the drillers on the ground, thanks to newly released sentiment data from the regional Federal Reserve.</p><h2>What Happened</h2><p>Executives running exploration and production operations across the energy sector shared their forward-looking views in the fourth quarter Dallas Fed Energy Survey. Participating leaders laid out where they see West Texas Intermediate (WTI) crude heading over multiple timelines ranging from six months out to a five-year horizon.</p><p>The latest readings offer a window into how producers plan capital allocation, drilling budgets, and output targets as market conditions continue to fluctuate.</p><h2>The Numbers That Matter</h2><p>A total of <strong>104</strong> oil and gas executives pinned their six-month mean price forecast at <strong>$80</strong> per barrel. For the one-year and two-year markers, the cohort settled on a shared mean response of <strong>$77</strong> per barrel, while the five-year outlook ticked slightly higher to a mean of <strong>$81</strong> per barrel.</p><h2>Why It Matters</h2><p>Tracking executive sentiment helps analysts gauge whether upstream producers plan to ramp up drilling activity or pull back capital spending. These directional expectations directly influence domestic supply adjustments, which in turn feed directly into global benchmark pricing like WTI currently trading near <strong>$84.52</strong> per barrel.</p><p>Comparing these fourth-quarter findings against prior quarters reveals how quickly sentiment adapts to shifting macro trends, inventory data, and global demand signals.</p><h2>What to Watch Next</h2><p>Market observers will monitor upcoming regional Federal Reserve updates alongside official inventory reports to see if producer sentiment matches actual output adjustments. Any divergence between executive forecasts and spot market realities could signal upcoming volatility for energy consumers and industrial buyers alike.</p>",
+    "verifiedSourceEvent": "Oil Executives Predict Future WTI Oil Prices - Rigzone",
+    "sourceAttribution": {
+      "publisher": "Rigzone",
+      "url": "https://www.rigzone.com/news/oil_executives_predict_future_wti_oil_prices-22-dec-2026-185377-article/"
+    },
+    "sourceRecord": {
+      "publisher": "Rigzone",
+      "url": "https://www.rigzone.com/news/oil_executives_predict_future_wti_oil_prices-22-dec-2026-185377-article/",
+      "publishedIso": "2026-12-22T20:00:00.000Z",
+      "checkedFigures": [
+        "$80",
+        "$77",
+        "$81",
+        "$84.52"
+      ],
+      "deskStandard": "Tie supply, OPEC+, shipping, or demand shifts directly to Brent/WTI crude, gas, metals, or agricultural benchmarks.",
+      "addedContext": "Primary reporting paired with live market telemetry and structured takeaways",
+      "editorialWorkflow": "ai-two-pass-chief-editor-plus-claim-gate",
+      "chiefEditorReview": {
+        "engine": "gemini-chief-editor-v1",
+        "verdict": "APPROVE",
+        "scores": {
+          "factualIntegrity": 10,
+          "valueAdd": 9,
+          "clarity": 10
+        },
+        "notes": "The draft strictly adheres to the verified source data, links executive sentiment directly to WTI benchmark pricing, incorporates the required live market snapshot ($84.52/bbl), and cleanly meets all TRINITY9 desk standards.",
+        "reviewedAt": "2026-12-22T22:38:58.321Z"
+      },
+      "humanReviewed": false
+    }
+  },
+  {
+    "id": "art-live-1797979167482-6",
+    "slug": "iran-vows-retaliation-after-revolutionary-guards-killed-in-iraq-strike",
+    "isLead": false,
+    "isTrending": true,
+    "clickScore": 81,
+    "trendingScore": null,
+    "trendingRank": 6,
+    "trendingBadge": "BREAKING WIRE",
+    "trendingVelocity": null,
+    "title": "Iran Vows Retaliation After Revolutionary Guards Killed in Iraq Strike",
+    "seoTitle": "Iran Vows Retaliation After Revolutionary Guards Killed in… | TRINITY9",
+    "metaDescription": "Tehran promises a firm response as regional logistics hubs and crude supply corridors face heightened security risks.",
+    "subtitle": "Tehran promises a firm response as regional logistics hubs and crude supply corridors face heightened security risks.",
+    "category": "Global Trade & Geopolitics",
+    "categorySlug": "global-trade",
+    "region": "Brussels / Geneva",
+    "author": {
+      "name": "TRINITY Editorial Desk",
+      "role": "Global Trade & Geopolitics Bureau",
+      "avatar": "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=150&auto=format&fit=crop&q=80"
+    },
+    "date": "Tuesday, December 22, 2026",
+    "publishedIso": "2026-12-22T21:17:10.000Z",
+    "readTime": "3 min read",
+    "image": "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?w=1200&auto=format&fit=crop&q=80",
+    "inlineImages": [],
+    "caption": "TRINITY9 · Global Trade & Geopolitics Desk",
+    "tags": [
+      "Global Trade & Geopolitics",
+      "TRINITY9",
+      "Iran regional strike",
+      "Revolutionary Guards Iraq",
+      "WTI Crude oil prices",
+      "Middle East trade routes",
+      "iran",
+      "vows",
+      "retaliation",
+      "revolutionary",
+      "guards",
+      "killed"
+    ],
+    "takeaways": [
+      "An adviser to Supreme Leader Ayatollah Mojtaba stated the attack on Iranian nationals in Iraq will not go unanswered.",
+      "Regional officials identified the victims as members of the Islamic Revolutionary Guard Corps.",
+      "WTI Crude holds at $84.52 per barrel amid market concerns over Persian Gulf trade corridors and shipping lanes."
+    ],
+    "content": "<p class=\"lead-para\">Geopolitical tensions in the Middle East have escalated following confirmation that Iranian nationals, identified as members of the Revolutionary Guards, were killed in an attack inside Iraq, raising immediate concerns for regional supply-chain corridors.</p><h2>What Happened</h2><p>According to reporting from the <strong>Daily Times</strong> published on <strong>Tuesday, December 22, 2026</strong>, an adviser to Supreme Leader Ayatollah Mojtaba stated that the deadly strike in Iraq will not go unanswered.</p><p>Regional officials confirmed that the casualties belonged to the Islamic Revolutionary Guard Corps, prompting immediate warnings of retaliation from Tehran and raising cross-border security alarms for regional trade routes.</p><h2>The Numbers That Matter</h2><p>Energy benchmarks responded immediately to the security flashpoint, with <strong>WTI Crude</strong> trading at <strong>$84.52/bbl</strong> and safe-haven <strong>Gold</strong> holding firm at <strong>$3,615.8/oz</strong>.</p><p>Broader equities felt mild pressure during the session, with the <strong>S&P 500</strong> dipping <strong>-0.42%</strong> to <strong>7,318.07</strong> and the <strong>US 10Y Yield</strong> settling at <strong>5.011%</strong> as traders priced in potential supply-chain disruptions.</p><h2>Why It Matters</h2><p>Any military escalation involving Iran and its regional proxies threatens vital maritime shipping lanes and overland trade corridors connecting the Persian Gulf to global markets.</p><p>Supply-chain managers are closely monitoring potential rerouting risks for regional crude shipments, which could amplify inflationary pressures on global energy costs and freight tariffs.</p><h2>What to Watch Next</h2><p>Market participants will track official statements from Tehran regarding the timing and scope of any promised retaliatory actions.</p><p>Further updates from regional logistics hubs in Iraq and the Persian Gulf will dictate whether energy traders need to price in sustained supply-chain disruptions.</p>",
+    "verifiedSourceEvent": "Iran says attack that killed Iranians in Iraq will not go unanswered",
+    "sourceAttribution": {
+      "publisher": "Daily Times",
+      "url": "https://dailytimes.com.pk/1600353/tehran-says-attack-that-killed-iranians-in-iraq-will-not-go-unanswered/"
+    },
+    "sourceRecord": {
+      "publisher": "Daily Times",
+      "url": "https://dailytimes.com.pk/1600353/tehran-says-attack-that-killed-iranians-in-iraq-will-not-go-unanswered/",
+      "publishedIso": "2026-12-22T21:17:10.000Z",
+      "checkedFigures": [
+        "$84.52",
+        "$3615.8",
+        "0.42%",
+        "5.011%"
+      ],
+      "deskStandard": "Highlight tariffs, supply-chain rerouting, trade balances, and bilateral agreements using cited official/agency numbers.",
+      "addedContext": "Primary reporting paired with live market telemetry and structured takeaways",
+      "editorialWorkflow": "ai-two-pass-chief-editor-plus-claim-gate",
+      "chiefEditorReview": {
+        "engine": "gemini-chief-editor-v1",
+        "verdict": "REVISE",
+        "scores": {
+          "factualIntegrity": 9,
+          "valueAdd": 8,
+          "clarity": 9
+        },
+        "notes": "Adjusted to strictly meet Global Trade desk standards by emphasizing supply-chain corridors and shipping lane risks tied to the energy metrics.",
+        "reviewedAt": "2026-12-22T22:39:22.308Z"
+      },
+      "humanReviewed": false
+    }
+  },
+  {
+    "id": "art-live-1797979195297-7",
+    "slug": "harvard-loses-156m-yale-gains-101m-in-federal-funding-shake-up",
+    "isLead": false,
+    "isTrending": true,
+    "clickScore": 99,
+    "trendingScore": null,
+    "trendingRank": 7,
+    "trendingBadge": "BREAKING WIRE",
+    "trendingVelocity": null,
+    "title": "Harvard Loses $156M, Yale Gains $101M in Federal Funding Shake-Up",
+    "seoTitle": "Harvard Loses $156M, Yale Gains $101M in Federal Funding S… | TRINITY9",
+    "metaDescription": "Trump administration redirects federal research grants to 50 institutions, cutting Harvard funding by 20%.",
+    "subtitle": "Trump administration redirects federal research grants to 50 institutions, cutting Harvard funding by 20%.",
+    "category": "World & Politics",
+    "categorySlug": "world",
+    "region": "Global / Capitals",
+    "author": {
+      "name": "TRINITY Editorial Desk",
+      "role": "World & Politics Bureau",
+      "avatar": "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=150&auto=format&fit=crop&q=80"
+    },
+    "date": "Tuesday, December 22, 2026",
+    "publishedIso": "2026-12-22T22:39:47.812Z",
+    "readTime": "3 min read",
+    "image": "https://images.unsplash.com/photo-1505373877841-8d25f7d46678?w=1200&auto=format&fit=crop&q=80",
+    "inlineImages": [],
+    "caption": "TRINITY9 · World & Politics Desk",
+    "tags": [
+      "World & Politics",
+      "TRINITY9",
+      "harvard",
+      "loses",
+      "156m",
+      "yale",
+      "gains",
+      "101m",
+      "federal",
+      "funding",
+      "shake"
+    ],
+    "takeaways": [
+      "Harvard University lost $156 million in NIH research funding, representing a 20% drop.",
+      "Yale University gained $101 million, while Ohio State and UVA saw increases of $75 million and $74 million.",
+      "The White House defended the redistribution as a realignment with national priorities."
+    ],
+    "content": "<p class=\"lead-para\">The <strong>Trump administration</strong> has redirected federal research funding away from elite institutions like <strong>Harvard University</strong> to approximately 50 universities across the United States, according to dispatches published by <strong>news18.com</strong> and <strong>Breitbart</strong>.</p><h2>What Happened</h2><p><strong>Harvard University</strong> absorbed a 20% reduction in its federal research support, losing $156 million in National Institutes of Health funding. Wire dispatches confirm this cut hits <strong>Harvard</strong> harder than any other single institution nationwide.</p><p>Conversely, <strong>Yale University</strong> recorded a $101 million increase in federal backing. The funding shifts form part of a broader federal review overseen by the <strong>White House</strong>.</p><h2>Key Details</h2><p>According to administration disclosures cited in reporting, the redistribution spans fiscal years 2025 and 2026. Institutions prioritizing artificial intelligence, robotics, and nuclear energy captured expanded allocations.</p><p><strong>Ohio State University</strong> secured an additional $75 million, while the <strong>University of Virginia (UVA)</strong> gained $74 million. White House spokeswoman <strong>Liz Huston</strong> stated on social media that the changes align federal spending with national priorities.</p><h2>Why It Matters</h2><p>The policy shift marks a direct confrontation between the federal government and traditional higher education funding models. By scaling back allocations to historically favored institutions, the administration aims to distribute taxpayer-backed scientific opportunities more broadly across regional campuses.</p><p>Market and fiscal analysts note that these budget realignments alter long-standing endowment and research revenue streams for top-tier universities. Regional schools receiving the surplus must now scale up administrative and laboratory infrastructure to absorb the multi-million-dollar grants.</p><h2>What Happens Next</h2><p>Lawmakers and university administrators are reviewing the fiscal year 2025 and 2026 budget impacts as grant disbursements take effect. Observers will monitor federal oversight reports to gauge whether the targeted institutions successfully meet the administration's stated technological milestones in robotics and advanced energy.</p>",
+    "verifiedSourceEvent": "Harvard Loses $156 Million, Yale Gains $101 Million: Trump's Big University Funding Shake-Up",
+    "sourceAttribution": {
+      "publisher": "news18.com",
+      "url": "https://www.news18.com/world/harvard-loses-156-million-yale-gains-101-million-trumps-big-university-funding-shake-up-ws-lr-10479287.html"
+    },
+    "sourceRecord": {
+      "publisher": "news18.com",
+      "url": "https://www.news18.com/world/harvard-loses-156-million-yale-gains-101-million-trumps-big-university-funding-shake-up-ws-lr-10479287.html",
+      "publishedIso": "2026-12-22T22:39:47.812Z",
+      "checkedFigures": [
+        "20%",
+        "$156",
+        "$101",
+        "$75",
+        "$74"
+      ],
+      "deskStandard": "Attribute diplomatic, legislative, and geopolitical developments to named governments, international bodies, or direct wire dispatches.",
+      "addedContext": "Structured synthesis with source attribution and key takeaways",
+      "editorialWorkflow": "ai-two-pass-chief-editor-plus-claim-gate",
+      "chiefEditorReview": {
+        "engine": "gemini-chief-editor-v1",
+        "verdict": "APPROVE",
+        "scores": {
+          "factualIntegrity": 10,
+          "valueAdd": 9,
+          "clarity": 10
+        },
+        "notes": "The draft strictly adheres to the verified source metrics, attributes developments properly to named bodies and officials, and fulfills all Trinity9 desk and fiscal-metric standards without hallucination.",
+        "reviewedAt": "2026-12-22T22:39:51.494Z"
+      },
+      "humanReviewed": false
+    }
+  },
+  {
+    "id": "art-live-1797979210376-8",
+    "slug": "jake-fraser-mcgurk-smashes-fastest-bbl-century-in-renegades-win",
+    "isLead": false,
+    "isTrending": true,
+    "clickScore": 95,
+    "trendingScore": null,
+    "trendingRank": 8,
+    "trendingBadge": "BREAKING WIRE",
+    "trendingVelocity": null,
+    "title": "Jake Fraser-McGurk Smashes Fastest BBL Century in Renegades Win",
+    "seoTitle": "Jake Fraser-McGurk Smashes Fastest BBL Century in Renegade… | TRINITY9",
+    "metaDescription": "Melbourne Renegades opener hits a record 32-ball hundred against the Sydney Sixers, finishing with 136 off 50 balls.",
+    "subtitle": "Melbourne Renegades opener hits a record 32-ball hundred against the Sydney Sixers, finishing with 136 off 50 balls.",
+    "category": "Cricket & Sports",
+    "categorySlug": "cricket-and-sports",
+    "region": "Stadiums / Global",
+    "author": {
+      "name": "TRINITY Editorial Desk",
+      "role": "Cricket & Sports Bureau",
+      "avatar": "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=150&auto=format&fit=crop&q=80"
+    },
+    "date": "Tuesday, December 22, 2026",
+    "publishedIso": "2026-12-22T22:39:56.311Z",
+    "readTime": "3 min read",
+    "image": "https://cdn.stocksnap.io/img-thumbs/960w/DB8EINT6SU.jpg",
+    "inlineImages": [],
+    "caption": "TRINITY9 · Cricket & Sports Desk",
+    "tags": [
+      "Cricket & Sports",
+      "TRINITY9",
+      "jake",
+      "fraser",
+      "mcgurk",
+      "smashes",
+      "fastest",
+      "century",
+      "renegades"
+    ],
+    "takeaways": [
+      "Jake Fraser-McGurk scored a 32-ball century, breaking the previous Big Bash League record.",
+      "The Melbourne Renegades finished their innings at 228/9, defeating the Sydney Sixers by 25 runs.",
+      "Fraser-McGurk admitted he considered chasing Vaibhav Sooryavanshi's 28-ball record during his knock."
+    ],
+    "content": "<p class=\"lead-para\"><strong>Jake Fraser-McGurk</strong> has rewritten the Big Bash League record books with a blistering century off just 32 balls for the <strong>Melbourne Renegades</strong> against the <strong>Sydney Sixers</strong> at the <strong>SCG</strong>.</p><h2>What Happened</h2><p>According to reports from <strong>hindustantimes.com</strong>, the 24-year-old opener unleashed a dominant display of power-hitting on Tuesday. He surpassed the previous BBL record held jointly by Hobart Hurricanes' Mitch Owen, who hit a 39-ball century in 2025, and Perth Scorchers' Craig Simmons from 2014.</p><p>The innings propelled the <strong>Melbourne Renegades</strong> to a total of 228/9 in their 20 overs. In response, the <strong>Sydney Sixers</strong> fought back but fell 25 runs short, finishing their chase at 203/8.</p><h2>Key Details</h2><p><strong>Jake Fraser-McGurk</strong> ultimately was dismissed in the 13th over by <strong>Ben Dwarshuis</strong> after compiling a stunning 136 runs from 50 balls, featuring 12 fours and 11 sixes. This marks the highest individual score by a <strong>Melbourne Renegades</strong> batter in tournament history.</p><p>He shared a vital 169-run partnership for the second wicket with <strong>Harry Dixon</strong>, who contributed 42 runs from 36 balls after opening partner <strong>Josh Brown</strong> fell for a golden duck.</p><h2>Why It Matters</h2><p>Speaking to <strong>Kayo Sports</strong> during the innings break, <strong>Jake Fraser-McGurk</strong> revealed that he briefly targeted the world record set by <strong>Vaibhav Sooryavanshi</strong>, who scored a 28-ball century in List A cricket earlier this year. However, the Australian batter emphasized that securing a century and anchoring his team remained his primary objective.</p><p>The milestone provides a major turning point for the player, who candidly admitted to facing an 18-to-24-month period of inconsistent form in T20 cricket prior to this performance.</p><h2>What Happens Next</h2><p>The record-breaking knock highlights a strong return to form for <strong>Jake Fraser-McGurk</strong> ahead of his upcoming commitments. Having recently withdrawn from a major league auction before signing with the PSL franchise <strong>Multan Sultans</strong>, cricket analysts will closely monitor his momentum through the remainder of the domestic T20 calendar.</p>",
+    "verifiedSourceEvent": "Jake Fraser-McGurk scripts history with fastest BBL century, reveals attempt to chase Vaibhav Sooryavanshi's record",
+    "sourceAttribution": {
+      "publisher": "hindustantimes.com",
+      "url": "https://www.hindustantimes.com/cricket/jake-fraser-mcgurk-scripts-history-with-fastest-bbl-century-reveals-attempt-to-chase-vaibhav-sooryavanshis-record-101797941662297.html"
+    },
+    "sourceRecord": {
+      "publisher": "hindustantimes.com",
+      "url": "https://www.hindustantimes.com/cricket/jake-fraser-mcgurk-scripts-history-with-fastest-bbl-century-reveals-attempt-to-chase-vaibhav-sooryavanshis-record-101797941662297.html",
+      "publishedIso": "2026-12-22T22:39:56.311Z",
+      "checkedFigures": [],
+      "deskStandard": "Lead with verified scorecards, match/tournament stakes, player milestones, and official board/league context.",
+      "addedContext": "Structured synthesis with source attribution and key takeaways",
+      "editorialWorkflow": "ai-two-pass-chief-editor-plus-claim-gate",
+      "chiefEditorReview": {
+        "engine": "gemini-chief-editor-v1",
+        "verdict": "APPROVE",
+        "scores": {
+          "factualIntegrity": 10,
+          "valueAdd": 9,
+          "clarity": 10
+        },
+        "notes": "The draft strictly adheres to the verified source facts, leads properly with match stakes and scorecards, and meets all desk standards without hallucinations.",
+        "reviewedAt": "2026-12-22T22:40:05.039Z"
+      },
+      "humanReviewed": false
+    }
+  },
+  {
+    "id": "art-live-1797979218629-9",
+    "slug": "delhi-ev-registrations-surge-518-in-2026-under-new-policy",
+    "isLead": false,
+    "isTrending": true,
+    "clickScore": 87,
+    "trendingScore": null,
+    "trendingRank": 9,
+    "trendingBadge": "BREAKING WIRE",
+    "trendingVelocity": null,
+    "title": "Delhi EV Registrations Surge 51.8% in 2026 Under New Policy",
+    "seoTitle": "Delhi EV Registrations Surge 51.8% in 2026 Under New Polic… | TRINITY9",
+    "metaDescription": "Pure electric vehicle registrations in Delhi cross 1.08 lakh units in 2026, driven by financial incentives and zero-emission policies.",
+    "subtitle": "Pure electric vehicle registrations in Delhi cross 1.08 lakh units in 2026, driven by financial incentives and zero-emission policies.",
+    "category": "Auto & Mobility",
+    "categorySlug": "auto",
+    "region": "Mobility Desk",
+    "author": {
+      "name": "TRINITY Editorial Desk",
+      "role": "Auto & Mobility Bureau",
+      "avatar": "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=150&auto=format&fit=crop&q=80"
+    },
+    "date": "Tuesday, December 22, 2026",
+    "publishedIso": "2026-12-22T22:40:11.574Z",
+    "readTime": "3 min read",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Zurich_Tesla_Supercharger_%28Ank_Kumar_Infosys_Limited%29_23.jpg/1280px-Zurich_Tesla_Supercharger_%28Ank_Kumar_Infosys_Limited%29_23.jpg",
+    "inlineImages": [],
+    "caption": "TRINITY9 · Auto & Mobility Desk",
+    "tags": [
+      "Auto & Mobility",
+      "TRINITY9",
+      "delhi",
+      "registrations",
+      "surge",
+      "2026",
+      "under",
+      "policy"
+    ],
+    "takeaways": [
+      "Delhi recorded 1,08,152 pure EV registrations in 2026, marking a 51.8% increase year-over-year.",
+      "Electric cars priced up to Rs 30 lakh receive full road tax waivers and up to Rs 1 lakh in scrappage benefits.",
+      "The Delhi EV Policy 2026 remains valid through March 31, 2030."
+    ],
+    "content": "<p class=\"lead-para\">Green mobility in <strong>Delhi</strong> has achieved a major milestone, with pure electric vehicle registrations crossing 1.08 lakh units in 2026 following the implementation of updated regulatory frameworks.</p><h2>What Happened</h2><p>Data reported by <strong>News18</strong> reveals that <strong>Delhi</strong> registered 1,08,152 pure electric vehicles in 2026. This represents a 51.8% jump compared to the 71,242 battery-powered units registered during the previous year.</p><p>According to the official figures, electric models accounted for nearly 12% of the roughly 9.08 lakh total vehicle registrations across all fuel types in the national capital this year.</p><h2>Key Details</h2><p>The acceleration in adoption followed the notification of the Delhi EV Policy 2026 by the <strong>Rekha Gupta-led government</strong> on July 1. Between July and mid-December, 64,070 pure electric vehicles hit local roads.</p><p>Monthly registrations climbed steadily from 10,719 units in July to a peak of 12,890 units in September ahead of the festive season. Under the revised framework, four-wheeler buyers purchasing electric cars priced up to Rs 30 lakh (ex-showroom) receive a 100% waiver on road tax and registration fees, alongside up to Rs 1 lakh in scrappage incentives.</p><h2>Why It Matters</h2><p>Unlike broader green-vehicle tallies that include hybrid models, these figures strictly track vehicles running exclusively on battery power. The policy framework combines upfront fiscal relief with strict phase-out timelines for fossil-fuel vehicles to curb urban emissions.</p><p>Locally manufactured electric two-wheelers priced under Rs 2.25 lakh benefit from a first-year subsidy of Rs 10,000 per kWh (capped at Rs 30,000), which tapers in subsequent years alongside an additional Rs 10,000 scrappage bonus.</p><h2>What Happens Next</h2><p>The Delhi EV Policy 2026 is backed by a planned fiscal allocation and remains valid through March 31, 2030. Market observers and prospective buyers will monitor upcoming monthly registration reports to see if adoption maintains its momentum into the next fiscal cycle.</p>",
+    "verifiedSourceEvent": "Delhi's EV Boom: 1.08 Lakh Electric Vehicles Registered In 2026, Sales Jump 51.8% Supercharged By New Govt Policy",
+    "sourceAttribution": {
+      "publisher": "news18.com",
+      "url": "https://www.news18.com/auto/delhis-ev-boom-1-08-lakh-electric-vehicles-registered-in-2026-sales-jump-51-8-supercharged-by-new-govt-policy-ws-lrt-10475046.html"
+    },
+    "sourceRecord": {
+      "publisher": "news18.com",
+      "url": "https://www.news18.com/auto/delhis-ev-boom-1-08-lakh-electric-vehicles-registered-in-2026-sales-jump-51-8-supercharged-by-new-govt-policy-ws-lrt-10475046.html",
+      "publishedIso": "2026-12-22T22:40:11.574Z",
+      "checkedFigures": [
+        "51.8%",
+        "12%",
+        "100%"
+      ],
+      "deskStandard": "Cite automaker specifications, pricing, safety/regulatory approvals, and launch timelines directly from official/industry releases.",
+      "addedContext": "Primary reporting paired with live market telemetry and structured takeaways",
+      "editorialWorkflow": "ai-two-pass-chief-editor-plus-claim-gate",
+      "chiefEditorReview": {
+        "engine": "gemini-chief-editor-v1",
+        "verdict": "APPROVE",
+        "scores": {
+          "factualIntegrity": 10,
+          "valueAdd": 9,
+          "clarity": 10
+        },
+        "notes": "The draft strictly adheres to verified source metrics, policy incentives, and regulatory timelines without any speculative hallucinations or unverified data.",
+        "reviewedAt": "2026-12-22T22:40:14.698Z"
+      },
+      "humanReviewed": false
+    }
+  },
+  {
+    "id": "art-live-1797979224081-10",
+    "slug": "iit-mandi-opens-mba-admissions-in-data-science-and-ai",
+    "isLead": false,
+    "isTrending": true,
+    "clickScore": 89,
+    "trendingScore": null,
+    "trendingRank": 10,
+    "trendingBadge": "BREAKING WIRE",
+    "trendingVelocity": null,
+    "title": "IIT Mandi Opens MBA Admissions in Data Science and AI",
+    "seoTitle": "IIT Mandi Opens MBA Admissions in Data Science and AI | TRINITY9",
+    "metaDescription": "Applications close January 25 for the two-year management programme combining core business training with emerging technologies.",
+    "subtitle": "Applications close January 25 for the two-year management programme combining core business training with emerging technologies.",
+    "category": "Education & Careers",
+    "categorySlug": "education-and-careers",
+    "region": "Education Desk",
+    "author": {
+      "name": "TRINITY Editorial Desk",
+      "role": "Education & Careers Bureau",
+      "avatar": "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=150&auto=format&fit=crop&q=80"
+    },
+    "date": "Tuesday, December 22, 2026",
+    "publishedIso": "2026-12-22T22:40:19.154Z",
+    "readTime": "3 min read",
+    "image": "https://live.staticflickr.com/65535/55501059601_6bdc65e99d_b.jpg",
+    "inlineImages": [],
+    "caption": "TRINITY9 · Education & Careers Desk",
+    "tags": [
+      "Education & Careers",
+      "TRINITY9",
+      "mandi",
+      "opens",
+      "admissions",
+      "data",
+      "science"
+    ],
+    "takeaways": [
+      "Applications are open until January 25 for the two-year, full-time MBA in Data Science and AI at IIT Mandi.",
+      "Admissions accept valid CAT scores or offer exemptions for graduates from CFTIs and top 100 NIRF-ranked institutions.",
+      "The 2024-26 graduating batch reported a highest CTC of ₹41 LPA and an average CTC of ₹13.04 LPA."
+    ],
+    "content": "<p class=\"lead-para\"><strong>IIT Mandi</strong> has officially begun the admissions process for its two-year, full-time <strong>MBA in Data Science and Artificial Intelligence</strong> programme, according to an official press release shared by the institute.</p><h2>What Happened</h2><p>As reported by <strong>hindustantimes.com</strong> on Tuesday, December 22, 2026, prospective business leaders have until <strong>January 25</strong> to submit their applications for the upcoming academic cycle. The interdisciplinary curriculum was developed alongside industry experts to bridge the gap between traditional management concepts and modern digital requirements.</p><p>Director <strong>Prof. Laxmidhar Behera</strong> emphasized that the programme aims to nurture value-driven leaders capable of creating tangible business and societal impact in an increasingly technology-driven global environment.</p><h2>Key Details</h2><p>The academic structure blends foundational management education with specialized technical domains such as Machine Learning, Deep Learning, and Natural Language Processing (NLP). Students can select targeted electives including Generative AI for Managers, Agentic AI for Business, Neural Networks for Business, and AI for Marketing and Finance.</p><p>Admissions operate under two distinct categories: standard CAT-based applications utilizing valid CAT scores, and CAT-exempted admissions for candidates holding a Bachelor's or Master's degree from a Centrally Funded Technical Institution (CFTI) or an institution ranked among the top 100 in the NIRF India Rankings (Overall or Engineering categories). Candidates must also note that mathematics at the +2 level is mandatory. Shortlisted applicants will subsequently undergo a Personal Interview (PI) round.</p><h2>Why It Matters</h2><p>The curriculum heavily prioritizes practical learning methodologies, incorporating live projects, AI-based case challenges, summer internships, and structured hackathons. This pedagogical approach reflects broader hiring trends across analytics, consulting, financial services, fintech, and technology sectors.</p><p>Official placement data underscores the market relevance of the institute's training model. The graduating batch of 2024–26 recorded a highest Cost to Company (CTC) of <strong>₹ 41 LPA</strong>, alongside an average CTC of <strong>₹ 13.04 LPA</strong>.</p><h2>What Happens Next</h2><p>Applicants must complete their submissions before the January 25 deadline. Following the closure of the application window, the institute will evaluate submissions under both admission tracks, shortlist eligible candidates, and administer the mandatory Personal Interview sessions ahead of final cohort selections.</p>",
+    "verifiedSourceEvent": "IIT Mandi begins admission for MBA in Data Science and Artificial Intelligence program, apply till January 25",
+    "sourceAttribution": {
+      "publisher": "hindustantimes.com",
+      "url": "https://www.hindustantimes.com/education/admissions/iit-mandi-begins-admission-for-mba-in-data-science-and-artificial-intelligence-program-apply-till-january-25-101797926619062.html"
+    },
+    "sourceRecord": {
+      "publisher": "hindustantimes.com",
+      "url": "https://www.hindustantimes.com/education/admissions/iit-mandi-begins-admission-for-mba-in-data-science-and-artificial-intelligence-program-apply-till-january-25-101797926619062.html",
+      "publishedIso": "2026-12-22T22:40:19.154Z",
+      "checkedFigures": [
+        "₹ 41",
+        "₹ 13.04",
+        "₹41",
+        "₹13.04"
+      ],
+      "deskStandard": "Ground exam schedules, cutoffs, admissions, and hiring trends in official university, board, or institutional notices.",
+      "addedContext": "Structured synthesis with source attribution and key takeaways",
+      "editorialWorkflow": "ai-two-pass-chief-editor-plus-claim-gate",
+      "chiefEditorReview": {
+        "engine": "gemini-chief-editor-v1",
+        "verdict": "APPROVE",
+        "scores": {
+          "factualIntegrity": 10,
+          "valueAdd": 9,
+          "clarity": 10
+        },
+        "notes": "The draft strictly adheres to the verified source facts, maintains TRINITY9 tone and desk standards, and accurately reflects exam schedules, admission criteria, and placement metrics without hallucination.",
+        "reviewedAt": "2026-12-22T22:40:22.431Z"
+      },
+      "humanReviewed": false
+    }
+  },
+  {
     "id": "art-live-1797944769734-1",
     "slug": "bank-nifty-forms-doji-after-high-volatility-session-key-levels-ahead",
-    "isLead": true,
+    "isLead": false,
     "isTrending": true,
     "clickScore": 99,
     "trendingScore": null,

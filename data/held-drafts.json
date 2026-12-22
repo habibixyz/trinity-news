@@ -1,5 +1,40 @@
 [
   {
+    "title": "Friend AI Pendant Pivots to Autonomous Agent Model at $999 Monthly",
+    "desk": "trending",
+    "reason": "Claim figure(s) lack local entity-matched support in source/telemetry: $999",
+    "sourceUrl": "https://techcrunch.com/2026/12/22/friends-ai-pendant-now-does-errands-for-a-whopping-999-a-month/",
+    "heldAt": "2026-12-22T22:36:14.607Z"
+  },
+  {
+    "title": "Chipmakers Slide As S&P Lowers Credit Rating, While Oil Majors And Energy Names Rally",
+    "desk": "stocks-and-equities",
+    "reason": "Chief Editor AI pass held story (The draft lacks explicit ticker symbols and specific broker/company names required by desk standards, relying instead on generalized terms like 'a major chipmaker'.)",
+    "sourceUrl": "https://www.cnbc.com/2026/12/22/stocks-making-the-biggest-moves-premarket-tuesday-nvidia-amd-qualcomm-fmc-amrize.html",
+    "heldAt": "2026-12-22T22:37:49.481Z"
+  },
+  {
+    "title": "Flexi, Small, and Mid-Cap Funds Drive ₹3.13 Lakh Cr Inflows in 2026",
+    "desk": "indian-markets",
+    "reason": "Claim figure(s) lack local entity-matched support in source/telemetry: ₹2534.31, ₹3331.44",
+    "sourceUrl": "https://www.livemint.com/money/personal-finance/where-did-mutual-fund-sip-investors-invest-in-2026-how-flexi-small-and-mid-cap-funds-attracted-equity-inflows-11797955976041.html",
+    "heldAt": "2026-12-22T22:38:10.733Z"
+  },
+  {
+    "title": "Microsoft CEO Satya Nadella Blasts AI Labs Over Cybersecurity Crises",
+    "desk": "private-equity-and-vc",
+    "reason": "Chief Editor AI pass held story (The desk standard for Private Equity & VC strictly requires named fund/founder/acquirer announcements, disclosed deal size or stage, and strategic thesis context; this source text lacks any VC/PE funding details or transaction data.)",
+    "sourceUrl": "https://techcrunch.com/2026/12/21/microsoft-ceo-blasts-ai-labs-for-creating-a-cybersecurity-crises-then-cashing-in-on-it/",
+    "heldAt": "2026-12-22T22:39:13.563Z"
+  },
+  {
+    "title": "Delhi DTC Bus Crash: 2019 Reckless Driving Complaint Against Driver Surfaces",
+    "desk": "india",
+    "reason": "Chief Editor AI pass held story (The draft violates desk standards by lacking concrete fiscal budget allocations or market-impact metrics for a regional security/legal event, and relies on thin local reporting without official court or ministry filings.)",
+    "sourceUrl": "https://www.news18.com/videos/india/delhi-dtc-bus-crash-driver-accused-of-nearly-running-over-cop-in-2019-old-complaint-resurfaces-10479299.html",
+    "heldAt": "2026-12-22T22:39:46.870Z"
+  },
+  {
     "title": "Angel One Shares Fall 5% on Reported Promoter Stake Sale Plan Up to ₹1,400 Crore",
     "desk": "trending",
     "reason": "Claim figure(s) lack local entity-matched support in source/telemetry: 60%",
@@ -313,40 +348,5 @@
     "reason": "Chief Editor AI pass held story (This is a corporate press release/media scheduling announcement for tech conferences, lacking material financial market movement or macroeconomic impact despite forced attempts to tie it to the S&P 500 and US 10Y Yield, violating our Trending & Market Movers desk standard.)",
     "sourceUrl": "https://techcrunch.com/2026/12/18/techcrunchs-2027-event-calendar-features-austin-miami-nyc-and-more-along-the-road-to-disrupt/",
     "heldAt": "2026-12-18T21:24:04.882Z"
-  },
-  {
-    "title": "Gold Heads for Second Weekly Drop as Hawkish Fed Keeps Yields High",
-    "desk": "stocks-and-equities",
-    "reason": "Claim figure(s) lack local entity-matched support in source/telemetry: 1.46%",
-    "sourceUrl": "https://www.livemint.com/market/gold-set-for-second-weekly-fall-as-hawkish-fed-keeps-investors-wary-11797621747403.html",
-    "heldAt": "2026-12-18T21:24:52.557Z"
-  },
-  {
-    "title": "West Bengal Consumer Court Orders Full Refund Over Delayed Bungalow Project",
-    "desk": "indian-markets",
-    "reason": "Chief Editor AI pass held story (This is a real estate consumer dispute story from West Bengal, which completely violates the Indian Markets & Dalal St desk mandate requiring an anchor to BSE/NSE moves, RBI/SEBI policy, FII/DII flows, or corporate earnings.)",
-    "sourceUrl": "https://www.livemint.com/money/couple-pays-5-2-lakh-for-a-26-lakh-bungalow-in-2018-finds-no-construction-after-4-years-wins-refund-with-interest-11797618706535.html",
-    "heldAt": "2026-12-18T21:25:25.027Z"
-  },
-  {
-    "title": "EU Pledges €60 Million to Serbia Following Deadly Factory Disaster",
-    "desk": "global-trade",
-    "reason": "Chief Editor AI pass held story (The source material lacks specific trade, tariff, or supply-chain metrics required by the Global Trade desk standard, resulting in speculative cause-effect leaps.)",
-    "sourceUrl": "https://www.euronews.com/video/2026/12/17/eu-offers-serbia-60-million-in-emergency-support-after-explosives-factory-disaster",
-    "heldAt": "2026-12-18T11:51:01.060Z"
-  },
-  {
-    "title": "Viral Clips Show OpenAI's GPT-6.3 Astra Used for Surveillance",
-    "desk": "ai-and-frontier-tech",
-    "reason": "Thin body (229 words < 250 minimum)",
-    "sourceUrl": "https://www.theverge.com/ai-artificial-intelligence/1058449/openai-gpt-astra-surveillance-machine",
-    "heldAt": "2026-12-17T21:36:23.226Z"
-  },
-  {
-    "title": "Flyte Aviation Files Form 8-K Highlighting Medical Device Operations",
-    "desk": "stocks-and-equities",
-    "reason": "Chief Editor AI pass held story (The source filing lacks any financial data, earnings metrics, valuation multiples, broker notes, or specific equity catalysts, violating core newsroom desks standards for equity reporting.)",
-    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1716621/000143774926040178/0001437749-26-040178-index.htm",
-    "heldAt": "2026-12-17T21:36:42.510Z"
   }
 ]

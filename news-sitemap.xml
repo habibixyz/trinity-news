@@ -2,6 +2,116 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://www.trinity9.online/news/meta-launches-muse-network-to-enable-ai-agent-to-agent-collaboration.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-22T15:45:15.000Z</news:publication_date>
+      <news:title>Meta Launches Muse Network to Enable AI Agent-to-Agent Collaboration</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/8th-pay-commission-may-cost-up-to-1-of-gdp-morgan-stanley.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-22T22:37:52.057Z</news:publication_date>
+      <news:title>8th Pay Commission May Cost Up To 1% of GDP: Morgan Stanley</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/bitcoin-holds-near-45k-as-chip-stocks-drop-and-etf-outflows-mount.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-22T17:15:35.000Z</news:publication_date>
+      <news:title>Bitcoin Holds Near $45K as Chip Stocks Drop and ETF Outflows Mount</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/coindesk-sale-talks-surface-three-years-after-bullish-takeover.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-22T19:22:24.000Z</news:publication_date>
+      <news:title>CoinDesk Sale Talks Surface Three Years After Bullish Takeover</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/dallas-fed-survey-shows-permian-oil-executives-eye-80-wti-crude.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-22T20:00:00.000Z</news:publication_date>
+      <news:title>Dallas Fed Survey Shows Permian Oil Executives Eye $80 WTI Crude</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/iran-vows-retaliation-after-revolutionary-guards-killed-in-iraq-strike.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-22T21:17:10.000Z</news:publication_date>
+      <news:title>Iran Vows Retaliation After Revolutionary Guards Killed in Iraq Strike</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/harvard-loses-156m-yale-gains-101m-in-federal-funding-shake-up.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-22T22:39:47.812Z</news:publication_date>
+      <news:title>Harvard Loses $156M, Yale Gains $101M in Federal Funding Shake-Up</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/jake-fraser-mcgurk-smashes-fastest-bbl-century-in-renegades-win.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-22T22:39:56.311Z</news:publication_date>
+      <news:title>Jake Fraser-McGurk Smashes Fastest BBL Century in Renegades Win</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/delhi-ev-registrations-surge-518-in-2026-under-new-policy.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-22T22:40:11.574Z</news:publication_date>
+      <news:title>Delhi EV Registrations Surge 51.8% in 2026 Under New Policy</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/iit-mandi-opens-mba-admissions-in-data-science-and-ai.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-22T22:40:19.154Z</news:publication_date>
+      <news:title>IIT Mandi Opens MBA Admissions in Data Science and AI</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://www.trinity9.online/news/bank-nifty-forms-doji-after-high-volatility-session-key-levels-ahead.html</loc>
     <news:news>
       <news:publication>
@@ -321,17 +431,6 @@
     </news:news>
   </url>
   <url>
-    <loc>https://www.trinity9.online/news/a16z-partner-martin-casado-mints-billions-builds-persistent-ai-westworld.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-20T16:10:00.000Z</news:publication_date>
-      <news:title>a16z Partner Martin Casado Mints Billions, Builds Persistent AI &apos;Westworld&apos;</news:title>
-    </news:news>
-  </url>
-  <url>
     <loc>https://www.trinity9.online/news/upgrad-enters-venture-space-with-38-crore-medical-ai-bet.html</loc>
     <news:news>
       <news:publication>
@@ -340,17 +439,6 @@
       </news:publication>
       <news:publication_date>2026-12-21T02:57:12.842Z</news:publication_date>
       <news:title>UpGrad Enters Venture Space With ₹38 Crore Medical AI Bet</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/cryptos-2026-reality-check-ai-shifts-energy-pressures-and-the-four-year-cyc.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-20T19:00:00.000Z</news:publication_date>
-      <news:title>Crypto&apos;s 2026 Reality Check: AI Shifts, Energy Pressures, and the Four-Year Cycle</news:title>
     </news:news>
   </url>
   <url>
@@ -384,105 +472,6 @@
       </news:publication>
       <news:publication_date>2026-12-21T03:00:01.192Z</news:publication_date>
       <news:title>School Holiday December 21: Closures In Haryana, Bihar, UP</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/sebi-board-to-weigh-1-lakh-sme-ipo-limit-and-fpi-rules-on-dec-22.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-20T20:52:24.180Z</news:publication_date>
-      <news:title>Sebi Board to Weigh ₹1 Lakh SME IPO Limit and FPI Rules on Dec 22</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/satya-nadellas-285m-msft-stock-sale-before-washingtons-7-tax.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-20T20:52:24.180Z</news:publication_date>
-      <news:title>Satya Nadella’s $285M MSFT Stock Sale Before Washington&apos;s 7% Tax</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/lockheed-and-embraer-vie-for-1-lakh-cr-iaf-transport-deal.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-20T20:52:47.127Z</news:publication_date>
-      <news:title>Lockheed and Embraer Vie for ₹1 Lakh Cr IAF Transport Deal</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/gm-enters-tomahawk-missile-supply-chain-in-raytheon-deal.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-20T20:52:47.127Z</news:publication_date>
-      <news:title>GM Enters Tomahawk Missile Supply Chain in Raytheon Deal</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/sbi-securities-issues-buy-call-on-physicswallah-after-25-rally.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-20T16:27:44.309Z</news:publication_date>
-      <news:title>SBI Securities Issues Buy Call on Physicswallah After 25% Rally</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/north-korea-drains-crypto-fast-but-cashing-out-still-takes-months.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-20T15:01:04.000Z</news:publication_date>
-      <news:title>North Korea Drains Crypto Fast, But Cashing Out Still Takes Months</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/vedanta-plans-1-lakh-crore-investment-in-bihar-metals.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-20T16:28:17.456Z</news:publication_date>
-      <news:title>Vedanta Plans ₹1 Lakh Crore Investment in Bihar Metals</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/rbi-announces-1-lakh-crore-vrr-auction-to-ease-banking-cash-crunch.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-20T16:28:17.517Z</news:publication_date>
-      <news:title>RBI Announces ₹1 Lakh Crore VRR Auction to Ease Banking Cash Crunch</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/uk-police-flaw-in-crypto-crime-data-sparks-security-concerns.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-20T14:00:00.000Z</news:publication_date>
-      <news:title>UK Police Flaw in Crypto Crime Data Sparks Security Concerns</news:title>
     </news:news>
   </url>
 </urlset>
