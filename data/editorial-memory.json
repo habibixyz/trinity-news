@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-22T00:00:21.307Z",
-  "totalCycles": 19,
+  "updatedAt": "2026-12-22T04:41:52.838Z",
+  "totalCycles": 20,
   "globalLessons": [
     "Enforce a strict 250-word minimum floor at the pre-draft telemetry gate to eliminate thin-body article holds.",
     "Equity desk drafts must contain explicit financial data, multiples, or catalysts before clearing generation.",
@@ -37,13 +37,13 @@
   },
   "deskStats": {
     "trending": {
-      "approved": 24,
+      "approved": 26,
       "revised": 4,
       "held": 6,
-      "scoreSamples": 34,
-      "avgFactual": 9.48,
-      "avgValueAdd": 8.59,
-      "avgClarity": 9.39,
+      "scoreSamples": 36,
+      "avgFactual": 9.5,
+      "avgValueAdd": 8.64,
+      "avgClarity": 9.43,
       "recentHoldReasons": [
         "Claim figure(s) lack local entity-matched support in source/telemetry: 4.979%",
         "Chief Editor AI pass held story (The source material is a consumer product hands-on review rather than a high-impact financial or corporate ",
@@ -54,13 +54,13 @@
       ]
     },
     "ai-and-frontier-tech": {
-      "approved": 17,
+      "approved": 19,
       "revised": 8,
       "held": 13,
-      "scoreSamples": 38,
-      "avgFactual": 8.41,
-      "avgValueAdd": 7.23,
-      "avgClarity": 8.4,
+      "scoreSamples": 40,
+      "avgFactual": 8.49,
+      "avgValueAdd": 7.32,
+      "avgClarity": 8.48,
       "recentHoldReasons": [
         "Chief Editor AI pass held story (The source material is an opinion/editorial essay lacking hard enterprise adoption metrics, hardware capex ",
         "Chief Editor AI pass held story (The draft violates accumulated newsroom lessons by failing to anchor the political and regulatory event to ",
@@ -72,11 +72,11 @@
     },
     "stocks-and-equities": {
       "approved": 9,
-      "revised": 4,
+      "revised": 5,
       "held": 18,
-      "scoreSamples": 31,
-      "avgFactual": 8.64,
-      "avgValueAdd": 6.55,
+      "scoreSamples": 32,
+      "avgFactual": 8.65,
+      "avgValueAdd": 6.53,
       "avgClarity": 8.03,
       "recentHoldReasons": [
         "Chief Editor AI pass held story (Draft lacks mandatory explicit broker notes, valuation multiples, and ticker details required by the desk s",
@@ -102,23 +102,23 @@
     },
     "indian-markets": {
       "approved": 21,
-      "revised": 5,
-      "held": 9,
-      "scoreSamples": 31,
-      "avgFactual": 9.4,
-      "avgValueAdd": 8.06,
-      "avgClarity": 9.25,
+      "revised": 6,
+      "held": 10,
+      "scoreSamples": 33,
+      "avgFactual": 9.41,
+      "avgValueAdd": 8.09,
+      "avgClarity": 9.26,
       "recentHoldReasons": [
+        "Claim figure(s) lack local entity-matched support in source/telemetry: 70%",
         "Claim figure(s) lack local entity-matched support in source/telemetry: ₹9429.67, ₹7654.64",
         "Chief Editor AI pass held story (The draft fails the strict desk standard requiring all Indian Markets & Dalal St desks to anchor stories di",
         "Claim figure(s) lack local entity-matched support in source/telemetry: ₹5000",
         "Claim figure(s) lack local entity-matched support in source/telemetry: ₹350",
-        "Chief Editor AI pass held story (This is a real estate consumer dispute story from West Bengal, which completely violates the Indian Markets",
-        "Chief Editor AI pass held story (Desk standard violation: The draft lacks any structural anchoring to BSE/NSE moves, SEBI/RBI policy, INR be"
+        "Chief Editor AI pass held story (This is a real estate consumer dispute story from West Bengal, which completely violates the Indian Markets"
       ]
     },
     "crypto-and-digital-assets": {
-      "approved": 23,
+      "approved": 24,
       "revised": 1,
       "held": 1,
       "scoreSamples": 23,
@@ -274,16 +274,16 @@
   },
   "sourceStats": {
     "livemint.com": {
-      "approved": 44,
-      "revised": 8,
-      "held": 13,
-      "lastSeenAt": "2026-12-22T00:00:17.994Z"
+      "approved": 46,
+      "revised": 9,
+      "held": 14,
+      "lastSeenAt": "2026-12-22T04:41:52.838Z"
     },
     "techcrunch.com": {
-      "approved": 18,
+      "approved": 19,
       "revised": 5,
       "held": 7,
-      "lastSeenAt": "2026-12-22T00:00:17.994Z"
+      "lastSeenAt": "2026-12-22T04:41:52.838Z"
     },
     "news18.com": {
       "approved": 21,
@@ -292,10 +292,10 @@
       "lastSeenAt": "2026-12-22T00:00:17.994Z"
     },
     "cointelegraph.com": {
-      "approved": 16,
+      "approved": 17,
       "revised": 1,
       "held": 1,
-      "lastSeenAt": "2026-12-22T00:00:17.994Z"
+      "lastSeenAt": "2026-12-22T04:41:52.838Z"
     },
     "bbc.co.uk": {
       "approved": 3,
@@ -309,6 +309,12 @@
       "held": 0,
       "lastSeenAt": "2026-12-22T00:00:17.994Z"
     },
+    "arstechnica.com": {
+      "approved": 7,
+      "revised": 1,
+      "held": 1,
+      "lastSeenAt": "2026-12-22T04:41:52.837Z"
+    },
     "theverge.com": {
       "approved": 1,
       "revised": 1,
@@ -318,12 +324,6 @@
     "hindustantimes.com": {
       "approved": 7,
       "revised": 0,
-      "held": 1,
-      "lastSeenAt": "2026-12-22T00:00:17.994Z"
-    },
-    "arstechnica.com": {
-      "approved": 6,
-      "revised": 1,
       "held": 1,
       "lastSeenAt": "2026-12-22T00:00:17.994Z"
     },
@@ -351,6 +351,12 @@
       "held": 5,
       "lastSeenAt": "2026-12-20T20:53:16.448Z"
     },
+    "msn.com": {
+      "approved": 1,
+      "revised": 1,
+      "held": 3,
+      "lastSeenAt": "2026-12-22T04:41:52.838Z"
+    },
     "investing.com": {
       "approved": 0,
       "revised": 0,
@@ -362,12 +368,6 @@
       "revised": 0,
       "held": 3,
       "lastSeenAt": "2026-12-20T20:53:16.448Z"
-    },
-    "msn.com": {
-      "approved": 1,
-      "revised": 0,
-      "held": 3,
-      "lastSeenAt": "2026-12-22T00:00:17.994Z"
     },
     "nytimes.com": {
       "approved": 0,
@@ -461,6 +461,12 @@
     }
   },
   "recentRuns": [
+    {
+      "at": "2026-12-22T04:41:52.838Z",
+      "published": 7,
+      "revised": 2,
+      "held": 1
+    },
     {
       "at": "2026-12-22T00:00:17.994Z",
       "published": 13,

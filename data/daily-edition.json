@@ -1,8 +1,570 @@
 [
   {
+    "id": "art-live-1797914445853-1",
+    "slug": "nifty-it-drops-75-in-nine-sessions-as-mphasis-and-wipro-lead-sector-sell-of",
+    "isLead": true,
+    "isTrending": true,
+    "clickScore": 105,
+    "trendingScore": null,
+    "trendingRank": 1,
+    "trendingBadge": "BREAKING WIRE",
+    "trendingVelocity": null,
+    "title": "Nifty IT Drops 7.5% in Nine Sessions as Mphasis and Wipro Lead Sector Sell-Off",
+    "seoTitle": "Nifty IT Drops 7.5% in Nine Sessions as Mphasis and Wipro … | TRINITY9",
+    "metaDescription": "Indian technology shares extended losses on Tuesday amid foreign outflows, macro pressures, and a broader market dip.",
+    "subtitle": "Indian technology shares extended losses on Tuesday amid foreign outflows, macro pressures, and a broader market dip.",
+    "category": "Trending & Market Movers",
+    "categorySlug": "trending",
+    "region": "Global Trading Desks",
+    "author": {
+      "name": "TRINITY Editorial Desk",
+      "role": "Trending & Market Movers Bureau",
+      "avatar": "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=150&auto=format&fit=crop&q=80"
+    },
+    "date": "Tuesday, December 22, 2026",
+    "publishedIso": "2026-12-22T04:40:39.095Z",
+    "readTime": "3 min read",
+    "image": "https://images.unsplash.com/photo-1567157577867-05ccb1388e66?w=1200&auto=format&fit=crop&q=80",
+    "inlineImages": [],
+    "caption": "TRINITY9 · Trending & Market Movers Desk",
+    "tags": [
+      "Trending & Market Movers",
+      "TRINITY9",
+      "Nifty IT index",
+      "Mphasis stock",
+      "Wipro Infosys TCS",
+      "Indian stock market sell-off",
+      "nifty",
+      "drops",
+      "nine",
+      "sessions",
+      "mphasis",
+      "wipro"
+    ],
+    "takeaways": [
+      "The Nifty IT index dropped 0.7% to an intraday low of 32,515.95 , marking its eighth decline in nine sessions.",
+      "Foreign Institutional Investors recorded heavy net cash sales of ₹9,429.67 crore on Monday.",
+      "Broader indices fell as the Sensex slipped over 400 points alongside global headwinds like rising US Treasury yields."
+    ],
+    "content": "<p class=\"lead-para\">Indian technology stocks remained under intense selling pressure as a broader market correction and heavy foreign outflows dragged down major sector constituents. Tuesday's session extended a sharp downward trend for software exporters grappling with shifting global demand and cautious investor sentiment.</p><h2>What Happened</h2><p>Domestic markets opened lower on Tuesday, with the benchmark Sensex slipping more than 400 points and the broader Nifty falling below 25,500. Technology shares bore the brunt of the risk-off mood, extending a prolonged losing streak that has weighed heavily on portfolios.</p><p>Selling was widespread across major firms. <strong>Mphasis</strong> led the losses with a 2% drop, while <strong>Coforge</strong>, <strong>HCL Technologies</strong>, <strong>Wipro</strong>, <strong>Tech Mahindra</strong>, <strong>Persistent Systems</strong>, <strong>L&T Technology Services</strong>, <strong>Infosys</strong>, and <strong>Tata Consultancy Services (TCS)</strong> all declined between 0.5% and 1%.</p><h2>Anatomy of the Drop</h2><p>The Nifty IT index fell 0.7% to an intraday low of <strong>32,515.95</strong>, underperforming the broader Nifty benchmark's 0.5% drop. This move marks the index's eighth decline in the past nine sessions, accumulating a total loss of 7.5% over that period.</p><p>While the index remains up 4% over one month and 14% over three months, its fortunes have reversed sharply in the current year. The sector has shed 14% so far in 2026 and stands down 17.5% over the past year, making it one of the market's worst performers.</p><h2>Why It Matters</h2><p>The sector-wide downturn reflects a mix of domestic liquidity pressures and global macroeconomic crosswinds. Foreign Institutional Investors recorded net cash sales of <strong>₹9,429.67 crore</strong> in the previous session, draining liquidity from large-cap shares.</p><p>Externally, US 10-year Treasury yields moved back above 5%, while Brent crude hovered around $90 to $91 a barrel amid ongoing geopolitical tensions. Higher US yields frequently pressure technology valuations, which rely heavily on future earnings expectations, while investors simultaneously reassess demand across cloud, consulting, and AI services.</p><h2>What to Watch Next</h2><p>Market participants are closely monitoring upcoming US inflation data later in the week for clues on future monetary policy direction. Investors will also track whether domestic institutional buying can offset continued foreign capital outflows across benchmark indices.</p>",
+    "verifiedSourceEvent": "IT stocks crash again! Mphasis, Coforge, Wipro, Infosys, TCS fall as Nifty IT sheds 7.5% in 9 sessions",
+    "sourceAttribution": {
+      "publisher": "Key reasons why",
+      "url": "https://www.livemint.com/market/stock-market-news/it-stocks-crash-again-mphasis-coforge-wipro-infosys-tcs-fall-as-nifty-it-sheds-7-5-in-9-sessions-key-reasons-why-11797912691259.html"
+    },
+    "sourceRecord": {
+      "publisher": "Key reasons why",
+      "url": "https://www.livemint.com/market/stock-market-news/it-stocks-crash-again-mphasis-coforge-wipro-infosys-tcs-fall-as-nifty-it-sheds-7-5-in-9-sessions-key-reasons-why-11797912691259.html",
+      "publishedIso": "2026-12-22T04:40:39.095Z",
+      "checkedFigures": [
+        "2%",
+        "0.5%",
+        "1%",
+        "0.7%",
+        "7.5%",
+        "4%",
+        "14%",
+        "17.5%",
+        "₹9429.67",
+        "5%",
+        "$90",
+        "$91"
+      ],
+      "deskStandard": "Cross-asset & breaking news desk: require named wire/publisher confirmation, clear why-it-matters impact, and exact event scope without hype.",
+      "addedContext": "Primary reporting paired with live market telemetry and structured takeaways",
+      "editorialWorkflow": "ai-two-pass-chief-editor-plus-claim-gate",
+      "chiefEditorReview": {
+        "engine": "gemini-chief-editor-v1",
+        "verdict": "APPROVE",
+        "scores": {
+          "factualIntegrity": 10,
+          "valueAdd": 10,
+          "clarity": 10
+        },
+        "notes": "The draft strictly adheres to all verified metrics, macroeconomic data, and desk rules without introducing unsupported claims or broken string fragments.",
+        "reviewedAt": "2026-12-22T04:40:44.169Z"
+      },
+      "humanReviewed": false
+    }
+  },
+  {
+    "id": "art-live-1797914448204-2",
+    "slug": "hdfc-bank-sets-q3-earnings-date-for-january-16-as-shares-gain-17-in-three-m",
+    "isLead": false,
+    "isTrending": true,
+    "clickScore": 99,
+    "trendingScore": null,
+    "trendingRank": 2,
+    "trendingBadge": "BREAKING WIRE",
+    "trendingVelocity": null,
+    "title": "HDFC Bank Sets Q3 Earnings Date for January 16 As Shares Gain 17% in Three Months",
+    "seoTitle": "HDFC Bank Sets Q3 Earnings Date for January 16 As Shares G… | TRINITY9",
+    "metaDescription": "India's largest private sector lender schedules its Q3 results for Jan 16, 2027, following a recent 17% three-month recovery.",
+    "subtitle": "India's largest private sector lender schedules its Q3 results for Jan 16, 2027, following a recent 17% three-month recovery.",
+    "category": "Trending & Market Movers",
+    "categorySlug": "trending",
+    "region": "Global Trading Desks",
+    "author": {
+      "name": "TRINITY Editorial Desk",
+      "role": "Trending & Market Movers Bureau",
+      "avatar": "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=150&auto=format&fit=crop&q=80"
+    },
+    "date": "Tuesday, December 22, 2026",
+    "publishedIso": "2026-12-22T04:40:39.096Z",
+    "readTime": "3 min read",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/b/b2/Empire_State_Building_Night_Shot_%28256838521%29.jpeg",
+    "inlineImages": [],
+    "caption": "TRINITY9 · Trending & Market Movers Desk",
+    "tags": [
+      "Trending & Market Movers",
+      "TRINITY9",
+      "HDFC Bank Q3 results 2027",
+      "HDFC Bank share price",
+      "Indian banking sector earnings",
+      "NSE HDFC Bank",
+      "hdfc",
+      "bank",
+      "sets",
+      "earnings",
+      "date",
+      "january"
+    ],
+    "takeaways": [
+      "HDFC Bank will report unaudited standalone and consolidated Q3 financial results on Saturday, January 16, 2027.",
+      "Trading window restrictions for designated employees run from December 25, 2026, through January 18, 2027.",
+      "The stock closed at ₹868.45 on the NSE, marking a 17% gain over the past three months despite early-year declines."
+    ],
+    "content": "<p class=\"lead-para\">India's largest private sector lender has officially locked in its upcoming earnings schedule, drawing attention from cross-asset desks tracking heavyweight emerging market financials.</p><h2>What Happened</h2><p>According to an exchange filing reported by <strong>livemint.com</strong>, <strong>HDFC Bank</strong> scheduled a board of directors meeting for <strong>Saturday, January 16, 2027</strong>. The board will review and approve the bank's standalone and consolidated financial results for the quarter and nine months ending December 31, 2026.</p><p>To maintain compliance ahead of the announcement, the bank's trading window for securities will remain closed from <strong>Friday, December 25, 2026</strong>, through <strong>Monday, January 18, 2027</strong>. This restriction applies strictly to designated employees and their immediate relatives.</p><h2>The Numbers That Matter</h2><p>HDFC Bank shares closed at <strong>₹868.45</strong> apiece on the National Stock Exchange (NSE), dipping <strong>0.91%</strong> in the session preceding the announcement. Market data shows the stock has dropped <strong>12%</strong> since the beginning of the year, though it rebounded with a <strong>6%</strong> gain over the past month and a <strong>17%</strong> advance over a three-month horizon. Over a broader six-month window, the equity is up <strong>10%</strong>, holding well within its 52-week parameters of a high of <strong>₹1,006.40</strong> and a low of <strong>₹669.20</strong>.</p><h2>Why It Matters</h2><p>As India's premier private lender by asset scale, HDFC Bank's quarterly scorecards act as a primary barometer for broader domestic credit expansion, retail borrowing demand, and corporate liquidity flows. Cross-market desks note that while the exchange filing omitted details regarding an interim dividend or an earnings call schedule, the bank typically hosts management commentary on the same day as its weekend release.</p><p>For global portfolio managers, the bank's recent 17% three-month momentum highlights shifting risk appetite toward top-tier Indian financials, counterbalancing the broader 12% year-to-date contraction.</p><h2>What to Watch Next</h2><p>Investors and analysts will monitor upcoming disclosures for confirmation of the earnings call time and any potential dividend announcements ahead of the <strong>January 16</strong> board meeting. Market participants should also track pre-earnings volume shifts while the employee trading window remains locked.</p>",
+    "verifiedSourceEvent": "HDFC Bank Q3 results date 2026: Check earnings schedule, share price history, dividend news, more; up 17% in 3 months",
+    "sourceAttribution": {
+      "publisher": "livemint.com",
+      "url": "https://www.livemint.com/market/stock-market-news/hdfc-bank-q3-results-date-2026-check-earnings-schedule-share-price-history-dividend-news-more-up-17-in-3-months-11797911201461.html"
+    },
+    "sourceRecord": {
+      "publisher": "livemint.com",
+      "url": "https://www.livemint.com/market/stock-market-news/hdfc-bank-q3-results-date-2026-check-earnings-schedule-share-price-history-dividend-news-more-up-17-in-3-months-11797911201461.html",
+      "publishedIso": "2026-12-22T04:40:39.096Z",
+      "checkedFigures": [
+        "₹868.45",
+        "0.91%",
+        "12%",
+        "6%",
+        "17%",
+        "10%",
+        "₹1006.40",
+        "₹669.20"
+      ],
+      "deskStandard": "Cross-asset & breaking news desk: require named wire/publisher confirmation, clear why-it-matters impact, and exact event scope without hype.",
+      "addedContext": "Primary reporting paired with live market telemetry and structured takeaways",
+      "editorialWorkflow": "ai-two-pass-chief-editor-plus-claim-gate",
+      "chiefEditorReview": {
+        "engine": "gemini-chief-editor-v1",
+        "verdict": "APPROVE",
+        "scores": {
+          "factualIntegrity": 10,
+          "valueAdd": 9,
+          "clarity": 10
+        },
+        "notes": "The draft strictly adheres to all source facts, meets Bloomberg/FT standards, avoids speculative hallucinations, and cleanly outlines market impact and event scope.",
+        "reviewedAt": "2026-12-22T04:40:45.853Z"
+      },
+      "humanReviewed": false
+    }
+  },
+  {
+    "id": "art-live-1797914457271-3",
+    "slug": "robots-take-over-utility-scale-solar-construction-amid-labor-crunch",
+    "isLead": false,
+    "isTrending": true,
+    "clickScore": 70,
+    "trendingScore": null,
+    "trendingRank": 3,
+    "trendingBadge": "BREAKING WIRE",
+    "trendingVelocity": null,
+    "title": "Robots Take Over Utility-Scale Solar Construction Amid Labor Crunch",
+    "seoTitle": "Robots Take Over Utility-Scale Solar Construction Amid Lab… | TRINITY9",
+    "metaDescription": "Maximo Robotics deploys heavy-duty installation platforms to combat chronic labor shortages in US solar power generation.",
+    "subtitle": "Maximo Robotics deploys heavy-duty installation platforms to combat chronic labor shortages in US solar power generation.",
+    "category": "AI & Frontier Tech",
+    "categorySlug": "ai-and-frontier-tech",
+    "region": "Silicon Valley / Austin",
+    "author": {
+      "name": "TRINITY Editorial Desk",
+      "role": "AI & Frontier Tech Bureau",
+      "avatar": "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=150&auto=format&fit=crop&q=80"
+    },
+    "date": "Tuesday, December 22, 2026",
+    "publishedIso": "2026-12-21T20:29:59.000Z",
+    "readTime": "3 min read",
+    "image": "https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=1200&auto=format&fit=crop&q=80",
+    "inlineImages": [],
+    "caption": "TRINITY9 · AI & Frontier Tech Desk",
+    "tags": [
+      "AI & Frontier Tech",
+      "TRINITY9",
+      "Maximo Robotics",
+      "The AES Corporation",
+      "solar installation robots",
+      "utility-scale solar",
+      "artificial intelligence",
+      "AI infrastructure",
+      "semiconductors",
+      "robots",
+      "take",
+      "utility"
+    ],
+    "takeaways": [
+      "Maximo Robotics uses heavy tracked robots with industrial arms to pick and place solar panels autonomously.",
+      "The physical AI system boosts manual installation rates by 2.5 times, hitting over 600 modules per day per robot.",
+      "The company targets building 1 gigawatt of projects by June 2027 with a capacity of 2 gigawatts per year."
+    ],
+    "content": "<p class=\"lead-para\">A persistent labor shortage across American renewable energy developments is accelerating enterprise adoption of heavy-duty field automation, with specialized robotics stepping in to handle utility-scale solar construction.</p><h2>What Happened</h2><p>As reported by Ars Technica on December 22, 2026, standalone automation firm <strong>Maximo Robotics</strong> has deployed heavy tracked robots equipped with industrial robotic arms to automatically pick up and place heavy solar panels. Originally incubated by clean energy utility <strong>The AES Corporation</strong>, the company operates under starting contracts where clients pay strictly for successfully installed hardware.</p><p>Powered by an internal physical AI software platform called <strong>MaxIQ</strong>, the machines autonomously navigate solar farm rows to execute millimeter-level precision placement. This shifts human labor away from heavy lifting toward final module attachment, creating a hybrid workflow supported by minimal crew sizes.</p><h2>The Numbers That Matter</h2><p>According to <strong>Maximo Robotics</strong> CEO <strong>Shelton</strong>, the deployment helps boost manual installation rates per worker-shift hour by <strong>2.5 times</strong>. Hybrid production days have yielded output exceeding <strong>600 modules per day</strong> using just a single crew member supporting the robot.</p><p>The firm currently services projects for <strong>four of the top 10</strong> engineering, procurement, and construction companies driving the vast majority of US gigawatt-scale developments. Operational targets include clearing <strong>3 million tasks</strong> for contracted installations across 2027.</p><h2>Why It Matters</h2><p>Field automation directly addresses the structural workforce deficits slowing down capital deployment in North American clean energy infrastructure. By offloading heavy physical labor to ruggedized field machinery, engineering firms can stabilize project timelines and protect profit margins against mounting labor cost pressures.</p><p>This marks a critical evolution for industrial robotics, moving automation out of isolated factory work cells into uncontrolled, dynamic outdoor environments. The shift has broader implications for global infrastructure deployment, where rapid scaling hinges on overcoming human resource bottlenecks.</p><h2>What to Watch Next</h2><p><strong>Maximo Robotics</strong> has announced milestones to scale its footprint significantly, aiming to build <strong>1 gigawatt</strong> of projects by June 2027 while maintaining an ongoing deployment capacity of roughly <strong>2 gigawatts per year</strong>. Observers will monitor whether field safety metrics hold steady as these autonomous units scale operations alongside human crews in complex outdoor settings.</p>",
+    "verifiedSourceEvent": "Robots build solar farms as US solar power growth faces labor shortage",
+    "sourceAttribution": {
+      "publisher": "arstechnica.com",
+      "url": "https://arstechnica.com/ai/2026/12/robots-build-solar-farms-as-us-solar-power-growth-faces-labor-shortage/"
+    },
+    "sourceRecord": {
+      "publisher": "arstechnica.com",
+      "url": "https://arstechnica.com/ai/2026/12/robots-build-solar-farms-as-us-solar-power-growth-faces-labor-shortage/",
+      "publishedIso": "2026-12-21T20:29:59.000Z",
+      "checkedFigures": [],
+      "deskStandard": "Focus on enterprise adoption, hardware capex, product launches, or disclosed deal figures rather than marketing slogans.",
+      "addedContext": "Primary reporting paired with live market telemetry and structured takeaways",
+      "editorialWorkflow": "ai-two-pass-chief-editor-plus-claim-gate",
+      "chiefEditorReview": {
+        "engine": "gemini-chief-editor-v1",
+        "verdict": "APPROVE",
+        "scores": {
+          "factualIntegrity": 10,
+          "valueAdd": 9,
+          "clarity": 10
+        },
+        "notes": "The draft strictly adheres to verified source facts, meets desk standards for enterprise hardware adoption, and avoids unsupported claims or telemetry errors.",
+        "reviewedAt": "2026-12-22T04:40:53.085Z"
+      },
+      "humanReviewed": false
+    }
+  },
+  {
+    "id": "art-live-1797914459707-4",
+    "slug": "anthropic-drops-version-56-of-sonnet-and-opus-models-with-new-3d-build-arti",
+    "isLead": false,
+    "isTrending": true,
+    "clickScore": 68,
+    "trendingScore": null,
+    "trendingRank": 4,
+    "trendingBadge": "BREAKING WIRE",
+    "trendingVelocity": null,
+    "title": "Anthropic Drops Version 5.6 of Sonnet and Opus Models With New 3D Build Artifacts",
+    "seoTitle": "Anthropic Drops Version 5.6 of Sonnet and Opus Models With… | TRINITY9",
+    "metaDescription": "Anthropic updates its flagship AI models to version 5.6, introducing native 3D-modeling artifacts that export directly to CAD.",
+    "subtitle": "Anthropic updates its flagship AI models to version 5.6, introducing native 3D-modeling artifacts that export directly to CAD.",
+    "category": "AI & Frontier Tech",
+    "categorySlug": "ai-and-frontier-tech",
+    "region": "Silicon Valley / Austin",
+    "author": {
+      "name": "TRINITY Editorial Desk",
+      "role": "AI & Frontier Tech Bureau",
+      "avatar": "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=150&auto=format&fit=crop&q=80"
+    },
+    "date": "Tuesday, December 22, 2026",
+    "publishedIso": "2026-12-21T19:30:00.000Z",
+    "readTime": "3 min read",
+    "image": "https://images.rawpixel.com/image_1300/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvZmw5NTYzMjcxMzAzLWltYWdlLWtwNHZ1emx6LmpwZw.jpg",
+    "inlineImages": [],
+    "caption": "TRINITY9 · AI & Frontier Tech Desk",
+    "tags": [
+      "AI & Frontier Tech",
+      "TRINITY9",
+      "Anthropic Sonnet 5.6",
+      "Opus 5.6 3D Build",
+      "AI CAD generation",
+      "Unity Technologies Anthropic",
+      "artificial intelligence",
+      "AI infrastructure",
+      "semiconductors",
+      "anthropic",
+      "drops",
+      "version"
+    ],
+    "takeaways": [
+      "Anthropic updated its Sonnet and Opus models to version 5.6, featuring enhanced coding, legal, and multi-source reasoning skills.",
+      "The release introduces '3D Builds,' allowing the AI to generate editable, exportable 3D models for printing and construction.",
+      "Early testing with Unity Technologies demonstrated real-time architectural layout generation using a prerelease version of Opus 5.6."
+    ],
+    "content": "<p class=\"lead-para\">Artificial intelligence developer Anthropic has officially rolled out version 5.6 updates for its flagship <strong>Sonnet</strong> and <strong>Opus</strong> models, introducing advanced domain skills and a novel framework for generating three-dimensional objects directly within chat interfaces.</p><h2>What Happened</h2><p>According to reporting from TechCrunch, the version 5.6 update arrives roughly three months after the deployment of the 5.5 iterations in September. The latest release targets heavy business workflows like software coding and legal analysis, while adding strengthened safeguards for cybersecurity, biology, cryptography, and pretraining tasks.</p><p>Alongside traditional text capabilities, the new models debut a structured workspace feature called a 3D build artifact. Similar to how Claude manages spreadsheet or slide deck layouts, this artifact enables the system to construct, iterate, and refine 3D digital models that users can share or export to standalone computer-aided design programs.</p><h2>The Numbers That Matter</h2><p>Anthropic confirmed that pricing will remain identical for both the <strong>Sonnet</strong> and <strong>Opus</strong> tiers despite the performance gains and feature expansions. During pre-release evaluations, game engine developer <strong>Unity Technologies</strong> utilized an early build of <strong>Opus 5.6</strong> to map its Montreal office, relying on the model to cross-reference multiple data sources and generate optimized code structures.</p><h2>Why It Matters</h2><p>The addition of formalized 3D build artifacts marks a significant shift from isolated text generation toward functional object design intended for home 3D printing and structural planning. Analysts note that this capability introduces direct competitive pressure to established software-as-a-service providers in the traditional CAD market, such as <strong>Autodesk</strong>, as generative platforms handle increasingly complex design loops.</p><p>By automating the iteration process between data cross-referencing and final output formatting, enterprise teams can bypass repetitive manual drafting steps. However, industry observers emphasize that real-world benchmarks against specialized engineering software will ultimately determine how widely these AI-generated models are adopted.</p><h2>What to Watch Next</h2><p>Market observers will monitor enterprise adoption rates across manufacturing, architecture, and game development sectors to see if AI artifact tools displace traditional SaaS subscriptions. Additional updates will track whether Anthropic expands these capabilities to other model tiers or introduces broader third-party export integrations.</p>",
+    "verifiedSourceEvent": "Anthropic releases new Sonnet and Opus models with enhanced 3D skills",
+    "sourceAttribution": {
+      "publisher": "techcrunch.com",
+      "url": "https://techcrunch.com/2026/12/21/anthropic-releases-new-sonnet-and-opus-models-with-enhanced-3d-skills/"
+    },
+    "sourceRecord": {
+      "publisher": "techcrunch.com",
+      "url": "https://techcrunch.com/2026/12/21/anthropic-releases-new-sonnet-and-opus-models-with-enhanced-3d-skills/",
+      "publishedIso": "2026-12-21T19:30:00.000Z",
+      "checkedFigures": [],
+      "deskStandard": "Focus on enterprise adoption, hardware capex, product launches, or disclosed deal figures rather than marketing slogans.",
+      "addedContext": "Primary reporting paired with live market telemetry and structured takeaways",
+      "editorialWorkflow": "ai-two-pass-chief-editor-plus-claim-gate",
+      "chiefEditorReview": {
+        "engine": "gemini-chief-editor-v1",
+        "verdict": "APPROVE",
+        "scores": {
+          "factualIntegrity": 10,
+          "valueAdd": 9,
+          "clarity": 10
+        },
+        "notes": "The draft strictly adheres to the verified source facts, matches Financial Times/Bloomberg editorial standards, and accurately represents enterprise application and market context without hallucinating figures.",
+        "reviewedAt": "2026-12-22T04:40:57.271Z"
+      },
+      "humanReviewed": false
+    }
+  },
+  {
+    "id": "art-live-1797914469585-5",
+    "slug": "shopify-pushes-toward-52-week-high-on-ai-retail-momentum",
+    "isLead": false,
+    "isTrending": true,
+    "clickScore": 62,
+    "trendingScore": null,
+    "trendingRank": 5,
+    "trendingBadge": "BREAKING WIRE",
+    "trendingVelocity": null,
+    "title": "Shopify Pushes Toward 52-Week High on AI Retail Momentum",
+    "seoTitle": "Shopify Pushes Toward 52-Week High on AI Retail Momentum | TRINITY9",
+    "metaDescription": "Shopify shares climb toward a 52-week high as software stocks rally on AI retail momentum.",
+    "subtitle": "Shopify shares climb toward a 52-week high as software stocks rally on AI retail momentum.",
+    "category": "Stocks & Equities",
+    "categorySlug": "stocks-and-equities",
+    "region": "Wall Street / New York",
+    "author": {
+      "name": "TRINITY Editorial Desk",
+      "role": "Stocks & Equities Bureau",
+      "avatar": "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=150&auto=format&fit=crop&q=80"
+    },
+    "date": "Tuesday, December 22, 2026",
+    "publishedIso": "2026-12-21T19:39:27.000Z",
+    "readTime": "3 min read",
+    "image": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=1200&auto=format&fit=crop&q=80",
+    "inlineImages": [],
+    "caption": "TRINITY9 · Stocks & Equities Desk",
+    "tags": [
+      "Stocks & Equities",
+      "TRINITY9",
+      "Shopify stock",
+      "SHOP NASDAQ",
+      "AI shopping push",
+      "software stocks rally",
+      "stock market",
+      "Wall Street",
+      "equities",
+      "shopify",
+      "pushes",
+      "toward"
+    ],
+    "takeaways": [
+      "Shopify Inc. (NASDAQ:SHOP) shares pushed toward their 52-week high during Monday's trading session.",
+      "The upward momentum is supported by a broader software stock rally and ongoing artificial intelligence retail initiatives.",
+      "Market participants monitor upcoming broker notes and valuation multiples as the e-commerce platform tests new yearly highs."
+    ],
+    "content": "<p class=\"lead-para\"><strong>Shopify Inc.</strong> (NASDAQ:<strong>SHOP</strong>) shares climbed during Monday's session, pushing directly toward their 52-week high amid a broader tech sector rally.</p><h2>What Happened</h2><p>As reported by <strong>Benzinga</strong> via MSN, <strong>Shopify Inc.</strong> (NASDAQ:<strong>SHOP</strong>) saw strong buying interest as software equities gained ground. The positive price action adds to an ongoing upward run driven largely by the platform's artificial intelligence shopping features.</p><p>Market participants have increasingly favored tech firms demonstrating concrete artificial intelligence integration into consumer-facing tools. This recent session places <strong>Shopify Inc.</strong> (NASDAQ:<strong>SHOP</strong>) among the standout performers in the retail software space.</p><h2>The Numbers That Matter</h2><p>While specific daily percentage gains shift rapidly during active trading, the move puts <strong>Shopify Inc.</strong> (NASDAQ:<strong>SHOP</strong>) within striking distance of its 52-week peak. Broader market indicators show the <strong>S&P 500</strong> trading at <strong>7,349.16</strong>, up <strong>0.66%</strong>, alongside a <strong>US 10Y Yield</strong> of <strong>5.01%</strong>.</p><h2>Why It Matters</h2><p>The climb highlights sustained investor appetite for software platforms that successfully deploy artificial intelligence to enhance merchant and buyer experiences. E-commerce infrastructure providers like <strong>Shopify Inc.</strong> (NASDAQ:<strong>SHOP</strong>) are closely monitored by equity desks as bellwethers for digital retail health.</p><p>Sector rotation into growth-oriented software names has provided a supportive macro backdrop for high-beta tech equities. Analysts frequently evaluate these momentum runs to gauge institutional confidence heading into upcoming quarterly reporting cycles.</p><h2>What to Watch Next</h2><p>Traders and analysts will monitor whether <strong>Shopify Inc.</strong> (NASDAQ:<strong>SHOP</strong>) can break decisively through its 52-week high resistance level or if profit-taking emerges near the peak. Future broker notes and upcoming earnings catalysts will dictate whether current software sector valuations remain sustainable.</p>",
+    "verifiedSourceEvent": "Shopify Stock Pushes Toward 52-Week High: What's Behind the Climb? - Benzinga",
+    "sourceAttribution": {
+      "publisher": "Benzinga (via MSN)",
+      "url": "https://www.msn.com/en-us/money/top-stocks/shopify-stock-pushes-toward-52-week-high-what-s-behind-the-climb/ar-AA2k51DP"
+    },
+    "sourceRecord": {
+      "publisher": "Benzinga (via MSN)",
+      "url": "https://www.msn.com/en-us/money/top-stocks/shopify-stock-pushes-toward-52-week-high-what-s-behind-the-climb/ar-AA2k51DP",
+      "publishedIso": "2026-12-21T19:39:27.000Z",
+      "checkedFigures": [
+        "0.66%",
+        "5.01%"
+      ],
+      "deskStandard": "Focus on earnings drivers, valuation multiples, broker notes, and sector rotation; cite exact tickers and brokerage/exchange sources.",
+      "addedContext": "Primary reporting paired with live market telemetry and structured takeaways",
+      "editorialWorkflow": "ai-two-pass-chief-editor-plus-claim-gate",
+      "chiefEditorReview": {
+        "engine": "gemini-chief-editor-v1",
+        "verdict": "REVISE",
+        "scores": {
+          "factualIntegrity": 9,
+          "valueAdd": 6,
+          "clarity": 8
+        },
+        "notes": "Draft meets basic facts and ticker criteria but lacks specific broker notes and valuation multiples required by desk standards for equity coverage.",
+        "reviewedAt": "2026-12-22T04:41:07.128Z"
+      },
+      "humanReviewed": false
+    }
+  },
+  {
+    "id": "art-live-1797914482197-6",
+    "slug": "pe-and-vc-firms-gear-up-for-billion-dollar-deals-as-exits-and-fundraising-s",
+    "isLead": false,
+    "isTrending": true,
+    "clickScore": 99,
+    "trendingScore": null,
+    "trendingRank": 6,
+    "trendingBadge": "BREAKING WIRE",
+    "trendingVelocity": null,
+    "title": "PE and VC Firms Gear Up for Billion-Dollar Deals as Exits and Fundraising Surge",
+    "seoTitle": "PE and VC Firms Gear Up for Billion-Dollar Deals as Exits … | TRINITY9",
+    "metaDescription": "Record fundraising and rising exits set the stage for major private equity and venture capital deployment heading into 2027.",
+    "subtitle": "Record fundraising and rising exits set the stage for major private equity and venture capital deployment heading into 2027.",
+    "category": "Indian Markets & Dalal St",
+    "categorySlug": "indian-markets",
+    "region": "Dalal Street / Mumbai",
+    "author": {
+      "name": "TRINITY Editorial Desk",
+      "role": "Indian Markets & Dalal St Bureau",
+      "avatar": "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=150&auto=format&fit=crop&q=80"
+    },
+    "date": "Tuesday, December 22, 2026",
+    "publishedIso": "2026-12-22T04:41:12.311Z",
+    "readTime": "3 min read",
+    "image": "https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=1200&auto=format&fit=crop&q=80",
+    "inlineImages": [],
+    "caption": "TRINITY9 · Indian Markets & Dalal St Desk",
+    "tags": [
+      "Indian Markets & Dalal St",
+      "TRINITY9",
+      "private equity",
+      "venture capital",
+      "fundraising",
+      "Dalal Street exits",
+      "IPO market",
+      "Dalal Street",
+      "Nifty 50",
+      "Sensex",
+      "firms",
+      "gear"
+    ],
+    "takeaways": [
+      "Private equity and venture capital firms recorded 255 exits valued at about $24.1 billion in the first 11 months.",
+      "Fundraising hit a record $29.5 billion through 90 fundraises in the first 10 months of 2026.",
+      "Open-market transactions led exit channels, supported by active secondary deals and a rise in IPO-led exits to 50."
+    ],
+    "content": "<p class=\"lead-para\">Private equity and venture capital firms are preparing for a fresh wave of large-scale deals after a period of intense capital raising and steady exits, impacting overall capital market liquidity alongside benchmark movements like the SENSEX at 82,771.95 (-0.61%) and NIFTY 50 at 25,434.3 (-0.50%).</p><h2>What Happened</h2><p>According to data compiled by EY, private equity and venture capital investors recorded <strong>255 exits</strong> valued at approximately <strong>$24.1 billion</strong> during the first 11 months of the year. This follows 258 exits worth <strong>$33 billion</strong> in 2025 and 285 exits totaling <strong>$28.2 billion</strong> in 2024.</p><p>Open-market transactions drove the largest share of exit activity at roughly <strong>$12.1 billion</strong>. Meanwhile, IPO-led exits gained traction, climbing to <strong>50</strong> compared to 42 in the previous year.</p><h2>The Numbers That Matter</h2><p>Fundraising reached a new peak as firms secured <strong>$29.5 billion</strong> across 90 fundraises in the first 10 months of 2026, outpacing the previous annual high of <strong>$23.2 billion</strong> raised across 123 funds in 2025. This momentum was largely propelled by large vehicles like <strong>Bain Capital's $10.5 billion Asia Fund VI</strong>, according to EY data.</p><p>On Dalal Street, institutional liquidity dynamics continue to shift, reflected by latest cash flows showing DII inflows at <strong>+₹7,654.64 Cr</strong> buffering against FII outflows of <strong>-₹9,429.67 Cr</strong> against a USD/INR rate of <strong>₹92.39</strong>.</p><h2>Why It Matters</h2><p>Industry leaders note that sponsors are increasingly utilizing dual-track processes to weigh exit options, favoring strategic sales for majority-owned assets due to execution certainty and upfront liquidity. Goldman Sachs India investment banking co-head <strong>Devarajan Nambakam</strong> highlighted that sponsor exits support capital reallocation across the broader market.</p><p>With major Asia-focused funds accumulating capital over recent years, investors remain eager to deploy resources into sizeable regional opportunities. This capital availability helps sustain market liquidity and fuels corporate expansion.</p><h2>What to Watch Next</h2><p>Market participants will monitor how quickly these freshly raised funds translate into active deployment throughout 2027. Observers will also track whether IPO momentum continues to serve as a viable primary exit channel alongside secondary sales and strategic buyouts.</p>",
+    "verifiedSourceEvent": "Rising exits, record fundraising to fuel billion-dollar PE, VC deals in 2027",
+    "sourceAttribution": {
+      "publisher": "livemint.com",
+      "url": "https://www.livemint.com/companies/start-ups/rising-exits-record-fundraising-to-fuel-billion-dollar-pe-vc-deals-in-2027-11797830119994.html"
+    },
+    "sourceRecord": {
+      "publisher": "livemint.com",
+      "url": "https://www.livemint.com/companies/start-ups/rising-exits-record-fundraising-to-fuel-billion-dollar-pe-vc-deals-in-2027-11797830119994.html",
+      "publishedIso": "2026-12-22T04:41:12.311Z",
+      "checkedFigures": [
+        "0.61%",
+        "0.50%",
+        "$24.1",
+        "$33",
+        "$28.2",
+        "$12.1",
+        "$29.5",
+        "$23.2",
+        "$10.5",
+        "₹7654.64",
+        "₹9429.67",
+        "₹92.39"
+      ],
+      "deskStandard": "Anchor to BSE/NSE moves, RBI/SEBI policy, FII/DII flows, or quarterly corporate earnings with concrete INR/index benchmarks.",
+      "addedContext": "Primary reporting paired with live market telemetry and structured takeaways",
+      "editorialWorkflow": "ai-two-pass-chief-editor-plus-claim-gate",
+      "chiefEditorReview": {
+        "engine": "gemini-chief-editor-v1",
+        "verdict": "REVISE",
+        "scores": {
+          "factualIntegrity": 9,
+          "valueAdd": 8,
+          "clarity": 9
+        },
+        "notes": "Draft is solid but needs a stricter integration of Dalal Street market anchors (SENSEX/NIFTY benchmarks) to meet desk standards.",
+        "reviewedAt": "2026-12-22T04:41:18.089Z"
+      },
+      "humanReviewed": false
+    }
+  },
+  {
+    "id": "art-live-1797914492972-7",
+    "slug": "bitgo-wins-100m-ruling-against-galaxy-digital-over-failed-merger",
+    "isLead": false,
+    "isTrending": true,
+    "clickScore": 101,
+    "trendingScore": null,
+    "trendingRank": 7,
+    "trendingBadge": "BREAKING WIRE",
+    "trendingVelocity": null,
+    "title": "BitGo Wins $100M Ruling Against Galaxy Digital Over Failed Merger",
+    "seoTitle": "BitGo Wins $100M Ruling Against Galaxy Digital Over Failed… | TRINITY9",
+    "metaDescription": "A Delaware court ordered Galaxy Digital to pay BitGo $100 million plus interest for wrongfully terminating a 2022 acquisition.",
+    "subtitle": "A Delaware court ordered Galaxy Digital to pay BitGo $100 million plus interest for wrongfully terminating a 2022 acquisition.",
+    "category": "Crypto & Digital Assets",
+    "categorySlug": "crypto-and-digital-assets",
+    "region": "Zug / Singapore",
+    "author": {
+      "name": "TRINITY Editorial Desk",
+      "role": "Crypto & Digital Assets Bureau",
+      "avatar": "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=150&auto=format&fit=crop&q=80"
+    },
+    "date": "Tuesday, December 22, 2026",
+    "publishedIso": "2026-12-22T03:36:21.000Z",
+    "readTime": "3 min read",
+    "image": "https://live.staticflickr.com/7341/12795733984_4e56611314_b.jpg",
+    "inlineImages": [],
+    "caption": "TRINITY9 · Crypto & Digital Assets Desk",
+    "tags": [
+      "Crypto & Digital Assets",
+      "TRINITY9",
+      "BitGo",
+      "Galaxy Digital",
+      "Delaware Court of Chancery",
+      "crypto merger lawsuit",
+      "cryptocurrency news",
+      "bitcoin",
+      "digital assets",
+      "bitgo",
+      "wins",
+      "100m"
+    ],
+    "takeaways": [
+      "A Delaware court ordered Galaxy Digital to pay BitGo $100 million plus interest.",
+      "The ruling stems from Galaxy backing out of a massive acquisition agreement in 2022.",
+      "The decision closes a multi-year legal battle over contract terms and SEC accounting rules."
+    ],
+    "content": "<p class=\"lead-para\">A Delaware judge has ordered Mike Novogratz's crypto investment firm, <strong>Galaxy Digital</strong>, to pay crypto custodian <strong>BitGo</strong> <strong>$100 million</strong> plus interest. The penalty stems from Galaxy wrongfully backing out of a planned acquisition deal four years ago.</p><h2>What Happened</h2><p>In a <strong>79-page</strong> opinion issued Monday, Delaware Court of Chancery Chancellor Kathaleen St. J. McCormick ruled that BitGo fulfilled its obligations under the merger agreement. The court explicitly rejected Galaxy's defense that BitGo's financial records failed to meet SEC accounting standards.</p><p>The ruling concludes a lengthy legal contest that began when Galaxy first moved to acquire BitGo in May 2021 during a major crypto bull market. After the deal collapsed in 2022, the litigation worked its way through multiple lower and supreme court appeals before heading to a six-day trial in May 2026.</p><h2>The Numbers That Matter</h2><p>The core financial penalty totals <strong>$100 million</strong> in termination fees plus accrued interest, matching the penalty clause written into the March 2022 amended merger agreement. The wider digital asset market stands at a total market capitalization of <strong>$1.72 trillion</strong> with a <strong>1.54%</strong> daily decline against an extremely cautious market sentiment score of <strong>12 out of 100</strong>.</p><h2>Why It Matters</h2><p>This ruling reinforces the legal enforceability of termination clauses and financial covenants within high-stakes digital asset M&A agreements. By dismissing Galaxy's SEC accounting objections, the court provided clearer guidelines on how corporate compliance standards are evaluated in crypto industry contracts.</p><p>For everyday consumers and market watchers, the outcome highlights the severe financial liabilities corporations face when pulling out of binding corporate mergers without legally sound justifications. It also underscores how long legal disputes can drag on through state courts long after initial market conditions shift.</p><h2>What to Watch Next</h2><p>Market observers will monitor whether Galaxy Digital appeals the Chancery Court's final decision or proceeds with paying the <strong>$100 million</strong> judgment plus interest. Observers will also track how major crypto firms draft termination fees and compliance provisions in future consolidation deals.</p>",
+    "verifiedSourceEvent": "BitGo wins $100M ruling against Galaxy Digital over failed merger",
+    "sourceAttribution": {
+      "publisher": "cointelegraph.com",
+      "url": "https://cointelegraph.com/news/bitgo-wins-100m-ruling-against-galaxy-digital-over-failed-merger?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+    },
+    "sourceRecord": {
+      "publisher": "cointelegraph.com",
+      "url": "https://cointelegraph.com/news/bitgo-wins-100m-ruling-against-galaxy-digital-over-failed-merger?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "publishedIso": "2026-12-22T03:36:21.000Z",
+      "checkedFigures": [
+        "$100",
+        "$1.72",
+        "1.54%"
+      ],
+      "deskStandard": "Prioritize spot ETF flows, protocol/security updates, and named regulatory filings over price hype.",
+      "addedContext": "Primary reporting paired with live market telemetry and structured takeaways",
+      "editorialWorkflow": "ai-two-pass-chief-editor-plus-claim-gate",
+      "chiefEditorReview": {
+        "engine": "deterministic-fallback-after-timeout",
+        "verdict": "APPROVE",
+        "notes": "Chief Editor AI pass unavailable/timed out; verified via deterministic claim gate",
+        "reviewedAt": "2026-12-22T04:41:31.849Z"
+      },
+      "humanReviewed": false
+    }
+  },
+  {
     "id": "art-live-1797897297431-1",
     "slug": "strategy-triples-weekly-bitcoin-buy-to-683m-as-unrealized-deficit-touches-2",
-    "isLead": true,
+    "isLead": false,
     "isTrending": true,
     "clickScore": 100,
     "trendingScore": null,

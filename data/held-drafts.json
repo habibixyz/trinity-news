@@ -1,5 +1,12 @@
 [
   {
+    "title": "Traya Secures ₹500 Crore Funding from Verlinvest at ₹3,200 Crore Valuation",
+    "desk": "indian-markets",
+    "reason": "Claim figure(s) lack local entity-matched support in source/telemetry: 70%",
+    "sourceUrl": "https://www.livemint.com/companies/news/traya-raises-rs-500-crore-verlinvest-at-rs-3200-crore-valuation-11797910940298.html",
+    "heldAt": "2026-12-22T04:41:27.154Z"
+  },
+  {
     "title": "Aditya Birla SL Pension Fund Launches NPS Swasthya With ₹30 Lakh Cover",
     "desk": "indian-markets",
     "reason": "Claim figure(s) lack local entity-matched support in source/telemetry: ₹9429.67, ₹7654.64",
@@ -341,12 +348,5 @@
     "reason": "Chief Editor AI pass held story (The draft misses desk requirements regarding explicit broker notes, ticker contexts, and specific EPS/revenue earnings drivers, relying on a generic market roundup.)",
     "sourceUrl": "https://www.msn.com/en-ca/news/other/s-p-500-nasdaq-jump-2-as-chips-extend-rally-lutnick-testimony-in-focus/ar-AA2jNF6n",
     "heldAt": "2026-12-17T17:46:54.566Z"
-  },
-  {
-    "title": "Nvidia Shares Rally as Senators Question Asia Sales",
-    "desk": "stocks-and-equities",
-    "reason": "Claim figure(s) lack local entity-matched support in source/telemetry: 2.82%",
-    "sourceUrl": "https://www.wsj.com/livecoverage/howard-lutnick-senate-hearing-nvidia-testimony/card/nvidia-shares-rally-as-senators-question-asia-sales-GzzY9Ep8WegvUA7Xg9L0",
-    "heldAt": "2026-12-17T17:47:03.155Z"
   }
 ]
