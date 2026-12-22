@@ -1,33 +1,33 @@
 {
-  "generatedAt": "2026-12-21T13:45:20.674Z",
+  "generatedAt": "2026-12-22T00:00:21.344Z",
   "formattedDate": "Monday, December 21, 2026",
-  "articleCount": 943,
-  "newArticlesAdded": 4,
-  "trendingCount": 469,
+  "articleCount": 956,
+  "newArticlesAdded": 13,
+  "trendingCount": 482,
   "desks": [
     {
       "desk": "Trending & Market Movers",
-      "count": 1
-    },
-    {
-      "desk": "AI & Frontier Tech",
-      "count": 1
-    },
-    {
-      "desk": "Stocks & Equities",
       "count": 2
     },
     {
-      "desk": "Macro & Banking",
+      "desk": "AI & Frontier Tech",
+      "count": 2
+    },
+    {
+      "desk": "Stocks & Equities",
       "count": 0
+    },
+    {
+      "desk": "Macro & Banking",
+      "count": 1
     },
     {
       "desk": "Indian Markets & Dalal St",
-      "count": 0
+      "count": 1
     },
     {
       "desk": "Crypto & Digital Assets",
-      "count": 0
+      "count": 2
     },
     {
       "desk": "Energy & Critical Commodities",
@@ -35,7 +35,7 @@
     },
     {
       "desk": "Private Equity & VC",
-      "count": 0
+      "count": 1
     },
     {
       "desk": "Global Trade & Geopolitics",
@@ -51,7 +51,7 @@
     },
     {
       "desk": "Policy & Rate Cuts",
-      "count": 0
+      "count": 1
     },
     {
       "desk": "India News",
@@ -59,11 +59,11 @@
     },
     {
       "desk": "World & Politics",
-      "count": 0
+      "count": 1
     },
     {
       "desk": "Cricket & Sports",
-      "count": 0
+      "count": 1
     },
     {
       "desk": "Auto & Mobility",
@@ -71,16 +71,16 @@
     },
     {
       "desk": "Education & Careers",
-      "count": 0
+      "count": 1
     }
   ],
   "geminiTrace": {
-    "callsUsed": 19,
+    "callsUsed": 54,
     "maxCallsCap": 65,
-    "successes": 10,
-    "quotaHits": 4,
-    "skippedByCap": 13,
-    "hardQuotaStop": true
+    "successes": 34,
+    "quotaHits": 2,
+    "skippedByCap": 0,
+    "hardQuotaStop": false
   },
   "generator": "TRINITY Autonomous Real-World Ingestion & Synthesis Engine v3.0"
 }

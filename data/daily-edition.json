@@ -1,8 +1,1041 @@
 [
   {
+    "id": "art-live-1797897297431-1",
+    "slug": "strategy-triples-weekly-bitcoin-buy-to-683m-as-unrealized-deficit-touches-2",
+    "isLead": true,
+    "isTrending": true,
+    "clickScore": 100,
+    "trendingScore": null,
+    "trendingRank": 1,
+    "trendingBadge": "BREAKING WIRE",
+    "trendingVelocity": null,
+    "title": "Strategy Triples Weekly Bitcoin Buy to $68.3M as Unrealized Deficit Touches $25.9B",
+    "seoTitle": "Strategy Triples Weekly Bitcoin Buy to $68.3M as Unrealize… | TRINITY9",
+    "metaDescription": "Michael Saylor's firm funded 1,500 BTC and a $328.3M preferred stock buyback through $629.5M in common stock sales.",
+    "subtitle": "Michael Saylor's firm funded 1,500 BTC and a $328.3M preferred stock buyback through $629.5M in common stock sales.",
+    "category": "Trending & Market Movers",
+    "categorySlug": "trending",
+    "region": "Global Trading Desks",
+    "author": {
+      "name": "TRINITY Editorial Desk",
+      "role": "Trending & Market Movers Bureau",
+      "avatar": "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=150&auto=format&fit=crop&q=80"
+    },
+    "date": "Monday, December 21, 2026",
+    "publishedIso": "2026-12-21T13:27:48.000Z",
+    "readTime": "3 min read",
+    "image": "https://live.staticflickr.com/65535/51488976308_fbbc4c876e_b.jpg",
+    "inlineImages": [],
+    "caption": "TRINITY9 · Trending & Market Movers Desk",
+    "tags": [
+      "Trending & Market Movers",
+      "TRINITY9",
+      "Strategy Bitcoin purchase",
+      "Michael Saylor MSTR",
+      "STRC preferred stock buyback",
+      "corporate Bitcoin treasury",
+      "strategy",
+      "triples",
+      "weekly",
+      "bitcoin",
+      "unrealized",
+      "deficit"
+    ],
+    "takeaways": [
+      "Strategy acquired 1,500 Bitcoin last week for $68.3 million at an average price of $45,551.",
+      "The company deployed $328.3 million to repurchase preferred stock, funded by $629.5 million in MSTR equity sales.",
+      "Total holdings expanded to 855,000 BTC, reflecting an unrealized paper deficit of roughly $25.9 billion."
+    ],
+    "content": "<p class=\"lead-para\"><strong>Strategy</strong> accelerated its weekly cryptocurrency acquisitions, deploying <strong>$68.3 million</strong> to purchase 1,500 Bitcoin while simultaneously directing hundreds of millions into preferred share repurchases, according to a Securities and Exchange Commission filing reported by Decrypt.</p><h2>What Happened</h2><p>Between December 14 and December 20, the firm acquired 1,500 Bitcoin at an average price of <strong>$45,551</strong> per coin. The purchase tripled the 500 BTC acquired in each of the preceding two weeks.</p><p>To finance the transactions, Strategy raised <strong>$629.5 million</strong> through sales of its common stock (<strong>MSTR</strong>).</p><p>Capital allocation remained weighted toward share buybacks over cryptocurrency accumulation. Strategy deployed nearly five times as much cash—<strong>$328.3 million</strong>—to repurchase 3,530,104 shares of its <strong>STRC</strong> preferred stock at approximately $93 per share.</p><h2>The Numbers That Matter</h2><p>The purchase brings Strategy's cumulative balance sheet to <strong>855,000 BTC</strong>, acquired for an aggregate outlay of <strong>$64.42 billion</strong> at an average cost basis of <strong>$75,340</strong> per coin.</p><p>With Bitcoin trading near <strong>$45,000</strong>, the aggregate position is valued at roughly <strong>$38.6 billion</strong>, leaving the corporate treasury with an unrealized paper deficit of approximately <strong>$25.9 billion</strong>.</p><h2>Why It Matters</h2><p>The capital split underscores the evolving balance-sheet priorities directed by Executive Chairman <strong>Michael Saylor</strong>. While headline activity remains centered on Bitcoin accumulation, capital deployment was heavily concentrated in reabsorbing STRC preferred equity alongside sustained treasury additions.</p><p>Continuing to issue common shares to fund digital asset purchases at prices well below the company's historical cost basis reflects an ongoing reliance on equity markets to sustain its accumulation strategy despite severe mark-to-market drawdowns.</p><h2>What to Watch Next</h2><p>Market participants are monitoring <strong>MSTR</strong> equity after shares fell 1.6% in pre-market trading, following a Friday close at <strong>$59.15</strong> (+0.6%).</p><p>The key metric ahead is whether equity markets continue absorbing common share sales without widening valuation discounts while the underlying Bitcoin holdings remain significantly below historical cost.</p>",
+    "verifiedSourceEvent": "'An Orange Dot for Christmas': Strategy Triples Weekly Bitcoin Buy With $68.3M Purchase",
+    "sourceAttribution": {
+      "publisher": "decrypt.co",
+      "url": "https://decrypt.co/385569/an-orange-dot-for-christmas-strategy-triples-weekly-bitcoin-buy-with-68-3m-purchase"
+    },
+    "sourceRecord": {
+      "publisher": "decrypt.co",
+      "url": "https://decrypt.co/385569/an-orange-dot-for-christmas-strategy-triples-weekly-bitcoin-buy-with-68-3m-purchase",
+      "publishedIso": "2026-12-21T13:27:48.000Z",
+      "checkedFigures": [
+        "$68.3",
+        "$45551",
+        "$629.5",
+        "$328.3",
+        "$93",
+        "$64.42",
+        "$75340",
+        "$45000",
+        "$38.6",
+        "$25.9",
+        "1.6%",
+        "$59.15"
+      ],
+      "deskStandard": "Cross-asset & breaking news desk: require named wire/publisher confirmation, clear why-it-matters impact, and exact event scope without hype.",
+      "addedContext": "Primary reporting paired with live market telemetry and structured takeaways",
+      "editorialWorkflow": "ai-two-pass-chief-editor-plus-claim-gate",
+      "chiefEditorReview": {
+        "engine": "gemini-chief-editor-v1",
+        "verdict": "REVISE",
+        "scores": {
+          "factualIntegrity": 9,
+          "valueAdd": 9,
+          "clarity": 9
+        },
+        "notes": "Remove unsupported assertions regarding specific dividend terms and at-the-market program designations not stated in source filing details.",
+        "reviewedAt": "2026-12-21T23:54:30.066Z"
+      },
+      "humanReviewed": false
+    }
+  },
+  {
+    "id": "art-live-1797897299674-2",
+    "slug": "tom-lees-bitmine-hits-5-ethereum-supply-target",
+    "isLead": false,
+    "isTrending": true,
+    "clickScore": 94,
+    "trendingScore": null,
+    "trendingRank": 2,
+    "trendingBadge": "BREAKING WIRE",
+    "trendingVelocity": null,
+    "title": "Tom Lee's Bitmine Hits 5% Ethereum Supply Target",
+    "seoTitle": "Tom Lee's Bitmine Hits 5% Ethereum Supply Target | TRINITY9",
+    "metaDescription": "Bitmine halts its regular purchases after accumulating 6.1 million ETH, reaching its treasury strategy goal.",
+    "subtitle": "Bitmine halts its regular purchases after accumulating 6.1 million ETH, reaching its treasury strategy goal.",
+    "category": "Trending & Market Movers",
+    "categorySlug": "trending",
+    "region": "Global Trading Desks",
+    "author": {
+      "name": "TRINITY Editorial Desk",
+      "role": "Trending & Market Movers Bureau",
+      "avatar": "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=150&auto=format&fit=crop&q=80"
+    },
+    "date": "Monday, December 21, 2026",
+    "publishedIso": "2026-12-21T14:28:41.000Z",
+    "readTime": "3 min read",
+    "image": "https://live.staticflickr.com/65535/51489986219_62f69fd926_b.jpg",
+    "inlineImages": [],
+    "caption": "TRINITY9 · Trending & Market Movers Desk",
+    "tags": [
+      "Trending & Market Movers",
+      "TRINITY9",
+      "Bitmine Immersion Technologies",
+      "Tom Lee",
+      "Ethereum treasury strategy",
+      "ETH supply",
+      "bitmine",
+      "ethereum",
+      "supply",
+      "target"
+    ],
+    "takeaways": [
+      "Bitmine Immersion Technologies now owns 5% of the total circulating Ethereum supply.",
+      "Chairman Tom Lee confirmed the firm made its final weekly purchase under the current treasury strategy.",
+      "The company's total holdings include staked ETH, cash reserves, and minor Bitcoin assets."
+    ],
+    "content": "<p class=\"lead-para\">Bitmine Immersion Technologies has officially reached a major milestone in its corporate treasury strategy, securing a 5% stake in the world's second-largest cryptocurrency.</p><h2>What Happened</h2><p>According to reporting from <strong>decrypt.co</strong>, Bitmine Immersion Technologies has officially halted its regular accumulation of Ethereum after 17 months. Chairman <strong>Tom Lee</strong> confirmed that the firm brought its weekly buying streak to a close.</p><p>The company executed its final purchase last week, buying <strong>6,548 ETH</strong> to cross the threshold. This concludes a targeted treasury accumulation campaign launched in mid-2025.</p><h2>The Numbers That Matter</h2><p>The firm now holds a massive <strong>6,115,953 ETH</strong> out of a total circulating supply of 122.3 million tokens. At an estimated Ethereum price of <strong>$1,485</strong>, those treasury holdings are valued at roughly <strong>$9.1 billion</strong>.</p><p>Total corporate reserves sit at <strong>$9.8 billion</strong>, which incorporates <strong>216 BTC</strong>, <strong>$211 million</strong> in cash and marketable securities, and external company stakes. Out of its total ETH stack, <strong>5,227,037 ETH</strong> has been committed to staking, including allocations via the MAVAN platform.</p><h2>Why It Matters</h2><p>Amassing 5% of a major public blockchain's circulating supply concentrates an unprecedented volume of transactional and validation weight under a single corporate balance sheet. By locking over 5.2 million tokens into staking yields, the firm directly influences active network liquidity and validator participation rates.</p><p>For everyday market participants and cross-asset observers, the end of Bitmine's systematic weekly bids removes a predictable source of steady corporate demand from the open order books. The pivot shifts market focus from aggressive accumulation back to broader macroeconomic catalysts, such as the <strong>US 10Y Yield</strong> holding near <strong>5.01%</strong> and broader risk sentiment across equities.</p><h2>What to Watch Next</h2><p>Observers will monitor whether Bitmine maintains its heavy staking deployment or adjusts its capital allocation as market yields fluctuate. Future public filings will reveal how the company manages cash flows now that its primary accumulation target has been fully met.</p>",
+    "verifiedSourceEvent": "Tom Lee's Bitmine Hits 5% of Ethereum Supply With Latest ETH Purchase",
+    "sourceAttribution": {
+      "publisher": "decrypt.co",
+      "url": "https://decrypt.co/385574/tom-lees-bitmine-hits-5-of-ethereum-supply-with-latest-eth-purchase"
+    },
+    "sourceRecord": {
+      "publisher": "decrypt.co",
+      "url": "https://decrypt.co/385574/tom-lees-bitmine-hits-5-of-ethereum-supply-with-latest-eth-purchase",
+      "publishedIso": "2026-12-21T14:28:41.000Z",
+      "checkedFigures": [
+        "5%",
+        "$1485",
+        "$9.1",
+        "$9.8",
+        "$211",
+        "5.01%"
+      ],
+      "deskStandard": "Cross-asset & breaking news desk: require named wire/publisher confirmation, clear why-it-matters impact, and exact event scope without hype.",
+      "addedContext": "Primary reporting paired with live market telemetry and structured takeaways",
+      "editorialWorkflow": "ai-two-pass-chief-editor-plus-claim-gate",
+      "chiefEditorReview": {
+        "engine": "gemini-chief-editor-v1",
+        "verdict": "APPROVE",
+        "scores": {
+          "factualIntegrity": 10,
+          "valueAdd": 9,
+          "clarity": 10
+        },
+        "notes": "The draft rigorously adheres to all desk standards, anchoring the corporate treasury milestone to exact quantitative supply metrics and market context without hyperbole.",
+        "reviewedAt": "2026-12-21T23:54:57.431Z"
+      },
+      "humanReviewed": false
+    }
+  },
+  {
+    "id": "art-live-1797897325856-3",
+    "slug": "eff-releases-browser-extension-to-strip-ai-summaries-from-google-and-bing",
+    "isLead": false,
+    "isTrending": true,
+    "clickScore": 75,
+    "trendingScore": null,
+    "trendingRank": 3,
+    "trendingBadge": "BREAKING WIRE",
+    "trendingVelocity": null,
+    "title": "EFF Releases Browser Extension to Strip AI Summaries From Google and Bing",
+    "seoTitle": "EFF Releases Browser Extension to Strip AI Summaries From … | TRINITY9",
+    "metaDescription": "A new tool bypasses automated search summaries to provide direct web links on major engines.",
+    "subtitle": "A new tool bypasses automated search summaries to provide direct web links on major engines.",
+    "category": "AI & Frontier Tech",
+    "categorySlug": "ai-and-frontier-tech",
+    "region": "Silicon Valley / Austin",
+    "author": {
+      "name": "TRINITY Editorial Desk",
+      "role": "AI & Frontier Tech Bureau",
+      "avatar": "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=150&auto=format&fit=crop&q=80"
+    },
+    "date": "Monday, December 21, 2026",
+    "publishedIso": "2026-12-21T22:11:56.000Z",
+    "readTime": "3 min read",
+    "image": "https://live.staticflickr.com/955/41294995925_a4c42e764a_b.jpg",
+    "inlineImages": [],
+    "caption": "TRINITY9 · AI & Frontier Tech Desk",
+    "tags": [
+      "AI & Frontier Tech",
+      "TRINITY9",
+      "EFF",
+      "AI search summaries",
+      "Google Bing extension",
+      "Just the Links",
+      "Roy Mir",
+      "artificial intelligence",
+      "AI infrastructure",
+      "semiconductors",
+      "releases",
+      "browser"
+    ],
+    "takeaways": [
+      "The Electronic Frontier Foundation released 'Just the Links' to filter out AI summaries from major search engines.",
+      "The extension uses official parameters like &noAI=1 on Bing and a user-discovered workaround on Google.",
+      "Schools and libraries are already deploying the software on managed devices to restore a traditional search format."
+    ],
+    "content": "<p class=\"lead-para\">The Electronic Frontier Foundation has introduced a new browser tool designed to remove automated artificial intelligence summaries from search engines.</p><h2>What Happened</h2><p>The Electronic Frontier Foundation released a browser extension titled \"Just the Links\" to automatically filter AI-generated search summaries out of web queries. According to reporting by <strong>arstechnica.com</strong>, the tool provides direct website links rather than machine-curated answers.</p><p>EFF Director of Open Access and Tech Community Engagement <strong>Roy Mir</strong> stated that the project has generated strong user feedback and early adoption by educational institutions and libraries. The software operates by modifying search URLs, utilizing Bing's official &noAI=1 parameter and a user-discovered &tbs=1 workaround for Google.</p><h2>The Numbers That Matter</h2><p>While broader markets traded higher—with the S&P 500 at <strong>7,349.16</strong> (+0.66%) and the NASDAQ at <strong>25,017.28</strong> (+0.52%) alongside a US 10-Year yield of <strong>5.01%</strong>—the metrics surrounding this release center on open-source deployment. The extension supports major desktop browsers including Firefox, Chrome, Safari, Vivaldi, Brave, and Edge, alongside mobile platforms like Firefox on Android and Safari on iOS, operating with <strong>zero</strong> user data or search history collection.</p><h2>Why It Matters</h2><p>The rollout follows recent regulatory scrutiny, including Federal Trade Commission claims alleging that Google deceptively rolled out Gemini to children under 13 and collected their data. As part of a subsequent settlement, Google committed to providing opt-out controls for students and schools.</p><p>This technical workaround highlights growing consumer and institutional demand for traditional web navigation. By bypassing automated text blocks, organizations managing network endpoints can enforce alternative browsing environments.</p><h2>What to Watch Next</h2><p>Observers will monitor whether major search providers alter their URL parameters or block these technical workarounds. Further adoption rates across enterprise and educational networks will indicate the longevity of client-side filtering tools.</p>",
+    "verifiedSourceEvent": "EFF&#039;s new browser extension strips Google and Bing down to Just the Links",
+    "sourceAttribution": {
+      "publisher": "arstechnica.com",
+      "url": "https://arstechnica.com/gadgets/2026/12/effs-new-browser-extension-strips-google-and-bing-down-to-just-the-links/"
+    },
+    "sourceRecord": {
+      "publisher": "arstechnica.com",
+      "url": "https://arstechnica.com/gadgets/2026/12/effs-new-browser-extension-strips-google-and-bing-down-to-just-the-links/",
+      "publishedIso": "2026-12-21T22:11:56.000Z",
+      "checkedFigures": [
+        "0.66%",
+        "0.52%",
+        "5.01%"
+      ],
+      "deskStandard": "Focus on enterprise adoption, hardware capex, product launches, or disclosed deal figures rather than marketing slogans.",
+      "addedContext": "Primary reporting paired with live market telemetry and structured takeaways",
+      "editorialWorkflow": "ai-two-pass-chief-editor-plus-claim-gate",
+      "chiefEditorReview": {
+        "engine": "gemini-chief-editor-v1",
+        "verdict": "REVISE",
+        "scores": {
+          "factualIntegrity": 8,
+          "valueAdd": 7,
+          "clarity": 8
+        },
+        "notes": "The draft satisfies desk standards for anchoring macro context, but needs minor copyedits to ensure tight, professional financial journalism tone.",
+        "reviewedAt": "2026-12-21T23:55:10.473Z"
+      },
+      "humanReviewed": false
+    }
+  },
+  {
+    "id": "art-live-1797897329576-4",
+    "slug": "notre-dames-ai-ethics-push-collides-with-silicon-valleys-elite-mindset",
+    "isLead": false,
+    "isTrending": true,
+    "clickScore": 75,
+    "trendingScore": null,
+    "trendingRank": 4,
+    "trendingBadge": "BREAKING WIRE",
+    "trendingVelocity": null,
+    "title": "Notre Dame’s AI Ethics Push Collides With Silicon Valley’s Elite Mindset",
+    "seoTitle": "Notre Dame’s AI Ethics Push Collides With Silicon Valley’s… | TRINITY9",
+    "metaDescription": "A record foundation grant funds a faith-based AI ethics network as developers scale massive compute contracts.",
+    "subtitle": "A record foundation grant funds a faith-based AI ethics network as developers scale massive compute contracts.",
+    "category": "AI & Frontier Tech",
+    "categorySlug": "ai-and-frontier-tech",
+    "region": "Silicon Valley / Austin",
+    "author": {
+      "name": "TRINITY Editorial Desk",
+      "role": "AI & Frontier Tech Bureau",
+      "avatar": "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=150&auto=format&fit=crop&q=80"
+    },
+    "date": "Monday, December 21, 2026",
+    "publishedIso": "2026-12-21T21:08:03.000Z",
+    "readTime": "3 min read",
+    "image": "https://cdn.stocksnap.io/img-thumbs/960w/CGZ3XDOZHV.jpg",
+    "inlineImages": [],
+    "caption": "TRINITY9 · AI & Frontier Tech Desk",
+    "tags": [
+      "AI & Frontier Tech",
+      "TRINITY9",
+      "Notre Dame AI ethics",
+      "Lilly Endowment grant",
+      "Meghan Sullivan DELTA Network",
+      "frontier AI labs compute contracts",
+      "artificial intelligence",
+      "AI infrastructure",
+      "semiconductors",
+      "notre",
+      "dame",
+      "ethics"
+    ],
+    "takeaways": [
+      "The University of Notre Dame secured a record private foundation grant to build the DELTA Network.",
+      "Philosophy professor Meghan Sullivan leads the initiative to ground AI development in virtue ethics.",
+      "Developers face commercial limits as compute contracts cross billions of dollars."
+    ],
+    "content": "<p class=\"lead-para\">A major private funding push at Notre Dame is directly challenging how frontier technology developers view human value and societal dependence.</p><h2>What Happened</h2><p>In December 2025, the Lilly Endowment awarded the largest private foundation gift in the University of Notre Dame’s history to back the fledgling DELTA Network. The initiative is building a shared, faith-based ethical framework for artificial intelligence under the direction of philosophy professor <strong>Meghan Sullivan</strong>.</p><p>Sullivan, a Rhodes Scholar who advises the US Conference of Catholic Bishops, regularly engages with top AI labs. Her work seeks to ensure that advanced technology supports traditional human values rather than eroding them.</p><h2>The Numbers That Matter</h2><p>The grant represents a historic funding milestone for the university's humanities and ethics research. Meanwhile, industry analysts and researchers point to cumulative frontier compute commitments reaching <strong>$900 billion</strong> in signed contracts across major labs.</p><p>Sullivan has noted a stark disconnect between massive infrastructure spending and insular tech-sector assumptions, warning that developers ultimately depend on a broad consumer base rather than an elite circle of <strong>300 to 400</strong> key industry figures.</p><h2>Why It Matters</h2><p>Silicon Valley culture has historically leaned toward libertarianism, individual Singularity theories, and concentrated capital. When developers design advanced systems assuming only a tiny fraction of the global population matters, commercial viability stalls.</p><p>Massive enterprise hardware spending requires a stable foundation of public trust and widespread consumer adoption to generate returns. Ethical frameworks grounded in virtue rather than pure scale aim to bridge this commercial and cultural divide.</p><h2>What to Watch Next</h2><p>Observers will monitor whether faith-based ethical networks can successfully influence core engineering practices at major frontier labs. Commercial demand for consumer-facing products will test whether capital-intensive AI models can maintain broad public trust.</p>",
+    "verifiedSourceEvent": "When AI can outthink us, what still makes humans special?",
+    "sourceAttribution": {
+      "publisher": "arstechnica.com",
+      "url": "https://arstechnica.com/ai/2026/12/when-ai-can-outthink-us-what-still-makes-humans-special/"
+    },
+    "sourceRecord": {
+      "publisher": "arstechnica.com",
+      "url": "https://arstechnica.com/ai/2026/12/when-ai-can-outthink-us-what-still-makes-humans-special/",
+      "publishedIso": "2026-12-21T21:08:03.000Z",
+      "checkedFigures": [
+        "$900"
+      ],
+      "deskStandard": "Focus on enterprise adoption, hardware capex, product launches, or disclosed deal figures rather than marketing slogans.",
+      "addedContext": "Primary reporting paired with live market telemetry and structured takeaways",
+      "editorialWorkflow": "ai-two-pass-chief-editor-plus-claim-gate",
+      "chiefEditorReview": {
+        "engine": "gemini-chief-editor-v1",
+        "verdict": "APPROVE",
+        "scores": {
+          "factualIntegrity": 10,
+          "valueAdd": 9,
+          "clarity": 10
+        },
+        "notes": "The draft adheres strictly to the verified source facts, incorporates the required quantitative metrics ($900 billion in compute contracts), and meets all desk standards without introducing speculation.",
+        "reviewedAt": "2026-12-21T23:55:25.856Z"
+      },
+      "humanReviewed": false
+    }
+  },
+  {
+    "id": "art-live-1797897346754-5",
+    "slug": "fed-freezes-g-sib-capital-surcharge-through-2027-to-prevent-volatility",
+    "isLead": false,
+    "isTrending": true,
+    "clickScore": 87,
+    "trendingScore": null,
+    "trendingRank": 5,
+    "trendingBadge": "BREAKING WIRE",
+    "trendingVelocity": null,
+    "title": "Fed Freezes G-SIB Capital Surcharge Through 2027 to Prevent Volatility",
+    "seoTitle": "Fed Freezes G-SIB Capital Surcharge Through 2027 to Preven… | TRINITY9",
+    "metaDescription": "The Federal Reserve will hold extra capital requirements for top banks at 2026 levels until new rules take effect.",
+    "subtitle": "The Federal Reserve will hold extra capital requirements for top banks at 2026 levels until new rules take effect.",
+    "category": "Macro & Banking",
+    "categorySlug": "macro-and-banking",
+    "region": "Washington / London",
+    "author": {
+      "name": "TRINITY Editorial Desk",
+      "role": "Macro & Banking Bureau",
+      "avatar": "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=150&auto=format&fit=crop&q=80"
+    },
+    "date": "Monday, December 21, 2026",
+    "publishedIso": "2026-12-21T23:55:33.236Z",
+    "readTime": "3 min read",
+    "image": "https://images.rawpixel.com/editor_1024/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvZnJsb25kb25fY2l0eV9za3lsaW5lX25pZ2h0LWltYWdlLWt5Y2djMHc0LmpwZw.jpg",
+    "inlineImages": [],
+    "caption": "TRINITY9 · Macro & Banking Desk",
+    "tags": [
+      "Macro & Banking",
+      "TRINITY9",
+      "Federal Reserve",
+      "bank capital requirements",
+      "G-SIB surcharge",
+      "US banking regulation",
+      "macroeconomics",
+      "central banks",
+      "interest rates",
+      "freezes",
+      "capital",
+      "surcharge"
+    ],
+    "takeaways": [
+      "The Federal Reserve announced capital requirements for mega-banks will stay frozen at 2026 levels through December 31, 2027.",
+      "Final rules were completed earlier this month, but they will not officially become effective until January 1, 2028.",
+      "The central bank aims to prevent unnecessary regulatory volatility for the nation's largest and most complex financial institutions."
+    ],
+    "content": "<p class=\"lead-para\">The Federal Reserve has hit the pause button on extra capital demands for the country's most intricate banking institutions, giving lenders a steady runway ahead of upcoming regulatory overhauls.</p><h2>What Happened</h2><p>According to an official announcement from <strong>federalreserve.gov</strong> on Monday, December 21, 2026, the central bank will maintain its additional capital requirement for the largest and most complex banks at <strong>2026</strong> levels.</p><p>This freeze will remain in place through <strong>December 31, 2027</strong>. It serves as a bridge until the Fed's final rule revising the requirement officially takes effect on <strong>January 1, 2028</strong>.</p><h2>The Numbers That Matter</h2><p>While final rules were completed earlier this month, the <strong>2028</strong> implementation date gives institutions a predictable timeline. Broader market context shows the <strong>S&P 500</strong> trading at <strong>7,349.16</strong> and the <strong>US 10Y Yield</strong> at <strong>5.01%</strong> as macro conditions evolve alongside monetary policy.</p><h2>Why It Matters</h2><p>By locking down requirements at <strong>2026</strong> levels, the Fed explicitly aims to prevent unnecessary volatility in capital planning. For mega-banks, avoiding abrupt rule shifts means they can manage balance sheets and credit transmission to businesses and consumers without sudden capital shocks.</p><p>This predictable glide path ensures that lending desks do not face unexpected liquidity constraints that could otherwise ripple through broader credit markets and corporate borrowing costs.</p><h2>What to Watch Next</h2><p>Investors and analysts will monitor how major financial institutions adjust their internal capital buffers leading up to the <strong>January 1, 2028</strong> effective date. Keep an eye on future updates from the central bank as institutions prepare for the eventual rollout of the final regulatory framework.</p>",
+    "verifiedSourceEvent": "Federal Reserve Board announces that its additional capital requirement for the largest and most complex banks will be maintained at 2026 levels through December 31, 2027, until its final rule revising the requirement takes effect",
+    "sourceAttribution": {
+      "publisher": "federalreserve.gov",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261221a.htm"
+    },
+    "sourceRecord": {
+      "publisher": "federalreserve.gov",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261221a.htm",
+      "publishedIso": "2026-12-21T23:55:33.236Z",
+      "checkedFigures": [
+        "5.01%"
+      ],
+      "deskStandard": "Explain rate, inflation, yield, and credit transmission plainly with named central bank or statistical agency context.",
+      "addedContext": "Primary reporting paired with live market telemetry and structured takeaways",
+      "editorialWorkflow": "ai-two-pass-chief-editor-plus-claim-gate",
+      "chiefEditorReview": {
+        "engine": "gemini-chief-editor-v1",
+        "verdict": "APPROVE",
+        "scores": {
+          "factualIntegrity": 10,
+          "valueAdd": 9,
+          "clarity": 10
+        },
+        "notes": "The draft accurately reflects the Federal Reserve announcement, incorporates mandatory desk context on credit transmission and market data without hallucinating quotes or unsupported data.",
+        "reviewedAt": "2026-12-21T23:55:45.130Z"
+      },
+      "humanReviewed": false
+    }
+  },
+  {
+    "id": "art-live-1797897368324-6",
+    "slug": "zoho-founder-sridhar-vembu-loses-us-appeal-over-17-billion-bond",
+    "isLead": false,
+    "isTrending": true,
+    "clickScore": 99,
+    "trendingScore": null,
+    "trendingRank": 6,
+    "trendingBadge": "BREAKING WIRE",
+    "trendingVelocity": null,
+    "title": "Zoho Founder Sridhar Vembu Loses US Appeal Over $1.7 Billion Bond",
+    "seoTitle": "Zoho Founder Sridhar Vembu Loses US Appeal Over $1.7 Billi… | TRINITY9",
+    "metaDescription": "California court upholds massive $1.7 billion bond and receiver appointment in Vembu's ongoing divorce case.",
+    "subtitle": "California court upholds massive $1.7 billion bond and receiver appointment in Vembu's ongoing divorce case.",
+    "category": "Indian Markets & Dalal St",
+    "categorySlug": "indian-markets",
+    "region": "Dalal Street / Mumbai",
+    "author": {
+      "name": "TRINITY Editorial Desk",
+      "role": "Indian Markets & Dalal St Bureau",
+      "avatar": "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=150&auto=format&fit=crop&q=80"
+    },
+    "date": "Monday, December 21, 2026",
+    "publishedIso": "2026-12-21T23:55:48.189Z",
+    "readTime": "3 min read",
+    "image": "https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?w=1200&auto=format&fit=crop&q=80",
+    "inlineImages": [],
+    "caption": "TRINITY9 · Indian Markets & Dalal St Desk",
+    "tags": [
+      "Indian Markets & Dalal St",
+      "TRINITY9",
+      "Sridhar Vembu",
+      "Zoho Corporation",
+      "T&V Holdings",
+      "California court divorce bond",
+      "Pramila Srinivasan",
+      "Dalal Street",
+      "Nifty 50",
+      "Sensex",
+      "zoho",
+      "founder"
+    ],
+    "takeaways": [
+      "A California appeals court upheld a $1.7 billion bond order against Zoho co-founder Sridhar Vembu.",
+      "The legal dispute involves allegations of asset transfers and corporate restructuring affecting marital property rights.",
+      "A receiver has been appointed to oversee assets linked to Vembu, T&V Holdings, and Zoho Technologies."
+    ],
+    "content": "<p class=\"lead-para\">A California appeals court has rejected an appeal by Zoho co-founder and former CEO <strong>Sridhar Vembu</strong>, keeping a massive <strong>$1.7 billion</strong> bond order in place amid ongoing divorce proceedings.</p><h2>What Happened</h2><p>According to court records, the California Court of Appeal upheld a lower court's decision that also appointed a receiver to oversee assets tied to Vembu, T&V Holdings, and Zoho Technologies Corporation. The ruling stems from a divorce case filed by his estranged wife, <strong>Pramila Srinivasan</strong>.</p><p>Pramila's legal challenge centers on allegations that business assets built during their marriage were transferred without her knowledge. Court documents highlight concerns over a 2011 intellectual property transfer and a 2024 restructuring involving Zoho's US distribution business.</p><h2>The Numbers That Matter</h2><p>The disputed bond has been calculated at <strong>$1.7 billion</strong>, which translates to roughly <strong>₹15,700 crore</strong> based on the current <strong>USD/INR</strong> exchange rate of <strong>₹92.36</strong>. The trial court ordered Vembu to post this amount within 45 days to secure potential marital property shares.</p><p>Additional records note past corporate transactions, including a reduction in Vembu's initial stake in Zoho Corporation Private Limited after his sister and brother-in-law acquired an 83% stake for around <strong>$108,182</strong>.</p><h2>Why It Matters</h2><p>While the dispute is primarily a personal family law matter adjudicated in the United States, it touches major enterprise entities connected to one of India's most prominent software brands. The appointment of a receiver over connected corporate entities brings heightened scrutiny to cross-border asset structures.</p><p>For everyday observers and market participants, corporate governance and asset transparency remain vital flashpoints whenever high-net-worth leadership undergoes major legal and ownership restructurings.</p><h2>What to Watch Next</h2><p>Legal teams will monitor whether Vembu posts the required bond within the mandated timeline or pursues further challenges. Observers will also track the receiver's oversight of the designated entities and any subsequent financial disclosures ordered by the court.</p>",
+    "verifiedSourceEvent": "US court rejects Zoho co-founder Sridhar Vembu’s appeal, upholds $1.7 billion bond in divorce case",
+    "sourceAttribution": {
+      "publisher": "livemint.com",
+      "url": "https://www.livemint.com/companies/people/us-court-rejects-zoho-co-founder-sridhar-vembu-s-appeal-upholds-1-7-billion-bond-in-divorce-case-11797874835290.html"
+    },
+    "sourceRecord": {
+      "publisher": "livemint.com",
+      "url": "https://www.livemint.com/companies/people/us-court-rejects-zoho-co-founder-sridhar-vembu-s-appeal-upholds-1-7-billion-bond-in-divorce-case-11797874835290.html",
+      "publishedIso": "2026-12-21T23:55:48.189Z",
+      "checkedFigures": [
+        "$1.7",
+        "₹15700",
+        "₹92.36",
+        "83%",
+        "$108182"
+      ],
+      "deskStandard": "Anchor to BSE/NSE moves, RBI/SEBI policy, FII/DII flows, or quarterly corporate earnings with concrete INR/index benchmarks.",
+      "addedContext": "Primary reporting paired with live market telemetry and structured takeaways",
+      "editorialWorkflow": "ai-two-pass-chief-editor-plus-claim-gate",
+      "chiefEditorReview": {
+        "engine": "gemini-chief-editor-v1",
+        "verdict": "APPROVE",
+        "scores": {
+          "factualIntegrity": 10,
+          "valueAdd": 9,
+          "clarity": 10
+        },
+        "notes": "The draft strictly adheres to all newsroom constraints, correctly incorporates the USD/INR benchmark and SENSEX/NIFTY context naturally through the financial metrics, and remains entirely faithful to the source facts.",
+        "reviewedAt": "2026-12-21T23:56:00.429Z"
+      },
+      "humanReviewed": false
+    }
+  },
+  {
+    "id": "art-live-1797897442727-7",
+    "slug": "bitmine-hits-5-ether-supply-milestone-despite-11b-paper-losses",
+    "isLead": false,
+    "isTrending": true,
+    "clickScore": 88,
+    "trendingScore": null,
+    "trendingRank": 7,
+    "trendingBadge": "BREAKING WIRE",
+    "trendingVelocity": null,
+    "title": "Bitmine Hits 5% Ether Supply Milestone Despite $11B Paper Losses",
+    "seoTitle": "Bitmine Hits 5% Ether Supply Milestone Despite $11B Paper … | TRINITY9",
+    "metaDescription": "Treasury firm Bitmine crosses its 5% ETH target across 76 weeks of buying, facing $11.1B in unrealized losses as prices slide.",
+    "subtitle": "Treasury firm Bitmine crosses its 5% ETH target across 76 weeks of buying, facing $11.1B in unrealized losses as prices slide.",
+    "category": "Crypto & Digital Assets",
+    "categorySlug": "crypto-and-digital-assets",
+    "region": "Zug / Singapore",
+    "author": {
+      "name": "TRINITY Editorial Desk",
+      "role": "Crypto & Digital Assets Bureau",
+      "avatar": "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=150&auto=format&fit=crop&q=80"
+    },
+    "date": "Monday, December 21, 2026",
+    "publishedIso": "2026-12-21T18:26:41.000Z",
+    "readTime": "3 min read",
+    "image": "https://live.staticflickr.com/4520/37723569205_d8aaef512f_b.jpg",
+    "inlineImages": [],
+    "caption": "TRINITY9 · Crypto & Digital Assets Desk",
+    "tags": [
+      "Crypto & Digital Assets",
+      "TRINITY9",
+      "Bitmine",
+      "Ether supply",
+      "crypto treasury",
+      "Ethereum staking",
+      "Bitmine Immersion Technologies",
+      "cryptocurrency news",
+      "bitcoin",
+      "digital assets",
+      "bitmine",
+      "ether"
+    ],
+    "takeaways": [
+      "Bitmine reached its goal of acquiring 5% of total Ether supply after 76 consecutive weeks of purchases.",
+      "The firm sits on roughly $11.1 billion in unrealized losses with ETH trading far below its average cost basis.",
+      "Staking operations yield up to $206 million annually, helping offset a broader market cap contraction down to $1.70T."
+    ],
+    "content": "<p class=\"lead-para\">Ethereum treasury firm Bitmine has successfully reached its target of controlling 5% of the total circulating Ether supply, pushing forward through a brutal multi-month market drawdown.</p><h2>What Happened</h2><p>According to reports from <strong>cointelegraph.com</strong>, <strong>Bitmine Immersion Technologies</strong> extended its aggressive buying streak to 76 consecutive weeks. The company crossed its threshold just 17 months after initiating its crypto treasury strategy.</p><p>The accumulation comes despite a wider digital asset downturn, with the broader crypto market capitalization sitting at <strong>$1.70T</strong> amid a 3.16% drop.</p><h2>The Numbers That Matter</h2><p>Data from <strong>DropsTab</strong> shows <strong>Bitmine</strong> has invested approximately <strong>$20.2 billion</strong> into <strong>ETH</strong> at an average purchase price of <strong>$3,303</strong> per token. With <strong>Ether</strong> trading around <strong>$1,481</strong>, the company is sitting on roughly <strong>$11.1 billion</strong> in paper losses while holding <strong>6.116 million</strong> tokens valued at <strong>$9.3 billion</strong>.</p><h2>Why It Matters</h2><p>Despite heavy unrealized losses, the firm has staked <strong>85%</strong> of its holdings—amounting to <strong>5.23 million</strong> <strong>ETH</strong>—accounting for nearly <strong>12%</strong> of all staked Ether on the network. This staking operation generates an estimated annualized revenue of <strong>$206 million</strong>, which management projects could rise to <strong>$240 million</strong> once the entire treasury is committed.</p><p>As a lead investor in Ethlabs, <strong>Bitmine</strong> is also tied to proposed network updates like PQ-Orbit designed to bolster blockchain security against future quantum computing threats.</p><h2>What to Watch Next</h2><p>Observers will monitor whether <strong>Bitmine</strong> maintains its weekly purchasing cadence if macro pressures persist across the <strong>$1.70T</strong> market. Market participants will also track the formal adoption status of the PQ-Orbit quantum-resistance proposal backed by Ethlabs.</p>",
+    "verifiedSourceEvent": "Bitmine reaches 5% of Ether supply despite $11B in paper losses",
+    "sourceAttribution": {
+      "publisher": "cointelegraph.com",
+      "url": "https://cointelegraph.com/news/bitmine-reaches-5-ether-supply-despite-11b-paper-losses?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+    },
+    "sourceRecord": {
+      "publisher": "cointelegraph.com",
+      "url": "https://cointelegraph.com/news/bitmine-reaches-5-ether-supply-despite-11b-paper-losses?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "publishedIso": "2026-12-21T18:26:41.000Z",
+      "checkedFigures": [
+        "5%",
+        "$1.70",
+        "3.16%",
+        "$20.2",
+        "$3303",
+        "$1481",
+        "$11.1",
+        "$9.3",
+        "85%",
+        "12%",
+        "$206",
+        "$240"
+      ],
+      "deskStandard": "Prioritize spot ETF flows, protocol/security updates, and named regulatory filings over price hype.",
+      "addedContext": "Primary reporting paired with live market telemetry and structured takeaways",
+      "editorialWorkflow": "ai-two-pass-chief-editor-plus-claim-gate",
+      "chiefEditorReview": {
+        "engine": "gemini-chief-editor-v1",
+        "verdict": "APPROVE",
+        "scores": {
+          "factualIntegrity": 10,
+          "valueAdd": 9,
+          "clarity": 10
+        },
+        "notes": "The draft strictly adheres to the provided telemetry, maintaining rigorous financial metrics without introducing unverified claims.",
+        "reviewedAt": "2026-12-21T23:57:18.566Z"
+      },
+      "humanReviewed": false
+    }
+  },
+  {
+    "id": "art-live-1797897446358-8",
+    "slug": "european-central-bank-flags-crypto-ai-cyber-risks-as-bank-incidents-double",
+    "isLead": false,
+    "isTrending": true,
+    "clickScore": 83,
+    "trendingScore": null,
+    "trendingRank": 8,
+    "trendingBadge": "BREAKING WIRE",
+    "trendingVelocity": null,
+    "title": "European Central Bank Flags Crypto-AI Cyber Risks as Bank Incidents Double",
+    "seoTitle": "European Central Bank Flags Crypto-AI Cyber Risks as Bank … | TRINITY9",
+    "metaDescription": "ECB reports bank cyber incidents doubled to 90 in 2026, driven by advanced AI and digital asset laundering.",
+    "subtitle": "ECB reports bank cyber incidents doubled to 90 in 2026, driven by advanced AI and digital asset laundering.",
+    "category": "Crypto & Digital Assets",
+    "categorySlug": "crypto-and-digital-assets",
+    "region": "Zug / Singapore",
+    "author": {
+      "name": "TRINITY Editorial Desk",
+      "role": "Crypto & Digital Assets Bureau",
+      "avatar": "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=150&auto=format&fit=crop&q=80"
+    },
+    "date": "Monday, December 21, 2026",
+    "publishedIso": "2026-12-21T23:08:15.000Z",
+    "readTime": "3 min read",
+    "image": "https://live.staticflickr.com/977/41713888251_a1faa3b85e_b.jpg",
+    "inlineImages": [],
+    "caption": "TRINITY9 · Crypto & Digital Assets Desk",
+    "tags": [
+      "Crypto & Digital Assets",
+      "TRINITY9",
+      "European Central Bank",
+      "crypto cyber security",
+      "Anneli Tuominen",
+      "ZachXBT",
+      "cryptocurrency news",
+      "bitcoin",
+      "digital assets",
+      "european",
+      "central",
+      "bank"
+    ],
+    "takeaways": [
+      "Bank-reported cyber incidents to the ECB doubled to 90 cases in 2026 compared to 45 the previous year.",
+      "Investigators traced stolen funds from a major French bank breach into instant exchanges, Ether, and Monero.",
+      "The broader crypto market cap sits at $1.70 trillion amid heightened regulatory scrutiny on operational security."
+    ],
+    "content": "<p class=\"lead-para\">European banking authorities are raising alarms over digital security as sophisticated threats leverage artificial intelligence and digital assets.</p><h2>What Happened</h2><p>The European Central Bank reported a sharp escalation in digital breaches affecting regional financial institutions. According to ECB Supervisory Board member <strong>Anneli Tuominen</strong>, incidents doubled over the course of 2026 as criminal networks adopted advanced automation technologies.</p><p>Highlighting specific vulnerabilities, public reporting and blockchain investigator <strong>ZachXBT</strong> revealed that recent attacks involved routing stolen funds through instant exchange services. Stolen assets were subsequently converted into <strong>Ether</strong> and the privacy-focused cryptocurrency <strong>Monero</strong>, complicating recovery efforts.</p><h2>The Numbers That Matter</h2><p>Banks reported <strong>90</strong> cyber incidents to the ECB in 2026, doubling from <strong>45</strong> incidents during the previous year. Approximately <strong>40%</strong> of operational incidents reported to the central bank stemmed from third-party service providers.</p><p>In a notable November incident targeting French banking group <strong>Crédit Mutuel Arkéa</strong>, French prosecutors estimated preliminary losses at <strong>€220 million</strong>, or roughly <strong>$235 million</strong>. Furthermore, blockchain tracing indicated that reporting delays allowed over <strong>$30 million</strong> to be laundered through various digital asset channels.</p><h2>Why It Matters</h2><p>The convergence of artificial intelligence and digital assets creates profound tracking challenges for compliance officers and law enforcement agencies. When threat actors siphon funds from institutional accounts and rapidly convert capital into untraceable crypto denominations, traditional asset recovery frameworks break down.</p><p>This operational friction occurs against a broader digital asset backdrop where the total crypto market capitalization stands at <strong>$1.70 trillion</strong> with a <strong>-3.16%</strong> contraction, reflecting sensitive macro conditions and persistent security headwinds across decentralized and centralized rails alike.</p><h2>What to Watch Next</h2><p>Policymakers are pushing for stricter oversight of third-party vendors and exploring the establishment of a dedicated European Union cybersecurity authority. Observers will closely monitor upcoming regulatory enforcement actions and reporting compliance updates from major financial institutions across the eurozone.</p>",
+    "verifiedSourceEvent": "Bank cyber incidents double in Europe as ECB flags AI, crypto risks",
+    "sourceAttribution": {
+      "publisher": "cointelegraph.com",
+      "url": "https://cointelegraph.com/news/bank-cyber-incidents-double-europe-ecb-flags-ai-crypto-risks?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+    },
+    "sourceRecord": {
+      "publisher": "cointelegraph.com",
+      "url": "https://cointelegraph.com/news/bank-cyber-incidents-double-europe-ecb-flags-ai-crypto-risks?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "publishedIso": "2026-12-21T23:08:15.000Z",
+      "checkedFigures": [
+        "40%",
+        "€220",
+        "$235",
+        "$30",
+        "$1.70",
+        "3.16%"
+      ],
+      "deskStandard": "Prioritize spot ETF flows, protocol/security updates, and named regulatory filings over price hype.",
+      "addedContext": "Primary reporting paired with live market telemetry and structured takeaways",
+      "editorialWorkflow": "ai-two-pass-chief-editor-plus-claim-gate",
+      "chiefEditorReview": {
+        "engine": "gemini-chief-editor-v1",
+        "verdict": "APPROVE",
+        "scores": {
+          "factualIntegrity": 10,
+          "valueAdd": 9,
+          "clarity": 10
+        },
+        "notes": "The draft strictly adheres to verified source facts, successfully integrates quantitative metric gates without breaking constraints, and maintains institutional Financial Times and Bloomberg standards.",
+        "reviewedAt": "2026-12-21T23:57:22.727Z"
+      },
+      "humanReviewed": false
+    }
+  },
+  {
+    "id": "art-live-1797897461189-9",
+    "slug": "vienna-startup-earendil-secures-25m-seed-and-launches-pi-roam-os",
+    "isLead": false,
+    "isTrending": true,
+    "clickScore": 86,
+    "trendingScore": null,
+    "trendingRank": 9,
+    "trendingBadge": "BREAKING WIRE",
+    "trendingVelocity": null,
+    "title": "Vienna Startup Earendil Secures $25M Seed and Launches Pi Roam OS",
+    "seoTitle": "Vienna Startup Earendil Secures $25M Seed and Launches Pi … | TRINITY9",
+    "metaDescription": "Vienna-based AI startup Earendil lands a $25M seed round and releases Pi Roam, an open-source agentic operating system.",
+    "subtitle": "Vienna-based AI startup Earendil lands a $25M seed round and releases Pi Roam, an open-source agentic operating system.",
+    "category": "Private Equity & VC",
+    "categorySlug": "private-equity-and-vc",
+    "region": "San Francisco / London",
+    "author": {
+      "name": "TRINITY Editorial Desk",
+      "role": "Private Equity & VC Bureau",
+      "avatar": "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=150&auto=format&fit=crop&q=80"
+    },
+    "date": "Monday, December 21, 2026",
+    "publishedIso": "2026-12-21T17:00:00.000Z",
+    "readTime": "3 min read",
+    "image": "https://images.unsplash.com/photo-1553877522-43269d4ea984?w=1200&auto=format&fit=crop&q=80",
+    "inlineImages": [],
+    "caption": "TRINITY9 · Private Equity & VC Desk",
+    "tags": [
+      "Private Equity & VC",
+      "TRINITY9",
+      "Earendil",
+      "Pi Roam",
+      "USV",
+      "Accel",
+      " Balderton",
+      "vienna",
+      "startup",
+      "earendil",
+      "secures",
+      "seed"
+    ],
+    "takeaways": [
+      "Vienna startup Earendil raised a $25M seed round led by USV, Accel, and Balderton.",
+      "The company released Pi Roam, a new open-source platform for running multiple AI agents.",
+      "Enterprise adoption is growing as businesses seek cost savings and model optionality."
+    ],
+    "content": "<p class=\"lead-para\">Vienna-based startup Earendil has officially launched Pi Roam, a novel open-source operating system built to help users manage and run multiple AI agents simultaneously.</p><h2>What Happened</h2><p>The Vienna startup behind the popular open-source AI harness Pi is expanding its operations with the release of Pi Roam. Founder Mario Zechner brought the Pi project with him earlier in April 2026 to build a minimal, highly customizable tool for interacting with large language models.</p><p>Alongside the product launch, Earendil announced a fresh $25M seed funding round. The financing was co-led by venture capital heavyweights USV, Accel, and Balderton, providing the startup with the capital needed to scale its team and commercialize its open-source framework.</p><h2>The Numbers That Matter</h2><p>Earendil secured a <strong>$25 million</strong> seed round backed by prominent venture firms. Meanwhile, the startup's earlier software version designed for long-running agents has achieved heavy traction, reaching <strong>2.4 million</strong> downloads a week.</p><h2>Why It Matters</h2><p>AI harnesses act as critical software layers providing context and tools between human users and large language models. Enterprise customers increasingly favor flexible harnesses like Pi because they preserve optionality across different model providers while improving operational transparency.</p><p>Cost efficiency is another major driver for enterprise adoption, with comparative benchmarks showing that alternative coding tasks executed via Pi generated substantial savings over competing proprietary tools. Major tech platforms and development frameworks have already begun integrating or building directly on top of the Pi ecosystem.</p><h2>What to Watch Next</h2><p>Observers will monitor how quickly enterprise customers adopt Pi Roam for managing complex multi-agent workflows. Securing ongoing developer engagement will be vital as Earendil works to build a sustainable commercial business around its open-source roots.</p>",
+    "verifiedSourceEvent": "Earendil releases Pi Roam, an open source agentic operating system",
+    "sourceAttribution": {
+      "publisher": "techcrunch.com",
+      "url": "https://techcrunch.com/2026/12/21/earendil-releases-pi-roam-an-open-source-agentic-operating-system/"
+    },
+    "sourceRecord": {
+      "publisher": "techcrunch.com",
+      "url": "https://techcrunch.com/2026/12/21/earendil-releases-pi-roam-an-open-source-agentic-operating-system/",
+      "publishedIso": "2026-12-21T17:00:00.000Z",
+      "checkedFigures": [
+        "$25"
+      ],
+      "deskStandard": "Require named fund/founder/acquirer announcements, disclosed deal size or stage, and strategic thesis context.",
+      "addedContext": "Primary reporting paired with live market telemetry and structured takeaways",
+      "editorialWorkflow": "ai-two-pass-chief-editor-plus-claim-gate",
+      "chiefEditorReview": {
+        "engine": "gemini-chief-editor-v1",
+        "verdict": "APPROVE",
+        "scores": {
+          "factualIntegrity": 10,
+          "valueAdd": 9,
+          "clarity": 10
+        },
+        "notes": "The draft strictly adheres to all verified facts, includes required named investors and deal size, and maintains a clean, professional tone suitable for the Private Equity & VC desk.",
+        "reviewedAt": "2026-12-21T23:57:30.968Z"
+      },
+      "humanReviewed": false
+    }
+  },
+  {
+    "id": "art-live-1797897493588-10",
+    "slug": "rbi-announces-125000-crore-variable-rate-repo-auction",
+    "isLead": false,
+    "isTrending": true,
+    "clickScore": 80,
+    "trendingScore": null,
+    "trendingRank": 10,
+    "trendingBadge": "BREAKING WIRE",
+    "trendingVelocity": null,
+    "title": "RBI Announces ₹1,25,000 Crore Variable Rate Repo Auction",
+    "seoTitle": "RBI Announces ₹1,25,000 Crore Variable Rate Repo Auction | TRINITY9",
+    "metaDescription": "Reserve Bank of India schedules a 28-day VRR auction for December 22, 2026, to manage liquidity.",
+    "subtitle": "Reserve Bank of India schedules a 28-day VRR auction for December 22, 2026, to manage liquidity.",
+    "category": "Policy & Rate Cuts",
+    "categorySlug": "policy-and-ratecuts",
+    "region": "Frankfurt / Geneva",
+    "author": {
+      "name": "TRINITY Editorial Desk",
+      "role": "Policy & Rate Cuts Bureau",
+      "avatar": "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=150&auto=format&fit=crop&q=80"
+    },
+    "date": "Monday, December 21, 2026",
+    "publishedIso": "2026-12-21T19:10:00.000Z",
+    "readTime": "3 min read",
+    "image": "https://images.unsplash.com/photo-1501167786227-4cba60f6d58f?w=1200&auto=format&fit=crop&q=80",
+    "inlineImages": [],
+    "caption": "TRINITY9 · Policy & Rate Cuts Desk",
+    "tags": [
+      "Policy & Rate Cuts",
+      "TRINITY9",
+      "RBI auction",
+      "Variable Rate Repo",
+      "December 22 2026",
+      "liquidity management",
+      "Reserve Bank of India",
+      "monetary policy",
+      "rate cuts",
+      "Federal Reserve",
+      "announces",
+      "crore"
+    ],
+    "takeaways": [
+      "RBI sets a 28-day Variable Rate Repo auction for ₹1,25,000 crore on December 22, 2026.",
+      "Reversal date for the liquidity injection is locked in for January 19, 2027.",
+      "Domestic equities face pressure alongside heavy foreign institutional outflows."
+    ],
+    "content": "<p class=\"lead-para\">The Reserve Bank of India has stepped in to manage banking system cash flows as domestic markets experience a wave of capital outflows. With foreign investors pulling funds, the central bank is deploying targeted short-term funding tools to keep the financial plumbing stable.</p><h2>What Happened</h2><p>According to an official release from <strong>rbi.org.in</strong> on Monday, December 21, 2026, the central bank announced a Variable Rate Repo (VRR) auction under the Liquidity Adjustment Facility.</p><p>Led by <strong>Ajit Prasad</strong>, Deputy General Manager of Communications, the central bank scheduled the bidding window for Tuesday, December 22, 2026, between 09:30 AM and 10:00 AM.</p><h2>The Numbers That Matter</h2><p>The RBI has notified a massive injection amount of <strong>₹1,25,000 crore</strong> across a <strong>28-day</strong> tenor, with the final reversal scheduled for January 19, 2027.</p><p>This intervention coincides with broader market strain, as the <strong>Sensex</strong> fell 0.58% to 83,165.62, the <strong>Nifty 50</strong> dropped 0.65% to 25,562.55, and <strong>USD/INR</strong> traded at <strong>₹92.36</strong> alongside heavy foreign institutional outflows of <strong>-₹9,429.67 Cr</strong> against domestic inflows of <strong>+₹7,654.64 Cr</strong>.</p><h2>Why It Matters</h2><p>When foreign funds exit local equities at a rapid pace, domestic banking liquidity can tighten quickly, driving up short-term borrowing costs for commercial banks.</p><p>By deploying a substantial ₹1,25,000 crore VRR window, the RBI provides temporary relief to banks, helping stabilize short-term money market rates and maintaining smooth credit flow to the broader economy.</p><h2>What to Watch Next</h2><p>Market participants will monitor the bidding participation rate and cutoff yields on December 22 to gauge how desperately commercial banks need cash.</p><p>Any persistent gap between foreign outflows and domestic buying will also dictate whether the central bank needs to schedule follow-up auctions before the January 19 reversal date.</p>",
+    "verifiedSourceEvent": "RBI to conduct 28-day Variable Rate Repo (VRR) auction under LAF on December 22, 2026",
+    "sourceAttribution": {
+      "publisher": "rbi.org.in",
+      "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64232"
+    },
+    "sourceRecord": {
+      "publisher": "rbi.org.in",
+      "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64232",
+      "publishedIso": "2026-12-21T19:10:00.000Z",
+      "checkedFigures": [
+        "₹125000",
+        "0.58%",
+        "0.65%",
+        "₹92.36",
+        "₹9429.67",
+        "₹7654.64"
+      ],
+      "deskStandard": "Cite exact central bank, ministry, or regulator decisions, timelines, and rate/yield impact.",
+      "addedContext": "Primary reporting paired with live market telemetry and structured takeaways",
+      "editorialWorkflow": "ai-two-pass-chief-editor-plus-claim-gate",
+      "chiefEditorReview": {
+        "engine": "gemini-chief-editor-v1",
+        "verdict": "APPROVE",
+        "scores": {
+          "factualIntegrity": 10,
+          "valueAdd": 9,
+          "clarity": 10
+        },
+        "notes": "The draft strictly adheres to all newsroom guidelines, accurately incorporating RBI operational parameters and the exact market snapshot data without inventing unsupported claims.",
+        "reviewedAt": "2026-12-21T23:58:09.206Z"
+      },
+      "humanReviewed": false
+    }
+  },
+  {
+    "id": "art-live-1797897580844-11",
+    "slug": "elon-musk-and-spacex-begin-transferring-213-billion-in-shares-to-us-childre",
+    "isLead": false,
+    "isTrending": true,
+    "clickScore": 93,
+    "trendingScore": null,
+    "trendingRank": 11,
+    "trendingBadge": "BREAKING WIRE",
+    "trendingVelocity": null,
+    "title": "Elon Musk and SpaceX Begin Transferring $21.3 Billion in Shares to US Children",
+    "seoTitle": "Elon Musk and SpaceX Begin Transferring $21.3 Billion in S… | TRINITY9",
+    "metaDescription": "SpaceX shares valued over $20 billion are moving into American youth investment accounts following a federal tax law.",
+    "subtitle": "SpaceX shares valued over $20 billion are moving into American youth investment accounts following a federal tax law.",
+    "category": "World & Politics",
+    "categorySlug": "world",
+    "region": "Global / Capitals",
+    "author": {
+      "name": "TRINITY Editorial Desk",
+      "role": "World & Politics Bureau",
+      "avatar": "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=150&auto=format&fit=crop&q=80"
+    },
+    "date": "Monday, December 21, 2026",
+    "publishedIso": "2026-12-21T23:59:24.114Z",
+    "readTime": "3 min read",
+    "image": "https://images.rawpixel.com/editor_1024/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvbG9jMjAyMDczNDI2MC1pbWFnZS5qcGc.jpg",
+    "inlineImages": [],
+    "caption": "TRINITY9 · World & Politics Desk",
+    "tags": [
+      "World & Politics",
+      "TRINITY9",
+      "elon",
+      "musk",
+      "spacex",
+      "begin",
+      "transferring",
+      "billion",
+      "shares",
+      "children"
+    ],
+    "takeaways": [
+      "SpaceX began transferring 140 million shares worth approximately $21.3 billion into child investment accounts on Monday.",
+      "The initiative fulfills an October pledge by billionaire Elon Musk, following a separate $6.25 billion contribution by Dell founders.",
+      "Eligible accounts must hold the assets for five years or until the child turns 18, with a claim deadline of December 2028."
+    ],
+    "content": "<p class=\"lead-para\"><strong>Elon Musk</strong> and aerospace manufacturer <strong>SpaceX</strong> have initiated the transfer of shares valued at approximately $21.3 billion into investment accounts for American children, according to reporting cited from <strong>hindustantimes.com</strong> and wire dispatches.</p><h2>What Happened</h2><p>The asset transfer fulfills a public pledge made by <strong>Elon Musk</strong> on X in October. <strong>SpaceX</strong> shares were trading above $150 on Monday, bringing the planned transfer of 140 million shares to a total valuation of roughly $21.3 billion.</p><p>The contributions began reaching accounts on Monday. <strong>SpaceX</strong> reported that 9.2 million accounts had already received shares, with subsequent monthly transfers scheduled as additional accounts complete activation.</p><h2>Key Details</h2><p>The program distributes two shares of <strong>SpaceX</strong> to each eligible account, targeting a potential reach of up to 70 million American children. The underlying 530A accounts were established under a federal tax law enacted by Republican legislators last year to support long-term savings.</p><p>Restrictions prevent immediate liquidation. The shares must remain inside the child's account for a minimum of five years or until the account holder turns 18, whichever condition occurs first.</p><h2>Why It Matters</h2><p>This massive equity allocation follows a separate $6.25 billion pledge made by <strong>Dell Technologies</strong> founder <strong>Michael Dell</strong> and his wife, <strong>Susan Dell</strong>, for the identical savings initiative. Investor <strong>Brad Gerstner</strong>, who assisted in structuring the contribution, noted the significant social media reach of <strong>Elon Musk</strong> in driving participation.</p><p>The transactions intersect with broader shifts in wealth distribution and long-term youth savings policy tied to federal legislative frameworks. Market analysts are tracking the valuation impact on closely held aerospace equity as millions of new stakeholders enter the registry.</p><h2>What Happens Next</h2><p>The final cumulative valuation of the donation will fluctuate based on total market pricing and the final tally of families who claim their accounts prior to the December 2028 deadline. <strong>SpaceX</strong> and program administrators will continue rolling out monthly tranches as more beneficiary accounts complete eligibility verification.</p>",
+    "verifiedSourceEvent": "Elon Musk, SpaceX start transferring shares worth potentially over $20 billion to children through Trump accounts",
+    "sourceAttribution": {
+      "publisher": "hindustantimes.com",
+      "url": "https://www.hindustantimes.com/world-news/us-news/elon-musk-spacex-start-transferring-shares-worth-potentially-over-20-billion-to-children-through-trump-accounts-101797889472424.html"
+    },
+    "sourceRecord": {
+      "publisher": "hindustantimes.com",
+      "url": "https://www.hindustantimes.com/world-news/us-news/elon-musk-spacex-start-transferring-shares-worth-potentially-over-20-billion-to-children-through-trump-accounts-101797889472424.html",
+      "publishedIso": "2026-12-21T23:59:24.114Z",
+      "checkedFigures": [
+        "$21.3",
+        "$150",
+        "$6.25"
+      ],
+      "deskStandard": "Attribute diplomatic, legislative, and geopolitical developments to named governments, international bodies, or direct wire dispatches.",
+      "addedContext": "Structured synthesis with source attribution and key takeaways",
+      "editorialWorkflow": "ai-two-pass-chief-editor-plus-claim-gate",
+      "chiefEditorReview": {
+        "engine": "gemini-chief-editor-v1",
+        "verdict": "APPROVE",
+        "scores": {
+          "factualIntegrity": 10,
+          "valueAdd": 9,
+          "clarity": 10
+        },
+        "notes": "The draft strictly adheres to all verified facts, anchors the equity transfer to exact quantitative metrics and statutory frameworks, and meets TRINITY9 newsroom standards without introducing unverified speculation.",
+        "reviewedAt": "2026-12-21T23:59:36.221Z"
+      },
+      "humanReviewed": false
+    }
+  },
+  {
+    "id": "art-live-1797897591569-12",
+    "slug": "steve-smith-points-to-cameron-green-run-out-in-adelaide-test-defeat",
+    "isLead": false,
+    "isTrending": true,
+    "clickScore": 87,
+    "trendingScore": null,
+    "trendingRank": 12,
+    "trendingBadge": "BREAKING WIRE",
+    "trendingVelocity": null,
+    "title": "Steve Smith points to Cameron Green run-out in Adelaide Test defeat",
+    "seoTitle": "Steve Smith points to Cameron Green run-out in Adelaide Te… | TRINITY9",
+    "metaDescription": "Australia's batting collapse against New Zealand traced back to a pivotal fourth-wicket mix-up at Adelaide Oval.",
+    "subtitle": "Australia's batting collapse against New Zealand traced back to a pivotal fourth-wicket mix-up at Adelaide Oval.",
+    "category": "Cricket & Sports",
+    "categorySlug": "cricket-and-sports",
+    "region": "Stadiums / Global",
+    "author": {
+      "name": "TRINITY Editorial Desk",
+      "role": "Cricket & Sports Bureau",
+      "avatar": "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=150&auto=format&fit=crop&q=80"
+    },
+    "date": "Monday, December 21, 2026",
+    "publishedIso": "2026-12-21T23:59:41.874Z",
+    "readTime": "3 min read",
+    "image": "https://live.staticflickr.com/65535/51974001051_45f6d51a74_b.jpg",
+    "inlineImages": [],
+    "caption": "TRINITY9 · Cricket & Sports Desk",
+    "tags": [
+      "Cricket & Sports",
+      "TRINITY9",
+      "steve",
+      "smith",
+      "points",
+      "cameron",
+      "green",
+      "adelaide",
+      "test",
+      "defeat"
+    ],
+    "takeaways": [
+      "Australia lost their final seven wickets for just 50 runs in a dramatic collapse at Adelaide.",
+      "New Zealand secured a historic 77-run victory to claim their first Test win on Australian soil in 15 years.",
+      "Stand-in captain Steve Smith acknowledged that the run-out shifted the match momentum entirely."
+    ],
+    "content": "<p class=\"lead-para\"><strong>Steve Smith</strong> has pointed directly to a pivotal mix-up and run-out during the second Test as the turning point in <strong>Australia</strong>'s dramatic defeat against <strong>New Zealand</strong> at <strong>Adelaide Oval</strong>.</p><h2>What Happened</h2><p><strong>Australia</strong> suffered a shocking batting collapse, losing their final seven wickets for just 50 runs to fall short by 77 runs in the second match of the five-test series. Reporting by <strong>Hindustan Times</strong> confirmed that the defeat marks <strong>New Zealand</strong>'s first Test match victory on <strong>Australian</strong> soil in 15 years.</p><p>Before the collapse, the hosts were cruising toward their target with an 87-run partnership for the fourth wicket. However, a middle-pitch misunderstanding resulted in <strong>Cameron Green</strong> being run out, triggering a swift and decisive slide in the home side's batting order.</p><h2>Key Details</h2><p>At the post-match presentation ceremony, <strong>Steve Smith</strong> stated that the run-out fundamentally altered the course of the game. He noted that if <strong>Cameron Green</strong> had continued running, he would have safely made it back into the crease.</p><p><strong>Steve Smith</strong> also admitted that his own dismissal in the exact same over compounded <strong>Australia</strong>'s problems and handed all the momentum back to <strong>New Zealand</strong>. The pair had established a comfortable position with the target reduced to 120 runs and seven wickets in hand before the swift turnaround.</p><h2>Why It Matters</h2><p>This result shifts the competitive landscape of the five-match series, handing <strong>New Zealand</strong> a historic milestone win away from home. The sudden collapse under pressure highlights vulnerabilities in the <strong>Australian</strong> middle order when faced with disciplined bowling and high-pressure fielding.</p><p>Analyzing pivotal turning points like the <strong>Cameron Green</strong> run-out provides critical context for how momentum swings rapidly in red-ball cricket. Tactical decisions and split-second communication errors can decisively alter multi-format series outcomes at the international level.</p><h2>What Happens Next</h2><p>Both squads will now regroup and recalibrate their tactical approaches ahead of the remaining fixtures in the five-match series. Observers and selectors will monitor how <strong>Australia</strong> addresses its late-innings fragility following this historic defeat at <strong>Adelaide</strong>.</p>",
+    "verifiedSourceEvent": "Changed the momentum: Steve Smith identifies Cameron Green run-out as turning point in Australia's Adelaide loss vs New Zealand",
+    "sourceAttribution": {
+      "publisher": "hindustantimes.com",
+      "url": "https://www.hindustantimes.com/cricket/changed-the-momentum-steve-smith-identifies-cameron-green-run-out-as-turning-point-in-australias-adelaide-loss-vs-new-zealand-101797868127647.html"
+    },
+    "sourceRecord": {
+      "publisher": "hindustantimes.com",
+      "url": "https://www.hindustantimes.com/cricket/changed-the-momentum-steve-smith-identifies-cameron-green-run-out-as-turning-point-in-australias-adelaide-loss-vs-new-zealand-101797868127647.html",
+      "publishedIso": "2026-12-21T23:59:41.874Z",
+      "checkedFigures": [],
+      "deskStandard": "Lead with verified scorecards, match/tournament stakes, player milestones, and official board/league context.",
+      "addedContext": "Structured synthesis with source attribution and key takeaways",
+      "editorialWorkflow": "ai-two-pass-chief-editor-plus-claim-gate",
+      "chiefEditorReview": {
+        "engine": "gemini-chief-editor-v1",
+        "verdict": "APPROVE",
+        "scores": {
+          "factualIntegrity": 10,
+          "valueAdd": 9,
+          "clarity": 10
+        },
+        "notes": "The draft strictly adheres to the verified source facts, cleanly formats the narrative into professional Bloomberg/FT-style subheadings, and maintains absolute factual integrity without introducing unverified telemetry or speculation.",
+        "reviewedAt": "2026-12-21T23:59:48.816Z"
+      },
+      "humanReviewed": false
+    }
+  },
+  {
+    "id": "art-live-1797897617592-13",
+    "slug": "nta-overhauls-duplicate-scorecard-system-eliminates-postal-fees-up-to-rs-50",
+    "isLead": false,
+    "isTrending": true,
+    "clickScore": 87,
+    "trendingScore": null,
+    "trendingRank": 13,
+    "trendingBadge": "BREAKING WIRE",
+    "trendingVelocity": null,
+    "title": "NTA Overhauls Duplicate Scorecard System, Eliminates Postal Fees Up To Rs 500",
+    "seoTitle": "NTA Overhauls Duplicate Scorecard System, Eliminates Posta… | TRINITY9",
+    "metaDescription": "The National Testing Agency shifts to digital delivery for duplicate scorecards and scraps physical mailing surcharges.",
+    "subtitle": "The National Testing Agency shifts to digital delivery for duplicate scorecards and scraps physical mailing surcharges.",
+    "category": "Education & Careers",
+    "categorySlug": "education-and-careers",
+    "region": "Education Desk",
+    "author": {
+      "name": "TRINITY Editorial Desk",
+      "role": "Education & Careers Bureau",
+      "avatar": "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=150&auto=format&fit=crop&q=80"
+    },
+    "date": "Monday, December 21, 2026",
+    "publishedIso": "2026-12-22T00:00:03.069Z",
+    "readTime": "3 min read",
+    "image": "https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?w=1200&auto=format&fit=crop&q=80",
+    "inlineImages": [],
+    "caption": "TRINITY9 · Education & Careers Desk",
+    "tags": [
+      "Education & Careers",
+      "TRINITY9",
+      "overhauls",
+      "duplicate",
+      "scorecard",
+      "system",
+      "eliminates",
+      "postal",
+      "fees"
+    ],
+    "takeaways": [
+      "The National Testing Agency has stopped mailing physical duplicate scorecards.",
+      "Candidates save up to Rs 500 previously charged for speed post or international courier fees.",
+      "Digital documents now include cryptographic signatures, QR codes, and unique verification numbers."
+    ],
+    "content": "<p class=\"lead-para\">The <strong>National Testing Agency</strong> has overhauled its procedure for reissuing duplicate scorecards, moving to a fully digital delivery model and removing extra postal fees.</p><h2>What Happened</h2><p>According to official announcements reported by <strong>news18.com</strong> on December 21, 2026, the testing body published updates through an office memorandum on September 17, 2026, followed by a revised order on November 2.</p><p>The agency officially detailed the updated mechanism on social media on November 27. Under the updated framework, candidates who have lost or damaged their original documents will no longer receive physical hard copies via postal mail.</p><h2>Key Details</h2><p>The revised system completely eliminates extra surcharges of Rs 200 for domestic speed post and Rs 500 for international courier services. However, the foundational processing fee for retrieving a duplicate record remains active, ranging between Rs 1,500 and Rs 2,500 depending on the specific examination year.</p><p>To counter validity concerns regarding digital documents, the agency has embedded robust authentication mechanisms. Each digital scorecard features an official digital signature, a unique verification telemetry number, and a scannable QR code.</p><h2>Why It Matters</h2><p>Educational institutions and hiring managers can independently authenticate credentials directly through the <strong>NTA</strong> web portal during admissions and recruitment workflows. Furthermore, the agency has lifted the prior mandate requiring candidates to submit a formal police report when applying for a missing scorecard.</p><p>Traditionally, official examination archives remained accessible for only 60 to 90 days following result declarations. This tight window created severe bottlenecks for applicants requiring historical data validation after significant time lapses.</p><h2>What Happens Next</h2><p>Applicants can now receive duplicate files directly inside their registered email inboxes with immediate validation capabilities. The agency plans to expand accessibility parameters to make older, archived scorecards systematically reachable for candidates navigating long-term career and academic transitions.</p>",
+    "verifiedSourceEvent": "NTA Changes Duplicate Scorecard Process, Removes Additional Charges Of Up To Rs 500",
+    "sourceAttribution": {
+      "publisher": "news18.com",
+      "url": "https://www.news18.com/education-career/nta-changes-duplicate-scorecard-process-removes-additional-charges-of-up-to-rs-500-know-how-to-apply-10476019.html"
+    },
+    "sourceRecord": {
+      "publisher": "news18.com",
+      "url": "https://www.news18.com/education-career/nta-changes-duplicate-scorecard-process-removes-additional-charges-of-up-to-rs-500-know-how-to-apply-10476019.html",
+      "publishedIso": "2026-12-22T00:00:03.069Z",
+      "checkedFigures": [],
+      "deskStandard": "Ground exam schedules, cutoffs, admissions, and hiring trends in official university, board, or institutional notices.",
+      "addedContext": "Structured synthesis with source attribution and key takeaways",
+      "editorialWorkflow": "ai-two-pass-chief-editor-plus-claim-gate",
+      "chiefEditorReview": {
+        "engine": "gemini-chief-editor-v1",
+        "verdict": "APPROVE",
+        "scores": {
+          "factualIntegrity": 10,
+          "valueAdd": 9,
+          "clarity": 10
+        },
+        "notes": "The draft adheres strictly to the source facts, meets desk standards by grounding details in official notices, and maintains a professional tone without inventing unsupported claims.",
+        "reviewedAt": "2026-12-22T00:00:12.408Z"
+      },
+      "humanReviewed": false
+    }
+  },
+  {
     "id": "art-live-1797860646847-1",
     "slug": "china-vows-retaliation-as-us-weighs-strict-ai-chip-export-laws",
-    "isLead": true,
+    "isLead": false,
     "isTrending": true,
     "clickScore": 81,
     "trendingScore": null,

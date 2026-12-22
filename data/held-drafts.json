@@ -1,5 +1,33 @@
 [
   {
+    "title": "Aditya Birla SL Pension Fund Launches NPS Swasthya With ₹30 Lakh Cover",
+    "desk": "indian-markets",
+    "reason": "Claim figure(s) lack local entity-matched support in source/telemetry: ₹9429.67, ₹7654.64",
+    "sourceUrl": "https://www.livemint.com/money/personal-finance/aditya-birla-sl-pension-fund-launches-nps-swasthya-with-30-lakh-health-cover-eligibility-and-benefits-explained-11797871576054.html",
+    "heldAt": "2026-12-21T23:57:09.259Z"
+  },
+  {
+    "title": "NATO Deploys Anti-Drone Assets to Romania After Black Sea Attacks",
+    "desk": "global-trade",
+    "reason": "Thin body (173 words < 250 minimum)",
+    "sourceUrl": "https://www.msn.com/en-us/technology/aviation/nato-allies-deploy-anti-drone-assets-to-romania-as-black-sea-attacks-mount/ar-AA2k4coV",
+    "heldAt": "2026-12-21T23:57:49.685Z"
+  },
+  {
+    "title": "Anthropic Slips Below $2 Trillion Valuation After Nasdaq-100 Debut",
+    "desk": "banking-and-fintech",
+    "reason": "Chief Editor AI pass held story (The draft hallucinates a specific date (Monday, December 21, 2026) and treats Anthropic as a publicly traded stock with a $2 trillion valuation, whereas the source facts only mention the Nasdaq-100 debut and stock price movement without verifying a $2 trillion market cap or an IPO date.)",
+    "sourceUrl": "https://www.marketwatch.com/story/anthropics-stock-heads-for-worst-day-since-ipo-as-nasdaq-100-inclusion-fails-to-provide-a-lift-3a2d2f85?mod=mw_rss_topstories",
+    "heldAt": "2026-12-21T23:57:59.915Z"
+  },
+  {
+    "title": "Delhi EV Registrations Hit 1.08 Lakh in 2026, Surging 51.8%",
+    "desk": "auto",
+    "reason": "Held for 20+ word verbatim source copy (copyright safety)",
+    "sourceUrl": "https://www.news18.com/auto/delhis-ev-boom-1-08-lakh-electric-vehicles-registered-in-2026-sales-jump-51-8-supercharged-by-new-govt-policy-ws-lrt-10475046.html",
+    "heldAt": "2026-12-22T00:00:02.025Z"
+  },
+  {
     "title": "Why Everyone Sees Themselves in Artificial Intelligence",
     "desk": "ai-and-frontier-tech",
     "reason": "Chief Editor AI pass held story (The source material is an opinion/editorial essay lacking hard enterprise adoption metrics, hardware capex figures, or disclosed deal values required by our desk standards.)",
@@ -320,33 +348,5 @@
     "reason": "Claim figure(s) lack local entity-matched support in source/telemetry: 2.82%",
     "sourceUrl": "https://www.wsj.com/livecoverage/howard-lutnick-senate-hearing-nvidia-testimony/card/nvidia-shares-rally-as-senators-question-asia-sales-GzzY9Ep8WegvUA7Xg9L0",
     "heldAt": "2026-12-17T17:47:03.155Z"
-  },
-  {
-    "title": "Nvidia’s $211 Billion AI Bet Tests Cash-Strapped Neoclouds",
-    "desk": "indian-markets",
-    "reason": "Chief Editor AI pass held story (Desk standard violation: The draft lacks any structural anchoring to BSE/NSE moves, SEBI/RBI policy, INR benchmarks, or domestic Indian market flows as mandated by TRINITY9 desk guidelines.)",
-    "sourceUrl": "https://www.livemint.com/companies/news/up-to-211bn-of-nvidia-s-sales-next-year-rides-on-cash-strapped-neoclouds-how-far-will-it-go-to-save-them-11797509998021.html",
-    "heldAt": "2026-12-17T17:47:58.594Z"
-  },
-  {
-    "title": "Crypto Theft Surges to Record $10 Billion in 2026 as AI-Driven Exploits Rise",
-    "desk": "crypto-and-digital-assets",
-    "reason": "Claim figure(s) lack local entity-matched support in source/telemetry: $1.74",
-    "sourceUrl": "https://cointelegraph.com/news/crypto-theft-hits-record-10b-2026-ai-security-threats-chainalysis?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-    "heldAt": "2026-12-17T17:48:19.820Z"
-  },
-  {
-    "title": "Family Loans and Holiday Stress: A $2,000 Dilemma",
-    "desk": "banking-and-fintech",
-    "reason": "Chief Editor AI pass held story (The source material is an advice-column interpersonal dilemma, which violates our Banking & Global Fintech desk standard requiring bank filings, regulator notices, or verified payment/credit product announcements.)",
-    "sourceUrl": "https://www.marketwatch.com/story/i-can-afford-it-my-brother-asked-me-for-2-000-to-buy-his-children-christmas-gifts-do-i-say-yes-1b8d78e5?mod=mw_rss_topstories",
-    "heldAt": "2026-12-17T17:49:41.468Z"
-  },
-  {
-    "title": "ECB Raises Key Interest Rates by 25 Basis Points on Persistent Energy Shock",
-    "desk": "policy-and-ratecuts",
-    "reason": "Claim figure(s) lack local entity-matched support in source/telemetry: 1.1%, 1.4%",
-    "sourceUrl": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.mp261217~97b834c192.en.html",
-    "heldAt": "2026-12-17T17:50:30.826Z"
   }
 ]
