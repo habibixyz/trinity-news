@@ -23,7 +23,7 @@ import {
   findTickerBySymbol,
   findPerspectiveBySlugOrId
 } from './newsData.js';
-import { MarketService } from './marketService.js?v=39.9';
+import { MarketService } from './marketService.js?v=40.0';
 import { NewsScraperService } from './newsScraperService.js?v=39.9';
 import { GeminiArticleService } from './geminiArticleService.js';
 import { ChartService } from './chartService.js?v=38.4';
@@ -6500,7 +6500,8 @@ ${lt.flowNarrative ? `**Today's Global Market Context**: ${lt.flowNarrative}\n` 
 
     this.startTelemetryAutoRefresh();
     const data = this.state.liveTelemetry;
-    const isStale = !data?.updatedAt || !data?.defiFlows || (Date.now() - new Date(data.updatedAt).getTime() > 300_000);
+    const missingDataTables = !data?.defiFlows || !Array.isArray(data?.etfs) || !data.etfs.length || !Array.isArray(data?.moneyFlows) || !data.moneyFlows.length;
+    const isStale = !data?.updatedAt || missingDataTables || (Date.now() - new Date(data.updatedAt).getTime() > 300_000);
     if (!skipFetch && (!data || isStale)) {
       this.loadLiveDashboardTelemetry(false);
     }

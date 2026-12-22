@@ -483,8 +483,10 @@ export class MarketService {
     const now = Date.now();
     const lt = this.latestTelemetry;
     const hasPulseFields = Boolean(lt?.updatedAt && lt?.stockFearGreed && lt?.cryptoFearGreed && lt?.nseFlows && lt?.defiFlows);
-    const cacheFresh = hasPulseFields && (now - new Date(lt.updatedAt).getTime()) < 300_000;
-    if (!force && (cacheFresh || (this._lastTelemetryFetchAt && (now - this._lastTelemetryFetchAt) < 300_000 && hasPulseFields))) {
+    const hasDashboardFields = Array.isArray(lt?.etfs) && lt.etfs.length > 0 && Array.isArray(lt?.moneyFlows) && lt.moneyFlows.length > 0 && Boolean(lt?.wealthBenchmarks?.history);
+    const hasCompleteFields = hasPulseFields && hasDashboardFields;
+    const cacheFresh = hasCompleteFields && (now - new Date(lt.updatedAt).getTime()) < 300_000;
+    if (!force && (cacheFresh || (this._lastTelemetryFetchAt && (now - this._lastTelemetryFetchAt) < 300_000 && hasCompleteFields))) {
       return lt;
     }
 
@@ -543,13 +545,18 @@ export class MarketService {
           ts: Date.now(),
           data: {
             updatedAt: data.updatedAt || null,
+            kpis: data.kpis || [],
             stockFearGreed: data.stockFearGreed || null,
             cryptoFearGreed: data.cryptoFearGreed || null,
             nseFlows: data.nseFlows || null,
             defiFlows: data.defiFlows || null,
             cryptoGlobal: data.cryptoGlobal || null,
             worldEquities: data.worldEquities || null,
+            moneyFlows: data.moneyFlows || [],
+            flowNarrative: data.flowNarrative || '',
+            etfs: data.etfs || [],
             centralBanks: data.centralBanks || [],
+            wealthBenchmarks: data.wealthBenchmarks || null,
             worldIndices: data.worldIndices || [],
             usEquities: data.usEquities || [],
             top100Equities: data.top100Equities || [],
@@ -566,12 +573,18 @@ export class MarketService {
     const prev = this.latestTelemetry || {};
     this.latestTelemetry = {
       ...data,
+      kpis: (Array.isArray(data.kpis) && data.kpis.length) ? data.kpis : (prev.kpis || []),
       stockFearGreed: data.stockFearGreed ?? prev.stockFearGreed ?? null,
       cryptoFearGreed: data.cryptoFearGreed ?? prev.cryptoFearGreed ?? null,
       nseFlows: data.nseFlows ?? prev.nseFlows ?? null,
       defiFlows: data.defiFlows ?? prev.defiFlows ?? null,
       cryptoGlobal: data.cryptoGlobal ?? prev.cryptoGlobal ?? null,
       worldEquities: data.worldEquities ?? prev.worldEquities ?? null,
+      moneyFlows: (Array.isArray(data.moneyFlows) && data.moneyFlows.length) ? data.moneyFlows : (prev.moneyFlows || []),
+      flowNarrative: data.flowNarrative || prev.flowNarrative || '',
+      etfs: (Array.isArray(data.etfs) && data.etfs.length) ? data.etfs : (prev.etfs || []),
+      centralBanks: (Array.isArray(data.centralBanks) && data.centralBanks.length) ? data.centralBanks : (prev.centralBanks || []),
+      wealthBenchmarks: data.wealthBenchmarks ?? prev.wealthBenchmarks ?? null,
       updatedAt: data.updatedAt ?? prev.updatedAt ?? null
     };
 
