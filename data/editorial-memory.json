@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-22T04:41:52.838Z",
-  "totalCycles": 20,
+  "updatedAt": "2026-12-22T13:07:13.787Z",
+  "totalCycles": 21,
   "globalLessons": [
     "Enforce a strict 250-word minimum floor at the pre-draft telemetry gate to eliminate thin-body article holds.",
     "Equity desk drafts must contain explicit financial data, multiples, or catalysts before clearing generation.",
@@ -37,30 +37,30 @@
   },
   "deskStats": {
     "trending": {
-      "approved": 26,
+      "approved": 27,
       "revised": 4,
-      "held": 6,
-      "scoreSamples": 36,
-      "avgFactual": 9.5,
-      "avgValueAdd": 8.64,
-      "avgClarity": 9.43,
+      "held": 7,
+      "scoreSamples": 38,
+      "avgFactual": 9.52,
+      "avgValueAdd": 8.66,
+      "avgClarity": 9.46,
       "recentHoldReasons": [
+        "Claim figure(s) lack local entity-matched support in source/telemetry: 60%",
         "Claim figure(s) lack local entity-matched support in source/telemetry: 4.979%",
         "Chief Editor AI pass held story (The source material is a consumer product hands-on review rather than a high-impact financial or corporate ",
         "Chief Editor AI pass held story (The source text is fundamentally anecdotal, relying on anonymous, unsourced claims without verifiable compa",
         "Chief Editor AI pass held story (This is a corporate press release/media scheduling announcement for tech conferences, lacking material fina",
-        "Thin body (192 words < 250 minimum)",
-        "Thin body (239 words < 250 minimum)"
+        "Thin body (192 words < 250 minimum)"
       ]
     },
     "ai-and-frontier-tech": {
-      "approved": 19,
+      "approved": 21,
       "revised": 8,
       "held": 13,
-      "scoreSamples": 40,
-      "avgFactual": 8.49,
-      "avgValueAdd": 7.32,
-      "avgClarity": 8.48,
+      "scoreSamples": 42,
+      "avgFactual": 8.56,
+      "avgValueAdd": 7.4,
+      "avgClarity": 8.56,
       "recentHoldReasons": [
         "Chief Editor AI pass held story (The source material is an opinion/editorial essay lacking hard enterprise adoption metrics, hardware capex ",
         "Chief Editor AI pass held story (The draft violates accumulated newsroom lessons by failing to anchor the political and regulatory event to ",
@@ -101,20 +101,20 @@
       ]
     },
     "indian-markets": {
-      "approved": 21,
+      "approved": 22,
       "revised": 6,
-      "held": 10,
-      "scoreSamples": 33,
-      "avgFactual": 9.41,
-      "avgValueAdd": 8.09,
-      "avgClarity": 9.26,
+      "held": 11,
+      "scoreSamples": 34,
+      "avgFactual": 9.43,
+      "avgValueAdd": 8.12,
+      "avgClarity": 9.28,
       "recentHoldReasons": [
+        "Disallowed personalized financial advice or guaranteed-return claim",
         "Claim figure(s) lack local entity-matched support in source/telemetry: 70%",
         "Claim figure(s) lack local entity-matched support in source/telemetry: ₹9429.67, ₹7654.64",
         "Chief Editor AI pass held story (The draft fails the strict desk standard requiring all Indian Markets & Dalal St desks to anchor stories di",
         "Claim figure(s) lack local entity-matched support in source/telemetry: ₹5000",
-        "Claim figure(s) lack local entity-matched support in source/telemetry: ₹350",
-        "Chief Editor AI pass held story (This is a real estate consumer dispute story from West Bengal, which completely violates the Indian Markets"
+        "Claim figure(s) lack local entity-matched support in source/telemetry: ₹350"
       ]
     },
     "crypto-and-digital-assets": {
@@ -274,16 +274,16 @@
   },
   "sourceStats": {
     "livemint.com": {
-      "approved": 46,
+      "approved": 47,
       "revised": 9,
-      "held": 14,
-      "lastSeenAt": "2026-12-22T04:41:52.838Z"
+      "held": 15,
+      "lastSeenAt": "2026-12-22T13:07:13.786Z"
     },
     "techcrunch.com": {
-      "approved": 19,
+      "approved": 21,
       "revised": 5,
       "held": 7,
-      "lastSeenAt": "2026-12-22T04:41:52.838Z"
+      "lastSeenAt": "2026-12-22T13:07:13.786Z"
     },
     "news18.com": {
       "approved": 21,
@@ -357,6 +357,12 @@
       "held": 3,
       "lastSeenAt": "2026-12-22T04:41:52.838Z"
     },
+    "rbi.org.in": {
+      "approved": 4,
+      "revised": 0,
+      "held": 1,
+      "lastSeenAt": "2026-12-22T13:07:13.786Z"
+    },
     "investing.com": {
       "approved": 0,
       "revised": 0,
@@ -386,12 +392,6 @@
       "revised": 1,
       "held": 2,
       "lastSeenAt": "2026-12-21T03:00:21.492Z"
-    },
-    "rbi.org.in": {
-      "approved": 3,
-      "revised": 0,
-      "held": 0,
-      "lastSeenAt": "2026-12-22T00:00:17.994Z"
     },
     "caranddriver.com": {
       "approved": 0,
@@ -461,6 +461,12 @@
     }
   },
   "recentRuns": [
+    {
+      "at": "2026-12-22T13:07:13.786Z",
+      "published": 4,
+      "revised": 0,
+      "held": 2
+    },
     {
       "at": "2026-12-22T04:41:52.838Z",
       "published": 7,

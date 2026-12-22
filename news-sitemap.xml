@@ -2,6 +2,50 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://www.trinity9.online/news/bank-nifty-forms-doji-after-high-volatility-session-key-levels-ahead.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-22T13:06:01.661Z</news:publication_date>
+      <news:title>Bank Nifty Forms Doji After High Volatility Session; Key Levels Ahead</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/google-deepmind-researcher-resigns-over-frontier-ai-pacing-concerns.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-21T18:13:37.000Z</news:publication_date>
+      <news:title>Google DeepMind Researcher Resigns Over Frontier AI Pacing Concerns</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/openai-unveils-gpt-ada-and-voyager-program-for-enterprise-partners.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-21T18:05:35.000Z</news:publication_date>
+      <news:title>OpenAI Unveils GPT-Ada and Voyager Program for Enterprise Partners</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/rbi-streamlines-control-functions-for-regulated-entities.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-22T15:35:00.000Z</news:publication_date>
+      <news:title>RBI Streamlines Control Functions for Regulated Entities</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://www.trinity9.online/news/nifty-it-drops-75-in-nine-sessions-as-mphasis-and-wipro-lead-sector-sell-of.html</loc>
     <news:news>
       <news:publication>
@@ -310,17 +354,6 @@
     </news:news>
   </url>
   <url>
-    <loc>https://www.trinity9.online/news/ethereum-wallets-target-quantum-safety-without-fund-moves-by-2027.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-20T09:05:00.000Z</news:publication_date>
-      <news:title>Ethereum Wallets Target Quantum Safety Without Fund Moves by 2027</news:title>
-    </news:news>
-  </url>
-  <url>
     <loc>https://www.trinity9.online/news/india-parliament-winter-session-opens-amid-economic-push-and-clashes.html</loc>
     <news:news>
       <news:publication>
@@ -450,50 +483,6 @@
       </news:publication>
       <news:publication_date>2026-12-20T14:00:00.000Z</news:publication_date>
       <news:title>UK Police Flaw in Crypto Crime Data Sparks Security Concerns</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/silver-enters-2027-consolidation-phase-after-64-crash-from-record-highs.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-20T11:18:40.716Z</news:publication_date>
-      <news:title>Silver Enters 2027 Consolidation Phase After 64% Crash from Record Highs</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/vedanta-aluminium-eyes-buyback-and-ftse-entry-ahead-of-key-board-meeting.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-20T11:18:40.715Z</news:publication_date>
-      <news:title>Vedanta Aluminium Eyes Buyback and FTSE Entry Ahead of Key Board Meeting</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/delhi-court-rules-bikanervala-cannot-monopolize-bikaner-trademark.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-20T11:19:12.344Z</news:publication_date>
-      <news:title>Delhi Court Rules Bikanervala Cannot Monopolize &apos;Bikaner&apos; Trademark</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/korean-older-investors-hit-hard-by-crypto-slump-and-retirement-anxiety.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-20T07:43:00.000Z</news:publication_date>
-      <news:title>Korean Older Investors Hit Hard By Crypto Slump And Retirement Anxiety</news:title>
     </news:news>
   </url>
 </urlset>

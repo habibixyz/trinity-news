@@ -1,5 +1,19 @@
 [
   {
+    "title": "Angel One Shares Fall 5% on Reported Promoter Stake Sale Plan Up to ₹1,400 Crore",
+    "desk": "trending",
+    "reason": "Claim figure(s) lack local entity-matched support in source/telemetry: 60%",
+    "sourceUrl": "https://www.livemint.com/market/stock-market-news/angel-one-shares-fall-5-on-reported-promoter-stake-sale-plan-worth-up-to-rs-1-400-crore-stock-jumps-over-60-in-2026-11797940088485.html",
+    "heldAt": "2026-12-22T13:06:07.994Z"
+  },
+  {
+    "title": "RBI State Debt Auction Sees Assam and Bihar Raise Over ₹5,000 Crore",
+    "desk": "indian-markets",
+    "reason": "Disallowed personalized financial advice or guaranteed-return claim",
+    "sourceUrl": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64237",
+    "heldAt": "2026-12-22T13:06:52.722Z"
+  },
+  {
     "title": "Traya Secures ₹500 Crore Funding from Verlinvest at ₹3,200 Crore Valuation",
     "desk": "indian-markets",
     "reason": "Claim figure(s) lack local entity-matched support in source/telemetry: 70%",
@@ -334,19 +348,5 @@
     "reason": "Chief Editor AI pass held story (The source filing lacks any financial data, earnings metrics, valuation multiples, broker notes, or specific equity catalysts, violating core newsroom desks standards for equity reporting.)",
     "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1716621/000143774926040178/0001437749-26-040178-index.htm",
     "heldAt": "2026-12-17T21:36:42.510Z"
-  },
-  {
-    "title": "ECB Raises Key Interest Rates by 25 Basis Points Amid Persistent Energy Shock",
-    "desk": "policy-and-ratecuts",
-    "reason": "Claim figure(s) lack local entity-matched support in source/telemetry: 1.1%, 1.4%",
-    "sourceUrl": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.mp261217~97b834c192.en.html",
-    "heldAt": "2026-12-17T21:39:42.643Z"
-  },
-  {
-    "title": "S&P 500 and Nasdaq Jump 2% as Chip Stocks Extend Strong Rally",
-    "desk": "stocks-and-equities",
-    "reason": "Chief Editor AI pass held story (The draft misses desk requirements regarding explicit broker notes, ticker contexts, and specific EPS/revenue earnings drivers, relying on a generic market roundup.)",
-    "sourceUrl": "https://www.msn.com/en-ca/news/other/s-p-500-nasdaq-jump-2-as-chips-extend-rally-lutnick-testimony-in-focus/ar-AA2jNF6n",
-    "heldAt": "2026-12-17T17:46:54.566Z"
   }
 ]

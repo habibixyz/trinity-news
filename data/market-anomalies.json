@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22T04:40:29.427Z",
+  "updatedAt": "2026-12-22T13:05:51.810Z",
   "count": 3,
   "anomalies": [
     {
@@ -13,7 +13,7 @@
       "priceFormatted": "$217.56",
       "severity": "MODERATE",
       "note": "Toyota Motor Corporation (NYSE) moved +5.48%",
-      "detectedAt": "2026-12-22T04:40:29.427Z"
+      "detectedAt": "2026-12-22T13:05:51.810Z"
     },
     {
       "symbol": "SHOP",
@@ -26,7 +26,7 @@
       "priceFormatted": "$173.65",
       "severity": "MODERATE",
       "note": "Shopify Inc. (NASDAQ) moved +4.79%",
-      "detectedAt": "2026-12-22T04:40:29.427Z"
+      "detectedAt": "2026-12-22T13:05:51.810Z"
     },
     {
       "symbol": "ANT",
@@ -39,7 +39,7 @@
       "priceFormatted": "$148.5",
       "severity": "MODERATE",
       "note": "Anthropic, PBC (NASDAQ) moved -4.24%",
-      "detectedAt": "2026-12-22T04:40:29.427Z"
+      "detectedAt": "2026-12-22T13:05:51.810Z"
     }
   ]
 }
