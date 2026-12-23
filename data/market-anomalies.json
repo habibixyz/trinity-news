@@ -1,20 +1,7 @@
 {
-  "updatedAt": "2026-12-23T03:52:24.037Z",
+  "updatedAt": "2026-12-23T12:49:38.826Z",
   "count": 11,
   "anomalies": [
-    {
-      "symbol": "MRVL",
-      "name": "Marvell Technology, Inc.",
-      "assetClass": "Equity",
-      "deskSlug": "stocks-and-equities",
-      "direction": "DROP",
-      "changePct": -7.64,
-      "changeFormatted": "-7.64%",
-      "priceFormatted": "$161.53",
-      "severity": "MODERATE",
-      "note": "Marvell Technology, Inc. (NASDAQ) moved -7.64%",
-      "detectedAt": "2026-12-23T03:52:24.037Z"
-    },
     {
       "symbol": "ANT",
       "name": "Anthropic, PBC",
@@ -26,7 +13,7 @@
       "priceFormatted": "$137.85",
       "severity": "MODERATE",
       "note": "Anthropic, PBC (NASDAQ) moved -7.17%",
-      "detectedAt": "2026-12-23T03:52:24.037Z"
+      "detectedAt": "2026-12-23T12:49:38.826Z"
     },
     {
       "symbol": "KLAC",
@@ -39,7 +26,7 @@
       "priceFormatted": "$138.4",
       "severity": "MODERATE",
       "note": "KLA Corporation (NASDAQ) moved -5.88%",
-      "detectedAt": "2026-12-23T03:52:24.037Z"
+      "detectedAt": "2026-12-23T12:49:38.826Z"
     },
     {
       "symbol": "AMD",
@@ -52,7 +39,7 @@
       "priceFormatted": "$475.64",
       "severity": "MODERATE",
       "note": "Advanced Micro Devices, Inc. (NASDAQ) moved -5.80%",
-      "detectedAt": "2026-12-23T03:52:24.037Z"
+      "detectedAt": "2026-12-23T12:49:38.826Z"
     },
     {
       "symbol": "LRCX",
@@ -65,7 +52,7 @@
       "priceFormatted": "$180.08",
       "severity": "MODERATE",
       "note": "Lam Research Corporation (NASDAQ) moved -5.78%",
-      "detectedAt": "2026-12-23T03:52:24.037Z"
+      "detectedAt": "2026-12-23T12:49:38.826Z"
     },
     {
       "symbol": "AMAT",
@@ -78,7 +65,7 @@
       "priceFormatted": "$299.94",
       "severity": "MODERATE",
       "note": "Applied Materials, Inc. (NASDAQ) moved -5.60%",
-      "detectedAt": "2026-12-23T03:52:24.037Z"
+      "detectedAt": "2026-12-23T12:49:38.826Z"
     },
     {
       "symbol": "ARM",
@@ -91,7 +78,7 @@
       "priceFormatted": "$187.13",
       "severity": "MODERATE",
       "note": "Arm Holdings plc (NASDAQ) moved -5.11%",
-      "detectedAt": "2026-12-23T03:52:24.037Z"
+      "detectedAt": "2026-12-23T12:49:38.826Z"
     },
     {
       "symbol": "NVDA",
@@ -104,7 +91,7 @@
       "priceFormatted": "$134.93",
       "severity": "MODERATE",
       "note": "NVIDIA Corporation (NASDAQ) moved -4.60%",
-      "detectedAt": "2026-12-23T03:52:24.037Z"
+      "detectedAt": "2026-12-23T12:49:38.826Z"
     },
     {
       "symbol": "SKHY",
@@ -117,7 +104,7 @@
       "priceFormatted": "$125.34",
       "severity": "MODERATE",
       "note": "SK hynix Inc. (NASDAQ) moved -4.59%",
-      "detectedAt": "2026-12-23T03:52:24.037Z"
+      "detectedAt": "2026-12-23T12:49:38.826Z"
     },
     {
       "symbol": "ASML",
@@ -130,7 +117,20 @@
       "priceFormatted": "$1350",
       "severity": "MODERATE",
       "note": "ASML Holding N.V. (NASDAQ) moved -4.16%",
-      "detectedAt": "2026-12-23T03:52:24.037Z"
+      "detectedAt": "2026-12-23T12:49:38.826Z"
+    },
+    {
+      "symbol": "WTI",
+      "name": "WTI Crude Oil",
+      "assetClass": "Commodity",
+      "deskSlug": "energy-and-commodities",
+      "direction": "DROP",
+      "changePct": -2.68,
+      "changeFormatted": "-2.68%",
+      "priceFormatted": "$82.08",
+      "severity": "MODERATE",
+      "note": "WTI Crude Oil moved -2.68%",
+      "detectedAt": "2026-12-23T12:49:38.826Z"
     },
     {
       "symbol": "^HSI",
@@ -138,12 +138,12 @@
       "assetClass": "Index",
       "deskSlug": "stocks-and-equities",
       "direction": "SURGE",
-      "changePct": 2.13,
-      "changeFormatted": "+2.13%",
-      "priceFormatted": "22,703.99",
+      "changePct": 1.63,
+      "changeFormatted": "+1.63%",
+      "priceFormatted": "22,593.49",
       "severity": "MODERATE",
-      "note": "Hang Seng benchmark swung +2.13%",
-      "detectedAt": "2026-12-23T03:52:24.037Z"
+      "note": "Hang Seng benchmark swung +1.63%",
+      "detectedAt": "2026-12-23T12:49:38.826Z"
     }
   ]
 }

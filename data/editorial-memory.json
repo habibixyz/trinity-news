@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-23T03:53:45.229Z",
-  "totalCycles": 23,
+  "updatedAt": "2026-12-23T12:50:55.401Z",
+  "totalCycles": 24,
   "globalLessons": [
     "Equity desk drafts must contain explicit financial data, multiples, or catalysts before clearing generation.",
     "Every draft must explicitly anchor macro or political events to quantitative supply-chain, valuation, or transactional metrics to pass gating.",
@@ -40,13 +40,13 @@
   },
   "deskStats": {
     "trending": {
-      "approved": 29,
+      "approved": 30,
       "revised": 4,
       "held": 8,
-      "scoreSamples": 41,
-      "avgFactual": 9.55,
-      "avgValueAdd": 8.73,
-      "avgClarity": 9.49,
+      "scoreSamples": 42,
+      "avgFactual": 9.56,
+      "avgValueAdd": 8.76,
+      "avgClarity": 9.5,
       "recentHoldReasons": [
         "Claim figure(s) lack local entity-matched support in source/telemetry: $999",
         "Claim figure(s) lack local entity-matched support in source/telemetry: 60%",
@@ -57,7 +57,7 @@
       ]
     },
     "ai-and-frontier-tech": {
-      "approved": 23,
+      "approved": 24,
       "revised": 8,
       "held": 14,
       "scoreSamples": 45,
@@ -279,10 +279,10 @@
   },
   "sourceStats": {
     "livemint.com": {
-      "approved": 49,
+      "approved": 50,
       "revised": 9,
       "held": 18,
-      "lastSeenAt": "2026-12-23T03:53:45.229Z"
+      "lastSeenAt": "2026-12-23T12:50:55.400Z"
     },
     "techcrunch.com": {
       "approved": 23,
@@ -303,10 +303,10 @@
       "lastSeenAt": "2026-12-23T03:53:45.229Z"
     },
     "bbc.co.uk": {
-      "approved": 4,
+      "approved": 5,
       "revised": 6,
       "held": 4,
-      "lastSeenAt": "2026-12-23T03:53:45.229Z"
+      "lastSeenAt": "2026-12-23T12:50:55.400Z"
     },
     "decrypt.co": {
       "approved": 9,
@@ -478,6 +478,12 @@
     }
   },
   "recentRuns": [
+    {
+      "at": "2026-12-23T12:50:55.401Z",
+      "published": 2,
+      "revised": 0,
+      "held": 0
+    },
     {
       "at": "2026-12-23T03:53:45.229Z",
       "published": 4,
