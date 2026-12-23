@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-23T12:50:55.401Z",
-  "totalCycles": 24,
+  "updatedAt": "2026-12-23T22:23:42.400Z",
+  "totalCycles": 25,
   "globalLessons": [
     "Equity desk drafts must contain explicit financial data, multiples, or catalysts before clearing generation.",
     "Every draft must explicitly anchor macro or political events to quantitative supply-chain, valuation, or transactional metrics to pass gating.",
@@ -40,13 +40,13 @@
   },
   "deskStats": {
     "trending": {
-      "approved": 30,
+      "approved": 32,
       "revised": 4,
       "held": 8,
-      "scoreSamples": 42,
-      "avgFactual": 9.56,
-      "avgValueAdd": 8.76,
-      "avgClarity": 9.5,
+      "scoreSamples": 44,
+      "avgFactual": 9.58,
+      "avgValueAdd": 8.82,
+      "avgClarity": 9.52,
       "recentHoldReasons": [
         "Claim figure(s) lack local entity-matched support in source/telemetry: $999",
         "Claim figure(s) lack local entity-matched support in source/telemetry: 60%",
@@ -57,13 +57,13 @@
       ]
     },
     "ai-and-frontier-tech": {
-      "approved": 24,
+      "approved": 26,
       "revised": 8,
       "held": 14,
-      "scoreSamples": 45,
-      "avgFactual": 8.65,
-      "avgValueAdd": 7.51,
-      "avgClarity": 8.65,
+      "scoreSamples": 47,
+      "avgFactual": 8.71,
+      "avgValueAdd": 7.57,
+      "avgClarity": 8.71,
       "recentHoldReasons": [
         "Thin body (225 words < 250 minimum)",
         "Chief Editor AI pass held story (The source material is an opinion/editorial essay lacking hard enterprise adoption metrics, hardware capex ",
@@ -104,13 +104,13 @@
       ]
     },
     "indian-markets": {
-      "approved": 23,
-      "revised": 6,
+      "approved": 24,
+      "revised": 7,
       "held": 14,
-      "scoreSamples": 38,
+      "scoreSamples": 40,
       "avgFactual": 9.47,
-      "avgValueAdd": 8.07,
-      "avgClarity": 9.3,
+      "avgValueAdd": 8.11,
+      "avgClarity": 9.31,
       "recentHoldReasons": [
         "Chief Editor AI pass held story (The draft violates desk standards by failing to anchor an international technology report to BSE/NSE moves,",
         "Claim figure(s) lack local entity-matched support in source/telemetry: 37.63%, 37%",
@@ -121,7 +121,7 @@
       ]
     },
     "crypto-and-digital-assets": {
-      "approved": 26,
+      "approved": 28,
       "revised": 2,
       "held": 1,
       "scoreSamples": 25,
@@ -279,16 +279,16 @@
   },
   "sourceStats": {
     "livemint.com": {
-      "approved": 50,
-      "revised": 9,
+      "approved": 52,
+      "revised": 10,
       "held": 18,
-      "lastSeenAt": "2026-12-23T12:50:55.400Z"
+      "lastSeenAt": "2026-12-23T22:23:42.400Z"
     },
     "techcrunch.com": {
-      "approved": 23,
+      "approved": 24,
       "revised": 5,
       "held": 9,
-      "lastSeenAt": "2026-12-23T03:53:45.229Z"
+      "lastSeenAt": "2026-12-23T22:23:42.400Z"
     },
     "news18.com": {
       "approved": 23,
@@ -309,22 +309,22 @@
       "lastSeenAt": "2026-12-23T12:50:55.400Z"
     },
     "decrypt.co": {
-      "approved": 9,
+      "approved": 11,
       "revised": 1,
       "held": 0,
-      "lastSeenAt": "2026-12-22T00:00:17.994Z"
+      "lastSeenAt": "2026-12-23T22:23:42.400Z"
+    },
+    "arstechnica.com": {
+      "approved": 9,
+      "revised": 1,
+      "held": 1,
+      "lastSeenAt": "2026-12-23T22:23:42.400Z"
     },
     "hindustantimes.com": {
       "approved": 9,
       "revised": 0,
       "held": 1,
       "lastSeenAt": "2026-12-22T22:40:24.482Z"
-    },
-    "arstechnica.com": {
-      "approved": 7,
-      "revised": 1,
-      "held": 1,
-      "lastSeenAt": "2026-12-22T04:41:52.837Z"
     },
     "theverge.com": {
       "approved": 1,
@@ -478,6 +478,12 @@
     }
   },
   "recentRuns": [
+    {
+      "at": "2026-12-23T22:23:42.400Z",
+      "published": 8,
+      "revised": 1,
+      "held": 0
+    },
     {
       "at": "2026-12-23T12:50:55.401Z",
       "published": 2,

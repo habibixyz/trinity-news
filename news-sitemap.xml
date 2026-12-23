@@ -2,6 +2,94 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://www.trinity9.online/news/mufg-sees-us-two-year-treasury-yield-dropping-to-375-by-2027.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-23T22:22:49.143Z</news:publication_date>
+      <news:title>MUFG Sees US Two-Year Treasury Yield Dropping to 3.75% by 2027</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/tesla-delivers-first-steering-wheel-free-cybercab-to-private-customer.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-23T19:27:01.000Z</news:publication_date>
+      <news:title>Tesla Delivers First Steering-Wheel-Free Cybercab to Private Customer</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/chip-crunch-projected-for-2027-as-trade-war-warnings-mount.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-23T17:22:03.000Z</news:publication_date>
+      <news:title>Chip Crunch Projected for 2027 as Trade War Warnings Mount</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/uk-employment-tribunals-swamped-by-ai-generated-legal-filings.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-23T18:30:32.000Z</news:publication_date>
+      <news:title>UK Employment Tribunals Swamped By AI-Generated Legal Filings</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/hyundai-india-arm-secures-408-acres-in-telangana-for-rd-expansion.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-23T22:23:12.701Z</news:publication_date>
+      <news:title>Hyundai India Arm Secures 408 Acres in Telangana for R&amp;D Expansion</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/tvs-motor-streamlines-norton-leadership-with-ducati-veteran.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-23T22:23:12.702Z</news:publication_date>
+      <news:title>TVS Motor Streamlines Norton Leadership With Ducati Veteran</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/ethereums-lean-2026-shift-tackles-quantum-and-ai-threats.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-23T21:01:03.000Z</news:publication_date>
+      <news:title>Ethereum&apos;s &apos;Lean&apos; 2026 Shift Tackles Quantum And AI Threats</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/bitcoin-faces-tough-2026-war-fed-hikes-and-quantum-risk.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-23T20:01:02.000Z</news:publication_date>
+      <news:title>Bitcoin Faces Tough 2026: War, Fed Hikes, and Quantum Risk</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://www.trinity9.online/news/shalimar-paints-denies-ed-rumors-stock-rallies-following-new-export-wins.html</loc>
     <news:news>
       <news:publication>
@@ -189,28 +277,6 @@
     </news:news>
   </url>
   <url>
-    <loc>https://www.trinity9.online/news/google-deepmind-researcher-resigns-over-frontier-ai-pacing-concerns.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-21T18:13:37.000Z</news:publication_date>
-      <news:title>Google DeepMind Researcher Resigns Over Frontier AI Pacing Concerns</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/openai-unveils-gpt-ada-and-voyager-program-for-enterprise-partners.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-21T18:05:35.000Z</news:publication_date>
-      <news:title>OpenAI Unveils GPT-Ada and Voyager Program for Enterprise Partners</news:title>
-    </news:news>
-  </url>
-  <url>
     <loc>https://www.trinity9.online/news/rbi-streamlines-control-functions-for-regulated-entities.html</loc>
     <news:news>
       <news:publication>
@@ -244,39 +310,6 @@
     </news:news>
   </url>
   <url>
-    <loc>https://www.trinity9.online/news/robots-take-over-utility-scale-solar-construction-amid-labor-crunch.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-21T20:29:59.000Z</news:publication_date>
-      <news:title>Robots Take Over Utility-Scale Solar Construction Amid Labor Crunch</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/anthropic-drops-version-56-of-sonnet-and-opus-models-with-new-3d-build-arti.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-21T19:30:00.000Z</news:publication_date>
-      <news:title>Anthropic Drops Version 5.6 of Sonnet and Opus Models With New 3D Build Artifacts</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/shopify-pushes-toward-52-week-high-on-ai-retail-momentum.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-21T19:39:27.000Z</news:publication_date>
-      <news:title>Shopify Pushes Toward 52-Week High on AI Retail Momentum</news:title>
-    </news:news>
-  </url>
-  <url>
     <loc>https://www.trinity9.online/news/pe-and-vc-firms-gear-up-for-billion-dollar-deals-as-exits-and-fundraising-s.html</loc>
     <news:news>
       <news:publication>
@@ -296,50 +329,6 @@
       </news:publication>
       <news:publication_date>2026-12-22T03:36:21.000Z</news:publication_date>
       <news:title>BitGo Wins $100M Ruling Against Galaxy Digital Over Failed Merger</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/strategy-triples-weekly-bitcoin-buy-to-683m-as-unrealized-deficit-touches-2.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-21T13:27:48.000Z</news:publication_date>
-      <news:title>Strategy Triples Weekly Bitcoin Buy to $68.3M as Unrealized Deficit Touches $25.9B</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/tom-lees-bitmine-hits-5-ethereum-supply-target.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-21T14:28:41.000Z</news:publication_date>
-      <news:title>Tom Lee&apos;s Bitmine Hits 5% Ethereum Supply Target</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/eff-releases-browser-extension-to-strip-ai-summaries-from-google-and-bing.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-21T22:11:56.000Z</news:publication_date>
-      <news:title>EFF Releases Browser Extension to Strip AI Summaries From Google and Bing</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/notre-dames-ai-ethics-push-collides-with-silicon-valleys-elite-mindset.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-21T21:08:03.000Z</news:publication_date>
-      <news:title>Notre Dame’s AI Ethics Push Collides With Silicon Valley’s Elite Mindset</news:title>
     </news:news>
   </url>
   <url>
@@ -365,17 +354,6 @@
     </news:news>
   </url>
   <url>
-    <loc>https://www.trinity9.online/news/bitmine-hits-5-ether-supply-milestone-despite-11b-paper-losses.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-21T18:26:41.000Z</news:publication_date>
-      <news:title>Bitmine Hits 5% Ether Supply Milestone Despite $11B Paper Losses</news:title>
-    </news:news>
-  </url>
-  <url>
     <loc>https://www.trinity9.online/news/european-central-bank-flags-crypto-ai-cyber-risks-as-bank-incidents-double.html</loc>
     <news:news>
       <news:publication>
@@ -384,28 +362,6 @@
       </news:publication>
       <news:publication_date>2026-12-21T23:08:15.000Z</news:publication_date>
       <news:title>European Central Bank Flags Crypto-AI Cyber Risks as Bank Incidents Double</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/vienna-startup-earendil-secures-25m-seed-and-launches-pi-roam-os.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-21T17:00:00.000Z</news:publication_date>
-      <news:title>Vienna Startup Earendil Secures $25M Seed and Launches Pi Roam OS</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/rbi-announces-125000-crore-variable-rate-repo-auction.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-21T19:10:00.000Z</news:publication_date>
-      <news:title>RBI Announces ₹1,25,000 Crore Variable Rate Repo Auction</news:title>
     </news:news>
   </url>
   <url>
@@ -439,39 +395,6 @@
       </news:publication>
       <news:publication_date>2026-12-22T00:00:03.069Z</news:publication_date>
       <news:title>NTA Overhauls Duplicate Scorecard System, Eliminates Postal Fees Up To Rs 500</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/china-vows-retaliation-as-us-weighs-strict-ai-chip-export-laws.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-21T13:12:53.000Z</news:publication_date>
-      <news:title>China Vows Retaliation As US Weighs Strict AI Chip Export Laws</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/belrise-industries-surges-156-on-900-crore-aercal-acquisition.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-21T13:44:32.380Z</news:publication_date>
-      <news:title>Belrise Industries Surges 15.6% on ₹900 Crore Aercal Acquisition</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/cellecor-gadgets-jumps-5-on-fan-sales-surge-despite-weak-dalal-street.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-21T13:44:32.381Z</news:publication_date>
-      <news:title>Cellecor Gadgets Jumps 5% on Fan Sales Surge Despite Weak Dalal Street</news:title>
     </news:news>
   </url>
 </urlset>
