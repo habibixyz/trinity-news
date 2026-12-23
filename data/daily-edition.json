@@ -1,8 +1,325 @@
 [
   {
+    "id": "art-live-1797997966701-1",
+    "slug": "hollywood-box-office-crosses-10-billion-for-first-time-since-pandemic-on-du",
+    "isLead": true,
+    "isTrending": true,
+    "clickScore": 111,
+    "trendingScore": null,
+    "trendingRank": 1,
+    "trendingBadge": "BREAKING WIRE",
+    "trendingVelocity": null,
+    "title": "Hollywood Box Office Crosses $10 Billion for First Time Since Pandemic on 'Dunesday'",
+    "seoTitle": "Hollywood Box Office Crosses $10 Billion for First Time Si… | TRINITY9",
+    "metaDescription": "The combined release of Avengers: Doomsday and Dune: Part Three pushes yearly ticket sales past the key post-pandemic milestone.",
+    "subtitle": "The combined release of Avengers: Doomsday and Dune: Part Three pushes yearly ticket sales past the key post-pandemic milestone.",
+    "category": "Trending & Market Movers",
+    "categorySlug": "trending",
+    "region": "Global Trading Desks",
+    "author": {
+      "name": "TRINITY Editorial Desk",
+      "role": "Trending & Market Movers Bureau",
+      "avatar": "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=150&auto=format&fit=crop&q=80"
+    },
+    "date": "Wednesday, December 23, 2026",
+    "publishedIso": "2026-12-23T03:03:02.000Z",
+    "readTime": "3 min read",
+    "image": "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=1200&auto=format&fit=crop&q=80",
+    "inlineImages": [],
+    "caption": "TRINITY9 · Trending & Market Movers Desk",
+    "tags": [
+      "Trending & Market Movers",
+      "TRINITY9",
+      "Hollywood box office",
+      "Avengers Doomsday",
+      "Dune Part Three",
+      "bbc.co.uk",
+      "hollywood",
+      "office",
+      "crosses",
+      "billion",
+      "first",
+      "time"
+    ],
+    "takeaways": [
+      "US and Canada box office ticket sales crossed $10 billion for the first time since the COVID-19 pandemic.",
+      "The concurrent December 18 opening of Avengers: Doomsday and Dune: Part Three generated $465 million in combined opening weekend revenue.",
+      "The milestone caps a strong year featuring other major blockbusters like Christopher Nolan's The Odyssey and Toy Story 5."
+    ],
+    "content": "<p class=\"lead-para\">The North American movie theater industry has reached a major post-pandemic milestone, crossing $10 billion in ticket sales for the first time since 2019.</p><h2>What Happened</h2><p>According to reporting from <strong>bbc.co.uk</strong>, the box office surge was driven heavily by the December 18 simultaneous release of two massive films: <strong>Avengers: Doomsday</strong> and <strong>Dune: Part Three</strong>.</p><p>Moviegoers quickly dubbed the shared opening weekend <strong>\"Dunesday,\"</strong> drawing parallels to the massive cultural phenomenon surrounding Barbie and Oppenheimer in 2023. British actress <strong>Florence Pugh</strong> notably stars in both blockbuster franchises.</p><h2>The Numbers That Matter</h2><p>The dual release pulled in a massive <strong>$465 million</strong> in combined ticket sales during their opening weekend across the US and Canada. <strong>Avengers: Doomsday</strong> led the charge by generating <strong>$365 million</strong>, while <strong>Dune: Part Three</strong> added another <strong>$78 million</strong>.</p><p>This influx of holiday ticket sales officially pushed total annual box office receipts past the <strong>$10 billion</strong> (£7.8 billion) threshold for the first time in years, cementing a gradual recovery from pandemic-era streaming shifts.</p><h2>Why It Matters</h2><p>The box office milestone highlights the enduring pulling power of theatrical-exclusive event cinema against mainstream home streaming platforms like <strong>Netflix</strong>. This year's recovery was also bolstered by other high-grossing titles crossing the billion-dollar mark, including Christopher Nolan's <strong>The Odyssey</strong> and <strong>Toy Story 5</strong>.</p><p>While broader macro indicators show the S&P 500 trading at <strong>7,318.07</strong> down 0.42% and the US 10-Year Yield holding at <strong>5.011%</strong>, major studio entertainment continues to show strong independent consumer demand.</p><h2>What to Watch Next</h2><p>Industry analysts and studio executives will monitor whether the momentum from the \"Dunesday\" phenomenon carries forward into the early 2027 film calendar. Continued audience turnout will determine if theatrical revenues can sustain these post-pandemic highs moving deeper into the new year.</p>",
+    "verifiedSourceEvent": "'Dunesday' lifts Hollywood box office past $10bn for first time since pandemic",
+    "sourceAttribution": {
+      "publisher": "bbc.co.uk",
+      "url": "https://www.bbc.co.uk/news/articles/cxj004drvqj2o?at_medium=RSS&at_campaign=rss"
+    },
+    "sourceRecord": {
+      "publisher": "bbc.co.uk",
+      "url": "https://www.bbc.co.uk/news/articles/cxj004drvqj2o?at_medium=RSS&at_campaign=rss",
+      "publishedIso": "2026-12-23T03:03:02.000Z",
+      "checkedFigures": [
+        "$10",
+        "$465",
+        "$365",
+        "$78",
+        "£7.8",
+        "0.42%",
+        "5.011%"
+      ],
+      "deskStandard": "Cross-asset & breaking news desk: require named wire/publisher confirmation, clear why-it-matters impact, and exact event scope without hype.",
+      "addedContext": "Primary reporting paired with live market telemetry and structured takeaways",
+      "editorialWorkflow": "ai-two-pass-chief-editor-plus-claim-gate",
+      "chiefEditorReview": {
+        "engine": "gemini-chief-editor-v1",
+        "verdict": "APPROVE",
+        "scores": {
+          "factualIntegrity": 10,
+          "valueAdd": 9,
+          "clarity": 10
+        },
+        "notes": "The draft accurately reflects the source telemetry, integrates precise verified figures and market context without hallucinating data, and adheres strictly to newsroom standards.",
+        "reviewedAt": "2026-12-23T03:52:45.064Z"
+      },
+      "humanReviewed": false
+    }
+  },
+  {
+    "id": "art-live-1797997968067-2",
+    "slug": "choice-broking-flags-lt-breakout-with-up-to-15-upside-target",
+    "isLead": false,
+    "isTrending": true,
+    "clickScore": 99,
+    "trendingScore": null,
+    "trendingRank": 2,
+    "trendingBadge": "BREAKING WIRE",
+    "trendingVelocity": null,
+    "title": "Choice Broking Flags L&T Breakout With Up To 15% Upside Target",
+    "seoTitle": "Choice Broking Flags L&T Breakout With Up To 15% Upside Ta… | TRINITY9",
+    "metaDescription": "Choice Broking highlights a technical breakout in Larsen & Toubro, projecting a potential 15% rally toward ₹4,900.",
+    "subtitle": "Choice Broking highlights a technical breakout in Larsen & Toubro, projecting a potential 15% rally toward ₹4,900.",
+    "category": "Trending & Market Movers",
+    "categorySlug": "trending",
+    "region": "Global Trading Desks",
+    "author": {
+      "name": "TRINITY Editorial Desk",
+      "role": "Trending & Market Movers Bureau",
+      "avatar": "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=150&auto=format&fit=crop&q=80"
+    },
+    "date": "Wednesday, December 23, 2026",
+    "publishedIso": "2026-12-23T03:52:33.860Z",
+    "readTime": "3 min read",
+    "image": "https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f?w=1200&auto=format&fit=crop&q=80",
+    "inlineImages": [],
+    "caption": "TRINITY9 · Trending & Market Movers Desk",
+    "tags": [
+      "Trending & Market Movers",
+      "TRINITY9",
+      "L&T share price",
+      "Sumeet Bagadia",
+      "Choice Broking",
+      "Larsen and Toubro stock",
+      "large-cap stock breakout",
+      "choice",
+      "broking",
+      "flags",
+      "breakout",
+      "upside"
+    ],
+    "takeaways": [
+      "Choice Broking analyst Sumeet Bagadia highlights a technical breakout for Larsen & Toubro.",
+      "Recommended buying levels sit around ₹4,257 with target prices at ₹4,700 and ₹4,900.",
+      "Key risk management requires holding the vital downside support level at ₹3,850."
+    ],
+    "content": "<p class=\"lead-para\">Choice Broking executive director <strong>Sumeet Bagadia</strong> has highlighted a major technical breakout in a prominent Indian infrastructure stock, pointing to potential upside of up to 15% from recent market levels.</p><h2>What Happened</h2><p>According to a report published by <strong>livemint.com</strong> on December 23, 2026, the technical outlook focuses on <strong>Larsen & Toubro (L&T)</strong> following a confirmed breakout above a multi-month descending trendline resistance.</p><p>The brokerage report, dated December 22, noted that the infrastructure major underwent a healthy retest of its breakout zone before forming a tight sideways consolidation pattern that signals strong underlying buyer demand.</p><h2>The Numbers That Matter</h2><p>The technical strategy recommends entering the stock around <strong>₹4,257</strong>, with an accumulation strategy on minor dips toward <strong>₹4,150</strong>. Primary upside targets are pegged at <strong>₹4,700</strong> and <strong>₹4,900</strong>.</p><p>These targets represent projected gains of approximately 10% and 15% from the recommendation baseline, backed by shares closing at <strong>₹4,257.15</strong> on the BSE on December 22 after generating 10% returns over the preceding three months.</p><h2>Why It Matters</h2><p>Technical breakouts in bellwether large-cap entities often serve as market movers for the broader infrastructure sector, signaling shifting institutional participation and broader index momentum.</p><p>Cross-market desks monitor these setups closely because sustained momentum in heavy engineering names typically reflects robust capital expenditure cycles and underlying corporate health within emerging industrial segments.</p><h2>What to Watch Next</h2><p>Market observers will monitor whether <strong>L&T</strong> shares maintain firm support at their 20-day exponential moving average and the crucial structural support floor at <strong>₹3,850</strong>.</p><p>Sustaining these technical thresholds remains essential for preserving the broader bullish continuation pattern toward the upper projected targets.</p>",
+    "verifiedSourceEvent": "Christmas pick by Sumeet Bagadia: This large-cap stock may rally 15% after breakout; check target price",
+    "sourceAttribution": {
+      "publisher": "livemint.com",
+      "url": "https://www.livemint.com/market/stock-market-news/christmas-pick-by-sumeet-bagadia-this-large-cap-stock-may-rally-15-percent-after-breakout-check-target-price-11797996570126.html"
+    },
+    "sourceRecord": {
+      "publisher": "livemint.com",
+      "url": "https://www.livemint.com/market/stock-market-news/christmas-pick-by-sumeet-bagadia-this-large-cap-stock-may-rally-15-percent-after-breakout-check-target-price-11797996570126.html",
+      "publishedIso": "2026-12-23T03:52:33.860Z",
+      "checkedFigures": [
+        "15%",
+        "₹4257",
+        "₹4150",
+        "₹4700",
+        "₹4900",
+        "10%",
+        "₹4257.15",
+        "₹3850"
+      ],
+      "deskStandard": "Cross-asset & breaking news desk: require named wire/publisher confirmation, clear why-it-matters impact, and exact event scope without hype.",
+      "addedContext": "Primary reporting paired with live market telemetry and structured takeaways",
+      "editorialWorkflow": "ai-two-pass-chief-editor-plus-claim-gate",
+      "chiefEditorReview": {
+        "engine": "gemini-chief-editor-v1",
+        "verdict": "APPROVE",
+        "scores": {
+          "factualIntegrity": 10,
+          "valueAdd": 10,
+          "clarity": 10
+        },
+        "notes": "The draft strictly adheres to all source facts, incorporates precise ticker/entity telemetry, and meets rigorous financial journalism standards without any hallucinated data.",
+        "reviewedAt": "2026-12-23T03:52:46.702Z"
+      },
+      "humanReviewed": false
+    }
+  },
+  {
+    "id": "art-live-1797997974455-3",
+    "slug": "nsa-and-frontier-ai-labs-clash-over-cryptography-defenses",
+    "isLead": false,
+    "isTrending": true,
+    "clickScore": 62,
+    "trendingScore": null,
+    "trendingRank": 3,
+    "trendingBadge": "BREAKING WIRE",
+    "trendingVelocity": null,
+    "title": "NSA and Frontier AI Labs Clash Over Cryptography Defenses",
+    "seoTitle": "NSA and Frontier AI Labs Clash Over Cryptography Defenses | TRINITY9",
+    "metaDescription": "AI models reveal mathematical weaknesses in internet and Bitcoin encryption, sparking government intervention.",
+    "subtitle": "AI models reveal mathematical weaknesses in internet and Bitcoin encryption, sparking government intervention.",
+    "category": "AI & Frontier Tech",
+    "categorySlug": "ai-and-frontier-tech",
+    "region": "Silicon Valley / Austin",
+    "author": {
+      "name": "TRINITY Editorial Desk",
+      "role": "AI & Frontier Tech Bureau",
+      "avatar": "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=150&auto=format&fit=crop&q=80"
+    },
+    "date": "Wednesday, December 23, 2026",
+    "publishedIso": "2026-12-22T15:00:00.000Z",
+    "readTime": "3 min read",
+    "image": "https://live.staticflickr.com/65535/55501058776_7516f290d7_b.jpg",
+    "inlineImages": [],
+    "caption": "TRINITY9 · AI & Frontier Tech Desk",
+    "tags": [
+      "AI & Frontier Tech",
+      "TRINITY9",
+      "NSA",
+      "OpenAI",
+      "Anthropic",
+      "encryption",
+      "cryptanalysis",
+      "artificial intelligence",
+      "AI infrastructure",
+      "semiconductors",
+      "frontier",
+      "labs"
+    ],
+    "takeaways": [
+      "The NSA warned on December 2 that advanced AI algorithms can solve complex mathematical and encryption problems.",
+      "OpenAI and Anthropic discovered mathematical weaknesses in widely used internet and Bitcoin encryption using frontier models.",
+      "Federal pressure led major AI labs to restrict public access to high-powered cryptography and cryptanalysis tools."
+    ],
+    "content": "<p class=\"lead-para\">A high-stakes clash between federal regulators and frontier artificial intelligence developers has exposed profound vulnerabilities in global digital security. As advanced computing capabilities accelerate, the race to control cryptographic defenses has triggered urgent policy restrictions across the technology sector.</p><h2>What Happened</h2><p>On <strong>December 2</strong>, the <strong>National Security Agency (NSA)</strong> issued a public warning stating that recent advances in AI algorithms could solve previously unsolved mathematical problems with direct implications for digital security systems. The agency urged organizations to transition immediately to post-quantum encryption.</p><p>Days later on <strong>December 5</strong>, artificial intelligence labs <strong>OpenAI</strong> and <strong>Anthropic</strong> revealed that cryptanalysis work involving their frontier models uncovered previously unknown mathematical weaknesses in internet encryption, specifically impacting security frameworks utilized by <strong>Bitcoin</strong> and other digital services. Following behind-the-scenes pressure from the <strong>NSA</strong>, both labs announced on <strong>December 8</strong> that they had restricted public access to high-powered cryptographic testing tools.</p><h2>The Numbers That Matter</h2><p>The regulatory and technical disclosures unfolded across a tightly compressed timeline in <strong>December 2026</strong>, beginning with the <strong>NSA</strong> advisory on <strong>December 2</strong>, followed by lab disclosures on <strong>December 5</strong> and <strong>December 8</strong>.</p><h2>Why It Matters</h2><p>This episode highlights the dual-edged nature of frontier AI models when applied to digital infrastructure. While these systems accelerate software development and mathematical research, they simultaneously possess the computational leverage to stress-test and potentially unravel foundational internet security protocols.</p><p>The direct intervention by the <strong>NSA</strong> underscores how national security agencies view advanced AI capabilities as a matter of critical infrastructure defense. Restricting access to cryptanalysis features marks a notable shift where frontier labs cooperate directly with government bodies to manage systemic digital risks.</p><h2>What to Watch Next</h2><p>Investors and technology observers should monitor how enterprise infrastructure providers accelerate their transition toward post-quantum encryption standards. Future regulatory filings and announcements from labs like <strong>OpenAI</strong> and <strong>Anthropic</strong> will clarify the long-term boundaries placed on AI-driven security research.</p>",
+    "verifiedSourceEvent": "Are we in the middle of the next crypto war?",
+    "sourceAttribution": {
+      "publisher": "techcrunch.com",
+      "url": "https://techcrunch.com/2026/12/22/are-we-in-the-middle-of-the-next-crypto-war/"
+    },
+    "sourceRecord": {
+      "publisher": "techcrunch.com",
+      "url": "https://techcrunch.com/2026/12/22/are-we-in-the-middle-of-the-next-crypto-war/",
+      "publishedIso": "2026-12-22T15:00:00.000Z",
+      "checkedFigures": [],
+      "deskStandard": "Focus on enterprise adoption, hardware capex, product launches, or disclosed deal figures rather than marketing slogans.",
+      "addedContext": "Primary reporting paired with live market telemetry and structured takeaways",
+      "editorialWorkflow": "ai-two-pass-chief-editor-plus-claim-gate",
+      "chiefEditorReview": {
+        "engine": "gemini-chief-editor-v1",
+        "verdict": "APPROVE",
+        "scores": {
+          "factualIntegrity": 10,
+          "valueAdd": 9,
+          "clarity": 10
+        },
+        "notes": "The draft accurately reflects the source facts regarding the NSA warning, OpenAI and Anthropic cryptanalysis findings, and the subsequent restriction of AI tools without hallucinating external data or figures.",
+        "reviewedAt": "2026-12-23T03:52:52.399Z"
+      },
+      "humanReviewed": false
+    }
+  },
+  {
+    "id": "art-live-1797998005487-4",
+    "slug": "turkish-exchange-paribu-halts-withdrawals-following-hot-wallet-incident",
+    "isLead": false,
+    "isTrending": true,
+    "clickScore": 76,
+    "trendingScore": null,
+    "trendingRank": 4,
+    "trendingBadge": "BREAKING WIRE",
+    "trendingVelocity": null,
+    "title": "Turkish Exchange Paribu Halts Withdrawals Following Hot Wallet Incident",
+    "seoTitle": "Turkish Exchange Paribu Halts Withdrawals Following Hot Wa… | TRINITY9",
+    "metaDescription": "Paribu temporarily suspends deposits and withdrawals after a security breach targeting its hot wallets.",
+    "subtitle": "Paribu temporarily suspends deposits and withdrawals after a security breach targeting its hot wallets.",
+    "category": "Crypto & Digital Assets",
+    "categorySlug": "crypto-and-digital-assets",
+    "region": "Zug / Singapore",
+    "author": {
+      "name": "TRINITY Editorial Desk",
+      "role": "Crypto & Digital Assets Bureau",
+      "avatar": "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=150&auto=format&fit=crop&q=80"
+    },
+    "date": "Wednesday, December 23, 2026",
+    "publishedIso": "2026-12-22T23:02:28.000Z",
+    "readTime": "3 min read",
+    "image": "https://live.staticflickr.com/65535/51489986219_62f69fd926_b.jpg",
+    "inlineImages": [],
+    "caption": "TRINITY9 · Crypto & Digital Assets Desk",
+    "tags": [
+      "Crypto & Digital Assets",
+      "TRINITY9",
+      "Paribu",
+      "crypto exchange security",
+      "hot wallet breach",
+      "Yasin Oral",
+      "Turkish crypto regulation",
+      "cryptocurrency news",
+      "bitcoin",
+      "digital assets",
+      "turkish",
+      "exchange"
+    ],
+    "takeaways": [
+      "Turkish exchange Paribu suspended deposits and withdrawals due to a hot wallet security incident.",
+      "Founder Yasin Oral stated that the majority of assets remain secure in cold storage.",
+      "The broader digital asset market faces a cautious backdrop with a total market capitalization of $1.76T."
+    ],
+    "content": "<p class=\"lead-para\">Cryptocurrency exchange <strong>Paribu</strong> has temporarily halted both deposits and withdrawals following a security breach that impacted its hot wallets, according to reporting by <strong>cointelegraph.com</strong>.</p><h2>What Happened</h2><p>The Turkish digital asset platform restricted account movements after detecting suspicious activity affecting its hot wallet infrastructure. According to company statements, the platform's status page confirmed that both Turkish lira and crypto asset transfers were paused as a protective measure.</p><p>Founder <strong>Yasin Oral</strong> addressed users via a post on X, characterizing the event as a small-scale incident impacting a limited portion of hot wallet funds. He emphasized that internal security protocols successfully contained the breach before it escalated further.</p><h2>The Numbers That Matter</h2><p><strong>Paribu</strong> serves a substantial user base of more than <strong>7 million</strong> accounts and registered <strong>$112.6 million</strong> in trading volume over the trailing 24-hour window. Across the broader digital economy, the total crypto market capitalization stands at <strong>$1.76T</strong> with a daily contraction of <strong>0.68%</strong> and Bitcoin dominance measured at <strong>53.8%</strong>.</p><h2>Why It Matters</h2><p>Protocol and infrastructure security remain a central pillar for centralized digital asset intermediaries operating across emerging markets. While cold storage segregation shielded the vast majority of customer assets from the breach, temporary withdrawal freezes highlight the operational risks inherent in hot wallet connectivity.</p><p>From a cross-market perspective, exchange-level incidents frequently trigger heightened scrutiny from regional regulatory bodies regarding custody standards. Consumer confidence often depends on transparent communication and swift incident containment during operational downtime.</p><h2>What to Watch Next</h2><p>Users and market observers will monitor <strong>Paribu</strong> for an official timeline regarding the restoration of standard deposit and withdrawal services. Additional disclosures from company leadership regarding the root cause of the hot wallet vulnerability will provide further clarity on platform resilience.</p>",
+    "verifiedSourceEvent": "Crypto exchange Paribu halts withdrawals after hot wallet incident",
+    "sourceAttribution": {
+      "publisher": "cointelegraph.com",
+      "url": "https://cointelegraph.com/news/crypto-exchange-paribu-halts-withdrawals-after-hot-wallet-incident?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+    },
+    "sourceRecord": {
+      "publisher": "cointelegraph.com",
+      "url": "https://cointelegraph.com/news/crypto-exchange-paribu-halts-withdrawals-after-hot-wallet-incident?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "publishedIso": "2026-12-22T23:02:28.000Z",
+      "checkedFigures": [
+        "$112.6",
+        "$1.76",
+        "0.68%",
+        "53.8%"
+      ],
+      "deskStandard": "Prioritize spot ETF flows, protocol/security updates, and named regulatory filings over price hype.",
+      "addedContext": "Primary reporting paired with live market telemetry and structured takeaways",
+      "editorialWorkflow": "ai-two-pass-chief-editor-plus-claim-gate",
+      "chiefEditorReview": {
+        "engine": "deterministic-fallback-after-timeout",
+        "verdict": "APPROVE",
+        "notes": "Chief Editor AI pass unavailable/timed out; verified via deterministic claim gate",
+        "reviewedAt": "2026-12-23T03:53:24.197Z"
+      },
+      "humanReviewed": false
+    }
+  },
+  {
     "id": "art-live-1797979046817-1",
     "slug": "meta-launches-muse-network-to-enable-ai-agent-to-agent-collaboration",
-    "isLead": true,
+    "isLead": false,
     "isTrending": true,
     "clickScore": 68,
     "trendingScore": null,

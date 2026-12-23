@@ -1,5 +1,33 @@
 [
   {
+    "title": "Grammarly Settles Author Lawsuit Over AI Expert Review Feature",
+    "desk": "ai-and-frontier-tech",
+    "reason": "Thin body (225 words < 250 minimum)",
+    "sourceUrl": "https://www.theverge.com/ai-artificial-intelligence/1061790/grammarly-expert-review-ai-lawsuit-settlement",
+    "heldAt": "2026-12-23T03:52:52.399Z"
+  },
+  {
+    "title": "Why Chip Stocks Tumbled After Congress Passed the New Export Bill",
+    "desk": "stocks-and-equities",
+    "reason": "Chief Editor AI pass held story (The draft violates core desk standards by completely omitting specific ticker symbols, broker names, and valuation multiples for the equities discussed.)",
+    "sourceUrl": "https://www.msn.com/en-us/news/other/ai-stocks-tumble-after-congress-passes-chip-export-bill-that-doesn-t-make-sense/ar-AA2k82uW",
+    "heldAt": "2026-12-23T03:53:05.919Z"
+  },
+  {
+    "title": "₹1 Lakh in 2026: How Stocks, Gold, Silver and FDs Performed",
+    "desk": "indian-markets",
+    "reason": "Claim figure(s) lack local entity-matched support in source/telemetry: 37.63%, 37%",
+    "sourceUrl": "https://www.livemint.com/money/personal-finance/where-did-1-lakh-invested-at-the-start-of-2026-stand-at-2026-end-a-look-at-equity-gold-silver-and-fixed-deposits-11797953893399.html",
+    "heldAt": "2026-12-23T03:53:12.480Z"
+  },
+  {
+    "title": "SpaceX Achieves Full Rocket Reusability Milestone",
+    "desk": "indian-markets",
+    "reason": "Chief Editor AI pass held story (The draft violates desk standards by failing to anchor an international technology report to BSE/NSE moves, RBI/SEBI policy, or verified INR benchmarks required for the Indian Markets & Dalal St desk.)",
+    "sourceUrl": "https://www.livemint.com/companies/news/spacex-scripts-history-as-starship-booster-successfully-return-to-launchpad-elon-musk-nasa-react-11797988565697.html",
+    "heldAt": "2026-12-23T03:53:13.194Z"
+  },
+  {
     "title": "Friend AI Pendant Pivots to Autonomous Agent Model at $999 Monthly",
     "desk": "trending",
     "reason": "Claim figure(s) lack local entity-matched support in source/telemetry: $999",
@@ -320,33 +348,5 @@
     "reason": "Thin body (248 words < 250 minimum)",
     "sourceUrl": "https://www.theverge.com/ai-artificial-intelligence/1059712/openai-chatgpt-skydive-windows-voice-control",
     "heldAt": "2026-12-19T11:10:40.413Z"
-  },
-  {
-    "title": "Goldman Sachs Private Credit Corp. Drops New 8-K Regulatory Filing",
-    "desk": "stocks-and-equities",
-    "reason": "Chief Editor AI pass held story (The source filing lacks essential equity desk requirements such as specific ticker symbols, broker notes, valuation multiples, and earnings/revenue guidance.)",
-    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1920145/000119312526503443/0001193125-26-503443-index.htm",
-    "heldAt": "2026-12-19T11:10:50.864Z"
-  },
-  {
-    "title": "Wall Street Rallies as Nasdaq Jumps 5.5% While Micron Slips",
-    "desk": "stocks-and-equities",
-    "reason": "Chief Editor AI pass held story (The draft lacks required broker notes, explicit valuation multiples, and specific upcoming earnings catalysts mandated by the Stocks & Equities desk standard.)",
-    "sourceUrl": "https://seekingalpha.com/news/4684772-nasdaq-adds-55-this-week-as-wall-street-ends-in-the-green",
-    "heldAt": "2026-12-19T11:10:51.365Z"
-  },
-  {
-    "title": "Cybersecurity Leaders Face Unprecedented Burnout Amid AI Attacks",
-    "desk": "trending",
-    "reason": "Chief Editor AI pass held story (The source text is fundamentally anecdotal, relying on anonymous, unsourced claims without verifiable company names or hard financial impact metrics, failing our strict equity/market-moving desk standards.)",
-    "sourceUrl": "https://techcrunch.com/2026/12/18/cybersecurity-leaders-are-not-alright/",
-    "heldAt": "2026-12-19T02:55:18.062Z"
-  },
-  {
-    "title": "TechCrunch Unveils 2027 Event Calendar Leading Up to Disrupt",
-    "desk": "trending",
-    "reason": "Chief Editor AI pass held story (This is a corporate press release/media scheduling announcement for tech conferences, lacking material financial market movement or macroeconomic impact despite forced attempts to tie it to the S&P 500 and US 10Y Yield, violating our Trending & Market Movers desk standard.)",
-    "sourceUrl": "https://techcrunch.com/2026/12/18/techcrunchs-2027-event-calendar-features-austin-miami-nyc-and-more-along-the-road-to-disrupt/",
-    "heldAt": "2026-12-18T21:24:04.882Z"
   }
 ]

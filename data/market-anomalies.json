@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22T22:35:17.750Z",
+  "updatedAt": "2026-12-23T03:52:24.037Z",
   "count": 11,
   "anomalies": [
     {
@@ -13,7 +13,7 @@
       "priceFormatted": "$161.53",
       "severity": "MODERATE",
       "note": "Marvell Technology, Inc. (NASDAQ) moved -7.64%",
-      "detectedAt": "2026-12-22T22:35:17.750Z"
+      "detectedAt": "2026-12-23T03:52:24.037Z"
     },
     {
       "symbol": "ANT",
@@ -26,7 +26,7 @@
       "priceFormatted": "$137.85",
       "severity": "MODERATE",
       "note": "Anthropic, PBC (NASDAQ) moved -7.17%",
-      "detectedAt": "2026-12-22T22:35:17.750Z"
+      "detectedAt": "2026-12-23T03:52:24.037Z"
     },
     {
       "symbol": "KLAC",
@@ -39,7 +39,7 @@
       "priceFormatted": "$138.4",
       "severity": "MODERATE",
       "note": "KLA Corporation (NASDAQ) moved -5.88%",
-      "detectedAt": "2026-12-22T22:35:17.750Z"
+      "detectedAt": "2026-12-23T03:52:24.037Z"
     },
     {
       "symbol": "AMD",
@@ -52,7 +52,7 @@
       "priceFormatted": "$475.64",
       "severity": "MODERATE",
       "note": "Advanced Micro Devices, Inc. (NASDAQ) moved -5.80%",
-      "detectedAt": "2026-12-22T22:35:17.750Z"
+      "detectedAt": "2026-12-23T03:52:24.037Z"
     },
     {
       "symbol": "LRCX",
@@ -65,7 +65,7 @@
       "priceFormatted": "$180.08",
       "severity": "MODERATE",
       "note": "Lam Research Corporation (NASDAQ) moved -5.78%",
-      "detectedAt": "2026-12-22T22:35:17.750Z"
+      "detectedAt": "2026-12-23T03:52:24.037Z"
     },
     {
       "symbol": "AMAT",
@@ -78,7 +78,7 @@
       "priceFormatted": "$299.94",
       "severity": "MODERATE",
       "note": "Applied Materials, Inc. (NASDAQ) moved -5.60%",
-      "detectedAt": "2026-12-22T22:35:17.750Z"
+      "detectedAt": "2026-12-23T03:52:24.037Z"
     },
     {
       "symbol": "ARM",
@@ -91,7 +91,7 @@
       "priceFormatted": "$187.13",
       "severity": "MODERATE",
       "note": "Arm Holdings plc (NASDAQ) moved -5.11%",
-      "detectedAt": "2026-12-22T22:35:17.750Z"
+      "detectedAt": "2026-12-23T03:52:24.037Z"
     },
     {
       "symbol": "NVDA",
@@ -104,7 +104,7 @@
       "priceFormatted": "$134.93",
       "severity": "MODERATE",
       "note": "NVIDIA Corporation (NASDAQ) moved -4.60%",
-      "detectedAt": "2026-12-22T22:35:17.750Z"
+      "detectedAt": "2026-12-23T03:52:24.037Z"
     },
     {
       "symbol": "SKHY",
@@ -117,7 +117,7 @@
       "priceFormatted": "$125.34",
       "severity": "MODERATE",
       "note": "SK hynix Inc. (NASDAQ) moved -4.59%",
-      "detectedAt": "2026-12-22T22:35:17.750Z"
+      "detectedAt": "2026-12-23T03:52:24.037Z"
     },
     {
       "symbol": "ASML",
@@ -130,20 +130,20 @@
       "priceFormatted": "$1350",
       "severity": "MODERATE",
       "note": "ASML Holding N.V. (NASDAQ) moved -4.16%",
-      "detectedAt": "2026-12-22T22:35:17.750Z"
+      "detectedAt": "2026-12-23T03:52:24.037Z"
     },
     {
-      "symbol": "WTI",
-      "name": "WTI Crude Oil",
-      "assetClass": "Commodity",
-      "deskSlug": "energy-and-commodities",
+      "symbol": "^HSI",
+      "name": "Hang Seng",
+      "assetClass": "Index",
+      "deskSlug": "stocks-and-equities",
       "direction": "SURGE",
-      "changePct": 3.49,
-      "changeFormatted": "+3.49%",
-      "priceFormatted": "$84.52",
+      "changePct": 2.13,
+      "changeFormatted": "+2.13%",
+      "priceFormatted": "22,703.99",
       "severity": "MODERATE",
-      "note": "WTI Crude Oil moved +3.49%",
-      "detectedAt": "2026-12-22T22:35:17.750Z"
+      "note": "Hang Seng benchmark swung +2.13%",
+      "detectedAt": "2026-12-23T03:52:24.037Z"
     }
   ]
 }

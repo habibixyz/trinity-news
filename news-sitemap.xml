@@ -2,6 +2,50 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://www.trinity9.online/news/hollywood-box-office-crosses-10-billion-for-first-time-since-pandemic-on-du.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-23T03:03:02.000Z</news:publication_date>
+      <news:title>Hollywood Box Office Crosses $10 Billion for First Time Since Pandemic on &apos;Dunesday&apos;</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/choice-broking-flags-lt-breakout-with-up-to-15-upside-target.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-23T03:52:33.860Z</news:publication_date>
+      <news:title>Choice Broking Flags L&amp;T Breakout With Up To 15% Upside Target</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/nsa-and-frontier-ai-labs-clash-over-cryptography-defenses.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-22T15:00:00.000Z</news:publication_date>
+      <news:title>NSA and Frontier AI Labs Clash Over Cryptography Defenses</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/turkish-exchange-paribu-halts-withdrawals-following-hot-wallet-incident.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-22T23:02:28.000Z</news:publication_date>
+      <news:title>Turkish Exchange Paribu Halts Withdrawals Following Hot Wallet Incident</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://www.trinity9.online/news/meta-launches-muse-network-to-enable-ai-agent-to-agent-collaboration.html</loc>
     <news:news>
       <news:publication>
@@ -417,61 +461,6 @@
       </news:publication>
       <news:publication_date>2026-12-21T13:44:32.381Z</news:publication_date>
       <news:title>Cellecor Gadgets Jumps 5% on Fan Sales Surge Despite Weak Dalal Street</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/indias-astrology-apps-eclipse-dating-apps-driven-by-ai-growth.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-21T01:00:00.000Z</news:publication_date>
-      <news:title>India&apos;s Astrology Apps Eclipse Dating Apps Driven by AI Growth</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/upgrad-enters-venture-space-with-38-crore-medical-ai-bet.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-21T02:57:12.842Z</news:publication_date>
-      <news:title>UpGrad Enters Venture Space With ₹38 Crore Medical AI Bet</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/india-parliament-winter-session-opens-amid-economic-push-and-clashes.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-21T02:59:27.528Z</news:publication_date>
-      <news:title>India Parliament Winter Session Opens Amid Economic Push and Clashes</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/kohli-vs-root-the-race-to-sachin-tendulkars-historic-cricket-records.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-21T02:59:39.476Z</news:publication_date>
-      <news:title>Kohli vs Root: The Race to Sachin Tendulkar&apos;s Historic Cricket Records</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/school-holiday-december-21-closures-in-haryana-bihar-up.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-21T03:00:01.192Z</news:publication_date>
-      <news:title>School Holiday December 21: Closures In Haryana, Bihar, UP</news:title>
     </news:news>
   </url>
 </urlset>
