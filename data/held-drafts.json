@@ -1,5 +1,47 @@
 [
   {
+    "title": "OpenAI Resumes Testing Experimental EIM-1 Model Following Security Review",
+    "desk": "ai-and-frontier-tech",
+    "reason": "Thin body (196 words < 250 minimum)",
+    "sourceUrl": "https://www.theverge.com/ai-artificial-intelligence/1062640/openai-eim-1-model-testing-security-incident",
+    "heldAt": "2026-12-24T12:55:32.084Z"
+  },
+  {
+    "title": "Why Nvidia's Biggest Wall Street Cheerleader Just Cut Its Price Target",
+    "desk": "stocks-and-equities",
+    "reason": "Chief Editor AI pass held story (Draft lacks specific valuation multiples and forward P/E figures required by our equities desk standard.)",
+    "sourceUrl": "https://www.msn.com/en-us/news/other/4-reasons-why-nvidia-s-biggest-fan-on-wall-street-cut-his-stock-target/ar-AA2kgiyn",
+    "heldAt": "2026-12-24T12:56:39.181Z"
+  },
+  {
+    "title": "Oracle’s AI Bet Backfires: Larry Ellison’s Fortune Plunges $86 Billion",
+    "desk": "indian-markets",
+    "reason": "Chief Editor AI pass held story (The draft violates desk standards by focusing entirely on a US tech story without anchoring it to BSE/NSE moves, RBI/SEBI policy, INR benchmarks, or domestic IT sector spillovers (such as Nifty IT index impacts or Indian tech enterprise sentiment regarding AI capex).)",
+    "sourceUrl": "https://www.livemint.com/companies/news/larry-ellison-loses-86-billion-in-a-year-why-oracle-billionaire-s-fortune-plunged-in-2026-11798108658094.html",
+    "heldAt": "2026-12-24T12:56:58.636Z"
+  },
+  {
+    "title": "US-Brokered Christmas Ceasefire in Ukraine Faces Immediate Skepticism",
+    "desk": "global-trade",
+    "reason": "Thin body (224 words < 250 minimum)",
+    "sourceUrl": "https://www.nbcnews.com/world/ukraine/ukraine-russia-war-christmas-ceasefires-skepticism-missile-strikes-rcna615934",
+    "heldAt": "2026-12-24T12:58:25.267Z"
+  },
+  {
+    "title": "How Nvidia Lost Its Crown As America's Most Valuable Company",
+    "desk": "banking-and-fintech",
+    "reason": "Thin body (236 words < 250 minimum)",
+    "sourceUrl": "https://www.marketwatch.com/story/how-nvidia-tumbled-from-its-perch-as-americas-most-valuable-company-in-one-chart-b2a3c8ad?mod=mw_rss_topstories",
+    "heldAt": "2026-12-24T12:58:30.774Z"
+  },
+  {
+    "title": "Uttarakhand Vigilance Arrests 129 People, Including 19 Gazetted Officers",
+    "desk": "india",
+    "reason": "Thin body (247 words < 250 minimum)",
+    "sourceUrl": "https://www.hindustantimes.com/india-news/uttarakhand-vigilance-arrests-129-people-including-19-gazetted-officers-since-2022-101798116793882.html",
+    "heldAt": "2026-12-24T12:58:37.391Z"
+  },
+  {
     "title": "Magnificent Seven and Nvidia Rebound: US Markets Lifted by Santa Rally",
     "desk": "trending",
     "reason": "Thin body (243 words < 250 minimum)",
@@ -306,47 +348,5 @@
     "reason": "Claim figure(s) lack local entity-matched support in source/telemetry: ₹350",
     "sourceUrl": "https://www.livemint.com/companies/news/pc-jeweller-plans-750-crore-investment-to-launch-lightweight-gold-lab-grown-diamond-products-and-expand-its-stores-11797699985866.html",
     "heldAt": "2026-12-19T20:41:42.530Z"
-  },
-  {
-    "title": "Poland Alleges Russia Paid Teenagers for Graffiti Campaign",
-    "desk": "global-trade",
-    "reason": "Chief Editor AI pass held story (The source material is a domestic security and geopolitical intelligence report concerning vandalism, which fails to provide the mandatory trade, tariff, supply-chain, or bilateral volume metrics required by the Global Trade desk standards and accumulated newsroom rules.)",
-    "sourceUrl": "https://www.nytimes.com/2026/12/19/world/europe/poland-russia-ukraine-sabotage.html",
-    "heldAt": "2026-12-19T20:42:32.054Z"
-  },
-  {
-    "title": "Sonia Gandhi FIR: Delhi Court Order On 1980 Voter List Explained",
-    "desk": "india",
-    "reason": "Chief Editor AI pass held story (The draft fails to anchor the political and legal event to quantitative supply-chain, valuation, or transactional market metrics as mandated by accumulated newsroom desk standards.)",
-    "sourceUrl": "https://www.news18.com/videos/breaking-news/sonia-gandhi-fir-explained-the-1980-voter-list-controversy-court-order-next-legal-steps-news18-10474964.html",
-    "heldAt": "2026-12-19T20:42:50.544Z"
-  },
-  {
-    "title": "Pune RTA Sets Fixed Base Fares For Uber, Ola And Rapido Starting January 1",
-    "desk": "auto",
-    "reason": "Chief Editor AI pass held story (The draft violates accumulated newsroom lessons by failing to include specific financial data, pricing figures, or multiples (beyond percentage caps), and the source text lacks the required concrete valuation or transactional metrics to clear the equity desk standard.)",
-    "sourceUrl": "https://www.news18.com/cities/pune/pune-cab-fares-to-change-from-january-1-check-new-uber-ola-rapido-and-other-taxi-rates-ws-l-10474461.html",
-    "heldAt": "2026-12-19T20:43:36.591Z"
-  },
-  {
-    "title": "Goldman Sachs Private Credit Corp Files 8-K Detailing Unregistered Equity Sales",
-    "desk": "stocks-and-equities",
-    "reason": "Chief Editor AI pass held story (The raw 8-K filing lacks specific ticker symbols, earnings metrics, broker notes, or valuation multiples required by the Stocks & Equities desk standard, making it unsuitable for publication.)",
-    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1920145/000119312526503443/0001193125-26-503443-index.htm",
-    "heldAt": "2026-12-19T16:11:47.174Z"
-  },
-  {
-    "title": "S&P 500 Reclaims 7,300 as Wall Street Extends Powerful Rebound Rally",
-    "desk": "stocks-and-equities",
-    "reason": "Chief Editor AI pass held story (The draft violates the Stocks & Equities desk standards by failing to cite explicit ticker symbols, broker notes, or specific earnings drivers, relying instead on generic market commentary.)",
-    "sourceUrl": "https://finance.yahoo.com/markets/stocks/articles/stock-market-today-dec-18-223301340.html",
-    "heldAt": "2026-12-19T16:11:50.137Z"
-  },
-  {
-    "title": "AdvancedMD Takes Healthcare Software Offline For 65,000 Providers Over Security Concern",
-    "desk": "private-equity-and-vc",
-    "reason": "Chief Editor AI pass held story (The Private Equity & VC desk standard requires named fund/founder/acquirer announcements, disclosed deal size or stage, and strategic thesis context. This source text covers a software outage rather than a PE/VC transaction, failing to clear our strict financial desk gating rules.)",
-    "sourceUrl": "https://techcrunch.com/2026/12/18/advancedmd-takes-healthcare-software-used-by-65000-providers-offline-over-a-security-concern/",
-    "heldAt": "2026-12-19T16:13:37.805Z"
   }
 ]

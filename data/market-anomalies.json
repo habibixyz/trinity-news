@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T03:56:15.481Z",
+  "updatedAt": "2026-12-24T12:54:07.664Z",
   "count": 2,
   "anomalies": [
     {
@@ -13,7 +13,7 @@
       "priceFormatted": "$152.91",
       "severity": "HIGH",
       "note": "Anthropic, PBC (NASDAQ) moved +10.92%",
-      "detectedAt": "2026-12-24T03:56:15.481Z"
+      "detectedAt": "2026-12-24T12:54:07.664Z"
     },
     {
       "symbol": "NVDA",
@@ -26,7 +26,7 @@
       "priceFormatted": "$140.81",
       "severity": "MODERATE",
       "note": "NVIDIA Corporation (NASDAQ) moved +4.36%",
-      "detectedAt": "2026-12-24T03:56:15.481Z"
+      "detectedAt": "2026-12-24T12:54:07.664Z"
     }
   ]
 }
