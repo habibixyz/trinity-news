@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-23T22:22:39.274Z",
-  "count": 5,
+  "updatedAt": "2026-12-24T03:56:15.481Z",
+  "count": 2,
   "anomalies": [
     {
       "symbol": "ANT",
@@ -13,7 +13,7 @@
       "priceFormatted": "$152.91",
       "severity": "HIGH",
       "note": "Anthropic, PBC (NASDAQ) moved +10.92%",
-      "detectedAt": "2026-12-23T22:22:39.274Z"
+      "detectedAt": "2026-12-24T03:56:15.481Z"
     },
     {
       "symbol": "NVDA",
@@ -26,46 +26,7 @@
       "priceFormatted": "$140.81",
       "severity": "MODERATE",
       "note": "NVIDIA Corporation (NASDAQ) moved +4.36%",
-      "detectedAt": "2026-12-23T22:22:39.274Z"
-    },
-    {
-      "symbol": "CRYPTO_TOTAL",
-      "name": "Total Crypto Market Cap",
-      "assetClass": "Crypto",
-      "deskSlug": "crypto-and-digital-assets",
-      "direction": "DROP",
-      "changePct": -4.1,
-      "changeFormatted": "-4.10%",
-      "priceFormatted": "$1.77T",
-      "severity": "MODERATE",
-      "note": "Total Crypto Market Cap moved -4.10%",
-      "detectedAt": "2026-12-23T22:22:39.274Z"
-    },
-    {
-      "symbol": "WTI",
-      "name": "WTI Crude Oil",
-      "assetClass": "Commodity",
-      "deskSlug": "energy-and-commodities",
-      "direction": "DROP",
-      "changePct": -3.75,
-      "changeFormatted": "-3.75%",
-      "priceFormatted": "$81.18",
-      "severity": "MODERATE",
-      "note": "WTI Crude Oil moved -3.75%",
-      "detectedAt": "2026-12-23T22:22:39.274Z"
-    },
-    {
-      "symbol": "^HSI",
-      "name": "Hang Seng",
-      "assetClass": "Index",
-      "deskSlug": "stocks-and-equities",
-      "direction": "SURGE",
-      "changePct": 1.63,
-      "changeFormatted": "+1.63%",
-      "priceFormatted": "22,593.49",
-      "severity": "MODERATE",
-      "note": "Hang Seng benchmark swung +1.63%",
-      "detectedAt": "2026-12-23T22:22:39.274Z"
+      "detectedAt": "2026-12-24T03:56:15.481Z"
     }
   ]
 }

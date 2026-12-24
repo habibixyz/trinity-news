@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-12-23T22:23:42.435Z",
-  "formattedDate": "Wednesday, December 23, 2026",
-  "articleCount": 991,
-  "newArticlesAdded": 8,
-  "trendingCount": 517,
+  "generatedAt": "2026-12-24T03:57:23.801Z",
+  "formattedDate": "Thursday, December 24, 2026",
+  "articleCount": 998,
+  "newArticlesAdded": 7,
+  "trendingCount": 524,
   "desks": [
     {
       "desk": "Trending & Market Movers",
-      "count": 2
+      "count": 1
     },
     {
       "desk": "AI & Frontier Tech",
@@ -75,11 +75,11 @@
     }
   ],
   "geminiTrace": {
-    "callsUsed": 15,
+    "callsUsed": 17,
     "maxCallsCap": 65,
-    "successes": 14,
+    "successes": 16,
     "quotaHits": 1,
-    "skippedByCap": 11,
+    "skippedByCap": 10,
     "hardQuotaStop": true
   },
   "generator": "TRINITY Autonomous Real-World Ingestion & Synthesis Engine v3.0"

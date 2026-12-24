@@ -1,5 +1,19 @@
 [
   {
+    "title": "Magnificent Seven and Nvidia Rebound: US Markets Lifted by Santa Rally",
+    "desk": "trending",
+    "reason": "Thin body (243 words < 250 minimum)",
+    "sourceUrl": "https://www.livemint.com/market/stock-market-news/us-markets-today-nvidia-to-meta-how-magnificent-seven-stocks-performed-amid-santa-rally-11798079276784.html",
+    "heldAt": "2026-12-24T03:56:31.510Z"
+  },
+  {
+    "title": "Nvidia Shares Surge 4% as Jim Cramer Questions U.S.-China Deal and AI Rally",
+    "desk": "stocks-and-equities",
+    "reason": "Chief Editor AI pass held story (The source text contains a critical hallucination/error regarding Anthropic's ticker and public status (Anthropic PBC is private, and NASDAQ:ANT is incorrect/unverified in source facts), which violates our strict desk standards for entity verification.)",
+    "sourceUrl": "https://www.msn.com/en-us/money/top-stocks/trump-s-deal-with-xi-jinping-send-nvidia-stock-surging-4-jim-cramer-floats-another-theory-involving-openai/ar-AA2keWfO",
+    "heldAt": "2026-12-24T03:56:47.166Z"
+  },
+  {
     "title": "Grammarly Settles Author Lawsuit Over AI Expert Review Feature",
     "desk": "ai-and-frontier-tech",
     "reason": "Thin body (225 words < 250 minimum)",
@@ -334,19 +348,5 @@
     "reason": "Chief Editor AI pass held story (The Private Equity & VC desk standard requires named fund/founder/acquirer announcements, disclosed deal size or stage, and strategic thesis context. This source text covers a software outage rather than a PE/VC transaction, failing to clear our strict financial desk gating rules.)",
     "sourceUrl": "https://techcrunch.com/2026/12/18/advancedmd-takes-healthcare-software-used-by-65000-providers-offline-over-a-security-concern/",
     "heldAt": "2026-12-19T16:13:37.805Z"
-  },
-  {
-    "title": "French Budget Passes After Sébastien Lecornu Survives Confidence Votes",
-    "desk": "global-trade",
-    "reason": "Chief Editor AI pass held story (The source text lacks explicit trade, tariff, or supply-chain metrics required by the Global Trade desk standard, making the draft overly speculative regarding trade flows.)",
-    "sourceUrl": "https://www.nytimes.com/2026/12/19/world/europe/france-budget-protests-crisis.html",
-    "heldAt": "2026-12-19T16:13:55.823Z"
-  },
-  {
-    "title": "OpenAI Expands Skydive Voice Control to Windows",
-    "desk": "ai-and-frontier-tech",
-    "reason": "Thin body (248 words < 250 minimum)",
-    "sourceUrl": "https://www.theverge.com/ai-artificial-intelligence/1059712/openai-chatgpt-skydive-windows-voice-control",
-    "heldAt": "2026-12-19T11:10:40.413Z"
   }
 ]
