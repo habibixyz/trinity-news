@@ -1,5 +1,40 @@
 [
   {
+    "title": "Decrypt’s Top 2026 WTF Moments: From Chip Giant Scandals to Billion-Dollar Blunders",
+    "desk": "trending",
+    "reason": "Chief Editor AI pass held story (The source material reads like a satirical or highly speculative year-end opinion piece from Decrypt, and summarizing fictionalized or unverified futuristic/wild claims ('digital lobsters', 'AI founding a religion', 'CEO spy scandals') compromises our Bloomberg/FT editorial standard for hard-news financial journalism.)",
+    "sourceUrl": "https://decrypt.co/385282/top-10-wtf-moments-crypto-tech-2026",
+    "heldAt": "2026-12-24T22:18:00.989Z"
+  },
+  {
+    "title": "The Tech Industry's Diminishing Returns Problem",
+    "desk": "ai-and-frontier-tech",
+    "reason": "Chief Editor AI pass held story (The source material is a personal opinion piece about consumer fatigue and retro tech hobbies, which violates the desk standard requiring a focus on enterprise adoption, hardware capex, product launches, or disclosed deal figures.)",
+    "sourceUrl": "https://arstechnica.com/gadgets/2026/12/what-2026-taught-me-about-doing-more-with-less/",
+    "heldAt": "2026-12-24T22:18:07.443Z"
+  },
+  {
+    "title": "Lucid Rolls Out First Commercial Robotaxis for Uber from Arizona Plant",
+    "desk": "private-equity-and-vc",
+    "reason": "Chief Editor AI pass held story (The source text cuts off mid-sentence regarding Uber's investment ('less than 18 months after Uber plans to invest hundreds of') and lacks crucial PE/VC deal sizing, specific valuation telemetry, and named institutional venture funds required by the Private Equity & VC desk standards.)",
+    "sourceUrl": "https://techcrunch.com/2026/12/23/inside-lucids-race-to-mass-produce-robotaxis-for-uber/",
+    "heldAt": "2026-12-24T22:18:56.426Z"
+  },
+  {
+    "title": "Israel Police Brace for Nationwide Protests Amid Escalating Anti-Gov't Unrest",
+    "desk": "global-trade",
+    "reason": "Chief Editor AI pass held story (The Global Trade desk mandate strictly requires anchoring reports in supply-chain, tariff, or trade metrics with official numbers, but this source text is purely domestic political unrest with no verifiable trade, logistics, or tariff data to meet desk standards.)",
+    "sourceUrl": "https://www.msn.com/en-ca/news/other/israel-police-brace-for-chaos-as-nationwide-protests-against-eisenkot-gov-t-begin/ar-AA2kh9PY",
+    "heldAt": "2026-12-24T22:19:01.820Z"
+  },
+  {
+    "title": "Office Secret Santa Dilemma Tests Workplace Etiquette Limits",
+    "desk": "banking-and-fintech",
+    "reason": "Chief Editor AI pass held story (The source material is a lifestyle advice column about office etiquette rather than a banking, fintech, or corporate regulatory filing, violating the desk's core mandate.)",
+    "sourceUrl": "https://www.marketwatch.com/story/im-the-secret-santa-for-an-unpopular-coworker-do-i-buy-him-a-25-copy-of-how-to-win-friends-and-influence-people-dfbb0625?mod=mw_rss_topstories",
+    "heldAt": "2026-12-24T22:19:13.015Z"
+  },
+  {
     "title": "OpenAI Resumes Testing Experimental EIM-1 Model Following Security Review",
     "desk": "ai-and-frontier-tech",
     "reason": "Thin body (196 words < 250 minimum)",
@@ -313,40 +348,5 @@
     "reason": "Claim figure(s) lack local entity-matched support in source/telemetry: 3.3%, 1.46%",
     "sourceUrl": "https://seekingalpha.com/news/4684772-nasdaq-adds-55-this-week-as-wall-street-ends-in-the-green",
     "heldAt": "2026-12-20T02:40:29.913Z"
-  },
-  {
-    "title": "TechCrunch Tests Xteink X4 Classic: Mini E-Reader Reviewed",
-    "desk": "trending",
-    "reason": "Chief Editor AI pass held story (The source material is a consumer product hands-on review rather than a high-impact financial or corporate event, failing to clear our strict desk mandate for robust quantitative supply-chain, corporate valuation, or transactional metrics.)",
-    "sourceUrl": "https://techcrunch.com/2026/12/19/the-xteink-x4-classic-is-a-great-mini-reader-but-its-not-really-distraction-free/",
-    "heldAt": "2026-12-19T20:40:21.177Z"
-  },
-  {
-    "title": "St. Louis PBS Station Recovers 50TB of Data After Legal Battle",
-    "desk": "ai-and-frontier-tech",
-    "reason": "Chief Editor AI pass held story (The draft fails to meet the TRINITY9 desk standard and accumulated newsroom lessons: it lacks explicit financial data, multiples, transactional metrics, or macroeconomic/supply-chain anchors required for equity/tech desk coverage, and is fundamentally a local news human-interest story rather than an enterprise infrastructure or hardware capex play.)",
-    "sourceUrl": "https://arstechnica.com/information-technology/2026/12/pbs-station-learned-important-lessons-after-losing-access-to-50tb-of-data/",
-    "heldAt": "2026-12-19T20:40:34.675Z"
-  },
-  {
-    "title": "The Verge Details Installer Recommendations for 2026 Media and Tech",
-    "desk": "ai-and-frontier-tech",
-    "reason": "Chief Editor AI pass held story (The source material is a thin consumer newsletter navigation page lacking any hard enterprise data, corporate capex figures, or concrete financial disclosures required by our newsroom standards.)",
-    "sourceUrl": "https://www.theverge.com/tech/1059462/best-things-installer-2026",
-    "heldAt": "2026-12-19T20:40:35.469Z"
-  },
-  {
-    "title": "Wall Street Rallies as S&P 500 Reclaims 7,300 Heading Into Year-End",
-    "desk": "stocks-and-equities",
-    "reason": "Chief Editor AI pass held story (The draft violates mandatory Equity desk standards by omitting explicit ticker symbols, named brokerage notes, and required valuation multiples.)",
-    "sourceUrl": "https://finance.yahoo.com/markets/stocks/articles/stock-market-today-dec-18-223301340.html",
-    "heldAt": "2026-12-19T20:41:35.428Z"
-  },
-  {
-    "title": "PC Jeweller Deploys ₹400 Crore for Retail and Lab-Grown Expansion",
-    "desk": "indian-markets",
-    "reason": "Claim figure(s) lack local entity-matched support in source/telemetry: ₹350",
-    "sourceUrl": "https://www.livemint.com/companies/news/pc-jeweller-plans-750-crore-investment-to-launch-lightweight-gold-lab-grown-diamond-products-and-expand-its-stores-11797699985866.html",
-    "heldAt": "2026-12-19T20:41:42.530Z"
   }
 ]

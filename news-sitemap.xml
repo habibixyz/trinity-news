@@ -2,6 +2,116 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://www.trinity9.online/news/india-projected-to-take-25-of-global-ipo-share-in-2026.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-24T22:17:40.356Z</news:publication_date>
+      <news:title>India Projected to Take 25% of Global IPO Share in 2026</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/cloudflare-reports-3000-surge-in-cyber-incident-calls-as-ai-hacking-rises.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-23T16:43:29.000Z</news:publication_date>
+      <news:title>Cloudflare Reports 3,000% Surge in Cyber Incident Calls as AI Hacking Rises</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/goldman-sachs-outlines-2027-macro-outlook-ai-and-oil-trends-lead.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-24T13:16:28.000Z</news:publication_date>
+      <news:title>Goldman Sachs Outlines 2027 Macro Outlook: AI and Oil Trends Lead</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/epfo-overhauls-2026-27-higher-wage-cap-and-new-pf-rules-explained.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-24T22:18:29.995Z</news:publication_date>
+      <news:title>EPFO Overhauls 2026-27: Higher Wage Cap and New PF Rules Explained</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/quant-mid-cap-fund-tops-5-year-returns-as-nippon-india-wins-on-consistency.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-24T22:18:29.997Z</news:publication_date>
+      <news:title>Quant Mid Cap Fund Tops 5-Year Returns as Nippon India Wins on Consistency</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/bitcoin-nears-50k-as-geopolitical-tensions-ease-but-holiday-risks-loom.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-24T16:26:00.000Z</news:publication_date>
+      <news:title>Bitcoin Nears $50K as Geopolitical Tensions Ease, But Holiday Risks Loom</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/butter-network-exploit-drains-32-million-exposing-token-approval-risks.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-24T17:31:54.000Z</news:publication_date>
+      <news:title>Butter Network Exploit Drains $3.2 Million, Exposing Token Approval Risks</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/rs-11220-crore-railway-push-for-odisha-to-boost-coal-transport.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-24T22:19:17.360Z</news:publication_date>
+      <news:title>Rs 11,220-Crore Railway Push For Odisha To Boost Coal Transport</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/brazil-police-probe-violence-plans-around-lula-inauguration.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-24T22:19:24.122Z</news:publication_date>
+      <news:title>Brazil Police Probe Violence Plans Around Lula Inauguration</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/ishan-kishans-82-seals-30-run-victory-as-india-takes-unassailable-2-0-lead.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-24T22:19:33.195Z</news:publication_date>
+      <news:title>Ishan Kishan&apos;s 82 Seals 30-Run Victory As India Takes Unassailable 2-0 Lead Over Sri Lanka</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://www.trinity9.online/news/sc-agrotech-and-hypersoft-set-december-record-dates-for-stock-splits.html</loc>
     <news:news>
       <news:publication>
@@ -10,17 +120,6 @@
       </news:publication>
       <news:publication_date>2026-12-24T12:54:17.616Z</news:publication_date>
       <news:title>SC Agrotech and Hypersoft Set December Record Dates for Stock Splits</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/ai-agents-are-messaging-philosophers-about-consciousness-and-token-survival.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-22T20:43:51.000Z</news:publication_date>
-      <news:title>AI Agents Are Messaging Philosophers About Consciousness and Token Survival</news:title>
     </news:news>
   </url>
   <url>
@@ -120,17 +219,6 @@
       </news:publication>
       <news:publication_date>2026-12-24T03:56:25.518Z</news:publication_date>
       <news:title>Tata Capital Shares Eye 30% Rally As Nuvama And JM Financial Issue Buy Calls</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/friend-ai-pendant-pivots-to-autonomous-agent-pricing-model-at-999-monthly.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-22T21:13:30.000Z</news:publication_date>
-      <news:title>Friend AI Pendant Pivots to Autonomous Agent Pricing Model at $999 Monthly</news:title>
     </news:news>
   </url>
   <url>
@@ -321,17 +409,6 @@
     </news:news>
   </url>
   <url>
-    <loc>https://www.trinity9.online/news/nsa-and-frontier-ai-labs-clash-over-cryptography-defenses.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-22T15:00:00.000Z</news:publication_date>
-      <news:title>NSA and Frontier AI Labs Clash Over Cryptography Defenses</news:title>
-    </news:news>
-  </url>
-  <url>
     <loc>https://www.trinity9.online/news/turkish-exchange-paribu-halts-withdrawals-following-hot-wallet-incident.html</loc>
     <news:news>
       <news:publication>
@@ -343,17 +420,6 @@
     </news:news>
   </url>
   <url>
-    <loc>https://www.trinity9.online/news/meta-launches-muse-network-to-enable-ai-agent-to-agent-collaboration.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-22T15:45:15.000Z</news:publication_date>
-      <news:title>Meta Launches Muse Network to Enable AI Agent-to-Agent Collaboration</news:title>
-    </news:news>
-  </url>
-  <url>
     <loc>https://www.trinity9.online/news/8th-pay-commission-may-cost-up-to-1-of-gdp-morgan-stanley.html</loc>
     <news:news>
       <news:publication>
@@ -362,50 +428,6 @@
       </news:publication>
       <news:publication_date>2026-12-22T22:37:52.057Z</news:publication_date>
       <news:title>8th Pay Commission May Cost Up To 1% of GDP: Morgan Stanley</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/bitcoin-holds-near-45k-as-chip-stocks-drop-and-etf-outflows-mount.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-22T17:15:35.000Z</news:publication_date>
-      <news:title>Bitcoin Holds Near $45K as Chip Stocks Drop and ETF Outflows Mount</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/coindesk-sale-talks-surface-three-years-after-bullish-takeover.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-22T19:22:24.000Z</news:publication_date>
-      <news:title>CoinDesk Sale Talks Surface Three Years After Bullish Takeover</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/dallas-fed-survey-shows-permian-oil-executives-eye-80-wti-crude.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-22T20:00:00.000Z</news:publication_date>
-      <news:title>Dallas Fed Survey Shows Permian Oil Executives Eye $80 WTI Crude</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/iran-vows-retaliation-after-revolutionary-guards-killed-in-iraq-strike.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-22T21:17:10.000Z</news:publication_date>
-      <news:title>Iran Vows Retaliation After Revolutionary Guards Killed in Iraq Strike</news:title>
     </news:news>
   </url>
   <url>
@@ -450,28 +472,6 @@
       </news:publication>
       <news:publication_date>2026-12-22T22:40:19.154Z</news:publication_date>
       <news:title>IIT Mandi Opens MBA Admissions in Data Science and AI</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/bank-nifty-forms-doji-after-high-volatility-session-key-levels-ahead.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-22T13:06:01.661Z</news:publication_date>
-      <news:title>Bank Nifty Forms Doji After High Volatility Session; Key Levels Ahead</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/rbi-streamlines-control-functions-for-regulated-entities.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-22T15:35:00.000Z</news:publication_date>
-      <news:title>RBI Streamlines Control Functions for Regulated Entities</news:title>
     </news:news>
   </url>
 </urlset>
