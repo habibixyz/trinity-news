@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-25T03:43:10.896Z",
-  "totalCycles": 29,
+  "updatedAt": "2026-12-25T12:46:45.474Z",
+  "totalCycles": 30,
   "globalLessons": [
     "Every draft must explicitly anchor macro or political events to quantitative supply-chain, valuation, or transactional metrics to pass gating.",
     "Every regional political, legal, or security event must cite concrete fiscal budget allocations or market-impact metrics to clear desk gates.",
@@ -41,13 +41,13 @@
   },
   "deskStats": {
     "trending": {
-      "approved": 36,
+      "approved": 38,
       "revised": 4,
       "held": 11,
-      "scoreSamples": 51,
-      "avgFactual": 9.5,
-      "avgValueAdd": 8.79,
-      "avgClarity": 9.49,
+      "scoreSamples": 53,
+      "avgFactual": 9.52,
+      "avgValueAdd": 8.81,
+      "avgClarity": 9.51,
       "recentHoldReasons": [
         "Claim figure(s) lack local entity-matched support in source/telemetry: 0.71%",
         "Chief Editor AI pass held story (The source material reads like a satirical or highly speculative year-end opinion piece from Decrypt, and s",
@@ -59,19 +59,19 @@
     },
     "ai-and-frontier-tech": {
       "approved": 32,
-      "revised": 8,
-      "held": 16,
-      "scoreSamples": 55,
-      "avgFactual": 8.78,
-      "avgValueAdd": 7.66,
-      "avgClarity": 8.76,
+      "revised": 9,
+      "held": 17,
+      "scoreSamples": 57,
+      "avgFactual": 8.71,
+      "avgValueAdd": 7.62,
+      "avgClarity": 8.71,
       "recentHoldReasons": [
+        "Chief Editor AI pass held story (The source material is an opinion-based Ars Technica review lacking enterprise adoption metrics, named inst",
         "Chief Editor AI pass held story (The source material is a personal opinion piece about consumer fatigue and retro tech hobbies, which violat",
         "Thin body (196 words < 250 minimum)",
         "Thin body (225 words < 250 minimum)",
         "Chief Editor AI pass held story (The source material is an opinion/editorial essay lacking hard enterprise adoption metrics, hardware capex ",
-        "Chief Editor AI pass held story (The draft violates accumulated newsroom lessons by failing to anchor the political and regulatory event to ",
-        "Chief Editor AI pass held story (This is a tragic human-interest story about a student's suicide and cheating allegations, completely unsuit"
+        "Chief Editor AI pass held story (The draft violates accumulated newsroom lessons by failing to anchor the political and regulatory event to "
       ]
     },
     "stocks-and-equities": {
@@ -105,31 +105,32 @@
       ]
     },
     "indian-markets": {
-      "approved": 29,
+      "approved": 30,
       "revised": 8,
-      "held": 16,
-      "scoreSamples": 48,
-      "avgFactual": 9.51,
-      "avgValueAdd": 8.13,
-      "avgClarity": 9.38,
+      "held": 17,
+      "scoreSamples": 50,
+      "avgFactual": 9.49,
+      "avgValueAdd": 8.09,
+      "avgClarity": 9.36,
       "recentHoldReasons": [
+        "Chief Editor AI pass held story (Draft lacks mandatory TRINITY9 desk anchoring to BSE/NSE moves, RBI/SEBI policy, or FII/DII flows against t",
         "Thin body (237 words < 250 minimum)",
         "Chief Editor AI pass held story (The draft violates desk standards by focusing entirely on a US tech story without anchoring it to BSE/NSE m",
         "Chief Editor AI pass held story (The draft violates desk standards by failing to anchor an international technology report to BSE/NSE moves,",
         "Claim figure(s) lack local entity-matched support in source/telemetry: 37.63%, 37%",
-        "Claim figure(s) lack local entity-matched support in source/telemetry: ₹2534.31, ₹3331.44",
-        "Disallowed personalized financial advice or guaranteed-return claim"
+        "Claim figure(s) lack local entity-matched support in source/telemetry: ₹2534.31, ₹3331.44"
       ]
     },
     "crypto-and-digital-assets": {
-      "approved": 35,
+      "approved": 36,
       "revised": 2,
-      "held": 1,
-      "scoreSamples": 29,
+      "held": 2,
+      "scoreSamples": 30,
       "avgFactual": 9.9,
-      "avgValueAdd": 9.09,
+      "avgValueAdd": 9.12,
       "avgClarity": 9.88,
       "recentHoldReasons": [
+        "Claim figure(s) lack local entity-matched support in source/telemetry: $50000",
         "Claim figure(s) lack local entity-matched support in source/telemetry: $1.74"
       ]
     },
@@ -285,16 +286,16 @@
   },
   "sourceStats": {
     "livemint.com": {
-      "approved": 62,
+      "approved": 65,
       "revised": 11,
-      "held": 22,
-      "lastSeenAt": "2026-12-25T03:43:10.896Z"
+      "held": 23,
+      "lastSeenAt": "2026-12-25T12:46:45.474Z"
     },
     "techcrunch.com": {
       "approved": 29,
-      "revised": 5,
+      "revised": 6,
       "held": 10,
-      "lastSeenAt": "2026-12-25T03:43:10.896Z"
+      "lastSeenAt": "2026-12-25T12:46:45.474Z"
     },
     "news18.com": {
       "approved": 27,
@@ -303,10 +304,10 @@
       "lastSeenAt": "2026-12-24T22:19:43.279Z"
     },
     "cointelegraph.com": {
-      "approved": 25,
+      "approved": 26,
       "revised": 2,
-      "held": 1,
-      "lastSeenAt": "2026-12-25T03:43:10.896Z"
+      "held": 2,
+      "lastSeenAt": "2026-12-25T12:46:45.474Z"
     },
     "bbc.co.uk": {
       "approved": 5,
@@ -329,8 +330,8 @@
     "arstechnica.com": {
       "approved": 9,
       "revised": 1,
-      "held": 2,
-      "lastSeenAt": "2026-12-24T22:19:43.279Z"
+      "held": 3,
+      "lastSeenAt": "2026-12-25T12:46:45.474Z"
     },
     "theverge.com": {
       "approved": 2,
@@ -496,6 +497,12 @@
     }
   },
   "recentRuns": [
+    {
+      "at": "2026-12-25T12:46:45.474Z",
+      "published": 5,
+      "revised": 1,
+      "held": 3
+    },
     {
       "at": "2026-12-25T03:43:10.896Z",
       "published": 5,

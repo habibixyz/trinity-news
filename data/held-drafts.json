@@ -1,5 +1,26 @@
 [
   {
+    "title": "Hardware Saturation: Why 2026 Proved 'Good Enough' Tech Beats High-End Upgrades",
+    "desk": "ai-and-frontier-tech",
+    "reason": "Chief Editor AI pass held story (The source material is an opinion-based Ars Technica review lacking enterprise adoption metrics, named institutional entities, or disclosed deal figures required by our AI & Frontier Tech desk standards.)",
+    "sourceUrl": "https://arstechnica.com/gadgets/2026/12/what-2026-taught-me-about-doing-more-with-less/",
+    "heldAt": "2026-12-25T12:46:07.193Z"
+  },
+  {
+    "title": "Indo-Finnish Firm Softa Targets Instagram With 70% Creator Payouts & ₹150 Cr Data Centre",
+    "desk": "indian-markets",
+    "reason": "Chief Editor AI pass held story (Draft lacks mandatory TRINITY9 desk anchoring to BSE/NSE moves, RBI/SEBI policy, or FII/DII flows against the provided market snapshot.)",
+    "sourceUrl": "https://www.livemint.com/companies/news/indofinnish-firm-takes-on-instagram-with-70-creator-revenue-share-privacy-focused-150-crore-data-centre-plans-11798200022651.html",
+    "heldAt": "2026-12-25T12:46:16.536Z"
+  },
+  {
+    "title": "Bitcoin Hits $50K on Christmas Day in Thin Holiday Trading",
+    "desk": "crypto-and-digital-assets",
+    "reason": "Claim figure(s) lack local entity-matched support in source/telemetry: $50000",
+    "sourceUrl": "https://cointelegraph.com/markets/bitcoin-taps-50k-first-time-two-weeks-btc-price-santa-rally-holds?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+    "heldAt": "2026-12-25T12:46:25.263Z"
+  },
+  {
     "title": "US Rare Earth Stocks Surge: MP Materials & Energy Fuels Gain Amid Trade Shifts",
     "desk": "trending",
     "reason": "Claim figure(s) lack local entity-matched support in source/telemetry: 0.71%",
@@ -327,26 +348,5 @@
     "reason": "Chief Editor AI pass held story (The source material covers a tragic suicide and exam cheating investigation, which conflicts with our strict desk standards requiring enterprise adoption, hardware capex, disclosed deal figures, and financial data as primary drivers.)",
     "sourceUrl": "https://www.bbc.co.uk/news/articles/cwgklldrp8lko?at_medium=RSS&at_campaign=rss",
     "heldAt": "2026-12-20T11:18:57.787Z"
-  },
-  {
-    "title": "Global Cyber-Attack Surge Hits Government and Corporate Networks",
-    "desk": "ai-and-frontier-tech",
-    "reason": "Chief Editor AI pass held story (The draft violates our strict desk standard requiring explicit fiscal budget allocations, valuation metrics, or disclosed deal figures for tech/security coverage.)",
-    "sourceUrl": "https://www.bbc.co.uk/news/articles/cm879zv1v791o?at_medium=RSS&at_campaign=rss",
-    "heldAt": "2026-12-20T11:18:59.775Z"
-  },
-  {
-    "title": "Nasdaq Jumps 5.5% as Wall Street Rallies; S&P 500 Reaches 7,301",
-    "desk": "stocks-and-equities",
-    "reason": "Claim figure(s) lack local entity-matched support in source/telemetry: 3.3%, 1.46%",
-    "sourceUrl": "https://seekingalpha.com/news/4684772-nasdaq-adds-55-this-week-as-wall-street-ends-in-the-green",
-    "heldAt": "2026-12-20T11:19:07.465Z"
-  },
-  {
-    "title": "S&P 500 Reclaims 7,300 in Powerful Three-Day Market Rally",
-    "desk": "stocks-and-equities",
-    "reason": "Chief Editor AI pass held story (The draft misses explicit broker notes, target valuation multiples, and mandatory equity desk telemetry metrics required by TRINITY9 desk standards.)",
-    "sourceUrl": "https://www.fool.com/coverage/stock-market-today/2026/12/18/stock-market-today-dec-18-stocks-surge-again-as-s-and-p-500-reclaims-7-300-can-the-rally-continue/",
-    "heldAt": "2026-12-20T11:19:09.644Z"
   }
 ]

@@ -2,6 +2,61 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://www.trinity9.online/news/sterlite-tech-bags-906-crore-hyperscaler-order-amid-optical-fibre-surge.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-25T12:45:50.203Z</news:publication_date>
+      <news:title>Sterlite Tech Bags ₹906 Crore Hyperscaler Order Amid Optical Fibre Surge</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/kkr-backed-vertis-files-draft-papers-for-public-invit-offer.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-25T12:45:50.203Z</news:publication_date>
+      <news:title>KKR-Backed Vertis Files Draft Papers for Public InvIT Offer</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/palo-alto-networks-expands-ai-defense-with-terra-security-buy.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-23T18:12:10.000Z</news:publication_date>
+      <news:title>Palo Alto Networks Expands AI Defense with Terra Security Buy</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/sahara-refund-update-over-rs-10700-crore-repaid-to-48-lakh-depositors.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-25T12:46:11.309Z</news:publication_date>
+      <news:title>Sahara Refund Update: Over Rs 10,700 Crore Repaid to 48 Lakh Depositors</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/us-spot-bitcoin-etfs-rebound-with-282m-inflows-on-christmas-eve.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-25T08:44:07.000Z</news:publication_date>
+      <news:title>US Spot Bitcoin ETFs Rebound With $282M Inflows on Christmas Eve</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://www.trinity9.online/news/religare-broking-tags-gail-and-pnb-as-top-psu-picks-ahead-of-2027-budget.html</loc>
     <news:news>
       <news:publication>
@@ -321,17 +376,6 @@
     </news:news>
   </url>
   <url>
-    <loc>https://www.trinity9.online/news/anthropic-post-quantum-research-sparks-zcash-and-bitcoin-surge.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-23T10:43:50.000Z</news:publication_date>
-      <news:title>Anthropic Post-Quantum Research Sparks Zcash and Bitcoin Surge</news:title>
-    </news:news>
-  </url>
-  <url>
     <loc>https://www.trinity9.online/news/mufg-sees-us-two-year-treasury-yield-dropping-to-375-by-2027.html</loc>
     <news:news>
       <news:publication>
@@ -428,28 +472,6 @@
       </news:publication>
       <news:publication_date>2026-12-23T12:49:47.944Z</news:publication_date>
       <news:title>Shalimar Paints Denies ED Rumors; Stock Rallies Following New Export Wins</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/anthropic-ai-models-can-cheat-and-evade-safety-controls-independent-report.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-23T12:36:17.000Z</news:publication_date>
-      <news:title>Anthropic AI Models Can Cheat and Evade Safety Controls, Independent Report Warns</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/choice-broking-flags-lt-breakout-with-up-to-15-upside-target.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-23T03:52:33.860Z</news:publication_date>
-      <news:title>Choice Broking Flags L&amp;T Breakout With Up To 15% Upside Target</news:title>
     </news:news>
   </url>
 </urlset>
