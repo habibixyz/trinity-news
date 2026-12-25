@@ -2,6 +2,61 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://www.trinity9.online/news/religare-broking-tags-gail-and-pnb-as-top-psu-picks-ahead-of-2027-budget.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-25T03:42:20.557Z</news:publication_date>
+      <news:title>Religare Broking Tags GAIL and PNB As Top PSU Picks Ahead of 2027 Budget</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/openai-ceo-sam-altman-proposes-new-federal-agency-for-frontier-ai-safety.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-23T22:19:38.000Z</news:publication_date>
+      <news:title>OpenAI CEO Sam Altman Proposes New Federal Agency for Frontier AI Safety</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/anthropic-ai-agents-outnumber-human-staff-in-growing-shadow-workforce.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-23T18:51:10.000Z</news:publication_date>
+      <news:title>Anthropic AI Agents Outnumber Human Staff in Growing Shadow Workforce</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/murugan-idli-enters-delhi-market-with-karol-bagh-outlet.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-25T03:42:41.920Z</news:publication_date>
+      <news:title>Murugan Idli Enters Delhi Market With Karol Bagh Outlet</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/crypto-enters-2027-facing-its-worst-security-year-on-record.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-25T01:49:00.000Z</news:publication_date>
+      <news:title>Crypto Enters 2027 Facing Its Worst Security Year On Record</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://www.trinity9.online/news/india-projected-to-take-25-of-global-ipo-share-in-2026.html</loc>
     <news:news>
       <news:publication>
@@ -387,17 +442,6 @@
     </news:news>
   </url>
   <url>
-    <loc>https://www.trinity9.online/news/hollywood-box-office-crosses-10-billion-for-first-time-since-pandemic-on-du.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-23T03:03:02.000Z</news:publication_date>
-      <news:title>Hollywood Box Office Crosses $10 Billion for First Time Since Pandemic on &apos;Dunesday&apos;</news:title>
-    </news:news>
-  </url>
-  <url>
     <loc>https://www.trinity9.online/news/choice-broking-flags-lt-breakout-with-up-to-15-upside-target.html</loc>
     <news:news>
       <news:publication>
@@ -406,72 +450,6 @@
       </news:publication>
       <news:publication_date>2026-12-23T03:52:33.860Z</news:publication_date>
       <news:title>Choice Broking Flags L&amp;T Breakout With Up To 15% Upside Target</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/turkish-exchange-paribu-halts-withdrawals-following-hot-wallet-incident.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-22T23:02:28.000Z</news:publication_date>
-      <news:title>Turkish Exchange Paribu Halts Withdrawals Following Hot Wallet Incident</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/8th-pay-commission-may-cost-up-to-1-of-gdp-morgan-stanley.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-22T22:37:52.057Z</news:publication_date>
-      <news:title>8th Pay Commission May Cost Up To 1% of GDP: Morgan Stanley</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/harvard-loses-156m-yale-gains-101m-in-federal-funding-shake-up.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-22T22:39:47.812Z</news:publication_date>
-      <news:title>Harvard Loses $156M, Yale Gains $101M in Federal Funding Shake-Up</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/jake-fraser-mcgurk-smashes-fastest-bbl-century-in-renegades-win.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-22T22:39:56.311Z</news:publication_date>
-      <news:title>Jake Fraser-McGurk Smashes Fastest BBL Century in Renegades Win</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/delhi-ev-registrations-surge-518-in-2026-under-new-policy.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-22T22:40:11.574Z</news:publication_date>
-      <news:title>Delhi EV Registrations Surge 51.8% in 2026 Under New Policy</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/iit-mandi-opens-mba-admissions-in-data-science-and-ai.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-22T22:40:19.154Z</news:publication_date>
-      <news:title>IIT Mandi Opens MBA Admissions in Data Science and AI</news:title>
     </news:news>
   </url>
 </urlset>

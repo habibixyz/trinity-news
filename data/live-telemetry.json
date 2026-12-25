@@ -1,11 +1,11 @@
 {
-  "updatedAt": "2026-12-24T22:17:30.042Z",
+  "updatedAt": "2026-12-25T03:42:10.404Z",
   "kpis": [
     {
       "id": "sentiment",
       "label": "Market Sentiment",
-      "value": "13 / 100",
-      "change": "+3 pts (24h)",
+      "value": "15 / 100",
+      "change": "+2 pts (24h)",
       "subtext": "Extreme Fear · 24h Sentiment Gauge",
       "positive": false,
       "icon": "pulse"
@@ -31,8 +31,8 @@
     {
       "id": "derivatives-oi",
       "label": "Derivatives OI",
-      "value": "$104.26B",
-      "change": "Vol $317.48B",
+      "value": "$103.86B",
+      "change": "Vol $320.35B",
       "subtext": "Top 25 Exchanges · Live Perpetuals",
       "positive": true,
       "icon": "stocks"
@@ -56,10 +56,10 @@
     "positive": true
   },
   "cryptoFearGreed": {
-    "score": 13,
+    "score": 15,
     "rating": "Extreme Fear",
-    "delta": 3,
-    "deltaFormatted": "+3 pts",
+    "delta": 2,
+    "deltaFormatted": "+2 pts",
     "positive": false
   },
   "worldEquities": {
@@ -156,23 +156,23 @@
       "region": "India",
       "priceFormatted": "25,280.4",
       "openFormatted": "25,490.45",
-      "prevCloseFormatted": "25,465.2",
+      "prevCloseFormatted": "25,526",
       "dayHighFormatted": "25,496.25",
       "dayLowFormatted": "25,253",
       "high52wFormatted": "26,373.2",
       "low52wFormatted": "22,179.9",
-      "pointsChange": -184.8,
+      "pointsChange": -245.6,
       "changePct": -0.96,
       "changeFormatted": "-0.96%",
       "positive": false,
       "sparkline7d": [
-        25900.6,
         25666.7,
         25660.25,
         25728.55,
         25562.55,
         25465.2,
-        25526
+        25526,
+        25280.4
       ]
     },
     {
@@ -181,23 +181,23 @@
       "region": "India",
       "priceFormatted": "82,141.19",
       "openFormatted": "82,990.57",
-      "prevCloseFormatted": "82,831.56",
+      "prevCloseFormatted": "82,965.33",
       "dayHighFormatted": "82,998.66",
       "dayLowFormatted": "82,102.55",
       "high52wFormatted": "85,883.5",
       "low52wFormatted": "71,292.88",
-      "pointsChange": -690.37,
+      "pointsChange": -824.14,
       "changePct": -0.99,
       "changeFormatted": "-0.99%",
       "positive": false,
       "sparkline7d": [
-        84459.91,
         83537.32,
         83586.55,
         83654.4,
         83277.82,
         82831.56,
-        82965.33
+        82965.33,
+        82179.2
       ]
     },
     {
@@ -205,7 +205,7 @@
       "name": "FTSE 100",
       "region": "UK",
       "priceFormatted": "10,938",
-      "openFormatted": "10,906.67",
+      "openFormatted": "10,906.7",
       "prevCloseFormatted": "10,907.4",
       "dayHighFormatted": "10,954.93",
       "dayLowFormatted": "10,905.14",
@@ -254,25 +254,25 @@
       "symbol": "^N225",
       "name": "Nikkei 225",
       "region": "Japan",
-      "priceFormatted": "60,615.39",
-      "openFormatted": "60,687.25",
-      "prevCloseFormatted": "61,013.6",
-      "dayHighFormatted": "61,036.02",
-      "dayLowFormatted": "60,390.58",
+      "priceFormatted": "60,316.32",
+      "openFormatted": "60,493.36",
+      "prevCloseFormatted": "60,615.39",
+      "dayHighFormatted": "60,722.85",
+      "dayLowFormatted": "60,279.57",
       "high52wFormatted": "72,831.73",
       "low52wFormatted": "50,198.97",
-      "pointsChange": -398.21,
-      "changePct": 0.7,
-      "changeFormatted": "+0.70%",
-      "positive": true,
+      "pointsChange": -299.07,
+      "changePct": -0.49,
+      "changeFormatted": "-0.49%",
+      "positive": false,
       "sparkline7d": [
-        58198.21,
-        58033.11,
         59765.96,
         60482.35,
         61438.76,
         61013.6,
-        60196.63
+        60196.63,
+        60615.39,
+        60316.32
       ]
     },
     {
@@ -281,23 +281,23 @@
       "region": "Hong Kong",
       "priceFormatted": "22,697.41",
       "openFormatted": "22,512.29",
-      "prevCloseFormatted": "22,230.68",
+      "prevCloseFormatted": "22,593.49",
       "dayHighFormatted": "22,697.41",
       "dayLowFormatted": "22,512.29",
       "high52wFormatted": "28,056.1",
       "low52wFormatted": "21,714.37",
-      "pointsChange": 466.73,
+      "pointsChange": 103.92,
       "changePct": 0.46,
       "changeFormatted": "+0.46%",
       "positive": true,
       "sparkline7d": [
-        22126.36,
         21956.81,
         21872.67,
         22006.64,
         22214.8,
         22230.68,
-        22593.49
+        22593.49,
+        22697.41
       ]
     }
   ],
@@ -353,14 +353,14 @@
     {
       "id": "crypto",
       "bucket": "Crypto & Digital Assets",
-      "proxy": "Total Cap $1.81T",
+      "proxy": "Total Cap $1.82T",
       "icon": "crypto",
-      "changePct": -0.19,
-      "changeFormatted": "-0.19%",
-      "volumeFormatted": "$74.69B",
-      "direction": "Outflow",
-      "positive": false,
-      "note": "BTC Dominance: 54.3%"
+      "changePct": 0.28,
+      "changeFormatted": "+0.28%",
+      "volumeFormatted": "$77.37B",
+      "direction": "Inflow",
+      "positive": true,
+      "note": "BTC Dominance: 54.4%"
     },
     {
       "id": "bonds",
@@ -375,7 +375,7 @@
       "note": "US 10Y Yield: 5.03%"
     }
   ],
-  "flowNarrative": "Global mood is cautious — Stocks show Neutral (54/100) while Crypto sits in Extreme Fear (13/100). Today, money is flowing fastest into Broad Global & US Stocks (+0.79%) and US Tech & AI Equities (+0.53%), while rotating out of US Treasury Bonds (20Y+) (-0.28%).",
+  "flowNarrative": "Global mood is cautious — Stocks show Neutral (54/100) while Crypto sits in Extreme Fear (15/100). Today, money is flowing fastest into Broad Global & US Stocks (+0.79%) and US Tech & AI Equities (+0.53%), while rotating out of US Treasury Bonds (20Y+) (-0.28%).",
   "etfs": [
     {
       "ticker": "IBIT",
@@ -433,7 +433,7 @@
       "changePct": -0.64,
       "changeFormatted": "-0.64%",
       "turnoverFormatted": "$19.9M",
-      "dollarFlowProxyFormatted": "-$126.8K",
+      "dollarFlowProxyFormatted": "-$126.6K",
       "positive": false,
       "marketTime": "2026-12-24T10:00:04.000Z"
     },
@@ -491,7 +491,7 @@
     "india10y": 7.28,
     "india10yDate": "2026-11-01",
     "spreadBps": 225,
-    "usdInr": 92.83,
+    "usdInr": 92.93,
     "vix": {
       "price": 14.82,
       "chgPct": -5.49,
@@ -606,74 +606,69 @@
     }
   },
   "cryptoGlobal": {
-    "totalMarketCap": "$1.81T",
-    "totalVolume24h": "$74.69B",
-    "marketCapChange24h": -0.19,
-    "btcDominance": "54.3%",
+    "totalMarketCap": "$1.82T",
+    "totalVolume24h": "$77.37B",
+    "marketCapChange24h": 0.28,
+    "btcDominance": "54.4%",
     "ethDominance": "10.5%"
   },
   "defiFlows": {
-    "updatedAt": "2026-12-24T22:17:31.140Z",
-    "stablecoinTotalUsd": 280675442381,
-    "stablecoinTotalFormatted": "$280.68B",
-    "stablecoin7dPct": -0.42,
-    "stablecoin7dDeltaFormatted": "-$1.20B",
+    "updatedAt": "2026-12-25T03:42:11.598Z",
+    "stablecoinTotalUsd": 280772134148,
+    "stablecoinTotalFormatted": "$280.77B",
+    "stablecoin7dPct": -0.44,
+    "stablecoin7dDeltaFormatted": "-$1.24B",
     "topStablecoins": [
       {
         "symbol": "USDT",
         "name": "Tether",
-        "circulatingUsd": 169532658156,
-        "circulatingFormatted": "$169.53B",
+        "circulatingUsd": 169536051185,
+        "circulatingFormatted": "$169.54B",
         "sharePct": 60.4,
-        "change7dPct": -1.19
+        "change7dPct": -1.17
       },
       {
         "symbol": "USDC",
         "name": "USD Coin",
-        "circulatingUsd": 69128205858,
-        "circulatingFormatted": "$69.13B",
+        "circulatingUsd": 69190375257,
+        "circulatingFormatted": "$69.19B",
         "sharePct": 24.6,
-        "change7dPct": -0.08
+        "change7dPct": -0.09
       },
       {
         "symbol": "USDe",
         "name": "Ethena USDe",
-        "circulatingUsd": 5046270682,
-        "circulatingFormatted": "$5.05B",
+        "circulatingUsd": 5035719211,
+        "circulatingFormatted": "$5.04B",
         "sharePct": 1.8,
-        "change7dPct": 7.27
+        "change7dPct": 7.29
       },
       {
         "symbol": "USDS",
         "name": "Sky Dollar",
-        "circulatingUsd": 4523074647,
-        "circulatingFormatted": "$4.52B",
+        "circulatingUsd": 4526649650,
+        "circulatingFormatted": "$4.53B",
         "sharePct": 1.6,
-        "change7dPct": 2.92
+        "change7dPct": 2.58
       },
       {
         "symbol": "DAI",
         "name": "Dai",
-        "circulatingUsd": 3611334917,
-        "circulatingFormatted": "$3.61B",
+        "circulatingUsd": 3615280431,
+        "circulatingFormatted": "$3.62B",
         "sharePct": 1.3,
-        "change7dPct": 1.03
+        "change7dPct": 1.15
       },
       {
         "symbol": "RLUSD",
         "name": "Ripple USD",
-        "circulatingUsd": 3138115440,
+        "circulatingUsd": 3143342406,
         "circulatingFormatted": "$3.14B",
         "sharePct": 1.1,
-        "change7dPct": 9.04
+        "change7dPct": 6.02
       }
     ],
     "history30d": [
-      {
-        "date": "2026-11-25",
-        "label": "Nov 25",
-        "totalB": 281.59
-      },
       {
         "date": "2026-11-26",
         "label": "Nov 26",
@@ -817,126 +812,131 @@
       {
         "date": "2026-12-24",
         "label": "Dec 24",
-        "totalB": 278.26
+        "totalB": 278.25
+      },
+      {
+        "date": "2026-12-25",
+        "label": "Dec 25",
+        "totalB": 278.79
       }
     ],
-    "totalTvlUsd": 60414884730,
-    "totalTvlFormatted": "$60.41B",
+    "totalTvlUsd": 61078666170,
+    "totalTvlFormatted": "$61.08B",
     "topChains": [
       {
         "name": "Ethereum",
         "symbol": "ETH",
-        "tvl": 33026536959,
-        "tvlFormatted": "$33.03B",
+        "tvl": 33417905578,
+        "tvlFormatted": "$33.42B",
         "sharePct": 54.7
       },
       {
         "name": "Base",
         "symbol": "BASE",
-        "tvl": 4125126095,
-        "tvlFormatted": "$4.13B",
-        "sharePct": 6.8
+        "tvl": 4193767539,
+        "tvlFormatted": "$4.19B",
+        "sharePct": 6.9
       },
       {
         "name": "Solana",
         "symbol": "SOL",
-        "tvl": 4072937130,
-        "tvlFormatted": "$4.07B",
-        "sharePct": 6.7
+        "tvl": 4126525645,
+        "tvlFormatted": "$4.13B",
+        "sharePct": 6.8
       },
       {
         "name": "Tron",
         "symbol": "TRX",
-        "tvl": 4011225556,
-        "tvlFormatted": "$4.01B",
+        "tvl": 4028655588,
+        "tvlFormatted": "$4.03B",
         "sharePct": 6.6
       },
       {
         "name": "BSC",
         "symbol": "BNB",
-        "tvl": 3674301818,
-        "tvlFormatted": "$3.67B",
+        "tvl": 3713561266,
+        "tvlFormatted": "$3.71B",
         "sharePct": 6.1
       },
       {
         "name": "Hyperliquid L1",
         "symbol": "HYPE",
-        "tvl": 2321319576,
-        "tvlFormatted": "$2.32B",
+        "tvl": 2343647361,
+        "tvlFormatted": "$2.34B",
         "sharePct": 3.8
       },
       {
         "name": "Arbitrum",
         "symbol": "ARB",
-        "tvl": 1091573931,
-        "tvlFormatted": "$1.09B",
+        "tvl": 1101494934,
+        "tvlFormatted": "$1.10B",
         "sharePct": 1.8
       },
       {
         "name": "Robinhood Chain",
         "symbol": "ROBI",
-        "tvl": 996010037,
-        "tvlFormatted": "$996.0M",
+        "tvl": 996927885,
+        "tvlFormatted": "$996.9M",
         "sharePct": 1.6
       }
     ],
-    "fees24hUsd": 56902130,
-    "fees24hFormatted": "$56.9M",
+    "fees24hUsd": 63944537,
+    "fees24hFormatted": "$63.9M",
     "topFeeProtocols": [
       {
         "name": "Tether",
         "category": "Stablecoin Issuer",
-        "fees24h": 16920575,
-        "change1d": -0.15,
+        "fees24h": 16897502,
+        "change1d": -0.14,
         "fees24hFormatted": "$16.9M"
       },
       {
         "name": "Circle USDC",
         "category": "Stablecoin Issuer",
-        "fees24h": 6945779,
-        "change1d": -0.09,
+        "fees24h": 6913590,
+        "change1d": -0.46,
         "fees24hFormatted": "$6.9M"
       },
       {
         "name": "Ethena USDe",
         "category": "Basis Trading",
-        "fees24h": 3858716,
-        "change1d": 9300.5,
-        "fees24hFormatted": "$3.9M"
-      },
-      {
-        "name": "Hyperliquid Perps",
-        "category": "Derivatives",
-        "fees24h": 2973504,
-        "change1d": -27.63,
-        "fees24hFormatted": "$3.0M"
+        "fees24h": 4576604,
+        "change1d": 11329.51,
+        "fees24hFormatted": "$4.6M"
       },
       {
         "name": "Polymarket US",
         "category": "Prediction Market",
-        "fees24h": 2774522,
-        "change1d": -18.27,
-        "fees24hFormatted": "$2.8M"
+        "fees24h": 3212660,
+        "change1d": 15.79,
+        "fees24hFormatted": "$3.2M"
+      },
+      {
+        "name": "Hyperliquid Perps",
+        "category": "Derivatives",
+        "fees24h": 2995028,
+        "change1d": 0.72,
+        "fees24hFormatted": "$3.0M"
       },
       {
         "name": "Midas RWA",
         "category": "RWA",
         "fees24h": 1589646,
-        "change1d": 3359.06,
+        "change1d": 11201.34,
         "fees24hFormatted": "$1.6M"
       },
       {
         "name": "PumpSwap",
         "category": "Dexs",
-        "fees24h": 1343630,
-        "change1d": 4.65,
-        "fees24hFormatted": "$1.3M"
+        "fees24h": 1230464,
+        "change1d": -8.42,
+        "fees24hFormatted": "$1.2M"
       },
       {
         "name": "Fragment",
         "category": "NFT Marketplace",
         "fees24h": 1210393,
-        "change1d": 2.55,
+        "change1d": 0,
         "fees24hFormatted": "$1.2M"
       }
     ]
@@ -992,7 +992,7 @@
     }
   ],
   "wealthBenchmarks": {
-    "historyUpdatedAt": "2026-12-24T22:17:38.156Z",
+    "historyUpdatedAt": "2026-12-25T03:42:18.500Z",
     "history": {
       "2000": {
         "goldUsdOz": 273.6,
@@ -1493,24 +1493,24 @@
     "current": {
       "goldUsdOz": 3646.7,
       "goldUsdPerGram": 117.24,
-      "goldInrPer10g": 108834,
+      "goldInrPer10g": 108955,
       "sp500": 7430.93,
       "nasdaq": 25187.15,
       "nifty50": 25280.4,
       "sensex": 82141.19,
-      "btcUsd": 49032.13,
-      "btcChgPct": 4.32,
-      "usdInr": 92.83,
+      "btcUsd": 49392.02,
+      "btcChgPct": 4.85,
+      "usdInr": 92.93,
       "fxPerUsd": {
         "USD": 1,
-        "INR": 92.83,
-        "EUR": 0.9346,
-        "GBP": 0.7814,
+        "INR": 92.93,
+        "EUR": 0.9341,
+        "GBP": 0.7824,
         "AUD": 1.5342,
         "AED": 3.6726,
-        "SGD": 1.2985,
-        "JPY": 161.95,
-        "CAD": 1.434
+        "SGD": 1.2987,
+        "JPY": 161.86,
+        "CAD": 1.4337
       },
       "indiaCpiYoY": 2.95,
       "usPceYoY": 3.26
@@ -1540,13 +1540,13 @@
         "change1h": "-0.01%",
         "change7d": "-0.99%",
         "sparkline7d": [
-          1271,
           1240,
           1244,
           1246,
           1235.5,
           1235,
-          1235
+          1235,
+          1228.8
         ],
         "pointsChange": -6.2,
         "changePct": -0.5,
@@ -1571,15 +1571,15 @@
         "change1h": "-0.40%",
         "change7d": "-1.45%",
         "sparkline7d": [
-          874.2,
           879,
           877.5,
           876.45,
           868.45,
           864.7,
-          865
+          865,
+          859.8
         ],
-        "pointsChange": -4.9,
+        "pointsChange": -5.2,
         "changePct": -0.6,
         "changeFormatted": "-0.60%",
         "positive": false,
@@ -1602,20 +1602,20 @@
         "change1h": "-0.09%",
         "change7d": "-0.54%",
         "sparkline7d": [
-          1667.5,
           1633.3,
           1659.5,
           1636.3,
           1624.4,
           1620,
-          1632.1
+          1632.1,
+          1630
         ],
-        "pointsChange": 10,
+        "pointsChange": -2.1,
         "changePct": -0.13,
         "changeFormatted": "-0.13%",
         "positive": false,
         "marketCapInr": 11744501858398,
-        "marketCapFormatted": "₹11.7 Lakh Cr ($127B)",
+        "marketCapFormatted": "₹11.7 Lakh Cr ($126B)",
         "volumeFormatted": "₹1,309 Cr"
       },
       {
@@ -1633,15 +1633,15 @@
         "change1h": "-0.32%",
         "change7d": "-1.95%",
         "sparkline7d": [
-          1164.1,
           1127.8,
           1095.2,
           1098.9,
           1115,
           1118.1,
-          1106
+          1106,
+          1083.5
         ],
-        "pointsChange": -34.6,
+        "pointsChange": -22.5,
         "changePct": -2.03,
         "changeFormatted": "-2.03%",
         "positive": false,
@@ -1664,15 +1664,15 @@
         "change1h": "-0.23%",
         "change7d": "-1.98%",
         "sparkline7d": [
-          2630,
           2562.1,
           2495,
           2540,
           2513.7,
           2533,
-          2500
+          2500,
+          2474.9
         ],
-        "pointsChange": -58.1,
+        "pointsChange": -25.1,
         "changePct": -1,
         "changeFormatted": "-1.00%",
         "positive": false,
@@ -1695,13 +1695,13 @@
         "change1h": "+0.12%",
         "change7d": "-4.14%",
         "sparkline7d": [
-          2021.2,
           2020.8,
           2038,
           2002.4,
           2016.9,
           1990,
-          1990
+          1990,
+          1940
         ],
         "pointsChange": -50,
         "changePct": -2.51,
@@ -1726,15 +1726,15 @@
         "change1h": "-0.10%",
         "change7d": "+1.68%",
         "sparkline7d": [
-          1119.4,
           1074,
           1082.8,
           1112,
           1083,
           1086.2,
-          1091.8
+          1091.8,
+          1092
         ],
-        "pointsChange": 5.8,
+        "pointsChange": 0.2,
         "changePct": 0.02,
         "changeFormatted": "+0.02%",
         "positive": true,
@@ -1757,15 +1757,15 @@
         "change1h": "-0.12%",
         "change7d": "-1.63%",
         "sparkline7d": [
-          4261,
           4290,
           4290,
           4324.8,
           4290,
           4259,
-          4285.4
+          4285.4,
+          4220
         ],
-        "pointsChange": -39,
+        "pointsChange": -65.4,
         "changePct": -1.53,
         "changeFormatted": "-1.53%",
         "positive": false,
@@ -1788,15 +1788,15 @@
         "change1h": "+0.05%",
         "change7d": "-0.47%",
         "sparkline7d": [
-          299.1,
           298.7,
           304.4,
           305,
           301,
           301.9,
-          303.9
+          303.9,
+          296.5
         ],
-        "pointsChange": -5.4,
+        "pointsChange": -7.4,
         "changePct": -2.44,
         "changeFormatted": "-2.44%",
         "positive": false,
@@ -1819,15 +1819,15 @@
         "change1h": "-0.22%",
         "change7d": "-2.83%",
         "sparkline7d": [
-          1462.3,
           1440,
           1429.7,
           1405.4,
           1392.5,
           1395,
-          1401.1
+          1401.1,
+          1393.3
         ],
-        "pointsChange": -1.7,
+        "pointsChange": -7.8,
         "changePct": -0.56,
         "changeFormatted": "-0.56%",
         "positive": false,
@@ -1850,15 +1850,15 @@
         "change1h": "+0.06%",
         "change7d": "-1.64%",
         "sparkline7d": [
-          516.2,
           517,
           518.9,
           520.85,
           522,
           514.25,
-          510.6
+          510.6,
+          510
         ],
-        "pointsChange": -4.25,
+        "pointsChange": -0.6,
         "changePct": -0.12,
         "changeFormatted": "-0.12%",
         "positive": false,
@@ -1881,15 +1881,15 @@
         "change1h": "+0.01%",
         "change7d": "+1.51%",
         "sparkline7d": [
-          1094.7,
           1079.2,
           1072.6,
           1088,
           1085,
           1067.7,
-          1087
+          1087,
+          1075
         ],
-        "pointsChange": 7.3,
+        "pointsChange": -12,
         "changePct": -1.1,
         "changeFormatted": "-1.10%",
         "positive": false,
@@ -1912,15 +1912,15 @@
         "change1h": "-0.01%",
         "change7d": "-1.06%",
         "sparkline7d": [
-          3523.2,
           3489.2,
           3492.4,
           3462,
           3484.6,
           3478.2,
-          3504.6
+          3504.6,
+          3442
         ],
-        "pointsChange": -36.2,
+        "pointsChange": -62.6,
         "changePct": -1.79,
         "changeFormatted": "-1.79%",
         "positive": false,
@@ -1943,15 +1943,15 @@
         "change1h": "+0.24%",
         "change7d": "+2.82%",
         "sparkline7d": [
-          2042.6,
           2084.3,
           2075,
           2170.8,
           2160,
           2150,
-          2154
+          2154,
+          2130.5
         ],
-        "pointsChange": -19.5,
+        "pointsChange": -23.5,
         "changePct": -1.09,
         "changeFormatted": "-1.09%",
         "positive": false,
@@ -1974,15 +1974,15 @@
         "change1h": "-0.17%",
         "change7d": "-2.71%",
         "sparkline7d": [
-          13653,
           13600,
           13507,
           13576,
           13639,
           13625,
-          13450
+          13450,
+          13231
         ],
-        "pointsChange": -394,
+        "pointsChange": -219,
         "changePct": -1.63,
         "changeFormatted": "-1.63%",
         "positive": false,
@@ -2005,15 +2005,15 @@
         "change1h": "+0.13%",
         "change7d": "-3.60%",
         "sparkline7d": [
-          1528.8,
           1462,
           1433.5,
           1446.1,
           1451.7,
           1443.1,
-          1425
+          1425,
+          1394
         ],
-        "pointsChange": -49.1,
+        "pointsChange": -31,
         "changePct": -2.17,
         "changeFormatted": "-2.17%",
         "positive": false,
@@ -2036,15 +2036,15 @@
         "change1h": "-0.04%",
         "change7d": "+1.08%",
         "sparkline7d": [
-          4784.5,
           4734,
           4694.6,
           4662.6,
           4742,
           4800,
-          4845
+          4845,
+          4776
         ],
-        "pointsChange": -24,
+        "pointsChange": -69,
         "changePct": -1.42,
         "changeFormatted": "-1.42%",
         "positive": false,
@@ -2067,15 +2067,15 @@
         "change1h": "+0.29%",
         "change7d": "-0.25%",
         "sparkline7d": [
-          319,
           318.6,
           318,
           322.55,
           319.05,
           317.9,
-          319.4
+          319.4,
+          316.2
         ],
-        "pointsChange": -1.7,
+        "pointsChange": -3.2,
         "changePct": -1,
         "changeFormatted": "-1.00%",
         "positive": false,
@@ -2098,15 +2098,15 @@
         "change1h": "-0.09%",
         "change7d": "-3.01%",
         "sparkline7d": [
-          2180,
           2175,
           2167,
           2177.6,
           2175.3,
           2152.5,
-          2189
+          2189,
+          2125
         ],
-        "pointsChange": -27.5,
+        "pointsChange": -64,
         "changePct": -2.92,
         "changeFormatted": "-2.92%",
         "positive": false,
@@ -2129,15 +2129,15 @@
         "change1h": "+0.03%",
         "change7d": "-1.11%",
         "sparkline7d": [
-          12113,
           11990,
           12050,
           12119,
           11790,
           11844,
-          11930
+          11930,
+          11797
         ],
-        "pointsChange": -47,
+        "pointsChange": -133,
         "changePct": -1.11,
         "changeFormatted": "-1.11%",
         "positive": false,
@@ -2160,15 +2160,15 @@
         "change1h": "+0.09%",
         "change7d": "-2.22%",
         "sparkline7d": [
-          160,
           162.26,
           162.11,
           163.04,
           160.91,
           159.6,
-          159.32
+          159.32,
+          158.41
         ],
-        "pointsChange": -1.19,
+        "pointsChange": -0.91,
         "changePct": -0.57,
         "changeFormatted": "-0.57%",
         "positive": false,
@@ -2191,15 +2191,15 @@
         "change1h": "+0.08%",
         "change7d": "+1.38%",
         "sparkline7d": [
-          263.5,
           264.15,
           267.05,
           266.4,
           266.7,
           268.45,
-          268.2
+          268.2,
+          267.8
         ],
-        "pointsChange": -0.65,
+        "pointsChange": -0.4,
         "changePct": -0.15,
         "changeFormatted": "-0.15%",
         "positive": false,
@@ -2222,15 +2222,15 @@
         "change1h": "+0.01%",
         "change7d": "-2.17%",
         "sparkline7d": [
-          1837.9,
           1837.2,
           1832.2,
           1825.4,
           1816.2,
           1817.9,
-          1823.9
+          1823.9,
+          1797.3
         ],
-        "pointsChange": -20.6,
+        "pointsChange": -26.6,
         "changePct": -1.46,
         "changeFormatted": "-1.46%",
         "positive": false,
@@ -2253,15 +2253,15 @@
         "change1h": "+0.38%",
         "change7d": "-2.21%",
         "sparkline7d": [
-          1899.5,
           1872.4,
           1855,
           1860.1,
           1835,
           1817,
-          1825.9
+          1825.9,
+          1823.7
         ],
-        "pointsChange": 6.7,
+        "pointsChange": -2.2,
         "changePct": -0.12,
         "changeFormatted": "-0.12%",
         "positive": false,
@@ -2284,15 +2284,15 @@
         "change1h": "-0.03%",
         "change7d": "-3.97%",
         "sparkline7d": [
-          2611.2,
           2583.3,
           2559.4,
           2536.7,
           2550,
           2485,
-          2515
+          2515,
+          2470
         ],
-        "pointsChange": -15,
+        "pointsChange": -45,
         "changePct": -1.79,
         "changeFormatted": "-1.79%",
         "positive": false,
@@ -2315,20 +2315,20 @@
         "change1h": "+0.28%",
         "change7d": "-3.42%",
         "sparkline7d": [
-          958.35,
           945,
           931.5,
           960.8,
           952.5,
           950.75,
-          924.1
+          924.1,
+          890.7
         ],
-        "pointsChange": -60.05,
+        "pointsChange": -33.4,
         "changePct": -3.61,
         "changeFormatted": "-3.61%",
         "positive": false,
         "marketCapInr": 1811074432307,
-        "marketCapFormatted": "₹1.8 Lakh Cr ($20B)",
+        "marketCapFormatted": "₹1.8 Lakh Cr ($19B)",
         "volumeFormatted": "₹389 Cr"
       },
       {
@@ -2408,15 +2408,15 @@
         "change1h": "-0.10%",
         "change7d": "-2.62%",
         "sparkline7d": [
-          426.9,
           423.2,
           423,
           419.2,
           426.15,
           426,
-          423.95
+          423.95,
+          412.4
         ],
-        "pointsChange": -13.6,
+        "pointsChange": -11.55,
         "changePct": -2.72,
         "changeFormatted": "-2.72%",
         "positive": false,
@@ -2439,15 +2439,15 @@
         "change1h": "+0.22%",
         "change7d": "+1.97%",
         "sparkline7d": [
-          3204.2,
           3155.3,
           3221,
           3195.9,
           3235,
           3225.2,
-          3203.5
+          3203.5,
+          3211
         ],
-        "pointsChange": -14.2,
+        "pointsChange": 7.5,
         "changePct": 0.23,
         "changeFormatted": "+0.23%",
         "positive": true,
@@ -2554,7 +2554,7 @@
       "symbol": "AMZN",
       "rawPrice": 274.21,
       "priceFormatted": "$274.21",
-      "openFormatted": "$274.83",
+      "openFormatted": "$274.66",
       "dayHighFormatted": "$275.58",
       "dayLowFormatted": "$273.16",
       "high52wFormatted": "$287.20",
@@ -2577,7 +2577,7 @@
       "symbol": "SPCX",
       "rawPrice": 155.15,
       "priceFormatted": "$155.15",
-      "openFormatted": "$156.46",
+      "openFormatted": "$156.47",
       "dayHighFormatted": "$157.20",
       "dayLowFormatted": "$154.90",
       "high52wFormatted": "$225.64",
@@ -2646,7 +2646,7 @@
       "symbol": "AVGO",
       "rawPrice": 398.38,
       "priceFormatted": "$398.38",
-      "openFormatted": "$399.65",
+      "openFormatted": "$400.01",
       "dayHighFormatted": "$401.18",
       "dayLowFormatted": "$396.32",
       "high52wFormatted": "$495.00",
@@ -2784,7 +2784,7 @@
       "symbol": "AMD",
       "rawPrice": 481.1,
       "priceFormatted": "$481.10",
-      "openFormatted": "$484.44",
+      "openFormatted": "$484.70",
       "dayHighFormatted": "$492.17",
       "dayLowFormatted": "$478.03",
       "high52wFormatted": "$658.52",
@@ -5403,17 +5403,17 @@
       "high52wFormatted": "₹1,611.80",
       "low52wFormatted": "₹1,152.20",
       "athFormatted": "₹1,611.80",
-      "marketCapUsd": 179880856643,
-      "marketCapFormatted": "$179.88B",
-      "volumeFormatted": "$117.1M",
+      "marketCapUsd": 179681483693,
+      "marketCapFormatted": "$179.68B",
+      "volumeFormatted": "$117.0M",
       "sparkline7d": [
-        1271,
         1240,
         1244,
         1246,
         1235.5,
         1235,
-        1235
+        1235,
+        1228.8
       ]
     },
     {
@@ -5976,9 +5976,9 @@
     }
   ],
   "_meta": {
-    "btcPrice": 49032.13,
-    "btcChgPct": 4.32,
-    "usdInr": 92.827,
+    "btcPrice": 49392.02,
+    "btcChgPct": 4.85,
+    "usdInr": 92.93,
     "sources": [
       "Alternative.me",
       "CoinGecko",

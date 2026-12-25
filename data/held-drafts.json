@@ -1,5 +1,26 @@
 [
   {
+    "title": "US Rare Earth Stocks Surge: MP Materials & Energy Fuels Gain Amid Trade Shifts",
+    "desk": "trending",
+    "reason": "Claim figure(s) lack local entity-matched support in source/telemetry: 0.71%",
+    "sourceUrl": "https://www.livemint.com/market/stock-market-news/us-markets-today-usa-rare-earth-to-mp-materials-why-rare-earth-stocks-are-rising-amid-santa-rally-explained-11798164545491.html",
+    "heldAt": "2026-12-25T03:42:25.466Z"
+  },
+  {
+    "title": "S&P 500 Projected to See Strong Earnings Growth by 2027",
+    "desk": "stocks-and-equities",
+    "reason": "Chief Editor AI pass held story (The draft violates strict newsroom mandates requiring explicit broker names, ticker contexts, and valuation multiples for equity coverage, relying instead on generalized macro projections.)",
+    "sourceUrl": "https://www.msn.com/en-us/news/other/analysts-expect-strong-s-p-500-earnings-growth-in-2027-what-does-that-mean-for-investors/ar-AA2kcAeT",
+    "heldAt": "2026-12-25T03:42:38.857Z"
+  },
+  {
+    "title": "Tata Projects CEO Exit Highlights Pay Disconnect Amid Losses",
+    "desk": "indian-markets",
+    "reason": "Thin body (237 words < 250 minimum)",
+    "sourceUrl": "https://www.livemint.com/companies/tata-projects-ceo-exits-with-hefty-cheque-co-says-in-line-11798096744130.html",
+    "heldAt": "2026-12-25T03:42:45.760Z"
+  },
+  {
     "title": "Decrypt’s Top 2026 WTF Moments: From Chip Giant Scandals to Billion-Dollar Blunders",
     "desk": "trending",
     "reason": "Chief Editor AI pass held story (The source material reads like a satirical or highly speculative year-end opinion piece from Decrypt, and summarizing fictionalized or unverified futuristic/wild claims ('digital lobsters', 'AI founding a religion', 'CEO spy scandals') compromises our Bloomberg/FT editorial standard for hard-news financial journalism.)",
@@ -327,26 +348,5 @@
     "reason": "Chief Editor AI pass held story (The draft misses explicit broker notes, target valuation multiples, and mandatory equity desk telemetry metrics required by TRINITY9 desk standards.)",
     "sourceUrl": "https://www.fool.com/coverage/stock-market-today/2026/12/18/stock-market-today-dec-18-stocks-surge-again-as-s-and-p-500-reclaims-7-300-can-the-rally-continue/",
     "heldAt": "2026-12-20T11:19:09.644Z"
-  },
-  {
-    "title": "IRFC Bags Maharatna Status, Hands ₹1,245 Cr Interim Dividend to Govt",
-    "desk": "indian-markets",
-    "reason": "Claim figure(s) lack local entity-matched support in source/telemetry: ₹5000",
-    "sourceUrl": "https://www.livemint.com/companies/news/nirmala-sitharaman-receives-1-245-crore-dividend-cheque-from-irfc-psu-get-maharatna-status-11797748680366.html",
-    "heldAt": "2026-12-20T11:19:20.405Z"
-  },
-  {
-    "title": "South Korean Exam Scrutiny Intensifies Following AI Cheating Allegations",
-    "desk": "ai-and-frontier-tech",
-    "reason": "Chief Editor AI pass held story (This is a tragic human interest and crime/suicide story from the BBC, entirely unsuited for a Financial Times/Bloomberg-tier enterprise AI and frontier tech desk, despite forced macro insertions.)",
-    "sourceUrl": "https://www.bbc.co.uk/news/articles/cwgklldrp8lko?at_medium=RSS&at_campaign=rss",
-    "heldAt": "2026-12-20T02:40:21.372Z"
-  },
-  {
-    "title": "Nasdaq Jumps 5.5% as Wall Street Rallies; S&P 500 Reaches 7,301",
-    "desk": "stocks-and-equities",
-    "reason": "Claim figure(s) lack local entity-matched support in source/telemetry: 3.3%, 1.46%",
-    "sourceUrl": "https://seekingalpha.com/news/4684772-nasdaq-adds-55-this-week-as-wall-street-ends-in-the-green",
-    "heldAt": "2026-12-20T02:40:29.913Z"
   }
 ]
