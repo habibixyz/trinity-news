@@ -1,5 +1,26 @@
 [
   {
+    "title": "Jensen Huang, Nvidia, and the Risks of the Silicon Valley Founder Myth",
+    "desk": "ai-and-frontier-tech",
+    "reason": "Chief Editor AI pass held story (The source text is a fragmented, truncated web crawl containing nonsensical AI-generated hallucinations (such as Jensen Huang resigning and returning, which never happened in reality). Publishing this would severely violate our core editorial standard for factual verification.)",
+    "sourceUrl": "https://www.theverge.com/ai-artificial-intelligence/1057707/jensen-huang-founder-myth",
+    "heldAt": "2026-12-25T22:16:10.602Z"
+  },
+  {
+    "title": "Rare Market Signal Points to Big Moves Ahead by 2027",
+    "desk": "stocks-and-equities",
+    "reason": "Chief Editor AI pass held story (The draft violates core newsroom mandates requiring explicit broker notes, ticker symbols, valuation multiples, and upcoming catalysts for equity coverage, relying instead on vague source material.)",
+    "sourceUrl": "https://www.msn.com/en-us/news/other/the-stock-market-just-flashed-a-rare-signal-you-probably-missed-history-says-a-big-move-is-coming-in-2027/ar-AA2kbQrm",
+    "heldAt": "2026-12-25T22:16:21.325Z"
+  },
+  {
+    "title": "UAE Backers Unwind $500M Stake in Trump Family Crypto Firm",
+    "desk": "indian-markets",
+    "reason": "Chief Editor AI pass held story (The draft violates desk standards for the Indian Markets & Dalal St desk by failing to anchor an international transaction to BSE/NSE moves, RBI/SEBI policy, FII/DII flows, or verified domestic corporate impacts.)",
+    "sourceUrl": "https://www.livemint.com/companies/news/why-is-uae-spy-sheikh-giving-up-49-per-cent-stake-in-trumps-proposed-crypto-bank-heres-what-changed-11798213902914.html",
+    "heldAt": "2026-12-25T22:16:43.212Z"
+  },
+  {
     "title": "Hardware Saturation: Why 2026 Proved 'Good Enough' Tech Beats High-End Upgrades",
     "desk": "ai-and-frontier-tech",
     "reason": "Chief Editor AI pass held story (The source material is an opinion-based Ars Technica review lacking enterprise adoption metrics, named institutional entities, or disclosed deal figures required by our AI & Frontier Tech desk standards.)",
@@ -327,26 +348,5 @@
     "reason": "Chief Editor AI pass held story (The draft lacks required equity desk standards such as explicit broker notes, valuation multiples, and specific capital deployment catalysts for an unregistered equity sale, making it too thin for publication.)",
     "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1920145/000119312526503443/0001193125-26-503443-index.htm",
     "heldAt": "2026-12-20T20:52:41.598Z"
-  },
-  {
-    "title": "OpenAI Claims Breakthrough on Millennium Prize Math Problem",
-    "desk": "ai-and-frontier-tech",
-    "reason": "Chief Editor AI pass held story (The source material mentions OpenAI and Anthropic claims regarding Millennium Prize problems, but the underlying premise touches on unverified or speculative frontier developments that do not meet strict institutional newsroom verification standards for empirical financial or mathematical proof.)",
-    "sourceUrl": "https://www.theverge.com/ai-artificial-intelligence/1059950/openai-solves-another-millennium-prize-mathematics-problem",
-    "heldAt": "2026-12-20T16:27:56.897Z"
-  },
-  {
-    "title": "Goldman Sachs Private Credit Corp. Files New SEC Disclosure",
-    "desk": "stocks-and-equities",
-    "reason": "Chief Editor AI pass held story (The source filing lacks explicit ticker symbols, broker coverage notes, and valuation multiples required by the Stocks & Equities desk standards.)",
-    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1920145/000119312526503443/0001193125-26-503443-index.htm",
-    "heldAt": "2026-12-20T16:28:15.016Z"
-  },
-  {
-    "title": "South Korean Exam Guru Found Dead Amid AI Cheating Probes",
-    "desk": "ai-and-frontier-tech",
-    "reason": "Chief Editor AI pass held story (The source material covers a tragic suicide and exam cheating investigation, which conflicts with our strict desk standards requiring enterprise adoption, hardware capex, disclosed deal figures, and financial data as primary drivers.)",
-    "sourceUrl": "https://www.bbc.co.uk/news/articles/cwgklldrp8lko?at_medium=RSS&at_campaign=rss",
-    "heldAt": "2026-12-20T11:18:57.787Z"
   }
 ]

@@ -2,6 +2,50 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://www.trinity9.online/news/ashish-kacholia-portfolio-2026-ace-investor-adds-4-new-stocks.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-25T22:15:54.796Z</news:publication_date>
+      <news:title>Ashish Kacholia Portfolio 2026: Ace Investor Adds 4 New Stocks</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/michael-burry-wagers-on-broadcom-as-an-ai-shift-beyond-nvidia.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-25T22:15:54.795Z</news:publication_date>
+      <news:title>Michael Burry Wagers on Broadcom as an AI Shift Beyond Nvidia</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/sarvam-ai-fy26-net-loss-hits-366-crore-on-heavy-gpu-spends.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-25T22:16:24.953Z</news:publication_date>
+      <news:title>Sarvam AI FY26 Net Loss Hits ₹366 Crore on Heavy GPU Spends</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/launchnodes-exits-lido-validators-following-security-breach.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-25T21:50:46.000Z</news:publication_date>
+      <news:title>Launchnodes Exits Lido Validators Following Security Breach</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://www.trinity9.online/news/sterlite-tech-bags-906-crore-hyperscaler-order-amid-optical-fibre-surge.html</loc>
     <news:news>
       <news:publication>
@@ -21,17 +65,6 @@
       </news:publication>
       <news:publication_date>2026-12-25T12:45:50.203Z</news:publication_date>
       <news:title>KKR-Backed Vertis Files Draft Papers for Public InvIT Offer</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/palo-alto-networks-expands-ai-defense-with-terra-security-buy.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-23T18:12:10.000Z</news:publication_date>
-      <news:title>Palo Alto Networks Expands AI Defense with Terra Security Buy</news:title>
     </news:news>
   </url>
   <url>
@@ -79,17 +112,6 @@
     </news:news>
   </url>
   <url>
-    <loc>https://www.trinity9.online/news/anthropic-ai-agents-outnumber-human-staff-in-growing-shadow-workforce.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-23T18:51:10.000Z</news:publication_date>
-      <news:title>Anthropic AI Agents Outnumber Human Staff in Growing Shadow Workforce</news:title>
-    </news:news>
-  </url>
-  <url>
     <loc>https://www.trinity9.online/news/murugan-idli-enters-delhi-market-with-karol-bagh-outlet.html</loc>
     <news:news>
       <news:publication>
@@ -120,17 +142,6 @@
       </news:publication>
       <news:publication_date>2026-12-24T22:17:40.356Z</news:publication_date>
       <news:title>India Projected to Take 25% of Global IPO Share in 2026</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/cloudflare-reports-3000-surge-in-cyber-incident-calls-as-ai-hacking-rises.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-23T16:43:29.000Z</news:publication_date>
-      <news:title>Cloudflare Reports 3,000% Surge in Cyber Incident Calls as AI Hacking Rises</news:title>
     </news:news>
   </url>
   <url>
@@ -332,17 +343,6 @@
     </news:news>
   </url>
   <url>
-    <loc>https://www.trinity9.online/news/immortal-protocols-launches-99-violet-phone-with-vibe-codable-os.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-23T16:42:13.000Z</news:publication_date>
-      <news:title>Immortal Protocols Launches $99 Violet Phone With Vibe-Codable OS</news:title>
-    </news:news>
-  </url>
-  <url>
     <loc>https://www.trinity9.online/news/nvidia-salary-breakdown-us-filings-reveal-up-to-6-crore-pay.html</loc>
     <news:news>
       <news:publication>
@@ -387,39 +387,6 @@
     </news:news>
   </url>
   <url>
-    <loc>https://www.trinity9.online/news/tesla-delivers-first-steering-wheel-free-cybercab-to-private-customer.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-23T19:27:01.000Z</news:publication_date>
-      <news:title>Tesla Delivers First Steering-Wheel-Free Cybercab to Private Customer</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/chip-crunch-projected-for-2027-as-trade-war-warnings-mount.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-23T17:22:03.000Z</news:publication_date>
-      <news:title>Chip Crunch Projected for 2027 as Trade War Warnings Mount</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/uk-employment-tribunals-swamped-by-ai-generated-legal-filings.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-23T18:30:32.000Z</news:publication_date>
-      <news:title>UK Employment Tribunals Swamped By AI-Generated Legal Filings</news:title>
-    </news:news>
-  </url>
-  <url>
     <loc>https://www.trinity9.online/news/hyundai-india-arm-secures-408-acres-in-telangana-for-rd-expansion.html</loc>
     <news:news>
       <news:publication>
@@ -439,39 +406,6 @@
       </news:publication>
       <news:publication_date>2026-12-23T22:23:12.702Z</news:publication_date>
       <news:title>TVS Motor Streamlines Norton Leadership With Ducati Veteran</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/ethereums-lean-2026-shift-tackles-quantum-and-ai-threats.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-23T21:01:03.000Z</news:publication_date>
-      <news:title>Ethereum&apos;s &apos;Lean&apos; 2026 Shift Tackles Quantum And AI Threats</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/bitcoin-faces-tough-2026-war-fed-hikes-and-quantum-risk.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-23T20:01:02.000Z</news:publication_date>
-      <news:title>Bitcoin Faces Tough 2026: War, Fed Hikes, and Quantum Risk</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/shalimar-paints-denies-ed-rumors-stock-rallies-following-new-export-wins.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-23T12:49:47.944Z</news:publication_date>
-      <news:title>Shalimar Paints Denies ED Rumors; Stock Rallies Following New Export Wins</news:title>
     </news:news>
   </url>
 </urlset>

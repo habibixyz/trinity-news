@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-25T12:46:45.521Z",
+  "generatedAt": "2026-12-25T22:17:05.633Z",
   "formattedDate": "Friday, December 25, 2026",
   "articleCount": 1000,
   "newArticlesAdded": 5,
-  "trendingCount": 551,
+  "trendingCount": 553,
   "desks": [
     {
       "desk": "Trending & Market Movers",
@@ -75,7 +75,7 @@
     }
   ],
   "geminiTrace": {
-    "callsUsed": 16,
+    "callsUsed": 18,
     "maxCallsCap": 65,
     "successes": 15,
     "quotaHits": 1,
