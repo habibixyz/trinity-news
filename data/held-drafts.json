@@ -1,5 +1,33 @@
 [
   {
+    "title": "Reliance Plans 52% Stake Acquisition in Hathway Cable",
+    "desk": "trending",
+    "reason": "Held for 20+ word verbatim source copy (copyright safety)",
+    "sourceUrl": "https://www.livemint.com/market/stock-market-news/reliance-to-acquire-52-stake-in-hathway-how-has-the-cable-and-broadband-stock-performed-over-years-check-returns-11798281544848.html",
+    "heldAt": "2026-12-26T12:02:45.722Z"
+  },
+  {
+    "title": "Dutch Court Bans Meta Smart Glasses Over Privacy and Surveillance Risks",
+    "desk": "private-equity-and-vc",
+    "reason": "Chief Editor AI pass held story (This brief violates the mandatory Private Equity & VC desk standard by lacking named venture funds, specific deal stages, or transactional venture/private equity telemetry.)",
+    "sourceUrl": "https://techcrunch.com/2026/12/24/dutch-court-bans-sale-of-meta-pervert-glasses-citing-public-privacy-risks/",
+    "heldAt": "2026-12-26T12:03:47.957Z"
+  },
+  {
+    "title": "Russian Missile Strike on Kyiv Threatens Regional Supply Chains",
+    "desk": "global-trade",
+    "reason": "Thin body (247 words < 250 minimum)",
+    "sourceUrl": "https://www.msn.com/en-gb/news/world/russia-attacks-kyiv-after-christmas-ceasefire-one-person-killed/ar-AA2kme2b",
+    "heldAt": "2026-12-26T12:03:57.449Z"
+  },
+  {
+    "title": "Srinagar Flights Cancelled Entirely Following Heavy Winter Snowfall",
+    "desk": "auto",
+    "reason": "Chief Editor AI pass held story (The source material concerns an airport weather disruption, but our designated desk is Auto & Mobility, which requires strict automotive specifications, pricing, and regulatory approvals.)",
+    "sourceUrl": "https://www.news18.com/cities/srinagar/srinagar-flights-cancelled-all-airlines-suspend-services-today-as-heavy-snowfall-disrupts-operations-ws-l-10483771.html",
+    "heldAt": "2026-12-26T12:04:41.885Z"
+  },
+  {
     "title": "Jensen Huang, the Founder Myth, and Reality at Nvidia",
     "desk": "ai-and-frontier-tech",
     "reason": "Chief Editor AI pass held story (The source text is a fragmentary, incomplete crawl containing conversational opinion pieces and garbled sentences about Jensen Huang 'resigning' and returning—an event not verified by factual corporate telemetry. Publishing this as a Financial Times/Bloomberg-grade news brief violates our core requirement for verified raw facts and structural integrity.)",
@@ -320,33 +348,5 @@
     "reason": "Chief Editor AI pass held story (Draft lacks mandatory explicit broker notes, valuation multiples, and ticker details required by the desk standard and newsroom rules.)",
     "sourceUrl": "https://www.fool.com/investing/2026/12/17/wars-fed-hikes-and-3-negative-jobs-reports-couldn-t-stop-s-and-p-500-earnings-estimates-from-rising/",
     "heldAt": "2026-12-21T02:57:10.330Z"
-  },
-  {
-    "title": "New World Sells $28M Hong Kong Penthouses as Luxury Sector Diverges",
-    "desk": "indian-markets",
-    "reason": "Chief Editor AI pass held story (The draft fails the strict desk standard requiring all Indian Markets & Dalal St desks to anchor stories directly to BSE/NSE moves, RBI/SEBI policy, FII/DII flows, or verified corporate earnings with concrete INR/index benchmarks.)",
-    "sourceUrl": "https://www.livemint.com/companies/new-world-sells-28-million-penthouses-in-hong-kong-luxury-boom-11797813204478.html",
-    "heldAt": "2026-12-21T02:57:20.883Z"
-  },
-  {
-    "title": "Xteink X4 Classic E-Reader Challenges Traditional Pocket Devices",
-    "desk": "private-equity-and-vc",
-    "reason": "Chief Editor AI pass held story (The source text is a basic consumer gadget review lacking any PE/VC fund names, deal sizes, funding stages, or venture capital metrics required by the Private Equity & VC desk standards.)",
-    "sourceUrl": "https://techcrunch.com/2026/12/19/the-xteink-x4-classic-is-a-great-mini-reader-but-its-not-really-distraction-free/",
-    "heldAt": "2026-12-21T02:57:53.246Z"
-  },
-  {
-    "title": "PM Modi Criticizes Congress Over Karnataka Cabinet’s Lack of Women",
-    "desk": "india",
-    "reason": "Chief Editor AI pass held story (The draft violates accumulated newsroom lessons by failing to anchor this regional political event to concrete fiscal budget allocations, state expenditure metrics, or market-impact data.)",
-    "sourceUrl": "https://www.news18.com/videos/breaking-news/pm-modi-slams-congress-over-karnataka-s-all-male-cabinet-not-one-woman-minister-news18-10475905.html",
-    "heldAt": "2026-12-21T02:59:26.065Z"
-  },
-  {
-    "title": "Delhi EV Sales Surge 51.8% in 2026 Under New Government Policy",
-    "desk": "auto",
-    "reason": "Chief Editor AI pass held story (The raw source text is heavily corrupted with broken string fragments ('backed by a planned and valid until March 31, 2030'), leading to unverified policy details and incomplete data points that violate Trinity9 financial standards.)",
-    "sourceUrl": "https://www.news18.com/auto/delhis-ev-boom-1-08-lakh-electric-vehicles-registered-in-2026-sales-jump-51-8-supercharged-by-new-govt-policy-ws-lrt-10475046.html",
-    "heldAt": "2026-12-21T03:00:00.328Z"
   }
 ]

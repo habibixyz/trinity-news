@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T03:39:30.479Z",
+  "updatedAt": "2026-12-26T12:02:15.466Z",
   "kpis": [
     {
       "id": "sentiment",
@@ -31,8 +31,8 @@
     {
       "id": "derivatives-oi",
       "label": "Derivatives OI",
-      "value": "$100.81B",
-      "change": "Vol $226.34B",
+      "value": "$101.53B",
+      "change": "Vol $196.96B",
       "subtext": "Top 25 Exchanges · Live Perpetuals",
       "positive": true,
       "icon": "stocks"
@@ -365,17 +365,17 @@
     {
       "id": "crypto",
       "bucket": "Crypto & Digital Assets",
-      "proxy": "Total Cap $1.82T",
+      "proxy": "Total Cap $1.79T",
       "icon": "crypto",
-      "changePct": -2.71,
-      "changeFormatted": "-2.71%",
-      "volumeFormatted": "$58.53B",
+      "changePct": -4.65,
+      "changeFormatted": "-4.65%",
+      "volumeFormatted": "$49.30B",
       "direction": "Outflow",
       "positive": false,
-      "note": "BTC Dominance: 54.4%"
+      "note": "BTC Dominance: 55.3%"
     }
   ],
-  "flowNarrative": "Global mood is cautious — Stocks show Neutral (54/100) while Crypto sits in Extreme Fear (15/100). Today, money is flowing fastest into Broad Global & US Stocks (+0.79%) and US Tech & AI Equities (+0.53%), while rotating out of Crypto & Digital Assets (-2.71%).",
+  "flowNarrative": "Global mood is cautious — Stocks show Neutral (54/100) while Crypto sits in Extreme Fear (15/100). Today, money is flowing fastest into Broad Global & US Stocks (+0.79%) and US Tech & AI Equities (+0.53%), while rotating out of Crypto & Digital Assets (-4.65%).",
   "etfs": [
     {
       "ticker": "IBIT",
@@ -606,63 +606,63 @@
     }
   },
   "cryptoGlobal": {
-    "totalMarketCap": "$1.82T",
-    "totalVolume24h": "$58.53B",
-    "marketCapChange24h": -2.71,
-    "btcDominance": "54.4%",
-    "ethDominance": "10.5%"
+    "totalMarketCap": "$1.79T",
+    "totalVolume24h": "$49.30B",
+    "marketCapChange24h": -4.65,
+    "btcDominance": "55.3%",
+    "ethDominance": "10.7%"
   },
   "defiFlows": {
-    "updatedAt": "2026-12-26T03:39:31.522Z",
-    "stablecoinTotalUsd": 280974755493,
-    "stablecoinTotalFormatted": "$280.97B",
-    "stablecoin7dPct": 0.1,
-    "stablecoin7dDeltaFormatted": "+$289.0M",
+    "updatedAt": "2026-12-26T12:02:16.097Z",
+    "stablecoinTotalUsd": 281046589964,
+    "stablecoinTotalFormatted": "$281.05B",
+    "stablecoin7dPct": 0.15,
+    "stablecoin7dDeltaFormatted": "+$416.9M",
     "topStablecoins": [
       {
         "symbol": "USDT",
         "name": "Tether",
-        "circulatingUsd": 169391069037,
-        "circulatingFormatted": "$169.39B",
+        "circulatingUsd": 169345300953,
+        "circulatingFormatted": "$169.35B",
         "sharePct": 60.3,
         "change7dPct": -0.37
       },
       {
         "symbol": "USDC",
         "name": "USD Coin",
-        "circulatingUsd": 69248033720,
-        "circulatingFormatted": "$69.25B",
-        "sharePct": 24.6,
-        "change7dPct": -0.07
+        "circulatingUsd": 69290261607,
+        "circulatingFormatted": "$69.29B",
+        "sharePct": 24.7,
+        "change7dPct": 0
       },
       {
         "symbol": "USDe",
         "name": "Ethena USDe",
-        "circulatingUsd": 5050608190,
+        "circulatingUsd": 5046808551,
         "circulatingFormatted": "$5.05B",
         "sharePct": 1.8,
-        "change7dPct": 6.5
+        "change7dPct": 6.45
       },
       {
         "symbol": "USDS",
         "name": "Sky Dollar",
-        "circulatingUsd": 4638234781,
-        "circulatingFormatted": "$4.64B",
+        "circulatingUsd": 4725991781,
+        "circulatingFormatted": "$4.73B",
         "sharePct": 1.7,
-        "change7dPct": 4.14
+        "change7dPct": 6.1
       },
       {
         "symbol": "DAI",
         "name": "Dai",
-        "circulatingUsd": 3655652936,
-        "circulatingFormatted": "$3.66B",
+        "circulatingUsd": 3654164103,
+        "circulatingFormatted": "$3.65B",
         "sharePct": 1.3,
-        "change7dPct": 2.24
+        "change7dPct": 2.21
       },
       {
         "symbol": "RLUSD",
         "name": "Ripple USD",
-        "circulatingUsd": 3153797674,
+        "circulatingUsd": 3153459003,
         "circulatingFormatted": "$3.15B",
         "sharePct": 1.1,
         "change7dPct": 2.92
@@ -817,71 +817,71 @@
       {
         "date": "2026-12-26",
         "label": "Dec 26",
-        "totalB": 278.97
+        "totalB": 278.92
       }
     ],
-    "totalTvlUsd": 61546273932,
-    "totalTvlFormatted": "$61.55B",
+    "totalTvlUsd": 61143170416,
+    "totalTvlFormatted": "$61.14B",
     "topChains": [
       {
         "name": "Ethereum",
         "symbol": "ETH",
-        "tvl": 33797985968,
-        "tvlFormatted": "$33.80B",
-        "sharePct": 54.9
+        "tvl": 33611973908,
+        "tvlFormatted": "$33.61B",
+        "sharePct": 55
       },
       {
         "name": "Base",
         "symbol": "BASE",
-        "tvl": 4213655920,
-        "tvlFormatted": "$4.21B",
+        "tvl": 4151865741,
+        "tvlFormatted": "$4.15B",
         "sharePct": 6.8
       },
       {
         "name": "Solana",
         "symbol": "SOL",
-        "tvl": 4130906224,
-        "tvlFormatted": "$4.13B",
+        "tvl": 4079949805,
+        "tvlFormatted": "$4.08B",
         "sharePct": 6.7
       },
       {
         "name": "Tron",
         "symbol": "TRX",
-        "tvl": 4031900087,
-        "tvlFormatted": "$4.03B",
+        "tvl": 4010317641,
+        "tvlFormatted": "$4.01B",
         "sharePct": 6.6
       },
       {
         "name": "BSC",
         "symbol": "BNB",
-        "tvl": 3722061448,
-        "tvlFormatted": "$3.72B",
-        "sharePct": 6
+        "tvl": 3709891205,
+        "tvlFormatted": "$3.71B",
+        "sharePct": 6.1
       },
       {
         "name": "Hyperliquid L1",
         "symbol": "HYPE",
-        "tvl": 2357142394,
-        "tvlFormatted": "$2.36B",
+        "tvl": 2348693759,
+        "tvlFormatted": "$2.35B",
         "sharePct": 3.8
       },
       {
         "name": "Arbitrum",
         "symbol": "ARB",
-        "tvl": 1114441642,
-        "tvlFormatted": "$1.11B",
+        "tvl": 1101854345,
+        "tvlFormatted": "$1.10B",
         "sharePct": 1.8
       },
       {
         "name": "Robinhood Chain",
         "symbol": "ROBI",
-        "tvl": 1016438060,
-        "tvlFormatted": "$1.02B",
+        "tvl": 1013893812,
+        "tvlFormatted": "$1.01B",
         "sharePct": 1.7
       }
     ],
-    "fees24hUsd": 54722791,
-    "fees24hFormatted": "$54.7M",
+    "fees24hUsd": 55146807,
+    "fees24hFormatted": "$55.1M",
     "topFeeProtocols": [
       {
         "name": "Tether",
@@ -905,18 +905,18 @@
         "fees24hFormatted": "$3.5M"
       },
       {
+        "name": "Fragment",
+        "category": "NFT Marketplace",
+        "fees24h": 2653161,
+        "change1d": 11.44,
+        "fees24hFormatted": "$2.7M"
+      },
+      {
         "name": "Hyperliquid Perps",
         "category": "Derivatives",
         "fees24h": 2556136,
         "change1d": -14.65,
         "fees24hFormatted": "$2.6M"
-      },
-      {
-        "name": "Fragment",
-        "category": "NFT Marketplace",
-        "fees24h": 2380794,
-        "change1d": 0,
-        "fees24hFormatted": "$2.4M"
       },
       {
         "name": "PumpSwap",
@@ -928,16 +928,16 @@
       {
         "name": "Lido Liquid Staking",
         "category": "Liquid Staking",
-        "fees24h": 1028883,
-        "change1d": 0.61,
+        "fees24h": 1024755,
+        "change1d": 0.21,
         "fees24hFormatted": "$1.0M"
       },
       {
         "name": "Uniswap V4",
         "category": "Dexs",
-        "fees24h": 960815,
-        "change1d": -1.51,
-        "fees24hFormatted": "$960.8K"
+        "fees24h": 914011,
+        "change1d": -6.31,
+        "fees24hFormatted": "$914.0K"
       }
     ]
   },
@@ -992,7 +992,7 @@
     }
   ],
   "wealthBenchmarks": {
-    "historyUpdatedAt": "2026-12-26T03:39:38.560Z",
+    "historyUpdatedAt": "2026-12-26T12:02:23.652Z",
     "history": {
       "2000": {
         "goldUsdOz": 273.6,
@@ -1498,8 +1498,8 @@
       "nasdaq": 25187.15,
       "nifty50": 25280.4,
       "sensex": 82141.19,
-      "btcUsd": 49441.78,
-      "btcChgPct": 0.2,
+      "btcUsd": 49227.28,
+      "btcChgPct": -2.02,
       "usdInr": 92.93,
       "fxPerUsd": {
         "USD": 1,
@@ -1782,7 +1782,7 @@
         "openFormatted": "₹304.00",
         "dayHighFormatted": "₹304.30",
         "dayLowFormatted": "₹295.45",
-        "high52wFormatted": "₹407.15",
+        "high52wFormatted": "₹404.80",
         "low52wFormatted": "₹252.80",
         "athFormatted": "₹498.87",
         "change1h": "+0.05%",
@@ -1800,7 +1800,7 @@
         "changePct": -2.44,
         "changeFormatted": "-2.44%",
         "positive": false,
-        "marketCapInr": 3703412330566,
+        "marketCapInr": 3703492265625,
         "marketCapFormatted": "₹3.7 Lakh Cr ($40B)",
         "volumeFormatted": "₹389 Cr"
       },
@@ -2372,7 +2372,7 @@
         "dayHighFormatted": "₹1,326.00",
         "dayLowFormatted": "₹1,299.00",
         "high52wFormatted": "₹1,370.00",
-        "low52wFormatted": "₹1,082.00",
+        "low52wFormatted": "₹1,089.40",
         "athFormatted": "₹1,370.00",
         "change1h": "+0.07%",
         "change7d": "-0.11%",
@@ -2433,7 +2433,7 @@
         "openFormatted": "₹3,182.00",
         "dayHighFormatted": "₹3,218.90",
         "dayLowFormatted": "₹3,166.30",
-        "high52wFormatted": "₹4,338.40",
+        "high52wFormatted": "₹4,319.90",
         "low52wFormatted": "₹2,183.67",
         "athFormatted": "₹5,563.33",
         "change1h": "+0.22%",
@@ -2673,7 +2673,7 @@
       "dayHighFormatted": "$352.81",
       "dayLowFormatted": "$346.88",
       "high52wFormatted": "$487.47",
-      "low52wFormatted": "$298.52",
+      "low52wFormatted": "$298.65",
       "pointsChange": -1.74,
       "changePct": -0.5,
       "changeFormatted": "-0.50%",
@@ -2695,7 +2695,7 @@
       "openFormatted": "$399.25",
       "dayHighFormatted": "$399.41",
       "dayLowFormatted": "$393.00",
-      "high52wFormatted": "$489.09",
+      "high52wFormatted": "$469.40",
       "low52wFormatted": "$297.38",
       "pointsChange": -0.5,
       "changePct": -0.13,
@@ -2857,7 +2857,7 @@
       "dayHighFormatted": "$210.27",
       "dayLowFormatted": "$208.43",
       "high52wFormatted": "$236.48",
-      "low52wFormatted": "$149.65",
+      "low52wFormatted": "$150.09",
       "pointsChange": 1.23,
       "changePct": 0.59,
       "changeFormatted": "+0.59%",
@@ -3109,7 +3109,7 @@
       "high52wFormatted": "$495.00",
       "low52wFormatted": "$278.00",
       "athFormatted": "$495.00",
-      "marketCapUsd": 1905840375000,
+      "marketCapUsd": 1905840606328,
       "marketCapFormatted": "$1.91T",
       "volumeFormatted": "$3.89B",
       "sparkline7d": [
@@ -3450,7 +3450,7 @@
       "high52wFormatted": "$188.50",
       "low52wFormatted": "$118.27",
       "athFormatted": "$188.50",
-      "marketCapUsd": 653328250000,
+      "marketCapUsd": 653328276462,
       "marketCapFormatted": "$653.33B",
       "volumeFormatted": "$791.0M",
       "sparkline7d": [
@@ -3636,7 +3636,7 @@
       "high52wFormatted": "$302.98",
       "low52wFormatted": "$190.75",
       "athFormatted": "$302.98",
-      "marketCapUsd": 517239875000,
+      "marketCapUsd": 517239847014,
       "marketCapFormatted": "$517.24B",
       "volumeFormatted": "$368.7M",
       "sparkline7d": [
@@ -3791,7 +3791,7 @@
       "high52wFormatted": "$178.24",
       "low52wFormatted": "$137.62",
       "athFormatted": "$180.43",
-      "marketCapUsd": 409065562500,
+      "marketCapUsd": 409065570251,
       "marketCapFormatted": "$409.07B",
       "volumeFormatted": "$380.2M",
       "sparkline7d": [
@@ -4070,7 +4070,7 @@
       "high52wFormatted": "$236.23",
       "low52wFormatted": "$115.42",
       "athFormatted": "$236.23",
-      "marketCapUsd": 296318375000,
+      "marketCapUsd": 296318377221,
       "marketCapFormatted": "$296.32B",
       "volumeFormatted": "$819.4M",
       "sparkline7d": [
@@ -4318,7 +4318,7 @@
       "high52wFormatted": "$108.95",
       "low52wFormatted": "$56.56",
       "athFormatted": "$134.12",
-      "marketCapUsd": 269333875000,
+      "marketCapUsd": 269333918575,
       "marketCapFormatted": "$269.33B",
       "volumeFormatted": "$1.22B",
       "sparkline7d": [
@@ -4380,7 +4380,7 @@
       "high52wFormatted": "$332.46",
       "low52wFormatted": "$199.19",
       "athFormatted": "$332.46",
-      "marketCapUsd": 268915218750,
+      "marketCapUsd": 268915216819,
       "marketCapFormatted": "$268.92B",
       "volumeFormatted": "$490.1M",
       "sparkline7d": [
@@ -4504,8 +4504,8 @@
       "high52wFormatted": "$248.90",
       "low52wFormatted": "$166.10",
       "athFormatted": "$255.23",
-      "marketCapUsd": 259618876202,
-      "marketCapFormatted": "$259.62B",
+      "marketCapUsd": 258814649889,
+      "marketCapFormatted": "$258.81B",
       "volumeFormatted": "$22.3M",
       "sparkline7d": [
         202.59,
@@ -4783,7 +4783,7 @@
       "high52wFormatted": "$184.50",
       "low52wFormatted": "$94.00",
       "athFormatted": "$184.50",
-      "marketCapUsd": 231187315482,
+      "marketCapUsd": 231187336066,
       "marketCapFormatted": "$231.19B",
       "volumeFormatted": "$1.07B",
       "sparkline7d": [
@@ -4845,7 +4845,7 @@
       "high52wFormatted": "$438.50",
       "low52wFormatted": "$170.76",
       "athFormatted": "$438.50",
-      "marketCapUsd": 223664078125,
+      "marketCapUsd": 223664075034,
       "marketCapFormatted": "$223.66B",
       "volumeFormatted": "$673.7M",
       "sparkline7d": [
@@ -4922,37 +4922,6 @@
     },
     {
       "rank": 67,
-      "symbol": "MUFG",
-      "name": "Mitsubishi UFJ Financial Group, Inc.",
-      "exchange": "NYSE",
-      "rawPrice": 19.04,
-      "priceFormatted": "$19.04",
-      "changePct": 0.32,
-      "changeFormatted": "+0.32%",
-      "positive": true,
-      "change1h": "-0.18%",
-      "change7d": "+2.53%",
-      "openFormatted": "$18.97",
-      "dayHighFormatted": "$19.08",
-      "dayLowFormatted": "$18.95",
-      "high52wFormatted": "$24.26",
-      "low52wFormatted": "$15.75",
-      "athFormatted": "$27.86",
-      "marketCapUsd": 212718351366,
-      "marketCapFormatted": "$212.72B",
-      "volumeFormatted": "$19.9M",
-      "sparkline7d": [
-        18.18,
-        18.7,
-        18.71,
-        18.9,
-        18.88,
-        18.98,
-        19.04
-      ]
-    },
-    {
-      "rank": 68,
       "symbol": "VZ",
       "name": "Verizon Communications Inc.",
       "exchange": "NYSE",
@@ -4980,6 +4949,37 @@
         50.41,
         50.86,
         51.29
+      ]
+    },
+    {
+      "rank": 68,
+      "symbol": "MUFG",
+      "name": "Mitsubishi UFJ Financial Group, Inc.",
+      "exchange": "NYSE",
+      "rawPrice": 19.04,
+      "priceFormatted": "$19.04",
+      "changePct": 0.32,
+      "changeFormatted": "+0.32%",
+      "positive": true,
+      "change1h": "-0.18%",
+      "change7d": "+2.53%",
+      "openFormatted": "$18.97",
+      "dayHighFormatted": "$19.08",
+      "dayLowFormatted": "$18.95",
+      "high52wFormatted": "$24.26",
+      "low52wFormatted": "$15.75",
+      "athFormatted": "$27.86",
+      "marketCapUsd": 211258996456,
+      "marketCapFormatted": "$211.26B",
+      "volumeFormatted": "$19.9M",
+      "sparkline7d": [
+        18.18,
+        18.7,
+        18.71,
+        18.9,
+        18.88,
+        18.98,
+        19.04
       ]
     },
     {
@@ -5403,7 +5403,7 @@
       "high52wFormatted": "$307.37",
       "low52wFormatted": "$121.41",
       "athFormatted": "$307.37",
-      "marketCapUsd": 180590593750,
+      "marketCapUsd": 180590596917,
       "marketCapFormatted": "$180.59B",
       "volumeFormatted": "$476.4M",
       "sparkline7d": [
@@ -5868,8 +5868,8 @@
       "high52wFormatted": "$28.65",
       "low52wFormatted": "$19.32",
       "athFormatted": "$31.48",
-      "marketCapUsd": 155922052236,
-      "marketCapFormatted": "$155.92B",
+      "marketCapUsd": 155885467991,
+      "marketCapFormatted": "$155.89B",
       "volumeFormatted": "$39.7M",
       "sparkline7d": [
         24.64,
@@ -5899,7 +5899,7 @@
       "high52wFormatted": "$170.00",
       "low52wFormatted": "$122.78",
       "athFormatted": "$170.00",
-      "marketCapUsd": 152720515625,
+      "marketCapUsd": 152720491212,
       "marketCapFormatted": "$152.72B",
       "volumeFormatted": "$245.5M",
       "sparkline7d": [
@@ -5961,7 +5961,7 @@
       "high52wFormatted": "$603.88",
       "low52wFormatted": "$328.57",
       "athFormatted": "$616.00",
-      "marketCapUsd": 151927000000,
+      "marketCapUsd": 151927003602,
       "marketCapFormatted": "$151.93B",
       "volumeFormatted": "$322.3M",
       "sparkline7d": [
@@ -5976,8 +5976,8 @@
     }
   ],
   "_meta": {
-    "btcPrice": 49441.78,
-    "btcChgPct": 0.2,
+    "btcPrice": 49227.28,
+    "btcChgPct": -2.02,
     "usdInr": 92.93,
     "sources": [
       "Alternative.me",

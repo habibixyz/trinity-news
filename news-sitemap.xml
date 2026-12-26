@@ -2,6 +2,116 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://www.trinity9.online/news/can-cyberattacks-drive-revenue-growth-for-wipro-and-hcltech.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-26T12:02:24.641Z</news:publication_date>
+      <news:title>Can Cyberattacks Drive Revenue Growth for Wipro and HCLTech?</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/things-app-adds-chatgpt-and-claude-support-via-mcp-beta.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-24T15:00:00.000Z</news:publication_date>
+      <news:title>Things App Adds ChatGPT and Claude Support via MCP Beta</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/bharat-forge-wins-15000-cr-amca-fighter-jet-deal.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-26T12:03:05.776Z</news:publication_date>
+      <news:title>Bharat Forge Wins ₹15,000 Cr AMCA Fighter Jet Deal</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/kolkata-housing-dispute-ncdrc-rules-on-14-year-possession-delay.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-26T12:03:05.966Z</news:publication_date>
+      <news:title>Kolkata Housing Dispute: NCDRC Rules on 14-Year Possession Delay</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/glassnode-warns-bitcoin-may-retest-lows-despite-50k-recovery.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-25T16:04:58.000Z</news:publication_date>
+      <news:title>Glassnode Warns Bitcoin May Retest Lows Despite $50K Recovery</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/wall-street-embraces-bitcoin-is-the-original-vision-selling-out.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-25T18:00:00.000Z</news:publication_date>
+      <news:title>Wall Street Embraces Bitcoin: Is the Original Vision Selling Out?</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/pm-modi-hails-bjp-sad-alliance-victory-in-chandigarh-polls.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-26T12:04:18.664Z</news:publication_date>
+      <news:title>PM Modi Hails BJP-SAD Alliance Victory in Chandigarh Polls</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/american-airlines-offers-8000-credits-to-lighten-dallas-shanghai-flight-fac.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-26T12:04:24.443Z</news:publication_date>
+      <news:title>American Airlines Offers $8,000 Credits to Lighten Dallas-Shanghai Flight Facing Headwinds</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/wasim-akram-fires-back-at-lalit-modi-over-psl-balance-sheet-jibe.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-26T12:04:33.001Z</news:publication_date>
+      <news:title>Wasim Akram Fires Back at Lalit Modi Over PSL Balance Sheet Jibe</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/tripura-proposes-216-new-dental-surgeon-posts-and-directorate.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-26T12:04:42.337Z</news:publication_date>
+      <news:title>Tripura Proposes 216 New Dental Surgeon Posts and Directorate</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://www.trinity9.online/news/us-ai-chip-stocks-mixed-amid-santa-rally-and-export-controls.html</loc>
     <news:news>
       <news:publication>
@@ -310,28 +420,6 @@
     </news:news>
   </url>
   <url>
-    <loc>https://www.trinity9.online/news/us-treasury-sets-final-rules-for-state-level-stablecoin-oversight-under-gen.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-24T10:56:22.000Z</news:publication_date>
-      <news:title>US Treasury Sets Final Rules for State-Level Stablecoin Oversight Under GENIUS Act</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/svc-backs-pinnacle-capitals-growth-secondaries-fund-in-riyadh.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-24T10:56:21.000Z</news:publication_date>
-      <news:title>SVC Backs Pinnacle Capital&apos;s Growth &amp; Secondaries Fund in Riyadh</news:title>
-    </news:news>
-  </url>
-  <url>
     <loc>https://www.trinity9.online/news/indias-diplomatic-balancing-act-in-2026-trade-oil-and-geopolitics.html</loc>
     <news:news>
       <news:publication>
@@ -373,39 +461,6 @@
       </news:publication>
       <news:publication_date>2026-12-24T12:59:10.976Z</news:publication_date>
       <news:title>BITS Pilani Secures $1 Million Alumni Pledge for Scholarships and AI</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/tata-capital-shares-eye-30-rally-as-nuvama-and-jm-financial-issue-buy-calls.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-24T03:56:25.518Z</news:publication_date>
-      <news:title>Tata Capital Shares Eye 30% Rally As Nuvama And JM Financial Issue Buy Calls</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/nvidia-salary-breakdown-us-filings-reveal-up-to-6-crore-pay.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-24T03:56:50.733Z</news:publication_date>
-      <news:title>Nvidia Salary Breakdown: US Filings Reveal Up to ₹6 Crore Pay</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/icai-seeks-hike-in-gratuity-tax-exemption-to-28-lakh-for-budget-2027.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-24T03:56:50.847Z</news:publication_date>
-      <news:title>ICAI Seeks Hike in Gratuity Tax Exemption to ₹28 Lakh for Budget 2027</news:title>
     </news:news>
   </url>
 </urlset>
