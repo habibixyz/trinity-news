@@ -1,5 +1,26 @@
 [
   {
+    "title": "Jensen Huang, the Founder Myth, and Reality at Nvidia",
+    "desk": "ai-and-frontier-tech",
+    "reason": "Chief Editor AI pass held story (The source text is a fragmentary, incomplete crawl containing conversational opinion pieces and garbled sentences about Jensen Huang 'resigning' and returning—an event not verified by factual corporate telemetry. Publishing this as a Financial Times/Bloomberg-grade news brief violates our core requirement for verified raw facts and structural integrity.)",
+    "sourceUrl": "https://www.theverge.com/ai-artificial-intelligence/1057707/jensen-huang-founder-myth",
+    "heldAt": "2026-12-26T03:39:57.116Z"
+  },
+  {
+    "title": "Stock Market Rare Signal Flashes: What History Predicts for 2027",
+    "desk": "stocks-and-equities",
+    "reason": "Chief Editor AI pass held story (The draft violates strict desk standards by lacking specific broker names, exact ticker symbols (beyond the S&P 500 index), specific valuation multiples, and concrete upcoming catalysts, relying instead on generic AI phrasing.)",
+    "sourceUrl": "https://www.msn.com/en-us/news/other/the-stock-market-just-flashed-a-rare-signal-you-probably-missed-history-says-a-big-move-is-coming-in-2027/ar-AA2kbQrm",
+    "heldAt": "2026-12-26T03:40:02.968Z"
+  },
+  {
+    "title": "Toyota Sets 2027 Production Target at 10 Million Cars",
+    "desk": "indian-markets",
+    "reason": "Claim figure(s) lack local entity-matched support in source/telemetry: ₹1855.15, ₹2211.2",
+    "sourceUrl": "https://www.livemint.com/companies/toyota-sets-2027-production-target-at-10-million-cars-11798255154733.html",
+    "heldAt": "2026-12-26T03:40:15.291Z"
+  },
+  {
     "title": "Jensen Huang, Nvidia, and the Risks of the Silicon Valley Founder Myth",
     "desk": "ai-and-frontier-tech",
     "reason": "Chief Editor AI pass held story (The source text is a fragmented, truncated web crawl containing nonsensical AI-generated hallucinations (such as Jensen Huang resigning and returning, which never happened in reality). Publishing this would severely violate our core editorial standard for factual verification.)",
@@ -327,26 +348,5 @@
     "reason": "Chief Editor AI pass held story (The raw source text is heavily corrupted with broken string fragments ('backed by a planned and valid until March 31, 2030'), leading to unverified policy details and incomplete data points that violate Trinity9 financial standards.)",
     "sourceUrl": "https://www.news18.com/auto/delhis-ev-boom-1-08-lakh-electric-vehicles-registered-in-2026-sales-jump-51-8-supercharged-by-new-govt-policy-ws-lrt-10475046.html",
     "heldAt": "2026-12-21T03:00:00.328Z"
-  },
-  {
-    "title": "Anthropic Restricts AI Research Capabilities in Upcoming Opus Model",
-    "desk": "ai-and-frontier-tech",
-    "reason": "Chief Editor AI pass held story (The draft fails our strict desk standard requiring explicit fiscal budget allocations or market-impact metrics to anchor regional political or security claims (such as China competition), and lacks proprietary transactional deal figures or hardware capex data.)",
-    "sourceUrl": "https://techcrunch.com/2026/12/19/is-anthropic-restricting-ai-research-for-safety-or-to-kneecap-its-competitors/",
-    "heldAt": "2026-12-20T20:52:35.274Z"
-  },
-  {
-    "title": "South Korean Exam Scrutiny Intensifies After AI Cheating Allegations",
-    "desk": "ai-and-frontier-tech",
-    "reason": "Chief Editor AI pass held story (This is a tragic human-interest story about a student's suicide and cheating allegations, completely unsuited for TRINITY9's financial, enterprise-tech, and capital-markets desk mandate, and fails to anchor macro metrics to quantitative supply-chain or valuation data.)",
-    "sourceUrl": "https://www.bbc.co.uk/news/articles/cwgklldrp8lko?at_medium=RSS&at_campaign=rss",
-    "heldAt": "2026-12-20T20:52:36.117Z"
-  },
-  {
-    "title": "Goldman Sachs Private Credit Corp. Files Unregistered Equity Sale",
-    "desk": "stocks-and-equities",
-    "reason": "Chief Editor AI pass held story (The draft lacks required equity desk standards such as explicit broker notes, valuation multiples, and specific capital deployment catalysts for an unregistered equity sale, making it too thin for publication.)",
-    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1920145/000119312526503443/0001193125-26-503443-index.htm",
-    "heldAt": "2026-12-20T20:52:41.598Z"
   }
 ]
