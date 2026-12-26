@@ -2,6 +2,72 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://www.trinity9.online/news/anti-ai-stocks-xerox-and-kodak-surge-on-data-security-fears.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-26T21:10:09.149Z</news:publication_date>
+      <news:title>Anti-AI Stocks Xerox and Kodak Surge on Data Security Fears</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/indias-forex-reserves-drop-by-117-billion-as-gold-holdings-fall.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-26T21:10:09.148Z</news:publication_date>
+      <news:title>India&apos;s Forex Reserves Drop by $1.17 Billion as Gold Holdings Fall</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/openai-autonomous-ai-agents-pivot-from-chip-software-to-poetry-and-operas.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-24T22:32:42.000Z</news:publication_date>
+      <news:title>OpenAI Autonomous AI Agents Pivot From Chip Software to Poetry and Operas</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/wall-street-targets-nvidia-digitalocean-and-micron-for-massive-upside.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-25T10:32:01.000Z</news:publication_date>
+      <news:title>Wall Street Targets Nvidia, DigitalOcean, and Micron for Massive Upside</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/why-elite-ai-safety-jobs-offering-639-crore-face-a-talent-shortage.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-26T21:10:50.073Z</news:publication_date>
+      <news:title>Why Elite AI Safety Jobs Offering ₹6.39 Crore Face a Talent Shortage</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/buffetts-400b-legacy-who-guards-berkshire-after-2034.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-26T21:10:50.072Z</news:publication_date>
+      <news:title>Buffett’s $400B Legacy: Who Guards Berkshire After 2034?</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://www.trinity9.online/news/can-cyberattacks-drive-revenue-growth-for-wipro-and-hcltech.html</loc>
     <news:news>
       <news:publication>
@@ -10,17 +76,6 @@
       </news:publication>
       <news:publication_date>2026-12-26T12:02:24.641Z</news:publication_date>
       <news:title>Can Cyberattacks Drive Revenue Growth for Wipro and HCLTech?</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/things-app-adds-chatgpt-and-claude-support-via-mcp-beta.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-24T15:00:00.000Z</news:publication_date>
-      <news:title>Things App Adds ChatGPT and Claude Support via MCP Beta</news:title>
     </news:news>
   </url>
   <url>
@@ -299,17 +354,6 @@
     </news:news>
   </url>
   <url>
-    <loc>https://www.trinity9.online/news/goldman-sachs-outlines-2027-macro-outlook-ai-and-oil-trends-lead.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-24T13:16:28.000Z</news:publication_date>
-      <news:title>Goldman Sachs Outlines 2027 Macro Outlook: AI and Oil Trends Lead</news:title>
-    </news:news>
-  </url>
-  <url>
     <loc>https://www.trinity9.online/news/epfo-overhauls-2026-27-higher-wage-cap-and-new-pf-rules-explained.html</loc>
     <news:news>
       <news:publication>
@@ -329,28 +373,6 @@
       </news:publication>
       <news:publication_date>2026-12-24T22:18:29.997Z</news:publication_date>
       <news:title>Quant Mid Cap Fund Tops 5-Year Returns as Nippon India Wins on Consistency</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/bitcoin-nears-50k-as-geopolitical-tensions-ease-but-holiday-risks-loom.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-24T16:26:00.000Z</news:publication_date>
-      <news:title>Bitcoin Nears $50K as Geopolitical Tensions Ease, But Holiday Risks Loom</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/butter-network-exploit-drains-32-million-exposing-token-approval-risks.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-24T17:31:54.000Z</news:publication_date>
-      <news:title>Butter Network Exploit Drains $3.2 Million, Exposing Token Approval Risks</news:title>
     </news:news>
   </url>
   <url>
@@ -384,83 +406,6 @@
       </news:publication>
       <news:publication_date>2026-12-24T22:19:33.195Z</news:publication_date>
       <news:title>Ishan Kishan&apos;s 82 Seals 30-Run Victory As India Takes Unassailable 2-0 Lead Over Sri Lanka</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/sc-agrotech-and-hypersoft-set-december-record-dates-for-stock-splits.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-24T12:54:17.616Z</news:publication_date>
-      <news:title>SC Agrotech and Hypersoft Set December Record Dates for Stock Splits</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/gold-prices-dropped-24-in-2026-will-the-metal-recover-in-2027.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-24T12:56:41.510Z</news:publication_date>
-      <news:title>Gold Prices Dropped 24% in 2026: Will the Metal Recover in 2027?</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/sberbank-launches-bitcoin-and-ether-trading-inside-russia-banking-app.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-24T12:24:16.000Z</news:publication_date>
-      <news:title>Sberbank Launches Bitcoin and Ether Trading Inside Russia Banking App</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/indias-diplomatic-balancing-act-in-2026-trade-oil-and-geopolitics.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-24T12:58:38.229Z</news:publication_date>
-      <news:title>India&apos;s Diplomatic Balancing Act in 2026: Trade, Oil, and Geopolitics</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/vaibhav-sooryavanshi-targets-odi-century-record-and-dreams-of-partnering-sa.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-24T12:58:51.138Z</news:publication_date>
-      <news:title>Vaibhav Sooryavanshi Targets ODI Century Record and Dreams of Partnering Sachin Tendulkar</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/maharashtra-uncovers-major-interstate-fake-vehicle-fitness-racket.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-24T12:59:02.155Z</news:publication_date>
-      <news:title>Maharashtra Uncovers Major Interstate Fake Vehicle Fitness Racket</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/bits-pilani-secures-1-million-alumni-pledge-for-scholarships-and-ai.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-24T12:59:10.976Z</news:publication_date>
-      <news:title>BITS Pilani Secures $1 Million Alumni Pledge for Scholarships and AI</news:title>
     </news:news>
   </url>
 </urlset>

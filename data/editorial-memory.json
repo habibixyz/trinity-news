@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-26T12:04:48.362Z",
-  "totalCycles": 33,
+  "updatedAt": "2026-12-26T21:11:22.549Z",
+  "totalCycles": 34,
   "globalLessons": [
     "Every regional political, legal, or security event must cite concrete fiscal budget allocations or market-impact metrics to clear desk gates.",
     "All quantitative claims and figures in titles or drafts must pass local entity-matched telemetry support without broken string fragments or unverified data.",
@@ -42,13 +42,13 @@
   },
   "deskStats": {
     "trending": {
-      "approved": 42,
+      "approved": 44,
       "revised": 5,
       "held": 12,
-      "scoreSamples": 59,
-      "avgFactual": 9.56,
-      "avgValueAdd": 8.8,
-      "avgClarity": 9.55,
+      "scoreSamples": 61,
+      "avgFactual": 9.58,
+      "avgValueAdd": 8.84,
+      "avgClarity": 9.57,
       "recentHoldReasons": [
         "Held for 20+ word verbatim source copy (copyright safety)",
         "Claim figure(s) lack local entity-matched support in source/telemetry: 0.71%",
@@ -59,13 +59,13 @@
       ]
     },
     "ai-and-frontier-tech": {
-      "approved": 35,
+      "approved": 37,
       "revised": 9,
       "held": 19,
-      "scoreSamples": 62,
-      "avgFactual": 8.58,
-      "avgValueAdd": 7.53,
-      "avgClarity": 8.63,
+      "scoreSamples": 64,
+      "avgFactual": 8.62,
+      "avgValueAdd": 7.57,
+      "avgClarity": 8.67,
       "recentHoldReasons": [
         "Chief Editor AI pass held story (The source text is a fragmentary, incomplete crawl containing conversational opinion pieces and garbled sen",
         "Chief Editor AI pass held story (The source text is a fragmented, truncated web crawl containing nonsensical AI-generated hallucinations (su",
@@ -76,13 +76,13 @@
       ]
     },
     "stocks-and-equities": {
-      "approved": 10,
+      "approved": 11,
       "revised": 5,
       "held": 25,
-      "scoreSamples": 40,
-      "avgFactual": 8.11,
-      "avgValueAdd": 6.15,
-      "avgClarity": 7.72,
+      "scoreSamples": 41,
+      "avgFactual": 8.16,
+      "avgValueAdd": 6.22,
+      "avgClarity": 7.78,
       "recentHoldReasons": [
         "Chief Editor AI pass held story (The draft violates strict desk standards by lacking specific broker names, exact ticker symbols (beyond the",
         "Chief Editor AI pass held story (The draft violates core newsroom mandates requiring explicit broker notes, ticker symbols, valuation multip",
@@ -106,13 +106,13 @@
       ]
     },
     "indian-markets": {
-      "approved": 33,
+      "approved": 35,
       "revised": 9,
       "held": 19,
-      "scoreSamples": 56,
-      "avgFactual": 9.49,
-      "avgValueAdd": 8.12,
-      "avgClarity": 9.34,
+      "scoreSamples": 57,
+      "avgFactual": 9.5,
+      "avgValueAdd": 8.14,
+      "avgClarity": 9.35,
       "recentHoldReasons": [
         "Claim figure(s) lack local entity-matched support in source/telemetry: ₹1855.15, ₹2211.2",
         "Chief Editor AI pass held story (The draft violates desk standards for the Indian Markets & Dalal St desk by failing to anchor an internatio",
@@ -289,16 +289,16 @@
   },
   "sourceStats": {
     "livemint.com": {
-      "approved": 72,
+      "approved": 76,
       "revised": 13,
       "held": 26,
-      "lastSeenAt": "2026-12-26T12:04:47.732Z"
+      "lastSeenAt": "2026-12-26T21:11:22.548Z"
     },
     "techcrunch.com": {
-      "approved": 30,
+      "approved": 32,
       "revised": 6,
       "held": 11,
-      "lastSeenAt": "2026-12-26T12:04:47.732Z"
+      "lastSeenAt": "2026-12-26T21:11:22.548Z"
     },
     "news18.com": {
       "approved": 29,
@@ -330,6 +330,12 @@
       "held": 1,
       "lastSeenAt": "2026-12-24T22:19:43.279Z"
     },
+    "msn.com": {
+      "approved": 2,
+      "revised": 1,
+      "held": 11,
+      "lastSeenAt": "2026-12-26T21:11:22.548Z"
+    },
     "arstechnica.com": {
       "approved": 9,
       "revised": 1,
@@ -341,12 +347,6 @@
       "revised": 1,
       "held": 10,
       "lastSeenAt": "2026-12-26T03:40:40.680Z"
-    },
-    "msn.com": {
-      "approved": 1,
-      "revised": 1,
-      "held": 11,
-      "lastSeenAt": "2026-12-26T12:04:47.732Z"
     },
     "marketwatch.com": {
       "approved": 1,
@@ -500,6 +500,12 @@
     }
   },
   "recentRuns": [
+    {
+      "at": "2026-12-26T21:11:22.548Z",
+      "published": 7,
+      "revised": 0,
+      "held": 0
+    },
     {
       "at": "2026-12-26T12:04:47.733Z",
       "published": 11,
@@ -673,12 +679,6 @@
       "published": 0,
       "revised": 0,
       "held": 0
-    },
-    {
-      "at": "2026-12-17T21:40:57.390Z",
-      "published": 20,
-      "revised": 4,
-      "held": 3
     }
   ]
 }
