@@ -1,5 +1,19 @@
 [
   {
+    "title": "Micron and Memory Stocks Face a 2028 Earnings Test",
+    "desk": "trending",
+    "reason": "Claim figure(s) lack local entity-matched support in source/telemetry: 50%",
+    "sourceUrl": "https://www.livemint.com/market/stock-market-news/micron-sk-hynix-sandisk-after-a-2026-27-rally-why-memory-stocks-could-face-a-tough-year-in-2028-11798336474312.html",
+    "heldAt": "2026-12-27T03:11:00.548Z"
+  },
+  {
+    "title": "Corporate Earnings Surge Past 30% Despite Market Volatility",
+    "desk": "stocks-and-equities",
+    "reason": "Chief Editor AI pass held story (The draft fails to comply with the desk's mandatory equity rules requiring explicit ticker symbols, exact brokerage notes on specific equities, and valuation multiples for stock coverage.)",
+    "sourceUrl": "https://www.marketplace.org/story/2026/12/14/2026-corporate-earnings-are-up-in-spite-of-stock-market-stumble",
+    "heldAt": "2026-12-27T03:11:15.456Z"
+  },
+  {
     "title": "Reliance Plans 52% Stake Acquisition in Hathway Cable",
     "desk": "trending",
     "reason": "Held for 20+ word verbatim source copy (copyright safety)",
@@ -334,19 +348,5 @@
     "reason": "Chief Editor AI pass held story (The draft violates accumulated newsroom lessons by failing to anchor the political and regulatory event to concrete fiscal budget allocations, procurement figures, or market-impact metrics.)",
     "sourceUrl": "https://techcrunch.com/2026/12/19/faa-whistleblower-says-ai-rollout-is-leaving-air-traffic-controllers-confused-and-frustrated/",
     "heldAt": "2026-12-21T02:56:52.998Z"
-  },
-  {
-    "title": "Patanjali Foods, Kotak Mahindra, and IndiGo Lead Monday Trading Focus",
-    "desk": "stocks-and-equities",
-    "reason": "Claim figure(s) lack local entity-matched support in source/telemetry: ₹4126.17, ₹150.79",
-    "sourceUrl": "https://www.livemint.com/market/stock-market-news/top-stocks-to-watch-today-patanjali-foods-nse-kotak-mahindra-shares-in-focus-on-monday-dec-21-full-list-here-11797817022807.html",
-    "heldAt": "2026-12-21T02:57:05.888Z"
-  },
-  {
-    "title": "S&P 500 Defies Wars and Rate Hikes as Earnings Estimates Climb",
-    "desk": "stocks-and-equities",
-    "reason": "Chief Editor AI pass held story (Draft lacks mandatory explicit broker notes, valuation multiples, and ticker details required by the desk standard and newsroom rules.)",
-    "sourceUrl": "https://www.fool.com/investing/2026/12/17/wars-fed-hikes-and-3-negative-jobs-reports-couldn-t-stop-s-and-p-500-earnings-estimates-from-rising/",
-    "heldAt": "2026-12-21T02:57:10.330Z"
   }
 ]

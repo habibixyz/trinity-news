@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T21:09:59.177Z",
+  "updatedAt": "2026-12-27T03:10:46.843Z",
   "count": 1,
   "anomalies": [
     {
@@ -8,12 +8,12 @@
       "assetClass": "Crypto",
       "deskSlug": "crypto-and-digital-assets",
       "direction": "DROP",
-      "changePct": -4.41,
-      "changeFormatted": "-4.41%",
+      "changePct": -4.88,
+      "changeFormatted": "-4.88%",
       "priceFormatted": "$1.79T",
       "severity": "MODERATE",
-      "note": "Total Crypto Market Cap moved -4.41%",
-      "detectedAt": "2026-12-26T21:09:59.177Z"
+      "note": "Total Crypto Market Cap moved -4.88%",
+      "detectedAt": "2026-12-27T03:10:46.843Z"
     }
   ]
 }

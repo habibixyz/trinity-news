@@ -1,11 +1,11 @@
 {
-  "updatedAt": "2026-12-26T21:09:59.177Z",
+  "updatedAt": "2026-12-27T03:10:46.843Z",
   "kpis": [
     {
       "id": "sentiment",
       "label": "Market Sentiment",
-      "value": "15 / 100",
-      "change": "+0 pts (24h)",
+      "value": "16 / 100",
+      "change": "+1 pts (24h)",
       "subtext": "Extreme Fear · 24h Sentiment Gauge",
       "positive": false,
       "icon": "pulse"
@@ -31,8 +31,8 @@
     {
       "id": "derivatives-oi",
       "label": "Derivatives OI",
-      "value": "$100.23B",
-      "change": "Vol $161.51B",
+      "value": "$100.46B",
+      "change": "Vol $140.68B",
       "subtext": "Top 25 Exchanges · Live Perpetuals",
       "positive": true,
       "icon": "stocks"
@@ -56,10 +56,10 @@
     "positive": true
   },
   "cryptoFearGreed": {
-    "score": 15,
+    "score": 16,
     "rating": "Extreme Fear",
-    "delta": 0,
-    "deltaFormatted": "+0 pts",
+    "delta": 1,
+    "deltaFormatted": "+1 pts",
     "positive": false
   },
   "worldEquities": {
@@ -179,16 +179,16 @@
       "symbol": "^BSESN",
       "name": "BSE SENSEX",
       "region": "India",
-      "priceFormatted": "82,141.19",
+      "priceFormatted": "82,179.2",
       "openFormatted": "82,990.57",
       "prevCloseFormatted": "82,965.33",
       "dayHighFormatted": "82,998.66",
       "dayLowFormatted": "82,102.55",
       "high52wFormatted": "85,883.5",
       "low52wFormatted": "71,292.88",
-      "pointsChange": -824.14,
-      "changePct": -0.99,
-      "changeFormatted": "-0.99%",
+      "pointsChange": -786.13,
+      "changePct": -0.95,
+      "changeFormatted": "-0.95%",
       "positive": false,
       "sparkline7d": [
         83537.32,
@@ -367,15 +367,15 @@
       "bucket": "Crypto & Digital Assets",
       "proxy": "Total Cap $1.79T",
       "icon": "crypto",
-      "changePct": -4.41,
-      "changeFormatted": "-4.41%",
-      "volumeFormatted": "$41.38B",
+      "changePct": -4.88,
+      "changeFormatted": "-4.88%",
+      "volumeFormatted": "$34.89B",
       "direction": "Outflow",
       "positive": false,
       "note": "BTC Dominance: 55.3%"
     }
   ],
-  "flowNarrative": "Global mood is cautious — Stocks show Neutral (54/100) while Crypto sits in Extreme Fear (15/100). Today, money is flowing fastest into Broad Global & US Stocks (+0.79%) and US Tech & AI Equities (+0.53%), while rotating out of Crypto & Digital Assets (-4.41%).",
+  "flowNarrative": "Global mood is cautious — Stocks show Neutral (54/100) while Crypto sits in Extreme Fear (16/100). Today, money is flowing fastest into Broad Global & US Stocks (+0.79%) and US Tech & AI Equities (+0.53%), while rotating out of Crypto & Digital Assets (-4.88%).",
   "etfs": [
     {
       "ticker": "IBIT",
@@ -429,11 +429,11 @@
       "ticker": "NIFTYBEES",
       "name": "Nippon India ETF Nifty 50 BeES",
       "exchange": "NSE",
-      "priceFormatted": "₹288.53",
-      "changePct": -0.64,
-      "changeFormatted": "-0.64%",
+      "priceFormatted": "₹288.76",
+      "changePct": -0.56,
+      "changeFormatted": "-0.56%",
       "turnoverFormatted": "$19.9M",
-      "dollarFlowProxyFormatted": "-$126.6K",
+      "dollarFlowProxyFormatted": "-$111.2K",
       "positive": false,
       "marketTime": "2026-12-24T10:00:04.000Z"
     },
@@ -499,10 +499,10 @@
       "positive": true
     },
     "dxy": {
-      "price": 106.06,
-      "chgPct": -0.28,
-      "positive": false,
-      "pointsChange": -0.31,
+      "price": 106.12,
+      "chgPct": 0.06,
+      "positive": true,
+      "pointsChange": -0.25,
       "prevCloseFormatted": "$106.37",
       "dayHighFormatted": "$106.36",
       "dayLowFormatted": "$105.97",
@@ -607,73 +607,68 @@
   },
   "cryptoGlobal": {
     "totalMarketCap": "$1.79T",
-    "totalVolume24h": "$41.38B",
-    "marketCapChange24h": -4.41,
+    "totalVolume24h": "$34.89B",
+    "marketCapChange24h": -4.88,
     "btcDominance": "55.3%",
-    "ethDominance": "10.7%"
+    "ethDominance": "10.8%"
   },
   "defiFlows": {
-    "updatedAt": "2026-12-26T21:10:01.583Z",
-    "stablecoinTotalUsd": 281047570921,
-    "stablecoinTotalFormatted": "$281.05B",
-    "stablecoin7dPct": 0.14,
-    "stablecoin7dDeltaFormatted": "+$401.5M",
+    "updatedAt": "2026-12-27T03:10:47.766Z",
+    "stablecoinTotalUsd": 280998349081,
+    "stablecoinTotalFormatted": "$281.00B",
+    "stablecoin7dPct": 0.05,
+    "stablecoin7dDeltaFormatted": "+$151.3M",
     "topStablecoins": [
       {
         "symbol": "USDT",
         "name": "Tether",
-        "circulatingUsd": 169318594360,
+        "circulatingUsd": 169320289055,
         "circulatingFormatted": "$169.32B",
-        "sharePct": 60.2,
+        "sharePct": 60.3,
         "change7dPct": -0.4
       },
       {
         "symbol": "USDC",
         "name": "USD Coin",
-        "circulatingUsd": 69291037748,
-        "circulatingFormatted": "$69.29B",
-        "sharePct": 24.7,
-        "change7dPct": 0
+        "circulatingUsd": 69239243750,
+        "circulatingFormatted": "$69.24B",
+        "sharePct": 24.6,
+        "change7dPct": -0.11
       },
       {
         "symbol": "USDe",
         "name": "Ethena USDe",
-        "circulatingUsd": 5048616752,
+        "circulatingUsd": 5049694018,
         "circulatingFormatted": "$5.05B",
         "sharePct": 1.8,
-        "change7dPct": 6.47
+        "change7dPct": 6.03
       },
       {
         "symbol": "USDS",
         "name": "Sky Dollar",
-        "circulatingUsd": 4742431492,
-        "circulatingFormatted": "$4.74B",
+        "circulatingUsd": 4745529790,
+        "circulatingFormatted": "$4.75B",
         "sharePct": 1.7,
-        "change7dPct": 6.46
+        "change7dPct": 5.97
       },
       {
         "symbol": "DAI",
         "name": "Dai",
-        "circulatingUsd": 3653551795,
+        "circulatingUsd": 3652468325,
         "circulatingFormatted": "$3.65B",
         "sharePct": 1.3,
-        "change7dPct": 2.2
+        "change7dPct": 1.83
       },
       {
         "symbol": "RLUSD",
         "name": "Ripple USD",
-        "circulatingUsd": 3153670946,
+        "circulatingUsd": 3153490801,
         "circulatingFormatted": "$3.15B",
         "sharePct": 1.1,
-        "change7dPct": 2.92
+        "change7dPct": 2.83
       }
     ],
     "history30d": [
-      {
-        "date": "2026-11-27",
-        "label": "Nov 27",
-        "totalB": 281.05
-      },
       {
         "date": "2026-11-28",
         "label": "Nov 28",
@@ -817,127 +812,132 @@
       {
         "date": "2026-12-26",
         "label": "Dec 26",
-        "totalB": 278.93
+        "totalB": 278.94
+      },
+      {
+        "date": "2026-12-27",
+        "label": "Dec 27",
+        "totalB": 279.06
       }
     ],
-    "totalTvlUsd": 61218935532,
-    "totalTvlFormatted": "$61.22B",
+    "totalTvlUsd": 61127889665,
+    "totalTvlFormatted": "$61.13B",
     "topChains": [
       {
         "name": "Ethereum",
         "symbol": "ETH",
-        "tvl": 33708438011,
-        "tvlFormatted": "$33.71B",
+        "tvl": 33672123876,
+        "tvlFormatted": "$33.67B",
         "sharePct": 55.1
       },
       {
         "name": "Base",
         "symbol": "BASE",
-        "tvl": 4191405753,
-        "tvlFormatted": "$4.19B",
+        "tvl": 4177548954,
+        "tvlFormatted": "$4.18B",
         "sharePct": 6.8
       },
       {
         "name": "Solana",
         "symbol": "SOL",
-        "tvl": 4095750713,
-        "tvlFormatted": "$4.10B",
+        "tvl": 4074436350,
+        "tvlFormatted": "$4.07B",
         "sharePct": 6.7
       },
       {
         "name": "Tron",
         "symbol": "TRX",
-        "tvl": 4019586517,
+        "tvl": 4024291847,
         "tvlFormatted": "$4.02B",
         "sharePct": 6.6
       },
       {
         "name": "BSC",
         "symbol": "BNB",
-        "tvl": 3604027871,
+        "tvl": 3601415230,
         "tvlFormatted": "$3.60B",
         "sharePct": 5.9
       },
       {
         "name": "Hyperliquid L1",
         "symbol": "HYPE",
-        "tvl": 2347692896,
-        "tvlFormatted": "$2.35B",
+        "tvl": 2335579296,
+        "tvlFormatted": "$2.34B",
         "sharePct": 3.8
       },
       {
         "name": "Arbitrum",
         "symbol": "ARB",
-        "tvl": 1103788870,
+        "tvl": 1103002872,
         "tvlFormatted": "$1.10B",
         "sharePct": 1.8
       },
       {
         "name": "Robinhood Chain",
         "symbol": "ROBI",
-        "tvl": 1015619397,
+        "tvl": 1020522322,
         "tvlFormatted": "$1.02B",
         "sharePct": 1.7
       }
     ],
-    "fees24hUsd": 55236775,
-    "fees24hFormatted": "$55.2M",
+    "fees24hUsd": 54058435,
+    "fees24hFormatted": "$54.1M",
     "topFeeProtocols": [
       {
         "name": "Tether",
         "category": "Stablecoin Issuer",
-        "fees24h": 16896125,
-        "change1d": -0.01,
+        "fees24h": 16882183,
+        "change1d": -0.08,
         "fees24hFormatted": "$16.9M"
       },
       {
         "name": "Circle USDC",
         "category": "Stablecoin Issuer",
-        "fees24h": 6968129,
-        "change1d": 0.79,
+        "fees24h": 6972980,
+        "change1d": 0.07,
         "fees24hFormatted": "$7.0M"
       },
       {
         "name": "Polymarket US",
         "category": "Prediction Market",
-        "fees24h": 3472375,
-        "change1d": -2,
-        "fees24hFormatted": "$3.5M"
+        "fees24h": 3862597,
+        "change1d": 11.24,
+        "fees24hFormatted": "$3.9M"
       },
       {
         "name": "Fragment",
         "category": "NFT Marketplace",
         "fees24h": 2653161,
-        "change1d": 11.44,
+        "change1d": 0,
         "fees24hFormatted": "$2.7M"
       },
       {
         "name": "Hyperliquid Perps",
         "category": "Derivatives",
-        "fees24h": 2556136,
-        "change1d": -14.65,
-        "fees24hFormatted": "$2.6M"
+        "fees24h": 1634081,
+        "change1d": -36.07,
+        "fees24hFormatted": "$1.6M"
       },
       {
         "name": "PumpSwap",
         "category": "Dexs",
-        "fees24h": 1154496,
-        "change1d": -6.17,
-        "fees24hFormatted": "$1.2M"
-      },
-      {
-        "name": "Lido Liquid Staking",
-        "category": "Liquid Staking",
-        "fees24h": 1016145,
-        "change1d": -0.63,
-        "fees24hFormatted": "$1.0M"
+        "fees24h": 1252450,
+        "change1d": 8.48,
+        "fees24hFormatted": "$1.3M"
       },
       {
         "name": "Polymarket International",
         "category": "Prediction Market",
-        "fees24h": 960584,
-        "change1d": 53.05,
-        "fees24hFormatted": "$960.6K"
+        "fees24h": 1027754,
+        "change1d": 78.75,
+        "fees24hFormatted": "$1.0M"
+      },
+      {
+        "name": "Lido Liquid Staking",
+        "category": "Liquid Staking",
+        "fees24h": 1014878,
+        "change1d": -1.36,
+        "fees24hFormatted": "$1.0M"
       }
     ]
   },
@@ -992,7 +992,7 @@
     }
   ],
   "wealthBenchmarks": {
-    "historyUpdatedAt": "2026-12-26T21:10:07.251Z",
+    "historyUpdatedAt": "2026-12-27T03:10:54.938Z",
     "history": {
       "2000": {
         "goldUsdOz": 273.6,
@@ -1497,9 +1497,9 @@
       "sp500": 7430.93,
       "nasdaq": 25187.15,
       "nifty50": 25280.4,
-      "sensex": 82141.19,
-      "btcUsd": 49366.31,
-      "btcChgPct": -0.83,
+      "sensex": 82179.2,
+      "btcUsd": 49227.1,
+      "btcChgPct": 0.5,
       "usdInr": 92.93,
       "fxPerUsd": {
         "USD": 1,
@@ -2509,7 +2509,7 @@
       "rawPrice": 466.63,
       "priceFormatted": "$466.63",
       "openFormatted": "$465.28",
-      "dayHighFormatted": "$466.79",
+      "dayHighFormatted": "$466.84",
       "dayLowFormatted": "$462.58",
       "high52wFormatted": "$559.15",
       "low52wFormatted": "$349.20",
@@ -5976,8 +5976,8 @@
     }
   ],
   "_meta": {
-    "btcPrice": 49366.31,
-    "btcChgPct": -0.83,
+    "btcPrice": 49227.1,
+    "btcChgPct": 0.5,
     "usdInr": 92.93,
     "sources": [
       "Alternative.me",

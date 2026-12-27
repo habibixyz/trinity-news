@@ -2,6 +2,61 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://www.trinity9.online/news/ripple-achieves-bank-status-in-2026-as-xrp-drops-below-1.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-26T17:01:03.000Z</news:publication_date>
+      <news:title>Ripple Achieves Bank Status in 2026 as XRP Drops Below $1</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/ai-laboratories-face-internal-departures-as-pace-quitting-emerges.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-25T23:25:29.000Z</news:publication_date>
+      <news:title>AI Laboratories Face Internal Departures as &apos;Pace-Quitting&apos; Emerges</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/tcs-and-infosys-h-1b-visas-plunge-90-following-us-fee.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-27T03:11:20.049Z</news:publication_date>
+      <news:title>TCS and Infosys H-1B Visas Plunge 90% Following US Fee</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/cred-gets-rbi-nod-to-buy-100-of-newtap-finance.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-27T03:11:20.049Z</news:publication_date>
+      <news:title>Cred Gets RBI Nod to Buy 100% of Newtap Finance</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/esmas-mica-crypto-register-faces-scrutiny-after-data-flaws.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-26T12:00:00.000Z</news:publication_date>
+      <news:title>ESMA’s MiCA Crypto Register Faces Scrutiny After Data Flaws</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://www.trinity9.online/news/anti-ai-stocks-xerox-and-kodak-surge-on-data-security-fears.html</loc>
     <news:news>
       <news:publication>
@@ -21,17 +76,6 @@
       </news:publication>
       <news:publication_date>2026-12-26T21:10:09.148Z</news:publication_date>
       <news:title>India&apos;s Forex Reserves Drop by $1.17 Billion as Gold Holdings Fall</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/openai-autonomous-ai-agents-pivot-from-chip-software-to-poetry-and-operas.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-24T22:32:42.000Z</news:publication_date>
-      <news:title>OpenAI Autonomous AI Agents Pivot From Chip Software to Poetry and Operas</news:title>
     </news:news>
   </url>
   <url>
@@ -329,83 +373,6 @@
       </news:publication>
       <news:publication_date>2026-12-25T03:42:41.920Z</news:publication_date>
       <news:title>Murugan Idli Enters Delhi Market With Karol Bagh Outlet</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/crypto-enters-2027-facing-its-worst-security-year-on-record.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-25T01:49:00.000Z</news:publication_date>
-      <news:title>Crypto Enters 2027 Facing Its Worst Security Year On Record</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/india-projected-to-take-25-of-global-ipo-share-in-2026.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-24T22:17:40.356Z</news:publication_date>
-      <news:title>India Projected to Take 25% of Global IPO Share in 2026</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/epfo-overhauls-2026-27-higher-wage-cap-and-new-pf-rules-explained.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-24T22:18:29.995Z</news:publication_date>
-      <news:title>EPFO Overhauls 2026-27: Higher Wage Cap and New PF Rules Explained</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/quant-mid-cap-fund-tops-5-year-returns-as-nippon-india-wins-on-consistency.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-24T22:18:29.997Z</news:publication_date>
-      <news:title>Quant Mid Cap Fund Tops 5-Year Returns as Nippon India Wins on Consistency</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/rs-11220-crore-railway-push-for-odisha-to-boost-coal-transport.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-24T22:19:17.360Z</news:publication_date>
-      <news:title>Rs 11,220-Crore Railway Push For Odisha To Boost Coal Transport</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/brazil-police-probe-violence-plans-around-lula-inauguration.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-24T22:19:24.122Z</news:publication_date>
-      <news:title>Brazil Police Probe Violence Plans Around Lula Inauguration</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/ishan-kishans-82-seals-30-run-victory-as-india-takes-unassailable-2-0-lead.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-24T22:19:33.195Z</news:publication_date>
-      <news:title>Ishan Kishan&apos;s 82 Seals 30-Run Victory As India Takes Unassailable 2-0 Lead Over Sri Lanka</news:title>
     </news:news>
   </url>
 </urlset>
