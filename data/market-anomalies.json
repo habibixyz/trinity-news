@@ -1,19 +1,5 @@
 {
-  "updatedAt": "2026-12-27T03:10:46.843Z",
-  "count": 1,
-  "anomalies": [
-    {
-      "symbol": "CRYPTO_TOTAL",
-      "name": "Total Crypto Market Cap",
-      "assetClass": "Crypto",
-      "deskSlug": "crypto-and-digital-assets",
-      "direction": "DROP",
-      "changePct": -4.88,
-      "changeFormatted": "-4.88%",
-      "priceFormatted": "$1.79T",
-      "severity": "MODERATE",
-      "note": "Total Crypto Market Cap moved -4.88%",
-      "detectedAt": "2026-12-27T03:10:46.843Z"
-    }
-  ]
+  "updatedAt": "2026-12-27T12:16:18.622Z",
+  "count": 0,
+  "anomalies": []
 }
