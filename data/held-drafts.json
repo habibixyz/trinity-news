@@ -1,5 +1,26 @@
 [
   {
+    "title": "Corporate Earnings Surge Past Market Volatility in 2026",
+    "desk": "stocks-and-equities",
+    "reason": "Chief Editor AI pass held story (The draft violates accumulated newsroom lessons by failing to include exact ticker symbols, verified brokerage index notes, and explicit equity valuation multiples in the intake telemetry and coverage.)",
+    "sourceUrl": "https://www.marketplace.org/story/2026/12/14/2026-corporate-earnings-are-up-in-spite-of-stock-market-stumble",
+    "heldAt": "2026-12-27T21:39:39.131Z"
+  },
+  {
+    "title": "Rare Market Signal Flashes as S&P 500 Eyes 2027 Gains",
+    "desk": "stocks-and-equities",
+    "reason": "Chief Editor AI pass held story (The draft violates accumulated newsroom lessons by failing to include mandated explicit broker names, specific valuation multiples, and concrete equity ticker contexts for the broader equity forecast.)",
+    "sourceUrl": "https://www.msn.com/en-us/news/other/the-stock-market-just-flashed-a-rare-signal-you-probably-missed-history-says-a-big-move-is-coming-in-2027/ar-AA2kbQrm",
+    "heldAt": "2026-12-27T21:39:41.154Z"
+  },
+  {
+    "title": "Netflix Places $4B Bet On World Cup Rights As US Lawmakers Push Back",
+    "desk": "indian-markets",
+    "reason": "Chief Editor AI pass held story (The story is about a US media and regulatory issue regarding Netflix and FIFA, which completely violates the Indian Markets & Dalal St desk mandate requiring strict anchoring to BSE/NSE moves, RBI/SEBI policy, or verified corporate earnings.)",
+    "sourceUrl": "https://www.livemint.com/companies/news/netflix-pays-nearly-4-billion-for-next-two-fifa-world-cups-but-why-are-us-lawmakers-raising-concerns-11798392061062.html",
+    "heldAt": "2026-12-27T21:39:53.589Z"
+  },
+  {
     "title": "MCX Gold Plummets 31% From Peak as Strong US Dollar Sparks 2013-Scale Annual Drop",
     "desk": "trending",
     "reason": "Thin body (195 words < 250 minimum)",
@@ -327,26 +348,5 @@
     "reason": "Claim figure(s) lack local entity-matched support in source/telemetry: 70%",
     "sourceUrl": "https://www.livemint.com/companies/news/traya-raises-rs-500-crore-verlinvest-at-rs-3200-crore-valuation-11797910940298.html",
     "heldAt": "2026-12-22T04:41:27.154Z"
-  },
-  {
-    "title": "Aditya Birla SL Pension Fund Launches NPS Swasthya With ₹30 Lakh Cover",
-    "desk": "indian-markets",
-    "reason": "Claim figure(s) lack local entity-matched support in source/telemetry: ₹9429.67, ₹7654.64",
-    "sourceUrl": "https://www.livemint.com/money/personal-finance/aditya-birla-sl-pension-fund-launches-nps-swasthya-with-30-lakh-health-cover-eligibility-and-benefits-explained-11797871576054.html",
-    "heldAt": "2026-12-21T23:57:09.259Z"
-  },
-  {
-    "title": "NATO Deploys Anti-Drone Assets to Romania After Black Sea Attacks",
-    "desk": "global-trade",
-    "reason": "Thin body (173 words < 250 minimum)",
-    "sourceUrl": "https://www.msn.com/en-us/technology/aviation/nato-allies-deploy-anti-drone-assets-to-romania-as-black-sea-attacks-mount/ar-AA2k4coV",
-    "heldAt": "2026-12-21T23:57:49.685Z"
-  },
-  {
-    "title": "Anthropic Slips Below $2 Trillion Valuation After Nasdaq-100 Debut",
-    "desk": "banking-and-fintech",
-    "reason": "Chief Editor AI pass held story (The draft hallucinates a specific date (Monday, December 21, 2026) and treats Anthropic as a publicly traded stock with a $2 trillion valuation, whereas the source facts only mention the Nasdaq-100 debut and stock price movement without verifying a $2 trillion market cap or an IPO date.)",
-    "sourceUrl": "https://www.marketwatch.com/story/anthropics-stock-heads-for-worst-day-since-ipo-as-nasdaq-100-inclusion-fails-to-provide-a-lift-3a2d2f85?mod=mw_rss_topstories",
-    "heldAt": "2026-12-21T23:57:59.915Z"
   }
 ]

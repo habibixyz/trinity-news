@@ -2,6 +2,72 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://www.trinity9.online/news/bulgarias-sofix-surges-95-to-become-worlds-best-performing-stock-index.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-27T21:39:09.529Z</news:publication_date>
+      <news:title>Bulgaria&apos;s SOFIX Surges 95% to Become World&apos;s Best-Performing Stock Index</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/indusind-bank-shares-jump-17-in-2026-poised-to-break-two-year-slump.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-27T21:39:09.531Z</news:publication_date>
+      <news:title>IndusInd Bank Shares Jump 17% in 2026, Poised to Break Two-Year Slump</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/study-finds-ai-chatbots-drop-safe-medical-advice-under-user-pressure.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-26T18:25:12.000Z</news:publication_date>
+      <news:title>Study Finds AI Chatbots Drop Safe Medical Advice Under User Pressure</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/us-h-1b-approvals-surge-for-infosys-and-tcs-despite-90-drop-in-registration.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-27T21:39:45.897Z</news:publication_date>
+      <news:title>US H-1B Approvals Surge for Infosys and TCS Despite 90% Drop in Registrations</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/crypto-security-faces-record-losses-crossing-10b-heading-into-2027.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-27T18:00:00.000Z</news:publication_date>
+      <news:title>Crypto Security Faces Record Losses Crossing $10B Heading Into 2027</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/journalist-moves-savings-into-bitcoin-for-sovereign-mobility.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-27T14:00:00.000Z</news:publication_date>
+      <news:title>Journalist Moves Savings Into Bitcoin for Sovereign Mobility</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://www.trinity9.online/news/vedanta-aluminium-buyback-record-date-nears-key-details.html</loc>
     <news:news>
       <news:publication>
@@ -178,28 +244,6 @@
     </news:news>
   </url>
   <url>
-    <loc>https://www.trinity9.online/news/glassnode-warns-bitcoin-may-retest-lows-despite-50k-recovery.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-25T16:04:58.000Z</news:publication_date>
-      <news:title>Glassnode Warns Bitcoin May Retest Lows Despite $50K Recovery</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/wall-street-embraces-bitcoin-is-the-original-vision-selling-out.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-25T18:00:00.000Z</news:publication_date>
-      <news:title>Wall Street Embraces Bitcoin: Is the Original Vision Selling Out?</news:title>
-    </news:news>
-  </url>
-  <url>
     <loc>https://www.trinity9.online/news/pm-modi-hails-bjp-sad-alliance-victory-in-chandigarh-polls.html</loc>
     <news:news>
       <news:publication>
@@ -329,39 +373,6 @@
       </news:publication>
       <news:publication_date>2026-12-25T21:50:46.000Z</news:publication_date>
       <news:title>Launchnodes Exits Lido Validators Following Security Breach</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/sterlite-tech-bags-906-crore-hyperscaler-order-amid-optical-fibre-surge.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-25T12:45:50.203Z</news:publication_date>
-      <news:title>Sterlite Tech Bags ₹906 Crore Hyperscaler Order Amid Optical Fibre Surge</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/kkr-backed-vertis-files-draft-papers-for-public-invit-offer.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-25T12:45:50.203Z</news:publication_date>
-      <news:title>KKR-Backed Vertis Files Draft Papers for Public InvIT Offer</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/sahara-refund-update-over-rs-10700-crore-repaid-to-48-lakh-depositors.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-25T12:46:11.309Z</news:publication_date>
-      <news:title>Sahara Refund Update: Over Rs 10,700 Crore Repaid to 48 Lakh Depositors</news:title>
     </news:news>
   </url>
 </urlset>
