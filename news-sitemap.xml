@@ -2,6 +2,50 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://www.trinity9.online/news/indian-shares-projected-to-open-higher-as-steady-oil-relieves-supply-fears.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-28T03:43:12.991Z</news:publication_date>
+      <news:title>Indian Shares Projected to Open Higher as Steady Oil Relieves Supply Fears</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/us-defense-stocks-in-focus-as-trump-signals-ease-in-us-iran-tensions.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-28T03:43:12.992Z</news:publication_date>
+      <news:title>US Defense Stocks in Focus as Trump Signals Ease in US-Iran Tensions</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/can-artificial-intelligence-clear-indias-massive-court-backlog.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-28T00:20:31.000Z</news:publication_date>
+      <news:title>Can Artificial Intelligence Clear India&apos;s Massive Court Backlog?</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/ups-cm-karmasheel-yojana-surges-past-362-crore-applications.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-28T03:43:48.394Z</news:publication_date>
+      <news:title>UP&apos;s CM Karmasheel Yojana Surges Past 3.62 Crore Applications</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://www.trinity9.online/news/bulgarias-sofix-surges-95-to-become-worlds-best-performing-stock-index.html</loc>
     <news:news>
       <news:publication>
@@ -120,17 +164,6 @@
       </news:publication>
       <news:publication_date>2026-12-26T17:01:03.000Z</news:publication_date>
       <news:title>Ripple Achieves Bank Status in 2026 as XRP Drops Below $1</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/ai-laboratories-face-internal-departures-as-pace-quitting-emerges.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-25T23:25:29.000Z</news:publication_date>
-      <news:title>AI Laboratories Face Internal Departures as &apos;Pace-Quitting&apos; Emerges</news:title>
     </news:news>
   </url>
   <url>
@@ -285,94 +318,6 @@
       </news:publication>
       <news:publication_date>2026-12-26T12:04:42.337Z</news:publication_date>
       <news:title>Tripura Proposes 216 New Dental Surgeon Posts and Directorate</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/us-ai-chip-stocks-mixed-amid-santa-rally-and-export-controls.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-26T03:39:40.103Z</news:publication_date>
-      <news:title>US AI Chip Stocks Mixed Amid Santa Rally and Export Controls</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/indias-fpi-sell-off-offset-by-93882-crore-primary-market-cushion.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-26T03:39:40.104Z</news:publication_date>
-      <news:title>India&apos;s FPI Sell-Off Offset by ₹93,882 Crore Primary Market Cushion</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/german-voice-actors-battle-netflix-over-ai-contracts.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-26T00:15:05.000Z</news:publication_date>
-      <news:title>German Voice Actors Battle Netflix Over AI Contracts</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/uaes-spy-sheikh-unwinds-500m-stake-in-trump-family-crypto-firm-ahead-of-us.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-26T03:40:05.370Z</news:publication_date>
-      <news:title>UAE&apos;s &apos;Spy Sheikh&apos; Unwinds $500M Stake in Trump Family Crypto Firm Ahead of US Scrutiny</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/ashish-kacholia-portfolio-2026-ace-investor-adds-4-new-stocks.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-25T22:15:54.796Z</news:publication_date>
-      <news:title>Ashish Kacholia Portfolio 2026: Ace Investor Adds 4 New Stocks</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/michael-burry-wagers-on-broadcom-as-an-ai-shift-beyond-nvidia.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-25T22:15:54.795Z</news:publication_date>
-      <news:title>Michael Burry Wagers on Broadcom as an AI Shift Beyond Nvidia</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/sarvam-ai-fy26-net-loss-hits-366-crore-on-heavy-gpu-spends.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-25T22:16:24.953Z</news:publication_date>
-      <news:title>Sarvam AI FY26 Net Loss Hits ₹366 Crore on Heavy GPU Spends</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/launchnodes-exits-lido-validators-following-security-breach.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-25T21:50:46.000Z</news:publication_date>
-      <news:title>Launchnodes Exits Lido Validators Following Security Breach</news:title>
     </news:news>
   </url>
 </urlset>
