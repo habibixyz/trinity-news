@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-28T03:44:28.063Z",
-  "totalCycles": 38,
+  "updatedAt": "2026-12-28T15:02:11.037Z",
+  "totalCycles": 39,
   "globalLessons": [
     "Every regional political, legal, or security event must cite concrete fiscal budget allocations or market-impact metrics to clear desk gates.",
     "All quantitative claims and figures in titles or drafts must pass local entity-matched telemetry support without broken string fragments or unverified data.",
@@ -42,12 +42,12 @@
   },
   "deskStats": {
     "trending": {
-      "approved": 50,
-      "revised": 5,
+      "approved": 51,
+      "revised": 6,
       "held": 14,
-      "scoreSamples": 68,
-      "avgFactual": 9.65,
-      "avgValueAdd": 8.92,
+      "scoreSamples": 70,
+      "avgFactual": 9.64,
+      "avgValueAdd": 8.94,
       "avgClarity": 9.64,
       "recentHoldReasons": [
         "Thin body (195 words < 250 minimum)",
@@ -59,13 +59,13 @@
       ]
     },
     "ai-and-frontier-tech": {
-      "approved": 41,
+      "approved": 43,
       "revised": 9,
       "held": 20,
-      "scoreSamples": 69,
-      "avgFactual": 8.63,
-      "avgValueAdd": 7.6,
-      "avgClarity": 8.69,
+      "scoreSamples": 71,
+      "avgFactual": 8.67,
+      "avgValueAdd": 7.65,
+      "avgClarity": 8.73,
       "recentHoldReasons": [
         "Chief Editor AI pass held story (The source wire is a casual consumer tech opinion piece lacking hard corporate data, ticker symbols, or ent",
         "Chief Editor AI pass held story (The source text is a fragmentary, incomplete crawl containing conversational opinion pieces and garbled sen",
@@ -76,7 +76,7 @@
       ]
     },
     "stocks-and-equities": {
-      "approved": 12,
+      "approved": 13,
       "revised": 5,
       "held": 32,
       "scoreSamples": 49,
@@ -108,18 +108,18 @@
     "indian-markets": {
       "approved": 40,
       "revised": 10,
-      "held": 20,
+      "held": 21,
       "scoreSamples": 63,
       "avgFactual": 9.46,
       "avgValueAdd": 8.16,
       "avgClarity": 9.31,
       "recentHoldReasons": [
+        "Claim figure(s) lack local entity-matched support in source/telemetry: ₹1297.94, ₹441.85",
         "Chief Editor AI pass held story (The story is about a US media and regulatory issue regarding Netflix and FIFA, which completely violates th",
         "Claim figure(s) lack local entity-matched support in source/telemetry: ₹1855.15, ₹2211.2",
         "Chief Editor AI pass held story (The draft violates desk standards for the Indian Markets & Dalal St desk by failing to anchor an internatio",
         "Chief Editor AI pass held story (Draft lacks mandatory TRINITY9 desk anchoring to BSE/NSE moves, RBI/SEBI policy, or FII/DII flows against t",
-        "Thin body (237 words < 250 minimum)",
-        "Chief Editor AI pass held story (The draft violates desk standards by focusing entirely on a US tech story without anchoring it to BSE/NSE m"
+        "Thin body (237 words < 250 minimum)"
       ]
     },
     "crypto-and-digital-assets": {
@@ -289,16 +289,16 @@
   },
   "sourceStats": {
     "livemint.com": {
-      "approved": 86,
-      "revised": 14,
+      "approved": 87,
+      "revised": 15,
       "held": 29,
-      "lastSeenAt": "2026-12-28T03:44:28.063Z"
+      "lastSeenAt": "2026-12-28T15:02:11.037Z"
     },
     "techcrunch.com": {
-      "approved": 34,
+      "approved": 35,
       "revised": 6,
       "held": 11,
-      "lastSeenAt": "2026-12-27T21:40:25.295Z"
+      "lastSeenAt": "2026-12-28T15:02:11.037Z"
     },
     "cointelegraph.com": {
       "approved": 34,
@@ -337,10 +337,10 @@
       "lastSeenAt": "2026-12-26T12:04:47.732Z"
     },
     "arstechnica.com": {
-      "approved": 9,
+      "approved": 10,
       "revised": 1,
       "held": 4,
-      "lastSeenAt": "2026-12-27T12:18:29.005Z"
+      "lastSeenAt": "2026-12-28T15:02:11.037Z"
     },
     "theverge.com": {
       "approved": 2,
@@ -367,16 +367,16 @@
       "lastSeenAt": "2026-12-26T12:04:47.732Z"
     },
     "sec.gov": {
-      "approved": 0,
+      "approved": 1,
       "revised": 0,
       "held": 5,
-      "lastSeenAt": "2026-12-20T20:53:16.448Z"
+      "lastSeenAt": "2026-12-28T15:02:11.037Z"
     },
     "rbi.org.in": {
       "approved": 4,
       "revised": 0,
-      "held": 1,
-      "lastSeenAt": "2026-12-22T13:07:13.786Z"
+      "held": 2,
+      "lastSeenAt": "2026-12-28T15:02:11.037Z"
     },
     "fool.com": {
       "approved": 2,
@@ -506,6 +506,12 @@
     }
   },
   "recentRuns": [
+    {
+      "at": "2026-12-28T15:02:11.037Z",
+      "published": 5,
+      "revised": 1,
+      "held": 1
+    },
     {
       "at": "2026-12-28T03:44:28.063Z",
       "published": 5,
@@ -679,12 +685,6 @@
       "published": 4,
       "revised": 0,
       "held": 3
-    },
-    {
-      "at": "2026-12-19T02:56:18.270Z",
-      "published": 9,
-      "revised": 0,
-      "held": 1
     }
   ]
 }

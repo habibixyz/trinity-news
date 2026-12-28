@@ -1,5 +1,12 @@
 [
   {
+    "title": "RBI Announces State Govt Securities Conversion Worth ₹14,050 Cr",
+    "desk": "indian-markets",
+    "reason": "Claim figure(s) lack local entity-matched support in source/telemetry: ₹1297.94, ₹441.85",
+    "sourceUrl": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64270",
+    "heldAt": "2026-12-28T15:01:52.118Z"
+  },
+  {
     "title": "Which Stocks Could Beat the S&P 500 in 2027?",
     "desk": "stocks-and-equities",
     "reason": "Chief Editor AI pass held story (The draft violates multiple newsroom lessons by failing to include explicit ticker symbols, exact brokerage firm names, or specific valuation multiples for the three mentioned stocks, rendering the equity coverage generic.)",
@@ -341,12 +348,5 @@
     "reason": "Chief Editor AI pass held story (The draft violates desk standards by lacking concrete fiscal budget allocations or market-impact metrics for a regional security/legal event, and relies on thin local reporting without official court or ministry filings.)",
     "sourceUrl": "https://www.news18.com/videos/india/delhi-dtc-bus-crash-driver-accused-of-nearly-running-over-cop-in-2019-old-complaint-resurfaces-10479299.html",
     "heldAt": "2026-12-22T22:39:46.870Z"
-  },
-  {
-    "title": "Angel One Shares Fall 5% on Reported Promoter Stake Sale Plan Up to ₹1,400 Crore",
-    "desk": "trending",
-    "reason": "Claim figure(s) lack local entity-matched support in source/telemetry: 60%",
-    "sourceUrl": "https://www.livemint.com/market/stock-market-news/angel-one-shares-fall-5-on-reported-promoter-stake-sale-plan-worth-up-to-rs-1-400-crore-stock-jumps-over-60-in-2026-11797940088485.html",
-    "heldAt": "2026-12-22T13:06:07.994Z"
   }
 ]
