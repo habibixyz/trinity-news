@@ -1,5 +1,19 @@
 {
-  "updatedAt": "2026-12-28T14:59:21.992Z",
-  "count": 0,
-  "anomalies": []
+  "updatedAt": "2026-12-29T01:19:56.722Z",
+  "count": 1,
+  "anomalies": [
+    {
+      "symbol": "ASML",
+      "name": "ASML Holding N.V.",
+      "assetClass": "Equity",
+      "deskSlug": "stocks-and-equities",
+      "direction": "SURGE",
+      "changePct": 4.28,
+      "changeFormatted": "+4.28%",
+      "priceFormatted": "$1402.11",
+      "severity": "MODERATE",
+      "note": "ASML Holding N.V. (NASDAQ) moved +4.28%",
+      "detectedAt": "2026-12-29T01:19:56.722Z"
+    }
+  ]
 }

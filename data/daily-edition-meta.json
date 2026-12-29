@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-12-28T15:02:11.070Z",
-  "formattedDate": "Monday, December 28, 2026",
+  "generatedAt": "2026-12-29T01:22:59.602Z",
+  "formattedDate": "Tuesday, December 29, 2026",
   "articleCount": 1000,
-  "newArticlesAdded": 5,
-  "trendingCount": 589,
+  "newArticlesAdded": 6,
+  "trendingCount": 594,
   "desks": [
     {
       "desk": "Trending & Market Movers",
-      "count": 2
+      "count": 1
     },
     {
       "desk": "AI & Frontier Tech",
-      "count": 2
+      "count": 1
     },
     {
       "desk": "Stocks & Equities",
@@ -23,11 +23,11 @@
     },
     {
       "desk": "Indian Markets & Dalal St",
-      "count": 0
+      "count": 1
     },
     {
       "desk": "Crypto & Digital Assets",
-      "count": 0
+      "count": 2
     },
     {
       "desk": "Energy & Critical Commodities",
@@ -77,9 +77,9 @@
   "geminiTrace": {
     "callsUsed": 24,
     "maxCallsCap": 65,
-    "successes": 10,
+    "successes": 14,
     "quotaHits": 4,
-    "skippedByCap": 13,
+    "skippedByCap": 8,
     "hardQuotaStop": true
   },
   "generator": "TRINITY Autonomous Real-World Ingestion & Synthesis Engine v3.0"

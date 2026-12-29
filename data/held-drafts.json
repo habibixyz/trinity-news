@@ -1,5 +1,12 @@
 [
   {
+    "title": "Bill Gates Quietly Seeds $10B New Nonprofit Entity",
+    "desk": "indian-markets",
+    "reason": "Chief Editor AI pass held story (The draft completely violates the mandatory Indian Markets & Dalal St desk standards, failing to anchor the global philanthropic story to BSE/NSE moves, RBI/SEBI policy, FII/DII flows, or verified INR benchmarks.)",
+    "sourceUrl": "https://www.livemint.com/companies/gates-expands-philanthropic-reach-with-new-10-billion-nonprofit-11798490057489.html",
+    "heldAt": "2026-12-29T01:22:22.954Z"
+  },
+  {
     "title": "RBI Announces State Govt Securities Conversion Worth ₹14,050 Cr",
     "desk": "indian-markets",
     "reason": "Claim figure(s) lack local entity-matched support in source/telemetry: ₹1297.94, ₹441.85",
@@ -341,12 +348,5 @@
     "reason": "Chief Editor AI pass held story (The desk standard for Private Equity & VC strictly requires named fund/founder/acquirer announcements, disclosed deal size or stage, and strategic thesis context; this source text lacks any VC/PE funding details or transaction data.)",
     "sourceUrl": "https://techcrunch.com/2026/12/21/microsoft-ceo-blasts-ai-labs-for-creating-a-cybersecurity-crises-then-cashing-in-on-it/",
     "heldAt": "2026-12-22T22:39:13.563Z"
-  },
-  {
-    "title": "Delhi DTC Bus Crash: 2019 Reckless Driving Complaint Against Driver Surfaces",
-    "desk": "india",
-    "reason": "Chief Editor AI pass held story (The draft violates desk standards by lacking concrete fiscal budget allocations or market-impact metrics for a regional security/legal event, and relies on thin local reporting without official court or ministry filings.)",
-    "sourceUrl": "https://www.news18.com/videos/india/delhi-dtc-bus-crash-driver-accused-of-nearly-running-over-cop-in-2019-old-complaint-resurfaces-10479299.html",
-    "heldAt": "2026-12-22T22:39:46.870Z"
   }
 ]

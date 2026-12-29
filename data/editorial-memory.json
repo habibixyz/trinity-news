@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-28T15:02:11.037Z",
-  "totalCycles": 39,
+  "updatedAt": "2026-12-29T01:22:59.536Z",
+  "totalCycles": 40,
   "globalLessons": [
     "Every regional political, legal, or security event must cite concrete fiscal budget allocations or market-impact metrics to clear desk gates.",
     "All quantitative claims and figures in titles or drafts must pass local entity-matched telemetry support without broken string fragments or unverified data.",
@@ -42,13 +42,13 @@
   },
   "deskStats": {
     "trending": {
-      "approved": 51,
+      "approved": 52,
       "revised": 6,
       "held": 14,
-      "scoreSamples": 70,
-      "avgFactual": 9.64,
+      "scoreSamples": 71,
+      "avgFactual": 9.65,
       "avgValueAdd": 8.94,
-      "avgClarity": 9.64,
+      "avgClarity": 9.65,
       "recentHoldReasons": [
         "Thin body (195 words < 250 minimum)",
         "Claim figure(s) lack local entity-matched support in source/telemetry: 50%",
@@ -59,13 +59,13 @@
       ]
     },
     "ai-and-frontier-tech": {
-      "approved": 43,
+      "approved": 44,
       "revised": 9,
       "held": 20,
-      "scoreSamples": 71,
-      "avgFactual": 8.67,
-      "avgValueAdd": 7.65,
-      "avgClarity": 8.73,
+      "scoreSamples": 72,
+      "avgFactual": 8.69,
+      "avgValueAdd": 7.67,
+      "avgClarity": 8.75,
       "recentHoldReasons": [
         "Chief Editor AI pass held story (The source wire is a casual consumer tech opinion piece lacking hard corporate data, ticker symbols, or ent",
         "Chief Editor AI pass held story (The source text is a fragmentary, incomplete crawl containing conversational opinion pieces and garbled sen",
@@ -76,13 +76,13 @@
       ]
     },
     "stocks-and-equities": {
-      "approved": 13,
+      "approved": 14,
       "revised": 5,
       "held": 32,
-      "scoreSamples": 49,
-      "avgFactual": 7.61,
-      "avgValueAdd": 5.85,
-      "avgClarity": 7.41,
+      "scoreSamples": 50,
+      "avgFactual": 7.66,
+      "avgValueAdd": 5.91,
+      "avgClarity": 7.46,
       "recentHoldReasons": [
         "Chief Editor AI pass held story (The draft violates multiple newsroom mandates by lacking specific broker notes, institutional ticker contex",
         "Chief Editor AI pass held story (The draft violates multiple newsroom lessons by failing to include explicit ticker symbols, exact brokerage",
@@ -106,29 +106,29 @@
       ]
     },
     "indian-markets": {
-      "approved": 40,
+      "approved": 41,
       "revised": 10,
-      "held": 21,
-      "scoreSamples": 63,
-      "avgFactual": 9.46,
-      "avgValueAdd": 8.16,
-      "avgClarity": 9.31,
+      "held": 22,
+      "scoreSamples": 65,
+      "avgFactual": 9.4,
+      "avgValueAdd": 8.09,
+      "avgClarity": 9.24,
       "recentHoldReasons": [
+        "Chief Editor AI pass held story (The draft completely violates the mandatory Indian Markets & Dalal St desk standards, failing to anchor the",
         "Claim figure(s) lack local entity-matched support in source/telemetry: ₹1297.94, ₹441.85",
         "Chief Editor AI pass held story (The story is about a US media and regulatory issue regarding Netflix and FIFA, which completely violates th",
         "Claim figure(s) lack local entity-matched support in source/telemetry: ₹1855.15, ₹2211.2",
         "Chief Editor AI pass held story (The draft violates desk standards for the Indian Markets & Dalal St desk by failing to anchor an internatio",
-        "Chief Editor AI pass held story (Draft lacks mandatory TRINITY9 desk anchoring to BSE/NSE moves, RBI/SEBI policy, or FII/DII flows against t",
-        "Thin body (237 words < 250 minimum)"
+        "Chief Editor AI pass held story (Draft lacks mandatory TRINITY9 desk anchoring to BSE/NSE moves, RBI/SEBI policy, or FII/DII flows against t"
       ]
     },
     "crypto-and-digital-assets": {
-      "approved": 45,
+      "approved": 47,
       "revised": 2,
       "held": 2,
-      "scoreSamples": 33,
+      "scoreSamples": 35,
       "avgFactual": 9.9,
-      "avgValueAdd": 9.15,
+      "avgValueAdd": 9.19,
       "avgClarity": 9.88,
       "recentHoldReasons": [
         "Claim figure(s) lack local entity-matched support in source/telemetry: $50000",
@@ -289,22 +289,22 @@
   },
   "sourceStats": {
     "livemint.com": {
-      "approved": 87,
+      "approved": 88,
       "revised": 15,
-      "held": 29,
-      "lastSeenAt": "2026-12-28T15:02:11.037Z"
+      "held": 30,
+      "lastSeenAt": "2026-12-29T01:22:59.536Z"
     },
     "techcrunch.com": {
-      "approved": 35,
+      "approved": 36,
       "revised": 6,
       "held": 11,
-      "lastSeenAt": "2026-12-28T15:02:11.037Z"
+      "lastSeenAt": "2026-12-29T01:22:59.536Z"
     },
     "cointelegraph.com": {
-      "approved": 34,
+      "approved": 36,
       "revised": 2,
       "held": 2,
-      "lastSeenAt": "2026-12-27T21:40:25.295Z"
+      "lastSeenAt": "2026-12-29T01:22:59.536Z"
     },
     "news18.com": {
       "approved": 29,
@@ -325,10 +325,10 @@
       "lastSeenAt": "2026-12-28T03:44:28.063Z"
     },
     "decrypt.co": {
-      "approved": 14,
+      "approved": 15,
       "revised": 1,
       "held": 1,
-      "lastSeenAt": "2026-12-27T12:18:29.005Z"
+      "lastSeenAt": "2026-12-29T01:22:59.536Z"
     },
     "hindustantimes.com": {
       "approved": 11,
@@ -379,10 +379,10 @@
       "lastSeenAt": "2026-12-28T15:02:11.037Z"
     },
     "fool.com": {
-      "approved": 2,
+      "approved": 3,
       "revised": 1,
       "held": 2,
-      "lastSeenAt": "2026-12-27T03:11:53.605Z"
+      "lastSeenAt": "2026-12-29T01:22:59.536Z"
     },
     "investing.com": {
       "approved": 0,
@@ -506,6 +506,12 @@
     }
   },
   "recentRuns": [
+    {
+      "at": "2026-12-29T01:22:59.536Z",
+      "published": 6,
+      "revised": 0,
+      "held": 1
+    },
     {
       "at": "2026-12-28T15:02:11.037Z",
       "published": 5,
@@ -679,12 +685,6 @@
       "published": 13,
       "revised": 0,
       "held": 4
-    },
-    {
-      "at": "2026-12-19T11:11:16.876Z",
-      "published": 4,
-      "revised": 0,
-      "held": 3
     }
   ]
 }

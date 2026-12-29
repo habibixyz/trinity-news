@@ -2,6 +2,72 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://www.trinity9.online/news/mt-gox-wallets-move-166-billion-in-bitcoin-nearly-emptying-defunct-exchange.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-28T16:58:01.000Z</news:publication_date>
+      <news:title>Mt. Gox Wallets Move $1.66 Billion in Bitcoin, Nearly Emptying Defunct Exchange Stash</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/google-adds-gemini-guardrails-to-protect-core-internet-encryption.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-27T19:32:22.000Z</news:publication_date>
+      <news:title>Google Adds Gemini Guardrails to Protect Core Internet Encryption</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/why-asml-stock-rallied-following-jensen-huangs-return-to-nvidia.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-28T15:41:52.000Z</news:publication_date>
+      <news:title>Why ASML Stock Rallied Following Jensen Huang’s Return to Nvidia</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/iifl-finance-md-nirmal-jain-slams-9292-crore-i-t-tax-notice.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-29T01:22:11.869Z</news:publication_date>
+      <news:title>IIFL Finance MD Nirmal Jain Slams ₹9,292 Crore I-T Tax Notice</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/aave-proposal-seeks-to-accelerate-477m-leveraged-eth-unwind.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-29T00:20:45.000Z</news:publication_date>
+      <news:title>Aave Proposal Seeks to Accelerate $477M Leveraged ETH Unwind</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/aave-dao-approves-up-to-63m-to-settle-kelp-exploit-bad-debt.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-28T20:56:12.000Z</news:publication_date>
+      <news:title>Aave DAO Approves Up to $63M to Settle Kelp Exploit Bad Debt</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://www.trinity9.online/news/premier-explosives-secures-375-crore-ministry-of-defence-order.html</loc>
     <news:news>
       <news:publication>
@@ -123,17 +189,6 @@
     </news:news>
   </url>
   <url>
-    <loc>https://www.trinity9.online/news/study-finds-ai-chatbots-drop-safe-medical-advice-under-user-pressure.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-26T18:25:12.000Z</news:publication_date>
-      <news:title>Study Finds AI Chatbots Drop Safe Medical Advice Under User Pressure</news:title>
-    </news:news>
-  </url>
-  <url>
     <loc>https://www.trinity9.online/news/us-h-1b-approvals-surge-for-infosys-and-tcs-despite-90-drop-in-registration.html</loc>
     <news:news>
       <news:publication>
@@ -211,17 +266,6 @@
     </news:news>
   </url>
   <url>
-    <loc>https://www.trinity9.online/news/ripple-achieves-bank-status-in-2026-as-xrp-drops-below-1.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-26T17:01:03.000Z</news:publication_date>
-      <news:title>Ripple Achieves Bank Status in 2026 as XRP Drops Below $1</news:title>
-    </news:news>
-  </url>
-  <url>
     <loc>https://www.trinity9.online/news/tcs-and-infosys-h-1b-visas-plunge-90-following-us-fee.html</loc>
     <news:news>
       <news:publication>
@@ -241,50 +285,6 @@
       </news:publication>
       <news:publication_date>2026-12-27T03:11:20.049Z</news:publication_date>
       <news:title>Cred Gets RBI Nod to Buy 100% of Newtap Finance</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/anti-ai-stocks-xerox-and-kodak-surge-on-data-security-fears.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-26T21:10:09.149Z</news:publication_date>
-      <news:title>Anti-AI Stocks Xerox and Kodak Surge on Data Security Fears</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/indias-forex-reserves-drop-by-117-billion-as-gold-holdings-fall.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-26T21:10:09.148Z</news:publication_date>
-      <news:title>India&apos;s Forex Reserves Drop by $1.17 Billion as Gold Holdings Fall</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/why-elite-ai-safety-jobs-offering-639-crore-face-a-talent-shortage.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-26T21:10:50.073Z</news:publication_date>
-      <news:title>Why Elite AI Safety Jobs Offering ₹6.39 Crore Face a Talent Shortage</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/buffetts-400b-legacy-who-guards-berkshire-after-2034.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-26T21:10:50.072Z</news:publication_date>
-      <news:title>Buffett’s $400B Legacy: Who Guards Berkshire After 2034?</news:title>
     </news:news>
   </url>
 </urlset>
