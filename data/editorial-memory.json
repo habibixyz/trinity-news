@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-29T01:22:59.536Z",
-  "totalCycles": 40,
+  "updatedAt": "2026-12-29T14:10:01.048Z",
+  "totalCycles": 41,
   "globalLessons": [
     "Every regional political, legal, or security event must cite concrete fiscal budget allocations or market-impact metrics to clear desk gates.",
     "All quantitative claims and figures in titles or drafts must pass local entity-matched telemetry support without broken string fragments or unverified data.",
@@ -42,12 +42,12 @@
   },
   "deskStats": {
     "trending": {
-      "approved": 52,
+      "approved": 54,
       "revised": 6,
       "held": 14,
-      "scoreSamples": 71,
+      "scoreSamples": 72,
       "avgFactual": 9.65,
-      "avgValueAdd": 8.94,
+      "avgValueAdd": 8.95,
       "avgClarity": 9.65,
       "recentHoldReasons": [
         "Thin body (195 words < 250 minimum)",
@@ -61,35 +61,35 @@
     "ai-and-frontier-tech": {
       "approved": 44,
       "revised": 9,
-      "held": 20,
-      "scoreSamples": 72,
-      "avgFactual": 8.69,
-      "avgValueAdd": 7.67,
-      "avgClarity": 8.75,
+      "held": 21,
+      "scoreSamples": 73,
+      "avgFactual": 8.63,
+      "avgValueAdd": 7.63,
+      "avgClarity": 8.7,
       "recentHoldReasons": [
+        "Chief Editor AI pass held story (The source wire text lacks exact dates, years, and specific ticker symbols, yet the draft fabricates a spec",
         "Chief Editor AI pass held story (The source wire is a casual consumer tech opinion piece lacking hard corporate data, ticker symbols, or ent",
         "Chief Editor AI pass held story (The source text is a fragmentary, incomplete crawl containing conversational opinion pieces and garbled sen",
         "Chief Editor AI pass held story (The source text is a fragmented, truncated web crawl containing nonsensical AI-generated hallucinations (su",
         "Chief Editor AI pass held story (The source material is an opinion-based Ars Technica review lacking enterprise adoption metrics, named inst",
-        "Chief Editor AI pass held story (The source material is a personal opinion piece about consumer fatigue and retro tech hobbies, which violat",
-        "Thin body (196 words < 250 minimum)"
+        "Chief Editor AI pass held story (The source material is a personal opinion piece about consumer fatigue and retro tech hobbies, which violat"
       ]
     },
     "stocks-and-equities": {
-      "approved": 14,
+      "approved": 15,
       "revised": 5,
-      "held": 32,
+      "held": 33,
       "scoreSamples": 50,
       "avgFactual": 7.66,
       "avgValueAdd": 5.91,
       "avgClarity": 7.46,
       "recentHoldReasons": [
+        "Claim figure(s) lack local entity-matched support in source/telemetry: 0.16%",
         "Chief Editor AI pass held story (The draft violates multiple newsroom mandates by lacking specific broker notes, institutional ticker contex",
         "Chief Editor AI pass held story (The draft violates multiple newsroom lessons by failing to include explicit ticker symbols, exact brokerage",
         "Chief Editor AI pass held story (The draft violates accumulated newsroom lessons by failing to include mandated explicit broker names, speci",
         "Chief Editor AI pass held story (The draft violates accumulated newsroom lessons by failing to include exact ticker symbols, verified broker",
-        "Chief Editor AI pass held story (The draft violates multiple newsroom mandates by failing to integrate explicit individual ticker symbols (b",
-        "Chief Editor AI pass held story (The draft violates multiple mandatory newsroom lessons for the Stocks & Equities desk, specifically lacking"
+        "Chief Editor AI pass held story (The draft violates multiple newsroom mandates by failing to integrate explicit individual ticker symbols (b"
       ]
     },
     "macro-and-banking": {
@@ -289,16 +289,16 @@
   },
   "sourceStats": {
     "livemint.com": {
-      "approved": 88,
+      "approved": 90,
       "revised": 15,
       "held": 30,
-      "lastSeenAt": "2026-12-29T01:22:59.536Z"
+      "lastSeenAt": "2026-12-29T14:10:01.048Z"
     },
     "techcrunch.com": {
       "approved": 36,
       "revised": 6,
-      "held": 11,
-      "lastSeenAt": "2026-12-29T01:22:59.536Z"
+      "held": 12,
+      "lastSeenAt": "2026-12-29T14:10:01.048Z"
     },
     "cointelegraph.com": {
       "approved": 36,
@@ -503,9 +503,27 @@
       "revised": 0,
       "held": 1,
       "lastSeenAt": "2026-12-24T12:59:16.630Z"
+    },
+    "economictimes.indiatimes.com": {
+      "approved": 0,
+      "revised": 0,
+      "held": 1,
+      "lastSeenAt": "2026-12-29T14:10:01.048Z"
+    },
+    "benzinga.com": {
+      "approved": 1,
+      "revised": 0,
+      "held": 0,
+      "lastSeenAt": "2026-12-29T14:10:01.048Z"
     }
   },
   "recentRuns": [
+    {
+      "at": "2026-12-29T14:10:01.048Z",
+      "published": 3,
+      "revised": 0,
+      "held": 2
+    },
     {
       "at": "2026-12-29T01:22:59.536Z",
       "published": 6,
@@ -679,12 +697,6 @@
       "published": 8,
       "revised": 1,
       "held": 8
-    },
-    {
-      "at": "2026-12-19T16:15:00.861Z",
-      "published": 13,
-      "revised": 0,
-      "held": 4
     }
   ]
 }

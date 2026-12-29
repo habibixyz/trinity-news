@@ -2,6 +2,28 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://www.trinity9.online/news/xerox-shares-surge-244-in-8-days-as-investors-bet-on-paper-backups.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-29T14:07:44.455Z</news:publication_date>
+      <news:title>Xerox Shares Surge 244% in 8 Days as Investors Bet on Paper Backups</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/sbi-securities-issues-buy-call-on-mukul-agrawal-backed-lt-foods.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-29T14:07:44.456Z</news:publication_date>
+      <news:title>SBI Securities Issues Buy Call on Mukul Agrawal-Backed LT Foods</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://www.trinity9.online/news/mt-gox-wallets-move-166-billion-in-bitcoin-nearly-emptying-defunct-exchange.html</loc>
     <news:news>
       <news:publication>
@@ -208,83 +230,6 @@
       </news:publication>
       <news:publication_date>2026-12-27T18:00:00.000Z</news:publication_date>
       <news:title>Crypto Security Faces Record Losses Crossing $10B Heading Into 2027</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/journalist-moves-savings-into-bitcoin-for-sovereign-mobility.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-27T14:00:00.000Z</news:publication_date>
-      <news:title>Journalist Moves Savings Into Bitcoin for Sovereign Mobility</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/vedanta-aluminium-buyback-record-date-nears-key-details.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-27T12:16:27.960Z</news:publication_date>
-      <news:title>Vedanta Aluminium Buyback Record Date Nears: Key Details</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/pm-modi-highlights-patna-startup-founder-ranjana-raj-in-mann-ki-baat.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-27T12:17:53.131Z</news:publication_date>
-      <news:title>PM Modi Highlights Patna Startup Founder Ranjana Raj in Mann Ki Baat</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/gold-etfs-hit-record-58476-crore-in-2026-as-retail-investors-shift-to-digit.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-27T12:17:53.192Z</news:publication_date>
-      <news:title>Gold ETFs Hit Record ₹58,476 Crore In 2026 As Retail Investors Shift To Digital</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/sovereign-bitcoin-holdings-shift-from-milestone-to-market-anxiety-in-2026.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-27T12:00:00.000Z</news:publication_date>
-      <news:title>Sovereign Bitcoin Holdings Shift From Milestone to Market Anxiety in 2026</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/tcs-and-infosys-h-1b-visas-plunge-90-following-us-fee.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-27T03:11:20.049Z</news:publication_date>
-      <news:title>TCS and Infosys H-1B Visas Plunge 90% Following US Fee</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/cred-gets-rbi-nod-to-buy-100-of-newtap-finance.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-27T03:11:20.049Z</news:publication_date>
-      <news:title>Cred Gets RBI Nod to Buy 100% of Newtap Finance</news:title>
     </news:news>
   </url>
 </urlset>

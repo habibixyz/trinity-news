@@ -1,5 +1,19 @@
 [
   {
+    "title": "Trump Warns Chip Export Bill Makes Taiwan Attack Inevitable",
+    "desk": "ai-and-frontier-tech",
+    "reason": "Chief Editor AI pass held story (The source wire text lacks exact dates, years, and specific ticker symbols, yet the draft fabricates a specific calendar date (Tuesday, December 29, 2026) and extrapolates market and enterprise supply chain impacts not verified in the source text, violating core newsroom accuracy rules.)",
+    "sourceUrl": "https://techcrunch.com/2026/12/27/trump-warns-republicans-that-chip-export-bill-would-make-attack-on-taiwan-inevitable/",
+    "heldAt": "2026-12-29T14:09:19.008Z"
+  },
+  {
+    "title": "US Stocks Face Shaky 2027 Amid AI Doubts and Rising Rates",
+    "desk": "stocks-and-equities",
+    "reason": "Claim figure(s) lack local entity-matched support in source/telemetry: 0.16%",
+    "sourceUrl": "https://economictimes.indiatimes.com/markets/us-stocks/wall-street-guide/ai-uncertainty-rising-rates-and-slowing-earnings-threaten-us-stocks-in-2027/articleshow/137132802.cms",
+    "heldAt": "2026-12-29T14:09:38.405Z"
+  },
+  {
     "title": "Bill Gates Quietly Seeds $10B New Nonprofit Entity",
     "desk": "indian-markets",
     "reason": "Chief Editor AI pass held story (The draft completely violates the mandatory Indian Markets & Dalal St desk standards, failing to anchor the global philanthropic story to BSE/NSE moves, RBI/SEBI policy, FII/DII flows, or verified INR benchmarks.)",
@@ -334,19 +348,5 @@
     "reason": "Chief Editor AI pass held story (The draft lacks explicit ticker symbols and specific broker/company names required by desk standards, relying instead on generalized terms like 'a major chipmaker'.)",
     "sourceUrl": "https://www.cnbc.com/2026/12/22/stocks-making-the-biggest-moves-premarket-tuesday-nvidia-amd-qualcomm-fmc-amrize.html",
     "heldAt": "2026-12-22T22:37:49.481Z"
-  },
-  {
-    "title": "Flexi, Small, and Mid-Cap Funds Drive ₹3.13 Lakh Cr Inflows in 2026",
-    "desk": "indian-markets",
-    "reason": "Claim figure(s) lack local entity-matched support in source/telemetry: ₹2534.31, ₹3331.44",
-    "sourceUrl": "https://www.livemint.com/money/personal-finance/where-did-mutual-fund-sip-investors-invest-in-2026-how-flexi-small-and-mid-cap-funds-attracted-equity-inflows-11797955976041.html",
-    "heldAt": "2026-12-22T22:38:10.733Z"
-  },
-  {
-    "title": "Microsoft CEO Satya Nadella Blasts AI Labs Over Cybersecurity Crises",
-    "desk": "private-equity-and-vc",
-    "reason": "Chief Editor AI pass held story (The desk standard for Private Equity & VC strictly requires named fund/founder/acquirer announcements, disclosed deal size or stage, and strategic thesis context; this source text lacks any VC/PE funding details or transaction data.)",
-    "sourceUrl": "https://techcrunch.com/2026/12/21/microsoft-ceo-blasts-ai-labs-for-creating-a-cybersecurity-crises-then-cashing-in-on-it/",
-    "heldAt": "2026-12-22T22:39:13.563Z"
   }
 ]
