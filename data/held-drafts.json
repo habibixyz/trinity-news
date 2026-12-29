@@ -1,5 +1,47 @@
 [
   {
+    "title": "Nvidia Shares Struggle in 2026 as Yields Rise and Trade Pressures Mount",
+    "desk": "trending",
+    "reason": "Claim figure(s) lack local entity-matched support in source/telemetry: 0.34%",
+    "sourceUrl": "https://www.livemint.com/market/stock-market-news/us-markets-today-nvidia-shares-struggle-to-stage-year-end-rebound-down-24-in-2026-whats-weighing-on-the-chip-stock-11798556064935.html",
+    "heldAt": "2026-12-29T22:55:11.377Z"
+  },
+  {
+    "title": "US Stocks Retreat as Micron Leads Chip Slump and Treasury Yields Climb",
+    "desk": "stocks-and-equities",
+    "reason": "Chief Editor AI pass held story (The source telemetry lacks mandatory broker notes, exact valuation multiples, and specific equity tickers beyond a general mention of Micron, violating strict desk standards.)",
+    "sourceUrl": "https://finance.yahoo.com/markets/live/stock-market-today-tuesday-december-29-dow-sp-500-nasdaq-123917494.html",
+    "heldAt": "2026-12-29T22:56:33.514Z"
+  },
+  {
+    "title": "RBI Fines Four Karnataka Co-op Banks ₹65 Lakh: What Customers Should Know",
+    "desk": "indian-markets",
+    "reason": "Claim figure(s) lack local entity-matched support in source/telemetry: ₹4731.02, ₹2094.09",
+    "sourceUrl": "https://www.livemint.com/money/personal-finance/rbi-fines-4-cooperative-banks-65-lakh-for-regulatory-lapses-should-customers-be-concerned-about-their-bank-11798562060873.html",
+    "heldAt": "2026-12-29T22:56:57.612Z"
+  },
+  {
+    "title": "Megaspeed Faces Criminal Charges in Singapore Over Nvidia Servers",
+    "desk": "private-equity-and-vc",
+    "reason": "Chief Editor AI pass held story (The draft fails the Private Equity & VC desk standard by lacking named venture funds, specific investment deal stages, and transaction telemetry, while building a finance-desk narrative around a satirical or fictional tech-news wire prompt.)",
+    "sourceUrl": "https://techcrunch.com/2026/12/28/megaspeed-now-faces-criminal-charges-in-singapore/",
+    "heldAt": "2026-12-29T22:57:25.650Z"
+  },
+  {
+    "title": "How Tanker Networks Keep Sanctioned Iranian Oil Moving Offshore",
+    "desk": "global-trade",
+    "reason": "Thin body (180 words < 250 minimum)",
+    "sourceUrl": "https://www.msn.com/en-us/news/other/years-of-us-sanctions-didn-t-stop-this-man-from-helping-iran/ar-AA2ky6kl",
+    "heldAt": "2026-12-29T22:57:30.239Z"
+  },
+  {
+    "title": "India's EV Registrations Surge 51% While Solar Adds 44 GW in 2026",
+    "desk": "auto",
+    "reason": "Claim figure(s) lack local entity-matched support in source/telemetry: 51%",
+    "sourceUrl": "https://www.news18.com/science/ev-registrations-rise-51-solar-adds-45-gw-to-boost-indias-green-push-in-2026-ws-lrt-10487175.html",
+    "heldAt": "2026-12-29T22:58:17.750Z"
+  },
+  {
     "title": "Trump Warns Chip Export Bill Makes Taiwan Attack Inevitable",
     "desk": "ai-and-frontier-tech",
     "reason": "Chief Editor AI pass held story (The source wire text lacks exact dates, years, and specific ticker symbols, yet the draft fabricates a specific calendar date (Tuesday, December 29, 2026) and extrapolates market and enterprise supply chain impacts not verified in the source text, violating core newsroom accuracy rules.)",
@@ -306,47 +348,5 @@
     "reason": "Chief Editor AI pass held story (The source text contains a critical hallucination/error regarding Anthropic's ticker and public status (Anthropic PBC is private, and NASDAQ:ANT is incorrect/unverified in source facts), which violates our strict desk standards for entity verification.)",
     "sourceUrl": "https://www.msn.com/en-us/money/top-stocks/trump-s-deal-with-xi-jinping-send-nvidia-stock-surging-4-jim-cramer-floats-another-theory-involving-openai/ar-AA2keWfO",
     "heldAt": "2026-12-24T03:56:47.166Z"
-  },
-  {
-    "title": "Grammarly Settles Author Lawsuit Over AI Expert Review Feature",
-    "desk": "ai-and-frontier-tech",
-    "reason": "Thin body (225 words < 250 minimum)",
-    "sourceUrl": "https://www.theverge.com/ai-artificial-intelligence/1061790/grammarly-expert-review-ai-lawsuit-settlement",
-    "heldAt": "2026-12-23T03:52:52.399Z"
-  },
-  {
-    "title": "Why Chip Stocks Tumbled After Congress Passed the New Export Bill",
-    "desk": "stocks-and-equities",
-    "reason": "Chief Editor AI pass held story (The draft violates core desk standards by completely omitting specific ticker symbols, broker names, and valuation multiples for the equities discussed.)",
-    "sourceUrl": "https://www.msn.com/en-us/news/other/ai-stocks-tumble-after-congress-passes-chip-export-bill-that-doesn-t-make-sense/ar-AA2k82uW",
-    "heldAt": "2026-12-23T03:53:05.919Z"
-  },
-  {
-    "title": "₹1 Lakh in 2026: How Stocks, Gold, Silver and FDs Performed",
-    "desk": "indian-markets",
-    "reason": "Claim figure(s) lack local entity-matched support in source/telemetry: 37.63%, 37%",
-    "sourceUrl": "https://www.livemint.com/money/personal-finance/where-did-1-lakh-invested-at-the-start-of-2026-stand-at-2026-end-a-look-at-equity-gold-silver-and-fixed-deposits-11797953893399.html",
-    "heldAt": "2026-12-23T03:53:12.480Z"
-  },
-  {
-    "title": "SpaceX Achieves Full Rocket Reusability Milestone",
-    "desk": "indian-markets",
-    "reason": "Chief Editor AI pass held story (The draft violates desk standards by failing to anchor an international technology report to BSE/NSE moves, RBI/SEBI policy, or verified INR benchmarks required for the Indian Markets & Dalal St desk.)",
-    "sourceUrl": "https://www.livemint.com/companies/news/spacex-scripts-history-as-starship-booster-successfully-return-to-launchpad-elon-musk-nasa-react-11797988565697.html",
-    "heldAt": "2026-12-23T03:53:13.194Z"
-  },
-  {
-    "title": "Friend AI Pendant Pivots to Autonomous Agent Model at $999 Monthly",
-    "desk": "trending",
-    "reason": "Claim figure(s) lack local entity-matched support in source/telemetry: $999",
-    "sourceUrl": "https://techcrunch.com/2026/12/22/friends-ai-pendant-now-does-errands-for-a-whopping-999-a-month/",
-    "heldAt": "2026-12-22T22:36:14.607Z"
-  },
-  {
-    "title": "Chipmakers Slide As S&P Lowers Credit Rating, While Oil Majors And Energy Names Rally",
-    "desk": "stocks-and-equities",
-    "reason": "Chief Editor AI pass held story (The draft lacks explicit ticker symbols and specific broker/company names required by desk standards, relying instead on generalized terms like 'a major chipmaker'.)",
-    "sourceUrl": "https://www.cnbc.com/2026/12/22/stocks-making-the-biggest-moves-premarket-tuesday-nvidia-amd-qualcomm-fmc-amrize.html",
-    "heldAt": "2026-12-22T22:37:49.481Z"
   }
 ]

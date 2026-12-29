@@ -1,19 +1,19 @@
 {
-  "updatedAt": "2026-12-29T14:07:34.787Z",
+  "updatedAt": "2026-12-29T22:54:50.842Z",
   "count": 1,
   "anomalies": [
     {
-      "symbol": "ASML",
-      "name": "ASML Holding N.V.",
+      "symbol": "MU",
+      "name": "Micron Technology, Inc.",
       "assetClass": "Equity",
       "deskSlug": "stocks-and-equities",
-      "direction": "SURGE",
-      "changePct": 4.28,
-      "changeFormatted": "+4.28%",
-      "priceFormatted": "$1402.11",
+      "direction": "DROP",
+      "changePct": -4.54,
+      "changeFormatted": "-4.54%",
+      "priceFormatted": "$712.35",
       "severity": "MODERATE",
-      "note": "ASML Holding N.V. (NASDAQ) moved +4.28%",
-      "detectedAt": "2026-12-29T14:07:34.787Z"
+      "note": "Micron Technology, Inc. (NASDAQ) moved -4.54%",
+      "detectedAt": "2026-12-29T22:54:50.842Z"
     }
   ]
 }
