@@ -1,32 +1,19 @@
 {
-  "updatedAt": "2026-12-30T13:17:55.538Z",
-  "count": 2,
+  "updatedAt": "2026-12-30T23:02:24.830Z",
+  "count": 1,
   "anomalies": [
     {
-      "symbol": "MU",
-      "name": "Micron Technology, Inc.",
+      "symbol": "ABT",
+      "name": "Abbott Laboratories",
       "assetClass": "Equity",
       "deskSlug": "stocks-and-equities",
-      "direction": "DROP",
-      "changePct": -4.54,
-      "changeFormatted": "-4.54%",
-      "priceFormatted": "$712.35",
+      "direction": "SURGE",
+      "changePct": 4.17,
+      "changeFormatted": "+4.17%",
+      "priceFormatted": "$111.44",
       "severity": "MODERATE",
-      "note": "Micron Technology, Inc. (NASDAQ) moved -4.54%",
-      "detectedAt": "2026-12-30T13:17:55.538Z"
-    },
-    {
-      "symbol": "WTI",
-      "name": "WTI Crude Oil",
-      "assetClass": "Commodity",
-      "deskSlug": "energy-and-commodities",
-      "direction": "DROP",
-      "changePct": -2.61,
-      "changeFormatted": "-2.61%",
-      "priceFormatted": "$76.87",
-      "severity": "MODERATE",
-      "note": "WTI Crude Oil moved -2.61%",
-      "detectedAt": "2026-12-30T13:17:55.538Z"
+      "note": "Abbott Laboratories (NYSE) moved +4.17%",
+      "detectedAt": "2026-12-30T23:02:24.830Z"
     }
   ]
 }

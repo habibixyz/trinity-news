@@ -2,6 +2,72 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://www.trinity9.online/news/infosys-in-focus-as-reports-point-to-january-salary-hikes.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-30T23:02:35.176Z</news:publication_date>
+      <news:title>Infosys In Focus As Reports Point To January Salary Hikes</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/metas-chief-ai-officer-secretly-warned-startups-that-ai-will-hollow-out-the.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-30T00:02:26.000Z</news:publication_date>
+      <news:title>Meta’s Chief AI Officer Secretly Warned Startups That AI Will Hollow Out the Economy</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/infosys-alumnus-and-hugging-face-co-founder-clinches-nvidia-buyout.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-30T23:03:14.407Z</news:publication_date>
+      <news:title>Infosys Alumnus and Hugging Face Co-Founder Clinches Nvidia Buyout</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/infosys-overhauls-fy27-salary-structure-and-increment-rules.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-30T23:03:14.407Z</news:publication_date>
+      <news:title>Infosys Overhauls FY27 Salary Structure and Increment Rules</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/zcash-approaches-1k-milestone-amid-strong-etf-inflows.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-30T20:04:25.000Z</news:publication_date>
+      <news:title>Zcash Approaches $1K Milestone Amid Strong ETF Inflows</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/ethereum-researcher-claims-ai-breakthrough-in-elliptic-curve-cryptanalysis.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-30T19:09:45.000Z</news:publication_date>
+      <news:title>Ethereum Researcher Claims AI Breakthrough in Elliptic Curve Cryptanalysis</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://www.trinity9.online/news/cupid-shares-plunge-23-in-steepest-fall-in-over-two-decades.html</loc>
     <news:news>
       <news:publication>
@@ -131,17 +197,6 @@
       </news:publication>
       <news:publication_date>2026-12-29T15:45:00.000Z</news:publication_date>
       <news:title>AI Is Getting Cheaper to Use and Pricier to Build</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/ai-growth-in-2027-points-to-an-explosion-in-cybersecurity-vulnerabilities.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-28T22:30:28.000Z</news:publication_date>
-      <news:title>AI Growth in 2027 Points to an Explosion in Cybersecurity Vulnerabilities</news:title>
     </news:news>
   </url>
   <url>
@@ -384,17 +439,6 @@
       </news:publication>
       <news:publication_date>2026-12-29T00:20:45.000Z</news:publication_date>
       <news:title>Aave Proposal Seeks to Accelerate $477M Leveraged ETH Unwind</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/aave-dao-approves-up-to-63m-to-settle-kelp-exploit-bad-debt.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-28T20:56:12.000Z</news:publication_date>
-      <news:title>Aave DAO Approves Up to $63M to Settle Kelp Exploit Bad Debt</news:title>
     </news:news>
   </url>
 </urlset>

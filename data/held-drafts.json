@@ -1,5 +1,26 @@
 [
   {
+    "title": "Gold Wavers as Traders Eye Fed Minutes Amid Geopolitical Tensions",
+    "desk": "trending",
+    "reason": "Held for 20+ word verbatim source copy (copyright safety)",
+    "sourceUrl": "https://www.livemint.com/market/gold-wavers-as-traders-look-to-fed-minutes-for-clues-on-rates-11798660714031.html",
+    "heldAt": "2026-12-30T23:02:46.694Z"
+  },
+  {
+    "title": "TechCrunch Review Highlights Major Semiconductor Funding and Security Scoops",
+    "desk": "ai-and-frontier-tech",
+    "reason": "Chief Editor AI pass held story (The source text is an editorial year-end retrospective round-up rather than a breaking enterprise news event, making a standard corporate finance/security brief derivative and slight for our desk standards.)",
+    "sourceUrl": "https://techcrunch.com/2026/12/29/we-dug-we-pestered-we-published-our-favorite-scoops-of-2026/",
+    "heldAt": "2026-12-30T23:03:02.108Z"
+  },
+  {
+    "title": "Veea Inc. Files Official 8-K Regulatory Document With SEC",
+    "desk": "stocks-and-equities",
+    "reason": "Chief Editor AI pass held story (The draft violates multiple newsroom lessons by fabricating a future date (December 30, 2026) not present in the wire text, and lacks required equity desk metrics such as verified ticker symbols, valuation multiples, and broker notes.)",
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1840317/000121390026134145/0001213900-26-134145-index.htm",
+    "heldAt": "2026-12-30T23:03:11.082Z"
+  },
+  {
     "title": "SharonAI Holdings Files 8-K Regulatory Update with SEC",
     "desk": "stocks-and-equities",
     "reason": "Chief Editor AI pass held story (The draft violates multiple newsroom mandates: it lacks explicit broker notes, valuation multiples, verified ticker symbols for equity coverage, and fails the 250-word minimum threshold for structural content.)",
@@ -327,26 +348,5 @@
     "reason": "Chief Editor AI pass held story (The draft violates strict newsroom mandates requiring explicit broker names, ticker contexts, and valuation multiples for equity coverage, relying instead on generalized macro projections.)",
     "sourceUrl": "https://www.msn.com/en-us/news/other/analysts-expect-strong-s-p-500-earnings-growth-in-2027-what-does-that-mean-for-investors/ar-AA2kcAeT",
     "heldAt": "2026-12-25T03:42:38.857Z"
-  },
-  {
-    "title": "Tata Projects CEO Exit Highlights Pay Disconnect Amid Losses",
-    "desk": "indian-markets",
-    "reason": "Thin body (237 words < 250 minimum)",
-    "sourceUrl": "https://www.livemint.com/companies/tata-projects-ceo-exits-with-hefty-cheque-co-says-in-line-11798096744130.html",
-    "heldAt": "2026-12-25T03:42:45.760Z"
-  },
-  {
-    "title": "Decrypt’s Top 2026 WTF Moments: From Chip Giant Scandals to Billion-Dollar Blunders",
-    "desk": "trending",
-    "reason": "Chief Editor AI pass held story (The source material reads like a satirical or highly speculative year-end opinion piece from Decrypt, and summarizing fictionalized or unverified futuristic/wild claims ('digital lobsters', 'AI founding a religion', 'CEO spy scandals') compromises our Bloomberg/FT editorial standard for hard-news financial journalism.)",
-    "sourceUrl": "https://decrypt.co/385282/top-10-wtf-moments-crypto-tech-2026",
-    "heldAt": "2026-12-24T22:18:00.989Z"
-  },
-  {
-    "title": "The Tech Industry's Diminishing Returns Problem",
-    "desk": "ai-and-frontier-tech",
-    "reason": "Chief Editor AI pass held story (The source material is a personal opinion piece about consumer fatigue and retro tech hobbies, which violates the desk standard requiring a focus on enterprise adoption, hardware capex, product launches, or disclosed deal figures.)",
-    "sourceUrl": "https://arstechnica.com/gadgets/2026/12/what-2026-taught-me-about-doing-more-with-less/",
-    "heldAt": "2026-12-24T22:18:07.443Z"
   }
 ]
