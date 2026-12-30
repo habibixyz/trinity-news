@@ -1,5 +1,68 @@
 [
   {
+    "title": "SharonAI Holdings Files 8-K Regulatory Update with SEC",
+    "desk": "stocks-and-equities",
+    "reason": "Chief Editor AI pass held story (The draft violates multiple newsroom mandates: it lacks explicit broker notes, valuation multiples, verified ticker symbols for equity coverage, and fails the 250-word minimum threshold for structural content.)",
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/2068385/000149315226058703/0001493152-26-058703-index.htm",
+    "heldAt": "2026-12-30T13:19:23.613Z"
+  },
+  {
+    "title": "Micron vs. SanDisk: AI Stock Performance and Growth Outlook",
+    "desk": "stocks-and-equities",
+    "reason": "Chief Editor AI pass held story (The draft violates core desk standards by lacking explicit ticker symbols (e.g., MU) and specific brokerage firm names or valuation multiples required for equity coverage.)",
+    "sourceUrl": "https://finance.yahoo.com/markets/stocks/articles/micron-vs-sandisk-one-ai-190000680.html",
+    "heldAt": "2026-12-30T13:19:26.879Z"
+  },
+  {
+    "title": "RBI Treasury Bill Auction Highlights Steady Short-Term Sovereign Yields",
+    "desk": "indian-markets",
+    "reason": "Claim figure(s) lack local entity-matched support in source/telemetry: ₹23000, 6.0870%, 6.7087%",
+    "sourceUrl": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64287",
+    "heldAt": "2026-12-30T13:19:54.617Z"
+  },
+  {
+    "title": "RBI T-Bill Auction Results: Cut-Offs Yields & Face Values",
+    "desk": "indian-markets",
+    "reason": "Claim figure(s) lack local entity-matched support in source/telemetry: ₹23000",
+    "sourceUrl": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64286",
+    "heldAt": "2026-12-30T13:19:57.341Z"
+  },
+  {
+    "title": "Could Bitcoin Survive a Zombie Apocalypse? Examining Network Resilience",
+    "desk": "crypto-and-digital-assets",
+    "reason": "Thin body (247 words < 250 minimum)",
+    "sourceUrl": "https://cointelegraph.com/magazine/would-bitcoin-survive-a-zombie-apocalypse-big-questions?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+    "heldAt": "2026-12-30T13:20:05.614Z"
+  },
+  {
+    "title": "Oil Steadies Amid Mideast Ship Attacks and US Inventory Data",
+    "desk": "energy-and-commodities",
+    "reason": "Chief Editor AI pass held story (The AI draft hallucinated a specific future date (December 30, 2026) which violates the strict rule against extrapolating dates not present in the raw wire text.)",
+    "sourceUrl": "https://finance.yahoo.com/energy/articles/oil-steadies-mideast-ship-attacks-231309121.html",
+    "heldAt": "2026-12-30T13:20:23.674Z"
+  },
+  {
+    "title": "Megaspeed Faces Singapore Court Charges Over Nvidia Server Transfers",
+    "desk": "private-equity-and-vc",
+    "reason": "Chief Editor AI pass held story (The drafted article falls under the Private Equity & VC desk, yet completely violates our accumulated newsroom standards requiring named venture funds, exact investment deal stages, and transactional telemetry for PE/VC pieces, making it an automatic HOLD under desk rules.)",
+    "sourceUrl": "https://techcrunch.com/2026/12/28/megaspeed-now-faces-criminal-charges-in-singapore/",
+    "heldAt": "2026-12-30T13:20:37.223Z"
+  },
+  {
+    "title": "Trump Defends Cuba Strikes at Florida Summit as International Backlash Grows",
+    "desk": "global-trade",
+    "reason": "Chief Editor AI pass held story (The draft violates core Global Trade desk mandates by lacking explicit supply-chain, tariff, trade balance, or bilateral trade agreement metrics, attempting to artificially inflate a geopolitical security incident into a trade report.)",
+    "sourceUrl": "https://www.sacbee.com/news/nation-world/world/article318789730.html",
+    "heldAt": "2026-12-30T13:20:57.226Z"
+  },
+  {
+    "title": "ECB Updates Banking Macroprudential Strategy for Capital Buffers",
+    "desk": "policy-and-ratecuts",
+    "reason": "Chief Editor AI pass held story (The draft violates strict newsroom rules by extrapolating and inventing a specific release date ('Wednesday, December 30, 2026') absent from the raw wire text.)",
+    "sourceUrl": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261221_1~3342f1c4a1.en.html",
+    "heldAt": "2026-12-30T13:21:15.115Z"
+  },
+  {
     "title": "Singapore Charges Megaspeed Over Illegal Nvidia Server Transfers",
     "desk": "private-equity-and-vc",
     "reason": "Chief Editor AI pass held story (Draft fails the Private Equity & VC desk standard requiring named funds, exact investment stages, and transactional telemetry, dealing instead with a general tech supply chain/criminal matter rather than PE/VC deal flow.)",
@@ -285,68 +348,5 @@
     "reason": "Chief Editor AI pass held story (The source material is a personal opinion piece about consumer fatigue and retro tech hobbies, which violates the desk standard requiring a focus on enterprise adoption, hardware capex, product launches, or disclosed deal figures.)",
     "sourceUrl": "https://arstechnica.com/gadgets/2026/12/what-2026-taught-me-about-doing-more-with-less/",
     "heldAt": "2026-12-24T22:18:07.443Z"
-  },
-  {
-    "title": "Lucid Rolls Out First Commercial Robotaxis for Uber from Arizona Plant",
-    "desk": "private-equity-and-vc",
-    "reason": "Chief Editor AI pass held story (The source text cuts off mid-sentence regarding Uber's investment ('less than 18 months after Uber plans to invest hundreds of') and lacks crucial PE/VC deal sizing, specific valuation telemetry, and named institutional venture funds required by the Private Equity & VC desk standards.)",
-    "sourceUrl": "https://techcrunch.com/2026/12/23/inside-lucids-race-to-mass-produce-robotaxis-for-uber/",
-    "heldAt": "2026-12-24T22:18:56.426Z"
-  },
-  {
-    "title": "Israel Police Brace for Nationwide Protests Amid Escalating Anti-Gov't Unrest",
-    "desk": "global-trade",
-    "reason": "Chief Editor AI pass held story (The Global Trade desk mandate strictly requires anchoring reports in supply-chain, tariff, or trade metrics with official numbers, but this source text is purely domestic political unrest with no verifiable trade, logistics, or tariff data to meet desk standards.)",
-    "sourceUrl": "https://www.msn.com/en-ca/news/other/israel-police-brace-for-chaos-as-nationwide-protests-against-eisenkot-gov-t-begin/ar-AA2kh9PY",
-    "heldAt": "2026-12-24T22:19:01.820Z"
-  },
-  {
-    "title": "Office Secret Santa Dilemma Tests Workplace Etiquette Limits",
-    "desk": "banking-and-fintech",
-    "reason": "Chief Editor AI pass held story (The source material is a lifestyle advice column about office etiquette rather than a banking, fintech, or corporate regulatory filing, violating the desk's core mandate.)",
-    "sourceUrl": "https://www.marketwatch.com/story/im-the-secret-santa-for-an-unpopular-coworker-do-i-buy-him-a-25-copy-of-how-to-win-friends-and-influence-people-dfbb0625?mod=mw_rss_topstories",
-    "heldAt": "2026-12-24T22:19:13.015Z"
-  },
-  {
-    "title": "OpenAI Resumes Testing Experimental EIM-1 Model Following Security Review",
-    "desk": "ai-and-frontier-tech",
-    "reason": "Thin body (196 words < 250 minimum)",
-    "sourceUrl": "https://www.theverge.com/ai-artificial-intelligence/1062640/openai-eim-1-model-testing-security-incident",
-    "heldAt": "2026-12-24T12:55:32.084Z"
-  },
-  {
-    "title": "Why Nvidia's Biggest Wall Street Cheerleader Just Cut Its Price Target",
-    "desk": "stocks-and-equities",
-    "reason": "Chief Editor AI pass held story (Draft lacks specific valuation multiples and forward P/E figures required by our equities desk standard.)",
-    "sourceUrl": "https://www.msn.com/en-us/news/other/4-reasons-why-nvidia-s-biggest-fan-on-wall-street-cut-his-stock-target/ar-AA2kgiyn",
-    "heldAt": "2026-12-24T12:56:39.181Z"
-  },
-  {
-    "title": "Oracle’s AI Bet Backfires: Larry Ellison’s Fortune Plunges $86 Billion",
-    "desk": "indian-markets",
-    "reason": "Chief Editor AI pass held story (The draft violates desk standards by focusing entirely on a US tech story without anchoring it to BSE/NSE moves, RBI/SEBI policy, INR benchmarks, or domestic IT sector spillovers (such as Nifty IT index impacts or Indian tech enterprise sentiment regarding AI capex).)",
-    "sourceUrl": "https://www.livemint.com/companies/news/larry-ellison-loses-86-billion-in-a-year-why-oracle-billionaire-s-fortune-plunged-in-2026-11798108658094.html",
-    "heldAt": "2026-12-24T12:56:58.636Z"
-  },
-  {
-    "title": "US-Brokered Christmas Ceasefire in Ukraine Faces Immediate Skepticism",
-    "desk": "global-trade",
-    "reason": "Thin body (224 words < 250 minimum)",
-    "sourceUrl": "https://www.nbcnews.com/world/ukraine/ukraine-russia-war-christmas-ceasefires-skepticism-missile-strikes-rcna615934",
-    "heldAt": "2026-12-24T12:58:25.267Z"
-  },
-  {
-    "title": "How Nvidia Lost Its Crown As America's Most Valuable Company",
-    "desk": "banking-and-fintech",
-    "reason": "Thin body (236 words < 250 minimum)",
-    "sourceUrl": "https://www.marketwatch.com/story/how-nvidia-tumbled-from-its-perch-as-americas-most-valuable-company-in-one-chart-b2a3c8ad?mod=mw_rss_topstories",
-    "heldAt": "2026-12-24T12:58:30.774Z"
-  },
-  {
-    "title": "Uttarakhand Vigilance Arrests 129 People, Including 19 Gazetted Officers",
-    "desk": "india",
-    "reason": "Thin body (247 words < 250 minimum)",
-    "sourceUrl": "https://www.hindustantimes.com/india-news/uttarakhand-vigilance-arrests-129-people-including-19-gazetted-officers-since-2022-101798116793882.html",
-    "heldAt": "2026-12-24T12:58:37.391Z"
   }
 ]

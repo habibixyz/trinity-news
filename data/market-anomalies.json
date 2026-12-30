@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-30T03:57:47.037Z",
-  "count": 1,
+  "updatedAt": "2026-12-30T13:17:55.538Z",
+  "count": 2,
   "anomalies": [
     {
       "symbol": "MU",
@@ -13,7 +13,20 @@
       "priceFormatted": "$712.35",
       "severity": "MODERATE",
       "note": "Micron Technology, Inc. (NASDAQ) moved -4.54%",
-      "detectedAt": "2026-12-30T03:57:47.037Z"
+      "detectedAt": "2026-12-30T13:17:55.538Z"
+    },
+    {
+      "symbol": "WTI",
+      "name": "WTI Crude Oil",
+      "assetClass": "Commodity",
+      "deskSlug": "energy-and-commodities",
+      "direction": "DROP",
+      "changePct": -2.61,
+      "changeFormatted": "-2.61%",
+      "priceFormatted": "$76.87",
+      "severity": "MODERATE",
+      "note": "WTI Crude Oil moved -2.61%",
+      "detectedAt": "2026-12-30T13:17:55.538Z"
     }
   ]
 }
