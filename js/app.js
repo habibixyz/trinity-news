@@ -27,7 +27,6 @@ import { MarketService } from './marketService.js?v=40.0';
 import { NewsScraperService } from './newsScraperService.js?v=39.9';
 import { GeminiArticleService } from './geminiArticleService.js';
 import { ChartService } from './chartService.js?v=38.4';
-import { audioService } from './audioService.js';
 import { renderWealthAndMorningView } from './wealthPulse.js?v=38.6';
 import { renderQuantLabView } from './quantLab.js?v=37.2';
 import { aiCopilotService } from './aiCopilotService.js';
@@ -531,7 +530,10 @@ class TrinityMarketsApp {
     return {
       name: resolvedName,
       role: resolvedRole,
-      avatar: (author && typeof author === 'object' && author.avatar) || 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=150&auto=format&fit=crop&q=80'
+      avatar: (author && typeof author === 'object' && author.avatar)
+        || (resolvedName === 'Tanvir Khan'
+          ? '/assets/tanvir-khan.jpg'
+          : 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=150&auto=format&fit=crop&q=80')
     };
   }
 
@@ -703,9 +705,6 @@ class TrinityMarketsApp {
         if (this.routeHistoryStack.length > 30) this.routeHistoryStack.shift();
       }
       this.state.currentRoute = hash;
-
-      // Stop audio narration when changing pages
-      this.stopAudioNarration();
 
       // Clean up article reading progress bar listener
       if (this._cleanupProgressBar) { this._cleanupProgressBar(); this._cleanupProgressBar = null; }
@@ -1192,10 +1191,6 @@ class TrinityMarketsApp {
           <span class="daily-brief-date">${todayLabel} &bull; India + Global</span>
         </div>
         <div class="daily-brief-actions">
-          <button class="daily-brief-listen-btn" onclick="window.trinityApp.play60SecondBrief()" title="Listen to 60-Second Audio Brief">
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-            <span>Listen (60s)</span>
-          </button>
           <button class="daily-brief-toggle-btn" onclick="window.trinityApp.toggleDailyBrief()" title="${isCollapsed ? 'Expand' : 'Collapse'}">
             ${isCollapsed ? 'Show Brief' : 'Minimize'}
           </button>
@@ -1221,16 +1216,6 @@ class TrinityMarketsApp {
     const next = localStorage.getItem('trinity_daily_brief_collapsed') === '1' ? '0' : '1';
     localStorage.setItem('trinity_daily_brief_collapsed', next);
     this.renderDailyBriefBanner();
-  }
-
-  play60SecondBrief() {
-    const stories = this._dailyBriefStories || [];
-    if (!stories.length) return;
-    const script = [
-      'Welcome to the TRINITY9 60-Second Daily Brief. Here are today’s top five developments across India and Global markets.',
-      ...stories.map((s, i) => `Number ${i + 1}, ${s.category || 'News'}: ${s.title}. ${s.subtitle || ''}`)
-    ].join(' ');
-    audioService.speakText(script, 'TRINITY9 60-SECOND BRIEF');
   }
 
   formatRelativeAge(iso) {
@@ -3253,10 +3238,6 @@ class TrinityMarketsApp {
               </div>
 
               <div class="article-action-group">
-                <button class="reader-btn" id="standaloneAudioBtn" onclick="window.trinityApp.toggleAudioNarration()" title="Listen">
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
-                  <span id="standaloneAudioText">Listen</span>
-                </button>
                 <div class="reader-font-group">
                   <button class="reader-btn reader-btn-font" onclick="window.trinityApp.adjustFontSize('dec')">A−</button>
                   <button class="reader-btn reader-btn-font" onclick="window.trinityApp.adjustFontSize('inc')">A+</button>
@@ -5525,8 +5506,7 @@ class TrinityMarketsApp {
           <p class="sector-tagline">Today's 10 essential stories across India, global markets, policy &amp; technology — scannable in 90 seconds.</p>
         </div>
         <div class="briefing-hero-actions">
-          <button type="button" class="btn-scrape-now" onclick="window.trinityApp.play60SecondBrief()" style="background:var(--btn-primary-bg);color:var(--btn-primary-fg);border-color:var(--btn-primary-bg);font-weight:700;">Listen Audio Brief</button>
-          <a href="#/wealth" class="btn-scrape-now">Morning Card PNG &rarr;</a>
+          <a href="#/wealth" class="btn-scrape-now">Real Wealth Check &rarr;</a>
           <a href="#/data" class="btn-scrape-now">World Money Flow</a>
         </div>
       </div>
@@ -7269,14 +7249,6 @@ ${lt.flowNarrative ? `**Today's Global Market Context**: ${lt.flowNarrative}\n` 
 
         <div class="settings-row">
           <div>
-            <div style="font-weight: 700; color: var(--text-primary);">Audio Narration Speed</div>
-            <div style="font-size: 0.8rem; color: var(--text-secondary);">Default reading pace for executive text-to-speech</div>
-          </div>
-          <span style="font-family: var(--font-mono); font-size: 0.85rem; color: var(--text-primary);">0.95x Optimal</span>
-        </div>
-
-        <div class="settings-row">
-          <div>
             <div style="font-weight: 700; color: var(--text-primary);">Market Data Streaming</div>
             <div style="font-size: 0.8rem; color: var(--text-secondary);">Real-time financial quote frequency</div>
           </div>
@@ -7383,18 +7355,15 @@ ${lt.flowNarrative ? `**Today's Global Market Context**: ${lt.flowNarrative}\n` 
           <span class="live-tv-tag">BROADCAST 24/7</span>
         </div>
         <div style="font-family: var(--font-mono); font-size: 0.8rem; color: #888;">
-          AUDIO STREAM • REAL-TIME TELEMETRY • AUTONOMOUS AI ANCHOR
+          REAL-TIME TELEMETRY • LIVE MARKET DESK
         </div>
-        <button class="btn-scrape-now" id="studioStartBroadcastBtn" style="border-color: #ef4444; color: #ef4444; font-weight: 800; cursor: pointer;">
-          ${this.uiIcon('mic', 14)} Start AI Voice Anchor
-        </button>
       </div>
 
       <div class="studio-layout-grid">
         <div class="studio-main-stage">
           <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #222; padding-bottom: 0.75rem;">
             <span style="font-family: var(--font-mono); font-size: 0.75rem; color: #ef4444; text-transform: uppercase; font-weight: 800;">BREAKING DISPATCH</span>
-            <span style="font-family: var(--font-mono); font-size: 0.75rem; color: #888;">LIVE ANCHOR NARRATION</span>
+            <span style="font-family: var(--font-mono); font-size: 0.75rem; color: #888;">LIVE TELEMETRY WIRE</span>
           </div>
 
           <h2 style="font-family: var(--font-display); font-size: 1.8rem; line-height: 1.3; color: #fff;">${leadStory.title}</h2>
@@ -7427,15 +7396,6 @@ ${lt.flowNarrative ? `**Today's Global Market Context**: ${lt.flowNarrative}\n` 
     setTimeout(() => {
       this.chartService.mount('liveStudioChartCanvasContainer', sp500, '1D');
     }, 50);
-
-    const broadcastBtn = container.querySelector('#studioStartBroadcastBtn');
-    if (broadcastBtn) {
-      broadcastBtn.addEventListener('click', () => {
-        const script = audioService.generateStudioBroadcastScript(liveMarkets, topArticles);
-        audioService.speakText(script, 'TRINITY LIVE BROADCAST ANCHOR');
-        this.showAudioPlayerBar('TRINITY LIVE BROADCAST ANCHOR');
-      });
-    }
   }
 
   /* ==================== PAGE VIEW 17: Macro Economic Calendar (`#/calendar`) ==================== */
@@ -7613,43 +7573,6 @@ ${lt.flowNarrative ? `**Today's Global Market Context**: ${lt.flowNarrative}\n` 
         sendCopilotQuery(chip.dataset.query);
       }
     });
-
-    const audioBar = document.getElementById('globalAudioPlayerBar');
-    const playPauseBtn = document.getElementById('audioPlayPauseBtn');
-    const stopBtn = document.getElementById('audioStopBtn');
-    const closeAudioBtn = document.getElementById('closeAudioBarBtn');
-    const speedSelect = document.getElementById('audioSpeedSelect');
-    const audioTitleInfo = document.getElementById('audioTitleInfo');
-
-    audioService.onStateChange(({ isPlaying, isPaused, article }) => {
-      if (audioBar) {
-        audioBar.classList.toggle('hidden', !isPlaying && !isPaused);
-      }
-      const playIcon = document.getElementById('audioPlayIcon');
-      const pauseIcon = document.getElementById('audioPauseIcon');
-      if (playIcon && pauseIcon) {
-        playIcon.style.display = isPlaying && !isPaused ? 'none' : 'block';
-        pauseIcon.style.display = isPlaying && !isPaused ? 'block' : 'none';
-      }
-      if (article && audioTitleInfo) {
-        audioTitleInfo.textContent = `Narrating: ${article.title}`;
-      }
-    });
-
-    playPauseBtn?.addEventListener('click', () => audioService.togglePlayPause());
-    stopBtn?.addEventListener('click', () => audioService.stop());
-    closeAudioBtn?.addEventListener('click', () => {
-      audioService.stop();
-      audioBar?.classList.add('hidden');
-    });
-    speedSelect?.addEventListener('change', (e) => audioService.setRate(e.target.value));
-  }
-
-  showAudioPlayerBar(title) {
-    const audioBar = document.getElementById('globalAudioPlayerBar');
-    const audioTitleInfo = document.getElementById('audioTitleInfo');
-    if (audioBar) audioBar.classList.remove('hidden');
-    if (audioTitleInfo && title) audioTitleInfo.textContent = `Narrating: ${title}`;
   }
 
   /* ==================== Theme & Market Telemetry ==================== */
@@ -7988,53 +7911,7 @@ ${lt.flowNarrative ? `**Today's Global Market Context**: ${lt.flowNarrative}\n` 
     return uniqueArticles;
   }
 
-  /* ==================== Audio Narration & Tools ==================== */
-  toggleAudioNarration() {
-    if (this.state.isSpeaking) {
-      this.stopAudioNarration();
-    } else {
-      this.startAudioNarration();
-    }
-  }
-
-  startAudioNarration() {
-    if (!this.state.activeArticle) return;
-    if (!('speechSynthesis' in window)) {
-      this.showToast('Speech narration not supported.');
-      return;
-    }
-
-    window.speechSynthesis.cancel();
-    const textToRead = `${this.state.activeArticle.title}. By ${this.state.activeArticle.author.name}. ${this.state.activeArticle.subtitle}`;
-    this.state.speechUtterance = new SpeechSynthesisUtterance(textToRead);
-    this.state.speechUtterance.rate = 0.95;
-
-    this.state.speechUtterance.onend = () => this.stopAudioNarration();
-    window.speechSynthesis.speak(this.state.speechUtterance);
-    this.state.isSpeaking = true;
-
-    const btn = document.getElementById('standaloneAudioBtn');
-    if (btn) btn.style.background = 'var(--text-primary)';
-    if (btn) btn.style.color = 'var(--text-inverse)';
-    const text = document.getElementById('standaloneAudioText');
-    if (text) text.textContent = 'Pause';
-    this.showToast('Audio Narration Active');
-  }
-
-  stopAudioNarration() {
-    if ('speechSynthesis' in window) {
-      window.speechSynthesis.cancel();
-    }
-    this.state.isSpeaking = false;
-    const btn = document.getElementById('standaloneAudioBtn');
-    if (btn) {
-      btn.style.background = '';
-      btn.style.color = '';
-    }
-    const text = document.getElementById('standaloneAudioText');
-    if (text) text.textContent = 'Listen';
-  }
-
+  /* ==================== Reader Tools ==================== */
   adjustFontSize(direction) {
     if (direction === 'inc') {
       this.state.fontSizeLevel = Math.min(2, this.state.fontSizeLevel + 1);

@@ -1982,8 +1982,12 @@ function writeDailyEditionIndex(articles, dataDir) {
       category: a.category,
       categorySlug: a.categorySlug,
       region: a.region,
-      author: (a.author && typeof a.author === 'object' && (a.author.name || a.author.role))
-        ? { ...(a.author.name && !/^TRINITY Editorial Desk$/i.test(a.author.name) ? { name: a.author.name } : {}), ...(a.author.role ? { role: a.author.role } : {}) }
+      author: (a.author && typeof a.author === 'object' && (a.author.name || a.author.role || a.author.avatar))
+        ? {
+            ...(a.author.name && !/^TRINITY Editorial Desk$/i.test(a.author.name) ? { name: a.author.name } : {}),
+            ...(a.author.role ? { role: a.author.role } : {}),
+            ...(a.author.avatar && String(a.author.avatar).startsWith('/assets/') ? { avatar: a.author.avatar } : {})
+          }
         : undefined,
       date: a.date,
       publishedIso: a.publishedIso,

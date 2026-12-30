@@ -1615,6 +1615,8 @@ body.sidebar-collapsed .topbar-brand {
   width: 22px;
   height: 22px;
   flex-shrink: 0;
+  object-fit: cover;
+  object-position: center 20%;
 }
 
 .story-card .author-info {
@@ -1743,6 +1745,7 @@ body.sidebar-collapsed .topbar-brand {
   max-height: 40px;
   border-radius: 50% !important;
   object-fit: cover;
+  object-position: center 20%;
   border: 1px solid var(--border-subtle);
   flex-shrink: 0;
   display: block;
