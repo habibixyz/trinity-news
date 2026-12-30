@@ -2,6 +2,116 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://www.trinity9.online/news/us-chip-stocks-slide-on-profit-taking-yields-and-ai-security-fears.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-30T03:57:56.496Z</news:publication_date>
+      <news:title>US Chip Stocks Slide on Profit-Taking, Yields, and AI Security Fears</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/kazakhstan-pivots-top-bitcoin-mining-sector-toward-state-reserve.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-29T19:16:03.000Z</news:publication_date>
+      <news:title>Kazakhstan Pivots Top Bitcoin Mining Sector Toward State Reserve</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/ai-is-getting-cheaper-to-use-and-pricier-to-build.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-29T15:45:00.000Z</news:publication_date>
+      <news:title>AI Is Getting Cheaper to Use and Pricier to Build</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/ai-growth-in-2027-points-to-an-explosion-in-cybersecurity-vulnerabilities.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-28T22:30:28.000Z</news:publication_date>
+      <news:title>AI Growth in 2027 Points to an Explosion in Cybersecurity Vulnerabilities</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/adaniconnex-secures-600-crore-boost-in-record-expansion-year.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-30T03:59:07.134Z</news:publication_date>
+      <news:title>AdaniConneX Secures ₹600 Crore Boost in Record Expansion Year</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/air-indias-60-crore-ceo-pay-packet-highlights-tata-groups-private-firm-loss.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-30T03:59:07.132Z</news:publication_date>
+      <news:title>Air India&apos;s ₹60 Crore CEO Pay Packet Highlights Tata Group&apos;s Private-Firm Loss Pattern</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/solana-lender-save-shuts-down-after-exploit-and-ai-security-pressures.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-29T21:59:45.000Z</news:publication_date>
+      <news:title>Solana Lender Save Shuts Down After Exploit and AI Security Pressures</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/21shares-to-shutter-nine-us-crypto-etfs-following-product-review.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-29T23:02:40.000Z</news:publication_date>
+      <news:title>21Shares to Shutter Nine US Crypto ETFs Following Product Review</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/us-economy-faces-potential-growth-stall-heading-into-late-2026.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-29T18:43:00.000Z</news:publication_date>
+      <news:title>U.S. Economy Faces Potential Growth Stall Heading Into Late 2026</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/parliamentary-panel-flags-solar-gaps-seeks-new-production-scheme.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-30T04:00:29.428Z</news:publication_date>
+      <news:title>Parliamentary Panel Flags Solar Gaps, Seeks New Production Scheme</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://www.trinity9.online/news/bse-shares-surge-60-in-2026-how-a-1-lakh-investment-grew.html</loc>
     <news:news>
       <news:publication>
@@ -252,50 +362,6 @@
       </news:publication>
       <news:publication_date>2026-12-28T14:23:10.000Z</news:publication_date>
       <news:title>Eagle Nuclear Energy Files 8-K: Miscellaneous Metal Ores Update</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/indian-shares-projected-to-open-higher-as-steady-oil-relieves-supply-fears.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-28T03:43:12.991Z</news:publication_date>
-      <news:title>Indian Shares Projected to Open Higher as Steady Oil Relieves Supply Fears</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/us-defense-stocks-in-focus-as-trump-signals-ease-in-us-iran-tensions.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-28T03:43:12.992Z</news:publication_date>
-      <news:title>US Defense Stocks in Focus as Trump Signals Ease in US-Iran Tensions</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/can-artificial-intelligence-clear-indias-massive-court-backlog.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-28T00:20:31.000Z</news:publication_date>
-      <news:title>Can Artificial Intelligence Clear India&apos;s Massive Court Backlog?</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/ups-cm-karmasheel-yojana-surges-past-362-crore-applications.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-28T03:43:48.394Z</news:publication_date>
-      <news:title>UP&apos;s CM Karmasheel Yojana Surges Past 3.62 Crore Applications</news:title>
     </news:news>
   </url>
 </urlset>

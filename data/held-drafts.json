@@ -1,5 +1,19 @@
 [
   {
+    "title": "Singapore Charges Megaspeed Over Illegal Nvidia Server Transfers",
+    "desk": "private-equity-and-vc",
+    "reason": "Chief Editor AI pass held story (Draft fails the Private Equity & VC desk standard requiring named funds, exact investment stages, and transactional telemetry, dealing instead with a general tech supply chain/criminal matter rather than PE/VC deal flow.)",
+    "sourceUrl": "https://techcrunch.com/2026/12/28/megaspeed-now-faces-criminal-charges-in-singapore/",
+    "heldAt": "2026-12-30T04:00:09.739Z"
+  },
+  {
+    "title": "US Officials Weighed Israeli Intelligence on Iran-Cuba Drone Threat",
+    "desk": "global-trade",
+    "reason": "Chief Editor AI pass held story (The source text lacks explicit global trade, supply-chain, tariff, or trade balance metrics, violating the Global Trade desk's core mandate despite an attempt to wedge in crude oil pricing.)",
+    "sourceUrl": "https://www.cnbc.com/2026/12/29/trump-briefed-israeli-intelligence-cuba-drone-threat.html",
+    "heldAt": "2026-12-30T04:00:19.880Z"
+  },
+  {
     "title": "Nvidia Shares Struggle in 2026 as Yields Rise and Trade Pressures Mount",
     "desk": "trending",
     "reason": "Claim figure(s) lack local entity-matched support in source/telemetry: 0.34%",
@@ -334,19 +348,5 @@
     "reason": "Thin body (247 words < 250 minimum)",
     "sourceUrl": "https://www.hindustantimes.com/india-news/uttarakhand-vigilance-arrests-129-people-including-19-gazetted-officers-since-2022-101798116793882.html",
     "heldAt": "2026-12-24T12:58:37.391Z"
-  },
-  {
-    "title": "Magnificent Seven and Nvidia Rebound: US Markets Lifted by Santa Rally",
-    "desk": "trending",
-    "reason": "Thin body (243 words < 250 minimum)",
-    "sourceUrl": "https://www.livemint.com/market/stock-market-news/us-markets-today-nvidia-to-meta-how-magnificent-seven-stocks-performed-amid-santa-rally-11798079276784.html",
-    "heldAt": "2026-12-24T03:56:31.510Z"
-  },
-  {
-    "title": "Nvidia Shares Surge 4% as Jim Cramer Questions U.S.-China Deal and AI Rally",
-    "desk": "stocks-and-equities",
-    "reason": "Chief Editor AI pass held story (The source text contains a critical hallucination/error regarding Anthropic's ticker and public status (Anthropic PBC is private, and NASDAQ:ANT is incorrect/unverified in source facts), which violates our strict desk standards for entity verification.)",
-    "sourceUrl": "https://www.msn.com/en-us/money/top-stocks/trump-s-deal-with-xi-jinping-send-nvidia-stock-surging-4-jim-cramer-floats-another-theory-involving-openai/ar-AA2keWfO",
-    "heldAt": "2026-12-24T03:56:47.166Z"
   }
 ]

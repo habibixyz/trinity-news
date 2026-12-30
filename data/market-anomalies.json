@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-29T22:54:50.842Z",
+  "updatedAt": "2026-12-30T03:57:47.037Z",
   "count": 1,
   "anomalies": [
     {
@@ -13,7 +13,7 @@
       "priceFormatted": "$712.35",
       "severity": "MODERATE",
       "note": "Micron Technology, Inc. (NASDAQ) moved -4.54%",
-      "detectedAt": "2026-12-29T22:54:50.842Z"
+      "detectedAt": "2026-12-30T03:57:47.037Z"
     }
   ]
 }
