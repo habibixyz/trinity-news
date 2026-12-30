@@ -2942,6 +2942,14 @@ body.sidebar-collapsed .topbar-brand {
   flex-shrink: 0;
 }
 
+.columnist-head img[src$=".jpg"],
+.columnist-head img[src$=".png"] {
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center 20%;
+  padding: 0;
+}
+
 .columnist-name {
   font-size: 0.95rem;
   font-weight: 700;

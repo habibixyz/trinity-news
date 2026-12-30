@@ -2532,7 +2532,7 @@ class TrinityMarketsApp {
     if (!container) return;
 
     container.innerHTML = EDITORIAL_OPINIONS.map(op => `
-      <div class="columnist-card" onclick="window.trinityApp.navigate('perspective/${op.slug || op.id}')">
+      <div class="columnist-card" onclick="window.trinityApp.navigate('${op.articleSlug ? `article/${op.articleSlug}` : `perspective/${op.slug || op.id}`}')">
         <div class="columnist-head">
           <img src="${op.avatar}" alt="${op.author}">
           <div>
@@ -5386,7 +5386,7 @@ class TrinityMarketsApp {
 
       <div class="columns-grid" style="grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); margin-top: 2rem;">
         ${EDITORIAL_OPINIONS.map(op => `
-          <div class="columnist-card" onclick="window.trinityApp.navigate('perspective/${op.slug || op.id}')">
+          <div class="columnist-card" onclick="window.trinityApp.navigate('${op.articleSlug ? `article/${op.articleSlug}` : `perspective/${op.slug || op.id}`}')">
             <div class="columnist-head">
               <img src="${op.avatar}" alt="${op.author}">
               <div>
@@ -5432,7 +5432,7 @@ class TrinityMarketsApp {
           
           <div class="standalone-toolbar">
             <div class="author-chip">
-              <img src="${op.avatar}" alt="${op.author}" style="width: 48px; height: 48px;">
+              <img src="${op.avatar}" alt="${op.author}" style="width: 48px; height: 48px; ${op.avatar && !op.avatar.endsWith('.svg') ? 'border-radius:50%;object-fit:cover;object-position:center 20%;' : 'object-fit:contain;padding:5px;border-radius:10px;background:#0f172a;'}">
               <div class="author-info">
                 <div class="name" style="font-size: 1rem;">${op.author}</div>
                 <div class="role">${op.role}</div>

@@ -1408,44 +1408,47 @@ export const UPCOMING_FINANCIAL_EVENTS = [
 export const EDITORIAL_OPINIONS = [
   {
     id: "op-1",
-    slug: "end-of-fiat-friction-digital-layer1",
-    author: "TRINITY9 Digital Assets Desk",
-    role: "Layer-1 & Sovereign Settlement Research",
-    avatar: "/assets/trinity9-mark.svg",
-    title: "The End of Fiat Friction: Why Digital Layer-1s Are Sovereign Infrastructure",
-    snippet: "Within a decade, central banks that fail to integrate decentralized bearer-instrument liquidity will find their monetary policy authority severely diminished.",
+    slug: "capital-is-moving-but-where-is-confidence-going",
+    articleSlug: "capital-is-moving-but-where-is-confidence-going",
+    author: "Tanvir Khan",
+    role: "Founder, TRINITY9 · Dec 30, 2026",
+    avatar: "/assets/tanvir-khan.jpg",
+    title: "Capital Is Moving. But Where Is Confidence Going?",
+    snippet: "Foreign funds bought ₹4,731.02 crore of Indian equities on December 29 while Crypto Fear & Greed sat at 10/100. Two screens are telling completely different stories about risk.",
     thesis: `
-      <p class="lead-para">The architectural flaw in traditional cross-border settlement is not transaction speed; it is counterparty risk and multi-jurisdictional correspondent banking friction.</p>
-      <p>As sovereign entities observe the geopolitical weaponization of central clearing utilities, the strategic value of decentralized, neutral Layer-1 settlement rails has become indisputable.</p>
-      <p>Institutions that establish early node infrastructure and tokenized liquidity bridges will command the monetary crossroads of the 21st century.</p>
+      <p class="lead-para">Every time December wraps up, people try to sum up the market in one word: bullish or scared. Put Tuesday and Wednesday's numbers side by side and that neat story falls apart.</p>
+      <p>On December 29, provisional NSE cash data showed Foreign Institutional Investors (FIIs) buying <strong>₹4,731.02 crore</strong> net of Indian stocks as Brent crude slipped ~3.6% toward <strong>$86.12/bbl</strong>, lifting SENSEX back above <strong>82,687.51</strong>. At the same hour on December 30, Alternative.me Crypto Fear &amp; Greed printed <strong>10/100 (Extreme Fear)</strong> under a <strong>5.064%</strong> US 10-year yield.</p>
+      <p>Yet DefiLlama still shows <strong>$278.68 billion</strong> sitting on-chain in USD-pegged stablecoins. Capital is rotating selectively toward earnings visibility and cheaper energy rather than leaving markets altogether.</p>
     `
   },
   {
     id: "op-2",
-    slug: "urban-trophy-paradox-prime-real-estate",
-    author: "TRINITY9 Real Assets & Macro Desk",
-    role: "Global Property & Capital Flows",
+    slug: "five-percent-treasuries-vs-86-crude-rates-and-oil",
+    author: "TRINITY9 Macro & Rates Desk",
+    role: "Global Yields, FX & Energy Flows · Dec 30, 2026",
     avatar: "/assets/trinity9-mark.svg",
-    title: "The Urban Trophy Paradox: Why Prime Assets Outperform General Real Estate",
-    snippet: "In a world of remote work and automated commerce, top-tier trophy real estate in London, New York, and Dubai commands an ever-widening quality premium.",
+    title: "5% Treasuries vs. $86 Crude: Why Rates and Oil Are Pulling Apart",
+    snippet: "With the US 10-year Treasury yield climbing to 5.064% while Brent crude cools 3.6% toward $86.12/bbl, oil-importing markets gain margin relief even under tight dollar funding.",
     thesis: `
-      <p class="lead-para">The divergence between commodity real estate and ultra-prime trophy assets has reached an unprecedented historical spread.</p>
-      <p>While generic commercial assets struggle with refinancing obligations, iconic city-center landmarks in New York, London, and Dubai continue to set global price-per-square-foot transaction records.</p>
-      <p>For global capital custodians, prime urban density is not just an asset class—it is an unreplicable store of generational wealth.</p>
+      <p class="lead-para">Global macro enters 2027 with a rare split between the price of money and the price of energy.</p>
+      <p>On December 30, the benchmark <strong>US 10-year Treasury yield (^TNX) reached 5.064%</strong> (up from 5.036%), keeping hurdle rates high for long-duration and speculative risk assets worldwide. Normally, 5%+ US yields combined with USD/INR near <strong>₹93.62</strong> would pressure emerging-market equities indiscriminately.</p>
+      <p>What changed the math for Dalal Street is crude: <strong>Brent futures (BZ=F) fell ~3.6% from $89.37 to $86.12 per barrel</strong>. For an oil-importing economy like India, every sustained $3 drop in crude relieves import-bill pressure and widens input margins across transport, chemicals, and industrial names—explaining why SENSEX (+0.62% to 82,687.51) and NIFTY 50 (+0.37% to 25,367.85) found buyers despite elevated global yields.</p>
+      <p><em>Sources checked Dec 30, 2026: Yahoo Finance (^TNX, BZ=F, ^BSESN, ^NSEI, INR=X). Informational analysis only, not investment advice.</em></p>
     `
   },
   {
     id: "op-3",
-    slug: "semiconductor-power-grids-geopolitical-currency",
-    author: "TRINITY9 Compute & Equities Desk",
-    role: "Semiconductors & Power Infrastructure",
+    slug: "extreme-fear-10-vs-278b-sidelined-stablecoins",
+    author: "TRINITY9 Digital Liquidity Desk",
+    role: "On-Chain Flows & Sentiment · Dec 30, 2026",
     avatar: "/assets/trinity9-mark.svg",
-    title: "Semiconductor Power Grids: The New Geopolitical Currency",
-    snippet: "The balance of technological power will no longer be measured in patent filings, but in gigawatts of baseload power securely dedicated to AI compute.",
+    title: "Extreme Fear at 10/100, Yet $278.68B Stays Parked in Stablecoins",
+    snippet: "Crypto sentiment hit 10/100 with Bitcoin near $48,364 — yet DefiLlama tracks $278.68B still circulating in USD stablecoins. Traders moved to on-chain cash rather than exiting.",
     thesis: `
-      <p class="lead-para">In the macroeconomic battle for compute supremacy, silicon design is only half the equation. The true limiting factor is the physical electron.</p>
-      <p>Nations that secure behind-the-meter nuclear baseload capacity and high-density electrical grid substations will dictate the training schedules of next-generation artificial intelligence models.</p>
-      <p>Energy sovereignty and algorithmic superiority have officially converged into a single asset allocation thesis.</p>
+      <p class="lead-para">Headline sentiment indicators and on-chain dollar balances rarely stay this far apart for long.</p>
+      <p>On December 30, the <strong>Alternative.me Crypto Fear &amp; Greed Index printed 10 out of 100</strong>—deep inside Extreme Fear—with Bitcoin trading quietly around <strong>$48,364.42</strong> against a 5%+ risk-free US Treasury yield.</p>
+      <p>If capital were genuinely liquidating out of digital rails back into traditional bank wires, total tokenized dollar supply would be contracting sharply. Instead, direct <strong>DefiLlama data shows $278.68 billion in USD-pegged stablecoins</strong> remaining on-chain. That divergence tells a simpler story: participants hedged down into digital dollars to wait out macro uncertainty rather than abandoning the asset class.</p>
+      <p><em>Sources checked Dec 30, 2026: Alternative.me F&amp;G API, DefiLlama Stablecoin Charts, Yahoo Finance (BTC-USD). Informational analysis only, not investment advice.</em></p>
     `
   }
 ];

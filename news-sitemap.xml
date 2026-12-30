@@ -365,28 +365,6 @@
     </news:news>
   </url>
   <url>
-    <loc>https://www.trinity9.online/news/mt-gox-wallets-move-166-billion-in-bitcoin-nearly-emptying-defunct-exchange.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-28T16:58:01.000Z</news:publication_date>
-      <news:title>Mt. Gox Wallets Move $1.66 Billion in Bitcoin, Nearly Emptying Defunct Exchange Stash</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/why-asml-stock-rallied-following-jensen-huangs-return-to-nvidia.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-28T15:41:52.000Z</news:publication_date>
-      <news:title>Why ASML Stock Rallied Following Jensen Huang’s Return to Nvidia</news:title>
-    </news:news>
-  </url>
-  <url>
     <loc>https://www.trinity9.online/news/iifl-finance-md-nirmal-jain-slams-9292-crore-i-t-tax-notice.html</loc>
     <news:news>
       <news:publication>
@@ -417,39 +395,6 @@
       </news:publication>
       <news:publication_date>2026-12-28T20:56:12.000Z</news:publication_date>
       <news:title>Aave DAO Approves Up to $63M to Settle Kelp Exploit Bad Debt</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/premier-explosives-secures-375-crore-ministry-of-defence-order.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-28T14:59:31.276Z</news:publication_date>
-      <news:title>Premier Explosives Secures ₹375-Crore Ministry of Defence Order</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/irctc-announces-highest-ever-dividend-of-rs-6-after-stock-split.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-28T14:59:31.278Z</news:publication_date>
-      <news:title>IRCTC Announces Highest-Ever Dividend of Rs 6 After Stock Split</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/eagle-nuclear-energy-files-8-k-miscellaneous-metal-ores-update.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-28T14:23:10.000Z</news:publication_date>
-      <news:title>Eagle Nuclear Energy Files 8-K: Miscellaneous Metal Ores Update</news:title>
     </news:news>
   </url>
 </urlset>

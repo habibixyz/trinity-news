@@ -2157,7 +2157,10 @@ export function generateSeoFiles(articles, desks = DESKS, newArticles = articles
     const categoryInteractiveUrl = `/#/category/${catSlug}`;
     const rawHeroImg = a.image || 'https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=1200&auto=format&fit=crop&q=80';
     const heroImg = rawHeroImg.startsWith('/') ? `${baseUrl}${rawHeroImg}` : rawHeroImg;
-    const metaDesc = (a.metaDescription || a.subtitle || `${a.category || 'News'}: ${a.title}`).slice(0, 160);
+    const rawMetaDesc = String(a.metaDescription || a.subtitle || `${a.category || 'News'}: ${a.title}`).trim();
+    const metaDesc = rawMetaDesc.length <= 160
+      ? rawMetaDesc
+      : `${rawMetaDesc.slice(0, 159).replace(/\s+\S*$/, '')}…`;
 
     const relatedPool = articles
       .filter(other => (other.slug || other.id) !== slug && other.categorySlug === catSlug)
