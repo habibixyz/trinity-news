@@ -491,15 +491,18 @@ class TrinityMarketsApp {
     if (badge) badge.textContent = `${count} articles today`;
   }
 
-  cleanProseContent(html) {
+  cleanProseContent(html, preserveCuratedLinks = false) {
     if (!html) return '';
-    return html
-      .replace(/&lt;a[\s\S]*?&lt;\/a&gt;/gi, '')
-      .replace(/<a[\s\S]*?<\/a>/gi, '')
-      .replace(/&lt;a[^>]*&gt;/gi, '')
-      .replace(/&lt;\/a&gt;/gi, '')
-      .replace(/<a[^>]*>/gi, '')
-      .replace(/<\/a>/gi, '')
+    if (preserveCuratedLinks) {
+      return String(html)
+        .replace(/<p>\s*<\/p>/gi, '')
+        .trim();
+    }
+    return String(html)
+      .replace(/&lt;a[^>]*&gt;([\s\S]*?)&lt;\/a&gt;/gi, '$1')
+      .replace(/<a[^>]*>([\s\S]*?)<\/a>/gi, '$1')
+      .replace(/&lt;\/?a[^>]*&gt;/gi, '')
+      .replace(/<\/?a[^>]*>/gi, '')
       .replace(/(?<!src=["'])https?:\/\/[^\s"'<>]+/gi, '')
       .replace(/target=["'][^"']*["']/gi, '')
       .replace(/href=["'][^"']*["']/gi, '')
@@ -519,10 +522,16 @@ class TrinityMarketsApp {
 
   /* ==================== Safe Author & Article Extraction Helpers ==================== */
   getSafeAuthor(author) {
+    const rawName = author && typeof author === 'object' ? String(author.name || '').trim() : '';
+    const isPlaceholderAiName = !rawName || rawName === 'TRINITY Editorial Desk' || rawName === 'Aarav Mehta';
+    const resolvedName = isPlaceholderAiName ? 'TRINITY Editorial Desk' : rawName;
+    const resolvedRole = (author && typeof author === 'object' && author.role && !author.role.includes('Correspondent')
+      ? author.role
+      : 'Institutional Financial Intelligence');
     return {
-      name: 'TRINITY Editorial Desk',
-      role: (author && typeof author === 'object' && author.role && !author.role.includes('Correspondent') ? author.role : 'Institutional Financial Intelligence'),
-      avatar: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=150&auto=format&fit=crop&q=80'
+      name: resolvedName,
+      role: resolvedRole,
+      avatar: (author && typeof author === 'object' && author.avatar) || 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=150&auto=format&fit=crop&q=80'
     };
   }
 
@@ -583,8 +592,13 @@ class TrinityMarketsApp {
     const ogUrl = document.getElementById('meta-og-url');
     if (ogUrl) ogUrl.setAttribute('content', cleanCanonical);
 
+    const rawImg = image || 'https://www.trinity9.online/assets/trinity9-og-share.jpg';
+    const resolvedOgImage = /^https?:\/\//i.test(rawImg)
+      ? rawImg
+      : `https://www.trinity9.online${rawImg.startsWith('/') ? '' : '/'}${rawImg}`;
+
     const ogImg = document.getElementById('meta-og-image');
-    if (ogImg) ogImg.setAttribute('content', image);
+    if (ogImg) ogImg.setAttribute('content', resolvedOgImage);
 
     const twTitle = document.getElementById('meta-tw-title');
     if (twTitle) twTitle.setAttribute('content', title);
@@ -593,7 +607,7 @@ class TrinityMarketsApp {
     if (twDesc) twDesc.setAttribute('content', description);
 
     const twImg = document.getElementById('meta-tw-image');
-    if (twImg) twImg.setAttribute('content', image);
+    if (twImg) twImg.setAttribute('content', resolvedOgImage);
 
     const jsonLdScript = document.getElementById('json-ld-schema');
     if (jsonLdScript) {
@@ -603,7 +617,7 @@ class TrinityMarketsApp {
           "@type": "NewsArticle",
           "headline": article.title,
           "description": article.metaDescription || article.subtitle || description,
-          "image": [article.image || image],
+          "image": [resolvedOgImage],
           "datePublished": article.publishedIso || article.date || new Date().toISOString(),
           "dateModified": article.publishedIso || new Date().toISOString(),
           "articleSection": article.category || "News",
@@ -3259,8 +3273,15 @@ class TrinityMarketsApp {
             </div>
           </header>
 
+          <!-- Bespoke Editorial Cover Artwork (only for verified local TRINITY9 illustrations) -->
+          ${article.image && String(article.image).startsWith('/assets/') ? `
+          <figure class="article-hero-figure" style="margin: 0 0 1.35rem; border: 1px solid var(--border-subtle); border-radius: 10px; overflow: hidden; background: var(--surface-elevated);">
+            <img src="${this.escapeHtml(article.image)}" alt="${this.escapeHtml(article.title)}" style="width: 100%; max-height: 460px; object-fit: cover; display: block;">
+          </figure>
+          ` : ''}
+
           <!-- Live Market Context (Auto-Linked Mini-Charts) -->
-          ${this.renderArticleMarketContext(article)}
+          <div id="articleMarketContextHost">${this.renderArticleMarketContext(article)}</div>
 
           <!-- Key Takeaways -->
           ${article.takeaways && article.takeaways.length ? `
@@ -3277,7 +3298,7 @@ class TrinityMarketsApp {
 
           <!-- Article Body -->
           <div class="reader-article-prose" id="readerProseContent">
-            ${this.cleanProseContent(article.content) || `<p class="lead-para">${this.escapeHtml(article.subtitle || '')}</p><p style="color:var(--text-muted);font-size:0.88rem;">Full dispatch body is syncing. <button type="button" class="action-btn" onclick="window.trinityApp.renderArticleView('${this.escapeHtml(article.slug || article.id)}')">Reload Dispatch</button></p>`}
+            ${this.cleanProseContent(article.content, Boolean(article.humanReviewed)) || `<p class="lead-para">${this.escapeHtml(article.subtitle || '')}</p><p style="color:var(--text-muted);font-size:0.88rem;">Full dispatch body is syncing. <button type="button" class="action-btn" onclick="window.trinityApp.renderArticleView('${this.escapeHtml(article.slug || article.id)}')">Reload Dispatch</button></p>`}
           </div>
 
           <!-- Contextual Partner Resource (Sponsored) -->
@@ -7699,6 +7720,10 @@ ${lt.flowNarrative ? `**Today's Global Market Context**: ${lt.flowNarrative}\n` 
         this.renderRailMarketsPulse();
         this.renderMarketSnapshot();
       }
+    }
+    if (route.startsWith('article/') && !meta.isTick && this.state.activeArticle) {
+      const host = document.getElementById('articleMarketContextHost');
+      if (host) host.innerHTML = this.renderArticleMarketContext(this.state.activeArticle);
     }
     if (route.startsWith('ticker/')) {
       const sym = route.replace('ticker/', '').split('?')[0];

@@ -42,6 +42,7 @@ scratch/
 !logo.png
 *.jpg
 !assets/trinity9-og-share.jpg
+!assets/capital-confidence-hero.jpg
 *.jpeg
 *.webp
 *.gif

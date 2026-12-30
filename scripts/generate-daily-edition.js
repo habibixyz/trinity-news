@@ -1982,7 +1982,9 @@ function writeDailyEditionIndex(articles, dataDir) {
       category: a.category,
       categorySlug: a.categorySlug,
       region: a.region,
-      author: (a.author && typeof a.author === 'object' && a.author.role) ? { role: a.author.role } : undefined,
+      author: (a.author && typeof a.author === 'object' && (a.author.name || a.author.role))
+        ? { ...(a.author.name && !/^TRINITY Editorial Desk$/i.test(a.author.name) ? { name: a.author.name } : {}), ...(a.author.role ? { role: a.author.role } : {}) }
+        : undefined,
       date: a.date,
       publishedIso: a.publishedIso,
       readTime: a.readTime,
@@ -2149,7 +2151,8 @@ export function generateSeoFiles(articles, desks = DESKS, newArticles = articles
     const interactiveUrl = `/#/article/${slug}`;
     const catSlug = a.categorySlug || 'trending';
     const categoryInteractiveUrl = `/#/category/${catSlug}`;
-    const heroImg = a.image || 'https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=1200&auto=format&fit=crop&q=80';
+    const rawHeroImg = a.image || 'https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=1200&auto=format&fit=crop&q=80';
+    const heroImg = rawHeroImg.startsWith('/') ? `${baseUrl}${rawHeroImg}` : rawHeroImg;
     const metaDesc = (a.metaDescription || a.subtitle || `${a.category || 'News'}: ${a.title}`).slice(0, 160);
 
     const relatedPool = articles
@@ -2186,7 +2189,9 @@ export function generateSeoFiles(articles, desks = DESKS, newArticles = articles
           dateModified: a.publishedIso || nowIso,
           articleSection: a.category || 'News',
           keywords: (a.tags || []).join(', '),
-          author: { '@type': 'Organization', name: 'TRINITY9', url: baseUrl },
+          author: (a.author?.name && !/trinity/i.test(a.author.name))
+            ? { '@type': 'Person', name: a.author.name, url: `${baseUrl}/about.html` }
+            : { '@type': 'Organization', name: 'TRINITY9', url: baseUrl },
           publisher: {
             '@type': 'NewsMediaOrganization',
             name: 'TRINITY9',
@@ -2257,7 +2262,7 @@ export function generateSeoFiles(articles, desks = DESKS, newArticles = articles
       <a href="/editorial-policy.html" style="color:var(--text-secondary,#d4d4d8);text-decoration:none;">Editorial Policy</a>
     </div>
     <figure style="margin:0 0 1.5rem;border-radius:10px;overflow:hidden;border:1px solid var(--border-subtle,rgba(148,163,184,0.2));">
-      <img src="${xmlEscape(heroImg)}" alt="${xmlEscape(a.title)}" width="1200" height="675" loading="eager" fetchpriority="high" referrerpolicy="no-referrer" style="width:100%;height:auto;max-height:460px;object-fit:cover;display:block;">
+      <img src="${xmlEscape(rawHeroImg)}" alt="${xmlEscape(a.title)}" width="1200" height="675" loading="eager" fetchpriority="high" referrerpolicy="no-referrer" style="width:100%;height:auto;max-height:460px;object-fit:cover;display:block;">
       <figcaption style="padding:0.55rem 0.85rem;font-family:var(--font-mono);font-size:0.72rem;color:var(--text-muted,#94a3b8);">${xmlEscape(a.caption || `${a.category} — TRINITY9 Editorial Desk`)}</figcaption>
     </figure>
     ${Array.isArray(a.takeaways) && a.takeaways.length ? `<div class="takeaways-box" style="margin:0 0 1.5rem;"><div class="takeaways-title">Key Takeaways</div><ul class="takeaways-list">${a.takeaways.map(t => `<li>${xmlEscape(t)}</li>`).join('')}</ul></div>` : ''}
