@@ -69,6 +69,14 @@
     {
       "source": "/flows/",
       "destination": "/flows.html"
+    },
+    {
+      "source": "/fx",
+      "destination": "/fx.html"
+    },
+    {
+      "source": "/fx/",
+      "destination": "/fx.html"
     }
   ]
 }

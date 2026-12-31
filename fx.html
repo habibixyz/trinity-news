@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Global FX &amp; Hidden Bank-Fee Checker — Compare Bank Spreads vs Mid-Market Spot | TRINITY9</title>
+  <meta name="description"
+    content="Check how much your bank, PayPal, or credit card hides in exchange rate markups across 20+ currencies. Compare against live mid-market FX spot and get an instant Bank Treasury negotiation script.">
+  <meta name="keywords"
+    content="hidden fx fee checker, bank exchange rate markup calculator, mid-market exchange rate vs bank, usd to inr hidden fee, aed to inr transfer fee, cross-border fee checker, zero forex card calculator, trinity9">
+  <meta name="author" content="TRINITY9 Editorial Board">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+
+  <meta property="og:site_name" content="TRINITY9">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Global FX &amp; Hidden Bank-Fee Checker | TRINITY9">
+  <meta property="og:description"
+    content="Paste your bank's exchange rate or payout quote across 20+ global currencies to reveal silent FX markups, compare lower-cost rails, and copy a treasury spread negotiation email.">
+  <meta property="og:url" content="https://www.trinity9.online/fx.html">
+  <meta property="og:image" content="https://www.trinity9.online/assets/trinity9-og-share.jpg">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@Trinity9labs">
+  <meta name="twitter:title" content="Global FX &amp; Hidden Bank-Fee Checker | TRINITY9">
+  <meta name="twitter:description"
+    content="Reveal silent bank exchange-rate markups and international card FX fees across USD, EUR, GBP, AED, INR, SGD, and 15+ more currencies.">
+  <meta name="twitter:image" content="https://www.trinity9.online/assets/trinity9-og-share.jpg">
+
+  <link rel="canonical" href="https://www.trinity9.online/fx.html">
+  <link rel="alternate" type="application/rss+xml" title="TRINITY9 RSS Feed" href="https://www.trinity9.online/rss.xml">
+  <link rel="icon" type="image/svg+xml" href="/assets/trinity9-mark.svg">
+  <link rel="apple-touch-icon" href="/assets/trinity9-mark.svg">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "TRINITY9 Global FX & Hidden Bank-Fee Checker",
+        "url": "https://www.trinity9.online/fx.html",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "Web",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "publisher": {
+          "@type": "NewsMediaOrganization",
+          "name": "TRINITY9",
+          "url": "https://www.trinity9.online",
+          "sameAs": ["https://x.com/Trinity9labs"],
+          "logo": "https://www.trinity9.online/assets/trinity9-mark.svg"
+        },
+        "description": "Free cross-border exchange rate markup calculator comparing bank and card FX quotes against live mid-market spot across USD, INR, EUR, GBP, AED, SGD, AUD, CAD, JPY, and more."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do banks hide fees inside foreign exchange transfers?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Even when a bank advertises zero transfer commission, it typically builds a 2.5% to 4.5% markup into the exchange rate compared with the live interbank mid-market rate."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can you negotiate FX spreads with your bank?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. For larger cross-border wires, asking your Relationship Manager for a preferential treasury desk rate referencing the current mid-market spot often reduces the spread substantially."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;700&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700&amp;display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="/styles/main.css?v=40.1">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('trinity_theme') || 'light';
+        document.documentElement.style.backgroundColor = (t === 'dark') ? '#000000' : '#ffffff';
+      } catch (e) { }
+    })();
+  </script>
+</head>
+
+<body class="theme-light sidebar-collapsed fx-standalone-body">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('trinity_theme') || 'light';
+        document.body.classList.toggle('theme-dark', t === 'dark');
+        document.body.classList.toggle('theme-light', t !== 'dark');
+      } catch (e) { }
+    })();
+  </script>
+
+  <header class="topbar">
+    <a href="/" class="topbar-brand">
+      <span class="topbar-brand-name">TRINITY9</span>
+      <span class="topbar-brand-tag">TOOLS</span>
+    </a>
+    <nav class="news18-desk-strip" aria-label="Primary">
+      <a href="/" class="desk-strip-pill">Top News</a>
+      <a href="/fx.html" class="desk-strip-pill active">FX Checker</a>
+      <a href="/wealth.html" class="desk-strip-pill">Wealth</a>
+      <a href="/flows.html" class="desk-strip-pill">Money Flow</a>
+      <a href="/quant.html" class="desk-strip-pill">Quant</a>
+    </nav>
+    <div class="topbar-actions">
+      <button class="topbar-btn" id="fxThemeToggleBtn" title="Toggle Theme" aria-label="Toggle Theme">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="fx-standalone-main" style="max-width:1360px;margin:1.25rem auto 0;padding:0 1.25rem 3rem;">
+    <div id="standaloneFxContainer">
+      <p style="font-family:var(--font-mono);font-size:0.85rem;color:var(--text-muted);">Loading live FX rates...</p>
+    </div>
+
+    <section class="wealth-panel" style="max-width:1320px;margin:1.5rem auto 0;" aria-label="About Global FX Fee Checker">
+      <h2 class="wealth-panel-title" style="margin-bottom:0.65rem;">Why Banks &amp; Payment Apps Rarely Show the Real Fee</h2>
+      <p style="font-size:0.86rem;line-height:1.65;color:var(--text-secondary);">
+        When you send money abroad or pay a foreign bill, the small flat transfer fee is usually only half the story.
+        Most banks silently give you a <strong>2% to 4.5% worse exchange rate</strong> than the real rate they get from other banks.
+        Checking your bank's quote against today's live rate across <strong>USD, INR, EUR, GBP, AED, SGD, AUD, CAD, JPY</strong> and
+        other currencies shows you the exact amount missing from your payout—and gives you a simple message to ask your bank for a better deal.
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-footer" style="margin-left:0;">
+    <div class="footer-disclaimer-box" role="note" aria-label="Important Disclaimer">
+      <a href="/disclaimer.html" class="footer-disclaimer-link">IMPORTANT DISCLAIMER:</a>
+      All FX comparisons, mid-market spot rates, fee estimates, and provider references published on
+      <strong>TRINITY9</strong> (<code>trinity9.online</code>) are provided strictly for informational and educational
+      comparison only. Exchange rates fluctuate continuously and third-party providers update fee schedules frequently; always
+      confirm the live final checkout quote directly with your bank or licensed payment provider before initiating a transfer.
+    </div>
+    <div class="footer-bottom-bar">
+      <div>&copy; 2026 TRINITY9 &middot; Made with <span aria-label="love" style="color:#ef4444;">&#10084;&#65039;</span> in India</div>
+      <div><a href="/" style="color:inherit;">Home</a> &middot; <a href="/wealth.html" style="color:inherit;">Wealth Check</a> &middot; <a href="/archive.html" style="color:inherit;">Archive</a> &middot; <a href="/about.html" style="color:inherit;">About</a> &middot; <a href="/privacy.html" style="color:inherit;">Privacy</a> &middot; <a href="/disclaimer.html" style="color:inherit;">Disclaimer</a></div>
+    </div>
+  </footer>
+
+  <div class="toast-msg" id="toastMsg"><span id="toastText">Action completed</span></div>
+
+  <script type="module">
+    import { renderFxCheckerView } from '/js/fxChecker.js?v=1.3';
+
+    function showToast(msg) {
+      const el = document.getElementById('toastMsg');
+      const txt = document.getElementById('toastText');
+      if (!el || !txt) return;
+      txt.textContent = msg;
+      el.classList.add('show');
+      setTimeout(() => el.classList.remove('show'), 2600);
+    }
+
+    document.getElementById('fxThemeToggleBtn')?.addEventListener('click', () => {
+      const isDark = document.body.classList.contains('theme-dark');
+      const next = isDark ? 'light' : 'dark';
+      document.body.classList.toggle('theme-dark', next === 'dark');
+      document.body.classList.toggle('theme-light', next !== 'dark');
+      document.documentElement.style.backgroundColor = next === 'dark' ? '#000000' : '#ffffff';
+      try { localStorage.setItem('trinity_theme', next); } catch { }
+    });
+
+    async function boot() {
+      let data = null;
+      try {
+        const res = await fetch('/api/telemetry');
+        if (res.ok) data = await res.json();
+      } catch { }
+      if (!data || data.error || !data.wealthBenchmarks?.current?.fxPerUsd) {
+        try {
+          const staticRes = await fetch('/data/live-telemetry.json?t=' + Date.now(), { cache: 'no-store' });
+          if (staticRes.ok) data = await staticRes.json();
+        } catch { }
+      }
+      renderFxCheckerView(document.getElementById('standaloneFxContainer'), data || {}, { showToast });
+    }
+    boot();
+  </script>
+</body>
+
+</html>

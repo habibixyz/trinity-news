@@ -28,6 +28,7 @@ import { NewsScraperService } from './newsScraperService.js?v=39.9';
 import { GeminiArticleService } from './geminiArticleService.js';
 import { ChartService } from './chartService.js?v=38.4';
 import { renderWealthAndMorningView } from './wealthPulse.js?v=38.6';
+import { renderFxCheckerView } from './fxChecker.js?v=1.3';
 import { renderQuantLabView } from './quantLab.js?v=37.2';
 import { aiCopilotService } from './aiCopilotService.js';
 import { matchAmazonPick, renderAmazonPartnerCard } from './amazonPicks.js';
@@ -778,6 +779,14 @@ class TrinityMarketsApp {
           title: "Real Wealth Check & Morning Market Card | TRINITY9",
           description: "Measure your salary, raise, or portfolio in Gold, USD, NIFTY 50, S&P 500 & Bitcoin and download your daily Morning Market Card.",
           canonicalUrl: "https://www.trinity9.online/wealth.html"
+        });
+      } else if (hash === 'fx' || hash.startsWith('fx')) {
+        this.showView('viewFx');
+        this.renderFxView();
+        this.updateSEO({
+          title: "Global FX & Hidden Bank-Fee Checker | TRINITY9",
+          description: "Compare your bank or card exchange-rate quote against live mid-market spot across 20+ currencies and get a Treasury spread negotiation script.",
+          canonicalUrl: "https://www.trinity9.online/fx.html"
         });
       } else if (hash === 'research' || hash.startsWith('research')) {
         this.showView('viewResearch');
@@ -6433,6 +6442,10 @@ ${lt.flowNarrative ? `**Today's Global Market Context**: ${lt.flowNarrative}\n` 
       if (wealthEl && !wealthEl.classList.contains('hidden')) {
         this.renderWealthView(true);
       }
+      const fxEl = document.getElementById('viewFx');
+      if (fxEl && !fxEl.classList.contains('hidden')) {
+        this.renderFxView(true);
+      }
       const termEl = document.getElementById('viewTerminal');
       if (termEl && !termEl.classList.contains('hidden') && this.state.aiTerminalQuery) {
         this.updateAITerminalResults(this.state.aiTerminalQuery);
@@ -6491,6 +6504,19 @@ ${lt.flowNarrative ? `**Today's Global Market Context**: ${lt.flowNarrative}\n` 
       this.loadLiveDashboardTelemetry(false);
     }
     renderWealthAndMorningView(container, data || {}, {
+      showToast: (msg) => this.showToast?.(msg)
+    });
+  }
+
+  renderFxView(skipFetch = false) {
+    const container = document.getElementById('fxPageContainer');
+    if (!container) return;
+    const data = this.state.liveTelemetry;
+    const isStale = !data?.updatedAt || !data?.wealthBenchmarks?.current?.fxPerUsd || (Date.now() - new Date(data.updatedAt).getTime() > 300_000);
+    if (!skipFetch && (!data || isStale)) {
+      this.loadLiveDashboardTelemetry(false);
+    }
+    renderFxCheckerView(container, data || {}, {
       showToast: (msg) => this.showToast?.(msg)
     });
   }

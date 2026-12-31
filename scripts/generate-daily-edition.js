@@ -2293,6 +2293,7 @@ export function generateSeoFiles(articles, desks = DESKS, newArticles = articles
     { loc: `${baseUrl}/sensex.html`, changefreq: 'hourly', priority: '0.95' },
     { loc: `${baseUrl}/quant.html`, changefreq: 'daily', priority: '0.9' },
     { loc: `${baseUrl}/wealth.html`, changefreq: 'daily', priority: '0.9' },
+    { loc: `${baseUrl}/fx.html`, changefreq: 'daily', priority: '0.9' },
     { loc: `${baseUrl}/flows.html`, changefreq: 'hourly', priority: '0.9' },
     { loc: `${baseUrl}/archive.html`, changefreq: 'hourly', priority: '0.8' },
     { loc: `${baseUrl}/about.html`, changefreq: 'monthly', priority: '0.6' },

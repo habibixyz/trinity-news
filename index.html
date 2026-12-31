@@ -90,8 +90,8 @@
   <!-- Main Stylesheet (root-absolute + automatic retry fallback) -->
 
 
-  <link id="trinityMainStylesheet" rel="stylesheet" href="/styles/main.css?v=39.7"
-    onerror="if(!this.dataset.retried){this.dataset.retried='1';this.href='/styles/main.css?v=39.7&amp;t='+Date.now();}">
+  <link id="trinityMainStylesheet" rel="stylesheet" href="/styles/main.css?v=40.1"
+    onerror="if(!this.dataset.retried){this.dataset.retried='1';this.href='/styles/main.css?v=40.1&amp;t='+Date.now();}">
   <link rel="icon" type="image/svg+xml" href="/assets/trinity9-mark.svg">
 
   <!-- Vercel Web Analytics -->
@@ -304,6 +304,16 @@
             <path class="ico-stroke" pathLength="100" d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
           </svg>
           <span>Real Wealth Check</span>
+          <span class="sidebar-link-badge green">NEW</span>
+        </a>
+        <a href="#/fx" class="sidebar-link" data-route="fx">
+          <svg class="anim-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="17 1 21 5 17 9" />
+            <path d="M3 11V9a4 4 0 0 1 4-4h14" />
+            <polyline points="7 23 3 19 7 15" />
+            <path d="M21 13v2a4 4 0 0 1-4 4H3" />
+          </svg>
+          <span>FX Fee Checker</span>
           <span class="sidebar-link-badge green">NEW</span>
         </a>
 
@@ -1030,6 +1040,11 @@
         <div class="wealth-page-container" id="wealthPageContainer"></div>
       </section>
 
+      <!-- PAGE VIEW 14c: Global FX & Hidden Bank-Fee Checker -->
+      <section id="viewFx" class="app-page-view hidden">
+        <div class="wealth-page-container" id="fxPageContainer"></div>
+      </section>
+
       <!-- PAGE VIEW 15: Research -->
       <section id="viewResearch" class="app-page-view hidden">
         <div class="research-page-container" id="researchPageContainer"></div>
@@ -1080,6 +1095,7 @@
           else if (h.indexOf('settings') === 0) targetId = 'viewSettings';
           else if (h.indexOf('data') === 0) targetId = 'viewData';
           else if (h.indexOf('wealth') === 0 || h.indexOf('pulse') === 0) targetId = 'viewWealth';
+          else if (h.indexOf('fx') === 0) targetId = 'viewFx';
           else if (h.indexOf('research') === 0) targetId = 'viewResearch';
           else if (h.indexOf('live') === 0) targetId = 'viewLive';
           else if (h.indexOf('calendar') === 0) targetId = 'viewCalendar';
@@ -1140,6 +1156,7 @@
             <li><a href="#/labs">Trinity9Labs Studio</a></li>
             <li><a href="/sensex.html">BSE SENSEX Live</a></li>
             <li><a href="#/wealth">Real Wealth Check</a></li>
+            <li><a href="/fx.html">FX Fee Checker</a></li>
             <li><a href="/quant.html">Risk &amp; Research</a></li>
             <li><a href="#/contact">Contact &amp; Corrections</a></li>
             <li><a href="#/privacy">Privacy Policy</a> &middot; <a href="/privacy.html#consent"

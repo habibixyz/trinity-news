@@ -14,6 +14,7 @@ import {
 import { detectMarketAnomalies } from './anomalyWatcher.js';
 import { resolveEditorialImage } from './editorialImages.js';
 import { computeRealWealth } from '../js/wealthCore.js';
+import { computeTransferCheck, computeCardSpendCheck } from '../js/fxCore.js';
 import mcpHandler, { getWellKnownAgentCard, getWellKnownMcpManifest, handleMcpJsonRpc } from '../api/mcp.js';
 import anomaliesHandler from '../api/anomalies.js';
 import quantHandler, { studentTTwoTailedPValue, computeQuantMetrics } from '../api/quant.js';
@@ -404,6 +405,28 @@ const leafImg = resolveEditorialImage('2027 Nissan Leaf Loses Base Model, Bringi
 assert(!leafImg.includes('1485827404703'), `Auto "Model" story must not receive robotics image: ${leafImg}`);
 const agImg = resolveEditorialImage('State AGs Target Frontier AI Giants With Century-Old Laws', 'ai-and-frontier-tech', new Set());
 assert(!agImg.includes('1485827404703'), `AI regulation/lawsuit story must not receive toy robot image: ${agImg}`);
+
+// Verify Global FX & Hidden Bank-Fee Checker calculations & SEO registration
+const fxSample = computeTransferCheck({
+  amount: 3000,
+  fromCode: 'USD',
+  toCode: 'INR',
+  inputMode: 'rate',
+  quotedRate: 90.2,
+  upfrontFee: 25,
+  fxPerUsd: { USD: 1, INR: 93.67, EUR: 0.94 }
+});
+assert(fxSample.valid && Math.abs(fxSample.midMarketReceive - 281010) < 0.01 && Math.abs(fxSample.actualReceive - 268345) < 0.01 && fxSample.hiddenCostTo > 12000 && Math.abs((fxSample.rateSpreadTo + fxSample.wireFeeTo) - fxSample.hiddenCostTo) < 0.05, 'computeTransferCheck must reveal exact hidden FX spread + upfront fee split');
+const fxSameErr = computeTransferCheck({ amount: 1000, fromCode: 'USD', toCode: 'USD', inputMode: 'rate', quotedRate: 1, fxPerUsd: { USD: 1 } });
+assert(!fxSameErr.valid, 'computeTransferCheck must reject identical from/to currency');
+const fxFeeErr = computeTransferCheck({ amount: 20, fromCode: 'USD', toCode: 'INR', inputMode: 'rate', quotedRate: 90, upfrontFee: 25, fxPerUsd: { USD: 1, INR: 93.67 } });
+assert(!fxFeeErr.valid, 'computeTransferCheck must reject upfront fee >= transfer amount');
+const fxZeroRate = computeTransferCheck({ amount: 1000, fromCode: 'USD', toCode: 'INR', inputMode: 'rate', quotedRate: 0, upfrontFee: 0, fxPerUsd: { USD: 1, INR: 93.67 } });
+assert(!fxZeroRate.valid, 'computeTransferCheck must reject zero offered rate in rate mode');
+const cardSample = computeCardSpendCheck({ spendAmount: 1000, currencyCode: 'USD', cardFeePct: 3.5, spendCadence: 'monthly', fxPerUsd: { USD: 1 } });
+assert(cardSample.valid && Math.abs(cardSample.annualFeeLoss - 420) < 0.01, 'computeCardSpendCheck must compute annual foreign card markup accurately');
+const fxHtml = fs.readFileSync(path.join(ROOT, 'fx.html'), 'utf8');
+assert(fxHtml.includes('rel="canonical" href="https://www.trinity9.online/fx.html"') && sitemapXml.includes('https://www.trinity9.online/fx.html'), 'fx.html canonical & sitemap.xml registration must stay intact');
 
 console.log('✓ Claim-grounding, Chief-Editor, Legal-Safety, Memory, Quota-Cap & MCP checks passed');
 console.log('\n🎉 ALL TRINITY9 CHECKS PASSED CLEANLY!');
