@@ -1,5 +1,12 @@
 [
   {
+    "title": "Abbott Shares Rally Following CMS Decision on 2027 Cologuard Reimbursement",
+    "desk": "stocks-and-equities",
+    "reason": "Chief Editor AI pass held story (The draft attributes Cologuard Plus to Abbott Laboratories (NYSE:ABT), whereas Cologuard is actually a product of Exact Sciences, representing a severe factual error in the source telemetry and draft.)",
+    "sourceUrl": "https://www.msn.com/en-us/money/general/abbott-stock-jumps-after-2027-cologuard-reimbursement-boost/ar-AA2kCNpP",
+    "heldAt": "2026-12-31T13:37:15.555Z"
+  },
+  {
     "title": "Veea Inc. Files New 8-K Regulatory Update with SEC",
     "desk": "stocks-and-equities",
     "reason": "Chief Editor AI pass held story (The raw 8-K filing wire lacks explicit broker notes, valuation multiples, and ticker contexts required by the stocks-and-equities desk standard, making it impossible to produce a compliant equity brief.)",
@@ -341,12 +348,5 @@
     "reason": "Chief Editor AI pass held story (The source material is an opinion-based Ars Technica review lacking enterprise adoption metrics, named institutional entities, or disclosed deal figures required by our AI & Frontier Tech desk standards.)",
     "sourceUrl": "https://arstechnica.com/gadgets/2026/12/what-2026-taught-me-about-doing-more-with-less/",
     "heldAt": "2026-12-25T12:46:07.193Z"
-  },
-  {
-    "title": "Indo-Finnish Firm Softa Targets Instagram With 70% Creator Payouts & ₹150 Cr Data Centre",
-    "desk": "indian-markets",
-    "reason": "Chief Editor AI pass held story (Draft lacks mandatory TRINITY9 desk anchoring to BSE/NSE moves, RBI/SEBI policy, or FII/DII flows against the provided market snapshot.)",
-    "sourceUrl": "https://www.livemint.com/companies/news/indofinnish-firm-takes-on-instagram-with-70-creator-revenue-share-privacy-focused-150-crore-data-centre-plans-11798200022651.html",
-    "heldAt": "2026-12-25T12:46:16.536Z"
   }
 ]

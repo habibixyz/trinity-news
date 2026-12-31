@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-31T04:11:33.496Z",
-  "totalCycles": 46,
+  "updatedAt": "2026-12-31T13:37:56.890Z",
+  "totalCycles": 47,
   "globalLessons": [
     "Verify market cap, public listing status, and temporal filings against raw facts to prevent speculative valuation hallucinations.",
     "Every draft must integrate exact ticker symbols, named institutional entities, and verified figures matching source telemetry.",
@@ -44,12 +44,12 @@
   },
   "deskStats": {
     "trending": {
-      "approved": 62,
+      "approved": 64,
       "revised": 6,
       "held": 16,
-      "scoreSamples": 82,
+      "scoreSamples": 84,
       "avgFactual": 9.65,
-      "avgValueAdd": 9.01,
+      "avgValueAdd": 9.02,
       "avgClarity": 9.65,
       "recentHoldReasons": [
         "Held for 20+ word verbatim source copy (copyright safety)",
@@ -61,13 +61,13 @@
       ]
     },
     "ai-and-frontier-tech": {
-      "approved": 52,
+      "approved": 53,
       "revised": 9,
       "held": 22,
-      "scoreSamples": 81,
-      "avgFactual": 8.72,
-      "avgValueAdd": 7.72,
-      "avgClarity": 8.8,
+      "scoreSamples": 82,
+      "avgFactual": 8.74,
+      "avgValueAdd": 7.74,
+      "avgClarity": 8.81,
       "recentHoldReasons": [
         "Chief Editor AI pass held story (The source text is an editorial year-end retrospective round-up rather than a breaking enterprise news even",
         "Chief Editor AI pass held story (The source wire text lacks exact dates, years, and specific ticker symbols, yet the draft fabricates a spec",
@@ -80,18 +80,18 @@
     "stocks-and-equities": {
       "approved": 16,
       "revised": 5,
-      "held": 38,
-      "scoreSamples": 56,
-      "avgFactual": 7.38,
-      "avgValueAdd": 5.71,
-      "avgClarity": 7.25,
+      "held": 39,
+      "scoreSamples": 57,
+      "avgFactual": 7.3,
+      "avgValueAdd": 5.68,
+      "avgClarity": 7.21,
       "recentHoldReasons": [
+        "Chief Editor AI pass held story (The draft attributes Cologuard Plus to Abbott Laboratories (NYSE:ABT), whereas Cologuard is actually a prod",
         "Chief Editor AI pass held story (The raw 8-K filing wire lacks explicit broker notes, valuation multiples, and ticker contexts required by t",
         "Chief Editor AI pass held story (The draft violates multiple newsroom lessons by fabricating a future date (December 30, 2026) not present i",
         "Chief Editor AI pass held story (The draft violates core desk standards by lacking explicit ticker symbols (e.g., MU) and specific brokerage",
         "Chief Editor AI pass held story (The draft violates multiple newsroom mandates: it lacks explicit broker notes, valuation multiples, verifie",
-        "Chief Editor AI pass held story (The source telemetry lacks mandatory broker notes, exact valuation multiples, and specific equity tickers b",
-        "Claim figure(s) lack local entity-matched support in source/telemetry: 0.16%"
+        "Chief Editor AI pass held story (The source telemetry lacks mandatory broker notes, exact valuation multiples, and specific equity tickers b"
       ]
     },
     "macro-and-banking": {
@@ -108,13 +108,13 @@
       ]
     },
     "indian-markets": {
-      "approved": 48,
-      "revised": 10,
+      "approved": 49,
+      "revised": 11,
       "held": 25,
-      "scoreSamples": 75,
+      "scoreSamples": 77,
       "avgFactual": 9.5,
-      "avgValueAdd": 8.26,
-      "avgClarity": 9.34,
+      "avgValueAdd": 8.27,
+      "avgClarity": 9.35,
       "recentHoldReasons": [
         "Claim figure(s) lack local entity-matched support in source/telemetry: ₹23000",
         "Claim figure(s) lack local entity-matched support in source/telemetry: ₹23000, 6.0870%, 6.7087%",
@@ -125,12 +125,12 @@
       ]
     },
     "crypto-and-digital-assets": {
-      "approved": 56,
+      "approved": 58,
       "revised": 2,
       "held": 3,
-      "scoreSamples": 44,
+      "scoreSamples": 46,
       "avgFactual": 9.9,
-      "avgValueAdd": 9.28,
+      "avgValueAdd": 9.26,
       "avgClarity": 9.88,
       "recentHoldReasons": [
         "Thin body (247 words < 250 minimum)",
@@ -139,13 +139,13 @@
       ]
     },
     "energy-and-commodities": {
-      "approved": 5,
+      "approved": 6,
       "revised": 0,
       "held": 2,
-      "scoreSamples": 7,
-      "avgFactual": 8.43,
-      "avgValueAdd": 8.14,
-      "avgClarity": 8.86,
+      "scoreSamples": 8,
+      "avgFactual": 8.63,
+      "avgValueAdd": 8.37,
+      "avgClarity": 9,
       "recentHoldReasons": [
         "Chief Editor AI pass held story (The AI draft hallucinated a specific future date (December 30, 2026) which violates the strict rule against",
         "Chief Editor AI pass held story (The source text provided is corrupted with HTML boilerplate and CSS code, leaving virtually no substantive "
@@ -296,22 +296,22 @@
   },
   "sourceStats": {
     "livemint.com": {
-      "approved": 104,
-      "revised": 15,
+      "approved": 106,
+      "revised": 16,
       "held": 33,
-      "lastSeenAt": "2026-12-31T04:11:24.899Z"
+      "lastSeenAt": "2026-12-31T13:37:56.890Z"
     },
     "techcrunch.com": {
-      "approved": 43,
+      "approved": 44,
       "revised": 6,
       "held": 16,
-      "lastSeenAt": "2026-12-31T04:11:24.899Z"
+      "lastSeenAt": "2026-12-31T13:37:56.890Z"
     },
     "cointelegraph.com": {
-      "approved": 45,
+      "approved": 47,
       "revised": 2,
       "held": 3,
-      "lastSeenAt": "2026-12-31T04:11:24.899Z"
+      "lastSeenAt": "2026-12-31T13:37:56.890Z"
     },
     "news18.com": {
       "approved": 32,
@@ -328,8 +328,8 @@
     "msn.com": {
       "approved": 3,
       "revised": 1,
-      "held": 16,
-      "lastSeenAt": "2026-12-29T22:58:24.810Z"
+      "held": 17,
+      "lastSeenAt": "2026-12-31T13:37:56.890Z"
     },
     "bbc.co.uk": {
       "approved": 9,
@@ -367,17 +367,17 @@
       "held": 8,
       "lastSeenAt": "2026-12-31T04:11:24.899Z"
     },
+    "rbi.org.in": {
+      "approved": 5,
+      "revised": 0,
+      "held": 4,
+      "lastSeenAt": "2026-12-31T13:37:56.890Z"
+    },
     "federalreserve.gov": {
       "approved": 5,
       "revised": 2,
       "held": 1,
       "lastSeenAt": "2026-12-29T22:58:24.810Z"
-    },
-    "rbi.org.in": {
-      "approved": 4,
-      "revised": 0,
-      "held": 4,
-      "lastSeenAt": "2026-12-30T13:22:14.568Z"
     },
     "ecb.europa.eu": {
       "approved": 2,
@@ -540,9 +540,21 @@
       "revised": 0,
       "held": 1,
       "lastSeenAt": "2026-12-31T04:11:24.899Z"
+    },
+    "fxempire.com": {
+      "approved": 1,
+      "revised": 0,
+      "held": 0,
+      "lastSeenAt": "2026-12-31T13:37:56.890Z"
     }
   },
   "recentRuns": [
+    {
+      "at": "2026-12-31T13:37:56.890Z",
+      "published": 8,
+      "revised": 1,
+      "held": 1
+    },
     {
       "at": "2026-12-31T04:11:24.900Z",
       "published": 15,
@@ -716,12 +728,6 @@
       "published": 4,
       "revised": 2,
       "held": 1
-    },
-    {
-      "at": "2026-12-21T03:00:21.492Z",
-      "published": 8,
-      "revised": 1,
-      "held": 8
     }
   ]
 }
