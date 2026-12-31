@@ -1,32 +1,45 @@
 {
-  "updatedAt": "2026-12-31T13:36:47.916Z",
-  "count": 2,
+  "updatedAt": "2026-12-31T22:54:47.706Z",
+  "count": 3,
   "anomalies": [
+    {
+      "symbol": "ANT",
+      "name": "Anthropic, PBC",
+      "assetClass": "Equity",
+      "deskSlug": "stocks-and-equities",
+      "direction": "DROP",
+      "changePct": -5.65,
+      "changeFormatted": "-5.65%",
+      "priceFormatted": "$144.7",
+      "severity": "MODERATE",
+      "note": "Anthropic, PBC (NASDAQ) moved -5.65%",
+      "detectedAt": "2026-12-31T22:54:47.706Z"
+    },
     {
       "symbol": "WTI",
       "name": "WTI Crude Oil",
       "assetClass": "Commodity",
       "deskSlug": "energy-and-commodities",
       "direction": "SURGE",
-      "changePct": 5.7,
-      "changeFormatted": "+5.70%",
-      "priceFormatted": "$80.71",
+      "changePct": 5.61,
+      "changeFormatted": "+5.61%",
+      "priceFormatted": "$80.64",
       "severity": "HIGH",
-      "note": "WTI Crude Oil moved +5.70%",
-      "detectedAt": "2026-12-31T13:36:47.916Z"
+      "note": "WTI Crude Oil moved +5.61%",
+      "detectedAt": "2026-12-31T22:54:47.706Z"
     },
     {
-      "symbol": "ABT",
-      "name": "Abbott Laboratories",
-      "assetClass": "Equity",
-      "deskSlug": "stocks-and-equities",
+      "symbol": "GOLD",
+      "name": "Spot / COMEX Gold",
+      "assetClass": "Commodity",
+      "deskSlug": "energy-and-commodities",
       "direction": "SURGE",
-      "changePct": 4.17,
-      "changeFormatted": "+4.17%",
-      "priceFormatted": "$111.44",
+      "changePct": 1.56,
+      "changeFormatted": "+1.56%",
+      "priceFormatted": "$3,588.9",
       "severity": "MODERATE",
-      "note": "Abbott Laboratories (NYSE) moved +4.17%",
-      "detectedAt": "2026-12-31T13:36:47.916Z"
+      "note": "Spot / COMEX Gold moved +1.56%",
+      "detectedAt": "2026-12-31T22:54:47.706Z"
     }
   ]
 }

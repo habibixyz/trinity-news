@@ -1,5 +1,33 @@
 [
   {
+    "title": "Wall Street Targets 2027 S&P 500 Gains Despite AI Spending Concerns",
+    "desk": "stocks-and-equities",
+    "reason": "Chief Editor AI pass held story (The draft violates our strict newsroom lessons by lacking specific broker names, exact ticker symbols (beyond the broad index), and specific valuation multiples for individual equities mentioned in the source telemetry.)",
+    "sourceUrl": "https://www.msn.com/en-us/news/other/wall-street-bets-on-a-strong-2027-despite-cracks-in-the-ai-boom/ar-AA2kHiNV",
+    "heldAt": "2026-12-31T22:55:42.992Z"
+  },
+  {
+    "title": "Cybersecurity Breaches Strain Global Systems Amid AI Threats",
+    "desk": "private-equity-and-vc",
+    "reason": "Chief Editor AI pass held story (This is a general tech/cybersecurity retrospective article, but the desk standard for Private Equity & VC strictly mandates named funds, deal stages, and transactional telemetry. The source text lacks any PE/VC deal data, making it unsuitable for this desk.)",
+    "sourceUrl": "https://techcrunch.com/2026/12/30/the-worst-hacks-breaches-and-cyberattacks-of-2026/",
+    "heldAt": "2026-12-31T22:56:22.022Z"
+  },
+  {
+    "title": "Trump Confirms Briefing on Alleged Cuban Drone Threat to Mar-a-Lago",
+    "desk": "global-trade",
+    "reason": "Chief Editor AI pass held story (The source text is entirely unrelated to the Global Trade & Geopolitics desk mandate, lacking any required supply-chain, tariff, trade balance, or bilateral trade agreement metrics.)",
+    "sourceUrl": "https://www.ynetnews.com/article/h1c1pnvg7l",
+    "heldAt": "2026-12-31T22:56:27.882Z"
+  },
+  {
+    "title": "Retirees Fear 401(k)s Running Dry, But Do We Treat Paychecks as Infinite?",
+    "desk": "banking-and-fintech",
+    "reason": "Chief Editor AI pass held story (The source material is extremely thin, consisting of only a single quote and a market snapshot, forcing the draft to rely on generalized commentary and superficial extrapolation.)",
+    "sourceUrl": "https://www.marketwatch.com/story/we-fear-our-401-k-will-run-out-so-why-do-we-treat-our-paychecks-as-infinite-77c7751f?mod=mw_rss_topstories",
+    "heldAt": "2026-12-31T22:56:34.300Z"
+  },
+  {
     "title": "Abbott Shares Rally Following CMS Decision on 2027 Cologuard Reimbursement",
     "desk": "stocks-and-equities",
     "reason": "Chief Editor AI pass held story (The draft attributes Cologuard Plus to Abbott Laboratories (NYSE:ABT), whereas Cologuard is actually a product of Exact Sciences, representing a severe factual error in the source telemetry and draft.)",
@@ -320,33 +348,5 @@
     "reason": "Claim figure(s) lack local entity-matched support in source/telemetry: ₹1855.15, ₹2211.2",
     "sourceUrl": "https://www.livemint.com/companies/toyota-sets-2027-production-target-at-10-million-cars-11798255154733.html",
     "heldAt": "2026-12-26T03:40:15.291Z"
-  },
-  {
-    "title": "Jensen Huang, Nvidia, and the Risks of the Silicon Valley Founder Myth",
-    "desk": "ai-and-frontier-tech",
-    "reason": "Chief Editor AI pass held story (The source text is a fragmented, truncated web crawl containing nonsensical AI-generated hallucinations (such as Jensen Huang resigning and returning, which never happened in reality). Publishing this would severely violate our core editorial standard for factual verification.)",
-    "sourceUrl": "https://www.theverge.com/ai-artificial-intelligence/1057707/jensen-huang-founder-myth",
-    "heldAt": "2026-12-25T22:16:10.602Z"
-  },
-  {
-    "title": "Rare Market Signal Points to Big Moves Ahead by 2027",
-    "desk": "stocks-and-equities",
-    "reason": "Chief Editor AI pass held story (The draft violates core newsroom mandates requiring explicit broker notes, ticker symbols, valuation multiples, and upcoming catalysts for equity coverage, relying instead on vague source material.)",
-    "sourceUrl": "https://www.msn.com/en-us/news/other/the-stock-market-just-flashed-a-rare-signal-you-probably-missed-history-says-a-big-move-is-coming-in-2027/ar-AA2kbQrm",
-    "heldAt": "2026-12-25T22:16:21.325Z"
-  },
-  {
-    "title": "UAE Backers Unwind $500M Stake in Trump Family Crypto Firm",
-    "desk": "indian-markets",
-    "reason": "Chief Editor AI pass held story (The draft violates desk standards for the Indian Markets & Dalal St desk by failing to anchor an international transaction to BSE/NSE moves, RBI/SEBI policy, FII/DII flows, or verified domestic corporate impacts.)",
-    "sourceUrl": "https://www.livemint.com/companies/news/why-is-uae-spy-sheikh-giving-up-49-per-cent-stake-in-trumps-proposed-crypto-bank-heres-what-changed-11798213902914.html",
-    "heldAt": "2026-12-25T22:16:43.212Z"
-  },
-  {
-    "title": "Hardware Saturation: Why 2026 Proved 'Good Enough' Tech Beats High-End Upgrades",
-    "desk": "ai-and-frontier-tech",
-    "reason": "Chief Editor AI pass held story (The source material is an opinion-based Ars Technica review lacking enterprise adoption metrics, named institutional entities, or disclosed deal figures required by our AI & Frontier Tech desk standards.)",
-    "sourceUrl": "https://arstechnica.com/gadgets/2026/12/what-2026-taught-me-about-doing-more-with-less/",
-    "heldAt": "2026-12-25T12:46:07.193Z"
   }
 ]
