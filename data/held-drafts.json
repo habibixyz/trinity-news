@@ -1,5 +1,26 @@
 [
   {
+    "title": "Veea Inc. Files New 8-K Regulatory Update with SEC",
+    "desk": "stocks-and-equities",
+    "reason": "Chief Editor AI pass held story (The raw 8-K filing wire lacks explicit broker notes, valuation multiples, and ticker contexts required by the stocks-and-equities desk standard, making it impossible to produce a compliant equity brief.)",
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1840317/000121390026134145/0001213900-26-134145-index.htm",
+    "heldAt": "2026-12-31T04:07:47.132Z"
+  },
+  {
+    "title": "A 66-Year-Old Retires With $500: The Harsh Reality of the Modern Financial Safety Net",
+    "desk": "banking-and-fintech",
+    "reason": "Chief Editor AI pass held story (The AI-generated draft violated the negative constraint against extrapolating dates by hallucinating 'Thursday, December 31, 2026', which is absent from the raw wire text.)",
+    "sourceUrl": "https://www.marketwatch.com/story/i-have-no-financial-safety-net-im-66-rely-on-social-security-and-have-500-in-savings-what-politician-speaks-for-me-be2126cb?mod=mw_rss_topstories",
+    "heldAt": "2026-12-31T04:09:38.391Z"
+  },
+  {
+    "title": "Bangladesh Bank Cuts Rates While Global Peers Tighten Policy",
+    "desk": "policy-and-ratecuts",
+    "reason": "Chief Editor AI pass held story (The draft hallucinated future dates (2027) not supported by the raw wire text, violating strict editorial rules against timeline extrapolation.)",
+    "sourceUrl": "https://en.prothomalo.com/opinion/op-ed/zu0r1fxg61",
+    "heldAt": "2026-12-31T04:09:59.595Z"
+  },
+  {
     "title": "Gold Wavers as Traders Eye Fed Minutes Amid Geopolitical Tensions",
     "desk": "trending",
     "reason": "Held for 20+ word verbatim source copy (copyright safety)",
@@ -327,26 +348,5 @@
     "reason": "Chief Editor AI pass held story (Draft lacks mandatory TRINITY9 desk anchoring to BSE/NSE moves, RBI/SEBI policy, or FII/DII flows against the provided market snapshot.)",
     "sourceUrl": "https://www.livemint.com/companies/news/indofinnish-firm-takes-on-instagram-with-70-creator-revenue-share-privacy-focused-150-crore-data-centre-plans-11798200022651.html",
     "heldAt": "2026-12-25T12:46:16.536Z"
-  },
-  {
-    "title": "Bitcoin Hits $50K on Christmas Day in Thin Holiday Trading",
-    "desk": "crypto-and-digital-assets",
-    "reason": "Claim figure(s) lack local entity-matched support in source/telemetry: $50000",
-    "sourceUrl": "https://cointelegraph.com/markets/bitcoin-taps-50k-first-time-two-weeks-btc-price-santa-rally-holds?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-    "heldAt": "2026-12-25T12:46:25.263Z"
-  },
-  {
-    "title": "US Rare Earth Stocks Surge: MP Materials & Energy Fuels Gain Amid Trade Shifts",
-    "desk": "trending",
-    "reason": "Claim figure(s) lack local entity-matched support in source/telemetry: 0.71%",
-    "sourceUrl": "https://www.livemint.com/market/stock-market-news/us-markets-today-usa-rare-earth-to-mp-materials-why-rare-earth-stocks-are-rising-amid-santa-rally-explained-11798164545491.html",
-    "heldAt": "2026-12-25T03:42:25.466Z"
-  },
-  {
-    "title": "S&P 500 Projected to See Strong Earnings Growth by 2027",
-    "desk": "stocks-and-equities",
-    "reason": "Chief Editor AI pass held story (The draft violates strict newsroom mandates requiring explicit broker names, ticker contexts, and valuation multiples for equity coverage, relying instead on generalized macro projections.)",
-    "sourceUrl": "https://www.msn.com/en-us/news/other/analysts-expect-strong-s-p-500-earnings-growth-in-2027-what-does-that-mean-for-investors/ar-AA2kcAeT",
-    "heldAt": "2026-12-25T03:42:38.857Z"
   }
 ]

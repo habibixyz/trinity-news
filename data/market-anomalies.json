@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-30T23:02:24.830Z",
-  "count": 1,
+  "updatedAt": "2026-12-31T04:06:42.685Z",
+  "count": 2,
   "anomalies": [
     {
       "symbol": "ABT",
@@ -13,7 +13,20 @@
       "priceFormatted": "$111.44",
       "severity": "MODERATE",
       "note": "Abbott Laboratories (NYSE) moved +4.17%",
-      "detectedAt": "2026-12-30T23:02:24.830Z"
+      "detectedAt": "2026-12-31T04:06:42.685Z"
+    },
+    {
+      "symbol": "WTI",
+      "name": "WTI Crude Oil",
+      "assetClass": "Commodity",
+      "deskSlug": "energy-and-commodities",
+      "direction": "SURGE",
+      "changePct": 3.3,
+      "changeFormatted": "+3.30%",
+      "priceFormatted": "$78.88",
+      "severity": "MODERATE",
+      "note": "WTI Crude Oil moved +3.30%",
+      "detectedAt": "2026-12-31T04:06:42.685Z"
     }
   ]
 }
