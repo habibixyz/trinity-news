@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-31T04:11:33.561Z",
+  "generatedAt": "2026-12-31T12:52:41.913Z",
   "formattedDate": "Thursday, December 31, 2026",
   "articleCount": 1000,
-  "newArticlesAdded": 15,
-  "trendingCount": 634,
+  "newArticlesAdded": 13,
+  "trendingCount": 638,
   "desks": [
     {
       "desk": "Trending & Market Movers",
@@ -11,7 +11,7 @@
     },
     {
       "desk": "AI & Frontier Tech",
-      "count": 2
+      "count": 1
     },
     {
       "desk": "Stocks & Equities",
@@ -23,15 +23,15 @@
     },
     {
       "desk": "Indian Markets & Dalal St",
-      "count": 2
+      "count": 1
     },
     {
       "desk": "Crypto & Digital Assets",
-      "count": 2
+      "count": 1
     },
     {
       "desk": "Energy & Critical Commodities",
-      "count": 1
+      "count": 0
     },
     {
       "desk": "Private Equity & VC",
@@ -51,7 +51,7 @@
     },
     {
       "desk": "Policy & Rate Cuts",
-      "count": 0
+      "count": 1
     },
     {
       "desk": "India News",
@@ -67,7 +67,7 @@
     },
     {
       "desk": "Auto & Mobility",
-      "count": 0
+      "count": 1
     },
     {
       "desk": "Education & Careers",
@@ -75,10 +75,10 @@
     }
   ],
   "geminiTrace": {
-    "callsUsed": 44,
+    "callsUsed": 36,
     "maxCallsCap": 65,
-    "successes": 37,
-    "quotaHits": 3,
+    "successes": 35,
+    "quotaHits": 0,
     "skippedByCap": 0,
     "hardQuotaStop": false
   },

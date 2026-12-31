@@ -1408,6 +1408,21 @@ export const UPCOMING_FINANCIAL_EVENTS = [
 export const EDITORIAL_OPINIONS = [
   {
     id: "op-1",
+    slug: "your-bank-said-zero-fee-so-where-did-the-money-go",
+    articleSlug: "your-bank-said-zero-fee-so-where-did-the-money-go",
+    author: "Tanvir Khan",
+    role: "Founder, TRINITY9 · Dec 31, 2026",
+    avatar: "/assets/tanvir-khan.jpg",
+    title: "Your Bank Said “Zero Transfer Fee.” So Where Did the Money Go?",
+    snippet: "Banks and payment apps advertise $0 commission while quietly taking 2.5%–4.5% inside a worse exchange rate. Here is why I built a free Hidden Bank-Fee Checker.",
+    thesis: `
+      <p class="lead-para">Almost every bank app tells you the same comforting thing before you hit send: "Zero transfer fee." Yet when the money lands, thousands of rupees or hundreds of dollars have quietly disappeared.</p>
+      <p>The trick is simple: they don't take it on the fee line—they bake a 2.5% to 4.5% cut inside the exchange rate itself compared to today's live rate (like USD/INR near ₹93.46).</p>
+      <p>I built TRINITY9's free Hidden Bank-Fee Checker so anyone can paste their bank quote and immediately see the real cut—plus get a plain message to ask their bank manager for a lower rate.</p>
+    `
+  },
+  {
+    id: "op-2",
     slug: "capital-is-moving-but-where-is-confidence-going",
     articleSlug: "capital-is-moving-but-where-is-confidence-going",
     author: "Tanvir Khan",
@@ -1422,7 +1437,7 @@ export const EDITORIAL_OPINIONS = [
     `
   },
   {
-    id: "op-2",
+    id: "op-3",
     slug: "five-percent-treasuries-vs-86-crude-rates-and-oil",
     author: "TRINITY9 Macro & Rates Desk",
     role: "Global Yields, FX & Energy Flows · Dec 30, 2026",
@@ -1434,21 +1449,6 @@ export const EDITORIAL_OPINIONS = [
       <p>On December 30, the benchmark <strong>US 10-year Treasury yield (^TNX) reached 5.064%</strong> (up from 5.036%), keeping hurdle rates high for long-duration and speculative risk assets worldwide. Normally, 5%+ US yields combined with USD/INR near <strong>₹93.62</strong> would pressure emerging-market equities indiscriminately.</p>
       <p>What changed the math for Dalal Street is crude: <strong>Brent futures (BZ=F) fell ~3.6% from $89.37 to $86.12 per barrel</strong>. For an oil-importing economy like India, every sustained $3 drop in crude relieves import-bill pressure and widens input margins across transport, chemicals, and industrial names—explaining why SENSEX (+0.62% to 82,687.51) and NIFTY 50 (+0.37% to 25,367.85) found buyers despite elevated global yields.</p>
       <p><em>Sources checked Dec 30, 2026: Yahoo Finance (^TNX, BZ=F, ^BSESN, ^NSEI, INR=X). Informational analysis only, not investment advice.</em></p>
-    `
-  },
-  {
-    id: "op-3",
-    slug: "extreme-fear-10-vs-278b-sidelined-stablecoins",
-    author: "TRINITY9 Digital Liquidity Desk",
-    role: "On-Chain Flows & Sentiment · Dec 30, 2026",
-    avatar: "/assets/trinity9-mark.svg",
-    title: "Extreme Fear at 10/100, Yet $278.68B Stays Parked in Stablecoins",
-    snippet: "Crypto sentiment hit 10/100 with Bitcoin near $48,364 — yet DefiLlama tracks $278.68B still circulating in USD stablecoins. Traders moved to on-chain cash rather than exiting.",
-    thesis: `
-      <p class="lead-para">Headline sentiment indicators and on-chain dollar balances rarely stay this far apart for long.</p>
-      <p>On December 30, the <strong>Alternative.me Crypto Fear &amp; Greed Index printed 10 out of 100</strong>—deep inside Extreme Fear—with Bitcoin trading quietly around <strong>$48,364.42</strong> against a 5%+ risk-free US Treasury yield.</p>
-      <p>If capital were genuinely liquidating out of digital rails back into traditional bank wires, total tokenized dollar supply would be contracting sharply. Instead, direct <strong>DefiLlama data shows $278.68 billion in USD-pegged stablecoins</strong> remaining on-chain. That divergence tells a simpler story: participants hedged down into digital dollars to wait out macro uncertainty rather than abandoning the asset class.</p>
-      <p><em>Sources checked Dec 30, 2026: Alternative.me F&amp;G API, DefiLlama Stablecoin Charts, Yahoo Finance (BTC-USD). Informational analysis only, not investment advice.</em></p>
     `
   }
 ];

@@ -2920,6 +2920,9 @@ class TrinityMarketsApp {
     const isCryptoDesk = article.categorySlug === 'crypto-and-digital-assets';
     const isTaxOrFinanceDesk = ['macro-and-banking', 'stocks-and-equities', 'indian-markets'].includes(article.categorySlug);
     const text = `${article.title || ''} ${article.subtitle || ''}`;
+    if (article.hideTradingPartners || /\b(hidden bank-fee|transfer fee|zero transfer fee|exchange rate markup|remittance)\b/i.test(text)) {
+      return '';
+    }
     const mentionsCrypto = /\b(bitcoin|btc|ethereum|eth|solana|sol|crypto|wallet|self-custody|blockchain|ledger|coinbase|binance)\b/i.test(text);
     const mentionsTax = /\b(tax|irs|capital gains|filing|audit|compliance|accounting|report)\b/i.test(text);
 

@@ -2046,6 +2046,9 @@ function buildStaticPartnerHtml(a) {
   if (!a) return '';
   const slugSlug = a.categorySlug || '';
   const text = `${a.title || ''} ${a.subtitle || ''}`;
+  if (a.hideTradingPartners || /\b(hidden bank-fee|transfer fee|zero transfer fee|exchange rate markup|remittance)\b/i.test(text)) {
+    return '';
+  }
   const isCryptoDesk = slugSlug === 'crypto-and-digital-assets';
   const isTaxOrFinanceDesk = ['macro-and-banking', 'stocks-and-equities', 'indian-markets'].includes(slugSlug);
   const mentionsCrypto = /\b(bitcoin|btc|ethereum|eth|solana|sol|crypto|wallet|self-custody|blockchain|ledger|coinbase|binance)\b/i.test(text);
@@ -2175,6 +2178,7 @@ export function generateSeoFiles(articles, desks = DESKS, newArticles = articles
       </ul>
       <div style="margin-top:1rem;font-family:var(--font-mono);font-size:0.74rem;display:flex;gap:1rem;flex-wrap:wrap;">
         <a href="/archive.html#${xmlEscape(catSlug)}" style="color:var(--text-primary,#f4f4f5);text-decoration:none;">Browse ${xmlEscape(a.category || 'All')} Archive &rarr;</a>
+        <a href="/fx.html" style="color:var(--text-secondary,#cbd5e1);text-decoration:none;">FX Fee Checker</a>
         <a href="/wealth.html" style="color:var(--text-secondary,#cbd5e1);text-decoration:none;">Real Wealth Check</a>
         <a href="/flows.html" style="color:var(--text-secondary,#cbd5e1);text-decoration:none;">World Money Flow</a>
       </div>
