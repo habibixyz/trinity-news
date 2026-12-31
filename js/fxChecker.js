@@ -11,7 +11,8 @@ import {
   getCrossRate,
   computeTransferCheck,
   computeCardSpendCheck,
-  getRecommendedFixes
+  getRecommendedFixes,
+  detectRegionalFxDefault
 } from './fxCore.js';
 
 const EXTRA_FX_CACHE_KEY = 'trinity_fx_extended_rates_v1';
@@ -130,19 +131,28 @@ export function renderFxCheckerView(container, telemetry = {}, helpers = {}) {
     : 'TRINITY9 Rate Snapshot';
   let extSourceText = '';
 
-  const initSpotUsdInr = getCrossRate(fxPerUsd, 'USD', 'INR') || 93.67;
+  let browserTz = '';
+  let browserLocale = '';
+  try {
+    if (typeof Intl !== 'undefined') browserTz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+    if (typeof navigator !== 'undefined') browserLocale = navigator.language || '';
+  } catch { }
+
+  const regionalDefault = detectRegionalFxDefault(browserTz, browserLocale);
+  const initSpot = getCrossRate(fxPerUsd, regionalDefault.fromCode, regionalDefault.toCode) || 1;
+  const initSampleRate = initSpot * (1 + (regionalDefault.rateOffsetPct / 100));
 
   const state = {
     tab: 'transfer',
-    fromCode: 'USD',
-    toCode: 'INR',
-    amount: 3000,
+    fromCode: regionalDefault.fromCode,
+    toCode: regionalDefault.toCode,
+    amount: regionalDefault.amount,
     inputMode: 'rate',
-    quotedRate: Number((initSpotUsdInr * 0.965).toFixed(2)),
-    quotedReceive: Math.round(3000 * initSpotUsdInr * 0.96),
-    upfrontFee: 25,
-    cardSpend: 1200,
-    cardCurrency: 'USD',
+    quotedRate: Number(initSampleRate >= 10 ? initSampleRate.toFixed(2) : initSampleRate.toFixed(4)),
+    quotedReceive: Math.round(Math.max(0, regionalDefault.amount - regionalDefault.upfrontFee) * initSampleRate),
+    upfrontFee: regionalDefault.upfrontFee,
+    cardSpend: regionalDefault.cardSpend,
+    cardCurrency: regionalDefault.cardCurrency,
     cardFeePct: 3.5,
     cardCadence: 'monthly'
   };

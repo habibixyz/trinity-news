@@ -283,3 +283,101 @@ export function getRecommendedFixes({ fromCode, toCode, sendUsd = 0, midMarketRe
 
   return fixes;
 }
+
+/**
+ * Pick a sensible initial FX corridor from browser timezone/locale without network calls or tracking.
+ */
+export function detectRegionalFxDefault(timeZone = '', locale = '') {
+  const tz = String(timeZone || '').trim();
+  const loc = String(locale || '').trim();
+
+  const regions = [
+    {
+      match: () => /^asia\/(kolkata|calcutta)/i.test(tz) || /-IN\b/i.test(loc),
+      fromCode: 'USD',
+      toCode: 'INR',
+      amount: 3000,
+      upfrontFee: 25,
+      rateOffsetPct: -3.5,
+      cardCurrency: 'USD',
+      cardSpend: 1200
+    },
+    {
+      match: () => /^asia\/dubai/i.test(tz) || /-AE\b/i.test(loc),
+      fromCode: 'AED',
+      toCode: 'USD',
+      amount: 10000,
+      upfrontFee: 25,
+      rateOffsetPct: -2.8,
+      cardCurrency: 'USD',
+      cardSpend: 1200
+    },
+    {
+      match: () => /^europe\/london/i.test(tz) || /-GB\b/i.test(loc),
+      fromCode: 'GBP',
+      toCode: 'EUR',
+      amount: 2500,
+      upfrontFee: 15,
+      rateOffsetPct: -3.2,
+      cardCurrency: 'EUR',
+      cardSpend: 1200
+    },
+    {
+      match: () => /^asia\/singapore/i.test(tz) || /-SG\b/i.test(loc),
+      fromCode: 'SGD',
+      toCode: 'USD',
+      amount: 4000,
+      upfrontFee: 20,
+      rateOffsetPct: -2.6,
+      cardCurrency: 'USD',
+      cardSpend: 1200
+    },
+    {
+      match: () => /^australia\//i.test(tz) || /-AU\b/i.test(loc),
+      fromCode: 'AUD',
+      toCode: 'USD',
+      amount: 4000,
+      upfrontFee: 20,
+      rateOffsetPct: -3.0,
+      cardCurrency: 'USD',
+      cardSpend: 1200
+    },
+    {
+      match: () => /^america\/(toronto|vancouver|montreal|edmonton|winnipeg|halifax)/i.test(tz) || /-CA\b/i.test(loc),
+      fromCode: 'CAD',
+      toCode: 'USD',
+      amount: 4000,
+      upfrontFee: 20,
+      rateOffsetPct: -3.0,
+      cardCurrency: 'USD',
+      cardSpend: 1200
+    },
+    {
+      match: () => (/^europe\//i.test(tz) && !/^europe\/(london|moscow|istanbul|kiev|kyiv|minsk)/i.test(tz)) || /-(DE|FR|ES|IT|NL|BE|AT|IE|PT|FI|GR)\b/i.test(loc),
+      fromCode: 'EUR',
+      toCode: 'USD',
+      amount: 3000,
+      upfrontFee: 20,
+      rateOffsetPct: -3.1,
+      cardCurrency: 'USD',
+      cardSpend: 1200
+    }
+  ];
+
+  for (const r of regions) {
+    if (r.match()) {
+      const { match: _m, ...cfg } = r;
+      return cfg;
+    }
+  }
+
+  return {
+    fromCode: 'USD',
+    toCode: 'EUR',
+    amount: 3000,
+    upfrontFee: 25,
+    rateOffsetPct: -3.1,
+    cardCurrency: 'EUR',
+    cardSpend: 1200
+  };
+}

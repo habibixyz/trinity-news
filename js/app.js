@@ -499,6 +499,7 @@ class TrinityMarketsApp {
         .trim();
     }
     return String(html)
+      .replace(/<a\s+([^>]*href=["'](?:\/(?!\/)|#\/|https?:\/\/(?:www\.)?trinity9\.online\/)[^"']*["'][^>]*)>([\s\S]*?)<\/a>/gi, '[[T9LINK_OPEN $1]]$2[[T9LINK_CLOSE]]')
       .replace(/&lt;a[^>]*&gt;([\s\S]*?)&lt;\/a&gt;/gi, '$1')
       .replace(/<a[^>]*>([\s\S]*?)<\/a>/gi, '$1')
       .replace(/&lt;\/?a[^>]*&gt;/gi, '')
@@ -506,6 +507,8 @@ class TrinityMarketsApp {
       .replace(/(?<!src=["'])https?:\/\/[^\s"'<>]+/gi, '')
       .replace(/target=["'][^"']*["']/gi, '')
       .replace(/href=["'][^"']*["']/gi, '')
+      .replace(/\[\[T9LINK_OPEN ([^\]]+)\]\]/g, '<a $1>')
+      .replace(/\[\[T9LINK_CLOSE\]\]/g, '</a>')
       .replace(/<p>\s*<\/p>/gi, '')
       .trim();
   }
@@ -2920,7 +2923,29 @@ class TrinityMarketsApp {
     const isCryptoDesk = article.categorySlug === 'crypto-and-digital-assets';
     const isTaxOrFinanceDesk = ['macro-and-banking', 'stocks-and-equities', 'indian-markets'].includes(article.categorySlug);
     const text = `${article.title || ''} ${article.subtitle || ''}`;
-    if (article.hideTradingPartners || /\b(hidden bank-fee|transfer fee|zero transfer fee|exchange rate markup|remittance)\b/i.test(text)) {
+    const isFxFeeStory =
+      article.slug === 'your-bank-said-zero-fee-so-where-did-the-money-go' ||
+      /\b(hidden bank-fee|transfer fee|zero transfer fee|exchange rate markup|remittance|fx fee|usd\/inr|inr\/usd)\b/i.test(text);
+    if (isFxFeeStory) {
+      return `
+        <aside class="partner-tool-card" aria-label="TRINITY9 FX Fee Checker">
+          <div class="partner-tool-top">
+            <span class="partner-badge">TRINITY9 FREE TOOL</span>
+            <a href="/fx.html" class="partner-disclosure-link">Live FX Rates</a>
+          </div>
+          <div class="partner-tool-body">
+            <div class="partner-tool-copy">
+              <div class="partner-tool-title">Check Your Bank&rsquo;s Hidden FX Fee in 10 Seconds</div>
+              <p class="partner-tool-desc">Enter your bank or card quote to see the real rate markup across 20+ currencies, estimate alternatives, and copy a ready-to-send bank rate message.</p>
+            </div>
+            <a href="/fx.html" class="partner-cta-btn">
+              Check FX Fees Free &rarr;
+            </a>
+          </div>
+        </aside>
+      `;
+    }
+    if (article.hideTradingPartners) {
       return '';
     }
     const mentionsCrypto = /\b(bitcoin|btc|ethereum|eth|solana|sol|crypto|wallet|self-custody|blockchain|ledger|coinbase|binance)\b/i.test(text);
@@ -3291,7 +3316,7 @@ class TrinityMarketsApp {
 
           <!-- Article Body -->
           <div class="reader-article-prose" id="readerProseContent">
-            ${this.cleanProseContent(article.content, Boolean(article.humanReviewed)) || `<p class="lead-para">${this.escapeHtml(article.subtitle || '')}</p><p style="color:var(--text-muted);font-size:0.88rem;">Full dispatch body is syncing. <button type="button" class="action-btn" onclick="window.trinityApp.renderArticleView('${this.escapeHtml(article.slug || article.id)}')">Reload Dispatch</button></p>`}
+            ${this.cleanProseContent(article.content, Boolean(article.humanReviewed || article.sourceRecord?.humanReviewed)) || `<p class="lead-para">${this.escapeHtml(article.subtitle || '')}</p><p style="color:var(--text-muted);font-size:0.88rem;">Full dispatch body is syncing. <button type="button" class="action-btn" onclick="window.trinityApp.renderArticleView('${this.escapeHtml(article.slug || article.id)}')">Reload Dispatch</button></p>`}
           </div>
 
           <!-- Contextual Partner Resource (Sponsored) -->

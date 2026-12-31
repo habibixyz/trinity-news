@@ -14,7 +14,7 @@ import {
 import { detectMarketAnomalies } from './anomalyWatcher.js';
 import { resolveEditorialImage } from './editorialImages.js';
 import { computeRealWealth } from '../js/wealthCore.js';
-import { computeTransferCheck, computeCardSpendCheck } from '../js/fxCore.js';
+import { computeTransferCheck, computeCardSpendCheck, detectRegionalFxDefault } from '../js/fxCore.js';
 import mcpHandler, { getWellKnownAgentCard, getWellKnownMcpManifest, handleMcpJsonRpc } from '../api/mcp.js';
 import anomaliesHandler from '../api/anomalies.js';
 import quantHandler, { studentTTwoTailedPValue, computeQuantMetrics } from '../api/quant.js';
@@ -425,6 +425,11 @@ const fxZeroRate = computeTransferCheck({ amount: 1000, fromCode: 'USD', toCode:
 assert(!fxZeroRate.valid, 'computeTransferCheck must reject zero offered rate in rate mode');
 const cardSample = computeCardSpendCheck({ spendAmount: 1000, currencyCode: 'USD', cardFeePct: 3.5, spendCadence: 'monthly', fxPerUsd: { USD: 1 } });
 assert(cardSample.valid && Math.abs(cardSample.annualFeeLoss - 420) < 0.01, 'computeCardSpendCheck must compute annual foreign card markup accurately');
+assert(detectRegionalFxDefault('Asia/Kolkata', 'en-IN').toCode === 'INR', 'Regional FX default must pick INR for India');
+assert(detectRegionalFxDefault('America/New_York', 'en-US').toCode === 'EUR' && detectRegionalFxDefault('America/New_York', 'en-US').fromCode === 'USD', 'Regional FX default must pick USD->EUR for US');
+assert(detectRegionalFxDefault('Europe/London', 'en-GB').fromCode === 'GBP', 'Regional FX default must pick GBP->EUR for UK');
+assert(detectRegionalFxDefault('Asia/Dubai', 'en-AE').fromCode === 'AED', 'Regional FX default must pick AED->USD for UAE');
+assert(detectRegionalFxDefault('Europe/Berlin', 'de-DE').fromCode === 'EUR', 'Regional FX default must pick EUR->USD for Eurozone');
 const fxHtml = fs.readFileSync(path.join(ROOT, 'fx.html'), 'utf8');
 assert(fxHtml.includes('rel="canonical" href="https://www.trinity9.online/fx.html"') && sitemapXml.includes('https://www.trinity9.online/fx.html'), 'fx.html canonical & sitemap.xml registration must stay intact');
 
