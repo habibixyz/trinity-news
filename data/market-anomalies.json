@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01T14:04:43.412Z",
+  "updatedAt": "2027-01-01T22:58:37.220Z",
   "count": 4,
   "anomalies": [
     {
@@ -13,7 +13,7 @@
       "priceFormatted": "$144.7",
       "severity": "MODERATE",
       "note": "Anthropic, PBC (NASDAQ) moved -5.65%",
-      "detectedAt": "2027-01-01T14:04:43.412Z"
+      "detectedAt": "2027-01-01T22:58:37.220Z"
     },
     {
       "symbol": "WTI",
@@ -26,7 +26,7 @@
       "priceFormatted": "$80.64",
       "severity": "HIGH",
       "note": "WTI Crude Oil moved +5.61%",
-      "detectedAt": "2027-01-01T14:04:43.412Z"
+      "detectedAt": "2027-01-01T22:58:37.220Z"
     },
     {
       "symbol": "CRYPTO_TOTAL",
@@ -34,12 +34,12 @@
       "assetClass": "Crypto",
       "deskSlug": "crypto-and-digital-assets",
       "direction": "DROP",
-      "changePct": -4.64,
-      "changeFormatted": "-4.64%",
-      "priceFormatted": "$1.83T",
+      "changePct": -5.3,
+      "changeFormatted": "-5.30%",
+      "priceFormatted": "$1.77T",
       "severity": "MODERATE",
-      "note": "Total Crypto Market Cap moved -4.64%",
-      "detectedAt": "2027-01-01T14:04:43.412Z"
+      "note": "Total Crypto Market Cap moved -5.30%",
+      "detectedAt": "2027-01-01T22:58:37.220Z"
     },
     {
       "symbol": "GOLD",
@@ -52,7 +52,7 @@
       "priceFormatted": "$3,588.9",
       "severity": "MODERATE",
       "note": "Spot / COMEX Gold moved +1.56%",
-      "detectedAt": "2027-01-01T14:04:43.412Z"
+      "detectedAt": "2027-01-01T22:58:37.220Z"
     }
   ]
 }

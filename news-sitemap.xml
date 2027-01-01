@@ -2,6 +2,83 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://www.trinity9.online/news/copper-tariffs-hit-polycab-kei-rr-kabel-margins.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2027-01-01T22:58:47.028Z</news:publication_date>
+      <news:title>Copper Tariffs Hit Polycab, KEI, RR Kabel Margins</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/avenue-supermarts-sets-q3-date-as-dmart-stock-sits-41-off-peak.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2027-01-01T22:58:47.029Z</news:publication_date>
+      <news:title>Avenue Supermarts Sets Q3 Date as DMart Stock Sits 41% Off Peak</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/physicists-model-quantum-vortexes-using-simple-soap-bubbles.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2027-01-01T19:01:50.000Z</news:publication_date>
+      <news:title>Physicists Model Quantum Vortexes Using Simple Soap Bubbles</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/plaud-discloses-cybersecurity-incident-affecting-ai-voice-recorder-data.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2027-01-01T21:55:18.000Z</news:publication_date>
+      <news:title>Plaud Discloses Cybersecurity Incident Affecting AI Voice Recorder Data</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/anthropic-closes-2026-down-6-cramers-trust-and-ark-holdings-in-focus.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2027-01-01T17:07:00.000Z</news:publication_date>
+      <news:title>Anthropic Closes 2026 Down 6%: Cramer&apos;s Trust and ARK Holdings in Focus</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/pune-brothers-turn-organic-farming-into-a-12-crore-venture.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2027-01-01T22:59:18.682Z</news:publication_date>
+      <news:title>Pune Brothers Turn Organic Farming Into a ₹12 Crore Venture</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/gucci-owner-kering-recycles-157-lakh-unsold-luxury-goods-under-eu-rules.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2027-01-01T22:59:18.682Z</news:publication_date>
+      <news:title>Gucci Owner Kering Recycles 1.57 Lakh Unsold Luxury Goods Under EU Rules</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://www.trinity9.online/news/adroit-industries-shares-surge-over-12-to-snap-two-day-losing-streak.html</loc>
     <news:news>
       <news:publication>
@@ -153,17 +230,6 @@
       </news:publication>
       <news:publication_date>2026-12-31T01:52:39.000Z</news:publication_date>
       <news:title>Woolworths Reports $647M Losses After Major Cyber-Attack</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/google-workspace-gemini-prompts-highlight-enterprise-product-design-frictio.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-30T15:27:00.000Z</news:publication_date>
-      <news:title>Google Workspace Gemini Prompts Highlight Enterprise Product Design Friction</news:title>
     </news:news>
   </url>
   <url>
@@ -332,17 +398,6 @@
     </news:news>
   </url>
   <url>
-    <loc>https://www.trinity9.online/news/meta-ai-chief-apologizes-after-leaked-audio-quotes-him-calling-humans-stupi.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-30T15:32:19.000Z</news:publication_date>
-      <news:title>Meta AI Chief Apologizes After Leaked Audio Quotes Him Calling Humans &apos;Stupid&apos;</news:title>
-    </news:news>
-  </url>
-  <url>
     <loc>https://www.trinity9.online/news/akasa-air-parent-wins-108-crore-relief-as-delhi-high-court-sets-strict-ai-b.html</loc>
     <news:news>
       <news:publication>
@@ -406,17 +461,6 @@
       </news:publication>
       <news:publication_date>2026-12-31T12:52:02.377Z</news:publication_date>
       <news:title>Mohammed Shami Criticizes India&apos;s Farewell Culture in Cricket</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/tesla-introduces-track-focused-pirelli-tire-package-for-model-3.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-30T17:00:00.000Z</news:publication_date>
-      <news:title>Tesla Introduces Track-Focused Pirelli Tire Package for Model 3</news:title>
     </news:news>
   </url>
   <url>
@@ -604,28 +648,6 @@
       </news:publication>
       <news:publication_date>2026-12-30T23:03:14.407Z</news:publication_date>
       <news:title>Infosys Overhauls FY27 Salary Structure and Increment Rules</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/zcash-approaches-1k-milestone-amid-strong-etf-inflows.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-30T20:04:25.000Z</news:publication_date>
-      <news:title>Zcash Approaches $1K Milestone Amid Strong ETF Inflows</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/ethereum-researcher-claims-ai-breakthrough-in-elliptic-curve-cryptanalysis.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-30T19:09:45.000Z</news:publication_date>
-      <news:title>Ethereum Researcher Claims AI Breakthrough in Elliptic Curve Cryptanalysis</news:title>
     </news:news>
   </url>
 </urlset>

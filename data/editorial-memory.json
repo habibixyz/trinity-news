@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "updatedAt": "2027-01-01T14:06:00.188Z",
-  "totalCycles": 50,
+  "updatedAt": "2027-01-01T22:59:44.667Z",
+  "totalCycles": 51,
   "globalLessons": [
     "Verify market cap, public listing status, and temporal filings against raw facts to prevent speculative valuation hallucinations.",
     "Every draft must integrate exact ticker symbols, named institutional entities, and verified figures matching source telemetry.",
@@ -44,10 +44,10 @@
   },
   "deskStats": {
     "trending": {
-      "approved": 69,
+      "approved": 71,
       "revised": 7,
       "held": 16,
-      "scoreSamples": 90,
+      "scoreSamples": 92,
       "avgFactual": 9.63,
       "avgValueAdd": 9.04,
       "avgClarity": 9.64,
@@ -61,13 +61,13 @@
       ]
     },
     "ai-and-frontier-tech": {
-      "approved": 56,
+      "approved": 58,
       "revised": 11,
       "held": 23,
-      "scoreSamples": 88,
-      "avgFactual": 8.74,
-      "avgValueAdd": 7.76,
-      "avgClarity": 8.83,
+      "scoreSamples": 90,
+      "avgFactual": 8.76,
+      "avgValueAdd": 7.78,
+      "avgClarity": 8.85,
       "recentHoldReasons": [
         "Chief Editor AI pass held story (The draft introduced an unverified $2 trillion figure into the text and headline that was absent from the s",
         "Chief Editor AI pass held story (The source text is an editorial year-end retrospective round-up rather than a breaking enterprise news even",
@@ -79,12 +79,12 @@
     },
     "stocks-and-equities": {
       "approved": 16,
-      "revised": 5,
+      "revised": 6,
       "held": 41,
-      "scoreSamples": 59,
-      "avgFactual": 7.2,
-      "avgValueAdd": 5.62,
-      "avgClarity": 7.13,
+      "scoreSamples": 60,
+      "avgFactual": 7.21,
+      "avgValueAdd": 5.64,
+      "avgClarity": 7.14,
       "recentHoldReasons": [
         "Chief Editor AI pass held story (The draft violates desk standards by lacking mandatory explicit broker names, specific ticker symbols, and ",
         "Chief Editor AI pass held story (The draft violates our strict newsroom lessons by lacking specific broker names, exact ticker symbols (beyo",
@@ -108,7 +108,7 @@
       ]
     },
     "indian-markets": {
-      "approved": 55,
+      "approved": 57,
       "revised": 11,
       "held": 25,
       "scoreSamples": 82,
@@ -296,10 +296,10 @@
   },
   "sourceStats": {
     "livemint.com": {
-      "approved": 116,
+      "approved": 120,
       "revised": 17,
       "held": 33,
-      "lastSeenAt": "2027-01-01T14:06:00.188Z"
+      "lastSeenAt": "2027-01-01T22:59:44.667Z"
     },
     "techcrunch.com": {
       "approved": 45,
@@ -344,16 +344,16 @@
       "lastSeenAt": "2026-12-30T04:00:58.836Z"
     },
     "arstechnica.com": {
-      "approved": 12,
+      "approved": 13,
       "revised": 1,
       "held": 4,
-      "lastSeenAt": "2027-01-01T14:06:00.188Z"
+      "lastSeenAt": "2027-01-01T22:59:44.667Z"
     },
     "theverge.com": {
-      "approved": 5,
+      "approved": 6,
       "revised": 1,
       "held": 10,
-      "lastSeenAt": "2027-01-01T04:25:37.795Z"
+      "lastSeenAt": "2027-01-01T22:59:44.667Z"
     },
     "marketwatch.com": {
       "approved": 2,
@@ -558,9 +558,21 @@
       "revised": 0,
       "held": 1,
       "lastSeenAt": "2026-12-31T22:56:52.082Z"
+    },
+    "247wallst.com": {
+      "approved": 0,
+      "revised": 1,
+      "held": 0,
+      "lastSeenAt": "2027-01-01T22:59:44.667Z"
     }
   },
   "recentRuns": [
+    {
+      "at": "2027-01-01T22:59:44.667Z",
+      "published": 7,
+      "revised": 1,
+      "held": 0
+    },
     {
       "at": "2027-01-01T14:06:00.188Z",
       "published": 5,
@@ -734,12 +746,6 @@
       "published": 10,
       "revised": 2,
       "held": 5
-    },
-    {
-      "at": "2026-12-22T13:07:13.786Z",
-      "published": 4,
-      "revised": 0,
-      "held": 2
     }
   ]
 }
