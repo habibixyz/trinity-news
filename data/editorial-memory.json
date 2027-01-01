@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-31T22:56:52.083Z",
-  "totalCycles": 48,
+  "updatedAt": "2027-01-01T04:25:37.796Z",
+  "totalCycles": 49,
   "globalLessons": [
     "Verify market cap, public listing status, and temporal filings against raw facts to prevent speculative valuation hallucinations.",
     "Every draft must integrate exact ticker symbols, named institutional entities, and verified figures matching source telemetry.",
@@ -44,10 +44,10 @@
   },
   "deskStats": {
     "trending": {
-      "approved": 65,
+      "approved": 67,
       "revised": 7,
       "held": 16,
-      "scoreSamples": 86,
+      "scoreSamples": 88,
       "avgFactual": 9.63,
       "avgValueAdd": 9.03,
       "avgClarity": 9.64,
@@ -61,13 +61,13 @@
       ]
     },
     "ai-and-frontier-tech": {
-      "approved": 53,
+      "approved": 55,
       "revised": 11,
       "held": 22,
-      "scoreSamples": 84,
-      "avgFactual": 8.74,
-      "avgValueAdd": 7.74,
-      "avgClarity": 8.81,
+      "scoreSamples": 86,
+      "avgFactual": 8.76,
+      "avgValueAdd": 7.76,
+      "avgClarity": 8.83,
       "recentHoldReasons": [
         "Chief Editor AI pass held story (The source text is an editorial year-end retrospective round-up rather than a breaking enterprise news even",
         "Chief Editor AI pass held story (The source wire text lacks exact dates, years, and specific ticker symbols, yet the draft fabricates a spec",
@@ -108,13 +108,13 @@
       ]
     },
     "indian-markets": {
-      "approved": 51,
+      "approved": 53,
       "revised": 11,
       "held": 25,
-      "scoreSamples": 79,
-      "avgFactual": 9.52,
-      "avgValueAdd": 8.29,
-      "avgClarity": 9.37,
+      "scoreSamples": 81,
+      "avgFactual": 9.54,
+      "avgValueAdd": 8.31,
+      "avgClarity": 9.39,
       "recentHoldReasons": [
         "Claim figure(s) lack local entity-matched support in source/telemetry: ₹23000",
         "Claim figure(s) lack local entity-matched support in source/telemetry: ₹23000, 6.0870%, 6.7087%",
@@ -125,10 +125,10 @@
       ]
     },
     "crypto-and-digital-assets": {
-      "approved": 60,
+      "approved": 61,
       "revised": 2,
       "held": 3,
-      "scoreSamples": 48,
+      "scoreSamples": 49,
       "avgFactual": 9.9,
       "avgValueAdd": 9.24,
       "avgClarity": 9.88,
@@ -154,18 +154,18 @@
     "private-equity-and-vc": {
       "approved": 7,
       "revised": 1,
-      "held": 9,
+      "held": 10,
       "scoreSamples": 17,
       "avgFactual": 7.76,
       "avgValueAdd": 6.05,
       "avgClarity": 7.47,
       "recentHoldReasons": [
+        "Thin body (157 words < 250 minimum)",
         "Chief Editor AI pass held story (This is a general tech/cybersecurity retrospective article, but the desk standard for Private Equity & VC s",
         "Chief Editor AI pass held story (The drafted article falls under the Private Equity & VC desk, yet completely violates our accumulated newsr",
         "Chief Editor AI pass held story (Draft fails the Private Equity & VC desk standard requiring named funds, exact investment stages, and trans",
         "Chief Editor AI pass held story (The draft fails the Private Equity & VC desk standard by lacking named venture funds, specific investment d",
-        "Chief Editor AI pass held story (This brief violates the mandatory Private Equity & VC desk standard by lacking named venture funds, specifi",
-        "Chief Editor AI pass held story (The source text cuts off mid-sentence regarding Uber's investment ('less than 18 months after Uber plans to"
+        "Chief Editor AI pass held story (This brief violates the mandatory Private Equity & VC desk standard by lacking named venture funds, specifi"
       ]
     },
     "global-trade": {
@@ -296,22 +296,22 @@
   },
   "sourceStats": {
     "livemint.com": {
-      "approved": 109,
+      "approved": 112,
       "revised": 17,
       "held": 33,
-      "lastSeenAt": "2026-12-31T22:56:52.082Z"
+      "lastSeenAt": "2027-01-01T04:25:37.795Z"
     },
     "techcrunch.com": {
-      "approved": 44,
+      "approved": 45,
       "revised": 7,
-      "held": 17,
-      "lastSeenAt": "2026-12-31T22:56:52.082Z"
+      "held": 18,
+      "lastSeenAt": "2027-01-01T04:25:37.795Z"
     },
     "cointelegraph.com": {
-      "approved": 49,
+      "approved": 50,
       "revised": 2,
       "held": 3,
-      "lastSeenAt": "2026-12-31T22:56:52.082Z"
+      "lastSeenAt": "2027-01-01T04:25:37.795Z"
     },
     "news18.com": {
       "approved": 33,
@@ -332,10 +332,10 @@
       "lastSeenAt": "2026-12-31T22:56:52.082Z"
     },
     "bbc.co.uk": {
-      "approved": 9,
+      "approved": 10,
       "revised": 7,
       "held": 4,
-      "lastSeenAt": "2026-12-31T22:56:52.082Z"
+      "lastSeenAt": "2027-01-01T04:25:37.795Z"
     },
     "decrypt.co": {
       "approved": 16,
@@ -350,10 +350,10 @@
       "lastSeenAt": "2026-12-30T13:22:14.568Z"
     },
     "theverge.com": {
-      "approved": 4,
+      "approved": 5,
       "revised": 1,
       "held": 10,
-      "lastSeenAt": "2026-12-29T22:58:24.810Z"
+      "lastSeenAt": "2027-01-01T04:25:37.795Z"
     },
     "marketwatch.com": {
       "approved": 2,
@@ -562,6 +562,12 @@
   },
   "recentRuns": [
     {
+      "at": "2027-01-01T04:25:37.795Z",
+      "published": 7,
+      "revised": 0,
+      "held": 1
+    },
+    {
       "at": "2026-12-31T22:56:52.083Z",
       "published": 10,
       "revised": 3,
@@ -734,12 +740,6 @@
       "published": 7,
       "revised": 2,
       "held": 1
-    },
-    {
-      "at": "2026-12-22T00:00:17.994Z",
-      "published": 13,
-      "revised": 2,
-      "held": 4
     }
   ]
 }

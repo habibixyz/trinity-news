@@ -1,5 +1,12 @@
 [
   {
+    "title": "Cybersecurity Under Siege: A Review of Breaches",
+    "desk": "private-equity-and-vc",
+    "reason": "Thin body (157 words < 250 minimum)",
+    "sourceUrl": "https://techcrunch.com/2026/12/30/the-worst-hacks-breaches-and-cyberattacks-of-2026/",
+    "heldAt": "2027-01-01T04:25:21.280Z"
+  },
+  {
     "title": "Wall Street Targets 2027 S&P 500 Gains Despite AI Spending Concerns",
     "desk": "stocks-and-equities",
     "reason": "Chief Editor AI pass held story (The draft violates our strict newsroom lessons by lacking specific broker names, exact ticker symbols (beyond the broad index), and specific valuation multiples for individual equities mentioned in the source telemetry.)",
@@ -341,12 +348,5 @@
     "reason": "Chief Editor AI pass held story (The draft violates strict desk standards by lacking specific broker names, exact ticker symbols (beyond the S&P 500 index), specific valuation multiples, and concrete upcoming catalysts, relying instead on generic AI phrasing.)",
     "sourceUrl": "https://www.msn.com/en-us/news/other/the-stock-market-just-flashed-a-rare-signal-you-probably-missed-history-says-a-big-move-is-coming-in-2027/ar-AA2kbQrm",
     "heldAt": "2026-12-26T03:40:02.968Z"
-  },
-  {
-    "title": "Toyota Sets 2027 Production Target at 10 Million Cars",
-    "desk": "indian-markets",
-    "reason": "Claim figure(s) lack local entity-matched support in source/telemetry: ₹1855.15, ₹2211.2",
-    "sourceUrl": "https://www.livemint.com/companies/toyota-sets-2027-production-target-at-10-million-cars-11798255154733.html",
-    "heldAt": "2026-12-26T03:40:15.291Z"
   }
 ]

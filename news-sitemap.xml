@@ -2,6 +2,83 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://www.trinity9.online/news/cupid-shares-crash-15-despite-record-q3-forecast.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2027-01-01T04:24:34.271Z</news:publication_date>
+      <news:title>Cupid Shares Crash 15% Despite Record Q3 Forecast</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/faa-takes-startup-stake-in-air-space-intelligence.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2027-01-01T00:27:13.000Z</news:publication_date>
+      <news:title>FAA Takes Startup Stake in Air Space Intelligence</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/metas-louisiana-ai-data-center-sparks-energy-and-cost-concerns.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-31T22:50:12.000Z</news:publication_date>
+      <news:title>Meta’s Louisiana AI Data Center Sparks Energy and Cost Concerns</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/google-suffers-holiday-hack-gemini-ai-source-code-stolen.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-30T10:47:35.000Z</news:publication_date>
+      <news:title>Google Suffers Holiday Hack: Gemini AI Source Code Stolen</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/epiq-capital-targets-225-million-for-third-venture-fund.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2027-01-01T04:24:58.166Z</news:publication_date>
+      <news:title>Epiq Capital Targets $225 Million for Third Venture Fund</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/adani-powers-2t-capex-triggers-big-windfall-for-lt-and-bhel.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2027-01-01T04:24:58.168Z</news:publication_date>
+      <news:title>Adani Power&apos;s ₹2T Capex Triggers Big Windfall for L&amp;T and Bhel</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/crypto-leaders-share-2027-resolutions-after-a-tough-year.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-31T18:00:00.000Z</news:publication_date>
+      <news:title>Crypto Leaders Share 2027 Resolutions After a Tough Year</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://www.trinity9.online/news/how-indian-pharma-stocks-turned-defensive-plays-into-wealth-creators.html</loc>
     <news:news>
       <news:publication>
@@ -354,17 +431,6 @@
     </news:news>
   </url>
   <url>
-    <loc>https://www.trinity9.online/news/techcrunch-review-highlights-major-semiconductor-funding-and-security-scoop.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-29T23:23:56.000Z</news:publication_date>
-      <news:title>TechCrunch Review Highlights Major Semiconductor Funding and Security Scoops</news:title>
-    </news:news>
-  </url>
-  <url>
     <loc>https://www.trinity9.online/news/rbi-flags-household-debt-surge-as-unsecured-loans-rise-on-dalal-street.html</loc>
     <news:news>
       <news:publication>
@@ -483,17 +549,6 @@
       </news:publication>
       <news:publication_date>2026-12-30T23:02:35.176Z</news:publication_date>
       <news:title>Infosys In Focus As Reports Point To January Salary Hikes</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/metas-chief-ai-officer-secretly-warned-startups-that-ai-will-hollow-out-the.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-30T00:02:26.000Z</news:publication_date>
-      <news:title>Meta’s Chief AI Officer Secretly Warned Startups That AI Will Hollow Out the Economy</news:title>
     </news:news>
   </url>
   <url>
@@ -637,105 +692,6 @@
       </news:publication>
       <news:publication_date>2026-12-30T05:15:00.000Z</news:publication_date>
       <news:title>Capital Is Moving. But Where Is Confidence Going?</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/us-chip-stocks-slide-on-profit-taking-yields-and-ai-security-fears.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-30T03:57:56.496Z</news:publication_date>
-      <news:title>US Chip Stocks Slide on Profit-Taking, Yields, and AI Security Fears</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/adaniconnex-secures-600-crore-boost-in-record-expansion-year.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-30T03:59:07.134Z</news:publication_date>
-      <news:title>AdaniConneX Secures ₹600 Crore Boost in Record Expansion Year</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/air-indias-60-crore-ceo-pay-packet-highlights-tata-groups-private-firm-loss.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-30T03:59:07.132Z</news:publication_date>
-      <news:title>Air India&apos;s ₹60 Crore CEO Pay Packet Highlights Tata Group&apos;s Private-Firm Loss Pattern</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/21shares-to-shutter-nine-us-crypto-etfs-following-product-review.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-29T23:02:40.000Z</news:publication_date>
-      <news:title>21Shares to Shutter Nine US Crypto ETFs Following Product Review</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/parliamentary-panel-flags-solar-gaps-seeks-new-production-scheme.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-30T04:00:29.428Z</news:publication_date>
-      <news:title>Parliamentary Panel Flags Solar Gaps, Seeks New Production Scheme</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/bjp-appoints-ritu-khanduri-bhushan-to-lead-uttarakhand-2027-poll-campaign.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-29T22:57:41.907Z</news:publication_date>
-      <news:title>BJP Appoints Ritu Khanduri Bhushan to Lead Uttarakhand 2027 Poll Campaign</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/north-korea-stole-record-69-billion-in-crypto-during-2026-seoul-reports.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-29T22:57:50.774Z</news:publication_date>
-      <news:title>North Korea Stole Record $6.9 Billion in Crypto During 2026, Seoul Reports</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/vijay-hazare-trophy-yashasvi-jaiswal-ton-spree-stirs-odi-selection-debate.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-29T22:58:02.689Z</news:publication_date>
-      <news:title>Vijay Hazare Trophy: Yashasvi Jaiswal Ton-Spree Stirs ODI Selection Debate</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/mbbs-seats-surge-to-141-lakh-in-12-years-as-medical-colleges-expand.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-29T22:58:18.198Z</news:publication_date>
-      <news:title>MBBS Seats Surge to 1.41 Lakh in 12 Years as Medical Colleges Expand</news:title>
     </news:news>
   </url>
 </urlset>

@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-31T22:56:52.131Z",
-  "formattedDate": "Thursday, December 31, 2026",
+  "generatedAt": "2027-01-01T04:25:37.846Z",
+  "formattedDate": "Friday, January 1, 2027",
   "articleCount": 1000,
-  "newArticlesAdded": 10,
-  "trendingCount": 654,
+  "newArticlesAdded": 7,
+  "trendingCount": 660,
   "desks": [
     {
       "desk": "Trending & Market Movers",
@@ -27,11 +27,11 @@
     },
     {
       "desk": "Crypto & Digital Assets",
-      "count": 2
+      "count": 1
     },
     {
       "desk": "Energy & Critical Commodities",
-      "count": 1
+      "count": 0
     },
     {
       "desk": "Private Equity & VC",
@@ -55,7 +55,7 @@
     },
     {
       "desk": "India News",
-      "count": 1
+      "count": 0
     },
     {
       "desk": "World & Politics",
@@ -75,11 +75,11 @@
     }
   ],
   "geminiTrace": {
-    "callsUsed": 29,
+    "callsUsed": 16,
     "maxCallsCap": 65,
-    "successes": 28,
+    "successes": 15,
     "quotaHits": 1,
-    "skippedByCap": 4,
+    "skippedByCap": 7,
     "hardQuotaStop": true
   },
   "generator": "TRINITY Autonomous Real-World Ingestion & Synthesis Engine v3.0"
