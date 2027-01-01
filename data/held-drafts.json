@@ -1,5 +1,19 @@
 [
   {
+    "title": "Steve Eisman Warns OpenAI Growth Stalling Threatens $2 Trillion AI Trade",
+    "desk": "ai-and-frontier-tech",
+    "reason": "Chief Editor AI pass held story (The draft introduced an unverified $2 trillion figure into the text and headline that was absent from the source facts provided in the prompt, violating strict numerical fidelity standards.)",
+    "sourceUrl": "https://finance.yahoo.com/technology/ai/articles/steve-eisman-warns-openai-growth-085348973.html",
+    "heldAt": "2027-01-01T14:05:12.737Z"
+  },
+  {
+    "title": "Wall Street Targets 2027 S&P 500 Gains Despite AI Spending Cracks",
+    "desk": "stocks-and-equities",
+    "reason": "Chief Editor AI pass held story (The draft violates desk standards by lacking mandatory explicit broker names, specific ticker symbols, and granular valuation multiples from named institutional notes.)",
+    "sourceUrl": "https://www.msn.com/en-us/news/other/wall-street-bets-on-a-strong-2027-despite-cracks-in-the-ai-boom/ar-AA2kHiNV",
+    "heldAt": "2027-01-01T14:05:27.506Z"
+  },
+  {
     "title": "Cybersecurity Under Siege: A Review of Breaches",
     "desk": "private-equity-and-vc",
     "reason": "Thin body (157 words < 250 minimum)",
@@ -334,19 +348,5 @@
     "reason": "Chief Editor AI pass held story (The source material concerns an airport weather disruption, but our designated desk is Auto & Mobility, which requires strict automotive specifications, pricing, and regulatory approvals.)",
     "sourceUrl": "https://www.news18.com/cities/srinagar/srinagar-flights-cancelled-all-airlines-suspend-services-today-as-heavy-snowfall-disrupts-operations-ws-l-10483771.html",
     "heldAt": "2026-12-26T12:04:41.885Z"
-  },
-  {
-    "title": "Jensen Huang, the Founder Myth, and Reality at Nvidia",
-    "desk": "ai-and-frontier-tech",
-    "reason": "Chief Editor AI pass held story (The source text is a fragmentary, incomplete crawl containing conversational opinion pieces and garbled sentences about Jensen Huang 'resigning' and returning—an event not verified by factual corporate telemetry. Publishing this as a Financial Times/Bloomberg-grade news brief violates our core requirement for verified raw facts and structural integrity.)",
-    "sourceUrl": "https://www.theverge.com/ai-artificial-intelligence/1057707/jensen-huang-founder-myth",
-    "heldAt": "2026-12-26T03:39:57.116Z"
-  },
-  {
-    "title": "Stock Market Rare Signal Flashes: What History Predicts for 2027",
-    "desk": "stocks-and-equities",
-    "reason": "Chief Editor AI pass held story (The draft violates strict desk standards by lacking specific broker names, exact ticker symbols (beyond the S&P 500 index), specific valuation multiples, and concrete upcoming catalysts, relying instead on generic AI phrasing.)",
-    "sourceUrl": "https://www.msn.com/en-us/news/other/the-stock-market-just-flashed-a-rare-signal-you-probably-missed-history-says-a-big-move-is-coming-in-2027/ar-AA2kbQrm",
-    "heldAt": "2026-12-26T03:40:02.968Z"
   }
 ]

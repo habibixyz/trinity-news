@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2027-01-01T04:25:37.846Z",
+  "generatedAt": "2027-01-01T14:06:00.253Z",
   "formattedDate": "Friday, January 1, 2027",
   "articleCount": 1000,
-  "newArticlesAdded": 7,
-  "trendingCount": 660,
+  "newArticlesAdded": 5,
+  "trendingCount": 664,
   "desks": [
     {
       "desk": "Trending & Market Movers",
@@ -11,7 +11,7 @@
     },
     {
       "desk": "AI & Frontier Tech",
-      "count": 2
+      "count": 1
     },
     {
       "desk": "Stocks & Equities",
@@ -27,7 +27,7 @@
     },
     {
       "desk": "Crypto & Digital Assets",
-      "count": 1
+      "count": 0
     },
     {
       "desk": "Energy & Critical Commodities",
@@ -75,11 +75,11 @@
     }
   ],
   "geminiTrace": {
-    "callsUsed": 16,
+    "callsUsed": 15,
     "maxCallsCap": 65,
-    "successes": 15,
-    "quotaHits": 1,
-    "skippedByCap": 7,
+    "successes": 13,
+    "quotaHits": 2,
+    "skippedByCap": 10,
     "hardQuotaStop": true
   },
   "generator": "TRINITY Autonomous Real-World Ingestion & Synthesis Engine v3.0"

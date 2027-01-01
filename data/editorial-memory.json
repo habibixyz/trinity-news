@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "updatedAt": "2027-01-01T04:25:37.796Z",
-  "totalCycles": 49,
+  "updatedAt": "2027-01-01T14:06:00.188Z",
+  "totalCycles": 50,
   "globalLessons": [
     "Verify market cap, public listing status, and temporal filings against raw facts to prevent speculative valuation hallucinations.",
     "Every draft must integrate exact ticker symbols, named institutional entities, and verified figures matching source telemetry.",
@@ -44,12 +44,12 @@
   },
   "deskStats": {
     "trending": {
-      "approved": 67,
+      "approved": 69,
       "revised": 7,
       "held": 16,
-      "scoreSamples": 88,
+      "scoreSamples": 90,
       "avgFactual": 9.63,
-      "avgValueAdd": 9.03,
+      "avgValueAdd": 9.04,
       "avgClarity": 9.64,
       "recentHoldReasons": [
         "Held for 20+ word verbatim source copy (copyright safety)",
@@ -61,37 +61,37 @@
       ]
     },
     "ai-and-frontier-tech": {
-      "approved": 55,
+      "approved": 56,
       "revised": 11,
-      "held": 22,
-      "scoreSamples": 86,
-      "avgFactual": 8.76,
+      "held": 23,
+      "scoreSamples": 88,
+      "avgFactual": 8.74,
       "avgValueAdd": 7.76,
       "avgClarity": 8.83,
       "recentHoldReasons": [
+        "Chief Editor AI pass held story (The draft introduced an unverified $2 trillion figure into the text and headline that was absent from the s",
         "Chief Editor AI pass held story (The source text is an editorial year-end retrospective round-up rather than a breaking enterprise news even",
         "Chief Editor AI pass held story (The source wire text lacks exact dates, years, and specific ticker symbols, yet the draft fabricates a spec",
         "Chief Editor AI pass held story (The source wire is a casual consumer tech opinion piece lacking hard corporate data, ticker symbols, or ent",
         "Chief Editor AI pass held story (The source text is a fragmentary, incomplete crawl containing conversational opinion pieces and garbled sen",
-        "Chief Editor AI pass held story (The source text is a fragmented, truncated web crawl containing nonsensical AI-generated hallucinations (su",
-        "Chief Editor AI pass held story (The source material is an opinion-based Ars Technica review lacking enterprise adoption metrics, named inst"
+        "Chief Editor AI pass held story (The source text is a fragmented, truncated web crawl containing nonsensical AI-generated hallucinations (su"
       ]
     },
     "stocks-and-equities": {
       "approved": 16,
       "revised": 5,
-      "held": 40,
-      "scoreSamples": 58,
-      "avgFactual": 7.24,
-      "avgValueAdd": 5.65,
-      "avgClarity": 7.17,
+      "held": 41,
+      "scoreSamples": 59,
+      "avgFactual": 7.2,
+      "avgValueAdd": 5.62,
+      "avgClarity": 7.13,
       "recentHoldReasons": [
+        "Chief Editor AI pass held story (The draft violates desk standards by lacking mandatory explicit broker names, specific ticker symbols, and ",
         "Chief Editor AI pass held story (The draft violates our strict newsroom lessons by lacking specific broker names, exact ticker symbols (beyo",
         "Chief Editor AI pass held story (The draft attributes Cologuard Plus to Abbott Laboratories (NYSE:ABT), whereas Cologuard is actually a prod",
         "Chief Editor AI pass held story (The raw 8-K filing wire lacks explicit broker notes, valuation multiples, and ticker contexts required by t",
         "Chief Editor AI pass held story (The draft violates multiple newsroom lessons by fabricating a future date (December 30, 2026) not present i",
-        "Chief Editor AI pass held story (The draft violates core desk standards by lacking explicit ticker symbols (e.g., MU) and specific brokerage",
-        "Chief Editor AI pass held story (The draft violates multiple newsroom mandates: it lacks explicit broker notes, valuation multiples, verifie"
+        "Chief Editor AI pass held story (The draft violates core desk standards by lacking explicit ticker symbols (e.g., MU) and specific brokerage"
       ]
     },
     "macro-and-banking": {
@@ -108,13 +108,13 @@
       ]
     },
     "indian-markets": {
-      "approved": 53,
+      "approved": 55,
       "revised": 11,
       "held": 25,
-      "scoreSamples": 81,
-      "avgFactual": 9.54,
-      "avgValueAdd": 8.31,
-      "avgClarity": 9.39,
+      "scoreSamples": 82,
+      "avgFactual": 9.55,
+      "avgValueAdd": 8.33,
+      "avgClarity": 9.4,
       "recentHoldReasons": [
         "Claim figure(s) lack local entity-matched support in source/telemetry: ₹23000",
         "Claim figure(s) lack local entity-matched support in source/telemetry: ₹23000, 6.0870%, 6.7087%",
@@ -296,10 +296,10 @@
   },
   "sourceStats": {
     "livemint.com": {
-      "approved": 112,
+      "approved": 116,
       "revised": 17,
       "held": 33,
-      "lastSeenAt": "2027-01-01T04:25:37.795Z"
+      "lastSeenAt": "2027-01-01T14:06:00.188Z"
     },
     "techcrunch.com": {
       "approved": 45,
@@ -328,8 +328,8 @@
     "msn.com": {
       "approved": 3,
       "revised": 1,
-      "held": 18,
-      "lastSeenAt": "2026-12-31T22:56:52.082Z"
+      "held": 19,
+      "lastSeenAt": "2027-01-01T14:06:00.188Z"
     },
     "bbc.co.uk": {
       "approved": 10,
@@ -344,10 +344,10 @@
       "lastSeenAt": "2026-12-30T04:00:58.836Z"
     },
     "arstechnica.com": {
-      "approved": 11,
+      "approved": 12,
       "revised": 1,
       "held": 4,
-      "lastSeenAt": "2026-12-30T13:22:14.568Z"
+      "lastSeenAt": "2027-01-01T14:06:00.188Z"
     },
     "theverge.com": {
       "approved": 5,
@@ -379,16 +379,16 @@
       "held": 1,
       "lastSeenAt": "2026-12-29T22:58:24.810Z"
     },
+    "finance.yahoo.com": {
+      "approved": 2,
+      "revised": 0,
+      "held": 6,
+      "lastSeenAt": "2027-01-01T14:06:00.188Z"
+    },
     "ecb.europa.eu": {
       "approved": 2,
       "revised": 1,
       "held": 4,
-      "lastSeenAt": "2026-12-30T13:22:14.568Z"
-    },
-    "finance.yahoo.com": {
-      "approved": 2,
-      "revised": 0,
-      "held": 5,
       "lastSeenAt": "2026-12-30T13:22:14.568Z"
     },
     "fool.com": {
@@ -562,6 +562,12 @@
   },
   "recentRuns": [
     {
+      "at": "2027-01-01T14:06:00.188Z",
+      "published": 5,
+      "revised": 0,
+      "held": 2
+    },
+    {
       "at": "2027-01-01T04:25:37.795Z",
       "published": 7,
       "revised": 0,
@@ -734,12 +740,6 @@
       "published": 4,
       "revised": 0,
       "held": 2
-    },
-    {
-      "at": "2026-12-22T04:41:52.838Z",
-      "published": 7,
-      "revised": 2,
-      "held": 1
     }
   ]
 }

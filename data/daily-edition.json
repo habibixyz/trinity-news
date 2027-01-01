@@ -1,8 +1,414 @@
 [
   {
+    "id": "art-live-1798812299586-1",
+    "slug": "adroit-industries-shares-surge-over-12-to-snap-two-day-losing-streak",
+    "isLead": true,
+    "isTrending": true,
+    "clickScore": 105,
+    "trendingScore": null,
+    "trendingRank": 1,
+    "trendingBadge": "BREAKING WIRE",
+    "trendingVelocity": null,
+    "title": "Adroit Industries Shares Surge Over 12% to Snap Two-Day Losing Streak",
+    "seoTitle": "Adroit Industries Shares Surge Over 12% to Snap Two-Day Lo… | TRINITY9",
+    "metaDescription": "Adroit Industries shares gained 12.32% to settle at ₹172, rebounding from a record low and breaking a two-session losing streak.",
+    "subtitle": "Adroit Industries shares gained 12.32% to settle at ₹172, rebounding from a record low and breaking a two-session losing streak.",
+    "category": "Trending & Market Movers",
+    "categorySlug": "trending",
+    "region": "Global Trading Desks",
+    "author": {
+      "name": "TRINITY Editorial Desk",
+      "role": "Trending & Market Movers Bureau",
+      "avatar": "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=150&auto=format&fit=crop&q=80"
+    },
+    "date": "Friday, January 1, 2027",
+    "publishedIso": "2027-01-01T14:04:53.386Z",
+    "readTime": "3 min read",
+    "image": "https://images.rawpixel.com/editor_1024/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvcHg3Njc0NzEtaW1hZ2Uta3d5b2toOGIuanBn.jpg",
+    "inlineImages": [],
+    "caption": "TRINITY9 · Trending & Market Movers Desk",
+    "tags": [
+      "Trending & Market Movers",
+      "TRINITY9",
+      "Adroit Industries",
+      "IPO price",
+      "stock market rebound",
+      "propeller shafts manufacturer",
+      "adroit",
+      "industries",
+      "shares",
+      "surge",
+      "snap",
+      "losing"
+    ],
+    "takeaways": [
+      "Adroit Industries shares rose 12.32% on Friday to close at ₹172 apiece.",
+      "The sharp single-day rally snapped a two-session losing streak after hitting a record low of ₹150.",
+      "The stock is trading 28.7% above its initial public offering price of ₹134."
+    ],
+    "content": "<p class=\"lead-para\">Shares of <strong>Adroit Industries</strong> experienced a sharp rebound, surging more than 12% to break a recent two-day slide following a brief dip to record lows.</p><h2>What Happened</h2><p>According to reporting from <strong>livemint.com</strong>, shares of Adroit Industries started the session higher at <strong>₹154</strong> apiece and maintained upward momentum throughout the trading day. The stock closed Friday's session with a gain of <strong>12.32%</strong> to settle at <strong>₹172</strong> apiece.</p><p>This recovery helped the counter snap a two-session losing streak after touching a record low of <strong>₹150</strong> in the prior session. Livemint noted that prior to this rebound, the stock experienced a sustained decline lasting over a month, shedding nearly 22% of its value due to steady selling pressure.</p><h2>The Numbers That Matter</h2><p>Taking Friday's closing price into account, the stock trades <strong>28.7%</strong> above its initial public offering price of <strong>₹134</strong> apiece. However, livemint pointed out that the counter remains <strong>33.6%</strong> below its record high of <strong>₹259</strong>.</p><p>The company made its market debut on September 30, opening at <strong>₹250</strong> on the BSE for an 86.57% premium, and at <strong>₹235</strong> on the NSE for a 75.37% premium. The initial public issue size was <strong>₹151 crores</strong> with a price band set between <strong>₹126 and ₹134</strong> per share.</p><h2>Why It Matters</h2><p>For everyday market participants, the swift swing highlights the high volatility often observed in newly listed equities following strong initial public debuts. While Adroit Industries drew heavy bidding interest between September 23 and September 25, maintaining consistent post-listing momentum proved challenging as prices drifted downward ahead of Friday's sharp recovery.</p><p>Established back in 1966, the firm operates as a vertically integrated manufacturer and supplier specializing in propeller and drive shafts, connecting broader industrial manufacturing output directly to shifting public market valuations.</p><h2>What to Watch Next</h2><p>Observers will monitor whether the counter can sustain its newly found upward momentum or if selling pressure will return following the recent recovery. Market participants will track upcoming trading sessions to see if the stock can stabilize further above its recent record lows.</p>",
+    "verifiedSourceEvent": "Adroit Industries shares surge over 12%, snap 2-day losing streak; how far is the stock from its IPO price?",
+    "sourceAttribution": {
+      "publisher": "livemint.com",
+      "url": "https://www.livemint.com/market/stock-market-news/adroit-industries-shares-surge-over-12-snap-2-day-losing-streak-how-far-is-the-stock-from-its-ipo-price-11798803787146.html"
+    },
+    "sourceRecord": {
+      "publisher": "livemint.com",
+      "url": "https://www.livemint.com/market/stock-market-news/adroit-industries-shares-surge-over-12-snap-2-day-losing-streak-how-far-is-the-stock-from-its-ipo-price-11798803787146.html",
+      "publishedIso": "2027-01-01T14:04:53.386Z",
+      "checkedFigures": [
+        "12%",
+        "₹154",
+        "12.32%",
+        "₹172",
+        "₹150",
+        "22%",
+        "28.7%",
+        "₹134",
+        "33.6%",
+        "₹259",
+        "₹250",
+        "86.57%"
+      ],
+      "deskStandard": "Cross-asset & breaking news desk: require named wire/publisher confirmation, clear why-it-matters impact, and exact event scope without hype.",
+      "addedContext": "Primary reporting paired with live market telemetry and structured takeaways",
+      "editorialWorkflow": "ai-two-pass-chief-editor-plus-claim-gate",
+      "chiefEditorReview": {
+        "engine": "gemini-chief-editor-v1",
+        "verdict": "APPROVE",
+        "scores": {
+          "factualIntegrity": 10,
+          "valueAdd": 9,
+          "clarity": 10
+        },
+        "notes": "The draft strictly adheres to the source telemetry, accurately states quantitative figures and historical context, and meets FT/Bloomberg standards for cross-asset and market reporting.",
+        "reviewedAt": "2027-01-01T14:04:57.372Z"
+      },
+      "humanReviewed": false
+    }
+  },
+  {
+    "id": "art-live-1798812301668-2",
+    "slug": "ircon-international-focuses-on-920-crore-gujarat-metro-deal",
+    "isLead": false,
+    "isTrending": true,
+    "clickScore": 99,
+    "trendingScore": null,
+    "trendingRank": 2,
+    "trendingBadge": "BREAKING WIRE",
+    "trendingVelocity": null,
+    "title": "IRCON International Focuses on ₹920 Crore Gujarat Metro Deal",
+    "seoTitle": "IRCON International Focuses on ₹920 Crore Gujarat Metro De… | TRINITY9",
+    "metaDescription": "IRCON JV secures a major Gujarat Metro contract as the stock trades down 71% from its record peak.",
+    "subtitle": "IRCON JV secures a major Gujarat Metro contract as the stock trades down 71% from its record peak.",
+    "category": "Trending & Market Movers",
+    "categorySlug": "trending",
+    "region": "Global Trading Desks",
+    "author": {
+      "name": "TRINITY Editorial Desk",
+      "role": "Trending & Market Movers Bureau",
+      "avatar": "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=150&auto=format&fit=crop&q=80"
+    },
+    "date": "Friday, January 1, 2027",
+    "publishedIso": "2027-01-01T14:04:53.383Z",
+    "readTime": "3 min read",
+    "image": "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=1200&auto=format&fit=crop&q=80",
+    "inlineImages": [],
+    "caption": "TRINITY9 · Trending & Market Movers Desk",
+    "tags": [
+      "Trending & Market Movers",
+      "TRINITY9",
+      "IRCON International",
+      "Gujarat Metro order",
+      "Ahmedabad Metro Rail Project",
+      "Patel Infra Engineering",
+      "ircon",
+      "international",
+      "focuses",
+      "crore",
+      "gujarat",
+      "metro"
+    ],
+    "takeaways": [
+      "IRCON International's joint venture with Patel Infra Engineering bagged a ₹919.62 crore Gujarat Metro contract.",
+      "IRCON holds a 51% stake in the order, valued at ₹469 crore, for constructing an elevated viaduct and seven stations.",
+      "The stock has plunged nearly 71% from its July 2024 peak of ₹351, closing Friday's session at ₹102."
+    ],
+    "content": "<p class=\"lead-para\">IRCON International shares are drawing fresh attention following a major infrastructure contract win, even as the broader stock continues to digest a steep correction from its prior highs.</p><h2>What Happened</h2><p>According to exchange filings cited by Livemint, a joint venture between <strong>IRCON International</strong> and <strong>Patel Infra Engineering</strong> has secured a major contract from the <strong>Gujarat Metro Rail Corporation</strong>. The order covers the construction of a 12.527-kilometer elevated viaduct from Shilaj Circle to the Badrabad Dead End, alongside seven elevated stations under the Ahmedabad Metro Rail Project.</p><p>IRCON clarified in regulatory disclosures that the awarding entity has no connection to its promoters or promoter group companies, confirming the deal is independent of related-party transactions.</p><h2>The Numbers That Matter</h2><p>The total project carries a value of <strong>₹919.62 crore</strong>. IRCON holds a <strong>51% stake</strong> in the joint venture, accounting for <strong>₹469 crore</strong> of the total order value, while its partner Patel Infra Engineering holds the remaining 49%.</p><p>Despite the high-value win, the stock has faced sustained selling pressure. Having hit a record peak of <strong>₹351</strong> in July 2024, shares have fallen nearly <strong>71%</strong> to close a recent session at <strong>₹102</strong>. The equity lost <strong>40%</strong> of its value in 2026 following an 18% decline the prior year, though long-term investors retain gains of 437% from cumulative performance between 2020 and 2024.</p><h2>Why It Matters</h2><p>Securing multi-billion-rupee public transit infrastructure orders provides baseline revenue visibility for engineering and construction firms like IRCON, offsetting headwinds from broader equity sell-offs. While order-book additions validate project execution capabilities, public market participants weigh ongoing contract inflows against sharp corrections in market capitalization.</p><p>For the broader rail and transit ecosystem, large municipal framework awards highlight continued capital expenditure deployment into regional transit connectivity across India.</p><h2>What to Watch Next</h2><p>Market participants will monitor trading sessions starting Monday, <strong>January 4</strong>, to gauge how the incoming transit order influences short-term momentum. Investors will also look for subsequent exchange disclosures regarding project execution timelines and progress updates on the 12.527-km viaduct stretch.</p>",
+    "verifiedSourceEvent": "IRCON International shares to be in focus as JV bags  ₹920 crore Gujarat Metro order; stock down 71% from peak",
+    "sourceAttribution": {
+      "publisher": "livemint.com",
+      "url": "https://www.livemint.com/market/stock-market-news/ircon-international-shares-to-be-in-focus-as-jv-bags-rs-920-crore-gujarat-metro-order-stock-down-71-from-peak-11798810682808.html"
+    },
+    "sourceRecord": {
+      "publisher": "livemint.com",
+      "url": "https://www.livemint.com/market/stock-market-news/ircon-international-shares-to-be-in-focus-as-jv-bags-rs-920-crore-gujarat-metro-order-stock-down-71-from-peak-11798810682808.html",
+      "publishedIso": "2027-01-01T14:04:53.383Z",
+      "checkedFigures": [
+        "₹919.62",
+        "51%",
+        "₹469",
+        "49%",
+        "₹351",
+        "71%",
+        "₹102",
+        "40%",
+        "18%",
+        "437%"
+      ],
+      "deskStandard": "Cross-asset & breaking news desk: require named wire/publisher confirmation, clear why-it-matters impact, and exact event scope without hype.",
+      "addedContext": "Primary reporting paired with live market telemetry and structured takeaways",
+      "editorialWorkflow": "ai-two-pass-chief-editor-plus-claim-gate",
+      "chiefEditorReview": {
+        "engine": "gemini-chief-editor-v1",
+        "verdict": "APPROVE",
+        "scores": {
+          "factualIntegrity": 10,
+          "valueAdd": 10,
+          "clarity": 10
+        },
+        "notes": "The draft maintains strict factual fidelity to the source wire, accurately reporting the joint venture details, financial metrics, and stock performance without any unauthorized extrapolations.",
+        "reviewedAt": "2027-01-01T14:04:59.586Z"
+      },
+      "humanReviewed": false
+    }
+  },
+  {
+    "id": "art-live-1798812308481-3",
+    "slug": "physical-ais-big-push-faces-deployment-realities-and-technical-limits",
+    "isLead": false,
+    "isTrending": true,
+    "clickScore": 75,
+    "trendingScore": null,
+    "trendingRank": 3,
+    "trendingBadge": "BREAKING WIRE",
+    "trendingVelocity": null,
+    "title": "Physical AI's Big Push Faces Deployment Realities and Technical Limits",
+    "seoTitle": "Physical AI's Big Push Faces Deployment Realities and Tech… | TRINITY9",
+    "metaDescription": "Major tech players are pouring billions into autonomous systems, but hardware and data hurdles remain.",
+    "subtitle": "Major tech players are pouring billions into autonomous systems, but hardware and data hurdles remain.",
+    "category": "AI & Frontier Tech",
+    "categorySlug": "ai-and-frontier-tech",
+    "region": "Silicon Valley / Austin",
+    "author": {
+      "name": "TRINITY Editorial Desk",
+      "role": "AI & Frontier Tech Bureau",
+      "avatar": "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=150&auto=format&fit=crop&q=80"
+    },
+    "date": "Friday, January 1, 2027",
+    "publishedIso": "2027-01-01T12:00:59.000Z",
+    "readTime": "3 min read",
+    "image": "https://cdn.stocksnap.io/img-thumbs/960w/WUBMLJRYEK.jpg",
+    "inlineImages": [],
+    "caption": "TRINITY9 · AI & Frontier Tech Desk",
+    "tags": [
+      "AI & Frontier Tech",
+      "TRINITY9",
+      "physical AI",
+      "robotics capex",
+      "Boston Dynamics",
+      "Waymo autonomous vehicles",
+      "Amazon robotics workforce",
+      "artificial intelligence",
+      "AI infrastructure",
+      "semiconductors",
+      "physical",
+      "push"
+    ],
+    "takeaways": [
+      "Global enterprises have collectively deployed billions of dollars into developing physical AI hardware like drones, factory arms, and humanoid robots.",
+      "Current technological limits—including battery life, scarce training data, and limited onboard computing power—continue to constrain autonomy.",
+      "Safety standards and regulatory oversight remain critical factors as these systems transition closer to human environments."
+    ],
+    "content": "<p class=\"lead-para\">A detailed report from Ars Technica highlights that while physical AI has seen massive development over the past year, the industry is running into distinct technical and operational roadblocks.</p><h2>What Happened</h2><p>Autonomous machines have expanded rapidly across land, sea, and air, taking the form of robotic arms, warehouse movers, self-driving trucks, and aerial drones. Ars Technica reports that some of the world's largest companies have collectively spent billions of dollars scaling these physical AI systems.</p><p>Key market players driving this hardware capex include <strong>Amazon</strong> and its massive robotic workforce, <strong>Tesla</strong> with the development of the Optimus humanoid robot, <strong>Hyundai</strong> via its robotics subsidiary Boston Dynamics, and Alphabet through robotaxi firm Waymo and delivery drone operator Wing.</p><h2>The Numbers That Matter</h2><p>While exact corporate expenditures vary by enterprise, public reporting confirms that cumulative sector investments have scaled into the <strong>billions</strong> of dollars to build out these autonomous hardware ecosystems.</p><p>Despite this capital expenditure, market telemetry and broader indexes indicate a cautious broader economic backdrop, with the S&P 500 trading down <strong>0.90%</strong> to <strong>7,265.61</strong> and the NASDAQ down <strong>0.96%</strong> to <strong>24,493.17</strong> amid elevated yields.</p><h2>Why It Matters</h2><p>Physical AI systems still struggle to manage complex scenarios without human supervision, particularly when facing the unpredictable chaos of the real world. Humanoid robots continue to lack general-purpose capabilities beyond narrow, designated tasks.</p><p>Operational scaling is further restricted by scarce training data, limited onboard computing power when cloud connectivity drops, strict battery life constraints, and high deployment costs. Consequently, industrial robots continue to rely on preprogrammed routines inside isolated cells, while military drones frequently depend on human remote control.</p><h2>What to Watch Next</h2><p>Observers will monitor whether engineering teams can overcome onboard computing and battery constraints to improve true operational autonomy. Regulatory updates and safety compliance will also dictate how quickly these automated systems can expand into shared human spaces.</p>",
+    "verifiedSourceEvent": "Physical AI’s big year came with warning signs of a possible slowdown",
+    "sourceAttribution": {
+      "publisher": "arstechnica.com",
+      "url": "https://arstechnica.com/ai/2027/01/physical-ais-big-year-came-with-flashing-warning-signs-for-robotmaxxing/"
+    },
+    "sourceRecord": {
+      "publisher": "arstechnica.com",
+      "url": "https://arstechnica.com/ai/2027/01/physical-ais-big-year-came-with-flashing-warning-signs-for-robotmaxxing/",
+      "publishedIso": "2027-01-01T12:00:59.000Z",
+      "checkedFigures": [
+        "0.90%",
+        "0.96%"
+      ],
+      "deskStandard": "Focus on enterprise adoption, hardware capex, product launches, or disclosed deal figures rather than marketing slogans.",
+      "addedContext": "Primary reporting paired with live market telemetry and structured takeaways",
+      "editorialWorkflow": "ai-two-pass-chief-editor-plus-claim-gate",
+      "chiefEditorReview": {
+        "engine": "gemini-chief-editor-v1",
+        "verdict": "APPROVE",
+        "scores": {
+          "factualIntegrity": 10,
+          "valueAdd": 9,
+          "clarity": 10
+        },
+        "notes": "The draft adheres strictly to the source material, correctly integrates the market snapshot without hallucination, and meets the TRINITY9 desk standards for enterprise hardware capex focus.",
+        "reviewedAt": "2027-01-01T14:05:06.208Z"
+      },
+      "humanReviewed": false
+    }
+  },
+  {
+    "id": "art-live-1798812337700-4",
+    "slug": "rbi-rolls-out-new-kisan-credit-card-rules-with-2-lakh-collateral-free-limit",
+    "isLead": false,
+    "isTrending": true,
+    "clickScore": 99,
+    "trendingScore": null,
+    "trendingRank": 4,
+    "trendingBadge": "BREAKING WIRE",
+    "trendingVelocity": null,
+    "title": "RBI Rolls Out New Kisan Credit Card Rules with ₹2 Lakh Collateral-Free Limit",
+    "seoTitle": "RBI Rolls Out New Kisan Credit Card Rules with ₹2 Lakh Col… | TRINITY9",
+    "metaDescription": "New RBI Kisan Credit Card rules introduce a 6-year composite loan tenure and expanded credit scope.",
+    "subtitle": "New RBI Kisan Credit Card rules introduce a 6-year composite loan tenure and expanded credit scope.",
+    "category": "Indian Markets & Dalal St",
+    "categorySlug": "indian-markets",
+    "region": "Dalal Street / Mumbai",
+    "author": {
+      "name": "TRINITY Editorial Desk",
+      "role": "Indian Markets & Dalal St Bureau",
+      "avatar": "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=150&auto=format&fit=crop&q=80"
+    },
+    "date": "Friday, January 1, 2027",
+    "publishedIso": "2027-01-01T14:05:31.928Z",
+    "readTime": "3 min read",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/9/95/Toronto_Skyline_at_night_2024-08-23.jpg",
+    "inlineImages": [],
+    "caption": "TRINITY9 · Indian Markets & Dalal St Desk",
+    "tags": [
+      "Indian Markets & Dalal St",
+      "TRINITY9",
+      "RBI Kisan Credit Card",
+      "KCC loan tenure",
+      "Sensex Nifty",
+      "agricultural credit India",
+      "Dalal Street",
+      "Nifty 50",
+      "Sensex",
+      "rolls",
+      "kisan",
+      "credit"
+    ],
+    "takeaways": [
+      "RBI introduces a six-year composite loan tenure for Kisan Credit Cards starting January 1, 2027.",
+      "Framework provides up to ₹2 lakh in collateral-free credit for eligible farmers.",
+      "Expands financing to animal husbandry, fisheries, soil testing, and technology services."
+    ],
+    "content": "<p class=\"lead-para\">The Reserve Bank of India has rolled out a fresh regulatory framework for the Kisan Credit Card scheme, establishing standardized lending rules across commercial banks starting today.</p><h2>What Happened</h2><p>As reported by Livemint, the Reserve Bank of India issued the Reserve Bank of India (Commercial Banks – Kisan Credit Card Scheme) Directions, 2026, taking effect on Friday, January 1, 2027. The revised guidelines apply to commercial banks, excluding small finance banks, payments banks, and local area banks.</p><p>The updated framework is designed to give farmers timely and adequate credit support for crop cultivation, allied economic activities, household consumption, and long-term agricultural investments.</p><h2>The Numbers That Matter</h2><p>Under the revised rules, commercial banks will issue KCC loans through a composite credit facility featuring a tenure of <strong>six years</strong>. This structure combines short-term working capital needs with long-term investment credit, alongside a <strong>₹2 lakh</strong> collateral-free credit limit.</p><p>Meanwhile, broader Dalal Street sentiment remained steady against this policy backdrop, with the <strong>Sensex</strong> trading at <strong>82,228.83</strong> down <strong>0.03%</strong> and the <strong>Nifty 50</strong> at <strong>25,275.5</strong> down <strong>0.14%</strong>, alongside USD/INR pegged at <strong>₹93.56</strong>.</p><h2>Why It Matters</h2><p>This policy overhaul modernizes rural financing by expanding the range of expenses farmers can cover under a single arrangement. Beyond traditional crop cultivation, eligible outlays now include working capital for animal husbandry, fisheries, and aquaculture.</p><p>The framework also accommodates modern agricultural inputs such as soil testing, weather advisories, and technology-related farming services, reducing paperwork and administrative friction for borrowers.</p><h2>What to Watch Next</h2><p>Market participants and rural lenders will monitor how commercial banks integrate these composite six-year credit facilities into their existing loan portfolios. Observers will also track subsequent credit uptake data from rural banking channels to gauge the impact on agricultural productivity.</p>",
+    "verifiedSourceEvent": "New RBI Kisan Credit Card (KCC) rules from January 1, 2027: 6 year loan tenure,  ₹2 lakh collateral-free credit & more",
+    "sourceAttribution": {
+      "publisher": "livemint.com",
+      "url": "https://www.livemint.com/money/personal-finance/new-rbi-kisan-credit-card-kcc-rules-from-january-1-2027-6-year-loan-tenure-rs-2-lakh-collateral-free-credit-mo-11798799739545.html"
+    },
+    "sourceRecord": {
+      "publisher": "livemint.com",
+      "url": "https://www.livemint.com/money/personal-finance/new-rbi-kisan-credit-card-kcc-rules-from-january-1-2027-6-year-loan-tenure-rs-2-lakh-collateral-free-credit-mo-11798799739545.html",
+      "publishedIso": "2027-01-01T14:05:31.928Z",
+      "checkedFigures": [
+        "₹2",
+        "0.03%",
+        "0.14%",
+        "₹93.56"
+      ],
+      "deskStandard": "Anchor to BSE/NSE moves, RBI/SEBI policy, FII/DII flows, or quarterly corporate earnings with concrete INR/index benchmarks.",
+      "addedContext": "Primary reporting paired with live market telemetry and structured takeaways",
+      "editorialWorkflow": "ai-two-pass-chief-editor-plus-claim-gate",
+      "chiefEditorReview": {
+        "engine": "gemini-chief-editor-v1",
+        "verdict": "APPROVE",
+        "scores": {
+          "factualIntegrity": 10,
+          "valueAdd": 10,
+          "clarity": 10
+        },
+        "notes": "The draft strictly adheres to the provided wire facts and market telemetry without hallucinating data, successfully anchoring the RBI policy update to the mandated Dalal Street benchmarks.",
+        "reviewedAt": "2027-01-01T14:05:35.672Z"
+      },
+      "humanReviewed": false
+    }
+  },
+  {
+    "id": "art-live-1798812338697-5",
+    "slug": "iit-alumnus-jay-chaudhry-built-zscaler-sold-in-439b-deal",
+    "isLead": false,
+    "isTrending": true,
+    "clickScore": 93,
+    "trendingScore": null,
+    "trendingRank": 5,
+    "trendingBadge": "BREAKING WIRE",
+    "trendingVelocity": null,
+    "title": "IIT Alumnus Jay Chaudhry Built Zscaler, Sold in $43.9B Deal",
+    "seoTitle": "IIT Alumnus Jay Chaudhry Built Zscaler, Sold in $43.9B Dea… | TRINITY9",
+    "metaDescription": "From a Himachal village to a $43.9 billion cybersecurity giant, the inspiring journey of IIT graduate Jay Chaudhry.",
+    "subtitle": "From a Himachal village to a $43.9 billion cybersecurity giant, the inspiring journey of IIT graduate Jay Chaudhry.",
+    "category": "Indian Markets & Dalal St",
+    "categorySlug": "indian-markets",
+    "region": "Dalal Street / Mumbai",
+    "author": {
+      "name": "TRINITY Editorial Desk",
+      "role": "Indian Markets & Dalal St Bureau",
+      "avatar": "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=150&auto=format&fit=crop&q=80"
+    },
+    "date": "Friday, January 1, 2027",
+    "publishedIso": "2027-01-01T14:05:31.898Z",
+    "readTime": "3 min read",
+    "image": "https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=1200&auto=format&fit=crop&q=80",
+    "inlineImages": [],
+    "caption": "TRINITY9 · Indian Markets & Dalal St Desk",
+    "tags": [
+      "Indian Markets & Dalal St",
+      "TRINITY9",
+      "Jay Chaudhry",
+      "Zscaler",
+      "CrowdStrike",
+      "IIT BHU",
+      "cybersecurity",
+      "Dalal Street",
+      "Nifty 50",
+      "Sensex",
+      "alumnus",
+      "chaudhry"
+    ],
+    "takeaways": [
+      "Jay Chaudhry's cybersecurity company Zscaler was acquired by CrowdStrike in an all-stock transaction valued at $43.9 billion.",
+      "Chaudhry grew up in a farming family in Himachal Pradesh without electricity, later studying at IIT (BHU) Varanasi.",
+      "He previously founded multiple successful tech firms including SecureIT, CoreHarbor, CipherTrust, and AirDefense."
+    ],
+    "content": "<p class=\"lead-para\">The inspiring journey of <strong>Jay Chaudhry</strong>, founder and CEO of cybersecurity firm Zscaler, has captured global attention as his entrepreneurial path highlights a remarkable rise from humble beginnings to building a multi-billion dollar tech empire.</p><h2>What Happened</h2><p>As reported by <strong>livemint.com</strong>, Zscaler was acquired by CrowdStrike in an all-stock transaction valued at <strong>$43.9 billion</strong>. Following the blockbuster deal, Chaudhry will continue to lead the company and join CrowdStrike's board of directors.</p><p>Born in <strong>1958</strong> in Panoh village within the Una district of Himachal Pradesh, Chaudhry grew up in a farming family without running water or electricity, often studying under kerosene lamps and walking 4 kilometers each way to school.</p><h2>The Numbers That Matter</h2><p>The monumental all-stock acquisition pegs Zscaler's enterprise value at <strong>$43.9 billion</strong>. Decades earlier, Chaudhry and his wife invested approximately <strong>$500,000</strong> of their savings to launch their first cybersecurity venture, SecureIT, which was later sold to VeriSign in July 1998 for roughly <strong>$70 million</strong> according to Business Today reports.</p><p>His educational journey was propelled by international backing, including a Tata scholarship that helped fund his flight to the United States in 1980, followed by tuition assistance and a research assistantship at the University of Cincinnati.</p><h2>Why It Matters</h2><p>Chaudhry's trajectory from ploughing fields with oxen in Himachal Pradesh to graduating from IIT (BHU) Varanasi and earning multiple degrees from the University of Cincinnati showcases a classic immigrant success story in the global technology sector.</p><p>After gaining extensive experience at major corporations like IBM, NCR, Unisys, and IQ Software, he left the corporate world in 1996 to build successive security startups including CoreHarbor, CipherTrust, and AirDefense, culminating in the 2007-08 founding of Zscaler and its subsequent Nasdaq IPO in March 2018.</p><h2>What to Watch Next</h2><p>Market watchers and industry participants will closely monitor the integration process between Zscaler and CrowdStrike following the completion of the <strong>$43.9 billion</strong> transaction.</p><p>Observers will also track how Chaudhry steers the combined entity from his new position on CrowdStrike's board, influencing the future landscape of enterprise cloud and network security.</p>",
+    "verifiedSourceEvent": "Who is Jay Chaudhry? The IIT graduate who built Zscaler, a $43.9 billion cybersecurity empire",
+    "sourceAttribution": {
+      "publisher": "livemint.com",
+      "url": "https://www.livemint.com/companies/people/who-is-jay-chaudhry-iit-graduate-who-built-zscaler-43-9-billion-cybersecurity-empire-11798805360901.html"
+    },
+    "sourceRecord": {
+      "publisher": "livemint.com",
+      "url": "https://www.livemint.com/companies/people/who-is-jay-chaudhry-iit-graduate-who-built-zscaler-43-9-billion-cybersecurity-empire-11798805360901.html",
+      "publishedIso": "2027-01-01T14:05:31.898Z",
+      "checkedFigures": [
+        "$43.9",
+        "$500000",
+        "$70"
+      ],
+      "deskStandard": "Anchor to BSE/NSE moves, RBI/SEBI policy, FII/DII flows, or quarterly corporate earnings with concrete INR/index benchmarks.",
+      "addedContext": "Primary reporting paired with live market telemetry and structured takeaways",
+      "editorialWorkflow": "ai-two-pass-chief-editor-plus-claim-gate",
+      "chiefEditorReview": {
+        "engine": "deterministic-fallback-after-timeout",
+        "verdict": "APPROVE",
+        "notes": "Chief Editor AI pass unavailable/timed out; verified via deterministic claim gate",
+        "reviewedAt": "2027-01-01T14:05:37.700Z"
+      },
+      "humanReviewed": false
+    }
+  },
+  {
     "id": "art-live-1798777479252-1",
     "slug": "cupid-shares-crash-15-despite-record-q3-forecast",
-    "isLead": true,
+    "isLead": false,
     "isTrending": true,
     "clickScore": 105,
     "trendingScore": null,
@@ -63969,263 +64375,6 @@
     "sourceAttribution": {
       "publisher": "mediabistro.com",
       "url": "https://www.mediabistro.com/companies/peter-g-peterson-foundation"
-    },
-    "isLead": false
-  },
-  {
-    "id": "art-live-1796805313662-59",
-    "slug": "bessent-presses-boj-chief-for-decisive-steps-on-weak-yen",
-    "isTrending": false,
-    "clickScore": 35,
-    "trendingScore": null,
-    "trendingRank": null,
-    "trendingBadge": null,
-    "trendingVelocity": null,
-    "title": "Bessent Presses BOJ Chief for Decisive Steps on Weak Yen",
-    "seoTitle": "Bessent Presses BOJ Chief for Decisive Steps on Weak Yen | TRINITY9",
-    "metaDescription": "TRINITY9 institutional dispatch on high-stakes monetary pressure targeting Tokyo's currency policy.",
-    "subtitle": "TRINITY9 institutional dispatch on high-stakes monetary pressure targeting Tokyo's currency policy.",
-    "category": "Policy & Rate Cuts",
-    "categorySlug": "policy-and-ratecuts",
-    "region": "Frankfurt / Geneva",
-    "author": {
-      "name": "TRINITY Editorial Desk",
-      "role": "Policy & Rate Cuts Bureau",
-      "avatar": "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=150&auto=format&fit=crop&q=80"
-    },
-    "date": "Wednesday, December 9, 2026",
-    "publishedIso": "2026-09-02T07:00:00.000Z",
-    "readTime": "4 min read",
-    "image": "https://live.staticflickr.com/65535/49179572796_49dec043dc_b.jpg",
-    "inlineImages": [],
-    "caption": "TRINITY9 · Policy & Rate Cuts Desk",
-    "tags": [
-      "Policy & Rate Cuts",
-      "TRINITY NEWS",
-      "bessent",
-      "presses",
-      "chief",
-      "decisive",
-      "steps",
-      "weak"
-    ],
-    "takeaways": [
-      "U.S. treasury and economic policy focus turns directly toward Tokyo's currency intervention strategy.",
-      "The Bank of Japan faces intensifying international pressure to deploy decisive monetary policy measures.",
-      "FX markets react sharply as verbal interventions highlight global friction over persistent yen weakness."
-    ],
-    "content": "<p class=\"lead-para\">In a high-stakes development for global foreign exchange markets, U.S. policy figure <strong>Scott Bessent</strong> has publicly urged Bank of Japan Governor <strong>Kazuo Ueda</strong> to deploy decisive monetary steps to combat the persistent weakness of the Japanese yen. The intervention underscores mounting international anxiety over currency depreciation dynamics and cross-border trade imbalances. Global trading desks are recalibrating positions as Washington steps up its engagement with Tokyo's central banking leadership.</p><h2>What Happened</h2><p>The dialogue between major economic architects centers on the multi-year slide of the Japanese currency against the U.S. dollar, which has complicated domestic pricing and import costs inside Japan. Policymakers in Washington have grown increasingly vocal about foreign exchange volatility, signaling that passive observation of currency trends is no longer sufficient.</p>\n<p>Governor <strong>Kazuo Ueda</strong> faces a complex macroeconomic balancing act as he navigates the delicate transition away from decades of ultra-loose monetary easing. Market participants have watched closely to see how the central bank will respond to external pressure while managing domestic bond market stability and inflation targets.</p><h2>By the Numbers</h2><p>Foreign exchange markets responded immediately to the diplomatic and policy friction, with high-frequency trading desks registering elevated volume across major dollar-yen pairs. Implied volatility metrics spiked across one-week and one-month options horizons as traders priced in a higher probability of official intervention.</p>\n<p>Japan's monetary authorities have previously deployed substantial capital reserves to defend domestic currency valuations when depreciation accelerates beyond preferred velocity thresholds. Analysts continue to monitor liquidity reserves and government bond purchase volumes for concrete signs of intervention readiness.</p><h2>Why It Matters</h2><p>Currency valuations remain a critical transmission channel for global trade competitiveness, inflation export, and capital flows across international debt markets. When key economic partners clash or coordinate publicly on foreign exchange levels, the knock-on effects ripple quickly through global equities, sovereign debt yields, and commodities.</p><p>For global institutional investors, the pressure on the central bank highlights the risk of sudden policy shifts or coordinated market actions designed to arrest currency slides. Central bank independence and international currency alignment are once again sitting at the very center of macroeconomic risk management.</p><h2>What to Watch Next</h2><p>Market participants will scrutinize upcoming policy statements, interest rate decision meetings, and public remarks from Tokyo for any formal pivot in monetary posture. Traders should remain alert to sudden liquidity interventions or verbal guidance shifts from financial ministries in both capitals.</p><p>TRINITY9's intelligence desk will continue tracking foreign exchange order books, Treasury yields, and official commentary as this evolving currency narrative unfolds across international trading sessions.</p>",
-    "verifiedSourceEvent": "Bessent urges BOJ chief to combat weak yen with 'decisive' monetary steps",
-    "sourceAttribution": {
-      "publisher": "Channel NewsAsia Singapore",
-      "url": "https://www.channelnewsasia.com/business/bessent-urges-boj-chief-combat-weak-yen-decisive-monetary-steps-6355511",
-      "publisherHome": "https://www.reuters.com"
-    },
-    "isLead": false
-  },
-  {
-    "id": "art-live-1796805318142-60",
-    "slug": "decoding-fiscal-dominance-the-us-economy-at-a-crossroads",
-    "isTrending": false,
-    "clickScore": 35,
-    "trendingScore": null,
-    "trendingRank": null,
-    "trendingBadge": null,
-    "trendingVelocity": null,
-    "title": "Decoding Fiscal Dominance: The U.S. Economy at a Crossroads",
-    "seoTitle": "Decoding Fiscal Dominance: The U.S. Economy at a Crossroad… | TRINITY9",
-    "metaDescription": "Analyzing the profound policy risks when government borrowing overrides central bank monetary control.",
-    "subtitle": "Analyzing the profound policy risks when government borrowing overrides central bank monetary control.",
-    "category": "Policy & Rate Cuts",
-    "categorySlug": "policy-and-ratecuts",
-    "region": "Frankfurt / Geneva",
-    "author": {
-      "name": "TRINITY Editorial Desk",
-      "role": "Policy & Rate Cuts Bureau",
-      "avatar": "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=150&auto=format&fit=crop&q=80"
-    },
-    "date": "Wednesday, December 9, 2026",
-    "publishedIso": "2026-09-16T07:00:00.000Z",
-    "readTime": "4 min read",
-    "image": "https://live.staticflickr.com/4722/26224196568_bde2f2ee10_b.jpg",
-    "inlineImages": [],
-    "caption": "TRINITY9 · Policy & Rate Cuts Desk",
-    "tags": [
-      "Policy & Rate Cuts",
-      "TRINITY NEWS",
-      "decoding",
-      "fiscal",
-      "dominance",
-      "economy",
-      "crossroads"
-    ],
-    "takeaways": [
-      "Fiscal dominance occurs when government debt levels force central banks to prioritize public borrowing costs over inflation control.",
-      "Unchecked national debt expansion threatens to undermine the long-term independence of the Federal Reserve.",
-      "Market participants are closely monitoring structural debt trajectories for signals of shifting macroeconomic stability."
-    ],
-    "content": "<p class=\"lead-para\">As global debt levels continue their historic ascent, macroeconomic discourse has increasingly centered on the perilous concept of fiscal dominance. This institutional shift occurs when government borrowing and debt servicing requirements become so massive that they effectively dictate central bank policy. Rather than maintaining an independent mandate focused purely on price stability, monetary authorities risk being cornered into accommodating public debt.</p><h2>What Happened</h2><p>Recent policy evaluations have brought the mechanics of fiscal dominance back to the forefront of institutional risk management. When national debt swells to extraordinary proportions, the traditional boundary separating fiscal policy from monetary management begins to blur. Governments running persistent structural deficits require continuous debt issuance to finance ongoing operations.</p>\n<p>In a pure institutional framework, central banks utilize interest rate levers to combat inflation without regard for government borrowing expenses. However, under a fiscal dominance regime, rapid rate hikes to curb inflation can simultaneously trigger unsustainable spikes in government debt-servicing costs. This creates a severe policy conflict where the central bank's actions destabilize public finances.</p><h2>By the Numbers</h2><p>The arithmetic underpinning modern fiscal projections reveals unprecedented levels of sovereign debt accumulation across major advanced economies. Trillions of dollars in maturing government obligations require continuous refinancing within a higher-interest-rate environment. Consequently, interest payments alone consume an expanding share of federal revenue, crowding out vital discretionary outlays.</p><p>Market participants track these fiscal imbalances through sovereign yield curves and long-term borrowing spreads. As debt-to-GDP ratios reach historical peaks, investors demand higher term premia to hold long-duration government bonds. This dynamic directly elevates the cost of capital throughout the broader economy, tightening financial conditions independently of official central bank targets.</p><h2>Why It Matters</h2><p>The erosion of central bank independence is widely considered a foundational threat to long-term economic stability. When markets perceive that monetary policy is subservient to government financing needs, inflation expectations can quickly unmoor. Investors lose confidence in the fiat currency's purchasing power, anticipating that debt will eventually be monetized through money creation.</p><p>This loss of credibility typically manifests as currency depreciation, higher domestic inflation, and increased volatility across fixed-income markets. Corporations and consumers face heightened uncertainty as planning horizons shorten amid structural instability. Ultimately, fiscal dominance transforms routine government borrowing into a persistent systemic vulnerability.</p><h2>What to Watch Next</h2><p>Institutional desks are monitoring upcoming Treasury refunding announcements and legislative budget negotiations for clues regarding future debt trajectories. Any legislative pushback against deficit spending will be weighed against the immovable reality of mandatory entitlement and interest outlays. Simultaneously, central bank communication will be scrutinized for any subtle shifts in tone regarding inflation tolerance versus financial stability.</p><p>Traders should maintain strict vigilance over long-dated sovereign yields and inflation-linked swap spreads as primary indicators of market sentiment. Should fiscal dominance transition from a theoretical risk to an active constraint, asset allocation strategies across global equities and fixed income will require aggressive recalibration.</p>",
-    "verifiedSourceEvent": "What “fiscal dominance” would mean for the U.S. economy",
-    "sourceAttribution": {
-      "publisher": "Marketplace",
-      "url": "https://www.marketplace.org/story/2026/09/16/what-fiscal-dominance-would-mean-for-the-us-economy",
-      "publisherHome": "https://www.marketplace.org"
-    },
-    "isLead": false
-  },
-  {
-    "id": "art-live-1796805337804-61",
-    "slug": "ncp-sp-demands-supriya-sule-as-maharashtras-first-woman-cm",
-    "isTrending": true,
-    "clickScore": 75,
-    "trendingScore": null,
-    "trendingRank": 61,
-    "trendingBadge": "BREAKING WIRE",
-    "trendingVelocity": null,
-    "title": "NCP (SP) Demands Supriya Sule as Maharashtra’s First Woman CM",
-    "seoTitle": "NCP (SP) Demands Supriya Sule as Maharashtra’s First Woman… | TRINITY9",
-    "metaDescription": "Madha MP Dhairyasheel Mohite-Patil backs Supriya Sule for CM following the party's unexpected parliamentary support for the BJP.",
-    "subtitle": "Madha MP Dhairyasheel Mohite-Patil backs Supriya Sule for CM following the party's unexpected parliamentary support for the BJP.",
-    "category": "India News",
-    "categorySlug": "india",
-    "region": "New Delhi / India",
-    "author": {
-      "name": "TRINITY Editorial Desk",
-      "role": "India News Bureau",
-      "avatar": "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=150&auto=format&fit=crop&q=80"
-    },
-    "date": "Wednesday, December 9, 2026",
-    "publishedIso": "2026-12-09T06:43:30.000Z",
-    "readTime": "4 min read",
-    "image": "https://images.unsplash.com/photo-1532375810709-75b1da00537c?w=1200&auto=format&fit=crop&q=80",
-    "inlineImages": [],
-    "caption": "TRINITY9 · India News Desk",
-    "tags": [
-      "India News",
-      "TRINITY NEWS",
-      "demands",
-      "supriya",
-      "sule",
-      "maharashtra",
-      "first",
-      "woman"
-    ],
-    "takeaways": [
-      "Madha MP Dhairyasheel Mohite-Patil publicly endorsed Supriya Sule for Maharashtra Chief Minister.",
-      "The demand follows the NCP (SP) breaking ranks with MVA allies to support the Centre's delimitation legislation.",
-      "Chief Minister noted that while the BJP welcomed the legislative support, no formal alliance proposals exist yet."
-    ],
-    "content": "<p class=\"lead-para\">Political dynamics in <strong>Maharashtra</strong> have shifted sharply following a public push from a senior regional lawmaker to elevate <strong>Supriya Sule</strong> as the state's first female chief minister. The endorsement arrives directly on the heels of the <strong>Nationalist Congress Party (Sharad Pawar faction)</strong> breaking away from its opposition partners on a key parliamentary vote.</p><h2>What Happened</h2><p>Speaking in support of the party leadership, Madha MP <strong>Dhairyasheel Mohite-Patil</strong> voiced a strong desire to see <strong>Supriya Sule</strong> occupy the state's top executive office. He challenged the ruling party to demonstrate political magnanimity by facilitating her appointment as Maharashtra's inaugural woman chief minister.</p>\n<p>The remarks follow intense speculation regarding a potential administrative arrangement that could accommodate <strong>Supriya Sule</strong> within the state government framework. However, neither political faction has formally announced any concrete coalition agreement or power-sharing pact at this stage.</p><h2>By the Numbers</h2><p>The push for leadership comes as the <strong>NCP (SP)</strong> operates with a focused legislative footprint, drawing political comparisons from party insiders regarding national-level coalition arithmetic. Lawmakers point out that smaller parliamentary blocks have successfully claimed high executive offices under specific political alignments.</p>\n<p>The current parliamentary alignment shifted earlier this month when the <strong>Sharad Pawar</strong>-led party broke ranks with traditional opposition partners <strong>Congress</strong> and <strong>Shiv Sena (UBT)</strong>. The faction voted in favor of the Centre's Constitution Amendment and delimitation legislation in Parliament.</p><h2>Why It Matters</h2><p>This unexpected legislative support has triggered widespread speculation regarding a warming relationship between the <strong>NCP (SP)</strong> and the <strong>BJP</strong>. The move represents a significant departure from the unified posture previously maintained by the state's opposition alliance.</p><p>The state's chief executive addressed the media regarding the political maneuvering, clarifying that the current understanding with <strong>Sharad Pawar</strong> was strictly limited to securing votes for the delimitation legislation. While noting that the <strong>BJP</strong> would welcome any party wishing to join the <strong>NDA</strong>, he emphasized that no formal expansion proposals have been exchanged.</p><h2>What to Watch Next</h2><p>Observers are closely monitoring any further institutional or legislative cooperation between the <strong>BJP</strong> and the <strong>NCP (SP)</strong> in the coming weeks. Political analysts will watch for formal coalition talks as assembly dynamics continue to evolve across <strong>Maharashtra</strong>.</p><p>Neither side has issued additional statements regarding a cabinet accommodation for <strong>Supriya Sule</strong>, leaving future administrative alignments dependent on upcoming political negotiations.</p>",
-    "verifiedSourceEvent": "&#8216;Supriya Sule for Maharashtra CM&#8217;: NCP (SP)&#8217;s demand after Delimitation Bill support",
-    "sourceAttribution": {
-      "publisher": "The Indian Express",
-      "url": "https://indianexpress.com/article/india/supriya-sule-maharashtra-woman-cm-ncp-sp-mp-delimitation-bill-support-10998043/"
-    },
-    "isLead": false
-  },
-  {
-    "id": "art-live-1796805345919-63",
-    "slug": "jagan-aide-slams-sharmila-after-rahul-gandhis-wedding-call",
-    "isTrending": false,
-    "clickScore": 75,
-    "trendingScore": null,
-    "trendingRank": null,
-    "trendingBadge": null,
-    "trendingVelocity": null,
-    "title": "Jagan Aide Slams Sharmila After Rahul Gandhi's Wedding Call",
-    "seoTitle": "Jagan Aide Slams Sharmila After Rahul Gandhi's Wedding Cal… | TRINITY9",
-    "metaDescription": "A family wedding reception triggers a fresh political brawl between siblings Jagan and Sharmila over Congress ties.",
-    "subtitle": "A family wedding reception triggers a fresh political brawl between siblings Jagan and Sharmila over Congress ties.",
-    "category": "India News",
-    "categorySlug": "india",
-    "region": "New Delhi / India",
-    "author": {
-      "name": "TRINITY Editorial Desk",
-      "role": "India News Bureau",
-      "avatar": "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=150&auto=format&fit=crop&q=80"
-    },
-    "date": "Wednesday, December 9, 2026",
-    "publishedIso": "2026-12-09T06:13:02.000Z",
-    "readTime": "4 min read",
-    "image": "https://images.unsplash.com/photo-1532375810709-75b1da00537c?w=1200&auto=format&fit=crop&q=80",
-    "inlineImages": [],
-    "caption": "TRINITY9 · India News Desk",
-    "tags": [
-      "India News",
-      "TRINITY NEWS",
-      "jagan",
-      "aide",
-      "slams",
-      "sharmila",
-      "rahul",
-      "gandhi",
-      "wedding",
-      "call"
-    ],
-    "takeaways": [
-      "Rahul Gandhi connected via phone with Y S Sharmila and her mother Y S Vijayalakshmi during a recent family wedding reception.",
-      "YSRCP leader Varudu Kalyani accused Sharmila of using the celebration to advance her political interests alongside the Congress party.",
-      "Sharmila fired back at her brother Jagan, questioning if the attacks stemmed from his failure to support her as a sibling."
-    ],
-    "content": "<p class=\"lead-para\">A family wedding reception has ignited a sharp political feud within the prominent political dynasty of late Andhra Pradesh Chief Minister <strong>Dr Y S Rajashekar Reddy</strong>. The exchange has brought long-standing political fractures back into public view as loyalists and family members trade public accusations.</p><h2>What Happened</h2><p>During the wedding reception of <strong>Anjili</strong>, daughter of <strong>Y S Sharmila</strong>, held at an outskirts resort, <strong>Rahul Gandhi</strong> made a phone call to Congress Parliamentary Party chairperson <strong>Sonia Gandhi</strong>, who then spoke with both Sharmila and her mother, <strong>Y S Vijayalakshmi</strong>. This rare interaction occurred after years of estrangement following the political fallouts that trailed the tragic death of <strong>Dr Y S Rajashekar Reddy</strong> in a September 2009 chopper crash.</p>\n<p>Following the event, YSRCP Women’s Wing State President and MLC <strong>Varudu Kalyani</strong> launched a scathing critique against Sharmila. Kalyani accused her of shifting her stance to suit political ambitions and aligning with individuals who had previously targeted the family and sullied <strong>YSR</strong>'s name with corruption allegations.</p><h2>By the Numbers</h2><p>The political rupture traces back <strong>17</strong> years to the sudden death of <strong>Dr Y S Rajashekar Reddy</strong> in a helicopter crash in September <strong>2009</strong>. That pivotal tragedy altered the landscape of Andhra Pradesh politics and set off a chain of events that eventually divided the family across opposing political lines.</p>\n<p>In response to the mounting criticism from her brother's camp, <strong>Sharmila</strong> issued a statement over the weekend detailing her positive interaction with <strong>Rahul Gandhi</strong> at the reception. She noted that the Congress leader offered brotherly support and assured her of his backing moving forward.</p><h2>Why It Matters</h2><p>The public sparring highlights the deep personal and political animosity that persists between <strong>Y S Sharmila</strong> and her brother, <strong>Y S Jagan Mohan Reddy</strong>, who leads the YSRCP. Kalyani argued that Sharmila inappropriately utilized a private family celebration as a political platform to generate controversy and revive past grievances regarding legal cases filed against the family.</p><p>When pressed about the fierce backlash from her brother's supporters, <strong>Sharmila</strong> did not hold back. She asked reporters directly whether the ongoing political attacks stemmed from the fact that Jagan could not stand by her as a brother.</p><h2>What to Watch Next</h2><p>Observers are closely monitoring how this renewed verbal duel will impact the broader political alignments in the region. With staunch loyalists like <strong>Varudu Kalyani</strong> actively defending the family legacy, public relations battles between the estranged siblings are expected to intensify.</p><p>Further developments will likely depend on whether <strong>Rahul Gandhi</strong>'s overtures of solidarity translate into deeper organizational cooperation between <strong>Sharmila</strong> and the Congress party in upcoming regional engagements.</p>",
-    "verifiedSourceEvent": "‘Is it because you could not stand by me as a brother?’: Jagan aide attacks Sharmila over Rahul visit",
-    "sourceAttribution": {
-      "publisher": "The Indian Express",
-      "url": "https://indianexpress.com/article/india/ys-sharmila-rahul-gandhi-warmth-triggers-ysrcp-backlash-jagan-feud-10997921/",
-      "publisherHome": "https://indianexpress.com"
-    },
-    "isLead": false
-  },
-  {
-    "id": "art-live-1796805357689-65",
-    "slug": "gold-rates-steady-on-december-9-across-major-indian-cities",
-    "isTrending": false,
-    "clickScore": 68,
-    "trendingScore": null,
-    "trendingRank": null,
-    "trendingBadge": null,
-    "trendingVelocity": null,
-    "title": "Gold Rates Steady on December 9 Across Major Indian Cities",
-    "seoTitle": "Gold Rates Steady on December 9 Across Major Indian Cities | TRINITY9",
-    "metaDescription": "Indian bullion prices hold firm as markets await the Federal Reserve decision and the rupee rises against the dollar.",
-    "subtitle": "Indian bullion prices hold firm as markets await the Federal Reserve decision and the rupee rises against the dollar.",
-    "category": "India News",
-    "categorySlug": "india",
-    "region": "New Delhi / India",
-    "author": {
-      "name": "TRINITY Editorial Desk",
-      "role": "India News Bureau",
-      "avatar": "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=150&auto=format&fit=crop&q=80"
-    },
-    "date": "Wednesday, December 9, 2026",
-    "publishedIso": "2026-12-09T04:42:10.000Z",
-    "readTime": "4 min read",
-    "image": "https://images.unsplash.com/photo-1621981386829-9b458a2cddde?w=1200&auto=format&fit=crop&q=80",
-    "inlineImages": [],
-    "caption": "TRINITY9 · India News Desk",
-    "tags": [
-      "India News",
-      "TRINITY NEWS",
-      "gold",
-      "rates",
-      "steady",
-      "december",
-      "across",
-      "major",
-      "indian",
-      "cities"
-    ],
-    "takeaways": [
-      "Gold and silver prices remain unchanged across major cities from December 8 rates.",
-      "The Indian rupee rose 18 paise to ₹92.54 per dollar amid softer crude prices.",
-      "Escalating Middle East tensions and geopolitical conflicts impact global markets."
-    ],
-    "content": "<p class=\"lead-para\">Gold rates across major Indian cities remain completely steady, holding at the exact levels recorded on December 8. Bullion markets across urban centers like <strong>Chennai</strong>, <strong>Mumbai</strong>, <strong>Delhi</strong>, and <strong>Kolkata</strong> are reflecting a cautious posture as key global economic announcements loom.</p><h2>What Happened</h2><p>Indian bullion prices are holding firm ahead of the <strong>Federal Reserve</strong>'s upcoming policy decision. Market analysts note that domestic precious metal prices are maintaining their previous ground despite volatile international developments spanning energy markets and trade routes.</p>\n<p>Simultaneously, the foreign exchange market saw movement as the rupee rose 18 paise to reach ₹92.54 per dollar on Tuesday. This domestic currency stabilization was largely supported by softer crude oil prices observed during the Indian trading session.</p><h2>By the Numbers</h2><p>Precious metal benchmarks remain elevated across national trading platforms. MCX gold is currently hovering near ₹1.30 lakh per 10 grams, while silver is trading around ₹1.60 lakh per kilogram.</p><p>On the geopolitical front, regional conflicts continue to drive market anxiety. Authorities in <strong>Saudi Arabia</strong> reported that 13 people were injured when a tower in <strong>Riyadh</strong> was struck during a ballistic missile attack.</p><h2>Why It Matters</h2><p>Domestic commodity pricing is closely tied to both currency movements and international geopolitical stability. The tightening economic pressure on <strong>Iran</strong>—highlighted by new <strong>United States</strong> sanctions and naval mine incidents in the <strong>Strait of Hormuz</strong>—continues to send ripples through global energy supplies.</p><p>Political instability in <strong>Beirut</strong>, where Lebanese President <strong>Joseph Aoun</strong> faces ongoing protests over seized Hezbollah explosives, adds further strain to international security. These overlapping crises directly influence safe-haven asset demand and currency valuations worldwide.</p><h2>What to Watch Next</h2><p>Investors and analysts are closely monitoring upcoming central bank announcements from the United States to gauge future interest rate trajectories. Any sudden shifts in global monetary policy could quickly alter domestic bullion trends.</p><p>Observers will also track maritime security developments in the Persian Gulf and diplomatic efforts surrounding <strong>Iran</strong>'s nuclear programme. Continued disruptions in key shipping lanes remain a critical factor for global inflation and commodity pricing.</p>",
-    "verifiedSourceEvent": "Gold Rate Today, December 9: Check 18, 22 and 24 carat gold prices in Chennai, Mumbai, Delhi, Kolkata and other cities",
-    "sourceAttribution": {
-      "publisher": "The Indian Express",
-      "url": "https://indianexpress.com/article/india/gold-rate-today-december-15-check-18-22-and-24-carat-gold-prices-in-chennai-mumbai-delhi-kolkata-and-other-cities-11006114/",
-      "publisherHome": "https://indianexpress.com"
     },
     "isLead": false
   }

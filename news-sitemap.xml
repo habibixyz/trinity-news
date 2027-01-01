@@ -2,6 +2,61 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://www.trinity9.online/news/adroit-industries-shares-surge-over-12-to-snap-two-day-losing-streak.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2027-01-01T14:04:53.386Z</news:publication_date>
+      <news:title>Adroit Industries Shares Surge Over 12% to Snap Two-Day Losing Streak</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/ircon-international-focuses-on-920-crore-gujarat-metro-deal.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2027-01-01T14:04:53.383Z</news:publication_date>
+      <news:title>IRCON International Focuses on ₹920 Crore Gujarat Metro Deal</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/physical-ais-big-push-faces-deployment-realities-and-technical-limits.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2027-01-01T12:00:59.000Z</news:publication_date>
+      <news:title>Physical AI&apos;s Big Push Faces Deployment Realities and Technical Limits</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/rbi-rolls-out-new-kisan-credit-card-rules-with-2-lakh-collateral-free-limit.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2027-01-01T14:05:31.928Z</news:publication_date>
+      <news:title>RBI Rolls Out New Kisan Credit Card Rules with ₹2 Lakh Collateral-Free Limit</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/iit-alumnus-jay-chaudhry-built-zscaler-sold-in-439b-deal.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2027-01-01T14:05:31.898Z</news:publication_date>
+      <news:title>IIT Alumnus Jay Chaudhry Built Zscaler, Sold in $43.9B Deal</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://www.trinity9.online/news/cupid-shares-crash-15-despite-record-q3-forecast.html</loc>
     <news:news>
       <news:publication>
@@ -32,17 +87,6 @@
       </news:publication>
       <news:publication_date>2026-12-31T22:50:12.000Z</news:publication_date>
       <news:title>Meta’s Louisiana AI Data Center Sparks Energy and Cost Concerns</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/google-suffers-holiday-hack-gemini-ai-source-code-stolen.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-30T10:47:35.000Z</news:publication_date>
-      <news:title>Google Suffers Holiday Hack: Gemini AI Source Code Stolen</news:title>
     </news:news>
   </url>
   <url>
@@ -332,17 +376,6 @@
     </news:news>
   </url>
   <url>
-    <loc>https://www.trinity9.online/news/is-cutting-interest-rates-enough-to-boost-investment.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-30T09:28:06.000Z</news:publication_date>
-      <news:title>Is Cutting Interest Rates Enough to Boost Investment?</news:title>
-    </news:news>
-  </url>
-  <url>
     <loc>https://www.trinity9.online/news/central-railway-identifies-23-crorepati-ttes-for-fare-recovery.html</loc>
     <news:news>
       <news:publication>
@@ -593,105 +626,6 @@
       </news:publication>
       <news:publication_date>2026-12-30T19:09:45.000Z</news:publication_date>
       <news:title>Ethereum Researcher Claims AI Breakthrough in Elliptic Curve Cryptanalysis</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/cupid-shares-plunge-23-in-steepest-fall-in-over-two-decades.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-30T13:18:04.877Z</news:publication_date>
-      <news:title>Cupid Shares Plunge 23% in Steepest Fall in Over Two Decades</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/lodha-and-bharat-dynamics-top-stocks-technical-targets-and-year-end-market.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-30T13:18:04.878Z</news:publication_date>
-      <news:title>Lodha and Bharat Dynamics Top Stocks: Technical Targets and Year-End Market Volatility</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/smart-gadget-failures-in-2026-turn-connected-devices-into-liabilities.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-30T13:00:27.000Z</news:publication_date>
-      <news:title>Smart Gadget Failures in 2026 Turn Connected Devices Into Liabilities</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/coinbase-executive-links-another-1-billion-in-bitcoin-to-satoshi-nakamoto.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-30T11:44:23.000Z</news:publication_date>
-      <news:title>Coinbase Executive Links Another $1 Billion in Bitcoin to Satoshi Nakamoto</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/assam-nine-tokay-geckos-worth-54-crore-rescued-two-held-in-cachar.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-30T13:21:15.596Z</news:publication_date>
-      <news:title>Assam: Nine Tokay Geckos Worth ₹5.4 Crore Rescued, Two Held in Cachar</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/meta-drops-appeal-against-25-million-italian-election-data-fine.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-30T13:21:26.763Z</news:publication_date>
-      <news:title>Meta Drops Appeal Against €25 Million Italian Election Data Fine</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/vaibhav-sooryavanshi-enters-t20i-top-15-temba-bavuma-hits-no-2-in-test.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-30T13:21:42.679Z</news:publication_date>
-      <news:title>Vaibhav Sooryavanshi Enters T20I Top 15; Temba Bavuma Hits No. 2 in Test</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/indias-electric-vehicle-registrations-jump-50-amid-green-energy-push.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-30T13:21:58.362Z</news:publication_date>
-      <news:title>India&apos;s Electric Vehicle Registrations Jump 50% Amid Green Energy Push</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/capital-is-moving-but-where-is-confidence-going.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-30T05:15:00.000Z</news:publication_date>
-      <news:title>Capital Is Moving. But Where Is Confidence Going?</news:title>
     </news:news>
   </url>
 </urlset>
