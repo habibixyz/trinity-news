@@ -2,6 +2,39 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://www.trinity9.online/news/satoshi-era-wallets-keep-waking-up-who-moved-their-bitcoin.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2027-01-01T18:01:03.000Z</news:publication_date>
+      <news:title>Satoshi-Era Wallets Keep Waking Up: Who Moved Their Bitcoin?</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/byd-logs-weakest-growth-in-six-years-amid-ev-price-war.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2027-01-02T03:55:10.845Z</news:publication_date>
+      <news:title>BYD Logs Weakest Growth in Six Years Amid EV Price War</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/mumbai-brothers-target-1000-crore-revenue-and-ipo-for-fashion-brand.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2027-01-02T03:55:10.846Z</news:publication_date>
+      <news:title>Mumbai Brothers Target ₹1,000 Crore Revenue and IPO for Fashion Brand</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://www.trinity9.online/news/copper-tariffs-hit-polycab-kei-rr-kabel-margins.html</loc>
     <news:news>
       <news:publication>
@@ -222,17 +255,6 @@
     </news:news>
   </url>
   <url>
-    <loc>https://www.trinity9.online/news/woolworths-reports-647m-losses-after-major-cyber-attack.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-31T01:52:39.000Z</news:publication_date>
-      <news:title>Woolworths Reports $647M Losses After Major Cyber-Attack</news:title>
-    </news:news>
-  </url>
-  <url>
     <loc>https://www.trinity9.online/news/nikhil-kamath-goa-startup-city-plan-faces-reality-check.html</loc>
     <news:news>
       <news:publication>
@@ -420,17 +442,6 @@
     </news:news>
   </url>
   <url>
-    <loc>https://www.trinity9.online/news/us-brokered-ceasefire-begins-as-russia-and-ukraine-swap-700-pows.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-31T01:15:49.000Z</news:publication_date>
-      <news:title>US-Brokered Ceasefire Begins as Russia and Ukraine Swap 700 POWs</news:title>
-    </news:news>
-  </url>
-  <url>
     <loc>https://www.trinity9.online/news/central-railway-identifies-23-crorepati-ttes-for-fare-recovery.html</loc>
     <news:news>
       <news:publication>
@@ -530,28 +541,6 @@
     </news:news>
   </url>
   <url>
-    <loc>https://www.trinity9.online/news/bitcoin-briefly-tops-51k-as-350m-in-shorts-liquidated.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-31T02:14:05.000Z</news:publication_date>
-      <news:title>Bitcoin Briefly Tops $51K as $350M in Shorts Liquidated</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/us-agencies-flag-vulnerable-cryptographic-algorithms-amid-ai-advances.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-30T23:26:58.000Z</news:publication_date>
-      <news:title>US Agencies Flag Vulnerable Cryptographic Algorithms Amid AI Advances</news:title>
-    </news:news>
-  </url>
-  <url>
     <loc>https://www.trinity9.online/news/oil-prices-jump-over-2-following-fresh-houthi-strikes-on-riyadh.html</loc>
     <news:news>
       <news:publication>
@@ -560,17 +549,6 @@
       </news:publication>
       <news:publication_date>2026-12-31T04:02:00.000Z</news:publication_date>
       <news:title>Oil Prices Jump Over 2% Following Fresh Houthi Strikes on Riyadh</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/xi-weighs-taiwan-risks-as-global-conflict-costs-loom-large.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-30T23:20:40.000Z</news:publication_date>
-      <news:title>Xi Weighs Taiwan Risks as Global Conflict Costs Loom Large</news:title>
     </news:news>
   </url>
   <url>
@@ -615,39 +593,6 @@
       </news:publication>
       <news:publication_date>2026-12-31T04:11:14.719Z</news:publication_date>
       <news:title>NTA Proposes Common Aptitude Test to Streamline India College Admissions</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/infosys-in-focus-as-reports-point-to-january-salary-hikes.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-30T23:02:35.176Z</news:publication_date>
-      <news:title>Infosys In Focus As Reports Point To January Salary Hikes</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/infosys-alumnus-and-hugging-face-co-founder-clinches-nvidia-buyout.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-30T23:03:14.407Z</news:publication_date>
-      <news:title>Infosys Alumnus and Hugging Face Co-Founder Clinches Nvidia Buyout</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/infosys-overhauls-fy27-salary-structure-and-increment-rules.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-30T23:03:14.407Z</news:publication_date>
-      <news:title>Infosys Overhauls FY27 Salary Structure and Increment Rules</news:title>
     </news:news>
   </url>
 </urlset>

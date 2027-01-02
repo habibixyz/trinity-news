@@ -1,5 +1,33 @@
 [
   {
+    "title": "Royal Chain and Shreejikrupa Secure SEBI Nod for ₹1,500 Cr IPOs",
+    "desk": "trending",
+    "reason": "Thin body (219 words < 250 minimum)",
+    "sourceUrl": "https://www.livemint.com/market/stock-market-news/upcoming-ipos-in-2027-royal-chain-shreejikrupa-project-get-sebi-nod-to-raise-rs-1-500-cr-key-details-of-both-issues-11798813955925.html",
+    "heldAt": "2027-01-02T03:54:44.203Z"
+  },
+  {
+    "title": "Anthropic Discloses Unintentional Data Transmission to Third Party",
+    "desk": "ai-and-frontier-tech",
+    "reason": "Thin body (218 words < 250 minimum)",
+    "sourceUrl": "https://www.theverge.com/ai-artificial-intelligence/1063985/anthropic-claude-chat-location-data-sift",
+    "heldAt": "2027-01-02T03:54:51.538Z"
+  },
+  {
+    "title": "Anthropic Stock Slips 7% Following Privacy Claims and CEO Pledge",
+    "desk": "stocks-and-equities",
+    "reason": "Chief Editor AI pass held story (Anthropic is a privately held company and does not have publicly traded stock or a $144 billion market cap loss from a 7% move, indicating severe quantitative hallucinations and factual errors in the source/draft.)",
+    "sourceUrl": "https://beincrypto.com/anthropic-stock-claude-privacy-claims-sift/",
+    "heldAt": "2027-01-02T03:55:05.584Z"
+  },
+  {
+    "title": "Anthropic Stock Faces Valuation Pressure After Privacy Breach",
+    "desk": "stocks-and-equities",
+    "reason": "Chief Editor AI pass held story (The source text lacks mandatory equity desk requirements such as verified valuation multiples, specific broker notes, and exact financial metrics, resulting in an unverified draft.)",
+    "sourceUrl": "https://finance.yahoo.com/markets/stocks/articles/anthropic-ant-stock-may-trade-200729824.html",
+    "heldAt": "2027-01-02T03:55:06.214Z"
+  },
+  {
     "title": "Steve Eisman Warns OpenAI Growth Stalling Threatens $2 Trillion AI Trade",
     "desk": "ai-and-frontier-tech",
     "reason": "Chief Editor AI pass held story (The draft introduced an unverified $2 trillion figure into the text and headline that was absent from the source facts provided in the prompt, violating strict numerical fidelity standards.)",
@@ -320,33 +348,5 @@
     "reason": "Chief Editor AI pass held story (The draft fails to comply with the desk's mandatory equity rules requiring explicit ticker symbols, exact brokerage notes on specific equities, and valuation multiples for stock coverage.)",
     "sourceUrl": "https://www.marketplace.org/story/2026/12/14/2026-corporate-earnings-are-up-in-spite-of-stock-market-stumble",
     "heldAt": "2026-12-27T03:11:15.456Z"
-  },
-  {
-    "title": "Reliance Plans 52% Stake Acquisition in Hathway Cable",
-    "desk": "trending",
-    "reason": "Held for 20+ word verbatim source copy (copyright safety)",
-    "sourceUrl": "https://www.livemint.com/market/stock-market-news/reliance-to-acquire-52-stake-in-hathway-how-has-the-cable-and-broadband-stock-performed-over-years-check-returns-11798281544848.html",
-    "heldAt": "2026-12-26T12:02:45.722Z"
-  },
-  {
-    "title": "Dutch Court Bans Meta Smart Glasses Over Privacy and Surveillance Risks",
-    "desk": "private-equity-and-vc",
-    "reason": "Chief Editor AI pass held story (This brief violates the mandatory Private Equity & VC desk standard by lacking named venture funds, specific deal stages, or transactional venture/private equity telemetry.)",
-    "sourceUrl": "https://techcrunch.com/2026/12/24/dutch-court-bans-sale-of-meta-pervert-glasses-citing-public-privacy-risks/",
-    "heldAt": "2026-12-26T12:03:47.957Z"
-  },
-  {
-    "title": "Russian Missile Strike on Kyiv Threatens Regional Supply Chains",
-    "desk": "global-trade",
-    "reason": "Thin body (247 words < 250 minimum)",
-    "sourceUrl": "https://www.msn.com/en-gb/news/world/russia-attacks-kyiv-after-christmas-ceasefire-one-person-killed/ar-AA2kme2b",
-    "heldAt": "2026-12-26T12:03:57.449Z"
-  },
-  {
-    "title": "Srinagar Flights Cancelled Entirely Following Heavy Winter Snowfall",
-    "desk": "auto",
-    "reason": "Chief Editor AI pass held story (The source material concerns an airport weather disruption, but our designated desk is Auto & Mobility, which requires strict automotive specifications, pricing, and regulatory approvals.)",
-    "sourceUrl": "https://www.news18.com/cities/srinagar/srinagar-flights-cancelled-all-airlines-suspend-services-today-as-heavy-snowfall-disrupts-operations-ws-l-10483771.html",
-    "heldAt": "2026-12-26T12:04:41.885Z"
   }
 ]

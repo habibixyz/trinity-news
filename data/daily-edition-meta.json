@@ -1,21 +1,21 @@
 {
-  "generatedAt": "2027-01-01T22:59:44.702Z",
-  "formattedDate": "Friday, January 1, 2027",
+  "generatedAt": "2027-01-02T03:55:52.020Z",
+  "formattedDate": "Saturday, January 2, 2027",
   "articleCount": 1000,
-  "newArticlesAdded": 7,
-  "trendingCount": 669,
+  "newArticlesAdded": 4,
+  "trendingCount": 672,
   "desks": [
     {
       "desk": "Trending & Market Movers",
-      "count": 2
+      "count": 1
     },
     {
       "desk": "AI & Frontier Tech",
-      "count": 2
+      "count": 1
     },
     {
       "desk": "Stocks & Equities",
-      "count": 1
+      "count": 0
     },
     {
       "desk": "Macro & Banking",
@@ -75,11 +75,11 @@
     }
   ],
   "geminiTrace": {
-    "callsUsed": 13,
+    "callsUsed": 18,
     "maxCallsCap": 65,
-    "successes": 12,
+    "successes": 16,
     "quotaHits": 1,
-    "skippedByCap": 11,
+    "skippedByCap": 9,
     "hardQuotaStop": true
   },
   "generator": "TRINITY Autonomous Real-World Ingestion & Synthesis Engine v3.0"

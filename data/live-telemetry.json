@@ -1,11 +1,11 @@
 {
-  "updatedAt": "2027-01-01T22:58:37.220Z",
+  "updatedAt": "2027-01-02T03:54:28.278Z",
   "kpis": [
     {
       "id": "sentiment",
       "label": "Market Sentiment",
-      "value": "19 / 100",
-      "change": "+0 pts (24h)",
+      "value": "12 / 100",
+      "change": "-7 pts (24h)",
       "subtext": "Extreme Fear · 24h Sentiment Gauge",
       "positive": false,
       "icon": "pulse"
@@ -31,8 +31,8 @@
     {
       "id": "derivatives-oi",
       "label": "Derivatives OI",
-      "value": "$99.63B",
-      "change": "Vol $203.17B",
+      "value": "$98.66B",
+      "change": "Vol $235.60B",
       "subtext": "Top 25 Exchanges · Live Perpetuals",
       "positive": true,
       "icon": "stocks"
@@ -56,10 +56,10 @@
     "positive": false
   },
   "cryptoFearGreed": {
-    "score": 19,
+    "score": 12,
     "rating": "Extreme Fear",
-    "delta": 0,
-    "deltaFormatted": "+0 pts",
+    "delta": -7,
+    "deltaFormatted": "-7 pts",
     "positive": false
   },
   "worldEquities": {
@@ -156,23 +156,23 @@
       "region": "India",
       "priceFormatted": "25,275.5",
       "openFormatted": "25,206.3",
-      "prevCloseFormatted": "25,078.65",
+      "prevCloseFormatted": "25,309.9",
       "dayHighFormatted": "25,339.95",
       "dayLowFormatted": "25,138.8",
       "high52wFormatted": "26,373.2",
       "low52wFormatted": "22,179.9",
-      "pointsChange": 196.85,
+      "pointsChange": -34.4,
       "changePct": -0.14,
       "changeFormatted": "-0.14%",
       "positive": false,
       "sparkline7d": [
-        25465.2,
         25526,
         25280.4,
         25390.65,
         25274.85,
         25078.65,
-        25309.9
+        25309.9,
+        25275.5
       ]
     },
     {
@@ -181,23 +181,23 @@
       "region": "India",
       "priceFormatted": "82,228.83",
       "openFormatted": "82,051.02",
-      "prevCloseFormatted": "81,546.42",
+      "prevCloseFormatted": "82,249.19",
       "dayHighFormatted": "82,373.7",
       "dayLowFormatted": "81,782.66",
       "high52wFormatted": "85,883.5",
       "low52wFormatted": "71,292.88",
-      "pointsChange": 682.41,
+      "pointsChange": -20.36,
       "changePct": -0.03,
       "changeFormatted": "-0.03%",
       "positive": false,
       "sparkline7d": [
-        82831.56,
         82965.33,
         82179.2,
         82519.08,
         82181.98,
         81546.42,
-        82249.19
+        82249.19,
+        82154.55
       ]
     },
     {
@@ -365,17 +365,17 @@
     {
       "id": "crypto",
       "bucket": "Crypto & Digital Assets",
-      "proxy": "Total Cap $1.77T",
+      "proxy": "Total Cap $1.76T",
       "icon": "crypto",
-      "changePct": -5.3,
-      "changeFormatted": "-5.30%",
-      "volumeFormatted": "$42.15B",
+      "changePct": -5.66,
+      "changeFormatted": "-5.66%",
+      "volumeFormatted": "$46.98B",
       "direction": "Outflow",
       "positive": false,
-      "note": "BTC Dominance: 53.7%"
+      "note": "BTC Dominance: 53.8%"
     }
   ],
-  "flowNarrative": "Global mood is cautious — Stocks show Fear (41/100) while Crypto sits in Extreme Fear (19/100). Today, money is flowing fastest into Gold & Safe Havens (+1.44%) and Emerging Markets & India (+0.09%), while rotating out of Crypto & Digital Assets (-5.30%).",
+  "flowNarrative": "Global mood is cautious — Stocks show Fear (41/100) while Crypto sits in Extreme Fear (12/100). Today, money is flowing fastest into Gold & Safe Havens (+1.44%) and Emerging Markets & India (+0.09%), while rotating out of Crypto & Digital Assets (-5.66%).",
   "etfs": [
     {
       "ticker": "IBIT",
@@ -491,7 +491,7 @@
     "india10y": 7.28,
     "india10yDate": "2026-11-01",
     "spreadBps": 208,
-    "usdInr": 93.56,
+    "usdInr": 93.55,
     "vix": {
       "price": 17.69,
       "chgPct": 0,
@@ -606,74 +606,69 @@
     }
   },
   "cryptoGlobal": {
-    "totalMarketCap": "$1.77T",
-    "totalVolume24h": "$42.15B",
-    "marketCapChange24h": -5.3,
-    "btcDominance": "53.7%",
-    "ethDominance": "10.8%"
+    "totalMarketCap": "$1.76T",
+    "totalVolume24h": "$46.98B",
+    "marketCapChange24h": -5.66,
+    "btcDominance": "53.8%",
+    "ethDominance": "10.7%"
   },
   "defiFlows": {
-    "updatedAt": "2027-01-01T22:58:37.902Z",
-    "stablecoinTotalUsd": 280029533224,
-    "stablecoinTotalFormatted": "$280.03B",
-    "stablecoin7dPct": -0.04,
-    "stablecoin7dDeltaFormatted": "-$116.9M",
+    "updatedAt": "2027-01-02T03:54:29.101Z",
+    "stablecoinTotalUsd": 279975661515,
+    "stablecoinTotalFormatted": "$279.98B",
+    "stablecoin7dPct": -0.09,
+    "stablecoin7dDeltaFormatted": "-$261.3M",
     "topStablecoins": [
       {
         "symbol": "USDT",
         "name": "Tether",
-        "circulatingUsd": 169050135481,
+        "circulatingUsd": 169053520614,
         "circulatingFormatted": "$169.05B",
         "sharePct": 60.4,
-        "change7dPct": -0.23
+        "change7dPct": -0.15
       },
       {
         "symbol": "USDC",
         "name": "USD Coin",
-        "circulatingUsd": 68733794969,
-        "circulatingFormatted": "$68.73B",
+        "circulatingUsd": 68706454113,
+        "circulatingFormatted": "$68.71B",
         "sharePct": 24.5,
-        "change7dPct": -0.66
+        "change7dPct": -0.78
       },
       {
         "symbol": "USDe",
         "name": "Ethena USDe",
-        "circulatingUsd": 5071417066,
+        "circulatingUsd": 5071807948,
         "circulatingFormatted": "$5.07B",
         "sharePct": 1.8,
-        "change7dPct": 0.53
+        "change7dPct": 0.56
       },
       {
         "symbol": "USDS",
         "name": "Sky Dollar",
-        "circulatingUsd": 5041579194,
+        "circulatingUsd": 5042125456,
         "circulatingFormatted": "$5.04B",
         "sharePct": 1.8,
-        "change7dPct": 11.31
+        "change7dPct": 9.12
       },
       {
         "symbol": "DAI",
         "name": "Dai",
-        "circulatingUsd": 3646707282,
+        "circulatingUsd": 3646328575,
         "circulatingFormatted": "$3.65B",
         "sharePct": 1.3,
-        "change7dPct": 0.92
+        "change7dPct": -0.32
       },
       {
         "symbol": "RLUSD",
         "name": "Ripple USD",
-        "circulatingUsd": 3002594172,
+        "circulatingUsd": 3002879069,
         "circulatingFormatted": "$3.00B",
         "sharePct": 1.1,
-        "change7dPct": -4.48
+        "change7dPct": -4.78
       }
     ],
     "history30d": [
-      {
-        "date": "2026-12-03",
-        "label": "Dec 3",
-        "totalB": 280.24
-      },
       {
         "date": "2026-12-04",
         "label": "Dec 4",
@@ -818,126 +813,131 @@
         "date": "2027-01-01",
         "label": "Jan 1",
         "totalB": 278.13
+      },
+      {
+        "date": "2027-01-02",
+        "label": "Jan 2",
+        "totalB": 278.36
       }
     ],
-    "totalTvlUsd": 60412066572,
-    "totalTvlFormatted": "$60.41B",
+    "totalTvlUsd": 59165135362,
+    "totalTvlFormatted": "$59.17B",
     "topChains": [
       {
         "name": "Ethereum",
         "symbol": "ETH",
-        "tvl": 33117706570,
-        "tvlFormatted": "$33.12B",
+        "tvl": 32416942201,
+        "tvlFormatted": "$32.42B",
         "sharePct": 54.8
       },
       {
         "name": "Base",
         "symbol": "BASE",
-        "tvl": 4163022007,
-        "tvlFormatted": "$4.16B",
-        "sharePct": 6.9
+        "tvl": 4022631104,
+        "tvlFormatted": "$4.02B",
+        "sharePct": 6.8
       },
       {
         "name": "Solana",
         "symbol": "SOL",
-        "tvl": 4093745364,
-        "tvlFormatted": "$4.09B",
+        "tvl": 4016305087,
+        "tvlFormatted": "$4.02B",
         "sharePct": 6.8
       },
       {
         "name": "Tron",
         "symbol": "TRX",
-        "tvl": 4011216601,
-        "tvlFormatted": "$4.01B",
-        "sharePct": 6.6
+        "tvl": 3968924583,
+        "tvlFormatted": "$3.97B",
+        "sharePct": 6.7
       },
       {
         "name": "BSC",
         "symbol": "BNB",
-        "tvl": 3535682948,
-        "tvlFormatted": "$3.54B",
-        "sharePct": 5.9
+        "tvl": 3431196030,
+        "tvlFormatted": "$3.43B",
+        "sharePct": 5.8
       },
       {
         "name": "Hyperliquid L1",
         "symbol": "HYPE",
-        "tvl": 2371956649,
-        "tvlFormatted": "$2.37B",
+        "tvl": 2319819293,
+        "tvlFormatted": "$2.32B",
         "sharePct": 3.9
       },
       {
         "name": "Arbitrum",
         "symbol": "ARB",
-        "tvl": 1089740445,
-        "tvlFormatted": "$1.09B",
+        "tvl": 1073230173,
+        "tvlFormatted": "$1.07B",
         "sharePct": 1.8
       },
       {
         "name": "Robinhood Chain",
         "symbol": "ROBI",
-        "tvl": 1039338250,
+        "tvl": 1035356152,
         "tvlFormatted": "$1.04B",
         "sharePct": 1.7
       }
     ],
-    "fees24hUsd": 69020473,
-    "fees24hFormatted": "$69.0M",
+    "fees24hUsd": 56779681,
+    "fees24hFormatted": "$56.8M",
     "topFeeProtocols": [
       {
         "name": "Tether",
         "category": "Stablecoin Issuer",
-        "fees24h": 16800621,
-        "change1d": -0.17,
+        "fees24h": 16781119,
+        "change1d": -0.12,
         "fees24hFormatted": "$16.8M"
       },
       {
         "name": "Circle USDC",
         "category": "Stablecoin Issuer",
-        "fees24h": 6918063,
-        "change1d": -0.33,
+        "fees24h": 6900226,
+        "change1d": -0.26,
         "fees24hFormatted": "$6.9M"
       },
       {
         "name": "Fragment",
         "category": "NFT Marketplace",
         "fees24h": 4250647,
-        "change1d": 46.56,
+        "change1d": 0,
         "fees24hFormatted": "$4.3M"
       },
       {
         "name": "Polymarket US",
         "category": "Prediction Market",
-        "fees24h": 3762226,
-        "change1d": -2.57,
-        "fees24hFormatted": "$3.8M"
+        "fees24h": 3209222,
+        "change1d": -14.7,
+        "fees24hFormatted": "$3.2M"
       },
       {
         "name": "Hyperliquid Perps",
         "category": "Derivatives",
-        "fees24h": 3609890,
-        "change1d": 21.01,
-        "fees24hFormatted": "$3.6M"
-      },
-      {
-        "name": "Spiko",
-        "category": "RWA",
-        "fees24h": 1408017,
-        "change1d": 287.5,
-        "fees24hFormatted": "$1.4M"
-      },
-      {
-        "name": "PumpSwap",
-        "category": "Dexs",
-        "fees24h": 1224437,
-        "change1d": -0.31,
-        "fees24hFormatted": "$1.2M"
+        "fees24h": 2614391,
+        "change1d": -27.58,
+        "fees24hFormatted": "$2.6M"
       },
       {
         "name": "pump.fun",
         "category": "Launchpad",
-        "fees24h": 1071972,
-        "change1d": -5.02,
+        "fees24h": 1106348,
+        "change1d": 3.21,
         "fees24hFormatted": "$1.1M"
+      },
+      {
+        "name": "PumpSwap",
+        "category": "Dexs",
+        "fees24h": 1041666,
+        "change1d": -14.93,
+        "fees24hFormatted": "$1.0M"
+      },
+      {
+        "name": "Aave V3",
+        "category": "Lending",
+        "fees24h": 1017328,
+        "change1d": 22.89,
+        "fees24hFormatted": "$1.0M"
       }
     ]
   },
@@ -992,7 +992,7 @@
     }
   ],
   "wealthBenchmarks": {
-    "historyUpdatedAt": "2027-01-01T22:58:45.403Z",
+    "historyUpdatedAt": "2027-01-02T03:54:36.401Z",
     "history": {
       "2000": {
         "goldUsdOz": 273.6,
@@ -1492,17 +1492,14 @@
       "2027": {
         "nifty50": 25275.5,
         "sensex": 82228.83,
-        "btcUsd": 47494.19,
-        "usdInr": 93.56,
+        "btcUsd": 47221.69,
+        "usdInr": 93.55,
         "fxPerUsd": {
           "USD": 1,
-          "EUR": 0.9484,
-          "GBP": 0.7888,
           "AUD": 1.5437,
           "SGD": 1.3041,
-          "JPY": 162.55,
           "CAD": 1.4464,
-          "INR": 93.56,
+          "INR": 93.55,
           "AED": 3.6725
         }
       }
@@ -1510,17 +1507,17 @@
     "current": {
       "goldUsdOz": 3588.9,
       "goldUsdPerGram": 115.39,
-      "goldInrPer10g": 107949,
+      "goldInrPer10g": 107943,
       "sp500": 7265.61,
       "nasdaq": 24493.17,
       "nifty50": 25275.5,
       "sensex": 82228.83,
-      "btcUsd": 47494.19,
-      "btcChgPct": -4.1,
-      "usdInr": 93.56,
+      "btcUsd": 47221.69,
+      "btcChgPct": -3.93,
+      "usdInr": 93.55,
       "fxPerUsd": {
         "USD": 1,
-        "INR": 93.56,
+        "INR": 93.55,
         "EUR": 0.9484,
         "GBP": 0.7888,
         "AUD": 1.5437,
@@ -2504,7 +2501,7 @@
       "priceFormatted": "$281.25",
       "openFormatted": "$280.50",
       "dayHighFormatted": "$281.88",
-      "dayLowFormatted": "$277.96",
+      "dayLowFormatted": "$277.95",
       "high52wFormatted": "$408.61",
       "low52wFormatted": "$259.00",
       "pointsChange": -0.8,
@@ -2527,7 +2524,7 @@
       "priceFormatted": "$457.31",
       "openFormatted": "$461.39",
       "dayHighFormatted": "$462.60",
-      "dayLowFormatted": "$452.97",
+      "dayLowFormatted": "$452.99",
       "high52wFormatted": "$559.15",
       "low52wFormatted": "$349.20",
       "pointsChange": -4.86,
@@ -2665,7 +2662,7 @@
       "priceFormatted": "$386.85",
       "openFormatted": "$390.65",
       "dayHighFormatted": "$391.85",
-      "dayLowFormatted": "$385.25",
+      "dayLowFormatted": "$385.26",
       "high52wFormatted": "$495.00",
       "low52wFormatted": "$278.00",
       "pointsChange": -6.84,
@@ -5420,8 +5417,8 @@
       "high52wFormatted": "₹1,611.80",
       "low52wFormatted": "₹1,152.20",
       "athFormatted": "₹1,611.80",
-      "marketCapUsd": 177916979818,
-      "marketCapFormatted": "$177.92B",
+      "marketCapUsd": 177926489010,
+      "marketCapFormatted": "$177.93B",
       "volumeFormatted": "$81.3M",
       "sparkline7d": [
         1235,
@@ -5993,9 +5990,9 @@
     }
   ],
   "_meta": {
-    "btcPrice": 47494.19,
-    "btcChgPct": -4.1,
-    "usdInr": 93.555,
+    "btcPrice": 47221.69,
+    "btcChgPct": -3.93,
+    "usdInr": 93.55,
     "sources": [
       "Alternative.me",
       "CoinGecko",
