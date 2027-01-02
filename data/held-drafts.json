@@ -1,5 +1,26 @@
 [
   {
+    "title": "Adviser Targets Double-Digit Returns for a Client in Their 60s. Should You Worry?",
+    "desk": "trending",
+    "reason": "Chief Editor AI pass held story (The AI draft hallucinated a specific future date (Saturday, January 2, 2027) which violates our strict no-extrapolation rule for dates and timelines.)",
+    "sourceUrl": "https://www.marketwatch.com/story/my-financial-planner-is-targeting-a-12-return-in-my-60s-is-that-realistic-5b88fb27?mod=mw_rss_topstories",
+    "heldAt": "2027-01-02T12:45:07.214Z"
+  },
+  {
+    "title": "Middle East Tensions Push Oil Higher: Are Indian OMC Stocks at Risk?",
+    "desk": "stocks-and-equities",
+    "reason": "Held for 20+ word verbatim source copy (copyright safety)",
+    "sourceUrl": "https://www.livemint.com/market/stock-market-news/usiran-war-dubai-strikes-rattle-oil-markets-will-higher-crude-prices-hurt-omc-stocks-what-do-experts-say-11798883432338.html",
+    "heldAt": "2027-01-02T12:46:25.509Z"
+  },
+  {
+    "title": "Nifty Faces Bearish Pressure: Analysts Flag 24,300 Support Level",
+    "desk": "indian-markets",
+    "reason": "Thin body (244 words < 250 minimum)",
+    "sourceUrl": "https://www.livemint.com/market/stock-market-news/nifty-prediction-for-monday-experts-see-bearish-trend-continuing-flag-downside-risk-to-24300-11798890848009.html",
+    "heldAt": "2027-01-02T12:46:43.805Z"
+  },
+  {
     "title": "Royal Chain and Shreejikrupa Secure SEBI Nod for ₹1,500 Cr IPOs",
     "desk": "trending",
     "reason": "Thin body (219 words < 250 minimum)",
@@ -327,26 +348,5 @@
     "reason": "Chief Editor AI pass held story (The draft violates multiple mandatory newsroom lessons for the Stocks & Equities desk, specifically lacking explicit ticker symbols (e.g., SPY, QQQ) and specific broker valuation multiples required in the intake telemetry.)",
     "sourceUrl": "https://www.marketplace.org/story/2026/12/14/2026-corporate-earnings-are-up-in-spite-of-stock-market-stumble",
     "heldAt": "2026-12-27T12:17:49.014Z"
-  },
-  {
-    "title": "Rare Market Signal Flashed: What History Says About 2027",
-    "desk": "stocks-and-equities",
-    "reason": "Chief Editor AI pass held story (The draft violates multiple newsroom mandates by failing to integrate explicit individual ticker symbols (beyond the general index), named institutional broker notes, and specific forward valuation multiples in the intake telemetry.)",
-    "sourceUrl": "https://www.msn.com/en-us/news/other/the-stock-market-just-flashed-a-rare-signal-you-probably-missed-history-says-a-big-move-is-coming-in-2027/ar-AA2kbQrm",
-    "heldAt": "2026-12-27T12:17:49.997Z"
-  },
-  {
-    "title": "Micron and Memory Stocks Face a 2028 Earnings Test",
-    "desk": "trending",
-    "reason": "Claim figure(s) lack local entity-matched support in source/telemetry: 50%",
-    "sourceUrl": "https://www.livemint.com/market/stock-market-news/micron-sk-hynix-sandisk-after-a-2026-27-rally-why-memory-stocks-could-face-a-tough-year-in-2028-11798336474312.html",
-    "heldAt": "2026-12-27T03:11:00.548Z"
-  },
-  {
-    "title": "Corporate Earnings Surge Past 30% Despite Market Volatility",
-    "desk": "stocks-and-equities",
-    "reason": "Chief Editor AI pass held story (The draft fails to comply with the desk's mandatory equity rules requiring explicit ticker symbols, exact brokerage notes on specific equities, and valuation multiples for stock coverage.)",
-    "sourceUrl": "https://www.marketplace.org/story/2026/12/14/2026-corporate-earnings-are-up-in-spite-of-stock-market-stumble",
-    "heldAt": "2026-12-27T03:11:15.456Z"
   }
 ]

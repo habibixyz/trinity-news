@@ -2,6 +2,61 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://www.trinity9.online/news/indian-stocks-eye-up-to-17-upside-for-next-weeks-trade.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2027-01-02T12:44:56.326Z</news:publication_date>
+      <news:title>Indian Stocks Eye Up to 17% Upside for Next Week&apos;s Trade</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/anthropic-admits-unintentional-user-data-leak-to-third-party.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2027-01-01T16:56:47.000Z</news:publication_date>
+      <news:title>Anthropic Admits Unintentional User Data Leak to Third Party</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/jefferies-decodes-new-age-tech-stocks-after-2026-rally.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2027-01-02T12:46:11.445Z</news:publication_date>
+      <news:title>Jefferies Decodes New-Age Tech Stocks After 2026 Rally</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/cbic-revises-import-tariff-values-for-gold-silver-and-edible-oils.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2027-01-02T12:46:35.664Z</news:publication_date>
+      <news:title>CBIC Revises Import Tariff Values for Gold, Silver and Edible Oils</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.trinity9.online/news/us-bitcoin-etfs-post-first-annual-net-outflows-as-investors-pull-73b.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TRINITY9</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2027-01-01T13:33:03.000Z</news:publication_date>
+      <news:title>US Bitcoin ETFs Post First Annual Net Outflows as Investors Pull $7.3B</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://www.trinity9.online/news/satoshi-era-wallets-keep-waking-up-who-moved-their-bitcoin.html</loc>
     <news:news>
       <news:publication>
@@ -365,39 +420,6 @@
     </news:news>
   </url>
   <url>
-    <loc>https://www.trinity9.online/news/us-spot-bitcoin-etfs-log-53m-inflows-ahead-of-2026-close.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-31T08:38:29.000Z</news:publication_date>
-      <news:title>US Spot Bitcoin ETFs Log $53M Inflows Ahead of 2026 Close</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/latvia-becomes-haven-for-polish-crypto-firms-amid-regulatory-deadlock.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-31T12:30:00.000Z</news:publication_date>
-      <news:title>Latvia Becomes Haven for Polish Crypto Firms Amid Regulatory Deadlock</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/crude-rises-on-red-sea-strikes-as-us-inventories-build.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-31T05:53:22.000Z</news:publication_date>
-      <news:title>Crude Rises on Red Sea Strikes as US Inventories Build</news:title>
-    </news:news>
-  </url>
-  <url>
     <loc>https://www.trinity9.online/news/indian-stock-markets-decade-long-winning-streak-ends-in-2026.html</loc>
     <news:news>
       <news:publication>
@@ -431,39 +453,6 @@
     </news:news>
   </url>
   <url>
-    <loc>https://www.trinity9.online/news/bitcoin-active-addresses-drop-to-2019-lows-despite-holiday-surge-in-daily-t.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-31T10:25:50.000Z</news:publication_date>
-      <news:title>Bitcoin Active Addresses Drop to 2019 Lows Despite Holiday Surge in Daily Transactions</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/central-railway-identifies-23-crorepati-ttes-for-fare-recovery.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-31T12:33:32.000Z</news:publication_date>
-      <news:title>Central Railway Identifies 23 Crorepati TTEs For Fare Recovery</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/iran-warns-it-is-locked-and-loaded-amid-us-strike-reports.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-31T12:33:17.000Z</news:publication_date>
-      <news:title>Iran Warns It Is &apos;Locked and Loaded&apos; Amid US Strike Reports</news:title>
-    </news:news>
-  </url>
-  <url>
     <loc>https://www.trinity9.online/news/mohammed-shami-criticizes-indias-farewell-culture-in-cricket.html</loc>
     <news:news>
       <news:publication>
@@ -483,116 +472,6 @@
       </news:publication>
       <news:publication_date>2026-12-31T12:52:27.400Z</news:publication_date>
       <news:title>Bihar Rolls Back 2025 Rule on Unfilled Women’s Quota Jobs</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/magnificent-seven-fall-as-wall-street-slumps-on-fed-and-ai-fears.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-31T04:06:52.391Z</news:publication_date>
-      <news:title>Magnificent Seven Fall as Wall Street Slumps on Fed and AI Fears</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/your-bank-said-zero-fee-so-where-did-the-money-go.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-31T11:25:00.000Z</news:publication_date>
-      <news:title>Your Bank Said “Zero Transfer Fee.” So Where Did the Money Go?</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/us-markets-slide-as-ai-chip-stocks-fall-under-stretched-valuations.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-31T04:06:52.390Z</news:publication_date>
-      <news:title>US Markets Slide as AI Chip Stocks Fall Under Stretched Valuations</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/rbi-flags-household-debt-surge-as-unsecured-loans-rise-on-dalal-street.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-31T04:07:49.877Z</news:publication_date>
-      <news:title>RBI Flags Household Debt Surge as Unsecured Loans Rise on Dalal Street</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/anglo-american-sets-up-100m-fund-after-chile-toxic-spills.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-31T04:07:49.801Z</news:publication_date>
-      <news:title>Anglo American Sets Up $100M Fund After Chile Toxic Spills</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/oil-prices-jump-over-2-following-fresh-houthi-strikes-on-riyadh.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-31T04:02:00.000Z</news:publication_date>
-      <news:title>Oil Prices Jump Over 2% Following Fresh Houthi Strikes on Riyadh</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/delhi-traffic-prosecutions-surge-wrong-side-driving-jumps-865.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-31T04:10:00.116Z</news:publication_date>
-      <news:title>Delhi Traffic Prosecutions Surge: Wrong-Side Driving Jumps 86.5%</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/nvidia-worker-paid-off-to-smuggle-25b-in-chips-to-china-lawsuit-claims.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-31T04:10:11.818Z</news:publication_date>
-      <news:title>Nvidia Worker Paid Off to Smuggle $2.5B in Chips to China, Lawsuit Claims</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/imran-khan-autographed-bat-fetches-651000-in-charity-auction.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-31T04:10:34.758Z</news:publication_date>
-      <news:title>Imran Khan Autographed Bat Fetches $651,000 in Charity Auction</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.trinity9.online/news/nta-proposes-common-aptitude-test-to-streamline-india-college-admissions.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TRINITY9</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-31T04:11:14.719Z</news:publication_date>
-      <news:title>NTA Proposes Common Aptitude Test to Streamline India College Admissions</news:title>
     </news:news>
   </url>
 </urlset>

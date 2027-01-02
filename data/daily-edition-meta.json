@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2027-01-02T03:55:52.020Z",
+  "generatedAt": "2027-01-02T12:47:13.150Z",
   "formattedDate": "Saturday, January 2, 2027",
   "articleCount": 1000,
-  "newArticlesAdded": 4,
-  "trendingCount": 672,
+  "newArticlesAdded": 5,
+  "trendingCount": 677,
   "desks": [
     {
       "desk": "Trending & Market Movers",
@@ -15,7 +15,7 @@
     },
     {
       "desk": "Stocks & Equities",
-      "count": 0
+      "count": 1
     },
     {
       "desk": "Macro & Banking",
@@ -23,11 +23,11 @@
     },
     {
       "desk": "Indian Markets & Dalal St",
-      "count": 2
+      "count": 1
     },
     {
       "desk": "Crypto & Digital Assets",
-      "count": 0
+      "count": 1
     },
     {
       "desk": "Energy & Critical Commodities",
@@ -75,10 +75,10 @@
     }
   ],
   "geminiTrace": {
-    "callsUsed": 18,
+    "callsUsed": 25,
     "maxCallsCap": 65,
-    "successes": 16,
-    "quotaHits": 1,
+    "successes": 15,
+    "quotaHits": 4,
     "skippedByCap": 9,
     "hardQuotaStop": true
   },
